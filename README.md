@@ -21,3 +21,5 @@ The install stops with an error if the Node.js version does not fit.
 ## Documents
 
 - [Design of the monorepo base](ai/superpowers/specs/2026-12-22-monorepo-base-design.md)
+- [Decisions and their reasons](ai/decisions/README.md)
+- [Instructions for AI agents](AGENTS.md)
