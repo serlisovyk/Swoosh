@@ -114,7 +114,6 @@ issue and plan (MY-815 to MY-825).
       "target": "ES2024",
       "lib": ["ES2024"],
       "module": "Preserve",
-      "moduleResolution": "bundler",
       "moduleDetection": "force",
       "noEmit": true,
 
