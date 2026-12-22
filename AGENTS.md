@@ -27,7 +27,7 @@ Figma design almost one to one.
 | Admin panel       | React 19 and Vite                                    | in place    |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
 | Tests             | Jest, compiled by SWC                                | in place    |
-| Task runner       | Turborepo                                            | MY-823      |
+| Task runner       | Turborepo                                            | in place    |
 | CI                | GitHub Actions                                       | MY-825      |
 | Database          | PostgreSQL and Drizzle                               | milestone 2 |
 | API style         | GraphQL, schema generated from Nest classes          | milestone 2 |
@@ -75,9 +75,11 @@ the only place that describes the tracker.
 ## Checks
 
 - `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
-- `pnpm format:check` and `pnpm lint` pass. `pnpm format` fixes the first.
-- `pnpm -r build`, `pnpm -r typecheck` and `pnpm -r test` pass, in this order: the tests of the apps
-  load the compiled `shared`.
+- `pnpm verify` passes: formatting, types, tests, build, linter. The linter is last: it reads the
+  types that the build of Next generates. `pnpm format` fixes the formatting.
+- Between commits, one package and what depends on it:
+  `pnpm turbo run typecheck test --filter=...@swoosh/shared`.
 
-The task that adds a tool adds its command here. The target is one command, `pnpm verify` (planned,
-MY-823), that runs all of them.
+Turborepo takes the result of an unchanged package from its cache. A task that adds a tool adds its
+command to `verify`; one that reads an environment variable at build time declares it in
+`turbo.json`.

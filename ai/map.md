@@ -10,6 +10,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `pnpm-workspace.yaml`      | Workspace folders, the catalog of shared versions       |
 | `tsconfig.base.json`       | Strict compiler options; every package extends it       |
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
+| `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
@@ -30,6 +31,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | Path          | Package      | What it will be                      | Port            | Task   |
 | ------------- | ------------ | ------------------------------------ | --------------- | ------ |
 | `packages/ui` | `@swoosh/ui` | Design tokens, components, Storybook | 6006, Storybook | MY-822 |
+
+In `turbo.json`, the type check of `web` waits for its build, because Next writes both to `.next`,
+and the watcher of `shared` waits for the first build, because both write to `dist`.
 
 A taken port is an error, not a silent move to the next one.
 

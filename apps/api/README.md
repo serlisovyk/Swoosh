@@ -12,13 +12,8 @@ one address only, such as `127.0.0.1`, does not count as taking it, so both star
 
 ## Commands
 
-The app and its test load the compiled `@swoosh/shared`, so build that first, from the root:
-
-```bash
-pnpm --filter @swoosh/shared build
-```
-
-Then run these here, or from the root with `pnpm --filter @swoosh/api <command>`.
+Run them here. The app loads the compiled `@swoosh/shared`; from the root,
+`pnpm dev --filter=@swoosh/api...`, `pnpm build` and `pnpm test` compile it first.
 
 - `pnpm dev` starts the app and restarts it after each change.
 - `pnpm build` compiles to `dist`; `pnpm start` runs the result.

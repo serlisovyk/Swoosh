@@ -23,7 +23,8 @@ as `field-limits`. `src/index.ts` is the only entry.
 
 Run them here, or from the root with `pnpm --filter @swoosh/shared <command>`.
 
-- `pnpm build` compiles to `dist`. Apps load the compiled code, so build before you start one.
+- `pnpm build` compiles to `dist`. Apps load the compiled code; the commands of the root build it
+  before them.
 - `pnpm dev` compiles again after each change.
 - `pnpm typecheck` and `pnpm test` check the package.
 

@@ -17,26 +17,25 @@ pnpm install
 
 The install stops with an error if the Node.js version does not fit.
 
-Build the shared package once, then start the app you need:
+Start everything, or one app:
 
 ```bash
-pnpm --filter @swoosh/shared build
-pnpm --filter @swoosh/api dev     # http://localhost:4100
-pnpm --filter @swoosh/web dev     # http://localhost:3100
-pnpm --filter @swoosh/admin dev   # http://localhost:5200
+pnpm dev                             # all three; Ctrl+C stops them
+pnpm dev --filter=@swoosh/api...     # http://localhost:4100
+pnpm dev --filter=@swoosh/web...     # http://localhost:3100
+pnpm dev --filter=@swoosh/admin...   # http://localhost:5200
 ```
+
+The dots after a name add the packages it uses, so a change in `shared` is picked up too.
 
 ## Checks
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm -r build
-pnpm -r typecheck
-pnpm -r test
+pnpm verify   # formatting, types, tests, build, linter
 ```
 
-`pnpm format` formats the repository. Before a commit, a hook checks and formats the staged files.
+`pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm lint` run one part. `pnpm format` formats the
+repository. Before a commit, a hook checks and formats the staged files.
 
 ## Apps and packages
 
