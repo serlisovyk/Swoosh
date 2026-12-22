@@ -1,4 +1,5 @@
 import type { ApolloDriverConfig } from '@nestjs/apollo'
+import { formatError } from '../errors/index.js'
 
 export function getGraphqlConfig(isProduction: boolean): ApolloDriverConfig {
   return {
@@ -7,5 +8,8 @@ export function getGraphqlConfig(isProduction: boolean): ApolloDriverConfig {
     graphiql: !isProduction,
     introspection: !isProduction,
     persistedQueries: false,
+    autoTransformHttpErrors: false,
+    includeStacktraceInErrorResponses: false,
+    formatError,
   }
 }

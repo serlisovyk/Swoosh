@@ -23,6 +23,7 @@ const API_ROLES = [
   'decorator',
   'guard',
   'filter',
+  'exception',
   'utils',
   'config',
   'constants',
