@@ -45,7 +45,7 @@ issue and plan (MY-815 to MY-825).
 
 **Files:**
 
-- Create: `.gitattributes`, `.gitignore`, `.editorconfig`, `package.json`, `pnpm-workspace.yaml`,
+- Create: `.gitattributes`, `.gitignore`, `package.json`, `pnpm-workspace.yaml`,
   `tsconfig.base.json`, `pnpm-lock.yaml` (generated)
 
 **Interfaces:**
@@ -64,14 +64,11 @@ issue and plan (MY-815 to MY-825).
   git switch -c my-814-workspaces
   ```
 
-- [ ] **Step 2: Create `.gitignore` and `.editorconfig`**
+- [ ] **Step 2: Create `.gitignore`**
 
-  `.gitignore`: `node_modules/`, `dist/`, `.next/`, `.turbo/`, `storybook-static/`, `coverage/`,
+  `.gitignore`: `node_modules/`, `dist/`, `.next/`, `.turbo/`, `coverage/`,
   `*.tsbuildinfo`, `next-env.d.ts`, `.env*` with `!.env.example`, `.DS_Store`,
   `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
-
-  `.editorconfig`: root, all files UTF-8, LF, two spaces, final newline, no trailing spaces; trailing
-  spaces stay in `*.md`.
 
 - [ ] **Step 3: Create `package.json` and `pnpm-workspace.yaml`**
 
@@ -178,7 +175,7 @@ issue and plan (MY-815 to MY-825).
   Run: `git grep --no-index --exclude-standard -n probe- -- ":!ai"`. Expected: no output.
 
   ```bash
-  git add .gitignore .editorconfig package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json
+  git add .gitignore package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.base.json
   git commit -m "build: set up pnpm workspaces and the base TypeScript config"
   ```
 

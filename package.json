@@ -1,0 +1,18 @@
+{
+  "name": "swoosh",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Swoosh Store: an online sneaker shop with a storefront, an admin panel and an API",
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.15.0",
+      "onFail": "error"
+    }
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}
