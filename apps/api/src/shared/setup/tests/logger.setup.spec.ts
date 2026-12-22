@@ -1,15 +1,8 @@
 import { EventEmitter, once } from 'node:events'
 import { setImmediate } from 'node:timers/promises'
-import {
-  Body,
-  Controller,
-  Get,
-  Logger,
-  Module,
-  Post,
-  type INestApplication,
-} from '@nestjs/common'
+import { Body, Controller, Get, Logger, Module, Post } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import {
   afterAll,
   beforeAll,
@@ -91,7 +84,7 @@ class ProbeController {
 class ProbeModule {}
 
 describe('setupLogger', () => {
-  let app: INestApplication
+  let app: NestExpressApplication
   let url: string
   const written = new EventEmitter()
   let output = ''
@@ -132,10 +125,16 @@ describe('setupLogger', () => {
     jest.spyOn(process.stdout, 'write').mockImplementation(capture)
     jest.spyOn(process.stderr, 'write').mockImplementation(capture)
 
-    app = await NestFactory.create(ProbeModule, { bufferLogs: true })
+    app = await NestFactory.create<NestExpressApplication>(ProbeModule, {
+      bufferLogs: true,
+    })
 
     setupLogger(app, { level: 'log', isDevelopment: false })
-    setupApp(app, { allowedOrigins: [ORIGIN], isProduction: false })
+    setupApp(app, {
+      allowedOrigins: [ORIGIN],
+      isProduction: false,
+      trustedProxies: 0,
+    })
 
     await app.listen(0, '127.0.0.1')
 

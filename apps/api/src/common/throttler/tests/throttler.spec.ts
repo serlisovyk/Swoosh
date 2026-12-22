@@ -23,8 +23,11 @@ describe('rate limits of the GraphQL API', () => {
   let probe: ProbeApp
   let log: jest.Spied<Logger['error']>
 
-  async function ask(query: string): Promise<unknown> {
-    const { text } = await probe.send({ query })
+  async function ask(query: string, headers: object = {}): Promise<unknown> {
+    const { text } = await probe.send(
+      { query },
+      { headers: { 'content-type': 'application/json', ...headers } },
+    )
 
     return JSON.parse(text)
   }
@@ -85,6 +88,35 @@ describe('rate limits of the GraphQL API', () => {
     const body = await ask('{ node { name } }')
 
     expect(body).toEqual({ data: { node: { name: 'node' } } })
+  })
+
+  test('does not take an address from a header of the client', async () => {
+    await ask(GUESS, { 'x-forwarded-for': '203.0.113.1' })
+    await ask(GUESS, { 'x-forwarded-for': '203.0.113.2' })
+
+    const body = await ask(GUESS, { 'x-forwarded-for': '203.0.113.3' })
+
+    expect(body).toMatchObject({ data: { guess: null } })
+  })
+
+  test('counts the address the trusted proxy saw', async () => {
+    await probe.app.close()
+
+    probe = await createProbeApp(false, 1)
+
+    await ask(`mutation { ${repeat('guess', 2)} }`, {
+      'x-forwarded-for': '203.0.113.1',
+    })
+
+    const sameClient = await ask(GUESS, {
+      'x-forwarded-for': '198.51.100.7, 203.0.113.1',
+    })
+    const otherClient = await ask(GUESS, {
+      'x-forwarded-for': '203.0.113.2',
+    })
+
+    expect(sameClient).toMatchObject({ data: { guess: null } })
+    expect(otherClient).toEqual({ data: { guess: 'guess' } })
   })
 
   test('lets the address through after the wait', async () => {

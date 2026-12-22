@@ -10,6 +10,7 @@ import {
   NODE_ENV,
   NODE_ENV_MESSAGE,
   PORT_MESSAGE,
+  TRUST_PROXY_MESSAGE,
   URL_MESSAGE,
 } from './config.constants'
 import type { LogThreshold, NodeEnv } from './config.types'
@@ -38,4 +39,8 @@ export class EnvSchema {
 
   @IsIn(LOG_LEVELS, { message: LOG_LEVEL_MESSAGE })
   LOG_LEVEL!: LogThreshold
+
+  @Transform(({ value }) => toWholeNumber(value))
+  @IsInt({ message: TRUST_PROXY_MESSAGE })
+  TRUST_PROXY: number = 0
 }

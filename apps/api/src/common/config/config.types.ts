@@ -11,6 +11,7 @@ export interface AppConfig {
   adminUrl: string
   isDevelopment: boolean
   logLevel: LogThreshold
+  trustedProxies: number
 }
 
 export interface DatabaseConfig {

@@ -20,6 +20,7 @@ describe('validateEnv', () => {
         adminUrl: 'http://localhost:5200',
         isDevelopment: true,
         logLevel: 'log',
+        trustedProxies: 0,
       },
       database: { url: VALID_ENV.DATABASE_URL },
     })
@@ -93,6 +94,21 @@ describe('validateEnv', () => {
       'DATABASE_URL: ',
     )
   })
+
+  test('counts the proxies before the API', () => {
+    const env = validateEnv({ ...VALID_ENV, TRUST_PROXY: '2' })
+
+    expect(env.app.trustedProxies).toBe(2)
+  })
+
+  test.each(['', 'true', '-1', '1.5', 'loopback'])(
+    'rejects the number of proxies "%s"',
+    (value) => {
+      expect(() => validateEnv({ ...VALID_ENV, TRUST_PROXY: value })).toThrow(
+        'TRUST_PROXY: ',
+      )
+    },
+  )
 
   test('accepts the short protocol of a database address', () => {
     const url = 'postgres://swoosh:swoosh@db/swoosh'

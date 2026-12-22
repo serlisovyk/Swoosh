@@ -9,4 +9,5 @@ Object.assign(process.env, {
   ADMIN_URL: 'http://localhost:5200',
   DATABASE_URL: 'postgresql://swoosh:swoosh@127.0.0.1:5434/swoosh',
   LOG_LEVEL: 'silent',
+  TRUST_PROXY: '0',
 })

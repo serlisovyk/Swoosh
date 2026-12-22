@@ -1,7 +1,8 @@
 import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo'
-import { Module, type INestApplication } from '@nestjs/common'
+import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { GraphQLModule } from '@nestjs/graphql'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { ErrorsModule } from '@/common/errors'
 import { getGraphqlConfig } from '@/common/graphql'
 import { ThrottlerModule } from '@/common/throttler'
@@ -10,7 +11,10 @@ import { setupApp } from '@/shared/setup'
 import { ProbeResolver } from './probe.resolver'
 import type { ProbeApp } from './probe-app.types'
 
-export async function createProbeApp(isProduction = false): Promise<ProbeApp> {
+export async function createProbeApp(
+  isProduction = false,
+  trustedProxies = 0,
+): Promise<ProbeApp> {
   @Module({
     imports: [
       ErrorsModule,
@@ -25,11 +29,11 @@ export async function createProbeApp(isProduction = false): Promise<ProbeApp> {
   })
   class ProbeModule {}
 
-  const app: INestApplication = await NestFactory.create(ProbeModule, {
+  const app = await NestFactory.create<NestExpressApplication>(ProbeModule, {
     logger: false,
   })
 
-  setupApp(app, { allowedOrigins: [], isProduction })
+  setupApp(app, { allowedOrigins: [], isProduction, trustedProxies })
 
   await app.listen(0, '127.0.0.1')
 

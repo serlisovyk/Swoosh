@@ -1,5 +1,6 @@
-import { Module, type INestApplication } from '@nestjs/common'
+import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
 import { afterEach, describe, expect, test } from '@jest/globals'
 import { setupApp } from '../app.setup'
 
@@ -11,17 +12,20 @@ const ALLOW_ORIGIN = 'access-control-allow-origin'
 class EmptyModule {}
 
 describe('setupApp', () => {
-  let app: INestApplication
+  let app: NestExpressApplication
 
   async function request(
     init: RequestInit = {},
     isProduction = false,
   ): Promise<Headers> {
-    app = await NestFactory.create(EmptyModule, { logger: false })
+    app = await NestFactory.create<NestExpressApplication>(EmptyModule, {
+      logger: false,
+    })
 
     setupApp(app, {
       allowedOrigins: [WEB_ORIGIN, ADMIN_ORIGIN],
       isProduction,
+      trustedProxies: 0,
     })
 
     await app.listen(0, '127.0.0.1')

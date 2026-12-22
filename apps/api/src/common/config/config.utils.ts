@@ -27,6 +27,7 @@ export function toAppConfig(env: EnvSchema): AppConfig {
     adminUrl: env.ADMIN_URL,
     isDevelopment: env.NODE_ENV === NODE_ENV.DEVELOPMENT,
     logLevel: env.LOG_LEVEL,
+    trustedProxies: env.TRUST_PROXY,
   }
 }
 
