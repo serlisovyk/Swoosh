@@ -80,9 +80,18 @@ describe('setupApp', () => {
     expect(headers.get('strict-transport-security')).toBeNull()
   })
 
-  test('requires HTTPS in production', async () => {
+  test('lets the sandbox load its scripts in development', async () => {
+    const headers = await request()
+
+    expect(headers.get('content-security-policy')).toBeNull()
+  })
+
+  test('requires HTTPS and limits the scripts in production', async () => {
     const headers = await request({}, true)
 
     expect(headers.get('strict-transport-security')).toContain('max-age=')
+    expect(headers.get('content-security-policy')).toContain(
+      "script-src 'self'",
+    )
   })
 })

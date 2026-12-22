@@ -7,7 +7,12 @@ export function setupApp(
   app: INestApplication,
   { allowedOrigins, isProduction }: SetupOptions,
 ): void {
-  app.use(helmet({ strictTransportSecurity: isProduction }))
+  app.use(
+    helmet({
+      contentSecurityPolicy: isProduction,
+      strictTransportSecurity: isProduction,
+    }),
+  )
 
   app.enableCors({
     origin: allowedOrigins,
