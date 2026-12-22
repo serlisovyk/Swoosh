@@ -8,6 +8,7 @@ import {
   Resolver,
 } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
+import { Captcha } from '@/common/captcha'
 import { ProbeInput } from './probe.input'
 import { PROBE_LIMIT, PROBE_SECRET } from './probe.constants'
 import { ProbeNode } from './probe.types'
@@ -38,6 +39,12 @@ export class ProbeResolver {
   @Mutation(() => String, { nullable: true })
   guess(): string {
     return 'guess'
+  }
+
+  @Captcha()
+  @Mutation(() => String, { nullable: true })
+  subscribe(): string {
+    return 'subscribed'
   }
 
   @Mutation(() => String)

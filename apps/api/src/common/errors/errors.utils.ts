@@ -2,6 +2,7 @@ import { HttpException, Logger } from '@nestjs/common'
 import { unwrapResolverError } from '@apollo/server/errors'
 import type { GraphQLFormattedError } from 'graphql'
 import { ERROR_CODE, type ErrorExtensions } from '@swoosh/shared'
+import { CaptchaException } from '@/common/captcha'
 import { RateLimitException } from '@/common/throttler'
 import { ValidationException } from '@/common/validation'
 import { MIN_SERVER_ERROR_STATUS } from '@/shared/constants'
@@ -17,6 +18,10 @@ const logger = new Logger('GraphqlErrors')
 function toExceptionExtensions(exception: HttpException): ErrorExtensions {
   if (exception instanceof ValidationException) {
     return { code: ERROR_CODE.VALIDATION_FAILED, fields: exception.fields }
+  }
+
+  if (exception instanceof CaptchaException) {
+    return { code: ERROR_CODE.CAPTCHA_FAILED }
   }
 
   if (exception instanceof RateLimitException) {

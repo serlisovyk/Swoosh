@@ -4,7 +4,12 @@ import { plainToInstance } from 'class-transformer'
 import { validateSync } from 'class-validator'
 import { EnvSchema } from './config.schema'
 import { NODE_ENV } from './config.constants'
-import type { AppConfig, AppEnv, DatabaseConfig } from './config.types'
+import type {
+  AppConfig,
+  AppEnv,
+  CaptchaConfig,
+  DatabaseConfig,
+} from './config.types'
 
 export function getConfigService(
   context: INestApplicationContext,
@@ -35,6 +40,10 @@ export function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
   return { url: env.DATABASE_URL }
 }
 
+export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
+  return { secretKey: env.TURNSTILE_SECRET_KEY }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -49,5 +58,9 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     throw new Error(`Invalid environment configuration:\n${issues.join('\n')}`)
   }
 
-  return { app: toAppConfig(env), database: toDatabaseConfig(env) }
+  return {
+    app: toAppConfig(env),
+    database: toDatabaseConfig(env),
+    captcha: toCaptchaConfig(env),
+  }
 }

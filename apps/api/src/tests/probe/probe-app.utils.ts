@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { GraphQLModule } from '@nestjs/graphql'
 import type { NestExpressApplication } from '@nestjs/platform-express'
+import { ConfigModule } from '@/common/config'
 import { ErrorsModule } from '@/common/errors'
 import { getGraphqlConfig } from '@/common/graphql'
 import { ThrottlerModule } from '@/common/throttler'
@@ -17,6 +18,7 @@ export async function createProbeApp(
 ): Promise<ProbeApp> {
   @Module({
     imports: [
+      ConfigModule,
       ErrorsModule,
       ValidationModule,
       ThrottlerModule,

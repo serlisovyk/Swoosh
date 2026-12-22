@@ -18,7 +18,12 @@ export interface DatabaseConfig {
   url: string
 }
 
+export interface CaptchaConfig {
+  secretKey: string
+}
+
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
+  captcha: CaptchaConfig
 }

@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer'
-import { IsIn, IsInt, IsString, Max, Min } from 'class-validator'
+import { IsIn, IsInt, IsNotEmpty, IsString, Max, Min } from 'class-validator'
 import { toDatabaseUrl, toOrigin, toWholeNumber } from './env.utils'
 import {
   DATABASE_URL_MESSAGE,
@@ -10,6 +10,7 @@ import {
   NODE_ENV,
   NODE_ENV_MESSAGE,
   PORT_MESSAGE,
+  SECRET_KEY_MESSAGE,
   TRUST_PROXY_MESSAGE,
   URL_MESSAGE,
 } from './config.constants'
@@ -43,4 +44,7 @@ export class EnvSchema {
   @Transform(({ value }) => toWholeNumber(value))
   @IsInt({ message: TRUST_PROXY_MESSAGE })
   TRUST_PROXY: number = 0
+
+  @IsNotEmpty({ message: SECRET_KEY_MESSAGE })
+  TURNSTILE_SECRET_KEY!: string
 }

@@ -8,6 +8,7 @@ const VALID_ENV = {
   ADMIN_URL: 'http://localhost:5200',
   DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
   LOG_LEVEL: 'log',
+  TURNSTILE_SECRET_KEY: 'a-secret',
 }
 
 describe('validateEnv', () => {
@@ -23,6 +24,7 @@ describe('validateEnv', () => {
         trustedProxies: 0,
       },
       database: { url: VALID_ENV.DATABASE_URL },
+      captcha: { secretKey: 'a-secret' },
     })
   })
 
@@ -109,6 +111,12 @@ describe('validateEnv', () => {
       )
     },
   )
+
+  test('rejects an empty secret key of the captcha', () => {
+    const env = { ...VALID_ENV, TURNSTILE_SECRET_KEY: '' }
+
+    expect(() => validateEnv(env)).toThrow('TURNSTILE_SECRET_KEY: ')
+  })
 
   test('accepts the short protocol of a database address', () => {
     const url = 'postgres://swoosh:swoosh@db/swoosh'

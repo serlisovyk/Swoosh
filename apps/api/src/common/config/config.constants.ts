@@ -28,6 +28,8 @@ export const PORT_MESSAGE = `must be a whole number from ${MIN_PORT} to ${MAX_PO
 
 export const TRUST_PROXY_MESSAGE = 'must be a whole number of proxies'
 
+export const SECRET_KEY_MESSAGE = 'must not be empty'
+
 export const URL_MESSAGE = 'must be an http or https address'
 
 export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'

@@ -10,4 +10,5 @@ Object.assign(process.env, {
   DATABASE_URL: 'postgresql://swoosh:swoosh@127.0.0.1:5434/swoosh',
   LOG_LEVEL: 'silent',
   TRUST_PROXY: '0',
+  TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
 })
