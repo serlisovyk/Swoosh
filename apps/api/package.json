@@ -9,6 +9,10 @@
     "dev": "nest start --watch --env-file .env",
     "start": "node --env-file-if-exists=.env dist/main.js",
     "typecheck": "tsc",
+    "db:up": "docker compose -f ../../docker-compose.yml up -d --wait",
+    "db:down": "docker compose -f ../../docker-compose.yml down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.js migrate",
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js"
   },
   "dependencies": {
