@@ -1,5 +1,7 @@
 # Swoosh Store
 
+[![CI](https://github.com/serlisovyk/Swoosh/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/serlisovyk/Swoosh/actions/workflows/ci.yml)
+
 An online sneaker shop: a storefront, an admin panel and an API in one repository.
 
 > The project is being rebuilt from scratch.

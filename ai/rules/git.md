@@ -43,5 +43,6 @@ Only a task branch is rewritten, never `main`.
 
 - Merges are local: rebase, then fast-forward (`ai/skills/merge.md`). History stays linear; no pull
   requests.
-- `main` is never force-pushed. While there is no remote, nothing is pushed at all.
+- `main` is never force-pushed. It is pushed to GitHub only when the author agreed to it; CI then
+  checks it, and a red run is fixed first.
 - A red `main` is fixed before anything else is merged.
