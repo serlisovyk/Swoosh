@@ -22,6 +22,8 @@ PORT=4100
 WEB_URL=http://localhost:3100
 
 ADMIN_URL=http://localhost:5200
+
+DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
 ```
 
 Every variable is required. With a missing or wrong one the app does not start and lists each by
@@ -29,6 +31,22 @@ name, without its value.
 
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.
+
+## Database
+
+PostgreSQL 18 runs in Docker from `docker-compose.yml` in the root, on port 5433 of this computer.
+Its data stays in a volume between runs. With `.env` in place, run here:
+
+```bash
+pnpm db:up        # starts the database and waits until it is ready
+pnpm db:migrate   # applies the migrations that are not applied yet
+```
+
+`pnpm db:down` stops it and keeps the data. The app starts without the database: only its queries
+fail. The tests need no database.
+
+After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
+read it and commit it. It fails while there is no table yet. For SQL written by hand add `--custom`.
 
 ## Commands
 

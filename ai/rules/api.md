@@ -41,7 +41,8 @@ A request goes one way: resolver or controller, service, repository.
 
 - Environment variables are checked at start; the app does not start without a required one, and the
   message names it without its value.
-- Code reads them through the config service, never through `process.env`.
+- Code reads them through the config service, never through `process.env`; `drizzle.config.ts`,
+  which runs outside the app, is the exception.
 - A new variable goes to the class in `config.schema.ts`, to `AppEnv`, `.env.example`,
   `jest.setup.ts` and the README. Node loads `.env`, the config module only checks what is there.
 - `.env.example` describes each value in words, with an example, and separates the variables by an
@@ -53,6 +54,9 @@ A request goes one way: resolver or controller, service, repository.
 ## Database
 
 - The schema changes only through a migration in git. A merged migration is never edited.
+- A table lies in `<name>.tables.ts` of its module. `pnpm db:generate` writes the migration; the
+  placeholder comment of a `--custom` one is removed.
+- Drizzle queries are written only in repositories, through `DatabaseService`.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index.
 - Writes that belong together share one transaction.

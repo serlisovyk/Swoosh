@@ -1,6 +1,6 @@
 # PostgreSQL with Drizzle
 
-Date: 2026-12-22 · Status: accepted, not built (MY-827)
+Date: 2026-12-22 · Status: accepted
 
 ## Context
 
@@ -27,4 +27,7 @@ Rejected:
 - Drizzle has no official Nest module, so the connection is our own code.
 - The API looks close to SQL and takes time to get used to; repositories keep that in one place.
 - A query without `await` does not run and gives no error, so the linter has to catch it.
-- The version, 1.0 release candidate or the stable one, is chosen in the plan of MY-827.
+- The version is the 1.0 release candidate `1.0.0-rc.6`, pinned exactly: it has the new relations
+  API, so queries are not rewritten later, and its errors leave the parameters out. Stable 0.45 was
+  rejected. A candidate can break, so an upgrade is a task of its own.
+- The driver is `pg`, not postgres.js: pg-boss, the likely queue, depends on it.

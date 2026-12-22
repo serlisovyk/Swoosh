@@ -30,7 +30,7 @@ still planned.
 | Tests             | Jest, compiled by SWC                                | in place    |
 | Task runner       | Turborepo                                            | in place    |
 | CI                | GitHub Actions                                       | in place    |
-| Database          | PostgreSQL and Drizzle                               | milestone 2 |
+| Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place    |
 | API style         | GraphQL, schema generated from Nest classes          | milestone 2 |
 | Validation        | class-validator and class-transformer                | in place    |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place    |
