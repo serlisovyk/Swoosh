@@ -1,8 +1,8 @@
 import { ConsoleLogger, type LogLevel } from '@nestjs/common'
-import { requestIdStorage } from './logger.storage.js'
-import { toLoggedError, toLogLevels } from './logger.utils.js'
-import { REDACTED_KEYS } from './logger.constants.js'
-import type { LoggerOptions } from './logger.types.js'
+import { requestIdStorage } from './logger.storage'
+import { toLoggedError, toLogLevels } from './logger.utils'
+import { REDACTED_KEYS } from './logger.constants'
+import type { LoggerOptions } from './logger.types'
 
 export class AppLogger extends ConsoleLogger {
   constructor({ level, isDevelopment }: LoggerOptions) {

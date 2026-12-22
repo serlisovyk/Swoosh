@@ -9,6 +9,7 @@ allowBuilds:
 
 catalog:
   '@jest/globals': ^30.5.2
+  '@swc/cli': ^0.8.2
   '@swc/core': ^1.16.32
   '@swc/jest': ^0.2.39
   '@testing-library/dom': ^10.4.2

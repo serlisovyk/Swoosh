@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { PHONE_PATTERN } from './field-limits.constants.js'
+import { PHONE_PATTERN } from './field-limits.constants'
 
 describe('PHONE_PATTERN', () => {
   test.each([

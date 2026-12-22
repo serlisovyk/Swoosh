@@ -2,9 +2,9 @@ import type { INestApplicationContext } from '@nestjs/common'
 import { ConfigService, type Path, type PathValue } from '@nestjs/config'
 import { plainToInstance } from 'class-transformer'
 import { validateSync } from 'class-validator'
-import { NODE_ENV } from './config.constants.js'
-import type { AppConfig, AppEnv, DatabaseConfig } from './config.types.js'
-import { EnvSchema } from './config.schema.js'
+import { NODE_ENV } from './config.constants'
+import type { AppConfig, AppEnv, DatabaseConfig } from './config.types'
+import { EnvSchema } from './config.schema'
 
 export function getConfigService(
   context: INestApplicationContext,

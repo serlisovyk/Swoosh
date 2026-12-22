@@ -2,12 +2,12 @@ import { Injectable, Logger, type OnApplicationShutdown } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { Pool } from 'pg'
-import { getEnv, type AppEnv } from '../config/index.js'
+import { getEnv, type AppEnv } from '@/common/config'
 import {
   DATABASE_CONNECTION_TIMEOUT_MS,
   DATABASE_QUERY_TIMEOUT_MS,
-} from './database.constants.js'
-import type { Database } from './database.types.js'
+} from './database.constants'
+import type { Database } from './database.types'
 
 @Injectable()
 export class DatabaseService implements OnApplicationShutdown {

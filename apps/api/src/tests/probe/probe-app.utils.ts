@@ -2,12 +2,12 @@ import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo'
 import { Module, type INestApplication } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { GraphQLModule } from '@nestjs/graphql'
-import { ErrorsModule } from '../../common/errors/index.js'
-import { getGraphqlConfig } from '../../common/graphql/index.js'
-import { ValidationModule } from '../../common/validation/index.js'
-import { setupApp } from '../../shared/setup/index.js'
-import { ProbeResolver } from './probe.resolver.js'
-import type { ProbeApp } from './probe-app.types.js'
+import { ErrorsModule } from '@/common/errors'
+import { getGraphqlConfig } from '@/common/graphql'
+import { ValidationModule } from '@/common/validation'
+import { setupApp } from '@/shared/setup'
+import { ProbeResolver } from './probe.resolver'
+import type { ProbeApp } from './probe-app.types'
 
 export async function createProbeApp(isProduction = false): Promise<ProbeApp> {
   @Module({

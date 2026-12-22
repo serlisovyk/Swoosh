@@ -1,6 +1,6 @@
 import type { ApolloDriverConfig } from '@nestjs/apollo'
-import { formatError } from '../errors/index.js'
-import { MAX_TOKENS } from './graphql.constants.js'
+import { formatError } from '@/common/errors'
+import { MAX_TOKENS } from './graphql.constants'
 
 export function getGraphqlConfig(isProduction: boolean): ApolloDriverConfig {
   return {

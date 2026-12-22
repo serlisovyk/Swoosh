@@ -1,0 +1,14 @@
+{
+  "$schema": "https://swc.rs/schema.json",
+  "module": {
+    "type": "es6",
+    "resolveFully": true
+  },
+  "jsc": {
+    "target": "es2024",
+    "baseUrl": "./",
+    "parser": {
+      "syntax": "typescript"
+    }
+  }
+}

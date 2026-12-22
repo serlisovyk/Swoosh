@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common'
 import helmet from 'helmet'
-import { REQUEST_ID_HEADER } from '../constants/index.js'
-import type { SetupOptions } from '../types/index.js'
+import { REQUEST_ID_HEADER } from '@/shared/constants'
+import type { SetupOptions } from '@/shared/types'
 
 export function setupApp(
   app: INestApplication,

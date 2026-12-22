@@ -1,4 +1,4 @@
-import type { LOG_LEVELS, NODE_ENV } from './config.constants.js'
+import type { LOG_LEVELS, NODE_ENV } from './config.constants'
 
 export type NodeEnv = (typeof NODE_ENV)[keyof typeof NODE_ENV]
 

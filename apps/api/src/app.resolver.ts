@@ -1,6 +1,6 @@
 import { Query, Resolver } from '@nestjs/graphql'
 import { SHOP_NAME } from '@swoosh/shared'
-import { ShopInfo } from './app.types.js'
+import { ShopInfo } from './app.types'
 
 @Resolver()
 export class AppResolver {

@@ -1,6 +1,6 @@
 import type { INestApplication } from '@nestjs/common'
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals'
-import { createApp } from '../app.factory.js'
+import { createApp } from '../app.factory'
 
 const JSON_HEADERS = { 'content-type': 'application/json' }
 

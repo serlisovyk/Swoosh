@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { validateEnv } from '../config.utils.js'
+import { validateEnv } from '../config.utils'
 
 const VALID_ENV = {
   NODE_ENV: 'development',

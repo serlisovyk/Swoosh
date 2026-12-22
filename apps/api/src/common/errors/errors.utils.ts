@@ -2,14 +2,14 @@ import { HttpException, Logger } from '@nestjs/common'
 import { unwrapResolverError } from '@apollo/server/errors'
 import type { GraphQLFormattedError } from 'graphql'
 import { ERROR_CODE, type ErrorExtensions } from '@swoosh/shared'
-import { ValidationException } from '../validation/index.js'
+import { ValidationException } from '@/common/validation'
 import {
   INTERNAL_MESSAGE,
   MIN_SERVER_ERROR_STATUS,
   REQUEST_ERROR_CODES,
   STATUS_TO_ERROR_CODE,
   SUGGESTION_PATTERN,
-} from './errors.constants.js'
+} from './errors.constants'
 
 const logger = new Logger('GraphqlErrors')
 

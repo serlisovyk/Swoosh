@@ -1,9 +1,5 @@
 import type { INestApplication } from '@nestjs/common'
-import {
-  AppLogger,
-  logRequest,
-  type LoggerOptions,
-} from '../../common/logger/index.js'
+import { AppLogger, logRequest, type LoggerOptions } from '@/common/logger'
 
 export function setupLogger(
   app: INestApplication,

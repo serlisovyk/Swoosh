@@ -1,2 +1,2 @@
-export { setupApp } from './app.setup.js'
-export { setupLogger } from './logger.setup.js'
+export { setupApp } from './app.setup'
+export { setupLogger } from './logger.setup'

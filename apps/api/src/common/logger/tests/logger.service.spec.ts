@@ -6,7 +6,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { AppLogger } from '../logger.service.js'
+import { AppLogger } from '../logger.service'
 
 describe('AppLogger', () => {
   let output: string

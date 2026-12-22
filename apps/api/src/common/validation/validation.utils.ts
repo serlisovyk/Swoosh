@@ -1,7 +1,7 @@
 import { ValidationPipe, type ValidationError } from '@nestjs/common'
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
-import { ValidationException } from './validation.exception.js'
-import { FIELD_ERROR_BY_CONSTRAINT } from './validation.constants.js'
+import { ValidationException } from './validation.exception'
+import { FIELD_ERROR_BY_CONSTRAINT } from './validation.constants'
 
 export function toFieldErrors(
   errors: ValidationError[],

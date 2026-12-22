@@ -1,10 +1,10 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { Logger } from '@nestjs/common'
-import { REQUEST_ID_HEADER } from '../../shared/constants/index.js'
-import { requestIdStorage } from './logger.storage.js'
-import { toLoggedPath, toRequestId, toRequestLevel } from './logger.utils.js'
-import { REQUEST_CONTEXT } from './logger.constants.js'
-import type { RequestEntry } from './logger.types.js'
+import { REQUEST_ID_HEADER } from '@/shared/constants'
+import { requestIdStorage } from './logger.storage'
+import { toLoggedPath, toRequestId, toRequestLevel } from './logger.utils'
+import { REQUEST_CONTEXT } from './logger.constants'
+import type { RequestEntry } from './logger.types'
 
 const logger = new Logger(REQUEST_CONTEXT)
 

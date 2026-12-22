@@ -2,8 +2,8 @@ import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo'
 import { Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { GraphQLModule as NestGraphQLModule } from '@nestjs/graphql'
-import { getEnv, type AppEnv } from '../config/index.js'
-import { getGraphqlConfig } from './graphql.config.js'
+import { getEnv, type AppEnv } from '@/common/config'
+import { getGraphqlConfig } from './graphql.config'
 
 @Module({
   imports: [

@@ -1,1 +1,1 @@
-export * from './error-codes.constants.js'
+export * from './error-codes.constants'

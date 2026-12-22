@@ -1,3 +1,3 @@
-export { ConfigModule } from './config.module.js'
-export { getConfigService, getEnv } from './config.utils.js'
-export type { AppEnv, LogThreshold } from './config.types.js'
+export { ConfigModule } from './config.module'
+export { getConfigService, getEnv } from './config.utils'
+export type { AppEnv, LogThreshold } from './config.types'

@@ -1,7 +1,4 @@
-import type {
-  ERROR_CODE,
-  FIELD_ERROR_CODE,
-} from '../constants/error-codes/index.js'
+import type { ERROR_CODE, FIELD_ERROR_CODE } from '../constants/error-codes'
 
 export type ErrorCode = (typeof ERROR_CODE)[keyof typeof ERROR_CODE]
 

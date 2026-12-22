@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
-import { createProbeApp } from '../../../tests/probe/probe-app.utils.js'
-import type { ProbeApp } from '../../../tests/probe/probe-app.types.js'
+import type { ProbeApp } from '@/tests/probe/probe-app.types'
+import { createProbeApp } from '@/tests/probe/probe-app.utils'
 
 describe('getGraphqlConfig', () => {
   let probe: ProbeApp

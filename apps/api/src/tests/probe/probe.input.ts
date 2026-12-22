@@ -8,8 +8,8 @@ import {
   MinLength,
   ValidateNested,
 } from 'class-validator'
-import { PROBE_SIZE } from './probe.constants.js'
-import type { ProbeSize } from './probe.types.js'
+import { PROBE_SIZE } from './probe.constants'
+import type { ProbeSize } from './probe.types'
 
 registerEnumType(PROBE_SIZE, { name: 'ProbeSize' })
 

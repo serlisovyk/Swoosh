@@ -1,7 +1,7 @@
 import { Module, type INestApplication } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { afterEach, describe, expect, test } from '@jest/globals'
-import { setupApp } from '../app.setup.js'
+import { setupApp } from '../app.setup'
 
 const WEB_ORIGIN = 'http://localhost:3100'
 const ADMIN_ORIGIN = 'http://localhost:5200'

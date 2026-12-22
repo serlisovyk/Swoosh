@@ -2,9 +2,9 @@ import { Module, type INestApplicationContext } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals'
 import { sql } from 'drizzle-orm'
-import { DatabaseModule } from '../database.module.js'
-import { DatabaseService } from '../database.service.js'
-import { ConfigModule } from '../../config/index.js'
+import { ConfigModule } from '@/common/config'
+import { DatabaseModule } from '../database.module'
+import { DatabaseService } from '../database.service'
 
 @Module({ imports: [ConfigModule, DatabaseModule] })
 class DatabaseTestModule {}

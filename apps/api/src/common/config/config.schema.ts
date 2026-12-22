@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer'
 import { IsIn, IsInt, IsString, Max, Min } from 'class-validator'
-import { toDatabaseUrl, toOrigin, toPort } from './env.utils.js'
+import { toDatabaseUrl, toOrigin, toPort } from './env.utils'
 import {
   DATABASE_URL_MESSAGE,
   LOG_LEVELS,
@@ -11,8 +11,8 @@ import {
   NODE_ENV_MESSAGE,
   PORT_MESSAGE,
   URL_MESSAGE,
-} from './config.constants.js'
-import type { LogThreshold, NodeEnv } from './config.types.js'
+} from './config.constants'
+import type { LogThreshold, NodeEnv } from './config.types'
 
 export class EnvSchema {
   @IsIn(Object.values(NODE_ENV), { message: NODE_ENV_MESSAGE })

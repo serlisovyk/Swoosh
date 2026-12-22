@@ -1,5 +1,5 @@
-import { createApp } from './app.factory.js'
-import { getConfigService, getEnv } from './common/config/index.js'
+import { getConfigService, getEnv } from '@/common/config'
+import { createApp } from './app.factory'
 
 async function bootstrap(): Promise<void> {
   const app = await createApp()

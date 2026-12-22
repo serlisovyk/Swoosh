@@ -1,1 +1,1 @@
-export type { SetupOptions } from './setup.types.js'
+export type { SetupOptions } from './setup.types'

@@ -7,9 +7,9 @@ import {
   ResolveField,
   Resolver,
 } from '@nestjs/graphql'
-import { ProbeInput } from './probe.input.js'
-import { PROBE_SECRET } from './probe.constants.js'
-import { ProbeNode } from './probe.types.js'
+import { ProbeInput } from './probe.input'
+import { PROBE_SECRET } from './probe.constants'
+import { ProbeNode } from './probe.types'
 
 @Resolver(() => ProbeNode)
 export class ProbeResolver {

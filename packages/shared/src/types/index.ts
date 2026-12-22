@@ -3,4 +3,4 @@ export type {
   ErrorExtensions,
   FieldErrorCode,
   FieldErrors,
-} from './error.types.js'
+} from './error.types'

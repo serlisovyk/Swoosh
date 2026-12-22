@@ -1,2 +1,2 @@
-export { GraphqlModule } from './graphql.module.js'
-export { getGraphqlConfig } from './graphql.config.js'
+export { GraphqlModule } from './graphql.module'
+export { getGraphqlConfig } from './graphql.config'

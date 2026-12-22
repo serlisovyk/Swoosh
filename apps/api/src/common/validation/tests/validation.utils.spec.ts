@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toFieldErrors } from '../validation.utils.js'
+import { toFieldErrors } from '../validation.utils'
 
 describe('toFieldErrors', () => {
   test.each([

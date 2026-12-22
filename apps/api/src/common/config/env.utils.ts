@@ -2,7 +2,7 @@ import {
   DATABASE_PROTOCOLS,
   PORT_PATTERN,
   URL_PROTOCOLS,
-} from './config.constants.js'
+} from './config.constants'
 
 export function toPort(value: unknown): number {
   if (typeof value !== 'string' || !PORT_PATTERN.test(value)) return Number.NaN

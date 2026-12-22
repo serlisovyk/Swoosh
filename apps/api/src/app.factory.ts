@@ -1,8 +1,8 @@
 import type { INestApplication, NestApplicationOptions } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { AppModule } from './app.module.js'
-import { getConfigService, getEnv } from './common/config/index.js'
-import { setupApp, setupLogger } from './shared/setup/index.js'
+import { getConfigService, getEnv } from '@/common/config'
+import { setupApp, setupLogger } from '@/shared/setup'
+import { AppModule } from './app.module'
 
 export async function createApp(
   options: NestApplicationOptions = {},

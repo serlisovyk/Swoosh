@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common'
-import { AppResolver } from './app.resolver.js'
-import { AppController } from './app.controller.js'
-import { ConfigModule } from './common/config/index.js'
-import { DatabaseModule } from './common/database/index.js'
-import { ErrorsModule } from './common/errors/index.js'
-import { GraphqlModule } from './common/graphql/index.js'
-import { ValidationModule } from './common/validation/index.js'
+import { ConfigModule } from '@/common/config'
+import { DatabaseModule } from '@/common/database'
+import { ErrorsModule } from '@/common/errors'
+import { GraphqlModule } from '@/common/graphql'
+import { ValidationModule } from '@/common/validation'
+import { AppResolver } from './app.resolver'
+import { AppController } from './app.controller'
 
 @Module({
   imports: [

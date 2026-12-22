@@ -37,12 +37,12 @@ const BASE_GROUPS = [
 
 const apiParentGroups = API_ROLES.map((role) => ({
   groupName: `parent-${role}`,
-  elementNamePattern: [`../**/*.${role}.js`],
+  elementNamePattern: [`../**/*.${role}`],
 }))
 
 const apiSiblingGroups = API_ROLES.map((role) => ({
   groupName: `sibling-${role}`,
-  elementNamePattern: [`./**/*.${role}.js`],
+  elementNamePattern: [`./**/*.${role}`],
 }))
 
 const PACKAGE_GROUPS = ['builtin', 'framework', 'external', 'workspace']

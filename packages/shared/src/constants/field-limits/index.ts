@@ -1,1 +1,1 @@
-export * from './field-limits.constants.js'
+export * from './field-limits.constants'

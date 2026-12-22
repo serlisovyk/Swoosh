@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common'
 import { SHOP_NAME } from '@swoosh/shared'
-import type { ShopInfo } from './app.types.js'
+import type { ShopInfo } from './app.types'
 
 @Controller()
 export class AppController {

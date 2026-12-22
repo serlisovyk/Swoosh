@@ -1,4 +1,4 @@
-import type { LogThreshold } from '../config/index.js'
+import type { LogThreshold } from '@/common/config'
 
 export interface LoggerOptions {
   level: LogThreshold

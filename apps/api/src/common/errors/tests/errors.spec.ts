@@ -9,9 +9,9 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { createProbeApp } from '../../../tests/probe/probe-app.utils.js'
-import { PROBE_SECRET } from '../../../tests/probe/probe.constants.js'
-import type { ProbeApp } from '../../../tests/probe/probe-app.types.js'
+import type { ProbeApp } from '@/tests/probe/probe-app.types'
+import { createProbeApp } from '@/tests/probe/probe-app.utils'
+import { PROBE_SECRET } from '@/tests/probe/probe.constants'
 
 const RENAME = 'mutation ($input: ProbeInput!) { rename(input: $input) }'
 

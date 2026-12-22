@@ -18,8 +18,8 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { setupApp } from '../app.setup.js'
-import { setupLogger } from '../logger.setup.js'
+import { setupApp } from '../app.setup'
+import { setupLogger } from '../logger.setup'
 
 const ORIGIN = 'http://localhost:3100'
 const CLIENT_ID = '3f0c1a52-9b7e-4c1d-8a43-2f5b6c7d8e9f'
