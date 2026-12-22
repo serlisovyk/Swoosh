@@ -10,6 +10,7 @@ export default defineConfig({
     'no-console': ['error', { allow: ['warn', 'error'] }],
     'no-else-return': 'error',
     'no-nested-ternary': 'error',
+    'typescript/consistent-return': 'off',
     'no-var': 'error',
     'prefer-const': 'error',
     'import/no-cycle': 'error',

@@ -6,6 +6,7 @@ const VALID_ENV = {
   PORT: '4100',
   WEB_URL: 'http://localhost:3100',
   ADMIN_URL: 'http://localhost:5200',
+  DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
 }
 
 describe('validateEnv', () => {
@@ -17,6 +18,7 @@ describe('validateEnv', () => {
         webUrl: 'http://localhost:3100',
         adminUrl: 'http://localhost:5200',
       },
+      database: { url: VALID_ENV.DATABASE_URL },
     })
   })
 
@@ -62,6 +64,33 @@ describe('validateEnv', () => {
       )
     },
   )
+
+  test.each([
+    '',
+    'localhost:5433/swoosh',
+    'mysql://localhost/swoosh',
+    'http://localhost:5433',
+  ])('rejects the database address "%s"', (url) => {
+    expect(() => validateEnv({ ...VALID_ENV, DATABASE_URL: url })).toThrow(
+      'DATABASE_URL: ',
+    )
+  })
+
+  test('accepts the short protocol of a database address', () => {
+    const url = 'postgres://swoosh:swoosh@db/swoosh'
+    const env = validateEnv({ ...VALID_ENV, DATABASE_URL: url })
+
+    expect(env.database.url).toBe(url)
+  })
+
+  test('does not print the password of a wrong database address', () => {
+    const url = 'mysql://swoosh:top-secret@localhost/swoosh'
+    const env = { ...VALID_ENV, DATABASE_URL: url }
+
+    expect(() => validateEnv(env)).toThrow(
+      /^(?![\s\S]*top-secret)[\s\S]*DATABASE_URL: /,
+    )
+  })
 
   test('keeps only the origin of an address', () => {
     const env = validateEnv({ ...VALID_ENV, WEB_URL: 'https://Swoosh.shop/' })

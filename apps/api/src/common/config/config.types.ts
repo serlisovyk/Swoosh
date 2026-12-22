@@ -9,6 +9,11 @@ export interface AppConfig {
   adminUrl: string
 }
 
+export interface DatabaseConfig {
+  url: string
+}
+
 export interface AppEnv {
   app: AppConfig
+  database: DatabaseConfig
 }

@@ -1,7 +1,8 @@
 import { Transform } from 'class-transformer'
 import { IsIn, IsInt, IsString, Max, Min } from 'class-validator'
-import { toOrigin, toPort } from './env.utils.js'
+import { toDatabaseUrl, toOrigin, toPort } from './env.utils.js'
 import {
+  DATABASE_URL_MESSAGE,
   MAX_PORT,
   MIN_PORT,
   NODE_ENV,
@@ -28,4 +29,8 @@ export class EnvSchema {
   @Transform(({ value }) => toOrigin(value))
   @IsString({ message: URL_MESSAGE })
   ADMIN_URL!: string
+
+  @Transform(({ value }) => toDatabaseUrl(value))
+  @IsString({ message: DATABASE_URL_MESSAGE })
+  DATABASE_URL!: string
 }

@@ -44,6 +44,8 @@ which find the same and take longer; they remain the way back.
 - `no-unsafe-class-instance-assignment` is off: Nest describes its options as classes and takes
   plain objects. `react/hooks` and `react/exhaustive-effect-dependencies` are off: they repeat
   `rules-of-hooks` and `exhaustive-deps`.
+- `consistent-return` is off: a guard leaves with a bare `return` in a function that may give
+  nothing, and the compiler checks the type.
 - Every checked file must belong to a `tsconfig.json`. Outside one, Oxlint silently uses other
   compiler options and gives false reports.
 - There is no `no-restricted-syntax`, so a house rule of our own needs a plugin, and those are still

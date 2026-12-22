@@ -9,8 +9,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   not in advance.
 - Names are whole words: `context`, not `ctx`; no one-letter names. A function is a verb, a value is
   a noun, a boolean starts with `is`, `has`, `can` or `should`.
-- Early `return` instead of nested `if`. No nested ternaries, no ternary that is itself returned:
-  use a guard.
+- Early `return` instead of nested `if`. A function that may give nothing leaves with a bare
+  `return` and is typed `string | undefined`. No nested ternaries, no ternary that is itself
+  returned: use a guard.
 - A long condition, a calculation or an awaited value gets a named `const` before the `return`.
 - A limit, a repeated value and a regular expression are named constants, not literals in the middle
   of the code. A text used once may stay in place.

@@ -3,7 +3,7 @@ import { ConfigService, type Path, type PathValue } from '@nestjs/config'
 import { plainToInstance } from 'class-transformer'
 import { validateSync } from 'class-validator'
 import { NODE_ENV } from './config.constants.js'
-import type { AppConfig, AppEnv } from './config.types.js'
+import type { AppConfig, AppEnv, DatabaseConfig } from './config.types.js'
 import { EnvSchema } from './config.schema.js'
 
 export function getConfigService(
@@ -28,6 +28,10 @@ export function toAppConfig(env: EnvSchema): AppConfig {
   }
 }
 
+export function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
+  return { url: env.DATABASE_URL }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -42,5 +46,5 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     throw new Error(`Invalid environment configuration:\n${issues.join('\n')}`)
   }
 
-  return { app: toAppConfig(env) }
+  return { app: toAppConfig(env), database: toDatabaseConfig(env) }
 }

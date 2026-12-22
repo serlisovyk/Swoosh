@@ -12,8 +12,12 @@ export const MAX_PORT = 65535
 
 export const URL_PROTOCOLS = ['http:', 'https:']
 
+export const DATABASE_PROTOCOLS = ['postgres:', 'postgresql:']
+
 export const PORT_MESSAGE = `must be a whole number from ${MIN_PORT} to ${MAX_PORT}`
 
 export const URL_MESSAGE = 'must be an http or https address'
+
+export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'
 
 export const NODE_ENV_MESSAGE = `must be one of: ${Object.values(NODE_ENV).join(', ')}`
