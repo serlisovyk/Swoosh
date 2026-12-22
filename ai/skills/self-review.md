@@ -11,6 +11,22 @@ Read `git log --stat main..HEAD`, then `git diff main...HEAD` from the first lin
 what is there, not what you remember writing. The rules are in `ai/rules/`; this is the order to
 look in.
 
+First look with the author's eye. These remarks came back again and again; each one is a finding:
+
+- **"Can this be simpler?"** For every new file, option, helper and dependency: what breaks without
+  it today? If nothing that the task asks for, delete it. Is there a shorter way in Atrium or
+  FlavorFit-Backend?
+- **"What is this?"** For every line you would have to explain in chat: write it plainly, or name it
+  in the report.
+- **"Why is it here?"** Look at the tree, not only at the diff: `git diff --stat main...HEAD`. No
+  file loose in `src` of a package or in `shared/`, no topic inside another topic, helpers of tests
+  in `tests/utils/`.
+- **"There should be a blank line."** Look at every function with two or more steps.
+- **"Look at the commits."** Read `git log --stat main..HEAD` as a story: one step each, no fix of
+  an earlier commit at the end, removal apart from new code.
+
+Then the rest:
+
 1. **The task.** Open it again. Is each step done and each point of «Готово когда» true? Is there
    anything in the diff it did not ask for?
 2. **Wrong results.** For every condition, loop and query: what happens with nothing, one, many, the

@@ -7,6 +7,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 
 - Simple and direct code over clever code. An abstraction appears when it removes real repetition,
   not in advance.
+- The simplest version that does the task is written first. A protection, an option, a script or a
+  configuration file is added for a need that exists today and that can be named, not because a
+  library offers it or a large project would have it.
 - Names are whole words: `context`, not `ctx`; no one-letter names. A function is a verb, a value is
   a noun, a boolean starts with `is`, `has`, `can` or `should`.
 - Early `return` instead of nested `if`. A function that may give nothing leaves with a bare
@@ -19,7 +22,15 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
   record. The one exception is the version after a pinned action in a GitHub workflow, which update
   tools read.
-- Blank lines separate the steps of a function: read, compute, write.
+- Blank lines separate the steps of a function: read, compute, write. A value that is taken apart
+  and a value computed from it are two steps:
+
+  ```ts
+  const { name, cause } = value
+
+  const loggedCause = cause ? { cause: toLoggedError(cause) } : {}
+  ```
+
 - Exported functions, components and hooks are function declarations; arrow functions are for
   callbacks and small local helpers.
 - `async` / `await`, and no promise left without `await`.
@@ -31,7 +42,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - No `any`, no `as` to silence the compiler, no `@ts-ignore`. Unknown data is `unknown` and is
   narrowed by a check. `as const` is fine.
 - `interface` for the shape of an object, `type` for unions and derived types.
-- An object shape in a signature has a name; it is not written inline.
+- An object shape in a signature has a name; it is not written inline. A type with something added
+  is an `interface` that extends it, not `Type & { … }`.
 - No `enum`: an `as const` object and a union type derived from it. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.
 - Do not repeat a type that can be derived from a value, a table or a function.
@@ -67,7 +79,7 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.
 - In `apps/api` the parent and sibling files go by role: `module`, `resolver`, `controller`,
-  `middleware`, `service`, `repository`, `storage`, `input`, `decorator`, `guard`, `filter`,
-  `exception`, `utils`, `config`, `constants`, `types`, then the rest.
+  `middleware`, `service`, `repository`, `storage`, `schema`, `input`, `decorator`, `guard`,
+  `filter`, `exception`, `utils`, `config`, `constants`, `types`, then the rest.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

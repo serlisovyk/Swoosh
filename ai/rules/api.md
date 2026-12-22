@@ -13,6 +13,8 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
   types.
 - Types of `src/shared` lie in `src/shared/types/`. A module of `common` or `modules` keeps its
   types in its own folder.
+- One folder of `common` is one topic. Code that only uses a topic does not live in it: the check of
+  input is `common/validation`, not a part of `common/errors`.
 - The test for `common` and `shared`: does creating it need the container? Yes means `common`, no
   means `shared`. `common` never imports from `modules`. `shared` imports from neither, except
   `shared/setup`, which connects parts of `common` to the app.
@@ -31,6 +33,8 @@ A request goes one way: resolver or controller, service, repository.
 
 ## GraphQL
 
+- What a front end reads or changes is a query or a mutation. A controller is only for a caller that
+  cannot send GraphQL, such as a payment service, and is agreed with the author first.
 - The schema is built from classes. Every field names its type in the decorator when TypeScript
   cannot say it: a number, a list, an enum, a nullable value.
 - The schema is built in memory at start and is not kept in git.

@@ -48,6 +48,7 @@ which find the same and take longer; they remain the way back.
   nothing, and the compiler checks the type.
 - Every checked file must belong to a `tsconfig.json`. Outside one, Oxlint silently uses other
   compiler options and gives false reports.
-- There is no `no-restricted-syntax`, so a house rule of our own needs a plugin, and those are still
-  in alpha.
+- There is no `no-restricted-syntax`, so the house rules (no comments, no returned ternary, no
+  inline intersection) are a small plugin of our own, `oxlint.plugin.ts`. Such plugins are in alpha:
+  an update of Oxlint can break it, and then the rules go back to review.
 - Oxfmt is in beta: its version is pinned exactly.

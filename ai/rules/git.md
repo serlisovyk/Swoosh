@@ -20,6 +20,8 @@
   `build:`, `ci:`, `chore:`. The subject says what changed, never `update` or `changes`.
 - One commit is one logical step that installs, compiles and passes its tests. A test is committed
   together with the code it covers.
+- New behavior, a move or a rename, and the removal of old code are separate commits. If a reader
+  has to sort the diff to follow it, split it.
 - The plan and the spec come first in their own commit. Docs that the change made wrong go into a
   `docs:` commit after the code.
 - Read `git status` and `git diff` before each commit. Nothing unrelated goes in.

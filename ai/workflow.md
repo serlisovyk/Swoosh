@@ -30,9 +30,13 @@ for an existing helper, component or constant before planning a new one.
   the result is checked, and it is shorter than the code it describes.
 - A spec in `ai/superpowers/specs/` is needed when behavior appears or changes and no spec covers
   it: what a person sees or an API client gets, including empty data and errors.
+- **Simplest first.** Before the plan look at how the author's other projects next to this one do
+  the same: Atrium for the structure and style, FlavorFit-Backend for GraphQL. If the plan needs
+  more than they do, it says why, and what the simpler way would lose.
 - Both go into one commit before the code.
 - **Stop for the author's approval** when the task says «решить в плане», when the plan adds a
-  library that is not in the stack, or when it holds a choice that is hard to undo. Otherwise go on.
+  library that is not in the stack, a configuration file, a command, a container or an HTTP route
+  that the task does not name, or when it holds a choice that is hard to undo. Otherwise go on.
 
 ## 5. Build
 
@@ -72,6 +76,8 @@ diff:
 - what was checked, how and with what result; what was not checked;
 - «Самопроверка и ревью»: what was found and what was done about it;
 - choices made on the way that the author may want to change;
+- everything a reader would stop at, with its reason in one line: an unusual construction, a file in
+  an unusual place, code that works around a library;
 - what was left out and what was noticed on the side.
 
 ## 10. Approval
