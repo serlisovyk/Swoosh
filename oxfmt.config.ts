@@ -20,6 +20,7 @@ const API_ROLES = [
   'repository',
   'storage',
   'schema',
+  'tables',
   'input',
   'decorator',
   'guard',
