@@ -10,7 +10,8 @@ monorepo, in strict TypeScript. It is rebuilt from scratch and is a portfolio pr
 developer: clean, practical, proportional code that a stranger can read. The storefront follows its
 Figma design almost one to one.
 
-`ai/map.md` says what exists today. Most of the stack below is still planned.
+`ai/map.md` says what exists today. In the table below, a row that names a task or a milestone is
+still planned.
 
 ## Stack
 
@@ -28,7 +29,7 @@ Figma design almost one to one.
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
 | Tests             | Jest, compiled by SWC                                | in place    |
 | Task runner       | Turborepo                                            | in place    |
-| CI                | GitHub Actions                                       | MY-825      |
+| CI                | GitHub Actions                                       | in place    |
 | Database          | PostgreSQL and Drizzle                               | milestone 2 |
 | API style         | GraphQL, schema generated from Nest classes          | milestone 2 |
 | Validation        | class-validator and class-transformer                | milestone 2 |

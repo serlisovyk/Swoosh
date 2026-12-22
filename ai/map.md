@@ -11,6 +11,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `tsconfig.base.json`       | Strict compiler options; every package extends it       |
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
+| `.github/workflows/ci.yml` | The checks of `pnpm verify` on every push               |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
