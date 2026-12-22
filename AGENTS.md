@@ -14,24 +14,24 @@ Figma design almost one to one.
 
 ## Stack
 
-| Area              | Choice                                                        | Added by       |
-| ----------------- | ------------------------------------------------------------- | -------------- |
-| Workspaces        | pnpm 12 with a catalog of shared versions                     | in place       |
-| Language          | TypeScript 6.0, strict; Node 24, at least 24.15               | in place       |
-| Linter, formatter | Oxlint and Oxfmt if they pass a probe, or ESLint and Prettier | MY-815, MY-821 |
-| CSS linter        | Stylelint                                                     | MY-821         |
-| Shared code       | `@swoosh/shared`: constants and pure functions                | MY-817         |
-| API               | Nest 12, ES modules                                           | MY-818         |
-| Storefront        | Next 16, App Router                                           | MY-819         |
-| Admin panel       | React 19 and Vite                                             | MY-820         |
-| Components        | `@swoosh/ui`: own components, CSS Modules, Storybook          | MY-822         |
-| Tests             | Vitest                                                        | from MY-817    |
-| Task runner       | Turborepo                                                     | MY-823         |
-| CI                | GitHub Actions                                                | MY-825         |
-| Database          | PostgreSQL and Drizzle                                        | milestone 2    |
-| API style         | GraphQL, schema generated from Nest classes                   | milestone 2    |
-| Validation        | class-validator and class-transformer                         | milestone 2    |
-| Captcha           | Cloudflare Turnstile, checked by the API                      | with login     |
+| Area              | Choice                                               | Added by    |
+| ----------------- | ---------------------------------------------------- | ----------- |
+| Workspaces        | pnpm 12 with a catalog of shared versions            | in place    |
+| Language          | TypeScript 6.0, strict; Node 24, at least 24.15      | in place    |
+| Linter, formatter | Oxlint with type-aware rules, Oxfmt                  | MY-821      |
+| CSS linter        | Stylelint                                            | MY-821      |
+| Shared code       | `@swoosh/shared`: constants and pure functions       | MY-817      |
+| API               | Nest 12, ES modules                                  | MY-818      |
+| Storefront        | Next 16, App Router                                  | MY-819      |
+| Admin panel       | React 19 and Vite                                    | MY-820      |
+| Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
+| Tests             | Vitest                                               | from MY-817 |
+| Task runner       | Turborepo                                            | MY-823      |
+| CI                | GitHub Actions                                       | MY-825      |
+| Database          | PostgreSQL and Drizzle                               | milestone 2 |
+| API style         | GraphQL, schema generated from Nest classes          | milestone 2 |
+| Validation        | class-validator and class-transformer                | milestone 2 |
+| Captcha           | Cloudflare Turnstile, checked by the API             | with login  |
 
 A part arrives with its task: do not install it earlier. A library that is not in the table needs
 the author's yes.
