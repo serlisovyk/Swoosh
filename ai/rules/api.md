@@ -8,6 +8,7 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
 - `src/modules/<name>/`: one feature, one folder, named in the plural if it holds many things. Files
   lie flat with their role as a suffix; a module has only the files it needs. `modules/system` shows
   every layer: a new module follows it.
+- `src/scripts/`: commands run by hand on the built app, such as the first administrator.
 - `src/common/`: what Nest creates and features share: modules, guards, filters.
 - `src/shared/`: code that does not need Nest's container: setup functions, constants, helpers,
   types.
@@ -59,8 +60,9 @@ A request goes one way: resolver or controller, service, repository.
 
 - Environment variables are checked at start; the app does not start without a required one, and the
   message names it without its value.
-- Code reads them through the config service, never through `process.env`; `drizzle.config.ts`,
-  which runs outside the app, is the exception.
+- Code reads them through the config service, never through `process.env`. The exceptions are
+  `drizzle.config.ts`, which runs outside the app, and the input of a command in `src/scripts`,
+  which the app does not need to start.
 - A new variable goes to the class in `config.schema.ts`, to `AppEnv`, `.env.example`,
   `jest.setup.ts` and the README. Node loads `.env`, the config module only checks what is there.
 - `.env.example` describes each value in words, with an example, and separates the variables by an

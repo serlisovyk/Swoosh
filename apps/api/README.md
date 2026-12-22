@@ -60,7 +60,20 @@ fail.
 `pnpm db:up` starts too. It is kept in memory: a restart empties it.
 
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
-read it and commit it. It fails while there is no table yet. For SQL written by hand add `--custom`.
+read it and commit it. For SQL written by hand add `--custom`.
+
+## Administrator
+
+With the migrations applied and the project built by `pnpm build` in the root, run the command here
+with the email and the password of the first administrator in the environment. In a POSIX shell:
+
+```bash
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=<password> pnpm admin:create
+```
+
+In PowerShell set `$env:ADMIN_EMAIL` and `$env:ADMIN_PASSWORD` first. The password has from 6 to 128
+characters and is stored only as an argon2 hash. The command also reads `.env`. When an
+administrator exists, it changes nothing.
 
 ## Logs
 

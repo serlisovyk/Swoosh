@@ -24,6 +24,8 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/system`       | Version and state of the database                       |
+| `.../modules/users`        | Users, their roles and passwords                        |
+| `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |

@@ -44,7 +44,8 @@ A client reads `code` and `fields`; `message` is for a developer. `fields` comes
 | `TOO_MANY_REQUESTS` | Status 429                                                   |
 | `INTERNAL`          | Anything else                                                |
 
-- Field codes: `REQUIRED`, `TOO_SHORT`, `TOO_LONG`, `INVALID`. New ones arrive with their feature.
+- Field codes: `REQUIRED`, `TOO_SHORT`, `TOO_LONG`, `INVALID`, and `TAKEN` for a value that another
+  record holds. New ones arrive with their feature.
 - A request refused by the schema, such as one with an unknown or a missing field, has no `fields`;
   the message names the field. No message suggests a name ("Did you mean").
 - `INTERNAL` has the message `Internal server error` and nothing else, in every environment. The

@@ -35,6 +35,7 @@ still planned.
 | API style         | GraphQL, Apollo, schema generated from Nest classes  | in place   |
 | Validation        | class-validator and class-transformer                | in place   |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place   |
+| Password hashes   | argon2                                               | in place   |
 | Captcha           | Cloudflare Turnstile, checked by the API             | with login |
 
 A part arrives with its task: do not install it earlier. A library that is not in the table needs
