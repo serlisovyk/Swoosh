@@ -113,7 +113,7 @@ A taken port is an error, not a silent move to the next one.
   **[proposed]**.
 - Each app has `dev`, `build`, `typecheck`, `test` and a way to run the build: `start`, or `preview`
   in admin. Each has one test that fails if the app or its page does not render or answer.
-  Vitest runs the tests everywhere.
+  Jest runs the tests everywhere **[author]**.
 
 ### `@swoosh/shared`
 

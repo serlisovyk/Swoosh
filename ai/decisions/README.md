@@ -32,3 +32,4 @@ without being asked; the author confirms it.
 - [GraphQL with the schema built from Nest classes](2026-12-22-graphql-from-classes.md)
 - [class-validator instead of zod](2026-12-22-class-validator-over-zod.md)
 - [Oxlint and Oxfmt instead of ESLint and Prettier](2026-12-22-oxlint-and-oxfmt.md)
+- [Jest runs the tests, not Vitest](2026-12-22-jest-over-vitest.md)

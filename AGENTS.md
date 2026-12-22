@@ -25,7 +25,7 @@ Figma design almost one to one.
 | Storefront        | Next 16, App Router                                  | MY-819      |
 | Admin panel       | React 19 and Vite                                    | MY-820      |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
-| Tests             | Vitest                                               | in place    |
+| Tests             | Jest, compiled by SWC                                | in place    |
 | Task runner       | Turborepo                                            | MY-823      |
 | CI                | GitHub Actions                                       | MY-825      |
 | Database          | PostgreSQL and Drizzle                               | milestone 2 |

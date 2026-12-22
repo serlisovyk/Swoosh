@@ -1,5 +1,4 @@
-import { describe, expect, test } from 'vitest'
-
+import { describe, expect, test } from '@jest/globals'
 import { PHONE_PATTERN } from './field-limits.constants.js'
 
 describe('PHONE_PATTERN', () => {

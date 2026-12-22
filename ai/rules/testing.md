@@ -1,6 +1,8 @@
 # Testing
 
-Vitest runs the tests of every package.
+Jest runs the tests of every package; SWC compiles them, so types are checked only by `typecheck`.
+The apps start Jest with `--experimental-vm-modules`: Nest and `@swoosh/shared` are ES modules,
+which Jest cannot load without that flag.
 
 ## Test first
 
@@ -25,7 +27,7 @@ library.
 ## How
 
 - `describe` names the unit, `test` says the behavior: `rejects a phone without digits`.
-- Import `describe`, `test` and `expect` from `vitest`; there are no globals.
+- Import `describe`, `test` and `expect` from `@jest/globals`; there are no globals.
 - Find elements as a person does: by role and name, then by label, then by text. A test id is the
   last choice.
 - Replace only what is outside the unit: the network, the clock. Keep a stub small.
