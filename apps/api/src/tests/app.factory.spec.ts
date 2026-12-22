@@ -14,6 +14,7 @@ const PREFLIGHT = {
 
 describe('createApp', () => {
   let app: INestApplication
+  let url: string
   let signalListeners: number
 
   beforeEach(async () => {
@@ -22,6 +23,8 @@ describe('createApp', () => {
     app = await createApp({ logger: false })
 
     await app.listen(0, '127.0.0.1')
+
+    url = `${await app.getUrl()}/graphql`
   })
 
   afterEach(async () => {
@@ -33,7 +36,7 @@ describe('createApp', () => {
     ['http://localhost:5200', 'http://localhost:5200'],
     ['https://evil.example', null],
   ])('answers the origin %s with %s', async (origin, allowedOrigin) => {
-    const response = await fetch(await app.getUrl(), { headers: { origin } })
+    const response = await fetch(url, { headers: { origin } })
 
     expect(response.headers.get('access-control-allow-origin')).toBe(
       allowedOrigin,
@@ -41,7 +44,15 @@ describe('createApp', () => {
   })
 
   test.each([
-    ['a good request', 200, {}],
+    [
+      'a good request',
+      200,
+      {
+        method: 'POST',
+        body: '{"query":"{ __typename }"}',
+        headers: JSON_HEADERS,
+      },
+    ],
     [
       'a broken body',
       400,
@@ -49,7 +60,7 @@ describe('createApp', () => {
     ],
     ['a preflight request', 204, PREFLIGHT],
   ])('gives %s a number', async (_name, status, init) => {
-    const response = await fetch(await app.getUrl(), init)
+    const response = await fetch(url, init)
 
     expect(response.status).toBe(status)
     expect(response.headers.get('x-request-id')).toBeTruthy()
