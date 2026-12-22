@@ -30,8 +30,9 @@ MY-828. What a client of `/graphql` gets.
 }
 ```
 
-A client reads `code` and `fields`; `message` is for a developer. `fields` comes only with
-`VALIDATION_FAILED`: the path of each wrong field and one code.
+A client reads `code`, `fields` and `retryAfter`; `message` is for a developer. `fields` comes only
+with `VALIDATION_FAILED`: the path of each wrong field and one code. `retryAfter` comes only with
+`TOO_MANY_REQUESTS`: the seconds to wait.
 
 | `code`              | When                                                         |
 | ------------------- | ------------------------------------------------------------ |
@@ -41,7 +42,8 @@ A client reads `code` and `fields`; `message` is for a developer. `fields` comes
 | `FORBIDDEN`         | Status 403                                                   |
 | `NOT_FOUND`         | Status 404                                                   |
 | `CONFLICT`          | Status 409                                                   |
-| `TOO_MANY_REQUESTS` | Status 429                                                   |
+| `TOO_MANY_REQUESTS` | Status 429, such as a limit below                            |
+| `CAPTCHA_FAILED`    | The captcha below                                            |
 | `INTERNAL`          | Anything else                                                |
 
 - Field codes: `REQUIRED`, `TOO_SHORT`, `TOO_LONG`, `INVALID`, and `TAKEN` for a value that another
@@ -53,3 +55,19 @@ A client reads `code` and `fields`; `message` is for a developer. `fields` comes
 - A refused or broken request has the status `400`; an error of a resolver has `200`.
 
 Both lists of codes live in `@swoosh/shared`.
+
+## Limits
+
+- One address may call one operation 60 times a minute. An operation may have a stricter limit.
+- Every alias of an operation in a request is a call of its own.
+- Above the limit the operation is refused until the time in `retryAfter` has passed.
+- A request that the schema refuses runs no operation and is not counted.
+- The address is the one of the connection, or the one the proxies saw when `TRUST_PROXY` says how
+  many there are. IPv6 addresses of one `/64` count as one.
+
+## Captcha
+
+A marked operation reads the Turnstile token from the header `cf-turnstile-token` and asks
+Cloudflare. It answers `CAPTCHA_FAILED` without a token and with a wrong, expired or used one. When
+Cloudflare does not answer in 5 seconds, the operation does not run and the code is `INTERNAL`. A
+token works once: a client takes a new one after every answer.
