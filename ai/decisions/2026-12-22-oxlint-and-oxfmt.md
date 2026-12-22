@@ -1,6 +1,6 @@
 # Oxlint and Oxfmt instead of ESLint and Prettier
 
-Date: 2026-12-22 · Status: accepted, not built (MY-821)
+Date: 2026-12-22 · Status: accepted
 
 ## Context
 
@@ -41,6 +41,9 @@ which find the same and take longer; they remain the way back.
   compiler still rejects a type imported as a value (`verbatimModuleSyntax`).
 - `no-floating-promises` needs `checkThenables: true`; without it a forgotten Drizzle query is
   missed.
+- `no-unsafe-class-instance-assignment` is off: Nest describes its options as classes and takes
+  plain objects. `react/hooks` and `react/exhaustive-effect-dependencies` are off: they repeat
+  `rules-of-hooks` and `exhaustive-deps`.
 - Every checked file must belong to a `tsconfig.json`. Outside one, Oxlint silently uses other
   compiler options and gives false reports.
 - There is no `no-restricted-syntax`, so a house rule of our own needs a plugin, and those are still

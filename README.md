@@ -29,10 +29,14 @@ pnpm --filter @swoosh/admin dev   # http://localhost:5200
 ## Checks
 
 ```bash
+pnpm format:check
+pnpm lint
 pnpm -r build
 pnpm -r typecheck
 pnpm -r test
 ```
+
+`pnpm format` formats the repository. Before a commit, a hook checks and formats the staged files.
 
 ## Apps and packages
 

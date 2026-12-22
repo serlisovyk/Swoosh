@@ -1,8 +1,7 @@
 # Code Style
 
 For every package. Formatting: no semicolons, single quotes, trailing commas, two spaces, 80
-characters wide. The formatter and the linter will enforce what they can (planned, MY-821); the rest
-is checked in review.
+characters wide. The formatter and the linter enforce what they can; the rest is checked in review.
 
 ## General
 
@@ -61,4 +60,8 @@ is checked in review.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.
+- In `apps/api` the parent and sibling files go by role: `module`, `resolver`, `controller`,
+  `service`, `repository`, `input`, `decorator`, `guard`, `filter`, `utils`, `config`, `constants`,
+  `types`, then the rest.
 - The imports are one block: no blank line between the groups, one after the last import.
+  `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

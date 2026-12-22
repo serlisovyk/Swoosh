@@ -18,8 +18,9 @@ Figma design almost one to one.
 | ----------------- | ---------------------------------------------------- | ----------- |
 | Workspaces        | pnpm 12 with a catalog of shared versions            | in place    |
 | Language          | TypeScript 6.0, strict; Node 24, at least 24.15      | in place    |
-| Linter, formatter | Oxlint with type-aware rules, Oxfmt                  | MY-821      |
-| CSS linter        | Stylelint                                            | MY-821      |
+| Linter, formatter | Oxlint with type-aware rules, Oxfmt                  | in place    |
+| CSS linter        | Stylelint                                            | in place    |
+| Commit hook       | Husky and lint-staged                                | in place    |
 | Shared code       | `@swoosh/shared`: constants and pure functions       | in place    |
 | API               | Nest 12, ES modules                                  | in place    |
 | Storefront        | Next 16, App Router                                  | in place    |
@@ -74,6 +75,7 @@ the only place that describes the tracker.
 ## Checks
 
 - `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
+- `pnpm format:check` and `pnpm lint` pass. `pnpm format` fixes the first.
 - `pnpm -r build`, `pnpm -r typecheck` and `pnpm -r test` pass, in this order: the tests of the apps
   load the compiled `shared`.
 

@@ -4,24 +4,26 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 
 ## Today
 
-| Path                    | What it is                                              |
-| ----------------------- | ------------------------------------------------------- |
-| `package.json`          | The pnpm and Node versions, the root TypeScript         |
-| `pnpm-workspace.yaml`   | Workspace folders, the catalog of shared versions       |
-| `tsconfig.base.json`    | Strict compiler options; every package extends it       |
-| `apps/api`              | `@swoosh/api`: the Nest API, port 4100                  |
-| `apps/web`              | `@swoosh/web`: storefront, Next, port 3100              |
-| `apps/admin`            | `@swoosh/admin`: admin panel, port 5200                 |
-| `packages/shared`       | `@swoosh/shared`: shop name, field limits, phone format |
-| `AGENTS.md`             | Entry for AI agents; `CLAUDE.md` imports it             |
-| `ai/workflow.md`        | Steps of a task, one or several at once                 |
-| `ai/task-template.md`   | Structure of a task in the tracker                      |
-| `ai/rules/`             | What must hold in the code and the docs                 |
-| `ai/prompts/`           | First messages for agent sessions                       |
-| `ai/skills/`            | Playbooks; `.claude/skills/` only points to them        |
-| `ai/decisions/`         | Dated decisions with their reasons                      |
-| `ai/superpowers/specs/` | Designs                                                 |
-| `ai/superpowers/plans/` | Plans of tasks                                          |
+| Path                       | What it is                                              |
+| -------------------------- | ------------------------------------------------------- |
+| `package.json`             | The pnpm and Node versions, the root TypeScript         |
+| `pnpm-workspace.yaml`      | Workspace folders, the catalog of shared versions       |
+| `tsconfig.base.json`       | Strict compiler options; every package extends it       |
+| `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
+| `.husky/pre-commit`        | Checks and formats the staged files                     |
+| `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
+| `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
+| `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
+| `packages/shared`          | `@swoosh/shared`: shop name, field limits, phone format |
+| `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
+| `ai/workflow.md`           | Steps of a task, one or several at once                 |
+| `ai/task-template.md`      | Structure of a task in the tracker                      |
+| `ai/rules/`                | What must hold in the code and the docs                 |
+| `ai/prompts/`              | First messages for agent sessions                       |
+| `ai/skills/`               | Playbooks; `.claude/skills/` only points to them        |
+| `ai/decisions/`            | Dated decisions with their reasons                      |
+| `ai/superpowers/specs/`    | Designs                                                 |
+| `ai/superpowers/plans/`    | Plans of tasks                                          |
 
 ## Planned
 
