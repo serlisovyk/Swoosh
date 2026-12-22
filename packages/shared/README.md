@@ -28,5 +28,4 @@ Run them here, or from the root with `pnpm --filter @swoosh/shared <command>`.
 - `pnpm dev` compiles again after each change.
 - `pnpm typecheck` and `pnpm test` check the package.
 
-Types come from the source, so an editor and a type check see a change without a build. An app that
-`tsc` compiles sets its own `rootDir`; otherwise the compiler stops with TS5011.
+Types come from the source, so an editor and a type check see a change without a build.

@@ -59,8 +59,10 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - A package is imported by its name and only through its declared entries.
 - An `index.ts` exports only what is used from outside its folder. Code outside the folder imports
   from that index, not from a file inside it.
-- In code that Node runs after `tsc` (`apps/api`, `packages/shared`) a relative import names the
-  file with its extension: `./products/index.js`. Without it the types pass and Node fails at start.
+- An import names no extension and no `index`: `./products`. SWC completes the path when it builds
+  the API and `packages/shared`.
+- In `apps/api` another folder of `common`, `modules` or `shared` is reached through the alias:
+  `@/common/config`. Inside its own folder a file is reached by a relative path.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.

@@ -73,6 +73,7 @@ it; `silent` writes none. Passwords, tokens and cookies are censored by key in l
 Run them here. The app loads the compiled `@swoosh/shared`; from the root,
 `pnpm dev --filter=@swoosh/api...`, `pnpm build` and `pnpm test` compile it first.
 
-- `pnpm dev` starts the app and restarts it after each change.
-- `pnpm build` compiles to `dist`; `pnpm start` runs the result.
+- `pnpm dev` starts the app and restarts it after each change, also of the compiled
+  `@swoosh/shared`.
+- `pnpm build` compiles to `dist` without checking types; `pnpm start` runs the result.
 - `pnpm typecheck` and `pnpm test` check the app.

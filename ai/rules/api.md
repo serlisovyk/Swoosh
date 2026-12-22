@@ -1,8 +1,7 @@
 # API
 
 For `apps/api`. The rules about layers, input, the database and access apply from the first code
-they cover. The `tsconfig.json` of the API overrides the base with `module: NodeNext` and adds the
-decorator options.
+they cover. The `tsconfig.json` of the API adds the decorator options and the alias to the base.
 
 ## Folders
 

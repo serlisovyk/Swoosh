@@ -28,6 +28,7 @@ still planned.
 | Admin panel       | React 19 and Vite                                    | in place   |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822     |
 | Tests             | Jest, compiled by SWC                                | in place   |
+| Build             | SWC for the API and the shared code                  | in place   |
 | Task runner       | Turborepo                                            | in place   |
 | CI                | GitHub Actions                                       | in place   |
 | Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place   |
