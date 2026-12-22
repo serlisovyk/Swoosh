@@ -20,6 +20,8 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/database`      | The Drizzle client and its pool                         |
 | `.../common/errors`        | The one format of an error                              |
 | `.../common/validation`    | The check of every input                                |
+| `.../common/throttler`     | The limit of calls from one address                     |
+| `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/graphql`       | The Apollo driver and its settings                      |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |

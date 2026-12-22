@@ -46,3 +46,5 @@ tested on a real one, never on a stub.
 - `createTestApp` starts the whole app and `sendQuery` sends a GraphQL request to it. Close the app
   in `afterAll`.
 - What several tests share lies in `src/tests/utils/`.
+- `jest.setup.ts` of the API loads `@nestjs/common` and `@nestjs/core` first: without that Jest
+  cannot load a CommonJS package that requires them, such as `@nestjs/throttler`.

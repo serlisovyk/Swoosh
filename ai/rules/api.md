@@ -56,6 +56,15 @@ A request goes one way: resolver or controller, service, repository.
 - A new constraint of class-validator that means more than `INVALID` gets its line in
   `common/validation`.
 
+## Limits and captcha
+
+- Every query and mutation has the general limit of `common/throttler`: there is nothing to add.
+- An operation that checks a secret or sends a message has a stricter one, set on its resolver
+  method with `@Throttle({ default: { limit, ttl } })`: a login 5 calls a minute, a registration 5
+  calls in 5 minutes.
+- An operation that anyone may call and a bot gains from, such as a login, a registration, a
+  password reset or a public form, is marked with `@Captcha()`.
+
 ## Configuration
 
 - Environment variables are checked at start; the app does not start without a required one, and the

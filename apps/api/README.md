@@ -13,7 +13,7 @@ environment, 4100 in development, and serves GraphQL at `/graphql`:
 ```
 
 Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loads its scripts from
-`unpkg.com`. What a request may be and what an error looks like:
+`unpkg.com`. What a request may be, its limits, the captcha and what an error looks like:
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
@@ -35,10 +35,19 @@ ADMIN_URL=http://localhost:5200
 DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
 
 LOG_LEVEL=log
+
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 ```
 
-Every variable is required. With a missing or wrong one the app does not start and lists each by
-name, without its value.
+`TURNSTILE_SECRET_KEY` above is Cloudflare's public
+[test key](https://developers.cloudflare.com/turnstile/troubleshooting/testing/), which accepts
+every token of a test widget.
+
+Behind a reverse proxy set `TRUST_PROXY` to the number of proxies, for example `1`. Without it the
+limits count the address of the connection, which is then the one of the proxy.
+
+Every other variable is required. With a missing or wrong one the app does not start and lists each
+by name, without its value.
 
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.
