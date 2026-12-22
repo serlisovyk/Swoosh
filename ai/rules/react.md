@@ -1,6 +1,6 @@
 # React
 
-For `apps/web`, `apps/admin` and `packages/ui` (the last two planned, MY-820, MY-822).
+For `apps/web`, `apps/admin` and `packages/ui` (the last one planned, MY-822).
 
 ## Components
 

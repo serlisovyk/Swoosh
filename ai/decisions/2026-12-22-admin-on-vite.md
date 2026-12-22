@@ -1,6 +1,6 @@
 # The admin panel is a separate Vite app
 
-Date: 2026-12-22 · Status: accepted, not built (MY-820)
+Date: 2026-12-22 · Status: accepted
 
 ## Context
 

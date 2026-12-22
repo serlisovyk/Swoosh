@@ -11,6 +11,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `tsconfig.base.json`    | Strict compiler options; every package extends it       |
 | `apps/api`              | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/web`              | `@swoosh/web`: storefront, Next, port 3100              |
+| `apps/admin`            | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`       | `@swoosh/shared`: shop name, field limits, phone format |
 | `AGENTS.md`             | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`        | Steps of a task, one or several at once                 |
@@ -24,10 +25,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 
 ## Planned
 
-| Path          | Package         | What it will be                      | Port            | Task   |
-| ------------- | --------------- | ------------------------------------ | --------------- | ------ |
-| `apps/admin`  | `@swoosh/admin` | Admin panel, React and Vite          | 5200            | MY-820 |
-| `packages/ui` | `@swoosh/ui`    | Design tokens, components, Storybook | 6006, Storybook | MY-822 |
+| Path          | Package      | What it will be                      | Port            | Task   |
+| ------------- | ------------ | ------------------------------------ | --------------- | ------ |
+| `packages/ui` | `@swoosh/ui` | Design tokens, components, Storybook | 6006, Storybook | MY-822 |
 
 A taken port is an error, not a silent move to the next one.
 

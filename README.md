@@ -23,6 +23,7 @@ Build the shared package once, then start the app you need:
 pnpm --filter @swoosh/shared build
 pnpm --filter @swoosh/api dev     # http://localhost:4100
 pnpm --filter @swoosh/web dev     # http://localhost:3100
+pnpm --filter @swoosh/admin dev   # http://localhost:5200
 ```
 
 ## Checks
@@ -37,6 +38,7 @@ pnpm -r test
 
 - [`apps/api`](apps/api/README.md): the API, Nest
 - [`apps/web`](apps/web/README.md): the storefront, Next
+- [`apps/admin`](apps/admin/README.md): the admin panel, React and Vite
 - [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
 
 ## Documents

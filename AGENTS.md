@@ -23,7 +23,7 @@ Figma design almost one to one.
 | Shared code       | `@swoosh/shared`: constants and pure functions       | in place    |
 | API               | Nest 12, ES modules                                  | in place    |
 | Storefront        | Next 16, App Router                                  | in place    |
-| Admin panel       | React 19 and Vite                                    | MY-820      |
+| Admin panel       | React 19 and Vite                                    | in place    |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
 | Tests             | Jest, compiled by SWC                                | in place    |
 | Task runner       | Turborepo                                            | MY-823      |
