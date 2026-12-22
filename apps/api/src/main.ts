@@ -1,9 +1,8 @@
-import { NestFactory } from '@nestjs/core'
-import { AppModule } from './app.module.js'
+import { createApp } from './app.factory.js'
 import { getConfigService, getEnv } from './common/config/index.js'
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule)
+  const app = await createApp()
 
   await app.listen(getEnv(getConfigService(app), 'app.port'))
 }
