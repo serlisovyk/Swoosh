@@ -4,6 +4,7 @@ import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
 import type { NewUserInput } from './users.input'
+import { USER_ROLE } from './users.constants'
 import type { User, UserRole } from './users.types'
 
 @Injectable()
@@ -27,5 +28,13 @@ export class UsersService {
     }
 
     return user
+  }
+
+  async createFirstAdmin(input: NewUserInput): Promise<User | undefined> {
+    const hasAdmin = await this.usersRepository.hasAdmin()
+
+    if (hasAdmin) return
+
+    return this.create(input, USER_ROLE.ADMIN)
   }
 }

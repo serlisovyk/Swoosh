@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common'
+import { eq } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import { USER_COLUMNS, users } from './users.tables'
+import { USER_ROLE } from './users.constants'
 import type { NewUserRow, User } from './users.types'
 
 @Injectable()
@@ -15,5 +17,15 @@ export class UsersRepository {
       .returning(USER_COLUMNS)
 
     return user
+  }
+
+  async hasAdmin(): Promise<boolean> {
+    const admins = await this.databaseService.db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.role, USER_ROLE.ADMIN))
+      .limit(1)
+
+    return admins.length > 0
   }
 }

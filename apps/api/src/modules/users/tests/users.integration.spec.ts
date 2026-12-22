@@ -103,6 +103,29 @@ describe('users', () => {
     expect(await findRows()).toHaveLength(1)
   })
 
+  test('creates the first administrator once', async () => {
+    const first = await usersService.createFirstAdmin(INPUT)
+    const second = await usersService.createFirstAdmin({
+      ...INPUT,
+      email: 'other@example.com',
+    })
+
+    expect(first).toMatchObject({ email: INPUT.email, role: 'ADMIN' })
+    expect(second).toBeUndefined()
+    expect(await findRows()).toHaveLength(1)
+  })
+
+  test('creates the first administrator beside users', async () => {
+    await usersService.create(INPUT, USER_ROLE.USER)
+
+    const admin = await usersService.createFirstAdmin({
+      ...INPUT,
+      email: 'admin@example.com',
+    })
+
+    expect(admin).toMatchObject({ role: 'ADMIN' })
+  })
+
   test('has no field with a password in the GraphQL schema', async () => {
     const response = await sendQuery(
       app,
