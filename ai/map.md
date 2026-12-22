@@ -21,6 +21,8 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/validation`    | The check of every input                                |
 | `.../common/graphql`       | The Apollo driver and its settings                      |
 | `.../common/logger`        | The logger and the number of a request                  |
+| `apps/api/src/modules`     | Features, one folder each                               |
+| `.../modules/system`       | Version and state of the database                       |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |

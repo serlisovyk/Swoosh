@@ -5,8 +5,9 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
 
 ## Folders
 
-- `src/modules/<name>/`: one feature, one folder, named in the plural. Files lie flat with their
-  role as a suffix; a module has only the files it needs.
+- `src/modules/<name>/`: one feature, one folder, named in the plural if it holds many things. Files
+  lie flat with their role as a suffix; a module has only the files it needs. `modules/system` shows
+  every layer: a new module follows it.
 - `src/common/`: what Nest creates and features share: modules, guards, filters.
 - `src/shared/`: code that does not need Nest's container: setup functions, constants, helpers,
   types.
