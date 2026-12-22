@@ -24,6 +24,8 @@ WEB_URL=http://localhost:3100
 ADMIN_URL=http://localhost:5200
 
 DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
+
+LOG_LEVEL=log
 ```
 
 Every variable is required. With a missing or wrong one the app does not start and lists each by
@@ -47,6 +49,15 @@ fail. The tests need no database.
 
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
 read it and commit it. It fails while there is no table yet. For SQL written by hand add `--custom`.
+
+## Logs
+
+Every answer has a number in `X-Request-Id`, and every line of that request carries it as
+`requestId`. A client may send its own number if it is a UUID. Each request gives one line: method,
+path without the query, status and time, never headers or bodies.
+
+In development the lines are colored text, otherwise JSON. `LOG_LEVEL` leaves out the lines below
+it; `silent` writes none. Passwords, tokens and cookies are censored by key in logged objects.
 
 ## Commands
 

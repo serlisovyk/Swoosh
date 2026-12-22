@@ -33,3 +33,4 @@ without being asked; the author confirms it.
 - [class-validator instead of zod](2026-12-22-class-validator-over-zod.md)
 - [Oxlint and Oxfmt instead of ESLint and Prettier](2026-12-22-oxlint-and-oxfmt.md)
 - [Jest runs the tests, not Vitest](2026-12-22-jest-over-vitest.md)
+- [Own logger on top of Nest's, no logging library](2026-12-22-own-logger.md)

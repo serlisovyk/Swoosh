@@ -14,7 +14,8 @@ decorator options.
 - Types of `src/shared` lie in `src/shared/types/`. A module of `common` or `modules` keeps its
   types in its own folder.
 - The test for `common` and `shared`: does creating it need the container? Yes means `common`, no
-  means `shared`. `shared` imports from neither of the others, `common` never from `modules`.
+  means `shared`. `common` never imports from `modules`. `shared` imports from neither, except
+  `shared/setup`, which connects parts of `common` to the app.
 
 ## Layers
 
@@ -65,5 +66,7 @@ A request goes one way: resolver or controller, service, repository.
 ## Security
 
 - Tokens, passwords, cookies and personal data are never logged.
+- Code logs through Nest's `Logger`. The logger censors keys of logged objects, not text: no secret
+  and no input goes into a message.
 
 - The rules of login and access arrive with that code.
