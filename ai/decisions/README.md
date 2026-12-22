@@ -1,0 +1,33 @@
+# Decisions
+
+What was decided, when and why, so that a settled question is not opened again by accident. Rules
+(`ai/rules/`) say what to do now; a decision says why.
+
+One decision is one file, `<date>-<slug>.md`: a title, a line with the date and the status, then
+**Context**, **Decision** and **Consequences**. Rejected options are named with their reason. About
+50 lines at most.
+
+## Status
+
+- `accepted`: in force and built.
+- `accepted, not built`: agreed now, built by a later task, which changes the status.
+
+A decision is changed by a new record that says what it replaces; the old file is deleted, git keeps
+it.
+
+## When to add one
+
+- "We will not do X" or "always Y".
+- An option chosen over a real alternative that someone may suggest again.
+- Something removed on purpose.
+
+Not for details of one task or for what a rule or the map already says. An agent proposes a record
+without being asked; the author confirms it.
+
+## Records
+
+- [One repository for three apps and two packages](2026-12-22-monorepo.md)
+- [The admin panel is a separate Vite app](2026-12-22-admin-on-vite.md)
+- [PostgreSQL with Drizzle](2026-12-22-postgresql-with-drizzle.md)
+- [GraphQL with the schema built from Nest classes](2026-12-22-graphql-from-classes.md)
+- [class-validator instead of zod](2026-12-22-class-validator-over-zod.md)
