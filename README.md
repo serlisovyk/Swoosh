@@ -2,7 +2,7 @@
 
 An online sneaker shop: a storefront, an admin panel and an API in one repository.
 
-> The project is being rebuilt from scratch. The repository has no apps yet.
+> The project is being rebuilt from scratch.
 
 ## Requirements
 
@@ -17,16 +17,24 @@ pnpm install
 
 The install stops with an error if the Node.js version does not fit.
 
+To run the API on <http://localhost:4100>:
+
+```bash
+pnpm --filter @swoosh/shared build
+pnpm --filter @swoosh/api dev
+```
+
 ## Checks
 
 ```bash
+pnpm -r build
 pnpm -r typecheck
 pnpm -r test
-pnpm -r build
 ```
 
-## Packages
+## Apps and packages
 
+- [`apps/api`](apps/api/README.md): the API
 - [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
 
 ## Documents

@@ -4,13 +4,12 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 
 ## Today
 
-There is no app yet.
-
 | Path                    | What it is                                              |
 | ----------------------- | ------------------------------------------------------- |
 | `package.json`          | The pnpm and Node versions, the root TypeScript         |
 | `pnpm-workspace.yaml`   | Workspace folders, the catalog of shared versions       |
 | `tsconfig.base.json`    | Strict compiler options; every package extends it       |
+| `apps/api`              | `@swoosh/api`: the Nest API, port 4100                  |
 | `packages/shared`       | `@swoosh/shared`: shop name, field limits, phone format |
 | `AGENTS.md`             | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`        | Steps of a task, one or several at once                 |
@@ -26,7 +25,6 @@ There is no app yet.
 
 | Path          | Package         | What it will be                      | Port            | Task   |
 | ------------- | --------------- | ------------------------------------ | --------------- | ------ |
-| `apps/api`    | `@swoosh/api`   | Nest API                             | 4100            | MY-818 |
 | `apps/web`    | `@swoosh/web`   | Storefront, Next                     | 3100            | MY-819 |
 | `apps/admin`  | `@swoosh/admin` | Admin panel, React and Vite          | 5200            | MY-820 |
 | `packages/ui` | `@swoosh/ui`    | Design tokens, components, Storybook | 6006, Storybook | MY-822 |

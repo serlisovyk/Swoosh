@@ -1,8 +1,8 @@
 # API
 
-For `apps/api` (planned). MY-818 builds only an app that starts and answers `GET /`; the rules below
-apply from milestone 2, except this one: the `tsconfig.json` of the API overrides the base with
-`module: NodeNext` and `noEmit: false` and adds the decorator options.
+For `apps/api`. Today the app only starts and answers `GET /`; the rules below apply from milestone
+2, except this one: the `tsconfig.json` of the API overrides the base with `module: NodeNext` and
+adds the decorator options.
 
 ## Folders
 

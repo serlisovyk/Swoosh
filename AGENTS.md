@@ -21,7 +21,7 @@ Figma design almost one to one.
 | Linter, formatter | Oxlint with type-aware rules, Oxfmt                  | MY-821      |
 | CSS linter        | Stylelint                                            | MY-821      |
 | Shared code       | `@swoosh/shared`: constants and pure functions       | in place    |
-| API               | Nest 12, ES modules                                  | MY-818      |
+| API               | Nest 12, ES modules                                  | in place    |
 | Storefront        | Next 16, App Router                                  | MY-819      |
 | Admin panel       | React 19 and Vite                                    | MY-820      |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
@@ -74,7 +74,8 @@ the only place that describes the tracker.
 ## Checks
 
 - `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
-- `pnpm -r typecheck`, `pnpm -r test` and `pnpm -r build` pass.
+- `pnpm -r build`, `pnpm -r typecheck` and `pnpm -r test` pass, in this order: the tests of the apps
+  load the compiled `shared`.
 
 The task that adds a tool adds its command here. The target is one command, `pnpm verify` (planned,
 MY-823), that runs all of them.
