@@ -39,7 +39,11 @@ the author's yes.
 ## Read first
 
 - `ai/map.md`: where things are, what is planned, what is left out on purpose.
-- `ai/workflow.md`: the steps of a task, git and the definition of done.
+- `ai/workflow.md`: the steps of a task, also when several run at once.
+- `ai/rules/git.md` and `ai/rules/definition-of-done.md`: branches and commits; the gate before
+  handing over.
+- `ai/skills/README.md`: playbooks for work that repeats. `ai/prompts/README.md`: messages that
+  start an agent on one task or a batch.
 - The rules of what you touch: `ai/rules/code-style.md` (always), `ai/rules/api.md`,
   `ai/rules/react.md`, `ai/rules/css.md`, `ai/rules/testing.md`, `ai/rules/docs.md`.
 - `ai/decisions/README.md`: what was decided and why. Read the record before you change or restore

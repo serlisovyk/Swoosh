@@ -6,13 +6,17 @@ Where tasks live and which statuses they have: "Tracker" in `AGENTS.md`.
 One task is one branch that the author can review in one sitting. Larger work is several tasks.
 Sections marked _(optional)_ and empty ones are left out, without placeholders.
 
-The title starts with the area and stays short: `API:`, `Магазин:`, `Админка:`, `UI:`, `Shared:` or
+The title starts with the area and stays short: `API:`, `Веб:`, `Админка:`, `UI:`, `Shared:` or
 `Процесс:`.
 
 ## Порядок _(optional)_
 
-What this task comes after and why, what can go in parallel, what builds on it. Tasks are named by
-their id.
+What this task comes after and why; «Параллельно с…», the tasks that touch other files; what builds
+on it. Tasks are named by their id.
+
+## Решения автора (дата) _(optional)_
+
+Answers the author gave before the work started. They are final.
 
 ## Зачем
 
@@ -55,4 +59,4 @@ Keep the lines that apply:
 
 - [ ] Команды из раздела "Checks" в `AGENTS.md`
 - [ ] API: запросы руками, включая ошибки
-- [ ] Страница: браузер, десктоп и 390 px, мышь и клавиатура
+- [ ] Страница: браузер, как описано в `ai/rules/definition-of-done.md`

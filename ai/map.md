@@ -12,9 +12,11 @@ There is no app or package yet, only the workspace setup and the docs.
 | `pnpm-workspace.yaml`   | Workspace folders, the catalog of shared versions |
 | `tsconfig.base.json`    | Strict compiler options; every package extends it |
 | `AGENTS.md`             | Entry for AI agents; `CLAUDE.md` imports it       |
-| `ai/workflow.md`        | Steps of a task, git, definition of done          |
+| `ai/workflow.md`        | Steps of a task, one or several at once           |
 | `ai/task-template.md`   | Structure of a task in the tracker                |
 | `ai/rules/`             | What must hold in the code and the docs           |
+| `ai/prompts/`           | First messages for agent sessions                 |
+| `ai/skills/`            | Playbooks; `.claude/skills/` only points to them  |
 | `ai/decisions/`         | Dated decisions with their reasons                |
 | `ai/superpowers/specs/` | Designs                                           |
 | `ai/superpowers/plans/` | Plans of tasks                                    |
