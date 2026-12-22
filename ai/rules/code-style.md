@@ -65,7 +65,7 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.
 - In `apps/api` the parent and sibling files go by role: `module`, `resolver`, `controller`,
-  `service`, `repository`, `input`, `decorator`, `guard`, `filter`, `utils`, `config`, `constants`,
-  `types`, then the rest.
+  `middleware`, `service`, `repository`, `storage`, `input`, `decorator`, `guard`, `filter`,
+  `utils`, `config`, `constants`, `types`, then the rest.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.
