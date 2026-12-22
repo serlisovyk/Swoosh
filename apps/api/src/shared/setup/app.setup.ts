@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common'
 import helmet from 'helmet'
+import { REQUEST_ID_HEADER } from '../constants/index.js'
 import type { SetupOptions } from '../types/index.js'
 
 export function setupApp(
@@ -8,7 +9,11 @@ export function setupApp(
 ): void {
   app.use(helmet({ strictTransportSecurity: isProduction }))
 
-  app.enableCors({ origin: allowedOrigins, credentials: true })
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+    exposedHeaders: [REQUEST_ID_HEADER],
+  })
 
   app.enableShutdownHooks()
 }

@@ -66,6 +66,12 @@ describe('setupApp', () => {
     expect(headers.get(ALLOW_ORIGIN)).toBeNull()
   })
 
+  test('lets a page read the number of a request', async () => {
+    const headers = await request({ headers: { origin: WEB_ORIGIN } })
+
+    expect(headers.get('access-control-expose-headers')).toBe('X-Request-Id')
+  })
+
   test('sets the security headers', async () => {
     const headers = await request()
 

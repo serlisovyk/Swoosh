@@ -2,6 +2,16 @@ import type { INestApplication } from '@nestjs/common'
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals'
 import { createApp } from '../app.factory.js'
 
+const JSON_HEADERS = { 'content-type': 'application/json' }
+
+const PREFLIGHT = {
+  method: 'OPTIONS',
+  headers: {
+    origin: 'http://localhost:3100',
+    'access-control-request-method': 'POST',
+  },
+}
+
 describe('createApp', () => {
   let app: INestApplication
   let signalListeners: number
@@ -28,6 +38,21 @@ describe('createApp', () => {
     expect(response.headers.get('access-control-allow-origin')).toBe(
       allowedOrigin,
     )
+  })
+
+  test.each([
+    ['a good request', 200, {}],
+    [
+      'a broken body',
+      400,
+      { method: 'POST', body: '{', headers: JSON_HEADERS },
+    ],
+    ['a preflight request', 204, PREFLIGHT],
+  ])('gives %s a number', async (_name, status, init) => {
+    const response = await fetch(await app.getUrl(), init)
+
+    expect(response.status).toBe(status)
+    expect(response.headers.get('x-request-id')).toBeTruthy()
   })
 
   test('listens to the stop signal', () => {
