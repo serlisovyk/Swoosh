@@ -4,6 +4,7 @@ import { NestFactory } from '@nestjs/core'
 import { GraphQLModule } from '@nestjs/graphql'
 import { ErrorsModule } from '@/common/errors'
 import { getGraphqlConfig } from '@/common/graphql'
+import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { setupApp } from '@/shared/setup'
 import { ProbeResolver } from './probe.resolver'
@@ -14,6 +15,7 @@ export async function createProbeApp(isProduction = false): Promise<ProbeApp> {
     imports: [
       ErrorsModule,
       ValidationModule,
+      ThrottlerModule,
       GraphQLModule.forRoot<ApolloDriverConfig>({
         driver: ApolloDriver,
         ...getGraphqlConfig(isProduction),

@@ -2,6 +2,7 @@ import { HttpException, Logger } from '@nestjs/common'
 import { unwrapResolverError } from '@apollo/server/errors'
 import type { GraphQLFormattedError } from 'graphql'
 import { ERROR_CODE, type ErrorExtensions } from '@swoosh/shared'
+import { RateLimitException } from '@/common/throttler'
 import { ValidationException } from '@/common/validation'
 import { MIN_SERVER_ERROR_STATUS } from '@/shared/constants'
 import {
@@ -16,6 +17,13 @@ const logger = new Logger('GraphqlErrors')
 function toExceptionExtensions(exception: HttpException): ErrorExtensions {
   if (exception instanceof ValidationException) {
     return { code: ERROR_CODE.VALIDATION_FAILED, fields: exception.fields }
+  }
+
+  if (exception instanceof RateLimitException) {
+    return {
+      code: ERROR_CODE.TOO_MANY_REQUESTS,
+      retryAfter: exception.retryAfter,
+    }
   }
 
   const code = STATUS_TO_ERROR_CODE[exception.getStatus()]

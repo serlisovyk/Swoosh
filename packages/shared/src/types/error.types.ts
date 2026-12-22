@@ -10,4 +10,5 @@ export type FieldErrors = Record<string, FieldErrorCode>
 export interface ErrorExtensions {
   code: ErrorCode
   fields?: FieldErrors
+  retryAfter?: number
 }

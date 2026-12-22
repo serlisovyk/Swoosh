@@ -7,8 +7,9 @@ import {
   ResolveField,
   Resolver,
 } from '@nestjs/graphql'
+import { Throttle } from '@nestjs/throttler'
 import { ProbeInput } from './probe.input'
-import { PROBE_SECRET } from './probe.constants'
+import { PROBE_LIMIT, PROBE_SECRET } from './probe.constants'
 import { ProbeNode } from './probe.types'
 
 @Resolver(() => ProbeNode)
@@ -31,6 +32,12 @@ export class ProbeResolver {
   @ResolveField(() => String)
   broken(): string {
     throw new Error(PROBE_SECRET)
+  }
+
+  @Throttle({ default: PROBE_LIMIT })
+  @Mutation(() => String, { nullable: true })
+  guess(): string {
+    return 'guess'
   }
 
   @Mutation(() => String)

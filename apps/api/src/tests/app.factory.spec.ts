@@ -66,6 +66,16 @@ describe('createApp', () => {
     expect(response.headers.get('x-request-id')).toBeTruthy()
   })
 
+  test('limits the calls of an operation', async () => {
+    const response = await fetch(url, {
+      method: 'POST',
+      body: '{"query":"{ system { version } }"}',
+      headers: JSON_HEADERS,
+    })
+
+    expect(response.headers.get('x-ratelimit-limit')).toBe('60')
+  })
+
   test('listens to the stop signal', () => {
     expect(process.listenerCount('SIGTERM')).toBe(signalListeners + 1)
   })

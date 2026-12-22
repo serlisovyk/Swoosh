@@ -1,3 +1,5 @@
+import '@nestjs/common'
+import '@nestjs/core'
 import 'reflect-metadata'
 
 Object.assign(process.env, {
