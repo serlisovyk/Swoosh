@@ -7,9 +7,9 @@
 **Goal:** A git repository where `pnpm install` works on a fresh clone and packages can use each
 other and one strict TypeScript config.
 
-**Architecture:** pnpm workspaces over `apps/*` and `packages/*`, shared versions in the catalog, one
-`tsconfig.base.json` that every package extends. No package exists yet, so the setup is proven by
-two throwaway packages that are deleted before the commit.
+**Architecture:** pnpm workspaces over `apps/*` and `packages/*`, shared versions in the catalog,
+one `tsconfig.base.json` that every package extends. No package exists yet, so the setup is proven
+by two throwaway packages that are deleted before the commit.
 
 **Tech Stack:** Node 24, pnpm 12, TypeScript 6.0.
 
@@ -66,9 +66,9 @@ issue and plan (MY-815 to MY-825).
 
 - [ ] **Step 2: Create `.gitignore`**
 
-  `.gitignore`: `node_modules/`, `dist/`, `.next/`, `.turbo/`, `coverage/`,
-  `*.tsbuildinfo`, `next-env.d.ts`, `.env*` with `!.env.example`, `.DS_Store`,
-  `.claude/settings.local.json`, `.claude/worktrees/`, `.superpowers/`.
+  `.gitignore`: `node_modules/`, `dist/`, `.next/`, `.turbo/`, `coverage/`, `*.tsbuildinfo`,
+  `next-env.d.ts`, `.env*` with `!.env.example`, `.DS_Store`, `.claude/settings.local.json`,
+  `.claude/worktrees/`, `.superpowers/`.
 
 - [ ] **Step 3: Create `package.json` and `pnpm-workspace.yaml`**
 
@@ -135,8 +135,8 @@ issue and plan (MY-815 to MY-825).
 
   Run: `pnpm install`. Expected: exit 0, no engine warning, `pnpm-lock.yaml` created.
 
-  Set the version in `devEngines.runtime` to `^99.0.0` and run `pnpm install` again. Expected: exit 1
-  with `ERR_PNPM_BAD_RUNTIME_VERSION` and the wanted version. Restore `^24.15.0`.
+  Set the version in `devEngines.runtime` to `^99.0.0` and run `pnpm install` again. Expected: exit
+  1 with `ERR_PNPM_BAD_RUNTIME_VERSION` and the wanted version. Restore `^24.15.0`.
 
 - [ ] **Step 6: Check the ignore rules**
 
@@ -150,8 +150,7 @@ issue and plan (MY-815 to MY-825).
   `"typescript": "catalog:"` in `devDependencies` and a `tsconfig.json` that extends
   `../../tsconfig.base.json` and includes `src`.
 
-  - `@swoosh/probe-a` exports `./src/index.ts` with
-    `export const sizes: number[] = [40, 41]`.
+  - `@swoosh/probe-a` exports `./src/index.ts` with `export const sizes: number[] = [40, 41]`.
   - `@swoosh/probe-b` depends on `"@swoosh/probe-a": "workspace:*"`. Its `src/index.ts`:
 
     ```ts

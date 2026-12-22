@@ -50,26 +50,26 @@ the repository itself must read well to a stranger.
 
 How the repository is divided:
 
-| Approach                                                     | Trade-off                                                                  | Outcome                 |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------- |
-| `web`, `admin` and `api` apps with `shared` and `ui` packages | Admin code never reaches shoppers; two front-end builds to maintain        | **Chosen** **[author]** |
-| The admin panel as a section of the Next app                 | One front end fewer; the admin panel gains nothing from server rendering   | Rejected                |
-| Many small packages: `types`, `utils`, `hooks`, `config`     | Looks tidy; most would have one consumer, and types come from the schema   | Rejected                |
+| Approach                                                      | Trade-off                                                                | Outcome                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------- |
+| `web`, `admin` and `api` apps with `shared` and `ui` packages | Admin code never reaches shoppers; two front-end builds to maintain      | **Chosen** **[author]** |
+| The admin panel as a section of the Next app                  | One front end fewer; the admin panel gains nothing from server rendering | Rejected                |
+| Many small packages: `types`, `utils`, `hooks`, `config`      | Looks tidy; most would have one consumer, and types come from the schema | Rejected                |
 
 How tasks are run **[proposed]**:
 
-| Approach                  | Trade-off                                                                         | Outcome    |
-| ------------------------- | --------------------------------------------------------------------------------- | ---------- |
-| pnpm workspaces, Turborepo | Cache and task order; needed for "API schema, then types, then builds" later      | **Chosen** |
-| pnpm workspaces only      | One tool fewer; the order and the cache would be scripted by hand                  | Rejected   |
-| Nx                        | More features, more configuration and generated structure than three apps need    | Rejected   |
+| Approach                   | Trade-off                                                                      | Outcome    |
+| -------------------------- | ------------------------------------------------------------------------------ | ---------- |
+| pnpm workspaces, Turborepo | Cache and task order; needed for "API schema, then types, then builds" later   | **Chosen** |
+| pnpm workspaces only       | One tool fewer; the order and the cache would be scripted by hand              | Rejected   |
+| Nx                         | More features, more configuration and generated structure than three apps need | Rejected   |
 
 How branches reach `main` **[author]**:
 
-| Approach                            | Trade-off                                                               | Outcome    |
-| ----------------------------------- | ----------------------------------------------------------------------- | ---------- |
-| Rebase and a local fast-forward     | Simple for one author; CI reports only after a push                     | **Chosen** |
-| Pull requests                       | A visible review history and a CI gate; more steps for every small task | Rejected   |
+| Approach                        | Trade-off                                                               | Outcome    |
+| ------------------------------- | ----------------------------------------------------------------------- | ---------- |
+| Rebase and a local fast-forward | Simple for one author; CI reports only after a push                     | **Chosen** |
+| Pull requests                   | A visible review history and a CI gate; more steps for every small task | Rejected   |
 
 ## Structure
 
@@ -91,12 +91,12 @@ options.
 
 Ports **[proposed]**, chosen so that Swoosh and Atrium can run at the same time:
 
-| App        | Port |
-| ---------- | ---- |
-| web        | 3100 |
-| api        | 4100 |
-| admin      | 5200 |
-| Storybook  | 6006 |
+| App       | Port |
+| --------- | ---- |
+| web       | 3100 |
+| api       | 4100 |
+| admin     | 5200 |
+| Storybook | 6006 |
 
 A taken port is an error, not a silent move to the next one.
 
@@ -104,16 +104,16 @@ A taken port is an error, not a silent move to the next one.
 
 ### Apps
 
-- **api**: starts and answers `GET /` with `{ "name": "Swoosh Store" }`, the name taken from `shared`.
-  Nest 12 is published as ES modules, so the app is an ES module too **[proposed]**. `dev` restarts
-  on change; `start` runs the build.
+- **api**: starts and answers `GET /` with `{ "name": "Swoosh Store" }`, the name taken from
+  `shared`. Nest 12 is published as ES modules, so the app is an ES module too **[proposed]**. `dev`
+  restarts on change; `start` runs the build.
 - **web**: one placeholder page with the shop name from `shared`, CSS Modules, no Tailwind.
 - **admin**: one placeholder page with the same name, CSS Modules, no Tailwind. No router yet.
 - React Compiler is on in both front ends and in Storybook, as in the old shop and Atrium
   **[proposed]**.
 - Each app has `dev`, `build`, `typecheck`, `test` and a way to run the build: `start`, or `preview`
-  in admin. Each has one test that fails if the app or its page does not render or answer.
-  Jest runs the tests everywhere **[author]**.
+  in admin. Each has one test that fails if the app or its page does not render or answer. Jest runs
+  the tests everywhere **[author]**.
 
 ### `@swoosh/shared`
 
@@ -130,8 +130,8 @@ limits from here. API response types do not belong here; they will come from the
 
 ### `@swoosh/ui`
 
-The package exposes its source and has no build of its own; Next and Vite compile it
-**[proposed]**. A bundle could lose the `'use client'` boundaries Next needs.
+The package exposes its source and has no build of its own; Next and Vite compile it **[proposed]**.
+A bundle could lose the `'use client'` boundaries Next needs.
 
 The storefront follows the Figma design almost one to one **[author]**, so the design decides the
 look and the old code only helps to build it. The design has no admin screens.
@@ -163,8 +163,8 @@ Oxlint with type-aware rules, and Oxfmt, if they pass a probe **[proposed]**; ES
 (typescript-eslint, strict type-checked) and Prettier if they do not. Stylelint checks CSS in both
 cases.
 
-The probe is a file with nine mistakes. The Biome trial in Atrium recorded only four of its nine
-(1 to 4 here); the rest are chosen for this stack.
+The probe is a file with nine mistakes. The Biome trial in Atrium recorded only four of its nine (1
+to 4 here); the rest are chosen for this stack.
 
 1. A Drizzle query without `await`.
 2. An array inside a template string.
@@ -197,26 +197,25 @@ Commits; no tool enforces it.
 
 ### Turborepo and commands
 
-| Command             | What it does                                                               |
-| ------------------- | -------------------------------------------------------------------------- |
-| `pnpm dev`          | Builds `shared`, then runs it in watch mode with the three apps and Storybook |
-| `pnpm build`        | Builds everything in dependency order                                      |
-| `pnpm lint`         | Linter and Stylelint                                                       |
-| `pnpm format`       | Formats; `format:check` only checks                                        |
-| `pnpm typecheck`    | Types in every package                                                     |
-| `pnpm test`         | Tests in every package                                                     |
-| `pnpm verify`       | Format check, lint, types, tests, build                                    |
+| Command          | What it does                                                                  |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `pnpm dev`       | Builds `shared`, then runs it in watch mode with the three apps and Storybook |
+| `pnpm build`     | Builds everything in dependency order                                         |
+| `pnpm lint`      | Linter and Stylelint                                                          |
+| `pnpm format`    | Formats; `format:check` only checks                                           |
+| `pnpm typecheck` | Types in every package                                                        |
+| `pnpm test`      | Tests in every package                                                        |
+| `pnpm verify`    | Format check, lint, types, tests, build                                       |
 
 Turborepo caches `build`, `typecheck` and `test` locally. Environment variables that affect a result
 are declared, so a stale build is not reused. The remote cache stays off.
 
 ### CI
 
-One GitHub Actions workflow on every push: install with a frozen lockfile, then the
-checks of `pnpm verify` as separate steps, so a failure names itself. Node and pnpm versions are
-read from the repository. The token can only read the contents, third-party actions are pinned by
-commit hash, and a new push cancels the previous run of the same branch. CI is a
-signal, not a lock on `main`.
+One GitHub Actions workflow on every push: install with a frozen lockfile, then the checks of
+`pnpm verify` as separate steps, so a failure names itself. Node and pnpm versions are read from the
+repository. The token can only read the contents, third-party actions are pinned by commit hash, and
+a new push cancels the previous run of the same branch. CI is a signal, not a lock on `main`.
 
 It needs a GitHub repository. Creating it, its name and its visibility are the author's decision
 when that task starts; until then the work stays local.
@@ -250,8 +249,7 @@ fast-forward, without pull requests **[author]**.
   without a page reload.
 - `pnpm verify` passes on Windows and in CI. A second `pnpm build` without changes comes from the
   cache; a change in `shared` rebuilds the packages that use it.
-- A commit with a planted mistake is stopped, and a pushed branch with a type error is red
-  in CI.
+- A commit with a planted mistake is stopped, and a pushed branch with a type error is red in CI.
 
 ## Risks
 

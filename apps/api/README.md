@@ -7,8 +7,8 @@ The API of Swoosh Store: a Nest application in ES modules. It listens on port 41
 { "name": "Swoosh Store" }
 ```
 
-A taken port is an error: the app does not move to another one. On Windows a program that listens
-on one address only, such as `127.0.0.1`, does not count as taking it, so both start.
+A taken port is an error: the app does not move to another one. On Windows a program that listens on
+one address only, such as `127.0.0.1`, does not count as taking it, so both start.
 
 ## Commands
 

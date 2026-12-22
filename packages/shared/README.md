@@ -4,7 +4,7 @@ Constants and pure functions that more than one app uses: the shop name, the lim
 the phone format.
 
 ```ts
-import { SHOP_NAME } from "@swoosh/shared";
+import { SHOP_NAME } from '@swoosh/shared'
 ```
 
 ## What belongs here

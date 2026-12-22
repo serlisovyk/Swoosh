@@ -5,8 +5,8 @@ page with the shop name.
 
 ## Commands
 
-Run them here, or from the root with `pnpm --filter @swoosh/admin <command>`. The app loads the compiled
-`@swoosh/shared`, so build it first: `pnpm --filter @swoosh/shared build`.
+Run them here, or from the root with `pnpm --filter @swoosh/admin <command>`. The app loads the
+compiled `@swoosh/shared`, so build it first: `pnpm --filter @swoosh/shared build`.
 
 - `pnpm dev` serves the app at <http://localhost:5200> and reloads it on change.
 - `pnpm build` compiles to `dist`.
