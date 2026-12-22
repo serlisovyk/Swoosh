@@ -2,6 +2,7 @@ import { defineConfig } from 'oxlint'
 
 export default defineConfig({
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'promise'],
+  jsPlugins: ['./oxlint.plugin.ts'],
   categories: { correctness: 'error', suspicious: 'error' },
   options: { typeAware: true, reportUnusedDisableDirectives: 'error' },
   ignorePatterns: ['**/next-env.d.ts', '.claude/worktrees/**'],
@@ -16,6 +17,10 @@ export default defineConfig({
     'import/no-cycle': 'error',
     'import/no-duplicates': 'error',
     'import/no-unassigned-import': 'off',
+
+    'swoosh/no-returned-ternary': 'error',
+    'swoosh/no-inline-intersection': 'error',
+    'swoosh/no-comments': 'error',
 
     'typescript/ban-ts-comment': 'error',
     'typescript/consistent-type-imports': 'error',
@@ -73,7 +78,10 @@ export default defineConfig({
     {
       files: ['**/*.spec.{ts,tsx}'],
       plugins: ['jest'],
-      rules: { 'jest/prefer-importing-jest-globals': 'error' },
+      rules: {
+        'jest/prefer-importing-jest-globals': 'error',
+        'jest/padding-around-all': 'error',
+      },
     },
   ],
 })

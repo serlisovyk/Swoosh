@@ -316,6 +316,7 @@ describe('setupLogger', () => {
     controller.abort()
 
     await expect(response).rejects.toThrow('aborted')
+
     await waitFor('request aborted')
 
     const lines = readLines()
