@@ -41,5 +41,10 @@ jobs:
       - name: Tests
         run: pnpm test
 
+      - name: Tests with the database
+        run: |
+          pnpm --filter @swoosh/api db:up
+          pnpm test:integration
+
       - name: Linter
         run: pnpm lint

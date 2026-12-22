@@ -10,6 +10,7 @@
     "build": "turbo run build",
     "typecheck": "tsc && turbo run typecheck",
     "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
     "lint": "oxlint && stylelint \"**/*.css\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
