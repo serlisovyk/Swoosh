@@ -3,9 +3,9 @@ import { unwrapResolverError } from '@apollo/server/errors'
 import type { GraphQLFormattedError } from 'graphql'
 import { ERROR_CODE, type ErrorExtensions } from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
+import { MIN_SERVER_ERROR_STATUS } from '@/shared/constants'
 import {
   INTERNAL_MESSAGE,
-  MIN_SERVER_ERROR_STATUS,
   REQUEST_ERROR_CODES,
   STATUS_TO_ERROR_CODE,
   SUGGESTION_PATTERN,

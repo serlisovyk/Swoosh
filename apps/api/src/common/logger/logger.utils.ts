@@ -2,11 +2,10 @@ import { randomUUID } from 'node:crypto'
 import type { LogLevel } from '@nestjs/common'
 import type { LogThreshold } from '@/common/config'
 import {
-  CIRCULAR_CAUSE,
   MIN_CLIENT_ERROR_STATUS,
   MIN_SERVER_ERROR_STATUS,
-  UUID_PATTERN,
-} from './logger.constants'
+} from '@/shared/constants'
+import { CIRCULAR_CAUSE, UUID_PATTERN } from './logger.constants'
 
 export function toLogLevels(threshold: LogThreshold): LogLevel[] {
   if (threshold === 'silent') return []

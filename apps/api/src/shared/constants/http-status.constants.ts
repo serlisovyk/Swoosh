@@ -1,0 +1,3 @@
+export const MIN_CLIENT_ERROR_STATUS = 400
+
+export const MIN_SERVER_ERROR_STATUS = 500
