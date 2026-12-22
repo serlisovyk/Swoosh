@@ -1,60 +1,109 @@
 # Workflow
 
-The steps of a task, from the tracker to `main`.
+The path of a task from the tracker to `main`. Git: `ai/rules/git.md`. The gate before handing over:
+`ai/rules/definition-of-done.md`.
 
-1. **Read the task in full**, with what blocks it. If it is ambiguous or contradicts a rule or a
-   decision, ask before writing.
-2. **Branch** off the latest `main`: `my-<n>-<slug>`, a short English slug. Use a separate worktree
-   in `.claude/worktrees/` when another task is in progress at the same time. Move the task to
-   `In Progress`.
-3. **Plan.** `ai/superpowers/plans/<date>-<slug>.md`: what changes, in which files, how it is
-   checked. A small change in one file needs none. New behavior that no spec covers also needs a
-   spec in `ai/superpowers/specs/`. Both are committed before the code. Stop for the author's
-   approval when the task says «решить в плане» or the plan holds a choice that is the author's.
-4. **Build**, test first (`ai/rules/testing.md`), in logical commits. When the plan turns out wrong,
-   fix the plan in the same branch.
-5. **Update the docs** the change made wrong (`ai/rules/docs.md`).
-6. **Check**: the definition of done below, then your own reading of `git diff main...HEAD` line by
-   line, then a review by a fresh agent when the change is more than trivial. Fixes go into the
-   commits they belong to.
-7. **Report** and move the task to `In Review`. Stop here: silence is not approval.
-8. **Merge** after an explicit yes, then move the task to `Done`:
+## 1. Read the task
 
-   ```bash
-   git switch my-<n>-<slug>
-   git rebase main
-   git switch main
-   git merge --ff-only my-<n>-<slug>
-   git branch -d my-<n>-<slug>
-   ```
+- Read all of it: «Порядок», «Решения автора», the checklists, the relations. A task whose blocker
+  is not `Done` is not started.
+- Compare it with `ai/decisions/` and the rules of its area. When the task is ambiguous, contradicts
+  one of them or is larger than one branch, ask before writing anything.
+- Ask in a plain message, with the options and your recommendation, all questions at once. Do not
+  ask what the repository already answers.
 
-   A branch in a worktree is rebased inside it, without the first `git switch`; the rest runs in the
-   main checkout, with `git worktree remove .claude/worktrees/<name>` before `git branch -d`.
+## 2. Branch
 
-   The checks run on the result before the task is `Done`. A red `main` is fixed at once.
+Off the latest `main`, named `my-<n>-<slug>`. In its own worktree when any other task is in
+progress. Then move the task to `In Progress`.
 
-## Commits
+## 3. Get oriented
 
-- Conventional Commits in English, without a scope: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`,
-  `build:`, `ci:`, `chore:`. The subject says what changed, never `update` or `changes`.
-- One commit is one logical step that works on its own. A test is committed together with the code
-  it covers.
-- An agent ends the message with its `Co-Authored-By:` line.
-- A branch is not merged yet, so its history may be rewritten (`git commit --fixup`, then an
-  autosquash rebase). `main` is never rewritten.
-- A git hook is never skipped with `--no-verify`.
+Read `ai/map.md`, the rules of what you touch, the decisions about it and the matching playbook in
+`ai/skills/`. Stop when you know where the change goes; do not explore the whole repository. Look
+for an existing helper, component or constant before planning a new one.
 
-## Definition of done
+## 4. Plan
 
-- The task's «Готово когда» holds, and each point was seen, not assumed.
-- The code follows `ai/rules/`. Nothing is left behind: dead code, unused exports, probe files.
-- New behavior has a test that fails without it.
-- Every check under "Checks" in `AGENTS.md` passes.
-- A changed page was used in the browser at desktop width and at 390 px, by mouse and keyboard. A
-  changed endpoint was called by hand, with its errors.
-- The docs are true again.
+- A plan is needed for anything beyond a small change in one file:
+  `ai/superpowers/plans/<date>-<slug>.md`. It names the files, the order of work, the tests and how
+  the result is checked, and it is shorter than the code it describes.
+- A spec in `ai/superpowers/specs/` is needed when behavior appears or changes and no spec covers
+  it: what a person sees or an API client gets, including empty data and errors.
+- Both go into one commit before the code.
+- **Stop for the author's approval** when the task says «решить в плане», when the plan adds a
+  library that is not in the stack, or when it holds a choice that is hard to undo. Otherwise go on.
 
-## Report
+## 5. Build
 
-In Russian, in plain words: what was done; the branch; what was checked and how; what the review
-found; what was not checked or was left out.
+- Test first (`ai/rules/testing.md`), in logical commits.
+- Between commits, check only the package you touch and those that depend on it.
+- **The plan turned out wrong:** a detail is corrected in the plan, in the same branch. If the goal,
+  the scope or an approved choice changes, stop and ask.
+- **Something else is broken or missing:** do not fix it here. Name it in the report; the author
+  decides whether it becomes a task. The exception is what blocks this task.
+- **A check fails and the reason is unclear:** find the cause first. After three failed attempts
+  stop and report what was tried.
+- Library behavior is checked in its documentation or by running it, not recalled.
+
+## 6. Update the docs
+
+What the change made wrong, and nothing else (`ai/rules/docs.md`).
+
+## 7. Review your own work
+
+- Walk `ai/skills/self-review.md` over the whole diff and fix what it finds.
+- Then a fresh agent that did not write the code reviews the branch, unless the change is trivial.
+  Give it the task, the plan and the diff range, not your own conclusions.
+- Judge each finding: fix it, or say in the report why it stays. Fixes go into the commits they
+  belong to.
+
+## 8. Check
+
+Run all checks of `AGENTS.md` once, after the last edit, and go through
+`ai/rules/definition-of-done.md` point by point. An edit after that means another run.
+
+## 9. Report and stop
+
+Report in Russian, move the task to `In Review` and stop. The report is readable without opening the
+diff:
+
+- what was done, point by point, and the name of the branch;
+- what was checked, how and with what result; what was not checked;
+- «Самопроверка и ревью»: what was found and what was done about it;
+- choices made on the way that the author may want to change;
+- what was left out and what was noticed on the side.
+
+## 10. Approval
+
+- Only an explicit yes to this branch is an approval. Silence, «продолжай» or a yes to another
+  branch is not.
+- Requested changes go back through steps 5 to 9 on the same branch.
+- The author may edit the branch directly: look at their changes first, keep them, and put them into
+  the commits they belong to.
+
+## 11. Merge
+
+`ai/skills/merge.md`. Then the task is `Done`, with a comment in the tracker: the commits, and what
+was decided or left unchecked.
+
+## Several tasks at once
+
+One session leads (`ai/prompts/orchestrator.md`), each task has its own agent
+(`ai/prompts/task.md`).
+
+- **Can run together:** at most three tasks, none blocking another, each in its own app, package or
+  module.
+- **Run alone:** a change of `tsconfig.base.json`, the root `package.json`, the linter, the task
+  runner or CI, and any mass move or rename. Adding a package to the catalog in
+  `pnpm-workspace.yaml` is not such a change.
+- **One worktree per task.** Nobody works in the main checkout or in another task's worktree.
+- **Shared files.** `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `ai/map.md`, `AGENTS.md`, `README.md`
+  and `ai/decisions/README.md` are touched by many tasks. Change only your own lines and never
+  reorder the rest. The branch merged later resolves the conflict (`ai/skills/merge.md`).
+- **A shared package is changed by one task at a time.** If two tasks need the same new thing in
+  `shared` or `ui`, it becomes a task of its own that comes first.
+- **Servers.** A port belongs to its app (`ai/map.md`). When the port is taken, use another one for
+  the check; never stop a process you did not start. Stop your own servers when done.
+- **Reviews and merges go one by one.** After each merge the remaining branches are rebased and
+  checked again.
