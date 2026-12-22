@@ -17,7 +17,8 @@ An online sneaker shop: a storefront, an admin panel and an API in one repositor
 pnpm install
 ```
 
-The install stops with an error if the Node.js version does not fit.
+The install stops with an error if the Node.js version does not fit. Then create `apps/api/.env`:
+its [README](apps/api/README.md#environment) lists the values.
 
 Start everything, or one app:
 

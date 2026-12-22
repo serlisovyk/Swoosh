@@ -1,8 +1,8 @@
 # API
 
-For `apps/api`. Today the app only starts and answers `GET /`; the rules below apply from milestone
-2, except this one: the `tsconfig.json` of the API overrides the base with `module: NodeNext` and
-adds the decorator options.
+For `apps/api`. The rules about layers, input, the database and access apply from the first code
+they cover. The `tsconfig.json` of the API overrides the base with `module: NodeNext` and adds the
+decorator options.
 
 ## Folders
 
@@ -11,8 +11,10 @@ adds the decorator options.
 - `src/common/`: what Nest creates and features share: modules, guards, filters.
 - `src/shared/`: code that does not need Nest's container: setup functions, constants, helpers,
   types.
-- The test for the last two: does creating it need the container? Yes means `common`, no means
-  `shared`. `shared` imports from neither of the others, `common` never from `modules`.
+- Types of `src/shared` lie in `src/shared/types/`. A module of `common` or `modules` keeps its
+  types in its own folder.
+- The test for `common` and `shared`: does creating it need the container? Yes means `common`, no
+  means `shared`. `shared` imports from neither of the others, `common` never from `modules`.
 
 ## Layers
 
@@ -40,7 +42,11 @@ A request goes one way: resolver or controller, service, repository.
 - Environment variables are checked at start; the app does not start without a required one, and the
   message names it without its value.
 - Code reads them through the config service, never through `process.env`.
-- Each variable is listed in `.env.example`. Real `.env` files stay out of git.
+- A new variable goes to the class in `config.schema.ts`, to `AppEnv`, `.env.example`,
+  `jest.setup.ts` and the README. Node loads `.env`, the config module only checks what is there.
+- `.env.example` describes each value in words, with an example, and separates the variables by an
+  empty line.
+- Real `.env` files stay out of git.
 - `get<Name>Config` returns options and changes nothing; `setup<Name>(app)` changes the app and
   returns nothing. The entry file and the tests use the same setup.
 

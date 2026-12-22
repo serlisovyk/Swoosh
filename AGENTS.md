@@ -32,7 +32,8 @@ still planned.
 | CI                | GitHub Actions                                       | in place    |
 | Database          | PostgreSQL and Drizzle                               | milestone 2 |
 | API style         | GraphQL, schema generated from Nest classes          | milestone 2 |
-| Validation        | class-validator and class-transformer                | milestone 2 |
+| Validation        | class-validator and class-transformer                | in place    |
+| API settings      | `@nestjs/config`; security headers from helmet       | in place    |
 | Captcha           | Cloudflare Turnstile, checked by the API             | with login  |
 
 A part arrives with its task: do not install it earlier. A library that is not in the table needs

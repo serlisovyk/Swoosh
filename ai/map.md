@@ -14,6 +14,8 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.github/workflows/ci.yml` | The checks of `pnpm verify` on every push               |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
+| `apps/api/src/common`      | What Nest creates and features share: `config`          |
+| `apps/api/src/shared`      | Code without Nest's container: `setup`, `types`         |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, field limits, phone format |

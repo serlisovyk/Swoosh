@@ -48,7 +48,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
   in `src`. A topic with more than one file gets its own folder there with its constants, types,
   tests and an `index.ts`: `constants/field-limits/`.
-- A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`.
+- A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`. In `apps/api`
+  it lies in a `tests/` folder there: `config/tests/config.utils.spec.ts`.
 - A file or a folder appears when there is something to put in it.
 
 ## Imports and exports
