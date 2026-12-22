@@ -5,6 +5,7 @@ import { ErrorsModule } from '@/common/errors'
 import { GraphqlModule } from '@/common/graphql'
 import { ValidationModule } from '@/common/validation'
 import { SystemModule } from '@/modules/system'
+import { UsersModule } from '@/modules/users'
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { SystemModule } from '@/modules/system'
     ValidationModule,
     GraphqlModule,
     SystemModule,
+    UsersModule,
   ],
 })
 export class AppModule {}

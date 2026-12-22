@@ -6,6 +6,7 @@ allowBuilds:
   '@parcel/watcher': false
   '@apollo/protobufjs': false
   '@swc/core': false
+  argon2: false
 
 catalog:
   '@jest/globals': ^30.5.2

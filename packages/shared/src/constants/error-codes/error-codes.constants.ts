@@ -14,4 +14,5 @@ export const FIELD_ERROR_CODE = {
   TOO_SHORT: 'TOO_SHORT',
   TOO_LONG: 'TOO_LONG',
   INVALID: 'INVALID',
+  TAKEN: 'TAKEN',
 } as const

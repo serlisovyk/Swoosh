@@ -1,0 +1,31 @@
+import { Injectable } from '@nestjs/common'
+import { hash } from 'argon2'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { ValidationException } from '@/common/validation'
+import { UsersRepository } from './users.repository'
+import type { NewUserInput } from './users.input'
+import type { User, UserRole } from './users.types'
+
+@Injectable()
+export class UsersService {
+  constructor(private readonly usersRepository: UsersRepository) {}
+
+  async create(
+    { password, ...details }: NewUserInput,
+    role: UserRole,
+  ): Promise<User> {
+    const passwordHash = await hash(password)
+
+    const user = await this.usersRepository.insert({
+      ...details,
+      passwordHash,
+      role,
+    })
+
+    if (!user) {
+      throw new ValidationException({ email: FIELD_ERROR_CODE.TAKEN })
+    }
+
+    return user
+  }
+}

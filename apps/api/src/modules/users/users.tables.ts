@@ -14,3 +14,12 @@ export const users = pgTable('users', {
     .notNull()
     .defaultNow(),
 })
+
+export const USER_COLUMNS = {
+  id: users.id,
+  email: users.email,
+  name: users.name,
+  phone: users.phone,
+  role: users.role,
+  createdAt: users.createdAt,
+}

@@ -1,0 +1,115 @@
+import type { INestApplication } from '@nestjs/common'
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from '@jest/globals'
+import { verify } from 'argon2'
+import { plainToInstance } from 'class-transformer'
+import { DatabaseService } from '@/common/database'
+import { createTestApp, sendQuery } from '@/tests/utils/app.utils'
+import { resetDatabase } from '@/tests/utils/database.utils'
+import { UsersService } from '../users.service'
+import type { users } from '../users.tables'
+import { NewUserInput } from '../users.input'
+import { USER_ROLE } from '../users.constants'
+
+const INPUT = { email: 'buyer@example.com', password: 'secret123' }
+
+const TAKEN = { fields: { email: 'TAKEN' } }
+
+type StoredUser = Pick<typeof users.$inferSelect, 'email' | 'passwordHash'>
+
+describe('users', () => {
+  let app: INestApplication
+  let database: DatabaseService
+  let usersService: UsersService
+
+  beforeAll(async () => {
+    app = await createTestApp()
+    database = app.get(DatabaseService)
+    usersService = app.get(UsersService)
+  })
+
+  beforeEach(async () => {
+    await resetDatabase(database)
+  })
+
+  afterAll(async () => {
+    await app.close()
+  })
+
+  async function findRows(): Promise<StoredUser[]> {
+    const { rows } = await database.db.$client.query<StoredUser>(
+      'select email, password_hash as "passwordHash" from users',
+    )
+
+    return rows
+  }
+
+  test('creates a user and returns no hash of the password', async () => {
+    const user = await usersService.create(INPUT, USER_ROLE.USER)
+
+    expect(user).toEqual({
+      id: expect.any(String),
+      email: INPUT.email,
+      name: null,
+      phone: null,
+      role: 'USER',
+      createdAt: expect.any(Date),
+    })
+  })
+
+  test('stores an argon2 hash of the password', async () => {
+    await usersService.create(INPUT, USER_ROLE.USER)
+
+    const [row] = await findRows()
+    const passwordHash = row?.passwordHash ?? ''
+
+    expect(passwordHash).toMatch(/^\$argon2id\$/)
+    expect(await verify(passwordHash, INPUT.password)).toBe(true)
+  })
+
+  test('refuses the same email in another case', async () => {
+    await usersService.create(INPUT, USER_ROLE.USER)
+
+    const second = plainToInstance(NewUserInput, {
+      ...INPUT,
+      email: ' BUYER@Example.com ',
+    })
+
+    await expect(
+      usersService.create(second, USER_ROLE.USER),
+    ).rejects.toMatchObject(TAKEN)
+    expect(await findRows()).toHaveLength(1)
+  })
+
+  test('creates one user when two requests come at once', async () => {
+    const results = await Promise.allSettled([
+      usersService.create(INPUT, USER_ROLE.USER),
+      usersService.create(INPUT, USER_ROLE.USER),
+    ])
+
+    expect(results.map(({ status }) => status).toSorted()).toEqual([
+      'fulfilled',
+      'rejected',
+    ])
+    expect(results.find(({ status }) => status === 'rejected')).toMatchObject({
+      reason: TAKEN,
+    })
+    expect(await findRows()).toHaveLength(1)
+  })
+
+  test('has no field with a password in the GraphQL schema', async () => {
+    const response = await sendQuery(
+      app,
+      '{ __schema { types { fields { name } } } }',
+    )
+
+    expect(JSON.stringify(response)).toContain('isDatabaseAvailable')
+    expect(JSON.stringify(response)).not.toMatch(/password/i)
+  })
+})
