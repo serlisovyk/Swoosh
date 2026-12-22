@@ -20,12 +20,12 @@ Figma design almost one to one.
 | Language          | TypeScript 6.0, strict; Node 24, at least 24.15      | in place    |
 | Linter, formatter | Oxlint with type-aware rules, Oxfmt                  | MY-821      |
 | CSS linter        | Stylelint                                            | MY-821      |
-| Shared code       | `@swoosh/shared`: constants and pure functions       | MY-817      |
+| Shared code       | `@swoosh/shared`: constants and pure functions       | in place    |
 | API               | Nest 12, ES modules                                  | MY-818      |
 | Storefront        | Next 16, App Router                                  | MY-819      |
 | Admin panel       | React 19 and Vite                                    | MY-820      |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
-| Tests             | Vitest                                               | from MY-817 |
+| Tests             | Vitest                                               | in place    |
 | Task runner       | Turborepo                                            | MY-823      |
 | CI                | GitHub Actions                                       | MY-825      |
 | Database          | PostgreSQL and Drizzle                               | milestone 2 |
@@ -73,6 +73,8 @@ the only place that describes the tracker.
 
 ## Checks
 
-Today there is one check: `pnpm install --frozen-lockfile` passes and leaves `git status` clean. The
-task that adds a tool adds its command here. The target is one command, `pnpm verify` (planned,
+- `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
+- `pnpm -r typecheck`, `pnpm -r test` and `pnpm -r build` pass.
+
+The task that adds a tool adds its command here. The target is one command, `pnpm verify` (planned,
 MY-823), that runs all of them.

@@ -1,6 +1,6 @@
 # Testing
 
-Vitest runs the tests of every package (planned, from MY-817).
+Vitest runs the tests of every package.
 
 ## Test first
 

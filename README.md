@@ -2,8 +2,7 @@
 
 An online sneaker shop: a storefront, an admin panel and an API in one repository.
 
-> The project is being rebuilt from scratch. The repository has no apps yet, only the workspace
-> setup.
+> The project is being rebuilt from scratch. The repository has no apps yet.
 
 ## Requirements
 
@@ -17,6 +16,18 @@ pnpm install
 ```
 
 The install stops with an error if the Node.js version does not fit.
+
+## Checks
+
+```bash
+pnpm -r typecheck
+pnpm -r test
+pnpm -r build
+```
+
+## Packages
+
+- [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
 
 ## Documents
 
