@@ -11,5 +11,6 @@ catalog:
   '@jest/globals': ^30.5.2
   '@swc/core': ^1.16.32
   '@swc/jest': ^0.2.39
+  '@types/node': ^24
   jest: ^30.5.2
   typescript: ~6.0.3
