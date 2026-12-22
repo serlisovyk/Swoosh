@@ -43,9 +43,11 @@ export function toLoggedError(value: unknown, seen = new Set()): unknown {
   const { name, message, stack, cause } = value
 
   const loggedCause = cause ? { cause: toLoggedError(cause, seen) } : {}
+
   const error = new Error(message, loggedCause)
 
   Object.defineProperty(error, 'name', { value: name, configurable: true })
+
   error.stack = stack
 
   return error

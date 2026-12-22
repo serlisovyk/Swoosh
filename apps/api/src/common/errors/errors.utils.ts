@@ -28,6 +28,7 @@ export function formatError(
   error: unknown,
 ): GraphQLFormattedError {
   const { message, locations, path, extensions } = formattedError
+
   const exception = unwrapResolverError(error)
 
   const isClientException =

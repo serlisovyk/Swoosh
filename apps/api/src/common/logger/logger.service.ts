@@ -23,6 +23,7 @@ export class AppLogger extends ConsoleLogger {
     params?: Record<string, unknown>,
   ): void {
     const requestId = requestIdStorage.getStore()
+
     const entries = Object.entries({
       ...params,
       ...(requestId && { requestId }),

@@ -14,10 +14,9 @@ export function logRequest(
   next: () => void,
 ): void {
   const startedAt = performance.now()
-  const requestId = toRequestId(
-    request.headers[REQUEST_ID_HEADER.toLowerCase()],
-  )
-  const { method, url = '' } = request
+  const { method, url = '', headers } = request
+
+  const requestId = toRequestId(headers[REQUEST_ID_HEADER.toLowerCase()])
 
   response.setHeader(REQUEST_ID_HEADER, requestId)
 
@@ -31,6 +30,7 @@ export function logRequest(
     requestIdStorage.run(requestId, () => {
       if (!response.writableFinished) {
         logger.warn('request aborted by the client', entry)
+
         return
       }
 
