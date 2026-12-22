@@ -22,7 +22,7 @@ Figma design almost one to one.
 | CSS linter        | Stylelint                                            | MY-821      |
 | Shared code       | `@swoosh/shared`: constants and pure functions       | in place    |
 | API               | Nest 12, ES modules                                  | in place    |
-| Storefront        | Next 16, App Router                                  | MY-819      |
+| Storefront        | Next 16, App Router                                  | in place    |
 | Admin panel       | React 19 and Vite                                    | MY-820      |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | MY-822      |
 | Tests             | Jest, compiled by SWC                                | in place    |

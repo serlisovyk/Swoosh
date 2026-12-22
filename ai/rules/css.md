@@ -1,6 +1,6 @@
 # CSS
 
-Plain CSS with CSS Modules (planned, MY-819). No Tailwind, preprocessor, CSS-in-JS or UI kit.
+Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 
 ## Where styles live
 
