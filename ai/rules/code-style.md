@@ -1,0 +1,58 @@
+# Code Style
+
+For every package. Formatting: no semicolons, single quotes, trailing commas, two spaces, 80
+characters wide. The formatter and the linter will enforce what they can (planned, MY-821); the rest
+is checked in review.
+
+## General
+
+- Simple and direct code over clever code. An abstraction appears when it removes real repetition,
+  not in advance.
+- Names are whole words: `context`, not `ctx`; no one-letter names. A function is a verb, a value is
+  a noun, a boolean starts with `is`, `has`, `can` or `should`.
+- Early `return` instead of nested `if`. No nested ternaries, no ternary that is itself returned:
+  use a guard.
+- A long condition, a calculation or an awaited value gets a named `const` before the `return`.
+- A limit, a repeated value and a regular expression are named constants, not literals in the middle
+  of the code. A text used once may stay in place.
+- Comments are rare: only a reason that the names and the structure cannot show. A lasting reason is
+  a decision record. A comment that repeats the code is deleted.
+- Blank lines separate the steps of a function: read, compute, write.
+- Exported functions, components and hooks are function declarations; arrow functions are for
+  callbacks and small local helpers.
+- `async` / `await`, and no promise left without `await`.
+
+## TypeScript
+
+- Strict options stay on. An element read by index may be `undefined`: handle it, do not assert it
+  away.
+- No `any`, no `as` to silence the compiler, no `@ts-ignore`. Unknown data is `unknown` and is
+  narrowed by a check. `as const` is fine.
+- `interface` for the shape of an object, `type` for unions and derived types.
+- An object shape in a signature has a name; it is not written inline.
+- No `enum`: an `as const` object and a union type derived from it. The API may need its own form
+  for GraphQL enums; that is settled in milestone 2.
+- Do not repeat a type that can be derived from a value, a table or a function.
+- Type-only imports use `import type`. A class that Nest reads at run time is imported as a value:
+  an injected class, and an input class that types a decorated parameter.
+
+## Files and names
+
+- Files and folders are kebab-case. The role is a suffix: `products.service.ts`, `price.utils.ts`,
+  `button.module.css`. Components and hooks have none: `button.tsx`, `use-cart.ts`.
+- One file, one responsibility. Types live in `*.types.ts`, constants in `*.constants.ts`, helpers
+  in `*.utils.ts`, not at the top of a component or a class.
+- Classes, components and types are PascalCase, functions and variables camelCase, constants
+  UPPER_SNAKE_CASE.
+- A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`.
+- A file or a folder appears when there is something to put in it.
+
+## Imports and exports
+
+- Named exports only, except where a tool requires a default one: a Next page, a config file.
+- A package is imported by its name and only through its declared entries.
+- An `index.ts` exports only what is used from outside its folder. Code outside the folder imports
+  from that index, not from a file inside it.
+- In code that Node runs after `tsc` (`apps/api`, `packages/shared`) a relative import names the
+  file with its extension: `./products/index.js`. Without it the types pass and Node fails at start.
+- Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.

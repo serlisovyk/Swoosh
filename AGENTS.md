@@ -1,0 +1,74 @@
+# Agent Instructions
+
+The instructions for every AI agent in this repository. Shared knowledge lives in `ai/`. Chat with
+the author in Russian; tasks are in Russian; code, commits and docs are in English.
+
+## Project
+
+Swoosh Store is an online sneaker shop: a storefront, an admin panel and an API in one pnpm
+monorepo, in strict TypeScript. It is rebuilt from scratch and is a portfolio project of one
+developer: clean, practical, proportional code that a stranger can read. The storefront follows its
+Figma design almost one to one.
+
+`ai/map.md` says what exists today. Most of the stack below is still planned.
+
+## Stack
+
+| Area              | Choice                                                        | Added by       |
+| ----------------- | ------------------------------------------------------------- | -------------- |
+| Workspaces        | pnpm 12 with a catalog of shared versions                     | in place       |
+| Language          | TypeScript 6.0, strict; Node 24, at least 24.15               | in place       |
+| Linter, formatter | Oxlint and Oxfmt if they pass a probe, or ESLint and Prettier | MY-815, MY-821 |
+| CSS linter        | Stylelint                                                     | MY-821         |
+| Shared code       | `@swoosh/shared`: constants and pure functions                | MY-817         |
+| API               | Nest 12, ES modules                                           | MY-818         |
+| Storefront        | Next 16, App Router                                           | MY-819         |
+| Admin panel       | React 19 and Vite                                             | MY-820         |
+| Components        | `@swoosh/ui`: own components, CSS Modules, Storybook          | MY-822         |
+| Tests             | Vitest                                                        | from MY-817    |
+| Task runner       | Turborepo                                                     | MY-823         |
+| CI                | GitHub Actions                                                | MY-825         |
+| Database          | PostgreSQL and Drizzle                                        | milestone 2    |
+| API style         | GraphQL, schema generated from Nest classes                   | milestone 2    |
+| Validation        | class-validator and class-transformer                         | milestone 2    |
+| Captcha           | Cloudflare Turnstile, checked by the API                      | with login     |
+
+A part arrives with its task: do not install it earlier. A library that is not in the table needs
+the author's yes.
+
+## Read first
+
+- `ai/map.md`: where things are, what is planned, what is left out on purpose.
+- `ai/workflow.md`: the steps of a task, git and the definition of done.
+- The rules of what you touch: `ai/rules/code-style.md` (always), `ai/rules/api.md`,
+  `ai/rules/react.md`, `ai/rules/css.md`, `ai/rules/testing.md`, `ai/rules/docs.md`.
+- `ai/decisions/README.md`: what was decided and why. Read the record before you change or restore
+  what it covers.
+- `ai/superpowers/` keeps specs and plans. Read only the one of the task at hand. MY-814 to MY-825
+  share `ai/superpowers/specs/2026-12-22-monorepo-base-design.md`: read "Order of work" and the part
+  about your task.
+
+## What never bends
+
+- No task work on `main`: one task is one branch.
+- A plan before code, for anything beyond a small change in one file.
+- The author approves every merge explicitly. Merges are local; no pull requests; `main` is never
+  force-pushed.
+- Creating a remote repository, pushing to it for the first time and publishing anything need the
+  author's yes.
+- A check is reported as passed only when its command ran and passed.
+
+## Tracker
+
+Linear, team `MY`, project **Swoosh**. A task is `MY-<n>`, a milestone is a stage of work. This is
+the only place that describes the tracker.
+
+- A new task goes straight to `Todo` and follows `ai/task-template.md`.
+- `In Progress`: the work has started. `In Review`: it is handed to the author. `Done`: it is
+  approved and merged.
+
+## Checks
+
+Today there is one check: `pnpm install --frozen-lockfile` passes and leaves `git status` clean. The
+task that adds a tool adds its command here. The target is one command, `pnpm verify` (planned,
+MY-823), that runs all of them.
