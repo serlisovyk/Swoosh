@@ -31,6 +31,7 @@ without being asked; the author confirms it.
 - [PostgreSQL with Drizzle](2026-12-22-postgresql-with-drizzle.md)
 - [GraphQL with the schema built from Nest classes](2026-12-22-graphql-from-classes.md)
 - [class-validator instead of zod](2026-12-22-class-validator-over-zod.md)
+- [Apollo as the GraphQL driver](2026-12-22-apollo-driver.md)
 - [Oxlint and Oxfmt instead of ESLint and Prettier](2026-12-22-oxlint-and-oxfmt.md)
 - [Jest runs the tests, not Vitest](2026-12-22-jest-over-vitest.md)
 - [Own logger on top of Nest's, no logging library](2026-12-22-own-logger.md)

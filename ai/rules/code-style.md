@@ -32,8 +32,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   narrowed by a check. `as const` is fine.
 - `interface` for the shape of an object, `type` for unions and derived types.
 - An object shape in a signature has a name; it is not written inline.
-- No `enum`: an `as const` object and a union type derived from it. The API may need its own form
-  for GraphQL enums; that is settled in milestone 2.
+- No `enum`: an `as const` object and a union type derived from it. A GraphQL enum is such an object
+  passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.
 - Do not repeat a type that can be derived from a value, a table or a function.
 - Type-only imports use `import type`. A class that Nest reads at run time is imported as a value:
   an injected class, and an input class that types a decorated parameter.
@@ -66,6 +66,6 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   the rest go alphabetically. An `import type` line is ordered by its path like any other.
 - In `apps/api` the parent and sibling files go by role: `module`, `resolver`, `controller`,
   `middleware`, `service`, `repository`, `storage`, `input`, `decorator`, `guard`, `filter`,
-  `utils`, `config`, `constants`, `types`, then the rest.
+  `exception`, `utils`, `config`, `constants`, `types`, then the rest.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

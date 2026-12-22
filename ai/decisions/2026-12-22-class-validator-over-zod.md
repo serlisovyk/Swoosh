@@ -1,6 +1,6 @@
 # class-validator instead of zod
 
-Date: 2026-12-22 · Status: accepted, not built (MY-828)
+Date: 2026-12-22 · Status: accepted
 
 ## Context
 

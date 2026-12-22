@@ -1,11 +1,20 @@
 # @swoosh/api
 
 The API of Swoosh Store: a Nest application in ES modules. It listens on the port from its
-environment, 4100 in development, and answers `GET /` with the shop name:
+environment, 4100 in development, and serves GraphQL at `/graphql`:
 
-```json
-{ "name": "Swoosh Store" }
+```graphql
+{
+  shop {
+    name
+  }
+}
 ```
+
+Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loads its scripts from
+`unpkg.com`. What a request may be and what an error looks like:
+[the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md). `GET /` answers with
+the shop name too.
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.

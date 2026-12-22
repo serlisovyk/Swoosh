@@ -1,6 +1,6 @@
 # GraphQL with the schema built from Nest classes
 
-Date: 2026-12-22 · Status: accepted, not built (MY-828)
+Date: 2026-12-22 · Status: accepted
 
 ## Context
 

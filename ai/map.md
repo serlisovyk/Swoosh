@@ -14,13 +14,20 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.github/workflows/ci.yml` | The checks of `pnpm verify` on every push               |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
-| `apps/api/src/common`      | Made by Nest, shared: `config`, `database`, `logger`    |
-| `apps/api/src/shared`      | No Nest container: `setup`, `constants`, `types`        |
+| `apps/api/src/common`      | What Nest creates and features share                    |
+| `.../common/config`        | Environment variables, checked at start                 |
+| `.../common/database`      | The Drizzle client and its pool                         |
+| `.../common/errors`        | The one format of an error                              |
+| `.../common/validation`    | The check of every input                                |
+| `.../common/graphql`       | The Apollo driver and its settings                      |
+| `.../common/logger`        | The logger and the number of a request                  |
+| `apps/api/src/shared`      | Code without Nest's container                           |
+| `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `docker-compose.yml`       | PostgreSQL for development, port 5433                   |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
-| `packages/shared`          | `@swoosh/shared`: shop name, field limits, phone format |
+| `packages/shared`          | `@swoosh/shared`: shop name, field formats, error codes |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |
 | `ai/task-template.md`      | Structure of a task in the tracker                      |

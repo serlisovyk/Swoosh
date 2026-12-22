@@ -29,14 +29,27 @@ A request goes one way: resolver or controller, service, repository.
 - A module reaches another one only through the service exported from its `index.ts`. Two modules
   never depend on each other: pick one direction.
 
+## GraphQL
+
+- The schema is built from classes. Every field names its type in the decorator when TypeScript
+  cannot say it: a number, a list, an enum, a nullable value.
+- The schema is built in memory at start and is not kept in git.
+- Every list has a bounded page size: nothing else limits the depth or the cost of a query.
+- What a client gets on an error: `ai/superpowers/specs/2026-12-22-graphql-errors-design.md`.
+
 ## Input and errors
 
 - Every input is a class checked by class-validator through one global `ValidationPipe`, which drops
   nothing silently: an unknown field is an error.
+- Every property of an input class has a validator, `@IsOptional()` included: without one the pipe
+  refuses the property as unknown.
 - Limits that the front ends also show (lengths, the phone format) come from `@swoosh/shared`.
 - Every text, number and list in an input has an upper limit.
-- Services throw Nest exceptions. No `try` / `catch` without a real way to recover. A message to the
-  client never contains a query, a stack or a secret.
+- Services throw Nest exceptions; the status gives the code of the error. A new code is added to
+  `@swoosh/shared`. No `try` / `catch` without a real way to recover. A message to the client never
+  contains a query, a stack or a secret.
+- A new constraint of class-validator that means more than `INVALID` gets its line in
+  `common/validation`.
 
 ## Configuration
 
