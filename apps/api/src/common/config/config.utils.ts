@@ -25,6 +25,8 @@ export function toAppConfig(env: EnvSchema): AppConfig {
     isProduction: env.NODE_ENV === NODE_ENV.PRODUCTION,
     webUrl: env.WEB_URL,
     adminUrl: env.ADMIN_URL,
+    isDevelopment: env.NODE_ENV === NODE_ENV.DEVELOPMENT,
+    logLevel: env.LOG_LEVEL,
   }
 }
 

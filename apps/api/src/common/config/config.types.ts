@@ -1,12 +1,16 @@
-import type { NODE_ENV } from './config.constants.js'
+import type { LOG_LEVELS, NODE_ENV } from './config.constants.js'
 
 export type NodeEnv = (typeof NODE_ENV)[keyof typeof NODE_ENV]
+
+export type LogThreshold = (typeof LOG_LEVELS)[number]
 
 export interface AppConfig {
   port: number
   isProduction: boolean
   webUrl: string
   adminUrl: string
+  isDevelopment: boolean
+  logLevel: LogThreshold
 }
 
 export interface DatabaseConfig {

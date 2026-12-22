@@ -4,6 +4,16 @@ export const NODE_ENV = {
   PRODUCTION: 'production',
 } as const
 
+export const LOG_LEVELS = [
+  'silent',
+  'fatal',
+  'error',
+  'warn',
+  'log',
+  'debug',
+  'verbose',
+] as const
+
 export const PORT_PATTERN = /^\d+$/
 
 export const MIN_PORT = 1
@@ -19,5 +29,7 @@ export const PORT_MESSAGE = `must be a whole number from ${MIN_PORT} to ${MAX_PO
 export const URL_MESSAGE = 'must be an http or https address'
 
 export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'
+
+export const LOG_LEVEL_MESSAGE = `must be one of: ${LOG_LEVELS.join(', ')}`
 
 export const NODE_ENV_MESSAGE = `must be one of: ${Object.values(NODE_ENV).join(', ')}`

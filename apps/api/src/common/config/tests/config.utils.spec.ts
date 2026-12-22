@@ -7,6 +7,7 @@ const VALID_ENV = {
   WEB_URL: 'http://localhost:3100',
   ADMIN_URL: 'http://localhost:5200',
   DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
+  LOG_LEVEL: 'log',
 }
 
 describe('validateEnv', () => {
@@ -17,6 +18,8 @@ describe('validateEnv', () => {
         isProduction: false,
         webUrl: 'http://localhost:3100',
         adminUrl: 'http://localhost:5200',
+        isDevelopment: true,
+        logLevel: 'log',
       },
       database: { url: VALID_ENV.DATABASE_URL },
     })
@@ -26,6 +29,21 @@ describe('validateEnv', () => {
     const env = validateEnv({ ...VALID_ENV, NODE_ENV: 'production' })
 
     expect(env.app.isProduction).toBe(true)
+  })
+
+  test.each(['silent', 'fatal', 'error', 'warn', 'log', 'debug', 'verbose'])(
+    'accepts the log level "%s"',
+    (level) => {
+      const env = validateEnv({ ...VALID_ENV, LOG_LEVEL: level })
+
+      expect(env.app.logLevel).toBe(level)
+    },
+  )
+
+  test.each(['', 'info', 'WARN'])('rejects the log level "%s"', (level) => {
+    expect(() => validateEnv({ ...VALID_ENV, LOG_LEVEL: level })).toThrow(
+      'LOG_LEVEL: ',
+    )
   })
 
   test.each(Object.keys(VALID_ENV))('names a missing %s', (name) => {
