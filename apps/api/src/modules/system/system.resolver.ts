@@ -1,0 +1,13 @@
+import { Query, Resolver } from '@nestjs/graphql'
+import { SystemService } from './system.service'
+import { SystemInfo } from './system.types'
+
+@Resolver()
+export class SystemResolver {
+  constructor(private readonly systemService: SystemService) {}
+
+  @Query(() => SystemInfo)
+  system(): Promise<SystemInfo> {
+    return this.systemService.getSystemInfo()
+  }
+}

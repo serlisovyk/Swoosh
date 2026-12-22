@@ -1,0 +1,27 @@
+import { setTimeout as delay } from 'node:timers/promises'
+import { Injectable, Logger } from '@nestjs/common'
+import { API_VERSION } from '@/shared/constants'
+import { SystemRepository } from './system.repository'
+import {
+  DATABASE_CHECK_TIMEOUT_MS,
+  DATABASE_UNAVAILABLE_MESSAGE,
+} from './system.constants'
+import type { SystemInfo } from './system.types'
+
+@Injectable()
+export class SystemService {
+  private readonly logger = new Logger(SystemService.name)
+
+  constructor(private readonly systemRepository: SystemRepository) {}
+
+  async getSystemInfo(): Promise<SystemInfo> {
+    const isDatabaseAvailable = await Promise.race([
+      this.systemRepository.isDatabaseAvailable(),
+      delay(DATABASE_CHECK_TIMEOUT_MS, false, { ref: false }),
+    ])
+
+    if (!isDatabaseAvailable) this.logger.warn(DATABASE_UNAVAILABLE_MESSAGE)
+
+    return { version: API_VERSION, isDatabaseAvailable }
+  }
+}
