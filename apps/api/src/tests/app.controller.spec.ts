@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
-import { AppModule } from './app.module.js'
+import { AppModule } from '../app.module.js'
 
 describe('GET /', () => {
   let app: INestApplication
