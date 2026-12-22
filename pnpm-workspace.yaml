@@ -11,6 +11,15 @@ catalog:
   '@jest/globals': ^30.5.2
   '@swc/core': ^1.16.32
   '@swc/jest': ^0.2.39
+  '@testing-library/dom': ^10.4.2
+  '@testing-library/react': ^16.3.3
   '@types/node': ^24
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  babel-plugin-react-compiler: ^1.0.0
+  identity-obj-proxy: ^3.0.0
   jest: ^30.5.2
+  jest-environment-jsdom: ^30.5.2
+  react: ^19.3.1
+  react-dom: ^19.3.1
   typescript: ~6.0.3

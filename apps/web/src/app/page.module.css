@@ -1,0 +1,8 @@
+.page {
+  display: grid;
+  min-height: 100dvh;
+  place-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
