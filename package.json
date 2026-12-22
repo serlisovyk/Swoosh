@@ -5,6 +5,12 @@
   "description": "Swoosh Store: an online sneaker shop with a storefront, an admin panel and an API",
   "type": "module",
   "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "lint": "oxlint && stylelint \"**/*.css\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "prepare": "husky"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",
@@ -13,6 +19,13 @@
     }
   },
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "catalog:"
   }
 }

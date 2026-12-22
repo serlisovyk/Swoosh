@@ -1,0 +1,78 @@
+import { defineConfig } from 'oxlint'
+
+export default defineConfig({
+  plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'promise'],
+  categories: { correctness: 'error', suspicious: 'error' },
+  options: { typeAware: true, reportUnusedDisableDirectives: 'error' },
+  ignorePatterns: ['**/next-env.d.ts', '.claude/worktrees/**'],
+  rules: {
+    eqeqeq: 'error',
+    'no-console': ['error', { allow: ['warn', 'error'] }],
+    'no-else-return': 'error',
+    'no-nested-ternary': 'error',
+    'no-var': 'error',
+    'prefer-const': 'error',
+    'import/no-cycle': 'error',
+    'import/no-duplicates': 'error',
+    'import/no-unassigned-import': 'off',
+
+    'typescript/ban-ts-comment': 'error',
+    'typescript/consistent-type-imports': 'error',
+    'typescript/no-confusing-void-expression': [
+      'error',
+      { ignoreArrowShorthand: true },
+    ],
+    'typescript/no-deprecated': 'error',
+    'typescript/no-explicit-any': 'error',
+    'typescript/no-floating-promises': ['error', { checkThenables: true }],
+    'typescript/no-misused-promises': 'error',
+    'typescript/no-non-null-assertion': 'error',
+    'typescript/no-unnecessary-condition': 'error',
+    'typescript/no-unsafe-argument': 'error',
+    'typescript/no-unsafe-assignment': 'error',
+    'typescript/no-unsafe-call': 'error',
+    'typescript/no-unsafe-member-access': 'error',
+    'typescript/no-unsafe-return': 'error',
+    'typescript/no-unsafe-class-instance-assignment': 'off',
+    'typescript/only-throw-error': 'error',
+    'typescript/prefer-nullish-coalescing': 'error',
+    'typescript/prefer-optional-chain': 'error',
+    'typescript/prefer-promise-reject-errors': 'error',
+    'typescript/restrict-plus-operands': 'error',
+    'typescript/restrict-template-expressions': [
+      'error',
+      { allowNumber: true },
+    ],
+    'typescript/return-await': 'error',
+    'typescript/switch-exhaustiveness-check': 'error',
+    'typescript/use-unknown-in-catch-callback-variable': 'error',
+  },
+  overrides: [
+    {
+      files: ['apps/api/**/*.ts'],
+      rules: {
+        'typescript/consistent-type-imports': 'off',
+        'typescript/no-extraneous-class': [
+          'error',
+          { allowWithDecorator: true },
+        ],
+      },
+    },
+    {
+      files: ['apps/web/**/*.{ts,tsx}', 'apps/admin/**/*.{ts,tsx}'],
+      plugins: ['react', 'jsx-a11y'],
+      rules: {
+        'react/rules-of-hooks': 'error',
+        'react/hooks': 'off',
+        'react/exhaustive-effect-dependencies': 'off',
+        'react/react-in-jsx-scope': 'off',
+      },
+    },
+    { files: ['apps/web/**/*.{ts,tsx}'], plugins: ['nextjs'] },
+    {
+      files: ['**/*.spec.{ts,tsx}'],
+      plugins: ['jest'],
+      rules: { 'jest/prefer-importing-jest-globals': 'error' },
+    },
+  ],
+})
