@@ -14,6 +14,11 @@ import { SHOP_NAME } from "@swoosh/shared";
   in only one of them.
 - No types of API responses: they will come from the GraphQL schema.
 
+## Structure
+
+`src/constants` holds the constants; a topic with more than one file has its own folder there, such
+as `field-limits`. `src/index.ts` is the only entry.
+
 ## Commands
 
 Run them here, or from the root with `pnpm --filter @swoosh/shared <command>`.

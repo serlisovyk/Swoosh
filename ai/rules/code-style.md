@@ -44,6 +44,9 @@ is checked in review.
   in `*.utils.ts`, not at the top of a component or a class.
 - Classes, components and types are PascalCase, functions and variables camelCase, constants
   UPPER_SNAKE_CASE.
+- In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
+  in `src`. A topic with more than one file gets its own folder there with its constants, types,
+  tests and an `index.ts`: `constants/field-limits/`.
 - A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`.
 - A file or a folder appears when there is something to put in it.
 
