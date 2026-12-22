@@ -59,3 +59,6 @@ is checked in review.
 - In code that Node runs after `tsc` (`apps/api`, `packages/shared`) a relative import names the
   file with its extension: `./products/index.js`. Without it the types pass and Node fails at start.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
+  Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
+  the rest go alphabetically. An `import type` line is ordered by its path like any other.
+- The imports are one block: no blank line between the groups, one after the last import.
