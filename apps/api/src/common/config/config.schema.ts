@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer'
 import { IsIn, IsInt, IsString, Max, Min } from 'class-validator'
-import { toDatabaseUrl, toOrigin, toPort } from './env.utils'
+import { toDatabaseUrl, toOrigin, toWholeNumber } from './env.utils'
 import {
   DATABASE_URL_MESSAGE,
   LOG_LEVELS,
@@ -18,7 +18,7 @@ export class EnvSchema {
   @IsIn(Object.values(NODE_ENV), { message: NODE_ENV_MESSAGE })
   NODE_ENV!: NodeEnv
 
-  @Transform(({ value }) => toPort(value))
+  @Transform(({ value }) => toWholeNumber(value))
   @IsInt({ message: PORT_MESSAGE })
   @Min(MIN_PORT, { message: PORT_MESSAGE })
   @Max(MAX_PORT, { message: PORT_MESSAGE })

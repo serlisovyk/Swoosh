@@ -14,7 +14,7 @@ export const LOG_LEVELS = [
   'verbose',
 ] as const
 
-export const PORT_PATTERN = /^\d+$/
+export const WHOLE_NUMBER_PATTERN = /^\d+$/
 
 export const MIN_PORT = 1
 

@@ -1,11 +1,13 @@
 import {
   DATABASE_PROTOCOLS,
-  PORT_PATTERN,
+  WHOLE_NUMBER_PATTERN,
   URL_PROTOCOLS,
 } from './config.constants'
 
-export function toPort(value: unknown): number {
-  if (typeof value !== 'string' || !PORT_PATTERN.test(value)) return Number.NaN
+export function toWholeNumber(value: unknown): number {
+  if (typeof value !== 'string' || !WHOLE_NUMBER_PATTERN.test(value)) {
+    return Number.NaN
+  }
 
   return Number(value)
 }
