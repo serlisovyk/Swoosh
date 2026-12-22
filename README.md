@@ -39,6 +39,7 @@ The dots after a name add the packages it uses, so a change in `shared` is picke
 pnpm verify   # formatting, types, tests, build, linter
 ```
 
+`pnpm test:integration` runs the tests that need the database; `verify` leaves them out.
 `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm lint` run one part. `pnpm format` formats the
 repository. Before a commit, a hook checks and formats the staged files.
 

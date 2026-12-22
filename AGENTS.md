@@ -80,6 +80,8 @@ the only place that describes the tracker.
 - `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
 - `pnpm verify` passes: formatting, types, tests, build, linter. The linter is last: it reads the
   types that the build of Next generates. `pnpm format` fixes the formatting.
+- `pnpm test:integration` passes when the change touches the database; it needs `pnpm db:up` in
+  `apps/api`. CI always runs it.
 - Between commits, one package and what depends on it:
   `pnpm turbo run typecheck test --filter=...@swoosh/shared`.
 

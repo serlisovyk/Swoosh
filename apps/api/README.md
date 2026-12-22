@@ -54,7 +54,10 @@ pnpm db:migrate   # applies the migrations that are not applied yet
 ```
 
 `pnpm db:down` stops it and keeps the data. The app starts without the database: only its queries
-fail. The tests need no database.
+fail.
+
+`pnpm test` needs no database. `pnpm test:integration` uses a second one, on port 5434, which
+`pnpm db:up` starts too. It is kept in memory: a restart empties it.
 
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
 read it and commit it. It fails while there is no table yet. For SQL written by hand add `--custom`.
@@ -76,4 +79,4 @@ Run them here. The app loads the compiled `@swoosh/shared`; from the root,
 - `pnpm dev` starts the app and restarts it after each change, also of the compiled
   `@swoosh/shared`.
 - `pnpm build` compiles to `dist` without checking types; `pnpm start` runs the result.
-- `pnpm typecheck` and `pnpm test` check the app.
+- `pnpm typecheck`, `pnpm test` and `pnpm test:integration` check the app.

@@ -33,3 +33,16 @@ library.
 - Replace only what is outside the unit: the network, the clock. Keep a stub small.
 - Wait for a state, never for a time.
 - A test creates its own data and does not depend on `.env` or on another test.
+
+## Tests with the database
+
+For `apps/api`: what depends on PostgreSQL, such as a repository, a transaction or a constraint, is
+tested on a real one, never on a stub.
+
+- The file is `<name>.integration.spec.ts`, in the same `tests/` folder. `pnpm test:integration`
+  runs it.
+- The files run one after another on one database. A file calls `resetDatabase` before its tests: it
+  empties the database and applies the migrations.
+- `createTestApp` starts the whole app and `sendQuery` sends a GraphQL request to it. Close the app
+  in `afterAll`.
+- What several tests share lies in `src/tests/utils/`.

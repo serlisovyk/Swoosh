@@ -24,7 +24,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
-| `docker-compose.yml`       | PostgreSQL for development, port 5433                   |
+| `docker-compose.yml`       | PostgreSQL: development 5433, tests 5434                |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, field formats, error codes |
