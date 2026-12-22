@@ -23,7 +23,7 @@ look in.
 5. **Place and names.** Is each file where `ai/map.md` and the rules put it? Does a name say what
    the thing is? Search the repository for a twin of each new helper, constant and component.
 6. **Less.** What can be deleted: an unused export, an option nobody passes, a wrapper with one
-   caller, a comment that repeats the code?
+   caller, any comment in the code?
 7. **Pages.** Narrow and wide, keyboard, focus, long text, loading, empty, error.
 8. **Dependencies.** Is each new one needed, approved and declared where it is imported? Did the
    lockfile change only because of it?

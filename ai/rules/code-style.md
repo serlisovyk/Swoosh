@@ -14,8 +14,10 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - A long condition, a calculation or an awaited value gets a named `const` before the `return`.
 - A limit, a repeated value and a regular expression are named constants, not literals in the middle
   of the code. A text used once may stay in place.
-- Comments are rare: only a reason that the names and the structure cannot show. A lasting reason is
-  a decision record. A comment that repeats the code is deleted.
+- **No comments in code**: TypeScript, TSX, CSS, tests and configuration files. Names and small
+  functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
+  record. The one exception is the version after a pinned action in a GitHub workflow, which update
+  tools read.
 - Blank lines separate the steps of a function: read, compute, write.
 - Exported functions, components and hooks are function declarations; arrow functions are for
   callbacks and small local helpers.

@@ -2,7 +2,6 @@ packages:
   - apps/*
   - packages/*
 
-# Neither needs its install script: both ship a ready binary.
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false

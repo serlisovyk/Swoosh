@@ -4,8 +4,6 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: SHOP_NAME,
-  // There is no icon yet. An empty one keeps the browser from asking for
-  // /favicon.ico, which would log a 404.
   icons: { icon: 'data:,' },
 }
 
