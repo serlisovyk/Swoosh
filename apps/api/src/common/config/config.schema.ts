@@ -1,0 +1,31 @@
+import { Transform } from 'class-transformer'
+import { IsIn, IsInt, IsString, Max, Min } from 'class-validator'
+import { toOrigin, toPort } from './env.utils.js'
+import {
+  MAX_PORT,
+  MIN_PORT,
+  NODE_ENV,
+  NODE_ENV_MESSAGE,
+  PORT_MESSAGE,
+  URL_MESSAGE,
+} from './config.constants.js'
+import type { NodeEnv } from './config.types.js'
+
+export class EnvSchema {
+  @IsIn(Object.values(NODE_ENV), { message: NODE_ENV_MESSAGE })
+  NODE_ENV!: NodeEnv
+
+  @Transform(({ value }) => toPort(value))
+  @IsInt({ message: PORT_MESSAGE })
+  @Min(MIN_PORT, { message: PORT_MESSAGE })
+  @Max(MAX_PORT, { message: PORT_MESSAGE })
+  PORT!: number
+
+  @Transform(({ value }) => toOrigin(value))
+  @IsString({ message: URL_MESSAGE })
+  WEB_URL!: string
+
+  @Transform(({ value }) => toOrigin(value))
+  @IsString({ message: URL_MESSAGE })
+  ADMIN_URL!: string
+}

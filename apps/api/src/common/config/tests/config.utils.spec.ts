@@ -1,0 +1,71 @@
+import { describe, expect, test } from '@jest/globals'
+import { validateEnv } from '../config.utils.js'
+
+const VALID_ENV = {
+  NODE_ENV: 'development',
+  PORT: '4100',
+  WEB_URL: 'http://localhost:3100',
+  ADMIN_URL: 'http://localhost:5200',
+}
+
+describe('validateEnv', () => {
+  test('turns a full environment into typed values', () => {
+    expect(validateEnv(VALID_ENV)).toEqual({
+      app: {
+        port: 4100,
+        isProduction: false,
+        webUrl: 'http://localhost:3100',
+        adminUrl: 'http://localhost:5200',
+      },
+    })
+  })
+
+  test('recognizes production', () => {
+    const env = validateEnv({ ...VALID_ENV, NODE_ENV: 'production' })
+
+    expect(env.app.isProduction).toBe(true)
+  })
+
+  test.each(Object.keys(VALID_ENV))('names a missing %s', (name) => {
+    expect(() => validateEnv({ ...VALID_ENV, [name]: undefined })).toThrow(
+      `${name}: `,
+    )
+  })
+
+  test('lists all mistakes at once', () => {
+    const env = { ...VALID_ENV, PORT: '', WEB_URL: '' }
+
+    expect(() => validateEnv(env)).toThrow(/PORT: [\s\S]*WEB_URL: /)
+  })
+
+  test('does not print a wrong value', () => {
+    const url = 'http://user:top-secret@shop.0x1'
+    const env = { ...VALID_ENV, WEB_URL: url, PORT: 'top-secret' }
+
+    expect(() => validateEnv(env)).toThrow(
+      /^(?![\s\S]*top-secret)[\s\S]*PORT: [\s\S]*WEB_URL: /,
+    )
+  })
+
+  test.each(['', ' ', '0', '65536', '4100.5', '0x10', 'port'])(
+    'rejects the port "%s"',
+    (port) => {
+      expect(() => validateEnv({ ...VALID_ENV, PORT: port })).toThrow('PORT: ')
+    },
+  )
+
+  test.each(['', 'localhost:3100', 'ftp://localhost', 'http://'])(
+    'rejects the address "%s"',
+    (url) => {
+      expect(() => validateEnv({ ...VALID_ENV, WEB_URL: url })).toThrow(
+        'WEB_URL: ',
+      )
+    },
+  )
+
+  test('keeps only the origin of an address', () => {
+    const env = validateEnv({ ...VALID_ENV, WEB_URL: 'https://Swoosh.shop/' })
+
+    expect(env.app.webUrl).toBe('https://swoosh.shop')
+  })
+})

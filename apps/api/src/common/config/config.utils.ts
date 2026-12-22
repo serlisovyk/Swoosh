@@ -1,0 +1,46 @@
+import type { INestApplicationContext } from '@nestjs/common'
+import { ConfigService, type Path, type PathValue } from '@nestjs/config'
+import { plainToInstance } from 'class-transformer'
+import { validateSync } from 'class-validator'
+import { NODE_ENV } from './config.constants.js'
+import type { AppConfig, AppEnv } from './config.types.js'
+import { EnvSchema } from './config.schema.js'
+
+export function getConfigService(
+  context: INestApplicationContext,
+): ConfigService<AppEnv, true> {
+  return context.get<ConfigService<AppEnv, true>>(ConfigService)
+}
+
+export function getEnv<P extends Path<AppEnv>>(
+  configService: ConfigService<AppEnv, true>,
+  key: P,
+): PathValue<AppEnv, P> {
+  return configService.get(key, { infer: true })
+}
+
+export function toAppConfig(env: EnvSchema): AppConfig {
+  return {
+    port: env.PORT,
+    isProduction: env.NODE_ENV === NODE_ENV.PRODUCTION,
+    webUrl: env.WEB_URL,
+    adminUrl: env.ADMIN_URL,
+  }
+}
+
+export function validateEnv(source: Record<string, unknown>): AppEnv {
+  const env = plainToInstance(EnvSchema, source)
+  const errors = validateSync(env, { stopAtFirstError: true })
+
+  if (errors.length > 0) {
+    const issues = errors.map(({ property, constraints }) => {
+      const [message] = Object.values(constraints ?? {})
+
+      return `  - ${property}: ${message}`
+    })
+
+    throw new Error(`Invalid environment configuration:\n${issues.join('\n')}`)
+  }
+
+  return { app: toAppConfig(env) }
+}
