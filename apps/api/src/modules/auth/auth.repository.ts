@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, eq, gt, lte } from 'drizzle-orm'
+import { and, eq, gt, lte, ne } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { oneTimeTokens, sessions } from './auth.tables'
 import type {
@@ -32,6 +32,18 @@ export class AuthRepository {
     transaction: Transaction,
   ): Promise<void> {
     await transaction.delete(sessions).where(eq(sessions.userId, userId))
+  }
+
+  async deleteOtherSessions(
+    userId: string,
+    keptTokenHash: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
+      .delete(sessions)
+      .where(
+        and(eq(sessions.userId, userId), ne(sessions.tokenHash, keptTokenHash)),
+      )
   }
 
   async saveOneTimeToken(

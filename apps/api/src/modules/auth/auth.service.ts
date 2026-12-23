@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { ValidationException } from '@/common/validation'
 import {
   UsersService,
   USER_ROLE,
@@ -8,7 +9,7 @@ import {
   type User,
 } from '@/modules/users'
 import { AuthRepository } from './auth.repository'
-import type { LoginInput } from './auth.input'
+import type { ChangePasswordInput, LoginInput } from './auth.input'
 import { createToken, hashToken } from './auth.utils'
 import {
   EXPIRED_CLEANUP_CRON,
@@ -16,6 +17,7 @@ import {
   EXPIRED_TOKENS_JOB,
   SESSION_LIFETIME_SECONDS,
   WRONG_CREDENTIALS_MESSAGE,
+  WRONG_CURRENT_PASSWORD,
 } from './auth.constants'
 import type { SignIn } from './auth.types'
 
@@ -70,6 +72,38 @@ export class AuthService {
     if (!token) return
 
     await this.authRepository.deleteSession(hashToken(token))
+  }
+
+  async changePassword(
+    { email }: User,
+    { currentPassword, password }: ChangePasswordInput,
+    token: string | undefined,
+  ): Promise<void> {
+    if (!token) throw new UnauthorizedException()
+
+    const user = await this.usersService.findByPassword(email, currentPassword)
+
+    if (!user) throw new ValidationException(WRONG_CURRENT_PASSWORD)
+
+    const { id, passwordHash } = user
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const isCurrent = await this.usersService.lockPasswordHash(
+        id,
+        passwordHash,
+        transaction,
+      )
+
+      if (!isCurrent) throw new ValidationException(WRONG_CURRENT_PASSWORD)
+
+      await this.usersService.setPassword(id, password, transaction)
+
+      await this.authRepository.deleteOtherSessions(
+        id,
+        hashToken(token),
+        transaction,
+      )
+    })
   }
 
   async findSessionUser(token: string): Promise<User | undefined> {

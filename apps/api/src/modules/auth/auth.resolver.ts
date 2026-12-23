@@ -9,6 +9,7 @@ import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
 import { PasswordResetService } from './password-reset.service'
 import {
+  ChangePasswordInput,
   LoginInput,
   RequestPasswordResetInput,
   ResetPasswordInput,
@@ -19,6 +20,7 @@ import {
   setSessionCookie,
 } from './auth.utils'
 import {
+  CHANGE_PASSWORD_LIMIT,
   LOGIN_LIMIT,
   PASSWORD_RESET_LIMIT,
   REGISTER_LIMIT,
@@ -96,6 +98,20 @@ export class AuthResolver {
     @Args('input') input: ResetPasswordInput,
   ): Promise<boolean> {
     await this.passwordResetService.resetPassword(input)
+
+    return true
+  }
+
+  @Throttle({ default: CHANGE_PASSWORD_LIMIT })
+  @Mutation(() => Boolean)
+  async changePassword(
+    @CurrentUser() user: User,
+    @Args('input') input: ChangePasswordInput,
+    @Context() { req }: GraphqlContext,
+  ): Promise<boolean> {
+    const token = readSessionToken(req.headers.cookie)
+
+    await this.authService.changePassword(user, input, token)
 
     return true
   }

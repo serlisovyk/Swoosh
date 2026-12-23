@@ -1,5 +1,6 @@
 import { Field, InputType, PickType } from '@nestjs/graphql'
 import { IsEmail, IsNotEmpty, MaxLength } from 'class-validator'
+import { PASSWORD_MAX_LENGTH } from '@swoosh/shared'
 import { NewUserInput } from '@/modules/users'
 import { TOKEN_MAX_LENGTH } from './auth.constants'
 
@@ -8,6 +9,16 @@ export class LoginInput extends PickType(NewUserInput, [
   'email',
   'password',
 ] as const) {}
+
+@InputType()
+export class ChangePasswordInput extends PickType(NewUserInput, [
+  'password',
+] as const) {
+  @Field()
+  @IsNotEmpty()
+  @MaxLength(PASSWORD_MAX_LENGTH)
+  currentPassword!: string
+}
 
 @InputType()
 export class RequestPasswordResetInput extends PickType(NewUserInput, [

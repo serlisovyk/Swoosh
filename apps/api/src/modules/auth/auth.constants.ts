@@ -1,4 +1,5 @@
 import { minutes } from '@nestjs/throttler'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
 
 export const SESSION_COOKIE_NAME = 'swoosh_session'
 
@@ -14,9 +15,15 @@ export const EXPIRED_TOKENS_JOB = 'remove-expired-tokens'
 
 export const WRONG_CREDENTIALS_MESSAGE = 'Wrong email or password'
 
+export const WRONG_CURRENT_PASSWORD = {
+  currentPassword: FIELD_ERROR_CODE.INVALID,
+}
+
 export const LOGIN_LIMIT = { limit: 5, ttl: minutes(1) }
 
 export const REGISTER_LIMIT = { limit: 5, ttl: minutes(5) }
+
+export const CHANGE_PASSWORD_LIMIT = { limit: 5, ttl: minutes(5) }
 
 export const TOKEN_PURPOSE = {
   PASSWORD_RESET: 'PASSWORD_RESET',
