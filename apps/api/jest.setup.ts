@@ -13,6 +13,7 @@ Object.assign(process.env, {
   LOG_LEVEL: 'silent',
   TRUST_PROXY: '0',
   TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
+  MANAGER_EMAIL: 'manager@example.com',
   S3_ENDPOINT: 'http://127.0.0.1:8334',
   S3_REGION: 'us-east-1',
   S3_BUCKET: 'swoosh-test',

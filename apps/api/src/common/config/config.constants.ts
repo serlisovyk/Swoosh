@@ -36,6 +36,8 @@ export const URL_MESSAGE = 'must be an http or https address'
 
 export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'
 
+export const EMAIL_ADDRESS_MESSAGE = 'must be an email address'
+
 export const LOG_LEVEL_MESSAGE = `must be one of: ${LOG_LEVELS.join(', ')}`
 
 export const NODE_ENV_MESSAGE = `must be one of: ${Object.values(NODE_ENV).join(', ')}`

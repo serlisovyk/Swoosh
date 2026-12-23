@@ -28,6 +28,7 @@ export interface ResendConfig {
 }
 
 export interface EmailConfig {
+  managerEmail: string
   resend?: ResendConfig
 }
 

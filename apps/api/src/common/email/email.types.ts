@@ -33,3 +33,9 @@ export interface PasswordResetRecipient {
 export interface PasswordResetTemplateProps {
   resetUrl: string
 }
+
+export interface ContactRequestDetails {
+  name: string
+  email: string
+  message: string
+}

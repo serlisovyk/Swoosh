@@ -4,6 +4,8 @@ export const WELCOME_SUBJECT = `Добро пожаловать в ${SHOP_NAME}`
 
 export const PASSWORD_RESET_SUBJECT = `Сброс пароля в ${SHOP_NAME}`
 
+export const CONTACT_REQUEST_SUBJECT = `Новое обращение в ${SHOP_NAME}`
+
 export const PASSWORD_RESET_PATH = '/reset-password'
 
 export const EMAIL_CONFIRMATION_PATH = '/confirm-email'

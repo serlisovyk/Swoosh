@@ -47,11 +47,15 @@ export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
 }
 
 export function toEmailConfig(env: EnvSchema): EmailConfig {
-  const { RESEND_API_KEY: apiKey, EMAIL_FROM: from } = env
+  const {
+    MANAGER_EMAIL: managerEmail,
+    RESEND_API_KEY: apiKey,
+    EMAIL_FROM: from,
+  } = env
 
-  if (!apiKey) return {}
+  if (!apiKey) return { managerEmail }
 
-  return { resend: { apiKey, from } }
+  return { managerEmail, resend: { apiKey, from } }
 }
 
 export function toStorageConfig(env: EnvSchema): StorageConfig {

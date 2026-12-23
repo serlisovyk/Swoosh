@@ -22,6 +22,14 @@ const RESEND = {
   from: 'Swoosh Store <shop@example.com>',
 }
 
+const MANAGER_EMAIL = 'manager@example.com'
+
+const CONTACT_REQUEST = {
+  name: 'Иван\r\nBcc: victim@example.com',
+  email: 'ivan@example.com',
+  message: 'Когда будет 42 размер?\r\nTo: victim@example.com',
+}
+
 const JOB_ID = '8f14e45f-ceea-467f-9a35-2f5f1c1a6d11'
 
 const RECIPIENT = {
@@ -36,13 +44,13 @@ interface QueuedEmail {
 }
 
 async function queueEmail(
-  config: EmailConfig,
+  config: Partial<EmailConfig>,
   send = (emailService: EmailService) => emailService.sendWelcome(RECIPIENT),
 ): Promise<QueuedEmail> {
   const configService = new ConfigService<AppEnv, true>({
     app: { webUrl: 'http://localhost:3100' },
     database: { url: UNUSED_DATABASE_URL },
-    email: config,
+    email: { managerEmail: MANAGER_EMAIL, ...config },
   })
   const jobsService = new JobsService(configService)
   const register = jest.spyOn(jobsService, 'register')
@@ -94,6 +102,43 @@ describe('EmailService', () => {
       html: expect.stringContaining(
         'href="http://localhost:3100/reset-password?token=a-token"',
       ),
+    })
+  })
+
+  test('queues a contact request for the manager, to answer its author', async () => {
+    const { data } = await queueEmail({}, (emailService) =>
+      emailService.sendContactRequest(CONTACT_REQUEST),
+    )
+
+    expect(data).toEqual({
+      to: MANAGER_EMAIL,
+      replyTo: 'ivan@example.com',
+      subject: 'Новое обращение в Swoosh Store',
+      html: expect.stringContaining('Когда будет 42 размер?'),
+      text: expect.stringContaining('Когда будет 42 размер?'),
+    })
+  })
+
+  test('adds no header and no recipient from what was typed', async () => {
+    resend.mockImplementation(async () => Response.json({ id: 'an-id' }))
+
+    const { definition, data } = await queueEmail(
+      { resend: RESEND },
+      (emailService) => emailService.sendContactRequest(CONTACT_REQUEST),
+    )
+
+    await definition.handle(data, JOB_ID)
+
+    const [request] = resend.mock.calls.map((call) => new Request(...call))
+    const body: unknown = await request?.json()
+
+    expect(body).toEqual({
+      from: RESEND.from,
+      to: MANAGER_EMAIL,
+      reply_to: 'ivan@example.com',
+      subject: 'Новое обращение в Swoosh Store',
+      html: expect.any(String),
+      text: expect.any(String),
     })
   })
 

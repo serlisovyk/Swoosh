@@ -9,6 +9,7 @@ const VALID_ENV = {
   DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
   LOG_LEVEL: 'log',
   TURNSTILE_SECRET_KEY: 'a-secret',
+  MANAGER_EMAIL: 'manager@example.com',
   S3_REGION: 'auto',
   S3_BUCKET: 'swoosh',
   S3_ACCESS_KEY_ID: 'a-key',
@@ -30,7 +31,7 @@ describe('validateEnv', () => {
       },
       database: { url: VALID_ENV.DATABASE_URL },
       captcha: { secretKey: 'a-secret' },
-      email: {},
+      email: { managerEmail: 'manager@example.com' },
       storage: {
         region: 'auto',
         bucket: 'swoosh',
@@ -190,6 +191,17 @@ describe('validateEnv', () => {
     expect(() => validateEnv(env)).toThrow(
       /^(?![\s\S]*top-secret)[\s\S]*DATABASE_URL: /,
     )
+  })
+
+  test.each([
+    '',
+    'manager',
+    'Manager <manager@example.com>',
+    'first@example.com, second@example.com',
+  ])('rejects the address of the manager "%s"', (address) => {
+    const env = { ...VALID_ENV, MANAGER_EMAIL: address }
+
+    expect(() => validateEnv(env)).toThrow('MANAGER_EMAIL: ')
   })
 
   test('keeps only the origin of the storage endpoint', () => {

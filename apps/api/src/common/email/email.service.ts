@@ -9,6 +9,7 @@ import { JobsService } from '@/common/jobs'
 import { EmailJobData } from './email.input'
 import { saveEmailToFile } from './email.utils'
 import {
+  CONTACT_REQUEST_SUBJECT,
   EMAIL_CONFIRMATION_PATH,
   EMAIL_JOB,
   EMAIL_RETRY,
@@ -17,11 +18,13 @@ import {
   WELCOME_SUBJECT,
 } from './email.constants'
 import type {
+  ContactRequestDetails,
   Email,
   PasswordResetRecipient,
   ResendSender,
   WelcomeRecipient,
 } from './email.types'
+import { ContactRequestTemplate } from './templates/contact-request'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 
@@ -33,13 +36,16 @@ export class EmailService {
 
   private readonly shopUrl: string
 
+  private readonly managerEmail: string
+
   constructor(
     configService: ConfigService<AppEnv, true>,
     private readonly jobsService: JobsService,
   ) {
-    const { resend } = getEnv(configService, 'email')
+    const { managerEmail, resend } = getEnv(configService, 'email')
 
     this.shopUrl = getEnv(configService, 'app.webUrl')
+    this.managerEmail = managerEmail
 
     this.sender = resend && {
       client: new Resend(resend.apiKey),
@@ -77,6 +83,23 @@ export class EmailService {
 
     await this.send(
       { to, subject: PASSWORD_RESET_SUBJECT, content },
+      transaction,
+    )
+  }
+
+  async sendContactRequest(
+    details: ContactRequestDetails,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(ContactRequestTemplate, details)
+
+    await this.send(
+      {
+        to: this.managerEmail,
+        replyTo: details.email,
+        subject: CONTACT_REQUEST_SUBJECT,
+        content,
+      },
       transaction,
     )
   }

@@ -1,5 +1,6 @@
 import { Transform } from 'class-transformer'
 import {
+  IsEmail,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -19,6 +20,7 @@ import {
 } from './env.utils'
 import {
   DATABASE_URL_MESSAGE,
+  EMAIL_ADDRESS_MESSAGE,
   LOG_LEVELS,
   LOG_LEVEL_MESSAGE,
   MAX_PORT,
@@ -63,6 +65,9 @@ export class EnvSchema {
 
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   TURNSTILE_SECRET_KEY!: string
+
+  @IsEmail({}, { message: EMAIL_ADDRESS_MESSAGE })
+  MANAGER_EMAIL!: string
 
   @ValidateIf(isResendNeeded)
   @IsNotEmpty({ message: EMPTY_MESSAGE })
