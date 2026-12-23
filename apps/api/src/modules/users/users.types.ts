@@ -28,3 +28,7 @@ export class User {
   @Field()
   createdAt!: Date
 }
+
+export interface UserWithPasswordHash extends User {
+  passwordHash: string
+}

@@ -21,6 +21,20 @@ const REGISTER = `mutation ($input: NewUserInput!) {
   register(input: $input) { email role }
 }`
 
+const LOGIN = `mutation ($input: LoginInput!) {
+  login(input: $input) { email }
+}`
+
+const REFUSED_SIGN_IN = {
+  data: null,
+  errors: [
+    {
+      message: 'Wrong email or password',
+      extensions: { code: 'UNAUTHORIZED' },
+    },
+  ],
+}
+
 const MONTH_SECONDS = 2_592_000
 
 interface Answer {
@@ -31,6 +45,12 @@ interface Answer {
 interface StoredSession {
   tokenHash: string
   secondsLeft: number
+}
+
+function toCookiePair(cookie: string): string {
+  const [pair = ''] = cookie.split(';')
+
+  return pair
 }
 
 describe('accounts and sessions', () => {
@@ -69,6 +89,10 @@ describe('accounts and sessions', () => {
 
   function register(input: object = INPUT): Promise<Answer> {
     return ask(REGISTER, { input })
+  }
+
+  function login(input: object = INPUT): Promise<Answer> {
+    return ask(LOGIN, { input })
   }
 
   test('registers a customer', async () => {
@@ -144,5 +168,75 @@ describe('accounts and sessions', () => {
     expect(body).toMatchObject({
       errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 300 } }],
     })
+  })
+
+  test('signs in by email in any case', async () => {
+    await register()
+
+    const { body, cookie } = await login({
+      ...INPUT,
+      email: ' BUYER@Example.com ',
+    })
+
+    expect(body).toEqual({ data: { login: { email: INPUT.email } } })
+    expect(cookie).toMatch(/^swoosh_session=[\w-]{43};/)
+  })
+
+  test.each([
+    ['a wrong password', { ...INPUT, password: 'wrong-password' }],
+    ['an unknown email', { ...INPUT, email: 'nobody@example.com' }],
+  ])('refuses %s with the same answer', async (_name, input) => {
+    await register()
+
+    const { body, cookie } = await login(input)
+
+    expect(body).toMatchObject(REFUSED_SIGN_IN)
+    expect(cookie).toBe('')
+  })
+
+  test('signs no one in without a captcha', async () => {
+    const response = await postQuery(app, LOGIN, { input: INPUT })
+
+    expect(await response.json()).toMatchObject({
+      errors: [{ extensions: { code: 'CAPTCHA_FAILED' } }],
+    })
+  })
+
+  test('allows 5 sign-ins a minute', async () => {
+    const refused = { ...INPUT, email: '' }
+
+    for (let attempt = 0; attempt < 5; attempt += 1) await login(refused)
+
+    const { body } = await login(refused)
+
+    expect(body).toMatchObject({
+      errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 60 } }],
+    })
+  })
+
+  test('ends the session at logout, not the other ones', async () => {
+    const first = toCookiePair((await register()).cookie)
+    const second = toCookiePair((await login()).cookie)
+
+    const logout = await ask('mutation { logout }', undefined, first)
+
+    expect(logout).toEqual({
+      body: { data: { logout: true } },
+      cookie: 'swoosh_session=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax',
+    })
+
+    const afterLogout = await ask('{ me { email } }', undefined, first)
+    const otherDevice = await ask('{ me { email } }', undefined, second)
+
+    expect(afterLogout.body).toMatchObject({
+      errors: [{ extensions: { code: 'UNAUTHORIZED' } }],
+    })
+    expect(otherDevice.body).toEqual({ data: { me: { email: INPUT.email } } })
+  })
+
+  test('lets a guest log out', async () => {
+    const { body } = await ask('mutation { logout }')
+
+    expect(body).toEqual({ data: { logout: true } })
   })
 })

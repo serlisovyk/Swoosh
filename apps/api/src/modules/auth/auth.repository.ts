@@ -12,6 +12,12 @@ export class AuthRepository {
     await this.databaseService.db.insert(sessions).values(row)
   }
 
+  async deleteSession(tokenHash: string): Promise<void> {
+    await this.databaseService.db
+      .delete(sessions)
+      .where(eq(sessions.tokenHash, tokenHash))
+  }
+
   async findSessionUserId(
     tokenHash: string,
     now: Date,

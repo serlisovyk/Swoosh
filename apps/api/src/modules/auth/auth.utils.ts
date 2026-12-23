@@ -22,14 +22,15 @@ export function readSessionToken(header = ''): string | undefined {
   return cookie?.slice(prefix.length)
 }
 
-export function setSessionCookie(
+function writeSessionCookie(
   response: ServerResponse,
-  token: string,
+  value: string,
+  maxAgeSeconds: number,
   isSecure: boolean,
 ): void {
   const cookie = [
-    `${SESSION_COOKIE_NAME}=${token}`,
-    `Max-Age=${SESSION_LIFETIME_SECONDS}`,
+    `${SESSION_COOKIE_NAME}=${value}`,
+    `Max-Age=${maxAgeSeconds}`,
     'Path=/',
     'HttpOnly',
     'SameSite=Lax',
@@ -38,4 +39,19 @@ export function setSessionCookie(
   if (isSecure) cookie.push('Secure')
 
   response.appendHeader('Set-Cookie', cookie.join('; '))
+}
+
+export function setSessionCookie(
+  response: ServerResponse,
+  token: string,
+  isSecure: boolean,
+): void {
+  writeSessionCookie(response, token, SESSION_LIFETIME_SECONDS, isSecure)
+}
+
+export function clearSessionCookie(
+  response: ServerResponse,
+  isSecure: boolean,
+): void {
+  writeSessionCookie(response, '', 0, isSecure)
 }

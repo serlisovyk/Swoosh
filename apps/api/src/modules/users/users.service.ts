@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { hash } from 'argon2'
+import { hash, verify } from 'argon2'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
@@ -32,6 +32,27 @@ export class UsersService {
 
   findById(id: string): Promise<User | undefined> {
     return this.usersRepository.findById(id)
+  }
+
+  async findByPassword(
+    email: string,
+    password: string,
+  ): Promise<User | undefined> {
+    const found = await this.usersRepository.findByEmail(email)
+
+    if (!found) {
+      await hash(password)
+
+      return
+    }
+
+    const { passwordHash, ...user } = found
+
+    const isCorrect = await verify(passwordHash, password)
+
+    if (!isCorrect) return
+
+    return user
   }
 
   async createFirstAdmin(input: NewUserInput): Promise<User | undefined> {

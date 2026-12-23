@@ -7,8 +7,13 @@ import { getEnv, type AppEnv } from '@/common/config'
 import { NewUserInput, User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
-import { setSessionCookie } from './auth.utils'
-import { REGISTER_LIMIT } from './auth.constants'
+import { LoginInput } from './auth.input'
+import {
+  clearSessionCookie,
+  readSessionToken,
+  setSessionCookie,
+} from './auth.utils'
+import { LOGIN_LIMIT, REGISTER_LIMIT } from './auth.constants'
 
 @Resolver()
 export class AuthResolver {
@@ -34,6 +39,31 @@ export class AuthResolver {
     setSessionCookie(req.res, token, this.isCookieSecure)
 
     return user
+  }
+
+  @Public()
+  @Captcha()
+  @Throttle({ default: LOGIN_LIMIT })
+  @Mutation(() => User)
+  async login(
+    @Args('input') input: LoginInput,
+    @Context() { req }: GraphqlContext,
+  ): Promise<User> {
+    const { user, token } = await this.authService.login(input)
+
+    setSessionCookie(req.res, token, this.isCookieSecure)
+
+    return user
+  }
+
+  @Public()
+  @Mutation(() => Boolean)
+  async logout(@Context() { req }: GraphqlContext): Promise<boolean> {
+    await this.authService.logout(readSessionToken(req.headers.cookie))
+
+    clearSessionCookie(req.res, this.isCookieSecure)
+
+    return true
   }
 
   @Query(() => User)

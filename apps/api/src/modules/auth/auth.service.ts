@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
 import {
   UsersService,
   USER_ROLE,
@@ -6,8 +6,12 @@ import {
   type User,
 } from '@/modules/users'
 import { AuthRepository } from './auth.repository'
+import type { LoginInput } from './auth.input'
 import { createSessionToken, hashSessionToken } from './auth.utils'
-import { SESSION_LIFETIME_SECONDS } from './auth.constants'
+import {
+  SESSION_LIFETIME_SECONDS,
+  WRONG_CREDENTIALS_MESSAGE,
+} from './auth.constants'
 import type { SignIn } from './auth.types'
 
 @Injectable()
@@ -21,6 +25,20 @@ export class AuthService {
     const user = await this.usersService.create(input, USER_ROLE.USER)
 
     return this.openSession(user)
+  }
+
+  async login({ email, password }: LoginInput): Promise<SignIn> {
+    const user = await this.usersService.findByPassword(email, password)
+
+    if (!user) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+
+    return this.openSession(user)
+  }
+
+  async logout(token: string | undefined): Promise<void> {
+    if (!token) return
+
+    await this.authRepository.deleteSession(hashSessionToken(token))
   }
 
   async findSessionUser(token: string): Promise<User | undefined> {
