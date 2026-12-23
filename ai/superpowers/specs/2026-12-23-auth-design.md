@@ -13,7 +13,8 @@ MY-839. What a client of `/graphql` gets.
 
 - `register` takes `email`, `password` and optional `name` and `phone`, `login` takes `email` and
   `password`. Both need the captcha. A registration signs the user in.
-- A `User` has `id`, `email`, `name`, `phone`, `role` and `createdAt`.
+- A `User` has `id`, `email`, `name`, `phone`, `role`, `createdAt` and `emailConfirmedAt`, which
+  [email confirmation](2026-12-23-email-confirmation-design.md) sets.
 - A taken email at registration is `VALIDATION_FAILED` with `email: TAKEN`. So a registration tells
   whether an email has an account; the captcha and the limit make collecting them slow.
 - A wrong email and a wrong password give the same `UNAUTHORIZED` answer in about the same time.

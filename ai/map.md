@@ -29,7 +29,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
-| `.../modules/auth`         | Accounts, sessions, password reset and the access guard |
+| `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
