@@ -13,6 +13,8 @@ MY-839. What a client of `/graphql` gets.
 
 - `register` takes `email`, `password` and optional `name` and `phone`, `login` takes `email` and
   `password`. Both need the captcha. A registration signs the user in.
+- An email is only ASCII without quotes, spaces and control characters, as in the contact form: no
+  line break and no look-alike letter reaches a letter.
 - A `User` has `id`, `email`, `name`, `phone`, `role`, `createdAt` and `emailConfirmedAt`, which
   [email confirmation](2026-12-23-email-confirmation-design.md) sets.
 - A taken email at registration is `VALIDATION_FAILED` with `email: TAKEN`. So a registration tells

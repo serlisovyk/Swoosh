@@ -16,6 +16,7 @@ import {
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
+  UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
@@ -30,6 +31,7 @@ export class NewUserInput {
   @Transform(({ value }) => normalizeEmail(value))
   @IsNotEmpty()
   @IsEmail()
+  @Matches(UNQUOTED_ASCII_PATTERN)
   @MaxLength(EMAIL_MAX_LENGTH)
   email!: string
 

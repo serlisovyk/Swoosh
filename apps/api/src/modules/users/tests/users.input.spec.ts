@@ -21,6 +21,13 @@ describe('NewUserInput', () => {
     })
   })
 
+  test.each(["o'brien+shop@example.com", 'ivan@xn--80a1acny.xn--p1ai'])(
+    'takes the email %s',
+    async (email) => {
+      expect(await transform({ ...INPUT, email })).toEqual({ ...INPUT, email })
+    },
+  )
+
   test('takes a name without its outer spaces', async () => {
     const input = { ...INPUT, name: '  Ann ' }
 
@@ -48,6 +55,10 @@ describe('NewUserInput', () => {
   test.each([
     ['email', undefined, 'REQUIRED'],
     ['email', 'buyer', 'INVALID'],
+    ['email', '"a\r\nBcc: x@evil.com"@example.com', 'INVALID'],
+    ['email', 'a\u2028b@example.com', 'INVALID'],
+    ['email', 'a\u202Eb@example.com', 'INVALID'],
+    ['email', 'iv\u0430n@example.com', 'INVALID'],
     ['email', `${'a'.repeat(250)}@b.io`, 'TOO_LONG'],
     ['password', undefined, 'REQUIRED'],
     ['password', '12345', 'TOO_SHORT'],
