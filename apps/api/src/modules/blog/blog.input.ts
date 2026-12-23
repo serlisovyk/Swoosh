@@ -5,7 +5,7 @@ import {
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
+import { Transform, Type } from 'class-transformer'
 import {
   IsNotEmpty,
   IsOptional,
@@ -13,6 +13,7 @@ import {
   MaxDate,
   MaxLength,
   MinDate,
+  ValidateNested,
 } from 'class-validator'
 import {
   ARTICLE_SUMMARY_MAX_LENGTH,
@@ -22,6 +23,7 @@ import {
   SLUG_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { PhotoInput } from '@/modules/photos'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
 import { trimText } from '@/shared/utils'
 import { NOT_BLANK_PATTERN } from './blog.constants'
@@ -53,8 +55,17 @@ export class ArticleInput {
   text!: string
 }
 
+@InputType({ isAbstract: true })
+class ArticleChangesInput extends ArticleInput {
+  @Field(() => PhotoInput, { nullable: true })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PhotoInput)
+  cover?: PhotoInput | null
+}
+
 @InputType()
-export class UpdateArticleInput extends PartialType(ArticleInput, {
+export class UpdateArticleInput extends PartialType(ArticleChangesInput, {
   skipNullProperties: false,
 }) {}
 

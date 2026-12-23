@@ -1,29 +1,29 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ARTICLE_PREVIEW_COLUMNS, articles } from './blog.tables'
 import { ARTICLE_NOT_INSERTED_MESSAGE } from './blog.constants'
-import type { Article, ArticlePreview, NewArticleRow } from './blog.types'
+import type { ArticlePreviewRow, ArticleRow, NewArticleRow } from './blog.types'
 
 @Injectable()
 export class BlogRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  findPage(window: PageWindow): Promise<Page<ArticlePreview>> {
+  findPage(window: PageWindow): Promise<Page<ArticlePreviewRow>> {
     const order = [desc(articles.createdAt), desc(articles.id)]
 
     return this.selectPage(window, order)
   }
 
-  findPublishedPage(window: PageWindow): Promise<Page<ArticlePreview>> {
+  findPublishedPage(window: PageWindow): Promise<Page<ArticlePreviewRow>> {
     const order = [desc(articles.publishedAt), desc(articles.id)]
 
     return this.selectPage(window, order, this.isPublished())
   }
 
-  async findPublishedBySlug(slug: string): Promise<Article | undefined> {
+  async findPublishedBySlug(slug: string): Promise<ArticleRow | undefined> {
     const [article] = await this.databaseService.db
       .select()
       .from(articles)
@@ -32,7 +32,7 @@ export class BlogRepository {
     return article
   }
 
-  async findById(id: string): Promise<Article | undefined> {
+  async findById(id: string): Promise<ArticleRow | undefined> {
     const [article] = await this.databaseService.db
       .select()
       .from(articles)
@@ -41,7 +41,7 @@ export class BlogRepository {
     return article
   }
 
-  async insert(row: NewArticleRow): Promise<Article> {
+  async insert(row: NewArticleRow): Promise<ArticleRow> {
     const [article] = await this.databaseService.db
       .insert(articles)
       .values(row)
@@ -55,8 +55,11 @@ export class BlogRepository {
   async update(
     id: string,
     changes: PgUpdateSetSource<typeof articles>,
-  ): Promise<Article | undefined> {
-    const [article] = await this.databaseService.db
+    transaction?: Transaction,
+  ): Promise<ArticleRow | undefined> {
+    const executor = transaction ?? this.databaseService.db
+
+    const [article] = await executor
       .update(articles)
       .set({ ...changes, id })
       .where(eq(articles.id, id))
@@ -65,27 +68,35 @@ export class BlogRepository {
     return article
   }
 
-  publish(id: string, publishedAt?: Date | null): Promise<Article | undefined> {
+  publish(
+    id: string,
+    publishedAt?: Date | null,
+  ): Promise<ArticleRow | undefined> {
     const now = sql.param(new Date(), articles.publishedAt)
     const keptOrNow = sql`least(${articles.publishedAt}, ${now})`
 
     return this.update(id, { publishedAt: publishedAt ?? keptOrNow })
   }
 
-  async delete(id: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
-      .delete(articles)
+  async lockById(id: string, transaction: Transaction): Promise<boolean> {
+    const locked = await transaction
+      .select({ id: articles.id })
+      .from(articles)
       .where(eq(articles.id, id))
-      .returning({ id: articles.id })
+      .for('update')
 
-    return deleted.length > 0
+    return locked.length > 0
+  }
+
+  async delete(id: string, transaction: Transaction): Promise<void> {
+    await transaction.delete(articles).where(eq(articles.id, id))
   }
 
   private async selectPage(
     { limit, offset }: PageWindow,
     order: SQL[],
     filter?: SQL,
-  ): Promise<Page<ArticlePreview>> {
+  ): Promise<Page<ArticlePreviewRow>> {
     const [items, total] = await Promise.all([
       this.databaseService.db
         .select(ARTICLE_PREVIEW_COLUMNS)

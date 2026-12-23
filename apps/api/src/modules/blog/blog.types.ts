@@ -1,8 +1,32 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
-import type { articles } from './blog.tables'
+import { Photo } from '@/modules/photos'
+import type {
+  ARTICLE_PREVIEW_COLUMNS,
+  articlePhotos,
+  articles,
+} from './blog.tables'
 
 export type NewArticleRow = typeof articles.$inferInsert
+
+export type ArticleRow = typeof articles.$inferSelect
+
+export type ArticlePreviewRow = Pick<
+  ArticleRow,
+  keyof typeof ARTICLE_PREVIEW_COLUMNS
+>
+
+export type NewArticlePhotoRow = typeof articlePhotos.$inferInsert
+
+export type ArticlePhotoRow = typeof articlePhotos.$inferSelect
+
+@ObjectType()
+export class ArticlePhoto extends Photo {}
+
+export interface PhotoOfArticle extends ArticlePhoto {
+  articleId: string
+  isCover: boolean
+}
 
 @ObjectType()
 export class ArticlePreview {
@@ -20,6 +44,9 @@ export class ArticlePreview {
 
   @Field(() => Date, { nullable: true })
   publishedAt!: Date | null
+
+  @Field(() => ArticlePhoto, { nullable: true })
+  cover!: ArticlePhoto | null
 }
 
 @ObjectType()
