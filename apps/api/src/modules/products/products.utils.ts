@@ -4,6 +4,7 @@ import {
   MAX_DISCOUNT_PERCENT,
   MIN_DISCOUNT_PERCENT,
   PHOTO_KEY_PREFIX,
+  PHOTO_STATE,
 } from './products.constants'
 import type {
   ColorOfProduct,
@@ -13,6 +14,18 @@ import type {
   Product,
   ProductRow,
 } from './products.types'
+
+export function findMainPhoto(
+  photos: PhotoOfProduct[],
+  productId: string,
+): PhotoOfProduct | null {
+  const mainPhoto = photos.find(
+    (photo) =>
+      photo.productId === productId && photo.state === PHOTO_STATE.READY,
+  )
+
+  return mainPhoto ?? null
+}
 
 export function toDiscountPercent(
   price: number,

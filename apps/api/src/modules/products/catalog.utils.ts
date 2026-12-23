@@ -1,6 +1,7 @@
 import { sql, type SQL } from 'drizzle-orm'
 import { products } from './products.tables'
-import { CATEGORY_MISSING_MESSAGE, PHOTO_STATE } from './products.constants'
+import { findMainPhoto } from './products.utils'
+import { CATEGORY_MISSING_MESSAGE } from './products.constants'
 import type { CatalogProduct, CatalogProductParts } from './catalog.types'
 import type { ProductRow } from './products.types'
 
@@ -9,13 +10,6 @@ export function toCatalogProducts(
   { colors, photos, idsInStock, categories }: CatalogProductParts,
 ): CatalogProduct[] {
   const colorsByProductId = Map.groupBy(colors, ({ productId }) => productId)
-
-  const readyPhotos = photos.filter(({ state }) => state === PHOTO_STATE.READY)
-
-  const photosByProductId = Map.groupBy(
-    readyPhotos,
-    ({ productId }) => productId,
-  )
 
   const categoryById = new Map(
     categories.map((category) => [category.id, category]),
@@ -28,7 +22,7 @@ export function toCatalogProducts(
 
     const colorsOfProduct = colorsByProductId.get(row.id) ?? []
 
-    const [photo = null] = photosByProductId.get(row.id) ?? []
+    const photo = findMainPhoto(photos, row.id)
 
     const isInStock = idsInStock.includes(row.id)
 
