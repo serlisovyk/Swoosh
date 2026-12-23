@@ -19,6 +19,15 @@ export class UsersRepository {
     return user
   }
 
+  async findById(id: string): Promise<User | undefined> {
+    const [user] = await this.databaseService.db
+      .select(USER_COLUMNS)
+      .from(users)
+      .where(eq(users.id, id))
+
+    return user
+  }
+
   async hasAdmin(): Promise<boolean> {
     const admins = await this.databaseService.db
       .select({ id: users.id })

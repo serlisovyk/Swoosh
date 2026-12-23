@@ -30,6 +30,10 @@ export class UsersService {
     return user
   }
 
+  findById(id: string): Promise<User | undefined> {
+    return this.usersRepository.findById(id)
+  }
+
   async createFirstAdmin(input: NewUserInput): Promise<User | undefined> {
     const hasAdmin = await this.usersRepository.hasAdmin()
 

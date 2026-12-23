@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common'
+import { and, eq, gt } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import { sessions } from './auth.tables'
 import type { NewSessionRow } from './auth.types'
@@ -9,5 +10,19 @@ export class AuthRepository {
 
   async insertSession(row: NewSessionRow): Promise<void> {
     await this.databaseService.db.insert(sessions).values(row)
+  }
+
+  async findSessionUserId(
+    tokenHash: string,
+    now: Date,
+  ): Promise<string | undefined> {
+    const [session] = await this.databaseService.db
+      .select({ userId: sessions.userId })
+      .from(sessions)
+      .where(
+        and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, now)),
+      )
+
+    return session?.userId
   }
 }

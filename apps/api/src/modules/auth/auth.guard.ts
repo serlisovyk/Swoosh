@@ -1,0 +1,54 @@
+import {
+  ForbiddenException,
+  Injectable,
+  UnauthorizedException,
+  type CanActivate,
+  type ExecutionContext,
+} from '@nestjs/common'
+import { Reflector } from '@nestjs/core'
+import { GqlExecutionContext } from '@nestjs/graphql'
+import { IS_PUBLIC_KEY } from '@/common/access'
+import { ROLES_KEY, type UserRole } from '@/modules/users'
+import type { GraphqlContext } from '@/shared/types'
+import { AuthService } from './auth.service'
+import { readSessionToken } from './auth.utils'
+
+@Injectable()
+export class AuthGuard implements CanActivate {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly authService: AuthService,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const operation = context.getHandler()
+
+    const isPublic = this.reflector.get<boolean | undefined>(
+      IS_PUBLIC_KEY,
+      operation,
+    )
+
+    const roles = this.reflector.get<UserRole[] | undefined>(
+      ROLES_KEY,
+      operation,
+    )
+
+    if (isPublic && !roles) return true
+
+    const { req } =
+      GqlExecutionContext.create(context).getContext<GraphqlContext>()
+
+    const token = readSessionToken(req.headers.cookie)
+    const user = token && (await this.authService.findSessionUser(token))
+
+    if (!user) throw new UnauthorizedException()
+
+    const isForbidden = roles && !roles.includes(user.role)
+
+    if (isForbidden) throw new ForbiddenException()
+
+    req.user = user
+
+    return true
+  }
+}

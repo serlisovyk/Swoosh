@@ -14,6 +14,14 @@ export function hashSessionToken(token: string): string {
   return createHash('sha256').update(token).digest('hex')
 }
 
+export function readSessionToken(header = ''): string | undefined {
+  const prefix = `${SESSION_COOKIE_NAME}=`
+
+  const cookie = header.split('; ').find((part) => part.startsWith(prefix))
+
+  return cookie?.slice(prefix.length)
+}
+
 export function setSessionCookie(
   response: ServerResponse,
   token: string,

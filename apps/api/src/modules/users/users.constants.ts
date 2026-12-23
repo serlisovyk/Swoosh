@@ -3,3 +3,5 @@ export const USER_ROLE = {
   MANAGER: 'MANAGER',
   ADMIN: 'ADMIN',
 } as const
+
+export const ROLES_KEY = 'roles'

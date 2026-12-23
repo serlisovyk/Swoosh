@@ -23,6 +23,17 @@ export class AuthService {
     return this.openSession(user)
   }
 
+  async findSessionUser(token: string): Promise<User | undefined> {
+    const userId = await this.authRepository.findSessionUserId(
+      hashSessionToken(token),
+      new Date(),
+    )
+
+    if (!userId) return
+
+    return this.usersService.findById(userId)
+  }
+
   private async openSession(user: User): Promise<SignIn> {
     const token = createSessionToken()
     const expiresAt = new Date(Date.now() + SESSION_LIFETIME_SECONDS * 1000)
