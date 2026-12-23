@@ -1,0 +1,60 @@
+# Catalog
+
+MY-851. What anyone gets from `/graphql` about the products on sale. The products themselves:
+`2026-12-23-products-design.md`.
+
+## Operations
+
+| Operation         | Answer                                  |
+| ----------------- | --------------------------------------- |
+| `products(input)` | a page of the products on sale, `total` |
+| `productFilters`  | the values that the filters can take    |
+
+An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `isHit`,
+`isNew`, `isInStock`, `category` and `colors`, each a `name` and a `hex`. Sizes, stock and the
+description are in `product(slug)`. A withdrawn product is never shown. A sold-out one is, with
+`isInStock: false`: it is `true` when any size of the product has stock. The list gives no numbers
+of stock.
+
+## Input
+
+Every field but `page` and `pageSize` narrows the list and may be left out, be `null` or an empty
+list.
+
+- `categoryIds`: ids of categories.
+- `sizes`: sizes with something in stock.
+- `colors`, `materials`: names as `productFilters` gives them, in any case of letters. A name is
+  compared whole.
+- `minPrice`, `maxPrice`: kopecks, both included.
+- `isHit`, `isNew`: `true` or `false`. `hasDiscount`: `true` has an `oldPrice`, `false` has none.
+- `search`: at most 100 characters, trimmed, looked for in the name.
+- `sort`: `NEWEST`, `OLDEST`, `PRICE_ASC`, `PRICE_DESC`. Without one a search puts the most alike
+  names first, then the newest; without a search the order is `NEWEST`.
+
+A list takes at most 50 values. Values of one filter are alternatives: a product matches any of
+them. Different filters must all hold. With both `colors` and `sizes`, one color of the product has
+one of the sizes in stock.
+
+## Search
+
+The name is found when a part of it looks like the searched text (`pg_trgm`), in any case of
+letters, so a search may also show names that are only alike, such as Salomon for "Samba". One
+wrong, missing or extra letter is forgiven in a word of five letters or more. In a word of three or
+four letters, such as Puma or Nike, some typos are not found. A chosen `sort` wins over likeness.
+
+## Order and pages
+
+Pages as in the list of the administrator. Products that are equal in the order are ordered by id,
+so a product is never on two pages. No result and a page past the end give an empty list.
+
+## Values of the filters
+
+`categories` (as in `categories`), `sizes` (with stock, ascending), `colors` and `materials` (one
+spelling of each name in any case of letters, by name, at most 100), `minPrice` and `maxPrice`. All
+are taken from every product on sale and do not depend on the filters in use. An empty shop gives
+empty lists and `null` prices.
+
+## Errors
+
+A wrong value is `VALIDATION_FAILED` with the field: a list that is too long, a `categoryIds` item
+that is not an id, a negative price. An unknown `sort` is refused by the schema, `BAD_REQUEST`.
