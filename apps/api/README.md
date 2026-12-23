@@ -22,7 +22,8 @@ address, the password and the users:
 [profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md). The proof that an
 email is the user's:
 [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
-[upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md).
+[upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md). The contact form:
+[contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.
@@ -46,6 +47,8 @@ LOG_LEVEL=log
 
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
+MANAGER_EMAIL=manager@example.com
+
 S3_ENDPOINT=http://127.0.0.1:8334
 
 S3_REGION=us-east-1
@@ -68,6 +71,8 @@ limits count the address of the connection, which is then the one of the proxy.
 
 Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
 and `EMAIL_FROM`.
+
+`MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form.
 
 `S3_ENDPOINT` is left out for AWS S3. Every other variable is required. With a missing or wrong one
 the app does not start and lists each by name, without its value.

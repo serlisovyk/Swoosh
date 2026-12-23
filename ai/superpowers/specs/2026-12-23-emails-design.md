@@ -28,3 +28,5 @@ escaped. The log never holds a letter or an address.
 **Welcome**, in Russian: greets the customer by name, or without one when there is none, asks to
 confirm the email, and links to the shop. When it leaves and where its button leads:
 [email confirmation](2026-12-23-email-confirmation-design.md).
+
+**Contact request**, to the manager: [contact requests](2026-12-23-contact-requests-design.md).
