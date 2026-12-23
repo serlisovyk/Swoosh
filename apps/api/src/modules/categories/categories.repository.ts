@@ -2,8 +2,11 @@ import { Injectable } from '@nestjs/common'
 import { asc, eq, sql } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import { categories } from './categories.tables'
-import { CATEGORIES_LIMIT } from './categories.constants'
-import type { Category } from './categories.types'
+import {
+  CATEGORIES_LIMIT,
+  CATEGORY_NOT_INSERTED_MESSAGE,
+} from './categories.constants'
+import type { Category, NewCategoryRow } from './categories.types'
 
 @Injectable()
 export class CategoriesRepository {
@@ -24,5 +27,38 @@ export class CategoriesRepository {
       .where(eq(categories.slug, slug))
 
     return category
+  }
+
+  async insert(row: NewCategoryRow): Promise<Category> {
+    const [category] = await this.databaseService.db
+      .insert(categories)
+      .values(row)
+      .returning()
+
+    if (!category) throw new Error(CATEGORY_NOT_INSERTED_MESSAGE)
+
+    return category
+  }
+
+  async update(
+    id: string,
+    changes: Partial<NewCategoryRow>,
+  ): Promise<Category | undefined> {
+    const [category] = await this.databaseService.db
+      .update(categories)
+      .set({ ...changes, id })
+      .where(eq(categories.id, id))
+      .returning()
+
+    return category
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(categories)
+      .where(eq(categories.id, id))
+      .returning({ id: categories.id })
+
+    return deleted.length > 0
   }
 }

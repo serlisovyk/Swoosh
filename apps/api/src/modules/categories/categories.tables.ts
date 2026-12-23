@@ -1,5 +1,9 @@
 import { sql } from 'drizzle-orm'
 import { integer, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
+import {
+  CATEGORY_NAME_INDEX,
+  CATEGORY_SLUG_INDEX,
+} from './categories.constants'
 
 export const categories = pgTable(
   'categories',
@@ -10,7 +14,7 @@ export const categories = pgTable(
     position: integer().notNull(),
   },
   (table) => [
-    uniqueIndex('categories_name_unique').on(sql`lower(${table.name})`),
-    uniqueIndex('categories_slug_unique').on(table.slug),
+    uniqueIndex(CATEGORY_NAME_INDEX).on(sql`lower(${table.name})`),
+    uniqueIndex(CATEGORY_SLUG_INDEX).on(table.slug),
   ],
 )

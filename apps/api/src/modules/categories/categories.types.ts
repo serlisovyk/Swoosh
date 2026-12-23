@@ -1,4 +1,7 @@
 import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
+import type { categories } from './categories.tables'
+
+export type NewCategoryRow = typeof categories.$inferInsert
 
 @ObjectType()
 export class Category {

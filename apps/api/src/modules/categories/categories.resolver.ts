@@ -1,7 +1,13 @@
-import { Args, Query, Resolver } from '@nestjs/graphql'
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Public } from '@/common/access'
+import { IdArg } from '@/common/graphql'
+import { Roles, USER_ROLE } from '@/modules/users'
 import { CategoriesService } from './categories.service'
-import { CategorySlugArgs } from './categories.input'
+import {
+  CategoryInput,
+  CategorySlugArgs,
+  UpdateCategoryInput,
+} from './categories.input'
 import { Category } from './categories.types'
 
 @Resolver()
@@ -18,5 +24,28 @@ export class CategoriesResolver {
   @Query(() => Category)
   category(@Args() { slug }: CategorySlugArgs): Promise<Category> {
     return this.categoriesService.findBySlug(slug)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Category)
+  createCategory(@Args('input') input: CategoryInput): Promise<Category> {
+    return this.categoriesService.create(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Category)
+  updateCategory(
+    @IdArg() id: string,
+    @Args('input') input: UpdateCategoryInput,
+  ): Promise<Category> {
+    return this.categoriesService.update(id, input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Boolean)
+  async deleteCategory(@IdArg() id: string): Promise<boolean> {
+    await this.categoriesService.delete(id)
+
+    return true
   }
 }
