@@ -109,8 +109,9 @@ A request goes one way: resolver or controller, service, repository.
 ## Database
 
 - The schema changes only through a migration in git. A merged migration is never edited.
-- A table lies in `<name>.tables.ts` of its module. `pnpm db:generate` writes the migration; the
-  placeholder comment of a `--custom` one is removed.
+- A table lies in `<name>.tables.ts` of its module. For a foreign key it imports the other table by
+  its file, not by the index of the module, which `drizzle-kit` can not load. `pnpm db:generate`
+  writes the migration; the placeholder comment of a `--custom` one is removed.
 - Drizzle queries are written only in repositories, through `DatabaseService`.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index.
@@ -123,4 +124,20 @@ A request goes one way: resolver or controller, service, repository.
 - Code logs through Nest's `Logger`. The logger censors keys of logged objects, not text: no secret
   and no input goes into a message.
 
-- The rules of login and access arrive with that code.
+## Access
+
+- Every query and mutation is closed to guests by one global guard. There is nothing to add to close
+  a new one.
+- Marks on the resolver method, never on the class, change that. `@Public()` of `common/access`
+  opens an operation to anyone. `@Roles()` of `modules/users` leaves it to the roles it names, such
+  as `@Roles(USER_ROLE.ADMIN)`; without it every signed-in user may call. `@CurrentUser()` of
+  `common/access` gives the signed-in user.
+- The roles: `USER` has their own account. `MANAGER` runs orders, requests, messages and reviews.
+  `ADMIN` does all of that and also products, promo codes, the blog, users and roles.
+- A role has no permissions of its own and none includes another: a mark lists every role it lets
+  in. The daily work of the shop is `@Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)`, the rest of the
+  admin panel `@Roles(USER_ROLE.ADMIN)`.
+- The guard runs for queries and mutations only, not for field resolvers, where `@Roles()` does
+  nothing: a field that not everyone who reaches its object may read needs its own check.
+- That a record belongs to the user is checked by the service, with the id of the current user and
+  never with one from the input.
