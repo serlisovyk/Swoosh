@@ -86,6 +86,26 @@ describe('JobsService with the queue', () => {
     )
   })
 
+  test('gives a queue the retries of its job', async () => {
+    const server = await createJobsApp({
+      name: 'send-patient-letter',
+      data: Letter,
+      handle: sendLetter,
+      retry: { retryLimit: 5, retryDelayMax: 600 },
+    })
+
+    await server.close()
+
+    const { rows } = await database.db.$client.query(
+      'select retry_limit, retry_delay, retry_delay_max from pgboss.queue where name = $1',
+      ['send-patient-letter'],
+    )
+
+    expect(rows).toEqual([
+      { retry_limit: 5, retry_delay: 60, retry_delay_max: 600 },
+    ])
+  })
+
   test('does not run a job with wrong data', async () => {
     sendLetter.mockReset()
 

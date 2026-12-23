@@ -87,7 +87,10 @@ export class JobsService
 
   private async startJobs(): Promise<void> {
     for (const definition of this.definitions) {
-      await this.boss.createQueue(definition.name, JOB_QUEUE_OPTIONS)
+      await this.boss.createQueue(definition.name, {
+        ...JOB_QUEUE_OPTIONS,
+        ...definition.retry,
+      })
 
       await this.boss.work(definition.name, async (jobs) => {
         for (const job of jobs) await this.run(definition, job)
