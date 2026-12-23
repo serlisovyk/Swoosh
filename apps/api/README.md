@@ -23,7 +23,8 @@ address, the password and the users:
 email is the user's:
 [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
 [upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md). The contact form:
-[contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md).
+[contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Articles:
+[the blog](../../ai/superpowers/specs/2026-12-23-blog-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.

@@ -31,6 +31,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
+| `.../modules/blog`         | Articles of the blog                                    |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../modules/system`       | Version and state of the database                       |
