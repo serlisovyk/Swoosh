@@ -1,0 +1,194 @@
+import type { INestApplication } from '@nestjs/common'
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { DatabaseService } from '@/common/database'
+import { JobsService } from '@/common/jobs'
+import { createTestApp, postQuery } from '@/tests/utils/app.utils'
+import { acceptCaptcha } from '@/tests/utils/captcha.utils'
+import { resetDatabase } from '@/tests/utils/database.utils'
+import { createJobsApp } from '@/tests/utils/jobs.utils'
+
+const JOB_TIMEOUT_MS = 30000
+
+jest.setTimeout(JOB_TIMEOUT_MS)
+
+const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
+
+const CREATE = `mutation ($input: IndividualOrderInput!) {
+  createIndividualOrder(input: $input)
+}`
+
+const ORDER = {
+  name: 'Иван',
+  phone: '79161234567',
+  email: 'ivan@example.com',
+  message: 'Ищу Air Max 90, 42 размер',
+}
+
+const TAKEN_IN = { data: { createIndividualOrder: true } }
+
+function refusal(extensions: object): object {
+  return { data: null, errors: [{ extensions }] }
+}
+
+describe('individual orders', () => {
+  let app: INestApplication
+  let database: DatabaseService
+
+  beforeAll(async () => {
+    const emptyApp = await createJobsApp()
+
+    await resetDatabase(emptyApp.get(DatabaseService))
+
+    await emptyApp.close()
+  })
+
+  beforeEach(async () => {
+    acceptCaptcha()
+
+    app = await createTestApp()
+    database = app.get(DatabaseService)
+
+    await database.db.$client.query('delete from pgboss.job')
+    await database.db.$client.query('delete from individual_orders')
+    await database.db.$client.query('delete from users')
+  })
+
+  afterEach(async () => {
+    jest.restoreAllMocks()
+
+    await database.db.$client.query('delete from pgboss.job')
+
+    await app.close()
+  })
+
+  async function ask(
+    query: string,
+    variables?: object,
+    headers: Record<string, string> = {},
+  ): Promise<unknown> {
+    const response = await postQuery(app, query, variables, headers)
+
+    return response.json()
+  }
+
+  function send(input: object = ORDER): Promise<unknown> {
+    return ask(CREATE, { input }, CAPTCHA_HEADERS)
+  }
+
+  async function readOrders(): Promise<unknown[]> {
+    const { rows } = await database.db.$client.query<object>(
+      'select name, phone, email, message, status from individual_orders',
+    )
+
+    return rows
+  }
+
+  async function readLetters(): Promise<unknown[]> {
+    const { rows } = await database.db.$client.query<{ data: object }>(
+      "select data from pgboss.job where name = 'send-email'",
+    )
+
+    return rows.map(({ data }) => data)
+  }
+
+  describe('from a guest', () => {
+    test('saves a new request and queues its letter to the manager', async () => {
+      expect(await send()).toEqual(TAKEN_IN)
+
+      expect(await readOrders()).toEqual([{ ...ORDER, status: 'NEW' }])
+      expect(await readLetters()).toMatchObject([
+        { to: 'manager@example.com', replyTo: 'ivan@example.com' },
+      ])
+    })
+
+    test.each([
+      ['without a message', {}],
+      ['with a null message', { message: null }],
+    ])('takes a request %s', async (_, changes) => {
+      const input = { ...ORDER, message: undefined, ...changes }
+
+      expect(await send(input)).toEqual(TAKEN_IN)
+
+      expect(await readOrders()).toEqual([
+        { ...ORDER, message: null, status: 'NEW' },
+      ])
+    })
+
+    test('trims the texts and takes the longest ones', async () => {
+      const name = 'a'.repeat(100)
+      const message = 'я'.repeat(1000)
+
+      await send({
+        ...ORDER,
+        name: ` ${name} `,
+        email: ' ivan@example.com ',
+        message: `\n${message}\n`,
+      })
+
+      expect(await readOrders()).toEqual([
+        { ...ORDER, name, message, status: 'NEW' },
+      ])
+    })
+
+    test.each([
+      [{ name: ' ' }, { name: 'REQUIRED' }],
+      [{ name: 'a'.repeat(101) }, { name: 'TOO_LONG' }],
+      [{ phone: '' }, { phone: 'REQUIRED' }],
+      [{ phone: '123456789012345678901' }, { phone: 'INVALID' }],
+      [{ phone: '+7 916 123-45-67' }, { phone: 'INVALID' }],
+      [{ email: '' }, { email: 'REQUIRED' }],
+      [{ email: 'ivan' }, { email: 'INVALID' }],
+      [{ email: `${'a'.repeat(250)}@example.com` }, { email: 'TOO_LONG' }],
+      [{ email: '"<x@evil.com>, y"@example.com' }, { email: 'INVALID' }],
+      [{ message: '\n' }, { message: 'REQUIRED' }],
+      [{ message: 'a'.repeat(1001) }, { message: 'TOO_LONG' }],
+    ])('refuses %j at its field', async (changes, fields) => {
+      const body = await send({ ...ORDER, ...changes })
+
+      expect(body).toMatchObject(refusal({ code: 'VALIDATION_FAILED', fields }))
+      expect(await readOrders()).toEqual([])
+      expect(await readLetters()).toEqual([])
+    })
+
+    test('refuses a request without the captcha', async () => {
+      const body = await ask(CREATE, { input: ORDER })
+
+      expect(body).toMatchObject(refusal({ code: 'CAPTCHA_FAILED' }))
+      expect(await readOrders()).toEqual([])
+    })
+
+    test('takes 5 requests in 5 minutes', async () => {
+      for (let call = 0; call < 5; call += 1) {
+        expect(await send()).toEqual(TAKEN_IN)
+      }
+
+      expect(await send()).toMatchObject(
+        refusal({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
+      )
+      expect(await readOrders()).toHaveLength(5)
+    })
+
+    test('keeps no request and no letter when the letter fails', async () => {
+      const jobsService = app.get(JobsService)
+      const add = jobsService.add.bind(jobsService)
+
+      jest.spyOn(jobsService, 'add').mockImplementation(async (...job) => {
+        await add(...job)
+
+        throw new Error('the letter was not queued')
+      })
+
+      expect(await send()).toMatchObject(refusal({ code: 'INTERNAL' }))
+      expect(await readOrders()).toEqual([])
+      expect(await readLetters()).toEqual([])
+    })
+  })
+})

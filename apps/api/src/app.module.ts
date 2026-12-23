@@ -12,6 +12,7 @@ import { AuthModule } from '@/modules/auth'
 import { BlogModule } from '@/modules/blog'
 import { CategoriesModule } from '@/modules/categories'
 import { ContactRequestsModule } from '@/modules/contact-requests'
+import { IndividualOrdersModule } from '@/modules/individual-orders'
 import { ProductsModule } from '@/modules/products'
 import { SystemModule } from '@/modules/system'
 import { UploadsModule } from '@/modules/uploads'
@@ -35,6 +36,7 @@ import { UsersModule } from '@/modules/users'
     ProductsModule,
     UploadsModule,
     ContactRequestsModule,
+    IndividualOrdersModule,
     BlogModule,
   ],
 })
