@@ -1,9 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { toPageWindow, type Page } from '@/common/pagination'
+import { rethrowAsFieldErrors } from '@/common/validation'
 import { BlogRepository } from './blog.repository'
 import type { ArticleInput, ArticlesInput } from './blog.input'
-import { rethrowAsTakenSlug } from './blog.utils'
-import { ARTICLE_NOT_FOUND_MESSAGE } from './blog.constants'
+import {
+  ARTICLE_NOT_FOUND_MESSAGE,
+  FIELDS_BY_CONSTRAINT,
+} from './blog.constants'
 import type { Article, ArticlePreview, NewArticleRow } from './blog.types'
 
 @Injectable()
@@ -35,13 +38,15 @@ export class BlogService {
   }
 
   create(input: ArticleInput): Promise<Article> {
-    return this.blogRepository.insert(input).catch(rethrowAsTakenSlug)
+    return this.blogRepository
+      .insert(input)
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
   }
 
   async update(id: string, changes: Partial<NewArticleRow>): Promise<Article> {
     const article = await this.blogRepository
       .update(id, changes)
-      .catch(rethrowAsTakenSlug)
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
     if (!article) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
 

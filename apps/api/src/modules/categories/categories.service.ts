@@ -1,8 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
+import { rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesRepository } from './categories.repository'
 import type { CategoryInput, UpdateCategoryInput } from './categories.input'
-import { rethrowAsTakenField } from './categories.utils'
-import { CATEGORY_NOT_FOUND_MESSAGE } from './categories.constants'
+import {
+  CATEGORY_NOT_FOUND_MESSAGE,
+  FIELDS_BY_CONSTRAINT,
+} from './categories.constants'
 import type { Category } from './categories.types'
 
 @Injectable()
@@ -22,13 +25,15 @@ export class CategoriesService {
   }
 
   create(input: CategoryInput): Promise<Category> {
-    return this.categoriesRepository.insert(input).catch(rethrowAsTakenField)
+    return this.categoriesRepository
+      .insert(input)
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
   }
 
   async update(id: string, changes: UpdateCategoryInput): Promise<Category> {
     const category = await this.categoriesRepository
       .update(id, changes)
-      .catch(rethrowAsTakenField)
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
     if (!category) throw new NotFoundException(CATEGORY_NOT_FOUND_MESSAGE)
 
