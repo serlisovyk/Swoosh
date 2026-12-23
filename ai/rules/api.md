@@ -130,11 +130,12 @@ A request goes one way: resolver or controller, service, repository.
 - A table lies in `<name>.tables.ts` of its module. For a foreign key it imports the other table by
   its file through `@/`, not by the index of the module, which `drizzle-kit` can not load.
   `pnpm db:generate` writes the migration; the placeholder comment of a `--custom` one is removed.
-- Drizzle queries are written only in repositories, through `DatabaseService`.
+- Drizzle queries are written only in repositories, through `DatabaseService`, and always with
+  `await`: without it a query does not run.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
-  index.
-- Writes that belong together share one transaction.
-- Always `await` a Drizzle query: without it the query does not run.
+  index. Writes that belong together share one transaction.
+- A list reads each relation with one query by the ids of its page, another module's by its service.
+- Money is whole kopecks, an `integer` everywhere. A discount is computed, not stored.
 
 ## Security
 
