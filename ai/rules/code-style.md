@@ -59,8 +59,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - Classes, components and types are PascalCase, functions and variables camelCase, constants
   UPPER_SNAKE_CASE.
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
-  in `src`. A topic with more than one file gets its own folder there with its constants, types,
-  tests and an `index.ts`: `constants/field-limits/`.
+  in `src`. A topic with more than one file gets its own folder there with its tests and an
+  `index.ts`: `constants/field-limits/`. Constants stay in `constants/`, also those that only one
+  function uses.
 - A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`. In `apps/api`
   it lies in a `tests/` folder there: `config/tests/config.utils.spec.ts`.
 - A file or a folder appears when there is something to put in it.

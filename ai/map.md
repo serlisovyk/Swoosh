@@ -53,7 +53,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `docker/storage.json`      | Keys and public reading of the local storage            |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
-| `packages/shared`          | `@swoosh/shared`: shop name, field formats, error codes |
+| `packages/shared`          | `@swoosh/shared`: shop name, value formats, error codes |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |
 | `ai/task-template.md`      | Structure of a task in the tracker                      |

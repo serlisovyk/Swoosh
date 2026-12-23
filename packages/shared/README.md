@@ -1,7 +1,7 @@
 # @swoosh/shared
 
 Constants and pure functions that more than one app uses: the shop name, the limits of form fields,
-the formats of a phone and a slug, the error codes of the API.
+the formats of a phone and a slug, the error codes of the API, how a price and a date are shown.
 
 ```ts
 import { SHOP_NAME } from '@swoosh/shared'
@@ -16,8 +16,9 @@ import { SHOP_NAME } from '@swoosh/shared'
 
 ## Structure
 
-`src/constants` holds the constants and `src/types` the types; a topic with more than one file has
-its own folder there, such as `field-limits`. `src/index.ts` is the only entry.
+`src/constants` holds the constants, `src/types` the types and `src/utils` the functions; a topic
+with more than one file has its own folder there, such as `field-limits`. `src/index.ts` is the only
+entry.
 
 ## Commands
 
