@@ -11,6 +11,7 @@ import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
 import { CategoriesModule } from '@/modules/categories'
 import { SystemModule } from '@/modules/system'
+import { UploadsModule } from '@/modules/uploads'
 import { UsersModule } from '@/modules/users'
 
 @Module({
@@ -28,6 +29,7 @@ import { UsersModule } from '@/modules/users'
     UsersModule,
     AuthModule,
     CategoriesModule,
+    UploadsModule,
   ],
 })
 export class AppModule {}
