@@ -10,6 +10,7 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp, postQuery } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
@@ -32,10 +33,29 @@ const ORDER = {
   message: 'Ищу Air Max 90, 42 размер',
 }
 
+const LIST = `query ($input: IndividualOrdersInput!) {
+  individualOrders(input: $input) {
+    total
+    items { name phone email message status createdAt }
+  }
+}`
+
+const LIST_IDS = `query {
+  individualOrders(input: {}) { items { id } }
+}`
+
 const TAKEN_IN = { data: { createIndividualOrder: true } }
 
 function refusal(extensions: object): object {
   return { data: null, errors: [{ extensions }] }
+}
+
+function page(total: number, ...names: string[]): object {
+  return {
+    data: {
+      individualOrders: { total, items: names.map((name) => ({ name })) },
+    },
+  }
 }
 
 describe('individual orders', () => {
@@ -97,6 +117,34 @@ describe('individual orders', () => {
     )
 
     return rows.map(({ data }) => data)
+  }
+
+  async function signIn(role: string): Promise<string> {
+    const cookie = await registerCustomer(app, 'staff@example.com', 'secret123')
+
+    await database.db.$client.query('update users set role = $1', [role])
+
+    return cookie
+  }
+
+  function list(cookie: string, input: object = {}): Promise<unknown> {
+    return askAs(app, cookie, LIST, { input })
+  }
+
+  async function insertOrders(...names: string[]): Promise<void> {
+    for (const name of names) {
+      await database.db.$client.query(
+        'insert into individual_orders (name, phone, email) values ($1, $2, $3)',
+        [name, ORDER.phone, ORDER.email],
+      )
+    }
+  }
+
+  async function setStatus(name: string, status: string): Promise<void> {
+    await database.db.$client.query(
+      'update individual_orders set status = $2 where name = $1',
+      [name, status],
+    )
   }
 
   describe('from a guest', () => {
@@ -189,6 +237,116 @@ describe('individual orders', () => {
       expect(await send()).toMatchObject(refusal({ code: 'INTERNAL' }))
       expect(await readOrders()).toEqual([])
       expect(await readLetters()).toEqual([])
+    })
+  })
+
+  describe.each(['MANAGER', 'ADMIN'])('for the role %s', (role) => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = await signIn(role)
+    })
+
+    test('shows what a guest sent, as new', async () => {
+      await send()
+
+      expect(await list(cookie)).toEqual({
+        data: {
+          individualOrders: {
+            total: 1,
+            items: [{ ...ORDER, status: 'NEW', createdAt: expect.any(String) }],
+          },
+        },
+      })
+    })
+  })
+
+  describe('list', () => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = await signIn('MANAGER')
+    })
+
+    test('is empty before the first request', async () => {
+      expect(await list(cookie)).toEqual(page(0))
+    })
+
+    test('gives the newest first, in pages', async () => {
+      await insertOrders('first', 'second', 'third')
+
+      expect(await list(cookie, { pageSize: 2 })).toMatchObject(
+        page(3, 'third', 'second'),
+      )
+      expect(await list(cookie, { page: 2, pageSize: 2 })).toMatchObject(
+        page(3, 'first'),
+      )
+    })
+
+    test('keeps the order of requests of the same moment', async () => {
+      await insertOrders('first', 'second', 'third')
+
+      await database.db.$client.query(`
+        update individual_orders set created_at = now(), id = case name
+          when 'first' then '00000000-0000-4000-8000-000000000001'::uuid
+          when 'second' then '00000000-0000-4000-8000-000000000002'::uuid
+          else '00000000-0000-4000-8000-000000000003'::uuid
+        end
+      `)
+
+      expect(await list(cookie)).toMatchObject(
+        page(3, 'third', 'second', 'first'),
+      )
+    })
+
+    test('leaves the requests of one status', async () => {
+      await insertOrders('first', 'second', 'third')
+      await setStatus('first', 'SPAM')
+      await setStatus('third', 'SPAM')
+
+      expect(await list(cookie, { status: 'SPAM', pageSize: 1 })).toMatchObject(
+        page(2, 'third'),
+      )
+      expect(await list(cookie, { status: 'NEW' })).toMatchObject(
+        page(1, 'second'),
+      )
+      expect(await list(cookie, { status: null })).toMatchObject(
+        page(3, 'third', 'second', 'first'),
+      )
+    })
+
+    test('refuses a status that does not exist', async () => {
+      expect(await list(cookie, { status: 'DONE' })).toMatchObject({
+        errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+      })
+    })
+
+    test('refuses a page that is too large', async () => {
+      expect(await list(cookie, { pageSize: 101 })).toMatchObject(
+        refusal({
+          code: 'VALIDATION_FAILED',
+          fields: { pageSize: 'INVALID' },
+        }),
+      )
+    })
+  })
+
+  describe.each([
+    ['a guest', undefined, 'UNAUTHORIZED'],
+    ['a customer', 'USER', 'FORBIDDEN'],
+  ])('for %s', (_, role, code) => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = role ? await signIn(role) : ''
+
+      await insertOrders('first')
+    })
+
+    test('shows nothing', async () => {
+      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(
+        refusal({ code }),
+      )
     })
   })
 })

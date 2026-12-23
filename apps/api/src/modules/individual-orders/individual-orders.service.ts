@@ -1,8 +1,13 @@
 import { Injectable } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
+import { toPageWindow, type Page } from '@/common/pagination'
 import { IndividualOrdersRepository } from './individual-orders.repository'
-import type { IndividualOrderInput } from './individual-orders.input'
+import type {
+  IndividualOrderInput,
+  IndividualOrdersInput,
+} from './individual-orders.input'
+import type { IndividualOrder } from './individual-orders.types'
 
 @Injectable()
 export class IndividualOrdersService {
@@ -18,5 +23,12 @@ export class IndividualOrdersService {
 
       await this.emailService.sendIndividualOrder(input, transaction)
     })
+  }
+
+  findPage({
+    status,
+    ...input
+  }: IndividualOrdersInput): Promise<Page<IndividualOrder>> {
+    return this.individualOrdersRepository.findPage(status, toPageWindow(input))
   }
 }

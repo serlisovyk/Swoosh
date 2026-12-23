@@ -1,14 +1,42 @@
 import { Injectable } from '@nestjs/common'
-import type { Transaction } from '@/common/database'
+import { desc, eq } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
 import { individualOrders } from './individual-orders.tables'
 import type { IndividualOrderInput } from './individual-orders.input'
+import type {
+  IndividualOrder,
+  IndividualOrderStatus,
+} from './individual-orders.types'
 
 @Injectable()
 export class IndividualOrdersRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
   async insert(
     row: IndividualOrderInput,
     transaction: Transaction,
   ): Promise<void> {
     await transaction.insert(individualOrders).values(row)
+  }
+
+  async findPage(
+    status: IndividualOrderStatus | null | undefined,
+    { limit, offset }: PageWindow,
+  ): Promise<Page<IndividualOrder>> {
+    const filter = status ? eq(individualOrders.status, status) : undefined
+
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(individualOrders)
+        .where(filter)
+        .orderBy(desc(individualOrders.createdAt), desc(individualOrders.id))
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(individualOrders, filter),
+    ])
+
+    return { items, total }
   }
 }

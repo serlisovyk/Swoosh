@@ -1,10 +1,19 @@
-import { Args, Mutation, Resolver } from '@nestjs/graphql'
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
+import type { Page } from '@/common/pagination'
+import { Roles, USER_ROLE } from '@/modules/users'
 import { IndividualOrdersService } from './individual-orders.service'
-import { IndividualOrderInput } from './individual-orders.input'
+import {
+  IndividualOrderInput,
+  IndividualOrdersInput,
+} from './individual-orders.input'
 import { CREATE_INDIVIDUAL_ORDER_LIMIT } from './individual-orders.constants'
+import {
+  IndividualOrder,
+  IndividualOrdersPage,
+} from './individual-orders.types'
 
 @Resolver()
 export class IndividualOrdersResolver {
@@ -22,5 +31,13 @@ export class IndividualOrdersResolver {
     await this.individualOrdersService.create(input)
 
     return true
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => IndividualOrdersPage)
+  individualOrders(
+    @Args('input') input: IndividualOrdersInput,
+  ): Promise<Page<IndividualOrder>> {
+    return this.individualOrdersService.findPage(input)
   }
 }

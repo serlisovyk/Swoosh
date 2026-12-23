@@ -2,6 +2,7 @@ import { Field, InputType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsEmail,
+  IsEnum,
   IsNotEmpty,
   IsOptional,
   Matches,
@@ -14,7 +15,10 @@ import {
   PHONE_PATTERN,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
+import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
+import type { IndividualOrderStatus } from './individual-orders.types'
 
 @InputType()
 export class IndividualOrderInput {
@@ -43,4 +47,12 @@ export class IndividualOrderInput {
   @IsNotEmpty()
   @MaxLength(MESSAGE_MAX_LENGTH)
   message?: string | null
+}
+
+@InputType()
+export class IndividualOrdersInput extends PaginationInput {
+  @Field(() => INDIVIDUAL_ORDER_STATUS, { nullable: true })
+  @IsOptional()
+  @IsEnum(INDIVIDUAL_ORDER_STATUS)
+  status?: IndividualOrderStatus | null
 }
