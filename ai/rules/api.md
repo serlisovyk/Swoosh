@@ -71,6 +71,9 @@ A request goes one way: resolver or controller, service, repository.
   the queue starts when all modules exist. The name is a constant of the feature.
 - The data is a class checked by class-validator when the job runs. It holds ids, not copies of
   records, and no password or token: the queue stores it as it is.
+- A letter with a secret link is the accepted exception: the queue keeps the letter, and so the
+  token, for up to 7 days. Such a link is dead long before, as the one that resets a password is
+  after an hour.
 - A handler may run twice for one job, so the second run must do no harm. The id of the job, its
   second argument, stays the same for every try.
 - A job has 3 attempts; `retry` of its definition changes that.

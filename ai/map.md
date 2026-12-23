@@ -28,7 +28,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
-| `.../modules/auth`         | Registration, login, sessions and the guard of access   |
+| `.../modules/auth`         | Accounts, sessions, password reset and the access guard |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/users`        | Users, their roles and passwords                        |
