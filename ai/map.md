@@ -36,7 +36,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/categories`   | Categories of products                                  |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
-| `.../modules/products`     | Products, their colors, sizes, stock and photos         |
+| `.../modules/products`     | Products: colors, sizes, stock, photos; the catalog     |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
