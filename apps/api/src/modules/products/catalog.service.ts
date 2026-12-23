@@ -6,6 +6,7 @@ import { CatalogRepository } from './catalog.repository'
 import type { ProductsInput } from './catalog.input'
 import { toCatalogProducts } from './catalog.utils'
 import type { CatalogProduct, ProductFilters } from './catalog.types'
+import type { ProductRow } from './products.types'
 
 @Injectable()
 export class CatalogService {
@@ -21,24 +22,7 @@ export class CatalogService {
       toPageWindow(input),
     )
 
-    const productIds = items.map(({ id }) => id)
-    const categoryIds = items.map(({ categoryId }) => categoryId)
-
-    const [colors, photos, idsInStock, categories] = await Promise.all([
-      this.catalogRepository.findColors(productIds),
-      this.productPhotosService.findByProductIds(productIds),
-      this.catalogRepository.findIdsInStock(productIds),
-      this.categoriesService.findByIds(categoryIds),
-    ])
-
-    const cards = toCatalogProducts(items, {
-      colors,
-      photos,
-      idsInStock,
-      categories,
-    })
-
-    return { items: cards, total }
+    return { items: await this.loadCards(items), total }
   }
 
   async findFilters(): Promise<ProductFilters> {
@@ -57,5 +41,24 @@ export class CatalogService {
     )
 
     return { categories, sizes, colors, materials, ...priceRange }
+  }
+
+  private async loadCards(rows: ProductRow[]): Promise<CatalogProduct[]> {
+    const productIds = rows.map(({ id }) => id)
+    const categoryIds = rows.map(({ categoryId }) => categoryId)
+
+    const [colors, photos, idsInStock, categories] = await Promise.all([
+      this.catalogRepository.findColors(productIds),
+      this.productPhotosService.findByProductIds(productIds),
+      this.catalogRepository.findIdsInStock(productIds),
+      this.categoriesService.findByIds(categoryIds),
+    ])
+
+    return toCatalogProducts(rows, {
+      colors,
+      photos,
+      idsInStock,
+      categories,
+    })
   }
 }
