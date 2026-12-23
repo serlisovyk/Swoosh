@@ -1,13 +1,12 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
 import type { Category } from '@/modules/categories'
+import { PHOTO_STATE } from '@/modules/photos'
 import type { StockChangeInput } from './products.input'
 import {
   CATEGORY_MISSING_MESSAGE,
   MAX_DISCOUNT_PERCENT,
   MIN_DISCOUNT_PERCENT,
-  PHOTO_KEY_PREFIX,
-  PHOTO_STATE,
 } from './products.constants'
 import type {
   ColorOfProduct,
@@ -122,10 +121,6 @@ export function findLeftOutSizeIds(
   })
 
   return leftOut.map(({ size }) => size.id)
-}
-
-export function toPhotoKey(photoId: string, targetWidth: number): string {
-  return `${PHOTO_KEY_PREFIX}/${photoId}-${targetWidth}.webp`
 }
 
 export function toChangedSizes(

@@ -30,7 +30,6 @@ import {
   DESCRIPTION_MAX_LENGTH,
   HEX_COLOR_PATTERN,
   NAME_MAX_LENGTH,
-  PHOTO_ALT_MAX_LENGTH,
   PRICE_MAX,
   PRODUCT_COLORS_MAX,
   PRODUCT_PHOTOS_MAX,
@@ -42,6 +41,7 @@ import {
   STOCK_LIST_MAX,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { PhotoInput } from '@/modules/photos'
 import { trimText } from '@/shared/utils'
 
 @InputType()
@@ -132,19 +132,6 @@ export class ProductInput {
   isNew!: boolean
 }
 
-@InputType()
-export class PhotoInput {
-  @Field(() => ID)
-  @IsUUID()
-  fileId!: string
-
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(PHOTO_ALT_MAX_LENGTH)
-  alt!: string
-}
-
 @InputType({ isAbstract: true })
 class ProductChangesInput extends ProductInput {
   @Field()
@@ -197,8 +184,3 @@ export class ProductSlugArgs extends PickType(
   ['slug'] as const,
   ArgsType,
 ) {}
-
-export class PhotoSizesJobData {
-  @IsUUID()
-  photoId!: string
-}

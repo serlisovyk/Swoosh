@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
+import { PHOTO_STATE, type StoredPhotoSize } from '@/modules/photos'
 import { productPhotos } from './products.tables'
-import { PHOTO_STATE } from './products.constants'
-import type { NewPhotoRow, PhotoRow, StoredPhotoSize } from './products.types'
+import type { NewPhotoRow, PhotoRow } from './products.types'
 
 @Injectable()
 export class ProductPhotosRepository {
@@ -31,17 +31,17 @@ export class ProductPhotosRepository {
     return photo
   }
 
-  removeLeftOut(
+  async removeLeftOut(
     productId: string,
     fileIds: string[],
     transaction: Transaction,
-  ): Promise<PhotoRow[]> {
+  ): Promise<void> {
     const isLeftOut = and(
       eq(productPhotos.productId, productId),
       notInArray(productPhotos.fileId, fileIds),
     )
 
-    return transaction.delete(productPhotos).where(isLeftOut).returning()
+    await transaction.delete(productPhotos).where(isLeftOut)
   }
 
   async save(rows: NewPhotoRow[], transaction: Transaction): Promise<void> {

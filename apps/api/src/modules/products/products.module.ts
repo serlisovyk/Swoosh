@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 import { CategoriesModule } from '@/modules/categories'
-import { UploadsModule } from '@/modules/uploads'
+import { PhotosModule } from '@/modules/photos'
 import { CatalogResolver } from './catalog.resolver'
 import { ProductsResolver } from './products.resolver'
 import { CatalogService } from './catalog.service'
@@ -11,7 +11,7 @@ import { ProductPhotosRepository } from './product-photos.repository'
 import { ProductsRepository } from './products.repository'
 
 @Module({
-  imports: [CategoriesModule, UploadsModule],
+  imports: [CategoriesModule, PhotosModule],
   providers: [
     ProductsResolver,
     ProductsService,

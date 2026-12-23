@@ -7,7 +7,6 @@ import {
   integer,
   jsonb,
   numeric,
-  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -15,10 +14,12 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 import { categories } from '@/modules/categories/categories.tables'
+import type { StoredPhotoSize } from '@/modules/photos'
+import { PHOTO_STATE } from '@/modules/photos/photos.constants'
+import { photoState } from '@/modules/photos/photos.tables'
 import { files } from '@/modules/uploads/uploads.tables'
 import {
   COLOR_NAME_INDEX,
-  PHOTO_STATE,
   PRODUCT_CATEGORY_KEY,
   PRODUCT_OLD_PRICE_CHECK,
   PRODUCT_PRICE_CHECK,
@@ -26,7 +27,6 @@ import {
   SIZE_INDEX,
   STOCK_CHECK,
 } from './products.constants'
-import type { StoredPhotoSize } from './products.types'
 
 export const products = pgTable(
   'products',
@@ -94,8 +94,6 @@ export const productSizes = pgTable(
     check(STOCK_CHECK, sql`${table.stock} >= 0`),
   ],
 )
-
-export const photoState = pgEnum('photo_state', PHOTO_STATE)
 
 export const productPhotos = pgTable(
   'product_photos',
