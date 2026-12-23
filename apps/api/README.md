@@ -21,7 +21,8 @@ the session cookie and who may call what:
 address, the password and the users:
 [profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md). The proof that an
 email is the user's:
-[email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md).
+[email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
+[upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.
@@ -44,6 +45,18 @@ DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
 LOG_LEVEL=log
 
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+S3_ENDPOINT=http://127.0.0.1:8334
+
+S3_REGION=us-east-1
+
+S3_BUCKET=swoosh
+
+S3_ACCESS_KEY_ID=swoosh
+
+S3_SECRET_ACCESS_KEY=swoosh-secret
+
+S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
 ```
 
 `TURNSTILE_SECRET_KEY` above is Cloudflare's public
@@ -56,8 +69,8 @@ limits count the address of the connection, which is then the one of the proxy.
 Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
 and `EMAIL_FROM`.
 
-Every other variable is required. With a missing or wrong one the app does not start and lists each
-by name, without its value.
+`S3_ENDPOINT` is left out for AWS S3. Every other variable is required. With a missing or wrong one
+the app does not start and lists each by name, without its value.
 
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.
@@ -68,11 +81,11 @@ PostgreSQL 18 runs in Docker from `docker-compose.yml` in the root, on port 5433
 Its data stays in a volume between runs. With `.env` in place, run here:
 
 ```bash
-pnpm db:up        # starts the database and waits until it is ready
+pnpm db:up        # starts the databases and the file storage, waits until they are ready
 pnpm db:migrate   # applies the migrations that are not applied yet
 ```
 
-`pnpm db:down` stops it and keeps the data. The app starts without the database: its queries and
+`pnpm db:down` stops them and keeps the data. The app starts without the database: its queries and
 adding a background job fail until the database is there.
 
 Background jobs live in the schema `pgboss` of the same database. The app creates and updates it at
@@ -83,6 +96,27 @@ start, so its database user needs the right to create a schema.
 
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
 read it and commit it. For SQL written by hand add `--custom`.
+
+## Files
+
+The browser sends a file straight to an S3 storage; the API only signs the link and checks what
+arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
+8334, started by `pnpm db:up`. `docker-compose.yml` gives it the bucket `swoosh`, another one for
+the tests, and CORS for `http://localhost:3100` and `http://localhost:5200`: other addresses of the
+front ends go to `-s3.allowedOrigins` there. The keys above and public reading of `files/` are in
+`docker/storage.json`.
+
+In production, with AWS S3 or Cloudflare R2, set by hand on the bucket:
+
+- CORS: the origins of `WEB_URL` and `ADMIN_URL`, the methods `GET` and `PUT`, the header
+  `Content-Type`.
+- Public reading. AWS: a bucket policy that allows `s3:GetObject` for `files/*` to anyone, with
+  "Block public access" off for policies. R2: a custom domain of the bucket, which opens all of it.
+  `S3_PUBLIC_URL` is the address the files then have.
+- A lifecycle rule that removes objects under `uploads/` after a day.
+
+On AWS the access key also needs `s3:ListBucket` on the bucket: without it a missing object answers
+403 instead of 404.
 
 ## Emails
 

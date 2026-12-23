@@ -27,17 +27,20 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/email`         | Letters: their templates and how they are sent          |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
+| `.../common/storage`       | Files in S3: signed uploads, copy, read, remove         |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/system`       | Version and state of the database                       |
+| `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
 | `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
-| `docker-compose.yml`       | PostgreSQL: development 5433, tests 5434                |
+| `docker-compose.yml`       | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
+| `docker/storage.json`      | Keys and public reading of the local storage            |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, field formats, error codes |

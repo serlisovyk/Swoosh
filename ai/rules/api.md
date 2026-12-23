@@ -94,6 +94,12 @@ A request goes one way: resolver or controller, service, repository.
 - The job of a letter is the exception to «ids, not copies»: it holds the rendered letter, so that
   every try sends the same one.
 
+## Files
+
+- A record keeps the id of a file, never its address. The service that saves it takes the file with
+  `UploadsService.markUsed` inside the same transaction: a file that is not taken is removed after a
+  day.
+
 ## Limits and captcha
 
 - Every query and mutation has the general limit of `common/throttler`: there is nothing to add.

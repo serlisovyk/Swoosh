@@ -39,3 +39,4 @@ without being asked; the author confirms it.
 - [Resend and React Email for the letters](2026-12-23-resend-react-email.md)
 - [Own logger on top of Nest's, no logging library](2026-12-22-own-logger.md)
 - [A session in the database, not tokens](2026-12-23-sessions-in-database.md)
+- [Files in S3, sent by the browser with a signed PUT](2026-12-23-s3-storage.md)

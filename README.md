@@ -10,7 +10,7 @@ An online sneaker shop: a storefront, an admin panel and an API in one repositor
 
 - Node.js 24, version 24.15 or newer
 - pnpm 12
-- Docker, for the development database of the API
+- Docker, for the development database and file storage of the API
 
 ## Getting started
 
@@ -20,7 +20,7 @@ pnpm install
 
 The install stops with an error if the Node.js version does not fit. Then create `apps/api/.env`:
 its [README](apps/api/README.md#environment) lists the values, and
-[how to start the database](apps/api/README.md#database).
+[how to start the database and the file storage](apps/api/README.md#database).
 
 Start everything, or one app:
 
