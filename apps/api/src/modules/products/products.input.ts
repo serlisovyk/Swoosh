@@ -1,0 +1,133 @@
+import {
+  ArgsType,
+  Field,
+  Float,
+  ID,
+  InputType,
+  Int,
+  PickType,
+} from '@nestjs/graphql'
+import { Transform, Type } from 'class-transformer'
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  ArrayUnique,
+  IsBoolean,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsUUID,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
+  ValidateNested,
+} from 'class-validator'
+import {
+  COLOR_SIZES_MAX,
+  DESCRIPTION_MAX_LENGTH,
+  HEX_COLOR_PATTERN,
+  NAME_MAX_LENGTH,
+  PRICE_MAX,
+  PRODUCT_COLORS_MAX,
+  SIZE_MAX,
+  SIZE_MIN,
+  SLUG_MAX_LENGTH,
+  SLUG_PATTERN,
+} from '@swoosh/shared'
+import { trimText } from '@/shared/utils'
+
+@InputType()
+export class ColorInput {
+  @Field(() => ID, { nullable: true })
+  @IsOptional()
+  @IsUUID()
+  id?: string | null
+
+  @Field()
+  @Transform(({ value }) => trimText(value))
+  @IsNotEmpty()
+  @MaxLength(NAME_MAX_LENGTH)
+  name!: string
+
+  @Field()
+  @Matches(HEX_COLOR_PATTERN)
+  hex!: string
+
+  @Field(() => [Float])
+  @ArrayMinSize(1)
+  @ArrayMaxSize(COLOR_SIZES_MAX)
+  @ArrayUnique()
+  @IsNumber({ maxDecimalPlaces: 1 }, { each: true })
+  @Min(SIZE_MIN, { each: true })
+  @Max(SIZE_MAX, { each: true })
+  sizes!: number[]
+}
+
+@InputType()
+export class ProductInput {
+  @Field()
+  @Transform(({ value }) => trimText(value))
+  @IsNotEmpty()
+  @MaxLength(NAME_MAX_LENGTH)
+  name!: string
+
+  @Field()
+  @IsNotEmpty()
+  @Matches(SLUG_PATTERN)
+  @MaxLength(SLUG_MAX_LENGTH)
+  slug!: string
+
+  @Field()
+  @Transform(({ value }) => trimText(value))
+  @IsNotEmpty()
+  @MaxLength(DESCRIPTION_MAX_LENGTH)
+  description!: string
+
+  @Field(() => Int)
+  @IsInt()
+  @Min(1)
+  @Max(PRICE_MAX)
+  price!: number
+
+  @Field(() => Int, { nullable: true })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(PRICE_MAX)
+  oldPrice?: number | null
+
+  @Field(() => String, { nullable: true })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @IsNotEmpty()
+  @MaxLength(NAME_MAX_LENGTH)
+  material?: string | null
+
+  @Field(() => ID)
+  @IsUUID()
+  categoryId!: string
+
+  @Field(() => [ColorInput])
+  @ArrayMinSize(1)
+  @ArrayMaxSize(PRODUCT_COLORS_MAX)
+  @ValidateNested({ each: true })
+  @Type(() => ColorInput)
+  colors!: ColorInput[]
+
+  @Field()
+  @IsBoolean()
+  isHit!: boolean
+
+  @Field()
+  @IsBoolean()
+  isNew!: boolean
+}
+
+@ArgsType()
+export class ProductSlugArgs extends PickType(
+  ProductInput,
+  ['slug'] as const,
+  ArgsType,
+) {}

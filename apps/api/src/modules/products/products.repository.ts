@@ -1,0 +1,98 @@
+import { Injectable } from '@nestjs/common'
+import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { productColors, products, productSizes } from './products.tables'
+import { PRODUCT_NOT_INSERTED_MESSAGE } from './products.constants'
+import type {
+  ColorSizeRow,
+  ColorToSave,
+  NewProductRow,
+  ProductRow,
+} from './products.types'
+
+@Injectable()
+export class ProductsRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  findById(id: string): Promise<ProductRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(products)
+      .where(eq(products.id, id))
+  }
+
+  findOnSaleBySlug(slug: string): Promise<ProductRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(products)
+      .where(and(eq(products.slug, slug), eq(products.isWithdrawn, false)))
+  }
+
+  findColorSizes(
+    productIds: string[],
+    transaction?: Transaction,
+  ): Promise<ColorSizeRow[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor
+      .select({ color: productColors, size: productSizes })
+      .from(productColors)
+      .innerJoin(productSizes, eq(productSizes.colorId, productColors.id))
+      .where(inArray(productColors.productId, productIds))
+      .orderBy(
+        sql`lower(${productColors.name})`,
+        asc(productColors.id),
+        asc(productSizes.size),
+      )
+  }
+
+  async insert(row: NewProductRow, transaction: Transaction): Promise<string> {
+    const [product] = await transaction
+      .insert(products)
+      .values(row)
+      .returning({ id: products.id })
+
+    if (!product) throw new Error(PRODUCT_NOT_INSERTED_MESSAGE)
+
+    return product.id
+  }
+
+  async replaceColors(
+    productId: string,
+    colors: ColorToSave[],
+    transaction: Transaction,
+  ): Promise<void> {
+    const colorIds = colors.map(({ id }) => id)
+
+    const colorRows = colors.map(({ id, name, hex }) => ({
+      id,
+      productId,
+      name,
+      hex,
+    }))
+
+    const sizeRows = colors.flatMap((color) =>
+      color.sizes.map((size) => ({ colorId: color.id, size })),
+    )
+
+    const isLeftOut = and(
+      eq(productColors.productId, productId),
+      notInArray(productColors.id, colorIds),
+    )
+
+    await transaction.delete(productColors).where(isLeftOut)
+
+    await transaction
+      .insert(productColors)
+      .values(colorRows)
+      .onConflictDoUpdate({
+        target: productColors.id,
+        set: { name: sql`excluded.name`, hex: sql`excluded.hex` },
+      })
+
+    await transaction
+      .insert(productSizes)
+      .values(sizeRows)
+      .onConflictDoNothing()
+  }
+}

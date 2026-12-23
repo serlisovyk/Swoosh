@@ -16,6 +16,10 @@ export class CategoriesService {
     return this.categoriesRepository.findAll()
   }
 
+  findByIds(ids: string[]): Promise<Category[]> {
+    return this.categoriesRepository.findByIds(ids)
+  }
+
   async findBySlug(slug: string): Promise<Category> {
     const category = await this.categoriesRepository.findBySlug(slug)
 

@@ -1,0 +1,98 @@
+import { randomUUID } from 'node:crypto'
+import { Injectable, NotFoundException } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
+import { CategoriesService } from '@/modules/categories'
+import { ProductsRepository } from './products.repository'
+import type { ColorInput, ProductInput } from './products.input'
+import { toProducts } from './products.utils'
+import {
+  FIELDS_BY_CONSTRAINT,
+  PRODUCT_NOT_FOUND_MESSAGE,
+} from './products.constants'
+import type { Product, ProductRow } from './products.types'
+
+@Injectable()
+export class ProductsService {
+  constructor(
+    private readonly productsRepository: ProductsRepository,
+    private readonly categoriesService: CategoriesService,
+    private readonly databaseService: DatabaseService,
+  ) {}
+
+  async findBySlug(slug: string): Promise<Product> {
+    const rows = await this.productsRepository.findOnSaleBySlug(slug)
+
+    return this.loadFirstProduct(rows)
+  }
+
+  async create({ colors, ...row }: ProductInput): Promise<Product> {
+    const id = await this.databaseService.db
+      .transaction(async (transaction) => {
+        const productId = await this.productsRepository.insert(row, transaction)
+
+        await this.saveColors(productId, colors, transaction)
+
+        return productId
+      })
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+
+    return this.loadFirstProduct(await this.productsRepository.findById(id))
+  }
+
+  private async saveColors(
+    productId: string,
+    colors: ColorInput[],
+    transaction: Transaction,
+  ): Promise<void> {
+    const savedRows = await this.productsRepository.findColorSizes(
+      [productId],
+      transaction,
+    )
+
+    const ownIds = savedRows.map(({ color }) => color.id)
+
+    const keptIds = colors.flatMap(({ id }) => (id ? [id] : []))
+
+    const isEachOwn = keptIds.every((id) => ownIds.includes(id))
+    const isEachOnce = new Set(keptIds).size === keptIds.length
+
+    if (!isEachOwn || !isEachOnce) {
+      throw new ValidationException({ colors: FIELD_ERROR_CODE.INVALID })
+    }
+
+    const colorsToSave = colors.map(({ id, name, hex, sizes }) => ({
+      id: id ?? randomUUID(),
+      name,
+      hex,
+      sizes,
+    }))
+
+    await this.productsRepository.replaceColors(
+      productId,
+      colorsToSave,
+      transaction,
+    )
+  }
+
+  private async loadFirstProduct(rows: ProductRow[]): Promise<Product> {
+    const [product] = await this.loadProducts(rows)
+
+    if (!product) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+
+    return product
+  }
+
+  private async loadProducts(rows: ProductRow[]): Promise<Product[]> {
+    const productIds = rows.map(({ id }) => id)
+    const categoryIds = rows.map(({ categoryId }) => categoryId)
+
+    const [colorSizes, categories] = await Promise.all([
+      this.productsRepository.findColorSizes(productIds),
+      this.categoriesService.findByIds(categoryIds),
+    ])
+
+    return toProducts(rows, colorSizes, categories)
+  }
+}

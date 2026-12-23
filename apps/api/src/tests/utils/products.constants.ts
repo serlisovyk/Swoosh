@@ -1,0 +1,31 @@
+export const PRODUCT_FIELDS = `
+  id name slug description price oldPrice discountPercent material
+  isHit isNew isWithdrawn
+  category { name slug }
+  colors { id name hex sizes { id size stock } }
+`
+
+export const CREATE_PRODUCT = `mutation ($input: ProductInput!) {
+  createProduct(input: $input) { ${PRODUCT_FIELDS} }
+}`
+
+export const PRODUCT = `query ($slug: String!) {
+  product(slug: $slug) { ${PRODUCT_FIELDS} }
+}`
+
+export const AIR_MAX = {
+  name: 'Air Max',
+  slug: 'air-max',
+  description: 'Light running shoes',
+  price: 899_000,
+  oldPrice: 1_199_000,
+  material: 'Leather',
+  isHit: true,
+  isNew: false,
+  colors: [
+    { name: 'White', hex: '#ffffff', sizes: [43, 42.5] },
+    { name: 'Black', hex: '#000000', sizes: [42] },
+  ],
+}
+
+export const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'

@@ -1,0 +1,89 @@
+import { sql } from 'drizzle-orm'
+import {
+  boolean,
+  check,
+  foreignKey,
+  index,
+  integer,
+  numeric,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core'
+import { categories } from '@/modules/categories/categories.tables'
+import {
+  COLOR_NAME_INDEX,
+  PRODUCT_CATEGORY_KEY,
+  PRODUCT_OLD_PRICE_CHECK,
+  PRODUCT_PRICE_CHECK,
+  PRODUCT_SLUG_INDEX,
+  SIZE_INDEX,
+  STOCK_CHECK,
+} from './products.constants'
+
+export const products = pgTable(
+  'products',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    name: text().notNull(),
+    slug: text().notNull(),
+    description: text().notNull(),
+    price: integer().notNull(),
+    oldPrice: integer('old_price'),
+    material: text(),
+    categoryId: uuid('category_id').notNull(),
+    isHit: boolean('is_hit').notNull(),
+    isNew: boolean('is_new').notNull(),
+    isWithdrawn: boolean('is_withdrawn').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    uniqueIndex(PRODUCT_SLUG_INDEX).on(table.slug),
+    index('products_category_id_index').on(table.categoryId),
+    foreignKey({
+      name: PRODUCT_CATEGORY_KEY,
+      columns: [table.categoryId],
+      foreignColumns: [categories.id],
+    }),
+    check(PRODUCT_PRICE_CHECK, sql`${table.price} > 0`),
+    check(PRODUCT_OLD_PRICE_CHECK, sql`${table.oldPrice} > ${table.price}`),
+  ],
+)
+
+export const productColors = pgTable(
+  'product_colors',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    productId: uuid('product_id')
+      .notNull()
+      .references(() => products.id, { onDelete: 'cascade' }),
+    name: text().notNull(),
+    hex: text().notNull(),
+  },
+  (table) => [
+    uniqueIndex(COLOR_NAME_INDEX).on(
+      table.productId,
+      sql`lower(${table.name})`,
+    ),
+  ],
+)
+
+export const productSizes = pgTable(
+  'product_sizes',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    colorId: uuid('color_id')
+      .notNull()
+      .references(() => productColors.id, { onDelete: 'cascade' }),
+    size: numeric({ precision: 3, scale: 1, mode: 'number' }).notNull(),
+    stock: integer().notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex(SIZE_INDEX).on(table.colorId, table.size),
+    check(STOCK_CHECK, sql`${table.stock} >= 0`),
+  ],
+)

@@ -54,7 +54,7 @@ describe('categories', () => {
   })
 
   beforeEach(async () => {
-    await database.db.$client.query('truncate categories')
+    await database.db.$client.query('delete from categories')
     await changeRole('ADMIN')
   })
 
