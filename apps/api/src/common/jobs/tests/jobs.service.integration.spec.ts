@@ -152,7 +152,7 @@ describe('JobsService with the queue', () => {
     const servers = [await createJobsApp(job), await createJobsApp(job)]
 
     const { rows } = await database.db.$client.query(
-      'select name, cron from pgboss.schedule',
+      "select name, cron from pgboss.schedule where name = 'close-unpaid-orders'",
     )
 
     for (const server of servers) await server.close()

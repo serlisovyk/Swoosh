@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, eq, gt } from 'drizzle-orm'
+import { and, eq, gt, lte } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import { sessions } from './auth.tables'
 import type { NewSessionRow } from './auth.types'
@@ -16,6 +16,12 @@ export class AuthRepository {
     await this.databaseService.db
       .delete(sessions)
       .where(eq(sessions.tokenHash, tokenHash))
+  }
+
+  async deleteExpiredSessions(now: Date): Promise<void> {
+    await this.databaseService.db
+      .delete(sessions)
+      .where(lte(sessions.expiresAt, now))
   }
 
   async findSessionUserId(

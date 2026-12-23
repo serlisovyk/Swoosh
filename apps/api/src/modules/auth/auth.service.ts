@@ -1,4 +1,5 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { JobsService } from '@/common/jobs'
 import {
   UsersService,
   USER_ROLE,
@@ -9,6 +10,8 @@ import { AuthRepository } from './auth.repository'
 import type { LoginInput } from './auth.input'
 import { createSessionToken, hashSessionToken } from './auth.utils'
 import {
+  EXPIRED_SESSIONS_CRON,
+  EXPIRED_SESSIONS_JOB,
   SESSION_LIFETIME_SECONDS,
   WRONG_CREDENTIALS_MESSAGE,
 } from './auth.constants'
@@ -19,7 +22,14 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly authRepository: AuthRepository,
-  ) {}
+    jobsService: JobsService,
+  ) {
+    jobsService.register({
+      name: EXPIRED_SESSIONS_JOB,
+      cron: EXPIRED_SESSIONS_CRON,
+      handle: () => authRepository.deleteExpiredSessions(new Date()),
+    })
+  }
 
   async register(input: NewUserInput): Promise<SignIn> {
     const user = await this.usersService.create(input, USER_ROLE.USER)
