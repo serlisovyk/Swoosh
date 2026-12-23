@@ -2,10 +2,12 @@ import { randomUUID } from 'node:crypto'
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
+import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/categories'
 import { ProductsRepository } from './products.repository'
 import type {
+  AdminProductsInput,
   ColorInput,
   ProductInput,
   StockInput,
@@ -31,6 +33,14 @@ export class ProductsService {
     const rows = await this.productsRepository.findOnSaleBySlug(slug)
 
     return this.loadFirstProduct(rows)
+  }
+
+  async findPage(input: AdminProductsInput): Promise<Page<Product>> {
+    const { items, total } = await this.productsRepository.findPage(
+      toPageWindow(input),
+    )
+
+    return { items: await this.loadProducts(items), total }
   }
 
   async create({ colors, ...row }: ProductInput): Promise<Product> {

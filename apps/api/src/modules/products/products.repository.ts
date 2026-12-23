@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, notInArray, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
 import { productColors, products, productSizes } from './products.tables'
 import { PRODUCT_NOT_INSERTED_MESSAGE } from './products.constants'
 import type {
@@ -27,6 +28,20 @@ export class ProductsRepository {
       .select()
       .from(products)
       .where(and(eq(products.slug, slug), eq(products.isWithdrawn, false)))
+  }
+
+  async findPage({ limit, offset }: PageWindow): Promise<Page<ProductRow>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(products)
+        .orderBy(desc(products.createdAt), desc(products.id))
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(products),
+    ])
+
+    return { items, total }
   }
 
   findColorSizes(

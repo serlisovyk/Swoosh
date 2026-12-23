@@ -9,16 +9,18 @@ import {
 } from '@nestjs/graphql'
 import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
+import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE } from '@/modules/users'
 import { ProductsService } from './products.service'
 import {
+  AdminProductsInput,
   ProductInput,
   ProductSlugArgs,
   StockInput,
   UpdateProductInput,
 } from './products.input'
 import { toDiscountPercent } from './products.utils'
-import { Product, ProductSize } from './products.types'
+import { Product, ProductSize, ProductsPage } from './products.types'
 
 @Resolver(() => Product)
 export class ProductsResolver {
@@ -28,6 +30,14 @@ export class ProductsResolver {
   @Query(() => Product)
   product(@Args() { slug }: ProductSlugArgs): Promise<Product> {
     return this.productsService.findBySlug(slug)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => ProductsPage)
+  adminProducts(
+    @Args('input') input: AdminProductsInput,
+  ): Promise<Page<Product>> {
+    return this.productsService.findPage(input)
   }
 
   @Roles(USER_ROLE.ADMIN)

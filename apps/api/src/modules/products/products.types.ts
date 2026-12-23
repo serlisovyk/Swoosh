@@ -1,4 +1,5 @@
 import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql'
+import { createPageType } from '@/common/pagination'
 import { Category } from '@/modules/categories'
 import type { productColors, products, productSizes } from './products.tables'
 import type { ColorInput } from './products.input'
@@ -76,6 +77,9 @@ export class Product {
   @Field()
   isWithdrawn!: boolean
 }
+
+@ObjectType()
+export class ProductsPage extends createPageType(Product) {}
 
 export interface ColorSizeRow {
   color: typeof productColors.$inferSelect

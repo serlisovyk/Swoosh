@@ -38,6 +38,7 @@ import {
   SLUG_PATTERN,
   STOCK_CHANGE_MAX,
 } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 
 @InputType()
@@ -148,6 +149,9 @@ export class StockInput {
   @Max(STOCK_CHANGE_MAX)
   change!: number
 }
+
+@InputType()
+export class AdminProductsInput extends PaginationInput {}
 
 @ArgsType()
 export class ProductSlugArgs extends PickType(
