@@ -1,12 +1,15 @@
 import { ConfigService } from '@nestjs/config'
 import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { getEnv, type AppEnv } from '@/common/config'
+import { ApplyPromoCodeInput } from '@/modules/promo-codes'
 import { User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { CartService } from './cart.service'
 import { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { toVisitor, writeCartCookie } from './cart.utils'
+import { PROMO_CODE_LIMIT } from './cart.constants'
 import { Cart, type CartAnswer, type Visitor } from './cart.types'
 
 @Resolver()
@@ -80,6 +83,32 @@ export class CartResolver {
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
       this.cartService.clear(visitor),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Throttle({ default: PROMO_CODE_LIMIT })
+  @Mutation(() => Cart)
+  applyPromoCode(
+    @CurrentUser() user: User | undefined,
+    @Args('input') input: ApplyPromoCodeInput,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.applyPromoCode(visitor, input),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Mutation(() => Cart)
+  removePromoCode(
+    @CurrentUser() user: User | undefined,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.removePromoCode(visitor),
     )
   }
 

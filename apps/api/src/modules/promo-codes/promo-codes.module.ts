@@ -5,5 +5,6 @@ import { PromoCodesRepository } from './promo-codes.repository'
 
 @Module({
   providers: [PromoCodesResolver, PromoCodesService, PromoCodesRepository],
+  exports: [PromoCodesService],
 })
 export class PromoCodesModule {}

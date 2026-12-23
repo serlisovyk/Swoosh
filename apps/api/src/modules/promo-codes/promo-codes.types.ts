@@ -1,10 +1,23 @@
-import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
+import {
+  Field,
+  Float,
+  ID,
+  Int,
+  ObjectType,
+  registerEnumType,
+} from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import type { promoCodes } from './promo-codes.tables'
+import { PROMO_CODE_PROBLEM } from './promo-codes.constants'
 
 export type PromoCodeRow = typeof promoCodes.$inferSelect
 
 export type NewPromoCodeRow = typeof promoCodes.$inferInsert
+
+export type PromoCodeProblem =
+  (typeof PROMO_CODE_PROBLEM)[keyof typeof PROMO_CODE_PROBLEM]
+
+registerEnumType(PROMO_CODE_PROBLEM, { name: 'PromoCodeProblem' })
 
 @ObjectType()
 export class PromoCode {
@@ -38,3 +51,15 @@ export class PromoCode {
 
 @ObjectType()
 export class PromoCodesPage extends createPageType(PromoCode) {}
+
+@ObjectType()
+export class AppliedPromoCode {
+  @Field()
+  code!: string
+
+  @Field(() => Float)
+  discount!: number
+
+  @Field(() => PROMO_CODE_PROBLEM, { nullable: true })
+  problem!: PromoCodeProblem | null
+}

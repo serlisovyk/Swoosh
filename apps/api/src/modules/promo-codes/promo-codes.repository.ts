@@ -24,6 +24,24 @@ export class PromoCodesRepository {
     return { items, total }
   }
 
+  async findById(id: string): Promise<PromoCodeRow | undefined> {
+    const [promoCode] = await this.databaseService.db
+      .select()
+      .from(promoCodes)
+      .where(eq(promoCodes.id, id))
+
+    return promoCode
+  }
+
+  async findByCode(code: string): Promise<PromoCodeRow | undefined> {
+    const [promoCode] = await this.databaseService.db
+      .select()
+      .from(promoCodes)
+      .where(eq(promoCodes.code, code))
+
+    return promoCode
+  }
+
   async insert(row: NewPromoCodeRow): Promise<PromoCodeRow> {
     const [promoCode] = await this.databaseService.db
       .insert(promoCodes)

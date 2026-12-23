@@ -1,17 +1,44 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { toPageWindow, type Page } from '@/common/pagination'
-import { rethrowAsFieldErrors } from '@/common/validation'
+import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { PromoCodesRepository } from './promo-codes.repository'
 import type { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
+import { toAppliedPromoCode } from './promo-codes.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PROMO_CODE_NOT_FOUND_MESSAGE,
 } from './promo-codes.constants'
-import type { PromoCode } from './promo-codes.types'
+import type { AppliedPromoCode, PromoCode } from './promo-codes.types'
 
 @Injectable()
 export class PromoCodesService {
   constructor(private readonly promoCodesRepository: PromoCodesRepository) {}
+
+  async findApplied(
+    id: string,
+    fullPriceSum: number,
+  ): Promise<AppliedPromoCode | undefined> {
+    const promoCode = await this.promoCodesRepository.findById(id)
+
+    if (!promoCode) return
+
+    return toAppliedPromoCode(promoCode, fullPriceSum, new Date())
+  }
+
+  async findFittingId(code: string, fullPriceSum: number): Promise<string> {
+    const promoCode = await this.promoCodesRepository.findByCode(code)
+
+    if (!promoCode) {
+      throw new ValidationException({ code: FIELD_ERROR_CODE.INVALID })
+    }
+
+    const { problem } = toAppliedPromoCode(promoCode, fullPriceSum, new Date())
+
+    if (problem) throw new ValidationException({ code: problem })
+
+    return promoCode.id
+  }
 
   findPage(input: PromoCodesInput): Promise<Page<PromoCode>> {
     return this.promoCodesRepository.findPage(toPageWindow(input))

@@ -39,6 +39,28 @@ export class CartRepository {
     return cart?.id
   }
 
+  async findPromoCodeId(owner: CartOwner): Promise<string | undefined> {
+    const [cart] = await this.databaseService.db
+      .select({ promoCodeId: carts.promoCodeId })
+      .from(carts)
+      .where(toOwnerCondition(owner))
+
+    return cart?.promoCodeId ?? undefined
+  }
+
+  async setPromoCodeAndProlong(
+    owner: CartOwner,
+    promoCodeId: string | null,
+  ): Promise<boolean> {
+    const updated = await this.databaseService.db
+      .update(carts)
+      .set({ promoCodeId, updatedAt: new Date() })
+      .where(toOwnerCondition(owner))
+      .returning({ id: carts.id })
+
+    return updated.length > 0
+  }
+
   async insertOrProlong(
     owner: CartOwner,
     transaction: Transaction,

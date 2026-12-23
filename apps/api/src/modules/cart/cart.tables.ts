@@ -8,18 +8,24 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 import { productSizes } from '@/modules/products/products.tables'
+import { promoCodes } from '@/modules/promo-codes/promo-codes.tables'
 import { users } from '@/modules/users/users.tables'
 
-export const carts = pgTable('carts', {
-  id: uuid().primaryKey().defaultRandom(),
-  userId: uuid('user_id')
-    .unique()
-    .references(() => users.id, { onDelete: 'cascade' }),
-  tokenHash: text('token_hash').unique(),
-  updatedAt: timestamp('updated_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-})
+export const carts = pgTable(
+  'carts',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .unique()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').unique(),
+    promoCodeId: uuid('promo_code_id').references(() => promoCodes.id),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index('carts_promo_code_id_index').on(table.promoCodeId)],
+)
 
 export const cartItems = pgTable(
   'cart_items',

@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import type { SizeWithProduct } from '@/modules/products'
-import { joinItems, toCart } from '../cart.utils'
+import { joinItems, toCart, toFullPriceSum } from '../cart.utils'
 import type { CartItemRow } from '../cart.types'
 
 function createSize(changes: Partial<SizeWithProduct> = {}): SizeWithProduct {
@@ -30,6 +30,7 @@ describe('toCart', () => {
       subtotal: 0,
       discount: 0,
       total: 0,
+      promoCode: null,
     })
   })
 
@@ -56,6 +57,7 @@ describe('toCart', () => {
       subtotal: 24_000,
       discount: 6000,
       total: 18_000,
+      promoCode: null,
     })
   })
 
@@ -129,5 +131,18 @@ describe('joinItems', () => {
     const joined = joinItems('cart', own, [first, second], [])
 
     expect(joined).toEqual([{ ...first, cartId: 'cart' }])
+  })
+})
+
+describe('toFullPriceSum', () => {
+  test('adds up only the lines without an old price', () => {
+    const sizes = [
+      createSize(),
+      createSize({ id: 'full', price: 500, oldPrice: null }),
+    ]
+
+    const { items } = toCart([createRow(1), createRow(2, 'full')], sizes)
+
+    expect(toFullPriceSum(items)).toBe(1000)
   })
 })

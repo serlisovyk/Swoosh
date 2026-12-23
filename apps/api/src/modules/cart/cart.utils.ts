@@ -2,6 +2,7 @@ import type { ServerResponse } from 'node:http'
 import { eq, type SQL } from 'drizzle-orm'
 import { CART_ITEM_QUANTITY_MAX, CART_ITEMS_MAX } from '@swoosh/shared'
 import type { SizeWithProduct } from '@/modules/products'
+import type { AppliedPromoCode } from '@/modules/promo-codes'
 import { hashToken, readCookie, writeCookie } from '@/shared/utils'
 import { carts } from './cart.tables'
 import {
@@ -117,7 +118,32 @@ export function toCart(rows: CartItemRow[], sizes: SizeWithProduct[]): Cart {
     discount += ((oldPrice ?? price) - price) * counted
   }
 
-  return { items, subtotal: total + discount, discount, total }
+  const subtotal = total + discount
+
+  return { items, subtotal, discount, total, promoCode: null }
+}
+
+export function toFullPriceSum(items: CartItem[]): number {
+  let fullPriceSum = 0
+
+  for (const { oldPrice, sum } of items) {
+    if (oldPrice === null) fullPriceSum += sum
+  }
+
+  return fullPriceSum
+}
+
+export function withPromoCode(
+  cart: Cart,
+  promoCode: AppliedPromoCode | undefined,
+): Cart {
+  if (!promoCode) return cart
+
+  const { items, subtotal, discount } = cart
+
+  const total = cart.total - promoCode.discount
+
+  return { items, subtotal, discount, total, promoCode }
 }
 
 function toCartItem(size: SizeWithProduct, quantity: number): CartItem {

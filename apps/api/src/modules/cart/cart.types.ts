@@ -9,6 +9,7 @@ import {
   registerEnumType,
 } from '@nestjs/graphql'
 import { CatalogProduct, ProductSize } from '@/modules/products'
+import { AppliedPromoCode } from '@/modules/promo-codes'
 import type { cartItems } from './cart.tables'
 import { CART_ITEM_STATE } from './cart.constants'
 
@@ -66,6 +67,9 @@ export class Cart {
 
   @Field(() => Float)
   total!: number
+
+  @Field(() => AppliedPromoCode, { nullable: true })
+  promoCode!: AppliedPromoCode | null
 }
 
 export interface Visitor {

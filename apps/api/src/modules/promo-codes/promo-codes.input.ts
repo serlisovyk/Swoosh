@@ -1,4 +1,4 @@
-import { Field, InputType, Int } from '@nestjs/graphql'
+import { Field, InputType, Int, PickType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsBoolean,
@@ -67,6 +67,11 @@ export class PromoCodeInput {
   @IsBoolean()
   isActive!: boolean
 }
+
+@InputType()
+export class ApplyPromoCodeInput extends PickType(PromoCodeInput, [
+  'code',
+] as const) {}
 
 @InputType()
 export class PromoCodesInput extends PaginationInput {}

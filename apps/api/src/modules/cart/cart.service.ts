@@ -12,10 +12,21 @@ import {
   SIZE_NOT_FOUND_MESSAGE,
   type SizeWithProduct,
 } from '@/modules/products'
+import {
+  PromoCodesService,
+  type ApplyPromoCodeInput,
+} from '@/modules/promo-codes'
 import { createToken, hashToken } from '@/shared/utils'
 import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
-import { joinItems, toCart, toCartOwner, toMaxQuantity } from './cart.utils'
+import {
+  joinItems,
+  toCart,
+  toCartOwner,
+  toFullPriceSum,
+  toMaxQuantity,
+  withPromoCode,
+} from './cart.utils'
 import {
   ABANDONED_CARTS_CRON,
   ABANDONED_CARTS_JOB,
@@ -30,6 +41,7 @@ export class CartService {
   constructor(
     private readonly cartRepository: CartRepository,
     private readonly productsService: ProductsService,
+    private readonly promoCodesService: PromoCodesService,
     private readonly databaseService: DatabaseService,
     jobsService: JobsService,
   ) {
@@ -129,6 +141,28 @@ export class CartService {
     return this.removeItems(visitor)
   }
 
+  async applyPromoCode(
+    visitor: Visitor,
+    { code }: ApplyPromoCodeInput,
+  ): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
+    const { items } = await this.loadCart(visitor)
+
+    const promoCodeId = await this.promoCodesService.findFittingId(
+      code,
+      toFullPriceSum(items),
+    )
+
+    return this.savePromoCode(visitor, promoCodeId)
+  }
+
+  async removePromoCode(visitor: Visitor): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
+    return this.savePromoCode(visitor, null)
+  }
+
   private removeAbandoned(): Promise<void> {
     const updatedBefore = new Date(Date.now() - CART_LIFETIME_SECONDS * 1000)
 
@@ -161,6 +195,24 @@ export class CartService {
     )
 
     if (!isFound) return this.readAnswer(visitor)
+
+    return this.toChangedAnswer(visitor, visitor.token)
+  }
+
+  private async savePromoCode(
+    visitor: Visitor,
+    promoCodeId: string | null,
+  ): Promise<CartAnswer> {
+    const owner = toCartOwner(visitor)
+
+    if (!owner) return this.readAnswer(visitor)
+
+    const isSaved = await this.cartRepository.setPromoCodeAndProlong(
+      owner,
+      promoCodeId,
+    )
+
+    if (!isSaved) return this.readAnswer(visitor)
 
     return this.toChangedAnswer(visitor, visitor.token)
   }
@@ -265,7 +317,20 @@ export class CartService {
 
     const sizes = await this.productsService.findSizes(sizeIds)
 
-    return toCart(rows, sizes)
+    const cart = toCart(rows, sizes)
+
+    const promoCodeId = owner
+      ? await this.cartRepository.findPromoCodeId(owner)
+      : undefined
+
+    if (!promoCodeId) return cart
+
+    const promoCode = await this.promoCodesService.findApplied(
+      promoCodeId,
+      toFullPriceSum(cart.items),
+    )
+
+    return withPromoCode(cart, promoCode)
   }
 
   private async findSizeOnSale(sizeId: string): Promise<SizeWithProduct> {
