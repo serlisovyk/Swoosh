@@ -13,4 +13,10 @@ Object.assign(process.env, {
   LOG_LEVEL: 'silent',
   TRUST_PROXY: '0',
   TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
+  S3_ENDPOINT: 'http://127.0.0.1:8334',
+  S3_REGION: 'us-east-1',
+  S3_BUCKET: 'swoosh-test',
+  S3_ACCESS_KEY_ID: 'swoosh',
+  S3_SECRET_ACCESS_KEY: 'swoosh-secret',
+  S3_PUBLIC_URL: 'http://127.0.0.1:8334/swoosh-test',
 })

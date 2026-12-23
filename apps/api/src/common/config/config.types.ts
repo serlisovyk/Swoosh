@@ -31,9 +31,19 @@ export interface EmailConfig {
   resend?: ResendConfig
 }
 
+export interface StorageConfig {
+  endpoint?: string
+  region: string
+  bucket: string
+  accessKeyId: string
+  secretAccessKey: string
+  publicUrl: string
+}
+
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
   captcha: CaptchaConfig
   email: EmailConfig
+  storage: StorageConfig
 }

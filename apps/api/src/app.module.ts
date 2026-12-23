@@ -5,6 +5,7 @@ import { EmailModule } from '@/common/email'
 import { ErrorsModule } from '@/common/errors'
 import { GraphqlModule } from '@/common/graphql'
 import { JobsModule } from '@/common/jobs'
+import { StorageModule } from '@/common/storage'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
@@ -17,6 +18,7 @@ import { UsersModule } from '@/modules/users'
     ConfigModule,
     DatabaseModule,
     JobsModule,
+    StorageModule,
     EmailModule,
     ErrorsModule,
     ValidationModule,

@@ -1,5 +1,6 @@
 import type { EnvSchema } from './config.schema'
 import {
+  BASE_URL_TRAILING_SLASHES_PATTERN,
   DATABASE_PROTOCOLS,
   NODE_ENV,
   WHOLE_NUMBER_PATTERN,
@@ -29,6 +30,22 @@ export function toOrigin(value: unknown): string | undefined {
   if (!URL_PROTOCOLS.includes(protocol)) return
 
   return origin
+}
+
+export function toOptionalOrigin(value: unknown): string | undefined {
+  if (value === undefined) return
+
+  return toOrigin(value) ?? ''
+}
+
+export function toBaseUrl(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !URL.canParse(value)) return
+
+  const { protocol, origin, pathname } = new URL(value)
+
+  if (!URL_PROTOCOLS.includes(protocol)) return
+
+  return `${origin}${pathname}`.replace(BASE_URL_TRAILING_SLASHES_PATTERN, '')
 }
 
 export function toDatabaseUrl(value: unknown): string | undefined {

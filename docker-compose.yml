@@ -33,5 +33,33 @@ services:
       timeout: 5s
       retries: 10
 
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    command:
+      - mini
+      - -dir=/data
+      - -bucket=swoosh,swoosh-test
+      - -s3.config=/etc/seaweedfs/s3.json
+      - -s3.allowedOrigins=http://localhost:3100,http://localhost:5200
+    ports:
+      - '127.0.0.1:8334:8333'
+    volumes:
+      - storage-data:/data
+      - ./docker/storage.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -sfI
+        - --aws-sigv4
+        - aws:amz:us-east-1:s3
+        - -u
+        - swoosh:swoosh-secret
+        - http://127.0.0.1:8333/swoosh-test
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
 volumes:
   postgres-data:
+  storage-data:

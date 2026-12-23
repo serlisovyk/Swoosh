@@ -10,6 +10,7 @@ import type {
   CaptchaConfig,
   DatabaseConfig,
   EmailConfig,
+  StorageConfig,
 } from './config.types'
 
 export function getConfigService(
@@ -53,6 +54,17 @@ export function toEmailConfig(env: EnvSchema): EmailConfig {
   return { resend: { apiKey, from } }
 }
 
+export function toStorageConfig(env: EnvSchema): StorageConfig {
+  return {
+    endpoint: env.S3_ENDPOINT,
+    region: env.S3_REGION,
+    bucket: env.S3_BUCKET,
+    accessKeyId: env.S3_ACCESS_KEY_ID,
+    secretAccessKey: env.S3_SECRET_ACCESS_KEY,
+    publicUrl: env.S3_PUBLIC_URL,
+  }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -72,5 +84,6 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     database: toDatabaseConfig(env),
     captcha: toCaptchaConfig(env),
     email: toEmailConfig(env),
+    storage: toStorageConfig(env),
   }
 }

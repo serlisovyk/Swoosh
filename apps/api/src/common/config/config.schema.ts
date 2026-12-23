@@ -3,6 +3,7 @@ import {
   IsIn,
   IsInt,
   IsNotEmpty,
+  IsOptional,
   IsString,
   Max,
   Min,
@@ -10,7 +11,9 @@ import {
 } from 'class-validator'
 import {
   isResendNeeded,
+  toBaseUrl,
   toDatabaseUrl,
+  toOptionalOrigin,
   toOrigin,
   toWholeNumber,
 } from './env.utils'
@@ -68,4 +71,25 @@ export class EnvSchema {
   @ValidateIf(isResendNeeded)
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   EMAIL_FROM!: string
+
+  @Transform(({ value }) => toOptionalOrigin(value))
+  @IsOptional()
+  @IsNotEmpty({ message: URL_MESSAGE })
+  S3_ENDPOINT?: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  S3_REGION!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  S3_BUCKET!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  S3_ACCESS_KEY_ID!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  S3_SECRET_ACCESS_KEY!: string
+
+  @Transform(({ value }) => toBaseUrl(value))
+  @IsString({ message: URL_MESSAGE })
+  S3_PUBLIC_URL!: string
 }

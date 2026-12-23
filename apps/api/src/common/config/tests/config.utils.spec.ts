@@ -9,6 +9,11 @@ const VALID_ENV = {
   DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
   LOG_LEVEL: 'log',
   TURNSTILE_SECRET_KEY: 'a-secret',
+  S3_REGION: 'auto',
+  S3_BUCKET: 'swoosh',
+  S3_ACCESS_KEY_ID: 'a-key',
+  S3_SECRET_ACCESS_KEY: 'a-secret-key',
+  S3_PUBLIC_URL: 'https://files.example.com',
 }
 
 describe('validateEnv', () => {
@@ -26,6 +31,13 @@ describe('validateEnv', () => {
       database: { url: VALID_ENV.DATABASE_URL },
       captcha: { secretKey: 'a-secret' },
       email: {},
+      storage: {
+        region: 'auto',
+        bucket: 'swoosh',
+        accessKeyId: 'a-key',
+        secretAccessKey: 'a-secret-key',
+        publicUrl: 'https://files.example.com',
+      },
     })
   })
 
@@ -179,6 +191,42 @@ describe('validateEnv', () => {
       /^(?![\s\S]*top-secret)[\s\S]*DATABASE_URL: /,
     )
   })
+
+  test('keeps only the origin of the storage endpoint', () => {
+    const env = validateEnv({
+      ...VALID_ENV,
+      S3_ENDPOINT: 'http://127.0.0.1:8334/',
+    })
+
+    expect(env.storage.endpoint).toBe('http://127.0.0.1:8334')
+  })
+
+  test.each(['', 'localhost:8334', 'ftp://storage'])(
+    'rejects the storage endpoint "%s"',
+    (url) => {
+      expect(() => validateEnv({ ...VALID_ENV, S3_ENDPOINT: url })).toThrow(
+        'S3_ENDPOINT: ',
+      )
+    },
+  )
+
+  test('keeps the path of the public address of the files', () => {
+    const env = validateEnv({
+      ...VALID_ENV,
+      S3_PUBLIC_URL: 'http://127.0.0.1:8334/swoosh/',
+    })
+
+    expect(env.storage.publicUrl).toBe('http://127.0.0.1:8334/swoosh')
+  })
+
+  test.each(['', 'files.example.com', 'ftp://files'])(
+    'rejects the public address of the files "%s"',
+    (url) => {
+      expect(() => validateEnv({ ...VALID_ENV, S3_PUBLIC_URL: url })).toThrow(
+        'S3_PUBLIC_URL: ',
+      )
+    },
+  )
 
   test('keeps only the origin of an address', () => {
     const env = validateEnv({ ...VALID_ENV, WEB_URL: 'https://Swoosh.shop/' })

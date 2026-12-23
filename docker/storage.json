@@ -1,0 +1,18 @@
+{
+  "identities": [
+    {
+      "name": "swoosh",
+      "credentials": [
+        {
+          "accessKey": "swoosh",
+          "secretKey": "swoosh-secret"
+        }
+      ],
+      "actions": ["Admin"]
+    },
+    {
+      "name": "anonymous",
+      "actions": ["Read:swoosh/files/*", "Read:swoosh-test/files/*"]
+    }
+  ]
+}
