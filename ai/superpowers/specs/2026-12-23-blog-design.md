@@ -1,6 +1,6 @@
 # Articles of the blog
 
-MY-850. What a client of `/graphql` gets.
+MY-850, photos from MY-856. What a client of `/graphql` gets.
 
 ## Operations
 
@@ -16,8 +16,9 @@ MY-850. What a client of `/graphql` gets.
 | `withdrawArticle(id)`       | admin  | the `Article`, a draft again    |
 | `deleteArticle(id)`         | admin  | `true`                          |
 
-A preview, `ArticlePreview`, has `id`, `title`, `slug`, `summary` and `publishedAt`; an `Article`
-also has `text`. A page has `items` and `total`, its `input` is `page` and `pageSize`.
+A preview, `ArticlePreview`, has `id`, `title`, `slug`, `summary`, `publishedAt` and `cover`; an
+`Article` also has `text` and `photos`. A page has `items` and `total`, its `input` is `page` and
+`pageSize`.
 
 ## Fields
 
@@ -27,8 +28,29 @@ also has `text`. A page has `items` and `total`, its `input` is `page` and `page
 - `text`: not blank, at most 30 000 characters.
 
 `createArticle` needs all four, also for a draft. `updateArticle` changes only the fields that were
-sent; a field sent as `null` is refused. It does not change the date of publication. A changed slug
-of a published article makes the old address `NOT_FOUND`: there is no redirect.
+sent; a field sent as `null` is refused, except `cover`. It does not change the date of publication.
+A changed slug of a published article makes the old address `NOT_FOUND`: there is no redirect.
+
+## Cover and photos of the text
+
+An `ArticlePhoto` is what a photo of a product is: `fileId`, `alt`, `state` and `sizes`, made,
+removed and refused the same way, see [photos of products](2026-12-23-product-photos-design.md).
+
+- `cover`: at most one, `null` without it. The lists give it too, whatever its `state`.
+- `photos`: the pictures that the text shows, at most 20, in the order in which they were sent.
+
+`updateArticle` changes both, a new article has none. `cover: { fileId, alt }` sets or replaces the
+cover, `cover: null` removes it. `photos` is the whole new list, `[]` removes all. An edit without
+one of them does not touch it.
+
+A file is used once: it is the cover or a photo of the text, and of one record only. A file in both
+answers `cover: TAKEN`, a file of another record `NOT_FOUND`, and nothing changes. One edit can move
+a photo between the text and the cover when it sends both; the sizes stay.
+
+The text names a photo by its file: `![description](<fileId>)`. The API does not read the text: it
+checks no id and removes no photo that the text no longer names.
+
+`deleteArticle` removes the cover and the photos with the article.
 
 ## Draft, scheduled, published
 
@@ -54,6 +76,8 @@ app when they are asked.
 The API keeps the text and gives it out exactly as it was written; it makes no HTML. The page that
 shows it (storefront, and a preview in the admin panel) must:
 
+- show a picture whose address is the `fileId` of a photo in `photos` with the sizes of that photo,
+  and skip it while the photo has none or when no photo has that id;
 - render Markdown without raw HTML: a tag in the text is shown as text or left out;
 - refuse a link or a picture whose address is `javascript:`, and any other scheme that runs code.
 
@@ -63,4 +87,6 @@ shows it (storefront, and a preview in the admin panel) must:
   same way, to an administrator too: a public operation knows no user.
 - A slug that exists: `VALIDATION_FAILED` with `slug: TAKEN`.
 - A field or a slug of a wrong format, or a date out of range: `VALIDATION_FAILED` with the field.
+- More than 20 photos or one file twice in them: `photos`. A wrong `alt`: `cover.alt` or
+  `photos.0.alt`.
 - An id that is not a UUID or a date that is not one: `BAD_REQUEST`.
