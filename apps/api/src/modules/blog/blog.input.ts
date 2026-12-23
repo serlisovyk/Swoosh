@@ -22,12 +22,9 @@ import {
   SLUG_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { DATE_MAX, DATE_MIN } from '@/shared/constants'
 import { trimText } from '@/shared/utils'
-import {
-  NOT_BLANK_PATTERN,
-  PUBLICATION_DATE_MAX,
-  PUBLICATION_DATE_MIN,
-} from './blog.constants'
+import { NOT_BLANK_PATTERN } from './blog.constants'
 
 @InputType()
 export class ArticleInput {
@@ -65,8 +62,8 @@ export class UpdateArticleInput extends PartialType(ArticleInput, {
 export class PublishArticleInput {
   @Field(() => Date, { nullable: true })
   @IsOptional()
-  @MinDate(PUBLICATION_DATE_MIN)
-  @MaxDate(PUBLICATION_DATE_MAX)
+  @MinDate(DATE_MIN)
+  @MaxDate(DATE_MAX)
   publishedAt?: Date | null
 }
 

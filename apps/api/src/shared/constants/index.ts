@@ -1,4 +1,5 @@
 export { API_VERSION } from './api.constants'
+export { DATE_MIN, DATE_MAX } from './date.constants'
 export {
   MIN_CLIENT_ERROR_STATUS,
   MIN_SERVER_ERROR_STATUS,
