@@ -34,6 +34,7 @@ const PRODUCT_CARD = `{
       id name slug price oldPrice discountPercent isHit isNew isInStock
       category { name slug }
       colors { name hex }
+      photo { alt sizes { url width height } }
     }
   }
 }`
@@ -104,6 +105,27 @@ describe('catalog', () => {
     )
   }
 
+  async function addPhoto(
+    productId: string,
+    position: number,
+    alt: string,
+    state: string,
+  ): Promise<string> {
+    const sizes = [{ targetWidth: 360, width: 360, height: 180 }]
+
+    const { rows } = await database.db.$client.query<{ id: string }>(
+      `with file as (
+         insert into files (key, content_type, size)
+         values ('files/photo', 'image/png', 1) returning id
+       )
+       insert into product_photos (product_id, file_id, alt, position, state, sizes)
+       select $1, id, $2, $3, $4, $5 from file returning id`,
+      [productId, alt, position, state, JSON.stringify(sizes)],
+    )
+
+    return rows[0]?.id ?? ''
+  }
+
   async function countQueries(): Promise<number> {
     const query = jest.spyOn(database.db.$client, 'query')
 
@@ -142,6 +164,7 @@ describe('catalog', () => {
                 { name: 'Black', hex: '#000000' },
                 { name: 'White', hex: '#ffffff' },
               ],
+              photo: null,
             },
           ],
         },
@@ -167,6 +190,41 @@ describe('catalog', () => {
           items: [
             { slug: 'second', isInStock: false },
             { slug: 'first', isInStock: true },
+          ],
+        },
+      },
+    })
+  })
+
+  test('gives the first ready photo of each product', async () => {
+    const first = await create('first')
+    const second = await create('second')
+
+    await addPhoto(first, 2, 'Later', 'READY')
+    await addPhoto(first, 0, 'Not made yet', 'PENDING')
+
+    const photoId = await addPhoto(first, 1, 'From the side', 'READY')
+
+    await addPhoto(second, 0, 'Broken', 'FAILED')
+
+    expect(await sendQuery(app, PRODUCT_CARD)).toMatchObject({
+      data: {
+        products: {
+          items: [
+            { slug: 'second', photo: null },
+            {
+              slug: 'first',
+              photo: {
+                alt: 'From the side',
+                sizes: [
+                  {
+                    url: expect.stringContaining(`${photoId}-360.webp`),
+                    width: 360,
+                    height: 180,
+                  },
+                ],
+              },
+            },
           ],
         },
       },

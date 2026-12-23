@@ -9,7 +9,12 @@ import {
 import { createPageType } from '@/common/pagination'
 import { Category } from '@/modules/categories'
 import { PRODUCT_SORT } from './catalog.constants'
-import { Product, ProductColor } from './products.types'
+import {
+  Product,
+  ProductColor,
+  ProductPhoto,
+  type PhotoOfProduct,
+} from './products.types'
 
 export type ProductSort = (typeof PRODUCT_SORT)[keyof typeof PRODUCT_SORT]
 
@@ -19,6 +24,12 @@ registerEnumType(PRODUCT_SORT, { name: 'ProductSort' })
 export class CatalogColor extends PickType(ProductColor, [
   'name',
   'hex',
+] as const) {}
+
+@ObjectType()
+export class CatalogPhoto extends PickType(ProductPhoto, [
+  'alt',
+  'sizes',
 ] as const) {}
 
 @ObjectType()
@@ -34,6 +45,9 @@ export class CatalogProduct extends PickType(Product, [
 ] as const) {
   @Field(() => [CatalogColor])
   colors!: CatalogColor[]
+
+  @Field(() => CatalogPhoto, { nullable: true })
+  photo!: CatalogPhoto | null
 
   @Field()
   isInStock!: boolean
@@ -67,4 +81,11 @@ export type PriceRange = Pick<ProductFilters, 'minPrice' | 'maxPrice'>
 
 export interface ColorOfCatalogProduct extends CatalogColor {
   productId: string
+}
+
+export interface CatalogProductParts {
+  colors: ColorOfCatalogProduct[]
+  photos: PhotoOfProduct[]
+  idsInStock: string[]
+  categories: Category[]
 }

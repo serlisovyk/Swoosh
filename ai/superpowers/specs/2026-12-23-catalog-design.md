@@ -11,10 +11,13 @@ MY-851. What anyone gets from `/graphql` about the products on sale. The product
 | `productFilters`  | the values that the filters can take    |
 
 An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `isHit`,
-`isNew`, `isInStock`, `category` and `colors`, each a `name` and a `hex`. Sizes, stock and the
-description are in `product(slug)`. A withdrawn product is never shown. A sold-out one is, with
+`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, and `photo`. Sizes, stock and
+the description are in `product(slug)`. A withdrawn product is never shown. A sold-out one is, with
 `isInStock: false`: it is `true` when any size of the product has stock. The list gives no numbers
 of stock.
+
+`photo` is the first photo of the product whose sizes are ready, with `alt` and `sizes`, see
+[photos](2026-12-23-product-photos-design.md). It is `null` when there is none.
 
 ## Input
 
