@@ -9,6 +9,7 @@ import { StorageModule } from '@/common/storage'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
+import { BlogModule } from '@/modules/blog'
 import { CategoriesModule } from '@/modules/categories'
 import { ContactRequestsModule } from '@/modules/contact-requests'
 import { SystemModule } from '@/modules/system'
@@ -32,6 +33,7 @@ import { UsersModule } from '@/modules/users'
     CategoriesModule,
     UploadsModule,
     ContactRequestsModule,
+    BlogModule,
   ],
 })
 export class AppModule {}

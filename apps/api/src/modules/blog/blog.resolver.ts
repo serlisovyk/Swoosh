@@ -1,0 +1,49 @@
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { IdArg } from '@/common/graphql'
+import type { Page } from '@/common/pagination'
+import { Roles, USER_ROLE } from '@/modules/users'
+import { BlogService } from './blog.service'
+import { ArticleInput, ArticlesInput, UpdateArticleInput } from './blog.input'
+import { Article, ArticlePreview, ArticlesPage } from './blog.types'
+
+@Resolver()
+export class BlogResolver {
+  constructor(private readonly blogService: BlogService) {}
+
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => ArticlesPage)
+  adminArticles(
+    @Args('input') input: ArticlesInput,
+  ): Promise<Page<ArticlePreview>> {
+    return this.blogService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => Article)
+  adminArticle(@IdArg() id: string): Promise<Article> {
+    return this.blogService.findById(id)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Article)
+  createArticle(@Args('input') input: ArticleInput): Promise<Article> {
+    return this.blogService.create(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Article)
+  updateArticle(
+    @IdArg() id: string,
+    @Args('input') input: UpdateArticleInput,
+  ): Promise<Article> {
+    return this.blogService.update(id, input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Boolean)
+  async deleteArticle(@IdArg() id: string): Promise<boolean> {
+    await this.blogService.delete(id)
+
+    return true
+  }
+}

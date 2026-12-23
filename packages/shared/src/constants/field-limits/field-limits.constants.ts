@@ -5,6 +5,9 @@ export const NAME_MAX_LENGTH = 100
 export const MESSAGE_MAX_LENGTH = 1000
 export const SLUG_MAX_LENGTH = 100
 export const POSITION_MAX = 1000
+export const ARTICLE_TITLE_MAX_LENGTH = 150
+export const ARTICLE_SUMMARY_MAX_LENGTH = 300
+export const ARTICLE_TEXT_MAX_LENGTH = 30_000
 export const ADDRESS_MAX_LENGTH = 100
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
