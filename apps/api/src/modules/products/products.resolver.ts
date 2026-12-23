@@ -8,9 +8,14 @@ import {
   Resolver,
 } from '@nestjs/graphql'
 import { Public } from '@/common/access'
+import { IdArg } from '@/common/graphql'
 import { Roles, USER_ROLE } from '@/modules/users'
 import { ProductsService } from './products.service'
-import { ProductInput, ProductSlugArgs } from './products.input'
+import {
+  ProductInput,
+  ProductSlugArgs,
+  UpdateProductInput,
+} from './products.input'
 import { toDiscountPercent } from './products.utils'
 import { Product } from './products.types'
 
@@ -28,6 +33,15 @@ export class ProductsResolver {
   @Mutation(() => Product)
   createProduct(@Args('input') input: ProductInput): Promise<Product> {
     return this.productsService.create(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Product)
+  updateProduct(
+    @IdArg() id: string,
+    @Args('input') input: UpdateProductInput,
+  ): Promise<Product> {
+    return this.productsService.update(id, input)
   }
 
   @ResolveField(() => Int)

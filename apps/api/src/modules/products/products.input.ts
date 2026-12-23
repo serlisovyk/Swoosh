@@ -5,6 +5,7 @@ import {
   ID,
   InputType,
   Int,
+  PartialType,
   PickType,
 } from '@nestjs/graphql'
 import { Transform, Type } from 'class-transformer'
@@ -110,6 +111,7 @@ export class ProductInput {
   categoryId!: string
 
   @Field(() => [ColorInput])
+  @IsNotEmpty()
   @ArrayMinSize(1)
   @ArrayMaxSize(PRODUCT_COLORS_MAX)
   @ValidateNested({ each: true })
@@ -124,6 +126,18 @@ export class ProductInput {
   @IsBoolean()
   isNew!: boolean
 }
+
+@InputType({ isAbstract: true })
+class ProductChangesInput extends ProductInput {
+  @Field()
+  @IsBoolean()
+  isWithdrawn!: boolean
+}
+
+@InputType()
+export class UpdateProductInput extends PartialType(ProductChangesInput, {
+  skipNullProperties: false,
+}) {}
 
 @ArgsType()
 export class ProductSlugArgs extends PickType(

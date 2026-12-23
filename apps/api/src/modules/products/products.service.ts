@@ -5,8 +5,12 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/categories'
 import { ProductsRepository } from './products.repository'
-import type { ColorInput, ProductInput } from './products.input'
-import { toProducts } from './products.utils'
+import type {
+  ColorInput,
+  ProductInput,
+  UpdateProductInput,
+} from './products.input'
+import { findLeftOutSizeIds, toProducts } from './products.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PRODUCT_NOT_FOUND_MESSAGE,
@@ -41,6 +45,27 @@ export class ProductsService {
     return this.loadFirstProduct(await this.productsRepository.findById(id))
   }
 
+  async update(
+    id: string,
+    { colors, ...changes }: UpdateProductInput,
+  ): Promise<Product> {
+    await this.databaseService.db
+      .transaction(async (transaction) => {
+        const isFound = await this.productsRepository.update(
+          id,
+          changes,
+          transaction,
+        )
+
+        if (!isFound) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+
+        if (colors) await this.saveColors(id, colors, transaction)
+      })
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+
+    return this.loadFirstProduct(await this.productsRepository.findById(id))
+  }
+
   private async saveColors(
     productId: string,
     colors: ColorInput[],
@@ -68,6 +93,15 @@ export class ProductsService {
       hex,
       sizes,
     }))
+
+    const removedStocks = await this.productsRepository.removeSizes(
+      findLeftOutSizeIds(savedRows, colorsToSave),
+      transaction,
+    )
+
+    if (removedStocks.some((stock) => stock > 0)) {
+      throw new ValidationException({ colors: FIELD_ERROR_CODE.INVALID })
+    }
 
     await this.productsRepository.replaceColors(
       productId,

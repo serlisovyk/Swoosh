@@ -7,6 +7,7 @@ import {
 import type {
   ColorOfProduct,
   ColorSizeRow,
+  ColorToSave,
   Product,
   ProductRow,
 } from './products.types'
@@ -56,4 +57,19 @@ function groupColors(rows: ColorSizeRow[]): Map<string, ColorOfProduct[]> {
   }
 
   return Map.groupBy(colorById.values(), ({ productId }) => productId)
+}
+
+export function findLeftOutSizeIds(
+  rows: ColorSizeRow[],
+  colors: ColorToSave[],
+): string[] {
+  const sizesByColorId = new Map(colors.map(({ id, sizes }) => [id, sizes]))
+
+  const leftOut = rows.filter(({ color, size }) => {
+    const keptSizes = sizesByColorId.get(color.id) ?? []
+
+    return !keptSizes.includes(size.size)
+  })
+
+  return leftOut.map(({ size }) => size.id)
 }

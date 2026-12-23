@@ -57,6 +57,32 @@ export class ProductsRepository {
     return product.id
   }
 
+  async update(
+    id: string,
+    changes: Partial<NewProductRow>,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const updated = await transaction
+      .update(products)
+      .set({ ...changes, id })
+      .where(eq(products.id, id))
+      .returning({ id: products.id })
+
+    return updated.length > 0
+  }
+
+  async removeSizes(
+    ids: string[],
+    transaction: Transaction,
+  ): Promise<number[]> {
+    const removed = await transaction
+      .delete(productSizes)
+      .where(inArray(productSizes.id, ids))
+      .returning({ stock: productSizes.stock })
+
+    return removed.map(({ stock }) => stock)
+  }
+
   async replaceColors(
     productId: string,
     colors: ColorToSave[],
