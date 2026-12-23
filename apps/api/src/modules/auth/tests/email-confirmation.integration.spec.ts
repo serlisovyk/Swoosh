@@ -1,0 +1,245 @@
+import { createHash } from 'node:crypto'
+import type { INestApplication } from '@nestjs/common'
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { DatabaseService } from '@/common/database'
+import { askAs, registerCustomer } from '@/tests/utils/account.utils'
+import { createTestApp, postQuery, sendQuery } from '@/tests/utils/app.utils'
+import { acceptCaptcha } from '@/tests/utils/captcha.utils'
+import {
+  resetDatabase,
+  startWhileUsersAreReadOnly,
+} from '@/tests/utils/database.utils'
+import { createJobsApp } from '@/tests/utils/jobs.utils'
+
+const JOB_TIMEOUT_MS = 30000
+
+jest.setTimeout(JOB_TIMEOUT_MS)
+
+const EMAIL = 'buyer@example.com'
+
+const PASSWORD = 'old-secret'
+
+const TOKEN = 'a-token-of-the-letter'
+
+const CONFIRM = `mutation ($input: ConfirmEmailInput!) {
+  confirmEmail(input: $input)
+}`
+
+const RESET = `mutation ($input: ResetPasswordInput!) {
+  resetPassword(input: $input)
+}`
+
+const ME = '{ me { email emailConfirmedAt } }'
+
+const CONFIRMED = { data: { confirmEmail: true } }
+
+const BAD_TOKEN = {
+  data: null,
+  errors: [
+    {
+      extensions: {
+        code: 'VALIDATION_FAILED',
+        fields: { token: 'INVALID' },
+      },
+    },
+  ],
+}
+
+function toHash(token: string): string {
+  return createHash('sha256').update(token).digest('hex')
+}
+
+describe('email confirmation', () => {
+  let app: INestApplication
+  let database: DatabaseService
+
+  beforeAll(async () => {
+    const emptyApp = await createJobsApp()
+
+    await resetDatabase(emptyApp.get(DatabaseService))
+
+    await emptyApp.close()
+  })
+
+  beforeEach(async () => {
+    acceptCaptcha()
+
+    app = await createTestApp()
+    database = app.get(DatabaseService)
+
+    await database.db.$client.query('delete from pgboss.job')
+    await database.db.$client.query('delete from users')
+  })
+
+  afterEach(async () => {
+    jest.restoreAllMocks()
+
+    await app.close()
+  })
+
+  function register(): Promise<string> {
+    return registerCustomer(app, EMAIL, PASSWORD)
+  }
+
+  async function insertUser(): Promise<void> {
+    await database.db.$client.query(
+      "insert into users (email, password_hash, role) values ($1, 'hash', 'USER')",
+      [EMAIL],
+    )
+  }
+
+  function confirm(token = TOKEN): Promise<unknown> {
+    return sendQuery(app, CONFIRM, { input: { token } })
+  }
+
+  async function insertToken(
+    lifetime = '1 hour',
+    purpose = 'EMAIL_CONFIRMATION',
+  ): Promise<void> {
+    await database.db.$client.query(
+      `insert into one_time_tokens (user_id, purpose, token_hash, expires_at)
+      select id, $4, $1, now() + $2::interval from users where email = $3`,
+      [toHash(TOKEN), lifetime, EMAIL, purpose],
+    )
+  }
+
+  async function findConfirmationDate(): Promise<Date | null | undefined> {
+    const { rows } = await database.db.$client.query<{ date: Date | null }>(
+      'select email_confirmed_at as date from users where email = $1',
+      [EMAIL],
+    )
+
+    return rows[0]?.date
+  }
+
+  test('shows a new user an unconfirmed email', async () => {
+    const cookie = await register()
+
+    const body = await askAs(app, cookie, ME)
+
+    expect(body).toEqual({
+      data: { me: { email: EMAIL, emailConfirmedAt: null } },
+    })
+  })
+
+  test('confirms the email for a guest, without signing in', async () => {
+    await insertUser()
+    await insertToken()
+
+    const response = await postQuery(app, CONFIRM, {
+      input: { token: TOKEN },
+    })
+
+    expect(await response.json()).toEqual(CONFIRMED)
+    expect(response.headers.get('set-cookie')).toBeNull()
+    expect(await findConfirmationDate()).toBeInstanceOf(Date)
+  })
+
+  test('works once', async () => {
+    await insertUser()
+    await insertToken()
+    await confirm()
+    const date = await findConfirmationDate()
+
+    const body = await confirm()
+
+    expect(body).toMatchObject(BAD_TOKEN)
+    expect(await findConfirmationDate()).toEqual(date)
+  })
+
+  test.each([
+    ['an expired token', TOKEN, '-1 second', 'EMAIL_CONFIRMATION'],
+    ['a token of no one', 'another-token', '1 hour', 'EMAIL_CONFIRMATION'],
+    ['a token of a password reset', TOKEN, '1 hour', 'PASSWORD_RESET'],
+  ])('refuses %s with the same answer', async (_name, token, ...stored) => {
+    await insertUser()
+    await insertToken(...stored)
+
+    const body = await confirm(token)
+
+    expect(body).toMatchObject(BAD_TOKEN)
+    expect(await findConfirmationDate()).toBeNull()
+  })
+
+  test('resets no password with a confirmation token', async () => {
+    await insertUser()
+    await insertToken()
+
+    const response = await postQuery(
+      app,
+      RESET,
+      { input: { token: TOKEN, password: 'new-secret' } },
+      { 'cf-turnstile-token': 'a-token' },
+    )
+
+    const body = await response.json()
+
+    expect(body).toMatchObject(BAD_TOKEN)
+    expect(await confirm()).toEqual(CONFIRMED)
+  })
+
+  test('lets one of two requests at the same moment pass', async () => {
+    await insertUser()
+    await insertToken()
+
+    const results = await startWhileUsersAreReadOnly(database, confirm, confirm)
+
+    const bodies = results.map(
+      (result) => result.status === 'fulfilled' && result.value,
+    )
+
+    expect(bodies).toContainEqual(CONFIRMED)
+    expect(JSON.stringify(bodies)).toContain('"fields":{"token":"INVALID"}')
+  })
+
+  test('lets an unconfirmed user sign in and use the account', async () => {
+    await register()
+
+    const login = await postQuery(
+      app,
+      'mutation ($input: LoginInput!) { login(input: $input) { email } }',
+      { input: { email: EMAIL, password: PASSWORD } },
+      { 'cf-turnstile-token': 'a-token' },
+    )
+
+    const [cookie = ''] = (login.headers.get('set-cookie') ?? '').split(';')
+
+    const body = await askAs(
+      app,
+      cookie,
+      `mutation {
+        updateProfile(input: { name: "Olena" }) { name emailConfirmedAt }
+        updateAddress(input: { city: "Kyiv" }) { city }
+        changePassword(
+          input: { currentPassword: "${PASSWORD}", password: "new-secret" }
+        )
+      }`,
+    )
+
+    expect(body).toEqual({
+      data: {
+        updateProfile: { name: 'Olena', emailConfirmedAt: null },
+        updateAddress: { city: 'Kyiv' },
+        changePassword: true,
+      },
+    })
+  })
+
+  test('allows 5 confirmations in 5 minutes', async () => {
+    for (let attempt = 0; attempt < 5; attempt += 1) await confirm('')
+
+    const body = await confirm('')
+
+    expect(body).toMatchObject({
+      errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 300 } }],
+    })
+  })
+})

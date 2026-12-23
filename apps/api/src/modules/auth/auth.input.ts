@@ -35,6 +35,11 @@ export class ResetPasswordInput extends PickType(NewUserInput, [
   token!: string
 }
 
+@InputType()
+export class ConfirmEmailInput extends PickType(ResetPasswordInput, [
+  'token',
+] as const) {}
+
 export class PasswordResetJobData {
   @IsEmail()
   email!: string

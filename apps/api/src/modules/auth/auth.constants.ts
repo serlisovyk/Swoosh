@@ -27,6 +27,7 @@ export const CHANGE_PASSWORD_LIMIT = { limit: 5, ttl: minutes(5) }
 
 export const TOKEN_PURPOSE = {
   PASSWORD_RESET: 'PASSWORD_RESET',
+  EMAIL_CONFIRMATION: 'EMAIL_CONFIRMATION',
 } as const
 
 export const TOKEN_MAX_LENGTH = 64
@@ -36,3 +37,5 @@ export const PASSWORD_RESET_JOB = 'request-password-reset'
 export const PASSWORD_RESET_LIFETIME_SECONDS = 60 * 60
 
 export const PASSWORD_RESET_LIMIT = { limit: 5, ttl: minutes(5) }
+
+export const EMAIL_CONFIRMATION_LIMIT = { limit: 5, ttl: minutes(5) }

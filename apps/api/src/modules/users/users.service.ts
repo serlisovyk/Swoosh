@@ -68,6 +68,14 @@ export class UsersService {
     await this.usersRepository.update(userId, { passwordHash }, transaction)
   }
 
+  async confirmEmail(userId: string, transaction: Transaction): Promise<void> {
+    await this.usersRepository.update(
+      userId,
+      { emailConfirmedAt: new Date() },
+      transaction,
+    )
+  }
+
   findPage({ search, ...input }: UsersInput): Promise<Page<User>> {
     return this.usersRepository.findPage(search, toPageWindow(input))
   }

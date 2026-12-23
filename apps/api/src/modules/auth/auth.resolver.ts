@@ -7,9 +7,11 @@ import { getEnv, type AppEnv } from '@/common/config'
 import { NewUserInput, User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
+import { EmailConfirmationService } from './email-confirmation.service'
 import { PasswordResetService } from './password-reset.service'
 import {
   ChangePasswordInput,
+  ConfirmEmailInput,
   LoginInput,
   RequestPasswordResetInput,
   ResetPasswordInput,
@@ -21,6 +23,7 @@ import {
 } from './auth.utils'
 import {
   CHANGE_PASSWORD_LIMIT,
+  EMAIL_CONFIRMATION_LIMIT,
   LOGIN_LIMIT,
   PASSWORD_RESET_LIMIT,
   REGISTER_LIMIT,
@@ -33,6 +36,7 @@ export class AuthResolver {
   constructor(
     private readonly authService: AuthService,
     private readonly passwordResetService: PasswordResetService,
+    private readonly emailConfirmationService: EmailConfirmationService,
     configService: ConfigService<AppEnv, true>,
   ) {
     this.isCookieSecure = getEnv(configService, 'app.isProduction')
@@ -98,6 +102,17 @@ export class AuthResolver {
     @Args('input') input: ResetPasswordInput,
   ): Promise<boolean> {
     await this.passwordResetService.resetPassword(input)
+
+    return true
+  }
+
+  @Public()
+  @Throttle({ default: EMAIL_CONFIRMATION_LIMIT })
+  @Mutation(() => Boolean)
+  async confirmEmail(
+    @Args('input') input: ConfirmEmailInput,
+  ): Promise<boolean> {
+    await this.emailConfirmationService.confirmEmail(input)
 
     return true
   }

@@ -59,6 +59,7 @@ describe('users', () => {
       name: null,
       phone: null,
       role: 'USER',
+      emailConfirmedAt: null,
       createdAt: expect.any(Date),
     })
   })

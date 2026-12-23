@@ -10,6 +10,7 @@ export const users = pgTable('users', {
   name: text(),
   phone: text(),
   role: userRole().notNull(),
+  emailConfirmedAt: timestamp('email_confirmed_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -21,6 +22,7 @@ export const USER_COLUMNS = {
   name: users.name,
   phone: users.phone,
   role: users.role,
+  emailConfirmedAt: users.emailConfirmedAt,
   createdAt: users.createdAt,
 }
 

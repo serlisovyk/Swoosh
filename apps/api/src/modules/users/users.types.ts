@@ -28,6 +28,9 @@ export class User {
   @Field(() => USER_ROLE)
   role!: UserRole
 
+  @Field(() => Date, { nullable: true })
+  emailConfirmedAt!: Date | null
+
   @Field()
   createdAt!: Date
 }
