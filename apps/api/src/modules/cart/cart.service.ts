@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common'
 import { CART_ITEMS_MAX, FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
+import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import {
   ProductsService,
@@ -16,8 +17,11 @@ import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { joinItems, toCart, toCartOwner, toMaxQuantity } from './cart.utils'
 import {
+  ABANDONED_CARTS_CRON,
+  ABANDONED_CARTS_JOB,
   CART_FULL_MESSAGE,
   CART_ITEM_NOT_FOUND_MESSAGE,
+  CART_LIFETIME_SECONDS,
 } from './cart.constants'
 import type { Cart, CartAnswer, OpenedCart, Visitor } from './cart.types'
 
@@ -27,7 +31,14 @@ export class CartService {
     private readonly cartRepository: CartRepository,
     private readonly productsService: ProductsService,
     private readonly databaseService: DatabaseService,
-  ) {}
+    jobsService: JobsService,
+  ) {
+    jobsService.register({
+      name: ABANDONED_CARTS_JOB,
+      cron: ABANDONED_CARTS_CRON,
+      handle: () => this.removeAbandoned(),
+    })
+  }
 
   async find(visitor: Visitor): Promise<CartAnswer> {
     await this.joinGuestCart(visitor)
@@ -116,6 +127,12 @@ export class CartService {
 
   clear(visitor: Visitor): Promise<CartAnswer> {
     return this.removeItems(visitor)
+  }
+
+  private removeAbandoned(): Promise<void> {
+    const updatedBefore = new Date(Date.now() - CART_LIFETIME_SECONDS * 1000)
+
+    return this.cartRepository.deleteAbandoned(updatedBefore)
   }
 
   private async removeItems(

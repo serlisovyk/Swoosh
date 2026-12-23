@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, isNull, lte, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { cartItems, carts } from './cart.tables'
 import { toOwnerCondition } from './cart.utils'
@@ -84,5 +84,13 @@ export class CartRepository {
 
   async delete(owner: CartOwner, transaction: Transaction): Promise<void> {
     await transaction.delete(carts).where(toOwnerCondition(owner))
+  }
+
+  async deleteAbandoned(updatedBefore: Date): Promise<void> {
+    const isOld = lte(carts.updatedAt, updatedBefore)
+
+    await this.databaseService.db
+      .delete(carts)
+      .where(and(isNull(carts.userId), isOld))
   }
 }

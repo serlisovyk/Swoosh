@@ -2,6 +2,10 @@ export const CART_COOKIE_NAME = 'swoosh_cart'
 
 export const CART_LIFETIME_SECONDS = 30 * 24 * 60 * 60
 
+export const ABANDONED_CARTS_JOB = 'remove-abandoned-carts'
+
+export const ABANDONED_CARTS_CRON = '0 3 * * *'
+
 export const CART_ITEM_STATE = {
   AVAILABLE: 'AVAILABLE',
   NOT_ENOUGH_STOCK: 'NOT_ENOUGH_STOCK',
