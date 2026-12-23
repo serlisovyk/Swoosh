@@ -252,6 +252,19 @@ export class CartService {
         await this.cartRepository.saveItems(joined, transaction)
       }
 
+      const guestPromoCodeId = await this.cartRepository.findPromoCodeId(
+        guest,
+        transaction,
+      )
+
+      if (guestPromoCodeId) {
+        await this.cartRepository.setPromoCode(
+          cartId,
+          guestPromoCodeId,
+          transaction,
+        )
+      }
+
       await this.cartRepository.delete(guest, transaction)
     })
   }

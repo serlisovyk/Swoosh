@@ -436,6 +436,29 @@ describe('the promo code of a cart', () => {
     expect(rowCount).toBe(1)
   })
 
+  test.each([
+    ['takes the code of the guest', 'GUEST', '', 'GUEST'],
+    ['replaces the code of the buyer', 'GUEST', 'OWN', 'GUEST'],
+    ['keeps the code of the buyer without another', '', 'OWN', 'OWN'],
+  ])('%s on a join', async (_, guestCode, ownCode, kept) => {
+    await insertCode('OWN')
+    await insertCode('GUEST')
+
+    const session = await registerCustomer(app, 'buyer@example.com', 'secret1')
+
+    await fillCart(session)
+
+    if (ownCode) await apply(ownCode, session)
+
+    const guest = await fillCart()
+
+    if (guestCode) await apply(guestCode, guest)
+
+    expect(await read(`${session}; ${guest}`)).toMatchObject(
+      cartWith('cart', { promoCode: appliedTo(kept, 2000) }),
+    )
+  })
+
   test('stops the guessing of codes', async () => {
     jest.restoreAllMocks()
 
