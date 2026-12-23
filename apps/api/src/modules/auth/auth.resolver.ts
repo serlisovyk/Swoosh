@@ -117,6 +117,14 @@ export class AuthResolver {
     return true
   }
 
+  @Throttle({ default: EMAIL_CONFIRMATION_LIMIT })
+  @Mutation(() => Boolean)
+  async requestEmailConfirmation(@CurrentUser() user: User): Promise<boolean> {
+    await this.emailConfirmationService.requestLink(user.id)
+
+    return true
+  }
+
   @Throttle({ default: CHANGE_PASSWORD_LIMIT })
   @Mutation(() => Boolean)
   async changePassword(

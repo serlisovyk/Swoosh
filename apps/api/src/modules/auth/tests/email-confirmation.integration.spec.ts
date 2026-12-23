@@ -42,6 +42,10 @@ const RESET = `mutation ($input: ResetPasswordInput!) {
 
 const ME = '{ me { email emailConfirmedAt } }'
 
+const REQUEST = 'mutation { requestEmailConfirmation }'
+
+const REQUESTED = { data: { requestEmailConfirmation: true } }
+
 const CONFIRMED = { data: { confirmEmail: true } }
 
 const BAD_TOKEN = {
@@ -163,6 +167,16 @@ describe('email confirmation', () => {
     )
 
     return rows
+  }
+
+  async function registerAndReadLetter(): Promise<[string, Letter?]> {
+    const cookie = await register()
+
+    const [letter] = await findLetters()
+
+    await database.db.$client.query('delete from pgboss.job')
+
+    return [cookie, letter]
   }
 
   test('shows a new user an unconfirmed email', async () => {
@@ -319,6 +333,72 @@ describe('email confirmation', () => {
       'The confirmation letter was not queued',
       error,
     )
+  })
+
+  test('sends the letter again and cancels the previous link', async () => {
+    const [cookie, first] = await registerAndReadLetter()
+
+    const body = await askAs(app, cookie, REQUEST)
+
+    const [second] = await findLetters()
+
+    expect(body).toEqual(REQUESTED)
+    expect(second?.to).toBe(EMAIL)
+    expect(await confirm(readToken(first))).toMatchObject(BAD_TOKEN)
+    expect(await confirm(readToken(second))).toEqual(CONFIRMED)
+  })
+
+  test('sends nothing when the email is already confirmed', async () => {
+    const [cookie, letter] = await registerAndReadLetter()
+    await confirm(readToken(letter))
+    const date = await findConfirmationDate()
+
+    const body = await askAs(app, cookie, REQUEST)
+
+    expect(body).toEqual(REQUESTED)
+    expect(await findLetters()).toEqual([])
+    expect(await findTokens()).toEqual([])
+    expect(await findConfirmationDate()).toEqual(date)
+  })
+
+  test('keeps the previous link when the new letter cannot be queued', async () => {
+    const [cookie, first] = await registerAndReadLetter()
+    await database.db.$client.query(`
+      create function refuse() returns trigger language plpgsql
+        as $$ begin raise exception 'refused'; end $$;
+      create trigger refuse before insert on pgboss.job
+        for each row when (new.name = 'send-email')
+        execute function refuse();
+    `)
+
+    await askAs(app, cookie, REQUEST)
+    await waitForJob(database, 'send-email-confirmation', 'retry')
+
+    await database.db.$client.query('drop function refuse cascade')
+
+    expect(await confirm(readToken(first))).toEqual(CONFIRMED)
+  })
+
+  test('sends no letter for a guest', async () => {
+    const body = await sendQuery(app, REQUEST)
+
+    expect(body).toMatchObject({
+      errors: [{ extensions: { code: 'UNAUTHORIZED' } }],
+    })
+  })
+
+  test('allows 5 letters in 5 minutes', async () => {
+    const cookie = await register()
+
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await askAs(app, cookie, REQUEST)
+    }
+
+    const body = await askAs(app, cookie, REQUEST)
+
+    expect(body).toMatchObject({
+      errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 300 } }],
+    })
   })
 
   test('allows 5 confirmations in 5 minutes', async () => {
