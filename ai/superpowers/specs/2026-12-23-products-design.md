@@ -4,13 +4,13 @@ MY-849. What a client of `/graphql` gets.
 
 ## Operations
 
-| Operation                  | Who    | Answer                       |
-| -------------------------- | ------ | ---------------------------- |
-| `product(slug)`            | anyone | the `Product`                |
-| `adminProducts(input)`     | admin  | a page, withdrawn ones too   |
-| `createProduct(input)`     | admin  | the new `Product`            |
-| `updateProduct(id, input)` | admin  | the changed `Product`        |
-| `changeStock(id, input)`   | admin  | the `ProductSize` of that id |
+| Operation                  | Who    | Answer                     |
+| -------------------------- | ------ | -------------------------- |
+| `product(slug)`            | anyone | the `Product`              |
+| `adminProducts(input)`     | admin  | a page, withdrawn ones too |
+| `createProduct(input)`     | admin  | the new `Product`          |
+| `updateProduct(id, input)` | admin  | the changed `Product`      |
+| `changeStock(input)`       | admin  | the changed `ProductSize`s |
 
 A `Product` has `id`, `name`, `slug`, `description`, `price`, `oldPrice`, `discountPercent`,
 `material`, `category`, `colors`, `photos` ([photos](2026-12-23-product-photos-design.md)), `isHit`,
@@ -50,13 +50,15 @@ stock to 0 first. An edit that would remove stock is `colors: INVALID` and chang
 
 ## Stock
 
-`changeStock(id, input: { change })` adds `change` to the stock: a negative number takes off, at
-most 100 000 either way. A new product and a new size have nothing until it is called.
+`changeStock(input: { changes: [{ sizeId, change }] })` adds each `change` to the stock of its size:
+a negative number takes off, at most 100 000 either way. The list has from 1 to 500 lines, a size
+only once. Either every line is stored or none; the answer keeps the order of the list. A new
+product and a new size have nothing until it is called.
 
 Guaranteed:
 
-- The stock is never negative: the database refuses a change that would go below zero.
-- Changes and orders at the same moment all count: nobody writes a stock that was read before.
+- The stock is never negative.
+- Changes and orders at the same moment all count: a change locks its sizes before it reads them.
 - `updateProduct` never writes the stock of a size that stays and never removes a size that has
   stock, also one that got it while the edit ran.
 - Two edits of one product wait for each other, so the price and the old price stay right together.
@@ -65,7 +67,7 @@ Not guaranteed:
 
 - Of two edits that send one field, the later one wins. The same holds for `colors`: a size that
   only the first one added is removed by the second, while its stock is 0.
-- A change of the stock of a size that was just removed is `NOT_FOUND`.
+- A change of the stock of a size that was just removed is refused like one of an unknown size.
 - A color cannot always take a name that another color gives up in the same edit: depending on the
   order of the list the answer is `colors: TAKEN`, and two colors can never swap their names.
 
@@ -85,12 +87,14 @@ database queries does not depend on the number of products.
 
 ## Errors
 
-- No product with this slug or id, no size with this id: `NOT_FOUND`.
+- No product with this slug or id: `NOT_FOUND`.
 - A slug that exists: `slug: TAKEN`. Two colors of one name: `colors: TAKEN`.
 - An old price that is not greater than the price: `oldPrice: INVALID`, also when only one of the
   two was sent.
 - No category with `categoryId`: `categoryId: INVALID`. A color id that the product does not have,
   or one sent twice: `colors: INVALID`.
-- A change that leaves a negative stock: `change: INVALID`.
+- In `changeStock` every wrong line is named, counted from 0. A change that leaves a negative stock:
+  `changes.3.change: INVALID`. No size with this id: `changes.3.sizeId: INVALID`. The same size
+  twice: `changes: INVALID`.
 - A removed size that has stock: `colors: INVALID`.
 - Other wrong values: `VALIDATION_FAILED` with the field, such as `colors.0.sizes`.
