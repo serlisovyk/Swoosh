@@ -1,5 +1,5 @@
 import { readFile, rm } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import {
@@ -137,6 +137,37 @@ describe('EmailService', () => {
       to: 'olena@example.com',
       text: expect.stringContaining('Здравствуйте, Олена!'),
     })
+  })
+
+  test('gives Resend the reply address of the letter', async () => {
+    resend.mockImplementation(async () => Response.json({ id: 'an-id' }))
+
+    const { definition, data } = await queueEmail({ resend: RESEND })
+
+    await definition.handle({ ...data, replyTo: 'ivan@example.com' }, JOB_ID)
+
+    const [request] = resend.mock.calls.map((call) => new Request(...call))
+
+    expect(await request?.json()).toMatchObject({
+      to: 'olena@example.com',
+      reply_to: 'ivan@example.com',
+    })
+  })
+
+  test('writes the reply address to the text file of the letter', async () => {
+    const { definition, data } = await queueEmail({})
+
+    await definition.handle({ ...data, replyTo: 'ivan@example.com' }, JOB_ID)
+
+    const path = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.html`)
+    const textPath = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.txt`)
+
+    expect(await readFile(textPath, 'utf8')).toMatch(
+      /^Reply-To: ivan@example\.com\n\nSWOOSH STORE/,
+    )
+
+    await rm(path)
+    await rm(textPath)
   })
 
   test('fails the job when Resend refuses, without naming the recipient', async () => {

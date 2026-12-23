@@ -3,6 +3,7 @@ import type { Resend } from 'resend'
 
 export interface Email {
   to: string
+  replyTo?: string
   subject: string
   content: ReactElement
 }

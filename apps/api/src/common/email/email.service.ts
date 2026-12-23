@@ -82,13 +82,14 @@ export class EmailService {
   }
 
   private async send(
-    { to, subject, content }: Email,
+    { to, replyTo, subject, content }: Email,
     transaction?: Transaction,
   ): Promise<void> {
     const html = await render(content)
 
     const data: EmailJobData = {
       to,
+      replyTo,
       subject,
       html,
       text: toPlainText(html),
@@ -107,10 +108,10 @@ export class EmailService {
     }
 
     const { client, from } = this.sender
-    const { to, subject, html, text } = data
+    const { to, replyTo, subject, html, text } = data
 
     const { error } = await client.emails.send(
-      { from, to, subject, html, text },
+      { from, to, replyTo, subject, html, text },
       { idempotencyKey: jobId },
     )
 
