@@ -16,7 +16,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/api/src/common`      | What Nest creates and features share                    |
-| `.../common/access`        | `@Public()`, `@CurrentUser()`                           |
+| `.../common/access`        | `@Public()`, `@OptionalUser()`, `@CurrentUser()`        |
 | `.../common/config`        | Environment variables, checked at start                 |
 | `.../common/database`      | The Drizzle client and its pool                         |
 | `.../common/errors`        | The one format of an error                              |
@@ -33,6 +33,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
 | `.../modules/blog`         | Articles of the blog                                    |
+| `.../modules/cart`         | Carts of guests and buyers                              |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/favorites`    | Favorite products of a user                             |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |

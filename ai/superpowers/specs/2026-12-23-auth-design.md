@@ -37,6 +37,8 @@ MY-839. What a client of `/graphql` gets.
 - An operation may name the roles it is for. A guest on a closed operation gets `UNAUTHORIZED`; a
   user whose role is not named gets `FORBIDDEN`.
 - A change of a role works from the next request.
+- Some open operations, such as those of the [cart](2026-12-23-cart-design.md), still learn who is
+  signed in. There a missing, wrong or ended session means a guest.
 
 ## Requests of foreign sites
 

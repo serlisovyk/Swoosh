@@ -148,9 +148,9 @@ A request goes one way: resolver or controller, service, repository.
 - Every query and mutation is closed to guests by one global guard. There is nothing to add to close
   a new one.
 - Marks on the resolver method, never on the class, change that. `@Public()` of `common/access`
-  opens an operation to anyone. `@Roles()` of `modules/users` leaves it to the roles it names, such
-  as `@Roles(USER_ROLE.ADMIN)`; without it every signed-in user may call. `@CurrentUser()` of
-  `common/access` gives the signed-in user.
+  opens an operation to anyone; `@OptionalUser()` next to it still gives the user. `@Roles()` of
+  `modules/users` leaves it to the roles it names, such as `@Roles(USER_ROLE.ADMIN)`; without it
+  every signed-in user may call. `@CurrentUser()` of `common/access` gives the signed-in user.
 - The roles: `USER` has their own account. `MANAGER` runs orders, requests, messages and reviews.
   `ADMIN` does all of that and also categories, products, promo codes, the blog, users and roles.
 - A role has no permissions of its own and none includes another: a mark lists every role it lets
