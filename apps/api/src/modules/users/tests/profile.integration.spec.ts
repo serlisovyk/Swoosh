@@ -55,10 +55,10 @@ describe('profile of a customer', () => {
   }
 
   test('changes the name and the phone', async () => {
-    const body = await updateProfile({ name: ' Ann ', phone: '79161234567' })
+    const body = await updateProfile({ name: ' Ann ', phone: '12025550123' })
 
     expect(body).toEqual({
-      data: { updateProfile: profile('Ann', '79161234567') },
+      data: { updateProfile: profile('Ann', '12025550123') },
     })
     expect(await askAs(app, cookie, '{ me { name } }')).toEqual({
       data: { me: { name: 'Ann' } },
@@ -66,7 +66,7 @@ describe('profile of a customer', () => {
   })
 
   test('keeps a field that is not sent and clears a null one', async () => {
-    await updateProfile({ name: 'Ann', phone: '79161234567' })
+    await updateProfile({ name: 'Ann', phone: '12025550123' })
 
     expect(await updateProfile({ phone: null })).toEqual({
       data: { updateProfile: profile('Ann', null) },
@@ -90,7 +90,7 @@ describe('profile of a customer', () => {
     [{ name: '  ' }, { name: 'REQUIRED' }],
     [{ name: 'evil.com' }, { name: 'INVALID' }],
     [{ name: 'Ann\u0000' }, { name: 'INVALID' }],
-    [{ phone: '+79161234567' }, { phone: 'INVALID' }],
+    [{ phone: '+12025550123' }, { phone: 'INVALID' }],
   ])('refuses %j', async (input, fields) => {
     expect(await updateProfile(input)).toMatchObject(fieldErrors(fields))
   })

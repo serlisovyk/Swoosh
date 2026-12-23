@@ -28,7 +28,7 @@ const CREATE = `mutation ($input: IndividualOrderInput!) {
 
 const ORDER = {
   name: 'Иван',
-  phone: '79161234567',
+  phone: '12025550123',
   email: 'ivan@example.com',
   message: 'Ищу Air Max 90, 42 размер',
 }
@@ -220,7 +220,7 @@ describe('individual orders', () => {
       [{ name: 'a'.repeat(101) }, { name: 'TOO_LONG' }],
       [{ phone: '' }, { phone: 'REQUIRED' }],
       [{ phone: '123456789012345678901' }, { phone: 'INVALID' }],
-      [{ phone: '+7 916 123-45-67' }, { phone: 'INVALID' }],
+      [{ phone: '+1 202 555-01-23' }, { phone: 'INVALID' }],
       [{ email: '' }, { email: 'REQUIRED' }],
       [{ email: 'ivan' }, { email: 'INVALID' }],
       [{ email: `${'a'.repeat(250)}@example.com` }, { email: 'TOO_LONG' }],

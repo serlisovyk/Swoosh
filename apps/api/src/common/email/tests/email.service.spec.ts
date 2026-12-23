@@ -32,7 +32,7 @@ const CONTACT_REQUEST = {
 
 const INDIVIDUAL_ORDER = {
   name: 'Иван',
-  phone: '79161234567',
+  phone: '12025550123',
   email: 'ivan@example.com',
   message: 'Ищу Air Max 90',
 }
@@ -136,7 +136,7 @@ describe('EmailService', () => {
       replyTo: 'ivan@example.com',
       subject: 'Новая заявка на индивидуальный заказ в Swoosh Store',
       html: expect.stringContaining('Ищу Air Max 90'),
-      text: expect.stringContaining('79161234567'),
+      text: expect.stringContaining('12025550123'),
     })
   })
 

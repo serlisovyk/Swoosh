@@ -6,7 +6,7 @@ import { IndividualOrderTemplate } from '../templates/individual-order'
 
 const DETAILS = {
   name: 'Иван',
-  phone: '79161234567',
+  phone: '12025550123',
   email: 'ivan@example.com',
   message: 'Ищу Air Max 90, 42 размер',
 }
@@ -22,7 +22,7 @@ describe('IndividualOrderTemplate', () => {
     const text = toPlainText(await renderIndividualOrder(DETAILS))
 
     expect(text).toContain('Имя: Иван')
-    expect(text).toContain('Телефон: 79161234567')
+    expect(text).toContain('Телефон: 12025550123')
     expect(text).toContain('Почта: ivan@example.com')
     expect(text).toContain('Ищу Air Max 90, 42 размер')
   })

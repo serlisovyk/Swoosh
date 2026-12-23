@@ -32,7 +32,7 @@ describe('UNQUOTED_ASCII_PATTERN', () => {
 describe('PHONE_PATTERN', () => {
   test.each([
     ['a short number', '112'],
-    ['a number with the code of a country', '79161234567'],
+    ['a number with the code of a country', '12025550123'],
     ['20 digits', '12345678901234567890'],
   ])('accepts %s', (_, phone) => {
     expect(PHONE_PATTERN.test(phone)).toBe(true)
@@ -41,12 +41,12 @@ describe('PHONE_PATTERN', () => {
   test.each([
     ['an empty string', ''],
     ['21 digits', '123456789012345678901'],
-    ['a plus', '+79161234567'],
-    ['spaces', '7 916 123 45 67'],
-    ['dashes and brackets', '7(916)123-45-67'],
-    ['letters', '7916123456a'],
-    ['a line break at the end', '79161234567\n'],
-    ['digits of another script', '٩١٦١٢٣٤٥٦٧'],
+    ['a plus', '+12025550123'],
+    ['spaces', '1 202 555 01 23'],
+    ['dashes and brackets', '1(202)555-01-23'],
+    ['letters', '1202555012a'],
+    ['a line break at the end', '12025550123\n'],
+    ['digits of another script', '٢٠٢٥٥٥٠١٢٣'],
   ])('rejects %s', (_, phone) => {
     expect(PHONE_PATTERN.test(phone)).toBe(false)
   })
