@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common'
-import { toPageWindow, type Page } from '@/common/pagination'
+import {
+  toPageWindow,
+  type Page,
+  type PaginationInput,
+} from '@/common/pagination'
 import { CategoriesService } from '@/modules/categories'
 import { ProductPhotosService } from './product-photos.service'
 import { CatalogRepository } from './catalog.repository'
@@ -29,6 +33,23 @@ export class CatalogService {
     const rows = await this.catalogRepository.findOnSaleByIds(ids)
 
     return rows.map(({ id }) => id)
+  }
+
+  async findPageByIds(
+    ids: string[],
+    input: PaginationInput,
+  ): Promise<Page<CatalogProduct>> {
+    const rows = await this.catalogRepository.findOnSaleByIds(ids)
+
+    const rowById = new Map(rows.map((row) => [row.id, row]))
+    const orderedRows = ids.flatMap((id) => rowById.get(id) ?? [])
+
+    const { limit, offset } = toPageWindow(input)
+    const rowsOfPage = orderedRows.slice(offset, offset + limit)
+
+    const items = await this.loadCards(rowsOfPage)
+
+    return { items, total: orderedRows.length }
   }
 
   async findFilters(): Promise<ProductFilters> {

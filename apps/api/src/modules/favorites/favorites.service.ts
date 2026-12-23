@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common'
-import { CatalogService } from '@/modules/products'
+import type { Page } from '@/common/pagination'
+import { CatalogService, type CatalogProduct } from '@/modules/products'
 import { FavoritesRepository } from './favorites.repository'
-import type { AddFavoritesInput } from './favorites.input'
+import type { AddFavoritesInput, FavoritesInput } from './favorites.input'
 
 @Injectable()
 export class FavoritesService {
@@ -9,6 +10,15 @@ export class FavoritesService {
     private readonly favoritesRepository: FavoritesRepository,
     private readonly catalogService: CatalogService,
   ) {}
+
+  async findPage(
+    userId: string,
+    input: FavoritesInput,
+  ): Promise<Page<CatalogProduct>> {
+    const productIds = await this.favoritesRepository.findProductIds(userId)
+
+    return this.catalogService.findPageByIds(productIds, input)
+  }
 
   findProductIds(userId: string): Promise<string[]> {
     return this.favoritesRepository.findProductIds(userId)

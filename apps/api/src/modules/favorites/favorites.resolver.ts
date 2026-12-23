@@ -1,13 +1,23 @@
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { CurrentUser } from '@/common/access'
 import { IdArg } from '@/common/graphql'
+import type { Page } from '@/common/pagination'
+import { CatalogPage, type CatalogProduct } from '@/modules/products'
 import type { User } from '@/modules/users'
 import { FavoritesService } from './favorites.service'
-import { AddFavoritesInput } from './favorites.input'
+import { AddFavoritesInput, FavoritesInput } from './favorites.input'
 
 @Resolver()
 export class FavoritesResolver {
   constructor(private readonly favoritesService: FavoritesService) {}
+
+  @Query(() => CatalogPage)
+  favorites(
+    @CurrentUser() user: User,
+    @Args('input') input: FavoritesInput,
+  ): Promise<Page<CatalogProduct>> {
+    return this.favoritesService.findPage(user.id, input)
+  }
 
   @Query(() => [ID])
   favoriteProductIds(@CurrentUser() user: User): Promise<string[]> {

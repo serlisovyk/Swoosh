@@ -33,8 +33,29 @@ const REMOVE = `mutation ($id: ID!) {
 
 const IDS = '{ favoriteProductIds }'
 
+const CARD = `
+  id name slug price oldPrice discountPercent isHit isNew isInStock
+  category { name slug }
+  colors { name hex }
+  photo { alt sizes { url width height } }
+`
+
+const FAVORITES = `query ($input: FavoritesInput!) {
+  favorites(input: $input) { total items { ${CARD} } }
+}`
+
+const CATALOG = `{
+  favorites: products(input: {}) { total items { ${CARD} } }
+}`
+
 function marked(...ids: string[]): object {
   return { data: { favoriteProductIds: ids } }
+}
+
+function found(total: number, ...slugs: string[]): object {
+  return {
+    data: { favorites: { total, items: slugs.map((slug) => ({ slug })) } },
+  }
 }
 
 describe('favorites', () => {
@@ -87,6 +108,10 @@ describe('favorites', () => {
     return askAs(app, cookie, IDS)
   }
 
+  function list(input: object = {}, cookie = buyer): Promise<unknown> {
+    return askAs(app, cookie, FAVORITES, { input })
+  }
+
   async function withdraw(slug: string): Promise<void> {
     await database.db.$client.query(
       'update products set is_withdrawn = true where slug = $1',
@@ -127,6 +152,7 @@ describe('favorites', () => {
     [ADD, { input: { productIds: [UNKNOWN_ID] } }],
     [REMOVE, { id: UNKNOWN_ID }],
     [IDS, {}],
+    [FAVORITES, { input: {} }],
   ])('refuses a guest: %s', async (query, variables) => {
     expect(await sendQuery(app, query, variables)).toMatchObject({
       errors: [{ extensions: { code: 'UNAUTHORIZED' } }],
@@ -215,10 +241,13 @@ describe('favorites', () => {
     expect(await countFavorites()).toBe(2)
   })
 
-  test.each([[[]], [[UNKNOWN_ID]]])('adds nothing for %j', async (list) => {
-    expect(await add(list)).toEqual({ data: { addFavorites: true } })
-    expect(await countFavorites()).toBe(0)
-  })
+  test.each([[[]], [[UNKNOWN_ID]]])(
+    'adds nothing for %j',
+    async (productIds) => {
+      expect(await add(productIds)).toEqual({ data: { addFavorites: true } })
+      expect(await countFavorites()).toBe(0)
+    },
+  )
 
   test.each([
     [
@@ -227,8 +256,8 @@ describe('favorites', () => {
       'TOO_LONG',
     ],
     ['a wrong id', ['air-max'], 'INVALID'],
-  ])('refuses %s', async (_, list, code) => {
-    expect(await add(list)).toMatchObject({
+  ])('refuses %s', async (_, productIds, code) => {
+    expect(await add(productIds)).toMatchObject({
       errors: [
         {
           extensions: {
@@ -269,6 +298,8 @@ describe('favorites', () => {
 
     expect(await ids()).toEqual(marked(first))
     expect(await ids(stranger)).toEqual(marked(second))
+    expect(await list()).toMatchObject(found(1, 'first'))
+    expect(await list({}, stranger)).toMatchObject(found(1, 'second'))
   })
 
   test('still names a withdrawn product', async () => {
@@ -278,6 +309,68 @@ describe('favorites', () => {
     await withdraw('first')
 
     expect(await ids()).toEqual(marked(id))
+  })
+
+  test('lists nothing before the first favorite', async () => {
+    await create('first')
+
+    expect(await list()).toEqual(found(0))
+  })
+
+  test('lists the cards of the catalog', async () => {
+    const first = await create('first')
+    const second = await create('second')
+
+    await add([first])
+    await add([second])
+
+    expect(await list()).toEqual(await sendQuery(app, CATALOG))
+  })
+
+  test('hides a withdrawn product until it is on sale again', async () => {
+    const first = await create('first')
+    const second = await create('second')
+
+    await add([first])
+    await add([second])
+    await withdraw('second')
+
+    expect(await list()).toMatchObject(found(1, 'first'))
+
+    await database.db.$client.query('update products set is_withdrawn = false')
+
+    expect(await list()).toMatchObject(found(2, 'second', 'first'))
+  })
+
+  test('gives the favorites in pages, the last added first', async () => {
+    const first = await create('first')
+    const second = await create('second')
+    const third = await create('third')
+
+    await add([second])
+    await add([third])
+    await add([first])
+
+    expect(await list({ pageSize: 2 })).toMatchObject(
+      found(3, 'first', 'third'),
+    )
+    expect(await list({ page: 2, pageSize: 2 })).toMatchObject(
+      found(3, 'second'),
+    )
+    expect(await list({ page: 3, pageSize: 2 })).toEqual(found(3))
+  })
+
+  test('refuses a page that is too large', async () => {
+    expect(await list({ pageSize: 101 })).toMatchObject({
+      errors: [
+        {
+          extensions: {
+            code: 'VALIDATION_FAILED',
+            fields: { pageSize: 'INVALID' },
+          },
+        },
+      ],
+    })
   })
 
   test('gives only the favorites added last up to the limit', async () => {
@@ -291,6 +384,9 @@ describe('favorites', () => {
     expect(JSON.stringify(answer).match(/[0-9a-f-]{36}/g)).toHaveLength(
       FAVORITES_MAX,
     )
+    expect(await list({ pageSize: 1 })).toMatchObject({
+      data: { favorites: { total: FAVORITES_MAX } },
+    })
   })
 
   test('brings back a favorite from past the limit', async () => {
