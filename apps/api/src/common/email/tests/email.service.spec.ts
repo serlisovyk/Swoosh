@@ -24,7 +24,11 @@ const RESEND = {
 
 const JOB_ID = '8f14e45f-ceea-467f-9a35-2f5f1c1a6d11'
 
-const RECIPIENT = { to: 'olena@example.com', name: 'Олена' }
+const RECIPIENT = {
+  to: 'olena@example.com',
+  name: 'Олена',
+  token: 'a-token',
+}
 
 interface QueuedEmail {
   definition: JobDefinition
@@ -72,7 +76,9 @@ describe('EmailService', () => {
     expect(data).toEqual({
       to: 'olena@example.com',
       subject: 'Добро пожаловать в Swoosh Store',
-      html: expect.stringContaining('href="http://localhost:3100"'),
+      html: expect.stringContaining(
+        'href="http://localhost:3100/confirm-email?token=a-token"',
+      ),
       text: expect.stringContaining('Здравствуйте, Олена!'),
     })
   })

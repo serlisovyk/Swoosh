@@ -15,11 +15,13 @@ export interface ResendSender {
 export interface WelcomeRecipient {
   to: string
   name: string | null
+  token: string
 }
 
 export interface WelcomeTemplateProps {
   name: string | null
   shopUrl: string
+  confirmationUrl: string
 }
 
 export interface PasswordResetRecipient {

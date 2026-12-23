@@ -1,20 +1,38 @@
 import { Injectable } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
+import { EmailService } from '@/common/email'
+import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/users'
 import { AuthRepository } from './auth.repository'
-import type { ConfirmEmailInput } from './auth.input'
-import { hashToken } from './auth.utils'
-import { TOKEN_PURPOSE } from './auth.constants'
+import { EmailConfirmationJobData, type ConfirmEmailInput } from './auth.input'
+import { createToken, hashToken } from './auth.utils'
+import {
+  EMAIL_CONFIRMATION_JOB,
+  EMAIL_CONFIRMATION_LIFETIME_SECONDS,
+  TOKEN_PURPOSE,
+} from './auth.constants'
 
 @Injectable()
 export class EmailConfirmationService {
   constructor(
     private readonly usersService: UsersService,
     private readonly authRepository: AuthRepository,
+    private readonly emailService: EmailService,
     private readonly databaseService: DatabaseService,
-  ) {}
+    private readonly jobsService: JobsService,
+  ) {
+    jobsService.register({
+      name: EMAIL_CONFIRMATION_JOB,
+      data: EmailConfirmationJobData,
+      handle: ({ userId }) => this.sendLink(userId),
+    })
+  }
+
+  async requestLink(userId: string): Promise<void> {
+    await this.jobsService.add(EMAIL_CONFIRMATION_JOB, { userId })
+  }
 
   async confirmEmail({ token }: ConfirmEmailInput): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
@@ -30,6 +48,36 @@ export class EmailConfirmationService {
       }
 
       await this.usersService.confirmEmail(userId, transaction)
+    })
+  }
+
+  private async sendLink(userId: string): Promise<void> {
+    const user = await this.usersService.findById(userId)
+
+    if (!user || user.emailConfirmedAt) return
+
+    const { email, name } = user
+
+    const token = createToken()
+    const expiresAt = new Date(
+      Date.now() + EMAIL_CONFIRMATION_LIFETIME_SECONDS * 1000,
+    )
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      await this.authRepository.saveOneTimeToken(
+        {
+          userId,
+          purpose: TOKEN_PURPOSE.EMAIL_CONFIRMATION,
+          tokenHash: hashToken(token),
+          expiresAt,
+        },
+        transaction,
+      )
+
+      await this.emailService.sendWelcome(
+        { to: email, name, token },
+        transaction,
+      )
     })
   }
 }

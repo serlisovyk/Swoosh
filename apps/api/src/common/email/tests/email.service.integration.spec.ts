@@ -18,7 +18,11 @@ const JOB_TIMEOUT_MS = 20000
 
 jest.setTimeout(JOB_TIMEOUT_MS)
 
-const RECIPIENT = { to: 'olena@example.com', name: 'Олена' }
+const RECIPIENT = {
+  to: 'olena@example.com',
+  name: 'Олена',
+  token: 'a-token',
+}
 
 describe('EmailService with the queue', () => {
   const resend = jest.fn<typeof fetch>()
@@ -81,7 +85,7 @@ describe('EmailService with the queue', () => {
   test('does not send a letter of a rolled back transaction', async () => {
     const rolledBack = database.db.transaction(async (tx) => {
       await emailService.sendWelcome(
-        { to: 'rolled-back@example.com', name: null },
+        { to: 'rolled-back@example.com', name: null, token: 'a-token' },
         tx,
       )
 

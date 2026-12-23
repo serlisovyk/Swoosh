@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
@@ -8,6 +8,7 @@ import {
   type NewUserInput,
   type User,
 } from '@/modules/users'
+import { EmailConfirmationService } from './email-confirmation.service'
 import { AuthRepository } from './auth.repository'
 import type { ChangePasswordInput, LoginInput } from './auth.input'
 import { createToken, hashToken } from './auth.utils'
@@ -23,8 +24,11 @@ import type { SignIn } from './auth.types'
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name)
+
   constructor(
     private readonly usersService: UsersService,
+    private readonly emailConfirmationService: EmailConfirmationService,
     private readonly authRepository: AuthRepository,
     private readonly databaseService: DatabaseService,
     jobsService: JobsService,
@@ -44,6 +48,8 @@ export class AuthService {
 
   async register(input: NewUserInput): Promise<SignIn> {
     const user = await this.usersService.create(input, USER_ROLE.USER)
+
+    await this.queueConfirmationLetter(user.id)
 
     return this.openSession(user)
   }
@@ -115,6 +121,14 @@ export class AuthService {
     if (!userId) return
 
     return this.usersService.findById(userId)
+  }
+
+  private async queueConfirmationLetter(userId: string): Promise<void> {
+    try {
+      await this.emailConfirmationService.requestLink(userId)
+    } catch (error) {
+      this.logger.error('The confirmation letter was not queued', error)
+    }
   }
 
   private async openSession(

@@ -4,7 +4,11 @@ import { render, toPlainText } from 'react-email'
 import type { WelcomeTemplateProps } from '../email.types'
 import { WelcomeTemplate } from '../templates/welcome'
 
-const PROPS = { name: 'Олена', shopUrl: 'http://localhost:3100' }
+const PROPS = {
+  name: 'Олена',
+  shopUrl: 'http://localhost:3100',
+  confirmationUrl: 'http://localhost:3100/confirm-email?token=a-token',
+}
 
 async function renderWelcome(props: WelcomeTemplateProps): Promise<string> {
   return render(createElement(WelcomeTemplate, props))
@@ -16,6 +20,18 @@ describe('WelcomeTemplate', () => {
 
     expect(html).toContain('Здравствуйте, Олена!')
     expect(html).toContain('href="http://localhost:3100"')
+  })
+
+  test('asks to confirm the email by a link for 3 days', async () => {
+    const html = await renderWelcome(PROPS)
+
+    const text = toPlainText(html)
+
+    expect(html).toContain(`href="${PROPS.confirmationUrl}"`)
+    expect(text).toContain('Подтвердить почту')
+    expect(text).toContain(PROPS.confirmationUrl)
+    expect(text).toContain('3 дня')
+    expect(text).toContain('Если вы не регистрировались')
   })
 
   test('keeps the name, the shop and the link in the text version', async () => {

@@ -9,6 +9,7 @@ import { JobsService } from '@/common/jobs'
 import { EmailJobData } from './email.input'
 import { saveEmailToFile } from './email.utils'
 import {
+  EMAIL_CONFIRMATION_PATH,
   EMAIL_JOB,
   EMAIL_RETRY,
   PASSWORD_RESET_PATH,
@@ -54,12 +55,13 @@ export class EmailService {
   }
 
   async sendWelcome(
-    { to, name }: WelcomeRecipient,
+    { to, name, token }: WelcomeRecipient,
     transaction?: Transaction,
   ): Promise<void> {
     const content = createElement(WelcomeTemplate, {
       name,
       shopUrl: this.shopUrl,
+      confirmationUrl: `${this.shopUrl}${EMAIL_CONFIRMATION_PATH}?token=${token}`,
     })
 
     await this.send({ to, subject: WELCOME_SUBJECT, content }, transaction)

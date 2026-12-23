@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { INestApplication } from '@nestjs/common'
+import { Logger, type INestApplication } from '@nestjs/common'
 import {
   afterEach,
   beforeAll,
@@ -10,6 +10,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { JobsService } from '@/common/jobs'
 import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp, postQuery, sendQuery } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
@@ -17,7 +18,7 @@ import {
   resetDatabase,
   startWhileUsersAreReadOnly,
 } from '@/tests/utils/database.utils'
-import { createJobsApp } from '@/tests/utils/jobs.utils'
+import { createJobsApp, waitForJob } from '@/tests/utils/jobs.utils'
 
 const JOB_TIMEOUT_MS = 30000
 
@@ -28,6 +29,8 @@ const EMAIL = 'buyer@example.com'
 const PASSWORD = 'old-secret'
 
 const TOKEN = 'a-token-of-the-letter'
+
+const LIFETIME_SECONDS = 3 * 24 * 60 * 60
 
 const CONFIRM = `mutation ($input: ConfirmEmailInput!) {
   confirmEmail(input: $input)
@@ -51,6 +54,26 @@ const BAD_TOKEN = {
       },
     },
   ],
+}
+
+interface Letter {
+  to: string
+  text: string
+}
+
+interface StoredToken {
+  tokenHash: string
+  secondsLeft: number
+}
+
+function readToken(letter: Letter | undefined): string {
+  const [, token] =
+    /localhost:3100\/confirm-email\?token=([\w-]+)/.exec(letter?.text ?? '') ??
+    []
+
+  if (!token) throw new Error('The letter has no link')
+
+  return token
 }
 
 function toHash(token: string): string {
@@ -82,6 +105,7 @@ describe('email confirmation', () => {
   afterEach(async () => {
     jest.restoreAllMocks()
 
+    await database.db.$client.query('delete from pgboss.job')
     await app.close()
   })
 
@@ -118,6 +142,27 @@ describe('email confirmation', () => {
     )
 
     return rows[0]?.date
+  }
+
+  async function findTokens(): Promise<StoredToken[]> {
+    const { rows } = await database.db.$client.query<StoredToken>(
+      `select token_hash as "tokenHash",
+        extract(epoch from expires_at - now())::float as "secondsLeft"
+      from one_time_tokens`,
+    )
+
+    return rows
+  }
+
+  async function findLetters(): Promise<Letter[]> {
+    await waitForJob(database, 'send-email-confirmation', 'completed')
+
+    const { rows } = await database.db.$client.query<Letter>(
+      `select data->>'to' as "to", data->>'text' as text
+      from pgboss.job where name = 'send-email'`,
+    )
+
+    return rows
   }
 
   test('shows a new user an unconfirmed email', async () => {
@@ -231,6 +276,49 @@ describe('email confirmation', () => {
         changePassword: true,
       },
     })
+  })
+
+  test('sends a new user a link for 3 days and keeps only its hash', async () => {
+    await register()
+
+    const [letter, ...otherLetters] = await findLetters()
+
+    const [stored, ...otherTokens] = await findTokens()
+
+    expect(letter?.to).toBe(EMAIL)
+    expect(otherLetters).toEqual([])
+    expect(otherTokens).toEqual([])
+    expect(stored?.tokenHash).toBe(toHash(readToken(letter)))
+    expect(stored?.secondsLeft).toBeGreaterThan(LIFETIME_SECONDS - 60)
+    expect(stored?.secondsLeft).toBeLessThanOrEqual(LIFETIME_SECONDS)
+  })
+
+  test('confirms the email by the link of the letter', async () => {
+    const cookie = await register()
+    const [letter] = await findLetters()
+
+    const body = await confirm(readToken(letter))
+
+    expect(body).toEqual(CONFIRMED)
+    expect(await askAs(app, cookie, ME)).toEqual({
+      data: { me: { email: EMAIL, emailConfirmedAt: expect.any(String) } },
+    })
+  })
+
+  test('registers a user whose letter cannot be queued, and logs it', async () => {
+    const error = new Error('the queue is down')
+    jest.spyOn(app.get(JobsService), 'add').mockRejectedValue(error)
+    const log = jest.spyOn(Logger.prototype, 'error')
+
+    const cookie = await register()
+
+    expect(await askAs(app, cookie, ME)).toEqual({
+      data: { me: { email: EMAIL, emailConfirmedAt: null } },
+    })
+    expect(log).toHaveBeenCalledWith(
+      'The confirmation letter was not queued',
+      error,
+    )
   })
 
   test('allows 5 confirmations in 5 minutes', async () => {

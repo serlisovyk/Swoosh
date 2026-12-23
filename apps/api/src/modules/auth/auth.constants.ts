@@ -38,4 +38,8 @@ export const PASSWORD_RESET_LIFETIME_SECONDS = 60 * 60
 
 export const PASSWORD_RESET_LIMIT = { limit: 5, ttl: minutes(5) }
 
+export const EMAIL_CONFIRMATION_JOB = 'send-email-confirmation'
+
+export const EMAIL_CONFIRMATION_LIFETIME_SECONDS = 3 * 24 * 60 * 60
+
 export const EMAIL_CONFIRMATION_LIMIT = { limit: 5, ttl: minutes(5) }

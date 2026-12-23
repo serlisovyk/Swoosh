@@ -178,7 +178,7 @@ describe('password reset', () => {
     const { rows } = await database.db.$client.query<StoredToken>(
       `select token_hash as "tokenHash",
         extract(epoch from expires_at - now())::float as "secondsLeft"
-      from one_time_tokens`,
+      from one_time_tokens where purpose = 'PASSWORD_RESET'`,
     )
 
     return rows
@@ -193,7 +193,8 @@ describe('password reset', () => {
 
     const { rows } = await database.db.$client.query<Letter>(
       `select data->>'to' as "to", data->>'text' as text
-      from pgboss.job where name = 'send-email'`,
+      from pgboss.job
+      where name = 'send-email' and data->>'subject' like 'Сброс пароля%'`,
     )
 
     return rows
@@ -212,7 +213,10 @@ describe('password reset', () => {
   }
 
   test('only queues a job, for a known and an unknown email alike', async () => {
-    await register()
+    await database.db.$client.query(
+      "insert into users (email, password_hash, role) values ($1, 'hash', 'USER')",
+      [EMAIL],
+    )
     const add = jest.spyOn(app.get(JobsService), 'add')
 
     const known = await answer(REQUEST, { email: EMAIL })

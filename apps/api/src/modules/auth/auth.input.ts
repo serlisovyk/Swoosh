@@ -1,5 +1,5 @@
 import { Field, InputType, PickType } from '@nestjs/graphql'
-import { IsEmail, IsNotEmpty, MaxLength } from 'class-validator'
+import { IsEmail, IsNotEmpty, IsUUID, MaxLength } from 'class-validator'
 import { PASSWORD_MAX_LENGTH } from '@swoosh/shared'
 import { NewUserInput } from '@/modules/users'
 import { TOKEN_MAX_LENGTH } from './auth.constants'
@@ -43,4 +43,9 @@ export class ConfirmEmailInput extends PickType(ResetPasswordInput, [
 export class PasswordResetJobData {
   @IsEmail()
   email!: string
+}
+
+export class EmailConfirmationJobData {
+  @IsUUID()
+  userId!: string
 }
