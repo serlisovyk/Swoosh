@@ -29,6 +29,8 @@ export const SIZE_MAX = 60
 
 export const STOCK_CHANGE_MAX = 100_000
 
+export const FAVORITES_MAX = 200
+
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/

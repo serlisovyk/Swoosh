@@ -13,6 +13,7 @@ import { BlogModule } from '@/modules/blog'
 import { CategoriesModule } from '@/modules/categories'
 import { ContactRequestsModule } from '@/modules/contact-requests'
 import { DeliveryModule } from '@/modules/delivery'
+import { FavoritesModule } from '@/modules/favorites'
 import { IndividualOrdersModule } from '@/modules/individual-orders'
 import { ProductsModule } from '@/modules/products'
 import { SystemModule } from '@/modules/system'
@@ -40,6 +41,7 @@ import { UsersModule } from '@/modules/users'
     ContactRequestsModule,
     IndividualOrdersModule,
     BlogModule,
+    FavoritesModule,
   ],
 })
 export class AppModule {}

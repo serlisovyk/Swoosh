@@ -22,5 +22,6 @@ import { ProductsRepository } from './products.repository'
     CatalogService,
     CatalogRepository,
   ],
+  exports: [CatalogService],
 })
 export class ProductsModule {}

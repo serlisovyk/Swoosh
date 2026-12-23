@@ -25,6 +25,12 @@ export class CatalogService {
     return { items: await this.loadCards(items), total }
   }
 
+  async findIdsOnSale(ids: string[]): Promise<string[]> {
+    const rows = await this.catalogRepository.findOnSaleByIds(ids)
+
+    return rows.map(({ id }) => id)
+  }
+
   async findFilters(): Promise<ProductFilters> {
     const [allCategories, categoryIds, sizes, colors, materials, priceRange] =
       await Promise.all([

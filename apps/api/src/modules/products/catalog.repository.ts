@@ -81,6 +81,13 @@ export class CatalogRepository {
     return rows.map(({ productId }) => productId)
   }
 
+  findOnSaleByIds(ids: string[]): Promise<ProductRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(products)
+      .where(and(inArray(products.id, ids), eq(products.isWithdrawn, false)))
+  }
+
   async findCategoryIds(): Promise<string[]> {
     const rows = await this.databaseService.db
       .selectDistinct({ categoryId: products.categoryId })
