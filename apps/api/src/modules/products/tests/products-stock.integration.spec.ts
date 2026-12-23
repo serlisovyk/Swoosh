@@ -11,8 +11,8 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@/tests/utils/account.utils'
 import { createTestApp } from '@/tests/utils/app.utils'
-import { resetDatabase } from '@/tests/utils/database.utils'
-import { UNKNOWN_ID } from '@/tests/utils/products.constants'
+import { resetDatabase, waitForLockWaits } from '@/tests/utils/database.utils'
+import { UNKNOWN_ID, UPDATE_PRODUCT } from '@/tests/utils/products.constants'
 import {
   createProduct,
   findId,
@@ -21,10 +21,18 @@ import {
   removeProducts,
   setRole,
 } from '@/tests/utils/products.utils'
+import { acceptEveryCall } from '@/tests/utils/throttler.utils'
 
-const CHANGE_STOCK = `mutation ($id: ID!, $input: StockInput!) {
-  changeStock(id: $id, input: $input) { id size stock }
+const CHANGE_STOCK = `mutation ($input: StockInput!) {
+  changeStock(input: $input) { id size stock }
 }`
+
+const WHITE_SIZES = Array.from({ length: 30 }, (_, index) => 15 + index)
+
+const COLORS = [
+  { name: 'White', hex: '#ffffff', sizes: WHITE_SIZES },
+  { name: 'Black', hex: '#000000', sizes: [45] },
+]
 
 function refusal(extensions: object): object {
   return { data: null, errors: [{ extensions }] }
@@ -34,7 +42,9 @@ describe('change of a stock', () => {
   let app: INestApplication
   let database: DatabaseService
   let cookie: string
+  let productId: string
   let id: string
+  let whiteIds: string[]
 
   beforeAll(async () => {
     app = await createTestApp()
@@ -45,6 +55,8 @@ describe('change of a stock', () => {
     cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
+
+    acceptEveryCall()
   })
 
   beforeEach(async () => {
@@ -53,22 +65,55 @@ describe('change of a stock', () => {
 
     const categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
 
-    await createProduct(app, cookie, categoryId)
+    productId = await createProduct(app, cookie, categoryId, {
+      colors: COLORS,
+    })
 
-    id = await findId(app, 'select id from product_sizes where size = $1', 42)
+    id = await findId(app, 'select id from product_sizes where size = $1', 45)
+    whiteIds = await findWhiteIds()
   })
 
   afterAll(async () => {
     await app.close()
   })
 
+  async function findWhiteIds(): Promise<string[]> {
+    const { rows } = await database.db.$client.query<{ id: string }>(
+      'select id from product_sizes where size < 45 order by size',
+    )
+
+    return rows.map((row) => row.id)
+  }
+
+  function changeAll(changes: object[], as = cookie): Promise<unknown> {
+    return askAs(app, as, CHANGE_STOCK, { input: { changes } })
+  }
+
   function change(amount: unknown, as = cookie): Promise<unknown> {
-    return askAs(app, as, CHANGE_STOCK, { id, input: { change: amount } })
+    return changeAll([{ sizeId: id, change: amount }], as)
+  }
+
+  function changeEach(): Promise<unknown> {
+    return changeAll(whiteIds.map((sizeId) => ({ sizeId, change: 1 })))
+  }
+
+  function removeEach(): Promise<unknown> {
+    const input = { colors: [{ name: 'Red', hex: '#ff0000', sizes: [42] }] }
+
+    return askAs(app, cookie, UPDATE_PRODUCT, { id: productId, input })
+  }
+
+  async function findStocks(): Promise<number[]> {
+    const { rows } = await database.db.$client.query<{ stock: number }>(
+      'select stock from product_sizes order by size',
+    )
+
+    return rows.map((row) => row.stock)
   }
 
   async function findStock(): Promise<number | undefined> {
     const { rows } = await database.db.$client.query<{ stock: number }>(
-      'select stock from product_sizes where size = 42',
+      'select stock from product_sizes where size = 45',
     )
 
     return rows[0]?.stock
@@ -76,10 +121,10 @@ describe('change of a stock', () => {
 
   test('adds to the stock and takes off it', async () => {
     expect(await change(5)).toEqual({
-      data: { changeStock: { id, size: 42, stock: 5 } },
+      data: { changeStock: [{ id, size: 45, stock: 5 }] },
     })
     expect(await change(-5)).toEqual({
-      data: { changeStock: { id, size: 42, stock: 0 } },
+      data: { changeStock: [{ id, size: 45, stock: 0 }] },
     })
   })
 
@@ -93,7 +138,10 @@ describe('change of a stock', () => {
     ])
 
     expect(await change(amount)).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { change: 'INVALID' } }),
+      refusal({
+        code: 'VALIDATION_FAILED',
+        fields: { 'changes.0.change': 'INVALID' },
+      }),
     )
     expect(await findStock()).toBe(stock)
   })
@@ -109,14 +157,135 @@ describe('change of a stock', () => {
 
     const answers = await Promise.all([change(-1), change(-1)])
 
-    expect(JSON.stringify(answers)).toContain('"fields":{"change":"INVALID"}')
+    expect(JSON.stringify(answers)).toContain(
+      '"fields":{"changes.0.change":"INVALID"}',
+    )
     expect(await findStock()).toBe(0)
   })
 
-  test('says that there is no size to be changed', async () => {
-    id = UNKNOWN_ID
+  test('stores a delivery of thirty sizes and answers in its order', async () => {
+    const changes = whiteIds
+      .map((sizeId, index) => ({ sizeId, change: index + 1 }))
+      .toReversed()
 
-    expect(await change(1)).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+    const sizes = changes.map(({ sizeId, change: stock }) => ({
+      id: sizeId,
+      size: 14 + stock,
+      stock,
+    }))
+
+    expect(await changeAll(changes)).toEqual({ data: { changeStock: sizes } })
+    expect(await findStocks()).toEqual([
+      ...WHITE_SIZES.map((size) => size - 14),
+      0,
+    ])
+  })
+
+  test('stores nothing and names every wrong line', async () => {
+    await change(5)
+
+    const changes = [
+      { sizeId: id, change: -5 },
+      { sizeId: UNKNOWN_ID, change: 1 },
+      { sizeId: whiteIds[0], change: 7 },
+      { sizeId: whiteIds[1], change: -1 },
+    ]
+
+    expect(await changeAll(changes)).toMatchObject(
+      refusal({
+        code: 'VALIDATION_FAILED',
+        fields: {
+          'changes.1.sizeId': 'INVALID',
+          'changes.3.change': 'INVALID',
+        },
+      }),
+    )
+    expect(await findStocks()).toEqual([...WHITE_SIZES.map(() => 0), 5])
+  })
+
+  test('refuses a list that is empty, too long or repeats a size', async () => {
+    const line = { sizeId: id, change: 1 }
+    const tooLong = Array.from({ length: 501 }, () => line)
+
+    const answers = [
+      await changeAll([]),
+      await changeAll(tooLong),
+      await changeAll([line, line]),
+    ]
+
+    expect(answers).toMatchObject([
+      refusal({ fields: { changes: 'TOO_SHORT' } }),
+      refusal({ fields: { changes: 'TOO_LONG' } }),
+      refusal({ fields: { changes: 'INVALID' } }),
+    ])
+    expect(await findStock()).toBe(0)
+  })
+
+  test('counts lists of opposite orders that come at once', async () => {
+    const changes = whiteIds.map((sizeId) => ({ sizeId, change: 1 }))
+    const opposite = changes.toReversed()
+
+    const lists = Array.from({ length: 10 }, (_, index) =>
+      index % 2 === 0 ? changes : opposite,
+    )
+
+    await Promise.all(lists.map((list) => changeAll(list)))
+
+    expect(await findStocks()).toEqual([...WHITE_SIZES.map(() => 10), 0])
+  })
+
+  test.each([
+    ['a list', changeEach],
+    ['an edit that removes sizes', removeEach],
+  ])('locks the sizes in the order of their ids: %s', async (_, write) => {
+    const firstId = await findId(
+      app,
+      'select id from product_sizes where size < $1 order by id limit 1',
+      45,
+    )
+
+    await database.db.$client.query('delete from product_sizes where id = $1', [
+      id,
+    ])
+
+    const holder = await database.db.$client.connect()
+
+    await holder.query('begin')
+    await holder.query('select from product_sizes where id = $1 for update', [
+      firstId,
+    ])
+
+    const answer = write()
+
+    try {
+      await waitForLockWaits(database.db, 1)
+
+      await holder.query(
+        'select from product_sizes where id <> $1 for update nowait',
+        [firstId],
+      )
+    } finally {
+      await holder.query('rollback')
+
+      holder.release()
+    }
+
+    expect(await answer).not.toHaveProperty('errors')
+  })
+
+  test('does not wait for a cart that takes the size', async () => {
+    const holder = await database.db.$client.connect()
+
+    await holder.query('begin')
+    await holder.query('select from product_sizes for key share')
+
+    try {
+      expect(await change(5)).not.toHaveProperty('errors')
+    } finally {
+      await holder.query('rollback')
+
+      holder.release()
+    }
   })
 
   test.each([

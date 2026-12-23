@@ -39,6 +39,7 @@ import {
   SLUG_MAX_LENGTH,
   SLUG_PATTERN,
   STOCK_CHANGE_MAX,
+  STOCK_LIST_MAX,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
@@ -164,12 +165,27 @@ export class UpdateProductInput extends PartialType(ProductChangesInput, {
 }) {}
 
 @InputType()
-export class StockInput {
+export class StockChangeInput {
+  @Field(() => ID)
+  @IsUUID()
+  sizeId!: string
+
   @Field(() => Int)
   @IsInt()
   @Min(-STOCK_CHANGE_MAX)
   @Max(STOCK_CHANGE_MAX)
   change!: number
+}
+
+@InputType()
+export class StockInput {
+  @Field(() => [StockChangeInput])
+  @ArrayMinSize(1)
+  @ArrayMaxSize(STOCK_LIST_MAX)
+  @ArrayUnique(({ sizeId }: StockChangeInput) => sizeId)
+  @ValidateNested({ each: true })
+  @Type(() => StockChangeInput)
+  changes!: StockChangeInput[]
 }
 
 @InputType()

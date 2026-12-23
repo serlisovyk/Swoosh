@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toDiscountPercent } from '../products.utils'
+import { toChangedSizes, toDiscountPercent } from '../products.utils'
 
 describe('toDiscountPercent', () => {
   test.each([
@@ -13,5 +13,41 @@ describe('toDiscountPercent', () => {
     [1000, null, 0],
   ])('of %d with the old price %s is %d', (price, oldPrice, percent) => {
     expect(toDiscountPercent(price, oldPrice)).toBe(percent)
+  })
+})
+
+describe('toChangedSizes', () => {
+  const rows = [
+    { id: 'a', colorId: 'white', size: 42, stock: 1 },
+    { id: 'b', colorId: 'white', size: 43, stock: 5 },
+  ]
+
+  test('counts the new stocks in the order of the changes', () => {
+    const changes = [
+      { sizeId: 'b', change: -5 },
+      { sizeId: 'a', change: 2 },
+    ]
+
+    expect(toChangedSizes(rows, changes)).toEqual([
+      { id: 'b', colorId: 'white', size: 43, stock: 0 },
+      { id: 'a', colorId: 'white', size: 42, stock: 3 },
+    ])
+  })
+
+  test('names every wrong line', () => {
+    const changes = [
+      { sizeId: 'b', change: -6 },
+      { sizeId: 'a', change: 2 },
+      { sizeId: 'c', change: 1 },
+    ]
+
+    const fields = {
+      'changes.0.change': 'INVALID',
+      'changes.2.sizeId': 'INVALID',
+    }
+
+    expect(() => toChangedSizes(rows, changes)).toThrow(
+      expect.objectContaining({ fields }),
+    )
   })
 })

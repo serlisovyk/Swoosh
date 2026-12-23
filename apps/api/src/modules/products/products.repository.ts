@@ -9,8 +9,8 @@ import type {
   ColorToSave,
   NewProductRow,
   ProductRow,
-  ProductSize,
   ProductSizeRows,
+  SizeRow,
 } from './products.types'
 
 @Injectable()
@@ -105,6 +105,8 @@ export class ProductsRepository {
     ids: string[],
     transaction: Transaction,
   ): Promise<number[]> {
+    await this.lockSizes(ids, transaction)
+
     const removed = await transaction
       .delete(productSizes)
       .where(inArray(productSizes.id, ids))
@@ -152,20 +154,22 @@ export class ProductsRepository {
       .onConflictDoNothing()
   }
 
-  async changeStock(
-    id: string,
-    change: number,
-  ): Promise<ProductSize | undefined> {
-    const [size] = await this.databaseService.db
-      .update(productSizes)
-      .set({ stock: sql`${productSizes.stock} + ${change}` })
-      .where(eq(productSizes.id, id))
-      .returning({
-        id: productSizes.id,
-        size: productSizes.size,
-        stock: productSizes.stock,
-      })
+  lockSizes(ids: string[], transaction: Transaction): Promise<SizeRow[]> {
+    return transaction
+      .select()
+      .from(productSizes)
+      .where(inArray(productSizes.id, ids))
+      .orderBy(asc(productSizes.id))
+      .for('no key update')
+  }
 
-    return size
+  async saveStocks(rows: SizeRow[], transaction: Transaction): Promise<void> {
+    await transaction
+      .insert(productSizes)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: productSizes.id,
+        set: { stock: sql`excluded.stock` },
+      })
   }
 }

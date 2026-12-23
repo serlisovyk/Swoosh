@@ -56,12 +56,9 @@ export class ProductsResolver {
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => ProductSize)
-  changeStock(
-    @IdArg() id: string,
-    @Args('input') input: StockInput,
-  ): Promise<ProductSize> {
-    return this.productsService.changeStock(id, input)
+  @Mutation(() => [ProductSize])
+  changeStock(@Args('input') input: StockInput): Promise<ProductSize[]> {
+    return this.productsService.changeStock(input)
   }
 
   @ResolveField(() => Int)

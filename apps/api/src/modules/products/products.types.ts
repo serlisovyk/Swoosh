@@ -138,9 +138,11 @@ export class Product {
 @ObjectType()
 export class ProductsPage extends createPageType(Product) {}
 
+export type SizeRow = typeof productSizes.$inferSelect
+
 export interface ColorSizeRow {
   color: typeof productColors.$inferSelect
-  size: typeof productSizes.$inferSelect
+  size: SizeRow
 }
 
 export interface ProductSizeRows extends ColorSizeRow {

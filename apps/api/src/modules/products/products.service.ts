@@ -16,13 +16,13 @@ import type {
 } from './products.input'
 import {
   findLeftOutSizeIds,
+  toChangedSizes,
   toProducts,
   toSizesWithProducts,
 } from './products.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PRODUCT_NOT_FOUND_MESSAGE,
-  SIZE_NOT_FOUND_MESSAGE,
 } from './products.constants'
 import type {
   Product,
@@ -103,14 +103,18 @@ export class ProductsService {
     return this.loadFirstProduct(await this.productsRepository.findById(id))
   }
 
-  async changeStock(id: string, { change }: StockInput): Promise<ProductSize> {
-    const size = await this.productsRepository
-      .changeStock(id, change)
-      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+  changeStock({ changes }: StockInput): Promise<ProductSize[]> {
+    const sizeIds = changes.map(({ sizeId }) => sizeId)
 
-    if (!size) throw new NotFoundException(SIZE_NOT_FOUND_MESSAGE)
+    return this.databaseService.db.transaction(async (transaction) => {
+      const rows = await this.productsRepository.lockSizes(sizeIds, transaction)
 
-    return size
+      const changedRows = toChangedSizes(rows, changes)
+
+      await this.productsRepository.saveStocks(changedRows, transaction)
+
+      return changedRows
+    })
   }
 
   private async saveColors(

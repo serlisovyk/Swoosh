@@ -1,4 +1,7 @@
+import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+import { ValidationException } from '@/common/validation'
 import type { Category } from '@/modules/categories'
+import type { StockChangeInput } from './products.input'
 import {
   CATEGORY_MISSING_MESSAGE,
   MAX_DISCOUNT_PERCENT,
@@ -14,6 +17,7 @@ import type {
   Product,
   ProductRow,
   ProductSizeRows,
+  SizeRow,
   SizeWithProduct,
 } from './products.types'
 
@@ -122,4 +126,33 @@ export function findLeftOutSizeIds(
 
 export function toPhotoKey(photoId: string, targetWidth: number): string {
   return `${PHOTO_KEY_PREFIX}/${photoId}-${targetWidth}.webp`
+}
+
+export function toChangedSizes(
+  rows: SizeRow[],
+  changes: StockChangeInput[],
+): SizeRow[] {
+  const rowById = new Map(rows.map((row) => [row.id, row]))
+
+  const errors: FieldErrors = {}
+  const changedRows: SizeRow[] = []
+
+  for (const [index, { sizeId, change }] of changes.entries()) {
+    const row = rowById.get(sizeId)
+
+    if (!row) {
+      errors[`changes.${index}.sizeId`] = FIELD_ERROR_CODE.INVALID
+      continue
+    }
+
+    const stock = row.stock + change
+
+    if (stock < 0) errors[`changes.${index}.change`] = FIELD_ERROR_CODE.INVALID
+
+    changedRows.push({ ...row, stock })
+  }
+
+  if (Object.keys(errors).length > 0) throw new ValidationException(errors)
+
+  return changedRows
 }

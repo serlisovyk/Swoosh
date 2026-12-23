@@ -19,7 +19,6 @@ export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   [PRODUCT_OLD_PRICE_CHECK, { oldPrice: FIELD_ERROR_CODE.INVALID }],
   [PRODUCT_CATEGORY_KEY, { categoryId: FIELD_ERROR_CODE.INVALID }],
   [COLOR_NAME_INDEX, { colors: FIELD_ERROR_CODE.TAKEN }],
-  [STOCK_CHECK, { change: FIELD_ERROR_CODE.INVALID }],
 ])
 
 export const PRODUCT_NOT_FOUND_MESSAGE = 'Product not found'

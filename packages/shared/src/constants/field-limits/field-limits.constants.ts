@@ -28,6 +28,7 @@ export const SIZE_MIN = 15
 export const SIZE_MAX = 60
 
 export const STOCK_CHANGE_MAX = 100_000
+export const STOCK_LIST_MAX = 500
 
 export const FAVORITES_MAX = 200
 
