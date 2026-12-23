@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
-import { eq } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { and, eq } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { USER_COLUMNS, users } from './users.tables'
 import { USER_ROLE } from './users.constants'
 import type { NewUserRow, User, UserWithPasswordHash } from './users.types'
@@ -35,6 +35,40 @@ export class UsersRepository {
       .where(eq(users.email, email))
 
     return user
+  }
+
+  async lockPasswordHash(
+    id: string,
+    passwordHash: string,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const locked = await transaction
+      .select({ id: users.id })
+      .from(users)
+      .where(and(eq(users.id, id), eq(users.passwordHash, passwordHash)))
+      .for('no key update')
+
+    return locked.length > 0
+  }
+
+  async findIdByEmail(email: string): Promise<string | undefined> {
+    const [user] = await this.databaseService.db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, email))
+
+    return user?.id
+  }
+
+  async updatePasswordHash(
+    id: string,
+    passwordHash: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
+      .update(users)
+      .set({ passwordHash })
+      .where(eq(users.id, id))
   }
 
   async hasAdmin(): Promise<boolean> {

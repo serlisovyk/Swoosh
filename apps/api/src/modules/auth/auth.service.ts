@@ -1,4 +1,5 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import {
   UsersService,
@@ -22,6 +23,7 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly authRepository: AuthRepository,
+    private readonly databaseService: DatabaseService,
     jobsService: JobsService,
   ) {
     jobsService.register({
@@ -38,11 +40,23 @@ export class AuthService {
   }
 
   async login({ email, password }: LoginInput): Promise<SignIn> {
-    const user = await this.usersService.findByPassword(email, password)
+    const found = await this.usersService.findByPassword(email, password)
 
-    if (!user) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+    if (!found) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
 
-    return this.openSession(user)
+    const { passwordHash, ...user } = found
+
+    return this.databaseService.db.transaction(async (transaction) => {
+      const isCurrent = await this.usersService.lockPasswordHash(
+        user.id,
+        passwordHash,
+        transaction,
+      )
+
+      if (!isCurrent) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+
+      return this.openSession(user, transaction)
+    })
   }
 
   async logout(token: string | undefined): Promise<void> {
@@ -62,15 +76,17 @@ export class AuthService {
     return this.usersService.findById(userId)
   }
 
-  private async openSession(user: User): Promise<SignIn> {
+  private async openSession(
+    user: User,
+    transaction?: Transaction,
+  ): Promise<SignIn> {
     const token = createToken()
     const expiresAt = new Date(Date.now() + SESSION_LIFETIME_SECONDS * 1000)
 
-    await this.authRepository.insertSession({
-      tokenHash: hashToken(token),
-      userId: user.id,
-      expiresAt,
-    })
+    await this.authRepository.insertSession(
+      { tokenHash: hashToken(token), userId: user.id, expiresAt },
+      transaction,
+    )
 
     return { user, token }
   }

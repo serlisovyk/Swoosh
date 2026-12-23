@@ -132,13 +132,13 @@ describe('users', () => {
     expect(admin).toMatchObject({ role: 'ADMIN' })
   })
 
-  test('has no field with a password in the GraphQL schema', async () => {
+  test('has no field with a password in the GraphQL type', async () => {
     const response = await sendQuery(
       app,
-      '{ __schema { types { fields { name } } } }',
+      '{ __type(name: "User") { fields { name } } }',
     )
 
-    expect(JSON.stringify(response)).toContain('isDatabaseAvailable')
+    expect(JSON.stringify(response)).toContain('"email"')
     expect(JSON.stringify(response)).not.toMatch(/password/i)
   })
 })

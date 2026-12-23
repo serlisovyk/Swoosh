@@ -1,0 +1,206 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dcc0971a-411d-4b1e-8091-be76136553e6",
+  "prevIds": [
+    "9aa4e290-af44-472e-8a39-0084c20e1a7d"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "token_purpose"
+      ],
+      "writes": [
+        "s|enum|public.token_purpose",
+        "n|enum|public.token_purpose",
+        "e|enum|public.token_purpose",
+        "n|type|public.token_purpose"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "one_time_tokens"
+      ],
+      "writes": [
+        "s|tbl|public.one_time_tokens",
+        "n|tbl|public.one_time_tokens",
+        "e|tbl|public.one_time_tokens",
+        "n|rel|public.one_time_tokens",
+        "n|type|public.one_time_tokens",
+        "n|rel|public.one_time_tokens_pkey",
+        "n|rel|public.one_time_tokens_token_hash_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.token_purpose"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "one_time_tokens"
+      ],
+      "writes": [
+        "s|fk|public.one_time_tokens.one_time_tokens_user_id_users_id_fkey",
+        "n|fk|public.one_time_tokens.one_time_tokens_user_id_users_id_fkey",
+        "e|fk|public.one_time_tokens.one_time_tokens_user_id_users_id_fkey",
+        "n|con|public.one_time_tokens.one_time_tokens_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.one_time_tokens",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.one_time_tokens.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "one_time_tokens",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "token_purpose",
+        "values": [
+          "PASSWORD_RESET"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "purpose",
+        "type": "token_purpose",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "token_hash",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "one_time_tokens_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "one_time_tokens_pkey",
+        "columns": [
+          "user_id",
+          "purpose"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "one_time_tokens_token_hash_key",
+        "nameExplicit": false,
+        "columns": [
+          "token_hash"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

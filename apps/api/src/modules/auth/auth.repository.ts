@@ -1,21 +1,72 @@
 import { Injectable } from '@nestjs/common'
 import { and, eq, gt, lte } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
-import { sessions } from './auth.tables'
-import type { NewSessionRow } from './auth.types'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { oneTimeTokens, sessions } from './auth.tables'
+import type {
+  NewOneTimeTokenRow,
+  NewSessionRow,
+  TokenPurpose,
+} from './auth.types'
 
 @Injectable()
 export class AuthRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async insertSession(row: NewSessionRow): Promise<void> {
-    await this.databaseService.db.insert(sessions).values(row)
+  async insertSession(
+    row: NewSessionRow,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const executor = transaction ?? this.databaseService.db
+
+    await executor.insert(sessions).values(row)
   }
 
   async deleteSession(tokenHash: string): Promise<void> {
     await this.databaseService.db
       .delete(sessions)
       .where(eq(sessions.tokenHash, tokenHash))
+  }
+
+  async deleteUserSessions(
+    userId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction.delete(sessions).where(eq(sessions.userId, userId))
+  }
+
+  async saveOneTimeToken(
+    row: NewOneTimeTokenRow,
+    transaction: Transaction,
+  ): Promise<void> {
+    const { tokenHash, expiresAt } = row
+
+    await transaction
+      .insert(oneTimeTokens)
+      .values(row)
+      .onConflictDoUpdate({
+        target: [oneTimeTokens.userId, oneTimeTokens.purpose],
+        set: { tokenHash, expiresAt },
+      })
+  }
+
+  async takeOneTimeToken(
+    tokenHash: string,
+    purpose: TokenPurpose,
+    now: Date,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    const [token] = await transaction
+      .delete(oneTimeTokens)
+      .where(
+        and(
+          eq(oneTimeTokens.tokenHash, tokenHash),
+          eq(oneTimeTokens.purpose, purpose),
+          gt(oneTimeTokens.expiresAt, now),
+        ),
+      )
+      .returning({ userId: oneTimeTokens.userId })
+
+    return token?.userId
   }
 
   async deleteExpiredSessions(now: Date): Promise<void> {

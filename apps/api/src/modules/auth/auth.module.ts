@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core'
 import { UsersModule } from '@/modules/users'
 import { AuthResolver } from './auth.resolver'
 import { AuthService } from './auth.service'
+import { PasswordResetService } from './password-reset.service'
 import { AuthRepository } from './auth.repository'
 import { AuthGuard } from './auth.guard'
 
@@ -11,6 +12,7 @@ import { AuthGuard } from './auth.guard'
   providers: [
     AuthResolver,
     AuthService,
+    PasswordResetService,
     AuthRepository,
     { provide: APP_GUARD, useClass: AuthGuard },
   ],

@@ -7,13 +7,22 @@ import { getEnv, type AppEnv } from '@/common/config'
 import { NewUserInput, User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
-import { LoginInput } from './auth.input'
+import { PasswordResetService } from './password-reset.service'
+import {
+  LoginInput,
+  RequestPasswordResetInput,
+  ResetPasswordInput,
+} from './auth.input'
 import {
   clearSessionCookie,
   readSessionToken,
   setSessionCookie,
 } from './auth.utils'
-import { LOGIN_LIMIT, REGISTER_LIMIT } from './auth.constants'
+import {
+  LOGIN_LIMIT,
+  PASSWORD_RESET_LIMIT,
+  REGISTER_LIMIT,
+} from './auth.constants'
 
 @Resolver()
 export class AuthResolver {
@@ -21,6 +30,7 @@ export class AuthResolver {
 
   constructor(
     private readonly authService: AuthService,
+    private readonly passwordResetService: PasswordResetService,
     configService: ConfigService<AppEnv, true>,
   ) {
     this.isCookieSecure = getEnv(configService, 'app.isProduction')
@@ -62,6 +72,30 @@ export class AuthResolver {
     await this.authService.logout(readSessionToken(req.headers.cookie))
 
     clearSessionCookie(req.res, this.isCookieSecure)
+
+    return true
+  }
+
+  @Public()
+  @Captcha()
+  @Throttle({ default: PASSWORD_RESET_LIMIT })
+  @Mutation(() => Boolean)
+  async requestPasswordReset(
+    @Args('input') { email }: RequestPasswordResetInput,
+  ): Promise<boolean> {
+    await this.passwordResetService.requestLink(email)
+
+    return true
+  }
+
+  @Public()
+  @Captcha()
+  @Throttle({ default: PASSWORD_RESET_LIMIT })
+  @Mutation(() => Boolean)
+  async resetPassword(
+    @Args('input') input: ResetPasswordInput,
+  ): Promise<boolean> {
+    await this.passwordResetService.resetPassword(input)
 
     return true
   }
