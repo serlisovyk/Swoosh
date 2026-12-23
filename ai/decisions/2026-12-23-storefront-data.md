@@ -32,5 +32,5 @@ Rejected:
 - Next does not learn that a product was changed in the admin panel. The cache lives for a short
   time; if that is not enough, the API calls an address of Next that clears it.
 - A cached page may show old stock. The API checks the stock when an order is placed.
-- Pages read by Next still come from one address, with 60 calls of an operation a minute. MY-832
+- Pages read by Next still come from one address, with 60 calls of an operation a minute. MY-886
   decides how the limit treats the server of the storefront.
