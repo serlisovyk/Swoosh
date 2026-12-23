@@ -7,7 +7,7 @@ import { getEnv, type AppEnv } from '@/common/config'
 import type { Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { EmailJobData } from './email.input'
-import { writeToOutbox } from './email.utils'
+import { saveEmailToFile } from './email.utils'
 import { EMAIL_JOB, EMAIL_RETRY, WELCOME_SUBJECT } from './email.constants'
 import type { Email, ResendSender, WelcomeRecipient } from './email.types'
 import { WelcomeTemplate } from './templates/welcome'
@@ -71,7 +71,7 @@ export class EmailService {
 
   private async deliver(data: EmailJobData, jobId: string): Promise<void> {
     if (!this.sender) {
-      const path = await writeToOutbox(data, jobId)
+      const path = await saveEmailToFile(data, jobId)
 
       this.logger.log(`Email written to ${path}`)
 

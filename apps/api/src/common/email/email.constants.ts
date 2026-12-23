@@ -6,4 +6,4 @@ export const EMAIL_JOB = 'send-email'
 
 export const EMAIL_RETRY = { retryLimit: 20, retryDelayMax: 3600 }
 
-export const EMAIL_OUTBOX_DIRECTORY = '.emails'
+export const EMAIL_FILES_DIRECTORY = '.emails'

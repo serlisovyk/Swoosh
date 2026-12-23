@@ -13,7 +13,7 @@ import {
 import type { AppEnv, EmailConfig } from '@/common/config'
 import { JobsService, type JobDefinition } from '@/common/jobs'
 import { EmailService } from '../email.service'
-import { EMAIL_OUTBOX_DIRECTORY } from '../email.constants'
+import { EMAIL_FILES_DIRECTORY } from '../email.constants'
 
 const UNUSED_DATABASE_URL = 'postgresql://swoosh:swoosh@127.0.0.1:1/swoosh'
 
@@ -85,7 +85,7 @@ describe('EmailService', () => {
     const path = String(message).replace('Email written to ', '')
     const textPath = path.replace(/\.html$/, '.txt')
 
-    expect(path).toContain(join(EMAIL_OUTBOX_DIRECTORY, ''))
+    expect(path).toContain(join(EMAIL_FILES_DIRECTORY, ''))
     expect(await readFile(path, 'utf8')).toContain('Здравствуйте, Олена!')
     expect(await readFile(textPath, 'utf8')).toContain('SWOOSH STORE')
     expect(String(message)).not.toContain('olena')
