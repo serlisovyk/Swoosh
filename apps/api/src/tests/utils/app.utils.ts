@@ -9,16 +9,25 @@ export async function createTestApp(): Promise<INestApplication> {
   return app
 }
 
+export async function postQuery(
+  app: INestApplication,
+  query: string,
+  variables?: object,
+  headers: Record<string, string> = {},
+): Promise<Response> {
+  return fetch(`${await app.getUrl()}/graphql`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify({ query, variables }),
+  })
+}
+
 export async function sendQuery(
   app: INestApplication,
   query: string,
   variables?: object,
 ): Promise<unknown> {
-  const response = await fetch(`${await app.getUrl()}/graphql`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ query, variables }),
-  })
+  const response = await postQuery(app, query, variables)
 
   return response.json()
 }

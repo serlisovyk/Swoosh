@@ -1,3 +1,4 @@
+import { Field, InputType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsEmail,
@@ -16,24 +17,29 @@ import {
 } from '@swoosh/shared'
 import { normalizeEmail, trimText } from './users.utils'
 
+@InputType()
 export class NewUserInput {
+  @Field()
   @Transform(({ value }) => normalizeEmail(value))
   @IsNotEmpty()
   @IsEmail()
   @MaxLength(EMAIL_MAX_LENGTH)
   email!: string
 
+  @Field()
   @IsNotEmpty()
   @MinLength(PASSWORD_MIN_LENGTH)
   @MaxLength(PASSWORD_MAX_LENGTH)
   password!: string
 
+  @Field({ nullable: true })
   @Transform(({ value }) => trimText(value))
   @IsOptional()
   @IsNotEmpty()
   @MaxLength(NAME_MAX_LENGTH)
   name?: string
 
+  @Field({ nullable: true })
   @IsOptional()
   @Matches(PHONE_PATTERN)
   phone?: string

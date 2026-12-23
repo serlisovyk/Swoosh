@@ -7,6 +7,7 @@ import { GraphqlModule } from '@/common/graphql'
 import { JobsModule } from '@/common/jobs'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
+import { AuthModule } from '@/modules/auth'
 import { SystemModule } from '@/modules/system'
 import { UsersModule } from '@/modules/users'
 
@@ -22,6 +23,7 @@ import { UsersModule } from '@/modules/users'
     ThrottlerModule,
     SystemModule,
     UsersModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
