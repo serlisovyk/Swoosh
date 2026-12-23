@@ -8,8 +8,20 @@ import type { Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { EmailJobData } from './email.input'
 import { saveEmailToFile } from './email.utils'
-import { EMAIL_JOB, EMAIL_RETRY, WELCOME_SUBJECT } from './email.constants'
-import type { Email, ResendSender, WelcomeRecipient } from './email.types'
+import {
+  EMAIL_JOB,
+  EMAIL_RETRY,
+  PASSWORD_RESET_PATH,
+  PASSWORD_RESET_SUBJECT,
+  WELCOME_SUBJECT,
+} from './email.constants'
+import type {
+  Email,
+  PasswordResetRecipient,
+  ResendSender,
+  WelcomeRecipient,
+} from './email.types'
+import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 
 @Injectable()
@@ -51,6 +63,20 @@ export class EmailService {
     })
 
     await this.send({ to, subject: WELCOME_SUBJECT, content }, transaction)
+  }
+
+  async sendPasswordReset(
+    { to, token }: PasswordResetRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(PasswordResetTemplate, {
+      resetUrl: `${this.shopUrl}${PASSWORD_RESET_PATH}?token=${token}`,
+    })
+
+    await this.send(
+      { to, subject: PASSWORD_RESET_SUBJECT, content },
+      transaction,
+    )
   }
 
   private async send(

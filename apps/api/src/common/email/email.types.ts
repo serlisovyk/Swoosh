@@ -21,3 +21,12 @@ export interface WelcomeTemplateProps {
   name: string | null
   shopUrl: string
 }
+
+export interface PasswordResetRecipient {
+  to: string
+  token: string
+}
+
+export interface PasswordResetTemplateProps {
+  resetUrl: string
+}

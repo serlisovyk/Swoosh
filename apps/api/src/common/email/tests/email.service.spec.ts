@@ -31,7 +31,10 @@ interface QueuedEmail {
   data: object
 }
 
-async function queueEmail(config: EmailConfig): Promise<QueuedEmail> {
+async function queueEmail(
+  config: EmailConfig,
+  send = (emailService: EmailService) => emailService.sendWelcome(RECIPIENT),
+): Promise<QueuedEmail> {
   const configService = new ConfigService<AppEnv, true>({
     app: { webUrl: 'http://localhost:3100' },
     database: { url: UNUSED_DATABASE_URL },
@@ -41,7 +44,7 @@ async function queueEmail(config: EmailConfig): Promise<QueuedEmail> {
   const register = jest.spyOn(jobsService, 'register')
   const add = jest.spyOn(jobsService, 'add').mockResolvedValue()
 
-  await new EmailService(configService, jobsService).sendWelcome(RECIPIENT)
+  await send(new EmailService(configService, jobsService))
 
   const definition = register.mock.lastCall?.[0]
   const data = add.mock.lastCall?.[1]
@@ -71,6 +74,20 @@ describe('EmailService', () => {
       subject: 'Добро пожаловать в Swoosh Store',
       html: expect.stringContaining('href="http://localhost:3100"'),
       text: expect.stringContaining('Здравствуйте, Олена!'),
+    })
+  })
+
+  test('queues the letter with a link to a new password', async () => {
+    const { data } = await queueEmail({}, (emailService) =>
+      emailService.sendPasswordReset({ to: RECIPIENT.to, token: 'a-token' }),
+    )
+
+    expect(data).toMatchObject({
+      to: 'olena@example.com',
+      subject: 'Сброс пароля в Swoosh Store',
+      html: expect.stringContaining(
+        'href="http://localhost:3100/reset-password?token=a-token"',
+      ),
     })
   })
 
