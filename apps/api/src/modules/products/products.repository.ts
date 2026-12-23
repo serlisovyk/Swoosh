@@ -8,6 +8,7 @@ import type {
   ColorToSave,
   NewProductRow,
   ProductRow,
+  ProductSize,
 } from './products.types'
 
 @Injectable()
@@ -120,5 +121,22 @@ export class ProductsRepository {
       .insert(productSizes)
       .values(sizeRows)
       .onConflictDoNothing()
+  }
+
+  async changeStock(
+    id: string,
+    change: number,
+  ): Promise<ProductSize | undefined> {
+    const [size] = await this.databaseService.db
+      .update(productSizes)
+      .set({ stock: sql`${productSizes.stock} + ${change}` })
+      .where(eq(productSizes.id, id))
+      .returning({
+        id: productSizes.id,
+        size: productSizes.size,
+        stock: productSizes.stock,
+      })
+
+    return size
   }
 }

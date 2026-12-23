@@ -14,10 +14,11 @@ import { ProductsService } from './products.service'
 import {
   ProductInput,
   ProductSlugArgs,
+  StockInput,
   UpdateProductInput,
 } from './products.input'
 import { toDiscountPercent } from './products.utils'
-import { Product } from './products.types'
+import { Product, ProductSize } from './products.types'
 
 @Resolver(() => Product)
 export class ProductsResolver {
@@ -42,6 +43,15 @@ export class ProductsResolver {
     @Args('input') input: UpdateProductInput,
   ): Promise<Product> {
     return this.productsService.update(id, input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => ProductSize)
+  changeStock(
+    @IdArg() id: string,
+    @Args('input') input: StockInput,
+  ): Promise<ProductSize> {
+    return this.productsService.changeStock(id, input)
   }
 
   @ResolveField(() => Int)

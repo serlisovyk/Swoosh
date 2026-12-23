@@ -36,6 +36,7 @@ import {
   SIZE_MIN,
   SLUG_MAX_LENGTH,
   SLUG_PATTERN,
+  STOCK_CHANGE_MAX,
 } from '@swoosh/shared'
 import { trimText } from '@/shared/utils'
 
@@ -138,6 +139,15 @@ class ProductChangesInput extends ProductInput {
 export class UpdateProductInput extends PartialType(ProductChangesInput, {
   skipNullProperties: false,
 }) {}
+
+@InputType()
+export class StockInput {
+  @Field(() => Int)
+  @IsInt()
+  @Min(-STOCK_CHANGE_MAX)
+  @Max(STOCK_CHANGE_MAX)
+  change!: number
+}
 
 @ArgsType()
 export class ProductSlugArgs extends PickType(

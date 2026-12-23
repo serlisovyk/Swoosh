@@ -8,14 +8,16 @@ import { ProductsRepository } from './products.repository'
 import type {
   ColorInput,
   ProductInput,
+  StockInput,
   UpdateProductInput,
 } from './products.input'
 import { findLeftOutSizeIds, toProducts } from './products.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PRODUCT_NOT_FOUND_MESSAGE,
+  SIZE_NOT_FOUND_MESSAGE,
 } from './products.constants'
-import type { Product, ProductRow } from './products.types'
+import type { Product, ProductRow, ProductSize } from './products.types'
 
 @Injectable()
 export class ProductsService {
@@ -64,6 +66,16 @@ export class ProductsService {
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
     return this.loadFirstProduct(await this.productsRepository.findById(id))
+  }
+
+  async changeStock(id: string, { change }: StockInput): Promise<ProductSize> {
+    const size = await this.productsRepository
+      .changeStock(id, change)
+      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+
+    if (!size) throw new NotFoundException(SIZE_NOT_FOUND_MESSAGE)
+
+    return size
   }
 
   private async saveColors(
