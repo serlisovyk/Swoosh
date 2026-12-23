@@ -1,5 +1,45 @@
+import { setTimeout } from 'node:timers/promises'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import type { DatabaseService } from '@/common/database'
+import { LOCK_CHECK_INTERVAL_MS, LOCK_CHECK_LIMIT } from './database.constants'
+
+export async function startWhileUsersAreReadOnly(
+  { db }: DatabaseService,
+  ...writes: (() => Promise<unknown>)[]
+): Promise<PromiseSettledResult<unknown>[]> {
+  const holder = await db.$client.connect()
+
+  await holder.query('begin; lock table users in share mode')
+
+  const results = Promise.allSettled(writes.map((write) => write()))
+
+  try {
+    await waitForLockWaits(db, writes.length)
+  } finally {
+    await holder.query('commit')
+
+    holder.release()
+  }
+
+  return results
+}
+
+async function waitForLockWaits(
+  db: DatabaseService['db'],
+  count: number,
+): Promise<void> {
+  for (let check = 0; check < LOCK_CHECK_LIMIT; check += 1) {
+    const { rowCount } = await db.$client.query(
+      "select from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'",
+    )
+
+    if (rowCount === count) return
+
+    await setTimeout(LOCK_CHECK_INTERVAL_MS)
+  }
+
+  throw new Error('The writes do not wait for the lock')
+}
 
 export async function resetDatabase({ db }: DatabaseService): Promise<void> {
   await db.$client.query(`

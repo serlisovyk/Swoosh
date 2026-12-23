@@ -128,6 +128,17 @@ export class UsersRepository {
     return address
   }
 
+  async lockAdminIds(transaction: Transaction): Promise<string[]> {
+    const admins = await transaction
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.role, USER_ROLE.ADMIN))
+      .orderBy(users.id)
+      .for('update')
+
+    return admins.map(({ id }) => id)
+  }
+
   async hasAdmin(): Promise<boolean> {
     const admins = await this.databaseService.db
       .select({ id: users.id })

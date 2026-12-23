@@ -1,17 +1,22 @@
-import { Injectable, NotFoundException } from '@nestjs/common'
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common'
 import { hash, verify } from 'argon2'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import type { Transaction } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
 import type {
   AddressInput,
+  ChangeUserRoleInput,
   NewUserInput,
   ProfileInput,
   UsersInput,
 } from './users.input'
-import { USER_ROLE } from './users.constants'
+import { LAST_ADMIN_MESSAGE, USER_ROLE } from './users.constants'
 import type {
   Address,
   User,
@@ -21,7 +26,10 @@ import type {
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(
+    private readonly usersRepository: UsersRepository,
+    private readonly databaseService: DatabaseService,
+  ) {}
 
   async create(
     { password, ...details }: NewUserInput,
@@ -70,6 +78,27 @@ export class UsersService {
     if (!user) throw new NotFoundException()
 
     return user
+  }
+
+  changeRole({ userId, role }: ChangeUserRoleInput): Promise<User> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const adminIds = await this.usersRepository.lockAdminIds(transaction)
+
+      const user = await this.usersRepository.update(
+        userId,
+        { role },
+        transaction,
+      )
+
+      if (!user) throw new NotFoundException()
+
+      const isLastAdmin = adminIds.length === 1 && adminIds.includes(user.id)
+      const isLastAdminDemoted = isLastAdmin && role !== USER_ROLE.ADMIN
+
+      if (isLastAdminDemoted) throw new ConflictException(LAST_ADMIN_MESSAGE)
+
+      return user
+    })
   }
 
   findAddress(userId: string): Promise<Address | undefined> {

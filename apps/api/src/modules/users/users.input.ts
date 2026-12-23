@@ -1,9 +1,11 @@
-import { Field, InputType, PickType } from '@nestjs/graphql'
+import { Field, ID, InputType, PickType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsEmail,
+  IsEnum,
   IsNotEmpty,
   IsOptional,
+  IsUUID,
   Matches,
   MaxLength,
   MinLength,
@@ -19,7 +21,8 @@ import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
-import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
+import { NAME_WITHOUT_LINK_PATTERN, USER_ROLE } from './users.constants'
+import type { UserRole } from './users.types'
 
 @InputType()
 export class NewUserInput {
@@ -84,4 +87,15 @@ export class UsersInput extends PaginationInput {
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)
   search?: string | null
+}
+
+@InputType()
+export class ChangeUserRoleInput {
+  @Field(() => ID)
+  @IsUUID()
+  userId!: string
+
+  @Field(() => USER_ROLE)
+  @IsEnum(USER_ROLE)
+  role!: UserRole
 }
