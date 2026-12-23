@@ -7,6 +7,7 @@ import {
   NAME_MAX_LENGTH,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 
 @InputType()
@@ -31,3 +32,6 @@ export class ContactRequestInput {
   @MaxLength(MESSAGE_MAX_LENGTH)
   message!: string
 }
+
+@InputType()
+export class ContactRequestsInput extends PaginationInput {}

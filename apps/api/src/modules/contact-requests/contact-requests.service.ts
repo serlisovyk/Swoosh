@@ -1,8 +1,14 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
+import { toPageWindow, type Page } from '@/common/pagination'
 import { ContactRequestsRepository } from './contact-requests.repository'
-import type { ContactRequestInput } from './contact-requests.input'
+import type {
+  ContactRequestInput,
+  ContactRequestsInput,
+} from './contact-requests.input'
+import { CONTACT_REQUEST_NOT_FOUND_MESSAGE } from './contact-requests.constants'
+import type { ContactRequest } from './contact-requests.types'
 
 @Injectable()
 export class ContactRequestsService {
@@ -18,5 +24,17 @@ export class ContactRequestsService {
 
       await this.emailService.sendContactRequest(input, transaction)
     })
+  }
+
+  findPage(input: ContactRequestsInput): Promise<Page<ContactRequest>> {
+    return this.contactRequestsRepository.findPage(toPageWindow(input))
+  }
+
+  async delete(id: string): Promise<void> {
+    const isDeleted = await this.contactRequestsRepository.delete(id)
+
+    if (!isDeleted) {
+      throw new NotFoundException(CONTACT_REQUEST_NOT_FOUND_MESSAGE)
+    }
   }
 }

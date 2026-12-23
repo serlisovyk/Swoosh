@@ -1,14 +1,42 @@
 import { Injectable } from '@nestjs/common'
-import type { Transaction } from '@/common/database'
+import { desc, eq } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
 import { contactRequests } from './contact-requests.tables'
 import type { ContactRequestInput } from './contact-requests.input'
+import type { ContactRequest } from './contact-requests.types'
 
 @Injectable()
 export class ContactRequestsRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
   async insert(
     row: ContactRequestInput,
     transaction: Transaction,
   ): Promise<void> {
     await transaction.insert(contactRequests).values(row)
+  }
+
+  async findPage({ limit, offset }: PageWindow): Promise<Page<ContactRequest>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(contactRequests)
+        .orderBy(desc(contactRequests.createdAt), desc(contactRequests.id))
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(contactRequests),
+    ])
+
+    return { items, total }
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(contactRequests)
+      .where(eq(contactRequests.id, id))
+      .returning({ id: contactRequests.id })
+
+    return deleted.length > 0
   }
 }

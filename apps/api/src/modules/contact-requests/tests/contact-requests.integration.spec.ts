@@ -10,6 +10,7 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp, postQuery } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
@@ -31,10 +32,33 @@ const QUESTION = {
   message: 'Когда будет 42 размер?',
 }
 
+const LIST = `query ($input: ContactRequestsInput!) {
+  contactRequests(input: $input) {
+    total
+    items { name email message createdAt }
+  }
+}`
+
+const LIST_IDS = `query {
+  contactRequests(input: {}) { items { id } }
+}`
+
+const DELETE = 'mutation ($id: ID!) { deleteContactRequest(id: $id) }'
+
+const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
+
 const TAKEN_IN = { data: { createContactRequest: true } }
 
 function refusal(extensions: object): object {
   return { data: null, errors: [{ extensions }] }
+}
+
+function page(total: number, ...names: string[]): object {
+  return {
+    data: {
+      contactRequests: { total, items: names.map((name) => ({ name })) },
+    },
+  }
 }
 
 describe('contact requests', () => {
@@ -96,6 +120,40 @@ describe('contact requests', () => {
     )
 
     return rows.map(({ data }) => data)
+  }
+
+  async function signIn(role: string): Promise<string> {
+    const cookie = await registerCustomer(app, 'staff@example.com', 'secret123')
+
+    await database.db.$client.query('update users set role = $1', [role])
+
+    return cookie
+  }
+
+  function list(cookie: string, input: object = {}): Promise<unknown> {
+    return askAs(app, cookie, LIST, { input })
+  }
+
+  async function insertRequests(...names: string[]): Promise<void> {
+    for (const name of names) {
+      await database.db.$client.query(
+        'insert into contact_requests (name, email, message) values ($1, $2, $3)',
+        [name, QUESTION.email, QUESTION.message],
+      )
+    }
+  }
+
+  async function readId(name: string): Promise<string> {
+    const { rows } = await database.db.$client.query<{ id: string }>(
+      'select id from contact_requests where name = $1',
+      [name],
+    )
+
+    const [request] = rows
+
+    if (!request) throw new Error('The request is not there')
+
+    return request.id
   }
 
   describe('from a guest', () => {
@@ -185,6 +243,131 @@ describe('contact requests', () => {
       expect(await send()).toMatchObject(refusal({ code: 'INTERNAL' }))
       expect(await readRequests()).toEqual([])
       expect(await readLetters()).toEqual([])
+    })
+  })
+
+  describe.each(['MANAGER', 'ADMIN'])('for the role %s', (role) => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = await signIn(role)
+    })
+
+    test('shows what a guest sent', async () => {
+      await send()
+
+      expect(await list(cookie)).toEqual({
+        data: {
+          contactRequests: {
+            total: 1,
+            items: [{ ...QUESTION, createdAt: expect.any(String) }],
+          },
+        },
+      })
+    })
+
+    test('deletes a request once', async () => {
+      await insertRequests('first', 'second')
+
+      const id = await readId('first')
+
+      expect(await askAs(app, cookie, DELETE, { id })).toEqual({
+        data: { deleteContactRequest: true },
+      })
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code: 'NOT_FOUND' }),
+      )
+      expect(await list(cookie)).toMatchObject(page(1, 'second'))
+    })
+  })
+
+  describe('list', () => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = await signIn('MANAGER')
+    })
+
+    test('is empty before the first request', async () => {
+      expect(await list(cookie)).toEqual(page(0))
+    })
+
+    test('gives the newest first, in pages', async () => {
+      await insertRequests('first', 'second', 'third')
+
+      expect(await list(cookie, { pageSize: 2 })).toMatchObject(
+        page(3, 'third', 'second'),
+      )
+      expect(await list(cookie, { page: 2, pageSize: 2 })).toMatchObject(
+        page(3, 'first'),
+      )
+    })
+
+    test('keeps the order of requests of the same moment', async () => {
+      await insertRequests('first', 'second', 'third')
+
+      await database.db.$client.query(
+        'update contact_requests set created_at = now()',
+      )
+
+      const { rows } = await database.db.$client.query<{ name: string }>(
+        'select name from contact_requests order by id desc',
+      )
+
+      for (const [index, { name }] of rows.entries()) {
+        const body = await list(cookie, { page: index + 1, pageSize: 1 })
+
+        expect(body).toMatchObject(page(3, name))
+      }
+    })
+
+    test('refuses a page that is too large', async () => {
+      expect(await list(cookie, { pageSize: 101 })).toMatchObject(
+        refusal({
+          code: 'VALIDATION_FAILED',
+          fields: { pageSize: 'INVALID' },
+        }),
+      )
+    })
+
+    test.each([
+      ['a wrong', 'first', 'BAD_REQUEST'],
+      ['an unknown', UNKNOWN_ID, 'NOT_FOUND'],
+    ])('does not delete by %s id', async (_, id, code) => {
+      await insertRequests('first')
+
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await readRequests()).toHaveLength(1)
+    })
+  })
+
+  describe.each([
+    ['a guest', undefined, 'UNAUTHORIZED'],
+    ['a customer', 'USER', 'FORBIDDEN'],
+  ])('for %s', (_, role, code) => {
+    let cookie: string
+
+    beforeEach(async () => {
+      cookie = role ? await signIn(role) : ''
+
+      await insertRequests('first')
+    })
+
+    test('shows nothing', async () => {
+      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(
+        refusal({ code }),
+      )
+    })
+
+    test('deletes nothing', async () => {
+      const id = await readId('first')
+
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await readRequests()).toHaveLength(1)
     })
   })
 })
