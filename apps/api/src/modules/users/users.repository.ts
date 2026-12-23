@@ -19,6 +19,20 @@ export class UsersRepository {
     return user
   }
 
+  async update(
+    id: string,
+    changes: Partial<NewUserRow>,
+    transaction?: Transaction,
+  ): Promise<User | undefined> {
+    const [user] = await (transaction ?? this.databaseService.db)
+      .update(users)
+      .set({ ...changes, id })
+      .where(eq(users.id, id))
+      .returning(USER_COLUMNS)
+
+    return user
+  }
+
   async findById(id: string): Promise<User | undefined> {
     const [user] = await this.databaseService.db
       .select(USER_COLUMNS)
@@ -58,17 +72,6 @@ export class UsersRepository {
       .where(eq(users.email, email))
 
     return user?.id
-  }
-
-  async updatePasswordHash(
-    id: string,
-    passwordHash: string,
-    transaction: Transaction,
-  ): Promise<void> {
-    await transaction
-      .update(users)
-      .set({ passwordHash })
-      .where(eq(users.id, id))
   }
 
   async hasAdmin(): Promise<boolean> {

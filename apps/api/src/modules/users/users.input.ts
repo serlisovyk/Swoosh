@@ -1,4 +1,4 @@
-import { Field, InputType } from '@nestjs/graphql'
+import { Field, InputType, PickType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsEmail,
@@ -34,16 +34,22 @@ export class NewUserInput {
   @MaxLength(PASSWORD_MAX_LENGTH)
   password!: string
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   @Transform(({ value }) => trimText(value))
   @IsOptional()
   @IsNotEmpty()
   @MaxLength(NAME_MAX_LENGTH)
   @Matches(NAME_WITHOUT_LINK_PATTERN)
-  name?: string
+  name?: string | null
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   @IsOptional()
   @Matches(PHONE_PATTERN)
-  phone?: string
+  phone?: string | null
 }
+
+@InputType()
+export class ProfileInput extends PickType(NewUserInput, [
+  'name',
+  'phone',
+] as const) {}

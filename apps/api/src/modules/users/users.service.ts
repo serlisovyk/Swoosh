@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { hash, verify } from 'argon2'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import type { Transaction } from '@/common/database'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
-import type { NewUserInput } from './users.input'
+import type { NewUserInput, ProfileInput } from './users.input'
 import { USER_ROLE } from './users.constants'
 import type { User, UserRole, UserWithPasswordHash } from './users.types'
 
@@ -46,11 +46,15 @@ export class UsersService {
   ): Promise<void> {
     const passwordHash = await hash(password)
 
-    await this.usersRepository.updatePasswordHash(
-      userId,
-      passwordHash,
-      transaction,
-    )
+    await this.usersRepository.update(userId, { passwordHash }, transaction)
+  }
+
+  async updateProfile(userId: string, input: ProfileInput): Promise<User> {
+    const user = await this.usersRepository.update(userId, input)
+
+    if (!user) throw new NotFoundException()
+
+    return user
   }
 
   async findByPassword(
