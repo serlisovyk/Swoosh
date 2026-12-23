@@ -5,3 +5,9 @@ export const PRICE_FORMAT = new Intl.NumberFormat('en-US', {
   currency: 'USD',
   trailingZeroDisplay: 'stripIfInteger',
 })
+
+export const DAY_AND_MONTH_FORMAT = new Intl.DateTimeFormat('ru', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+})
