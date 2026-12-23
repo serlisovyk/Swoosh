@@ -2,6 +2,8 @@ import { FIELD_ERROR_CODE, type FieldErrorCode } from '@swoosh/shared'
 
 export const VALIDATION_MESSAGE = 'Validation failed'
 
+export const NUL_CHARACTER = '\u0000'
+
 export const FIELD_ERROR_BY_CONSTRAINT: [string, FieldErrorCode][] = [
   ['isDefined', FIELD_ERROR_CODE.REQUIRED],
   ['isNotEmpty', FIELD_ERROR_CODE.REQUIRED],

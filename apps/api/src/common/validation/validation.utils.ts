@@ -2,6 +2,7 @@ import { ValidationPipe, type ValidationError } from '@nestjs/common'
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 import { ValidationException } from './validation.exception'
 import { FIELD_ERROR_BY_CONSTRAINT } from './validation.constants'
+import { InputValidationPipe } from './validation.pipe'
 
 export function toFieldErrors(
   errors: ValidationError[],
@@ -27,7 +28,7 @@ export function toFieldErrors(
 }
 
 export function createValidationPipe(): ValidationPipe {
-  return new ValidationPipe({
+  return new InputValidationPipe({
     whitelist: true,
     forbidNonWhitelisted: true,
     transform: true,
