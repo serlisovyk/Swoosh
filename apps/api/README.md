@@ -17,7 +17,9 @@ Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loa
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md). Registration, login,
 the session cookie and who may call what:
 [accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md). A forgotten password:
-[password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md).
+[password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md). The profile, the
+address, the password and the users:
+[profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.

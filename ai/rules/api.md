@@ -40,7 +40,9 @@ A request goes one way: resolver or controller, service, repository.
 - The schema is built from classes. Every field names its type in the decorator when TypeScript
   cannot say it: a number, a list, an enum, a nullable value.
 - The schema is built in memory at start and is not kept in git.
-- Every list has a bounded page size: nothing else limits the depth or the cost of a query.
+- Every list has a bounded page size: nothing else limits the depth or the cost of a query. A list
+  with numbered pages takes them from `common/pagination`; its search and order are its own, and the
+  order ends with a unique column.
 - What a client gets on an error: `ai/superpowers/specs/2026-12-22-graphql-errors-design.md`.
 
 ## Input and errors
@@ -55,6 +57,8 @@ A request goes one way: resolver or controller, service, repository.
 - Every text, number and list in an input has an upper limit.
 - A unique index refuses a duplicate, also between two requests at once; the service turns that
   refusal into `TAKEN` of the field.
+- The pipe refuses the NUL character in every input class, so take a text in one, not as a bare
+  `@Args('name')`.
 - Services throw Nest exceptions; the status gives the code of the error. A new code is added to
   `@swoosh/shared`. No `try` / `catch` without a real way to recover. A message to the client never
   contains a query, a stack or a secret.

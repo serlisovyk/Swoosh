@@ -26,12 +26,13 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
+| `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, password reset and the access guard |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/system`       | Version and state of the database                       |
-| `.../modules/users`        | Users, their roles and passwords                        |
+| `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
 | `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
