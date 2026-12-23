@@ -36,4 +36,5 @@ without being asked; the author confirms it.
 - [Jest runs the tests, not Vitest](2026-12-22-jest-over-vitest.md)
 - [SWC builds the API and the shared code](2026-12-22-swc-build.md)
 - [pg-boss for background jobs, no Redis](2026-12-23-pg-boss.md)
+- [Resend and React Email for the letters](2026-12-23-resend-react-email.md)
 - [Own logger on top of Nest's, no logging library](2026-12-22-own-logger.md)

@@ -33,6 +33,7 @@ still planned.
 | CI                | GitHub Actions                                       | in place |
 | Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place |
 | Background jobs   | pg-boss on the same PostgreSQL                       | in place |
+| Emails            | Resend; templates with React Email                   | in place |
 | API style         | GraphQL, Apollo, schema generated from Nest classes  | in place |
 | Validation        | class-validator and class-transformer                | in place |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |

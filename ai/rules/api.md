@@ -66,10 +66,21 @@ A request goes one way: resolver or controller, service, repository.
   the queue starts when all modules exist. The name is a constant of the feature.
 - The data is a class checked by class-validator when the job runs. It holds ids, not copies of
   records, and no password or token: the queue stores it as it is.
-- A handler may run twice for one job, so the second run must do no harm.
+- A handler may run twice for one job, so the second run must do no harm. The id of the job, its
+  second argument, stays the same for every try.
+- A job has 3 attempts; `retry` of its definition changes that.
 - `cron` makes a job run on a schedule, in UTC and once for all servers. It has no `data`; a job
   without `cron` always names its class. A schedule that leaves the code is removed at the next
   start.
+
+## Emails
+
+- A letter is a method of `EmailService`, such as `sendWelcome`: callers give data, never JSX. Its
+  subject is in `email.constants.ts`, its types in `email.types.ts`.
+- Its folder `templates/<name>/` holds only `<name>.template.tsx`, `<name>.styles.ts` and
+  `index.tsx`; `templates/layout/` is shared by all.
+- The job of a letter is the exception to «ids, not copies»: it holds the rendered letter, so that
+  every try sends the same one.
 
 ## Limits and captcha
 

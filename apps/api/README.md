@@ -46,6 +46,9 @@ every token of a test widget.
 Behind a reverse proxy set `TRUST_PROXY` to the number of proxies, for example `1`. Without it the
 limits count the address of the connection, which is then the one of the proxy.
 
+Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
+and `EMAIL_FROM`.
+
 Every other variable is required. With a missing or wrong one the app does not start and lists each
 by name, without its value.
 
@@ -73,6 +76,14 @@ start, so its database user needs the right to create a schema.
 
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
 read it and commit it. For SQL written by hand add `--custom`.
+
+## Emails
+
+Letters leave as background jobs. Without `RESEND_API_KEY` each one is written to `.emails/` here as
+an HTML file and a text file, and the log names it: open the file in a browser. With the key
+[Resend](https://resend.com) sends it to its real recipient, also in development, and `EMAIL_FROM`
+must be an address of a domain verified there. The log of a refused letter has only the kind of the
+refusal; the reason is in the dashboard of Resend.
 
 ## Administrator
 
