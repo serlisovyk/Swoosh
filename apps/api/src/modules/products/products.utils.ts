@@ -13,6 +13,8 @@ import type {
   PhotoOfProduct,
   Product,
   ProductRow,
+  ProductSizeRows,
+  SizeWithProduct,
 } from './products.types'
 
 export function findMainPhoto(
@@ -77,6 +79,30 @@ function groupColors(rows: ColorSizeRow[]): Map<string, ColorOfProduct[]> {
   }
 
   return Map.groupBy(colorById.values(), ({ productId }) => productId)
+}
+
+export function toSizesWithProducts(
+  rows: ProductSizeRows[],
+  photos: PhotoOfProduct[],
+): SizeWithProduct[] {
+  return rows.map(({ product, color, size }) => {
+    const { name, slug, price, oldPrice, isWithdrawn } = product
+
+    const photo = findMainPhoto(photos, product.id)
+
+    return {
+      id: size.id,
+      size: size.size,
+      stock: size.stock,
+      color: color.name,
+      name,
+      slug,
+      price,
+      oldPrice,
+      isWithdrawn,
+      photo,
+    }
+  })
 }
 
 export function findLeftOutSizeIds(

@@ -10,6 +10,7 @@ import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
 import { BlogModule } from '@/modules/blog'
+import { CartModule } from '@/modules/cart'
 import { CategoriesModule } from '@/modules/categories'
 import { ContactRequestsModule } from '@/modules/contact-requests'
 import { DeliveryModule } from '@/modules/delivery'
@@ -42,6 +43,7 @@ import { UsersModule } from '@/modules/users'
     IndividualOrdersModule,
     BlogModule,
     FavoritesModule,
+    CartModule,
   ],
 })
 export class AppModule {}

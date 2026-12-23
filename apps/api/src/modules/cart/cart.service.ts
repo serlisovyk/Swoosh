@@ -1,0 +1,148 @@
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common'
+import { CART_ITEMS_MAX, FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { ValidationException } from '@/common/validation'
+import {
+  ProductsService,
+  SIZE_NOT_FOUND_MESSAGE,
+  type SizeWithProduct,
+} from '@/modules/products'
+import { createToken, hashToken } from '@/shared/utils'
+import { CartRepository } from './cart.repository'
+import type { CartItemQuantityInput } from './cart.input'
+import { toCart, toCartOwner, toMaxQuantity } from './cart.utils'
+import { CART_FULL_MESSAGE } from './cart.constants'
+import type { Cart, CartAnswer, OpenedCart, Visitor } from './cart.types'
+
+@Injectable()
+export class CartService {
+  constructor(
+    private readonly cartRepository: CartRepository,
+    private readonly productsService: ProductsService,
+    private readonly databaseService: DatabaseService,
+  ) {}
+
+  find(visitor: Visitor): Promise<CartAnswer> {
+    return this.readAnswer(visitor)
+  }
+
+  async add(
+    visitor: Visitor,
+    { sizeId, quantity }: CartItemQuantityInput,
+  ): Promise<CartAnswer> {
+    const size = await this.findSizeOnSale(sizeId)
+
+    const token = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const opened = await this.openCart(visitor, transaction)
+
+        const items = await this.cartRepository.findItems(
+          opened.owner,
+          transaction,
+        )
+
+        const saved = items.find((item) => item.sizeId === sizeId)
+        const isFull = !saved && items.length >= CART_ITEMS_MAX
+
+        if (isFull) throw new ConflictException(CART_FULL_MESSAGE)
+
+        const total = (saved?.quantity ?? 0) + quantity
+
+        this.checkQuantity(total, size)
+
+        await this.cartRepository.saveItem(
+          { cartId: opened.cartId, sizeId, quantity: total },
+          transaction,
+        )
+
+        return opened.token
+      },
+    )
+
+    return this.toChangedAnswer(visitor, token)
+  }
+
+  private async openCart(
+    { userId, token }: Visitor,
+    transaction: Transaction,
+  ): Promise<OpenedCart> {
+    if (userId) {
+      const owner = { userId }
+
+      const cartId = await this.cartRepository.insertOrProlong(
+        owner,
+        transaction,
+      )
+
+      return { cartId, owner }
+    }
+
+    if (token) {
+      const owner = { tokenHash: hashToken(token) }
+
+      const cartId = await this.cartRepository.lockAndProlong(
+        owner,
+        transaction,
+      )
+
+      if (cartId) return { cartId, owner, token }
+    }
+
+    const newToken = createToken()
+
+    const owner = { tokenHash: hashToken(newToken) }
+
+    const cartId = await this.cartRepository.insertOrProlong(owner, transaction)
+
+    return { cartId, owner, token: newToken }
+  }
+
+  private async readAnswer(visitor: Visitor): Promise<CartAnswer> {
+    const cart = await this.loadCart(visitor)
+
+    return { cart }
+  }
+
+  private async toChangedAnswer(
+    { userId }: Visitor,
+    token: string | undefined,
+  ): Promise<CartAnswer> {
+    const cart = await this.loadCart({ userId, token })
+
+    if (userId) return { cart }
+
+    return { cart, token }
+  }
+
+  private async loadCart(visitor: Visitor): Promise<Cart> {
+    const owner = toCartOwner(visitor)
+
+    const rows = owner ? await this.cartRepository.findItems(owner) : []
+
+    const sizeIds = rows.map(({ sizeId }) => sizeId)
+
+    const sizes = await this.productsService.findSizes(sizeIds)
+
+    return toCart(rows, sizes)
+  }
+
+  private async findSizeOnSale(sizeId: string): Promise<SizeWithProduct> {
+    const [size] = await this.productsService.findSizes([sizeId])
+
+    if (!size || size.isWithdrawn) {
+      throw new NotFoundException(SIZE_NOT_FOUND_MESSAGE)
+    }
+
+    return size
+  }
+
+  private checkQuantity(quantity: number, size: SizeWithProduct): void {
+    if (quantity > toMaxQuantity(size)) {
+      throw new ValidationException({ quantity: FIELD_ERROR_CODE.INVALID })
+    }
+  }
+}

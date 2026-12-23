@@ -14,13 +14,22 @@ import type {
   StockInput,
   UpdateProductInput,
 } from './products.input'
-import { findLeftOutSizeIds, toProducts } from './products.utils'
+import {
+  findLeftOutSizeIds,
+  toProducts,
+  toSizesWithProducts,
+} from './products.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PRODUCT_NOT_FOUND_MESSAGE,
   SIZE_NOT_FOUND_MESSAGE,
 } from './products.constants'
-import type { Product, ProductRow, ProductSize } from './products.types'
+import type {
+  Product,
+  ProductRow,
+  ProductSize,
+  SizeWithProduct,
+} from './products.types'
 
 @Injectable()
 export class ProductsService {
@@ -35,6 +44,16 @@ export class ProductsService {
     const rows = await this.productsRepository.findOnSaleBySlug(slug)
 
     return this.loadFirstProduct(rows)
+  }
+
+  async findSizes(sizeIds: string[]): Promise<SizeWithProduct[]> {
+    const rows = await this.productsRepository.findSizes(sizeIds)
+
+    const productIds = rows.map(({ product }) => product.id)
+
+    const photos = await this.productPhotosService.findByProductIds(productIds)
+
+    return toSizesWithProducts(rows, photos)
   }
 
   async findPage(input: AdminProductsInput): Promise<Page<Product>> {

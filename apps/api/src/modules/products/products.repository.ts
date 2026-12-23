@@ -10,6 +10,7 @@ import type {
   NewProductRow,
   ProductRow,
   ProductSize,
+  ProductSizeRows,
 } from './products.types'
 
 @Injectable()
@@ -60,6 +61,19 @@ export class ProductsRepository {
         asc(productColors.id),
         asc(productSizes.size),
       )
+  }
+
+  findSizes(sizeIds: string[]): Promise<ProductSizeRows[]> {
+    return this.databaseService.db
+      .select({
+        product: products,
+        color: productColors,
+        size: productSizes,
+      })
+      .from(productSizes)
+      .innerJoin(productColors, eq(productColors.id, productSizes.colorId))
+      .innerJoin(products, eq(products.id, productColors.productId))
+      .where(inArray(productSizes.id, sizeIds))
   }
 
   async insert(row: NewProductRow, transaction: Transaction): Promise<string> {

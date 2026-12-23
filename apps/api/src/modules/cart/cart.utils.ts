@@ -1,0 +1,113 @@
+import type { ServerResponse } from 'node:http'
+import { eq, type SQL } from 'drizzle-orm'
+import { CART_ITEM_QUANTITY_MAX } from '@swoosh/shared'
+import type { SizeWithProduct } from '@/modules/products'
+import { hashToken, readCookie, writeCookie } from '@/shared/utils'
+import { carts } from './cart.tables'
+import {
+  CART_COOKIE_NAME,
+  CART_ITEM_STATE,
+  CART_LIFETIME_SECONDS,
+} from './cart.constants'
+import type {
+  Cart,
+  CartItem,
+  CartItemRow,
+  CartItemState,
+  CartOwner,
+  Visitor,
+} from './cart.types'
+
+export function toVisitor(
+  userId: string | undefined,
+  cookieHeader: string | undefined,
+): Visitor {
+  const token = readCookie(CART_COOKIE_NAME, cookieHeader)
+
+  return { userId, token }
+}
+
+export function writeCartCookie(
+  response: ServerResponse,
+  token: string | undefined,
+  isSecure: boolean,
+): void {
+  const maxAgeSeconds = token ? CART_LIFETIME_SECONDS : 0
+
+  writeCookie(response, CART_COOKIE_NAME, token ?? '', maxAgeSeconds, isSecure)
+}
+
+export function toCartOwner({ userId, token }: Visitor): CartOwner | undefined {
+  if (userId) return { userId }
+
+  if (token) return { tokenHash: hashToken(token) }
+
+  return
+}
+
+export function toOwnerCondition(owner: CartOwner): SQL {
+  if ('userId' in owner) return eq(carts.userId, owner.userId)
+
+  return eq(carts.tokenHash, owner.tokenHash)
+}
+
+export function toMaxQuantity({
+  stock,
+  isWithdrawn,
+}: Pick<SizeWithProduct, 'stock' | 'isWithdrawn'>): number {
+  if (isWithdrawn) return 0
+
+  return Math.min(stock, CART_ITEM_QUANTITY_MAX)
+}
+
+export function toCart(rows: CartItemRow[], sizes: SizeWithProduct[]): Cart {
+  const sizeById = new Map(sizes.map((size) => [size.id, size]))
+
+  const items: CartItem[] = []
+
+  for (const { sizeId, quantity } of rows) {
+    const size = sizeById.get(sizeId)
+
+    if (size) items.push(toCartItem(size, quantity))
+  }
+
+  let total = 0
+  let discount = 0
+
+  for (const { price, oldPrice, quantity, maxQuantity, sum } of items) {
+    const counted = Math.min(quantity, maxQuantity)
+
+    total += sum
+    discount += ((oldPrice ?? price) - price) * counted
+  }
+
+  return { items, subtotal: total + discount, discount, total }
+}
+
+function toCartItem(size: SizeWithProduct, quantity: number): CartItem {
+  const { id, stock, isWithdrawn, ...shown } = size
+
+  const maxQuantity = toMaxQuantity({ stock, isWithdrawn })
+
+  return {
+    ...shown,
+    sizeId: id,
+    quantity,
+    maxQuantity,
+    state: toItemState(quantity, size),
+    sum: Math.min(quantity, maxQuantity) * size.price,
+  }
+}
+
+function toItemState(
+  quantity: number,
+  { stock, isWithdrawn }: SizeWithProduct,
+): CartItemState {
+  if (isWithdrawn) return CART_ITEM_STATE.WITHDRAWN
+
+  if (stock === 0) return CART_ITEM_STATE.OUT_OF_STOCK
+
+  if (quantity > stock) return CART_ITEM_STATE.NOT_ENOUGH_STOCK
+
+  return CART_ITEM_STATE.AVAILABLE
+}

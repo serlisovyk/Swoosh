@@ -1,0 +1,63 @@
+import { ConfigService } from '@nestjs/config'
+import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { CurrentUser, OptionalUser, Public } from '@/common/access'
+import { getEnv, type AppEnv } from '@/common/config'
+import { User } from '@/modules/users'
+import type { GraphqlContext } from '@/shared/types'
+import { CartService } from './cart.service'
+import { CartItemQuantityInput } from './cart.input'
+import { toVisitor, writeCartCookie } from './cart.utils'
+import { Cart, type CartAnswer, type Visitor } from './cart.types'
+
+@Resolver()
+export class CartResolver {
+  private readonly isCookieSecure: boolean
+
+  constructor(
+    private readonly cartService: CartService,
+    configService: ConfigService<AppEnv, true>,
+  ) {
+    this.isCookieSecure = getEnv(configService, 'app.isProduction')
+  }
+
+  @Public()
+  @OptionalUser()
+  @Query(() => Cart)
+  cart(
+    @CurrentUser() user: User | undefined,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.find(visitor),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Mutation(() => Cart)
+  addToCart(
+    @CurrentUser() user: User | undefined,
+    @Args('input') input: CartItemQuantityInput,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.add(visitor, input),
+    )
+  }
+
+  private async reply(
+    { req }: GraphqlContext,
+    user: User | undefined,
+    callService: (visitor: Visitor) => Promise<CartAnswer>,
+  ): Promise<Cart> {
+    const visitor = toVisitor(user?.id, req.headers.cookie)
+
+    const { cart, token } = await callService(visitor)
+
+    if (token) {
+      writeCartCookie(req.res, token, this.isCookieSecure)
+    }
+
+    return cart
+  }
+}

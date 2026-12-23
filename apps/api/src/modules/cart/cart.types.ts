@@ -1,0 +1,83 @@
+import {
+  Field,
+  Float,
+  ID,
+  Int,
+  IntersectionType,
+  ObjectType,
+  PickType,
+  registerEnumType,
+} from '@nestjs/graphql'
+import { CatalogProduct, ProductSize } from '@/modules/products'
+import type { cartItems } from './cart.tables'
+import { CART_ITEM_STATE } from './cart.constants'
+
+export type CartItemRow = typeof cartItems.$inferSelect
+
+export type CartOwner = { userId: string } | { tokenHash: string }
+
+export type CartItemState =
+  (typeof CART_ITEM_STATE)[keyof typeof CART_ITEM_STATE]
+
+registerEnumType(CART_ITEM_STATE, { name: 'CartItemState' })
+
+@ObjectType()
+export class CartItem extends IntersectionType(
+  PickType(CatalogProduct, [
+    'name',
+    'slug',
+    'price',
+    'oldPrice',
+    'photo',
+  ] as const),
+  PickType(ProductSize, ['size'] as const),
+) {
+  @Field(() => ID)
+  sizeId!: string
+
+  @Field()
+  color!: string
+
+  @Field(() => Int)
+  quantity!: number
+
+  @Field(() => Int)
+  maxQuantity!: number
+
+  @Field(() => CART_ITEM_STATE)
+  state!: CartItemState
+
+  @Field(() => Int)
+  sum!: number
+}
+
+@ObjectType()
+export class Cart {
+  @Field(() => [CartItem])
+  items!: CartItem[]
+
+  @Field(() => Float)
+  subtotal!: number
+
+  @Field(() => Float)
+  discount!: number
+
+  @Field(() => Float)
+  total!: number
+}
+
+export interface Visitor {
+  userId: string | undefined
+  token: string | undefined
+}
+
+export interface OpenedCart {
+  cartId: string
+  owner: CartOwner
+  token?: string
+}
+
+export interface CartAnswer {
+  cart: Cart
+  token?: string
+}

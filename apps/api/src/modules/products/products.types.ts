@@ -143,6 +143,18 @@ export interface ColorSizeRow {
   size: typeof productSizes.$inferSelect
 }
 
+export interface ProductSizeRows extends ColorSizeRow {
+  product: ProductRow
+}
+
+export interface SizeWithProduct
+  extends
+    ProductSize,
+    Pick<ProductRow, 'name' | 'slug' | 'price' | 'oldPrice' | 'isWithdrawn'> {
+  color: string
+  photo: ProductPhoto | null
+}
+
 export interface ColorOfProduct extends ProductColor {
   productId: string
 }

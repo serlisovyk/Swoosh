@@ -1,0 +1,74 @@
+import { Injectable } from '@nestjs/common'
+import { asc, eq } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { cartItems, carts } from './cart.tables'
+import { toOwnerCondition } from './cart.utils'
+import { CART_NOT_INSERTED_MESSAGE } from './cart.constants'
+import type { CartItemRow, CartOwner } from './cart.types'
+
+@Injectable()
+export class CartRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  async findItems(
+    owner: CartOwner,
+    transaction?: Transaction,
+  ): Promise<CartItemRow[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    const rows = await executor
+      .select({ item: cartItems })
+      .from(cartItems)
+      .innerJoin(carts, eq(carts.id, cartItems.cartId))
+      .where(toOwnerCondition(owner))
+      .orderBy(asc(cartItems.createdAt), asc(cartItems.sizeId))
+
+    return rows.map(({ item }) => item)
+  }
+
+  async lockAndProlong(
+    owner: CartOwner,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    const [cart] = await transaction
+      .update(carts)
+      .set({ updatedAt: new Date() })
+      .where(toOwnerCondition(owner))
+      .returning({ id: carts.id })
+
+    return cart?.id
+  }
+
+  async insertOrProlong(
+    owner: CartOwner,
+    transaction: Transaction,
+  ): Promise<string> {
+    const [cart] = await transaction
+      .insert(carts)
+      .values(owner)
+      .onConflictDoUpdate({
+        target: carts.userId,
+        set: { updatedAt: new Date() },
+      })
+      .returning({ id: carts.id })
+
+    if (!cart) throw new Error(CART_NOT_INSERTED_MESSAGE)
+
+    return cart.id
+  }
+
+  async saveItem(
+    row: typeof cartItems.$inferInsert,
+    transaction: Transaction,
+  ): Promise<void> {
+    const { cartId, sizeId, quantity } = row
+
+    await transaction
+      .insert(cartItems)
+      .values({ cartId, sizeId, quantity })
+      .onConflictDoUpdate({
+        target: [cartItems.cartId, cartItems.sizeId],
+        set: { quantity },
+      })
+  }
+}
