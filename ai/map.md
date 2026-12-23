@@ -34,6 +34,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
 | `.../modules/blog`         | Articles of the blog                                    |
 | `.../modules/categories`   | Categories of products                                  |
+| `.../modules/favorites`    | Favorite products of a user                             |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../modules/delivery`     | Pickup in a shop, a courier and what they cost          |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
