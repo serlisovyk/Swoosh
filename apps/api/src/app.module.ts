@@ -10,6 +10,7 @@ import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
 import { CategoriesModule } from '@/modules/categories'
+import { ContactRequestsModule } from '@/modules/contact-requests'
 import { SystemModule } from '@/modules/system'
 import { UploadsModule } from '@/modules/uploads'
 import { UsersModule } from '@/modules/users'
@@ -30,6 +31,7 @@ import { UsersModule } from '@/modules/users'
     AuthModule,
     CategoriesModule,
     UploadsModule,
+    ContactRequestsModule,
   ],
 })
 export class AppModule {}

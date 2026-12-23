@@ -1,5 +1,32 @@
 import { describe, expect, test } from '@jest/globals'
-import { PHONE_PATTERN, SLUG_PATTERN } from './field-limits.constants'
+import {
+  PHONE_PATTERN,
+  SLUG_PATTERN,
+  UNQUOTED_ASCII_PATTERN,
+} from './field-limits.constants'
+
+describe('UNQUOTED_ASCII_PATTERN', () => {
+  test.each([
+    ['an address', 'ivan@example.com'],
+    ['signs before the at', "o'brien+shop@example.com"],
+    ['an international domain as xn--', 'ivan@xn--80a1acny.xn--p1ai'],
+  ])('accepts %s', (_, value) => {
+    expect(UNQUOTED_ASCII_PATTERN.test(value)).toBe(true)
+  })
+
+  test.each([
+    ['an empty string', ''],
+    ['a quote', '"ivan"@example.com'],
+    ['a space', 'iv an@example.com'],
+    ['a line break at the end', 'ivan@example.com\n'],
+    ['a line separator', 'a\u2028b@example.com'],
+    ['a direction override', 'a\u202Eb@example.com'],
+    ['a full-width comma', 'a\uFF0Cb@example.com'],
+    ['a Cyrillic letter', 'iv\u0430n@example.com'],
+  ])('rejects %s', (_, value) => {
+    expect(UNQUOTED_ASCII_PATTERN.test(value)).toBe(false)
+  })
+})
 
 describe('PHONE_PATTERN', () => {
   test.each([

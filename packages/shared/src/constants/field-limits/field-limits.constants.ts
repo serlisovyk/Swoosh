@@ -8,5 +8,6 @@ export const POSITION_MAX = 1000
 export const ADDRESS_MAX_LENGTH = 100
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
+export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/
 export const PHONE_PATTERN = /^\+?\d{10,15}$/
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
