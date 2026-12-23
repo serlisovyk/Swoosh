@@ -1,0 +1,135 @@
+import { setTimeout } from 'node:timers/promises'
+import { Logger, type INestApplication } from '@nestjs/common'
+import {
+  afterAll,
+  beforeAll,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { IsString } from 'class-validator'
+import { DatabaseService } from '@/common/database'
+import { resetDatabase } from '@/tests/utils/database.utils'
+import { createJobsApp, waitForJob } from '@/tests/utils/jobs.utils'
+import { JobsService } from '../jobs.service'
+
+const JOB_TIMEOUT_MS = 20000
+
+const JOB_DURATION_MS = 500
+
+jest.setTimeout(JOB_TIMEOUT_MS)
+
+class Letter {
+  @IsString()
+  subject!: string
+}
+
+describe('JobsService with the queue', () => {
+  const sendLetter = jest.fn<(letter: Letter) => Promise<void>>()
+  const logError = jest.spyOn(Logger.prototype, 'error')
+  let app: INestApplication
+  let jobsService: JobsService
+  let database: DatabaseService
+
+  beforeAll(async () => {
+    const emptyApp = await createJobsApp()
+
+    await resetDatabase(emptyApp.get(DatabaseService))
+
+    await emptyApp.close()
+
+    app = await createJobsApp(
+      { name: 'send-letter', data: Letter, handle: sendLetter },
+      { name: 'send-broken-letter', data: Letter, handle: sendLetter },
+      { name: 'send-wrong-letter', data: Letter, handle: sendLetter },
+    )
+    jobsService = app.get(JobsService)
+    database = app.get(DatabaseService)
+
+    await database.db.$client.query(
+      'update pgboss.queue set retry_delay = 0, retry_backoff = false',
+    )
+  })
+
+  afterAll(async () => {
+    await app.close()
+  })
+
+  test('runs a job with its checked data', async () => {
+    sendLetter.mockReset()
+
+    await jobsService.add('send-letter', { subject: 'Hello' })
+
+    await waitForJob(database, 'send-letter', 'completed')
+
+    expect(sendLetter).toHaveBeenCalledWith(
+      Object.assign(new Letter(), { subject: 'Hello' }),
+    )
+  })
+
+  test('retries a failed job and keeps it as failed with the reason in the log', async () => {
+    sendLetter.mockReset()
+    const error = new Error('the mail server is down')
+
+    sendLetter.mockRejectedValue(error)
+
+    await jobsService.add('send-broken-letter', { subject: 'Hello' })
+
+    const job = await waitForJob(database, 'send-broken-letter', 'failed')
+
+    expect(job.retryCount).toBe(2)
+    expect(sendLetter).toHaveBeenCalledTimes(3)
+    expect(logError).toHaveBeenLastCalledWith(
+      expect.stringMatching(/send-broken-letter .+ attempt 3/),
+      error,
+    )
+  })
+
+  test('does not run a job with wrong data', async () => {
+    sendLetter.mockReset()
+
+    await jobsService.add('send-wrong-letter', { subject: 1 })
+
+    await waitForJob(database, 'send-wrong-letter', 'failed')
+
+    expect(sendLetter).not.toHaveBeenCalled()
+    expect(logError).toHaveBeenLastCalledWith(
+      expect.stringContaining('send-wrong-letter'),
+      { subject: 'INVALID' },
+    )
+  })
+
+  test('finishes a running job before the database closes', async () => {
+    const started = Promise.withResolvers<void>()
+    const finish = Promise.withResolvers<void>()
+
+    const server = await createJobsApp({
+      name: 'resize-photo',
+      data: Letter,
+      handle: async () => {
+        started.resolve()
+
+        await finish.promise
+
+        await server.get(DatabaseService).db.$client.query('select 1')
+      },
+    })
+
+    await server.get(JobsService).add('resize-photo', { subject: 'Shoe' })
+
+    await started.promise
+
+    const closing = server.close()
+
+    await setTimeout(JOB_DURATION_MS)
+
+    finish.resolve()
+
+    await closing
+
+    const job = await waitForJob(database, 'resize-photo', 'completed')
+
+    expect(job.retryCount).toBe(0)
+  })
+})

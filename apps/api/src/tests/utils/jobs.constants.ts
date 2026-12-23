@@ -1,0 +1,1 @@
+export const JOB_CHECK_INTERVAL_MS = 100
