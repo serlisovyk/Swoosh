@@ -30,3 +30,5 @@ confirm the email, and links to the shop. When it leaves and where its button le
 [email confirmation](2026-12-23-email-confirmation-design.md).
 
 **Contact request**, to the manager: [contact requests](2026-12-23-contact-requests-design.md).
+
+**Individual order**, to the manager: [individual orders](2026-12-23-individual-orders-design.md).

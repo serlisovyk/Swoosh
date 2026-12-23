@@ -23,7 +23,9 @@ address, the password and the users:
 email is the user's:
 [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
 [upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md). The contact form:
-[contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Articles:
+[contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Requests for a
+pair that the catalog does not have:
+[individual orders](../../ai/superpowers/specs/2026-12-23-individual-orders-design.md). Articles:
 [the blog](../../ai/superpowers/specs/2026-12-23-blog-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
@@ -73,7 +75,8 @@ limits count the address of the connection, which is then the one of the proxy.
 Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
 and `EMAIL_FROM`.
 
-`MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form.
+`MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form and
+about individual orders.
 
 `S3_ENDPOINT` is left out for AWS S3. Every other variable is required. With a missing or wrong one
 the app does not start and lists each by name, without its value.
