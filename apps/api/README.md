@@ -24,8 +24,9 @@ email is the user's:
 [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
 [upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md) and
 [photos of products](../../ai/superpowers/specs/2026-12-23-product-photos-design.md). The contact
-form: [contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Requests
-for a pair that the catalog does not have:
+form: [contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Pickup
+and the courier: [delivery](../../ai/superpowers/specs/2026-12-23-delivery-design.md). Requests for
+a pair that the catalog does not have:
 [individual orders](../../ai/superpowers/specs/2026-12-23-individual-orders-design.md). Articles:
 [the blog](../../ai/superpowers/specs/2026-12-23-blog-design.md).
 
