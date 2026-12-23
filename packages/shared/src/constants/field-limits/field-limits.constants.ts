@@ -29,6 +29,6 @@ export const STOCK_CHANGE_MAX = 100_000
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/
-export const PHONE_PATTERN = /^\+?\d{10,15}$/
+export const PHONE_PATTERN = /^\d{1,20}$/
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i

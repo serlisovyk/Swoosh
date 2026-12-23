@@ -16,8 +16,9 @@ MY-842. What a client of `/graphql` gets, on top of
 
 ## Profile and address
 
-- The profile is `name` and `phone`, read with `me`. The address is `company`, `region`, `city`,
-  `street`, `house` and `postalCode`. Every field of both may be empty (`null`).
+- The profile is `name` and `phone`, read with `me`. A phone is 1 to 20 digits and nothing else. The
+  address is `company`, `region`, `city`, `street`, `house` and `postalCode`. Every field of both
+  may be empty (`null`).
 - In a change, a field that is not sent stays and `null` clears it. An empty string is `REQUIRED`.
 - Without a saved address `myAddress` answers `null`.
 - A customer reaches only their own data: no operation takes the id of a user.

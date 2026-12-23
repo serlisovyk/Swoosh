@@ -35,7 +35,7 @@ describe('NewUserInput', () => {
   })
 
   test('takes a name and a phone', async () => {
-    const input = { ...INPUT, name: 'Ann', phone: '+79161234567' }
+    const input = { ...INPUT, name: 'Ann', phone: '79161234567' }
 
     expect(await transform(input)).toEqual(input)
   })
@@ -72,7 +72,7 @@ describe('NewUserInput', () => {
     ['name', 'WWW.EVIL.RU', 'INVALID'],
     ['name', 'приз.рф', 'INVALID'],
     ['name', 'Ann\nevil.com', 'INVALID'],
-    ['phone', '12345', 'INVALID'],
+    ['phone', '+79161234567', 'INVALID'],
   ])('refuses the %s %j as %s', async (field, value, code) => {
     const error = await transform({ ...INPUT, [field]: value }).catch(
       (reason: unknown) => reason,
