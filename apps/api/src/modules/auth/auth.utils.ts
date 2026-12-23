@@ -3,14 +3,14 @@ import type { ServerResponse } from 'node:http'
 import {
   SESSION_COOKIE_NAME,
   SESSION_LIFETIME_SECONDS,
-  SESSION_TOKEN_BYTES,
+  TOKEN_BYTES,
 } from './auth.constants'
 
-export function createSessionToken(): string {
-  return randomBytes(SESSION_TOKEN_BYTES).toString('base64url')
+export function createToken(): string {
+  return randomBytes(TOKEN_BYTES).toString('base64url')
 }
 
-export function hashSessionToken(token: string): string {
+export function hashToken(token: string): string {
   return createHash('sha256').update(token).digest('hex')
 }
 

@@ -8,7 +8,7 @@ import {
 } from '@/modules/users'
 import { AuthRepository } from './auth.repository'
 import type { LoginInput } from './auth.input'
-import { createSessionToken, hashSessionToken } from './auth.utils'
+import { createToken, hashToken } from './auth.utils'
 import {
   EXPIRED_SESSIONS_CRON,
   EXPIRED_SESSIONS_JOB,
@@ -48,12 +48,12 @@ export class AuthService {
   async logout(token: string | undefined): Promise<void> {
     if (!token) return
 
-    await this.authRepository.deleteSession(hashSessionToken(token))
+    await this.authRepository.deleteSession(hashToken(token))
   }
 
   async findSessionUser(token: string): Promise<User | undefined> {
     const userId = await this.authRepository.findSessionUserId(
-      hashSessionToken(token),
+      hashToken(token),
       new Date(),
     )
 
@@ -63,11 +63,11 @@ export class AuthService {
   }
 
   private async openSession(user: User): Promise<SignIn> {
-    const token = createSessionToken()
+    const token = createToken()
     const expiresAt = new Date(Date.now() + SESSION_LIFETIME_SECONDS * 1000)
 
     await this.authRepository.insertSession({
-      tokenHash: hashSessionToken(token),
+      tokenHash: hashToken(token),
       userId: user.id,
       expiresAt,
     })
