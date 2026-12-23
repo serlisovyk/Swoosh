@@ -1,8 +1,7 @@
 import { Button, Text } from 'react-email'
 import { SHOP_NAME } from '@swoosh/shared'
 import type { WelcomeTemplateProps } from '../../email.types'
-import { LayoutTemplate } from '../layout'
-import { BUTTON_STYLE } from './welcome.styles'
+import { BUTTON_STYLE, LayoutTemplate } from '../layout'
 
 export function WelcomeTemplate({ name, shopUrl }: WelcomeTemplateProps) {
   const greeting = name ? `Здравствуйте, ${name}!` : 'Здравствуйте!'
