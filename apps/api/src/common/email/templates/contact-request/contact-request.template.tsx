@@ -1,7 +1,6 @@
 import { Text } from 'react-email'
 import type { ContactRequestDetails } from '../../email.types'
-import { LayoutTemplate } from '../layout'
-import { MESSAGE_STYLE } from './contact-request.styles'
+import { LayoutTemplate, MESSAGE_STYLE } from '../layout'
 
 export function ContactRequestTemplate({
   name,

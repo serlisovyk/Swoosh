@@ -14,3 +14,8 @@ export const BUTTON_STYLE = {
   padding: '12px 24px',
   borderRadius: '4px',
 }
+
+export const MESSAGE_STYLE = {
+  fontFamily: 'inherit',
+  whiteSpace: 'pre-wrap' as const,
+}
