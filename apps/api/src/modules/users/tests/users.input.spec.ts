@@ -70,7 +70,7 @@ describe('NewUserInput', () => {
     ['name', 'https://evil.io/gift', 'INVALID'],
     ['name', 'http://127.0.0.1', 'INVALID'],
     ['name', 'WWW.EVIL.IO', 'INVALID'],
-    ['name', 'приз.рф', 'INVALID'],
+    ['name', 'приз.онлайн', 'INVALID'],
     ['name', 'Ann\nevil.com', 'INVALID'],
     ['phone', '+12025550123', 'INVALID'],
   ])('refuses the %s %j as %s', async (field, value, code) => {

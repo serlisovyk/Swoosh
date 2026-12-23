@@ -40,5 +40,5 @@ one stays. Of two changes at the same moment one passes and the other gets `INVA
 ## Text
 
 - The NUL character in any text of any input is `INVALID` for that field.
-- A name with `://`, or with a dot right before two Latin letters or `рф`, as in a link, is
-  `INVALID`, at registration too: the name goes into letters.
+- A name with `://`, or with a dot right before two Latin letters or two small letters of another
+  alphabet, as in a link, is `INVALID`, at registration too: the name goes into letters.
