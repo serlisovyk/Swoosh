@@ -23,6 +23,16 @@ export const UPLOAD_KEY_PREFIX = 'uploads'
 
 export const FILE_KEY_PREFIX = 'files'
 
+export const ABANDONED_FILES_JOB = 'remove-abandoned-files'
+
+export const ABANDONED_FILES_CRON = '0 3 * * *'
+
+export const ABANDONED_AFTER_MS = 24 * 60 * 60 * 1000
+
+export const ABANDONED_FILES_LIMIT = 1000
+
+export const FILES_LEFT_MESSAGE = 'Some abandoned files were not removed'
+
 export const FILE_NOT_FOUND_MESSAGE = 'File not found'
 
 export const FILE_CHANGED_MESSAGE = 'The file changed while it was checked'

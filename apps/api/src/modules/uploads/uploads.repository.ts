@@ -1,8 +1,12 @@
 import { Injectable } from '@nestjs/common'
-import { and, eq } from 'drizzle-orm'
+import { and, eq, inArray, lte, ne } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { files } from './uploads.tables'
-import { FILE_NOT_INSERTED_MESSAGE, FILE_STATE } from './uploads.constants'
+import {
+  ABANDONED_FILES_LIMIT,
+  FILE_NOT_INSERTED_MESSAGE,
+  FILE_STATE,
+} from './uploads.constants'
 import type { FileRow, NewFileRow } from './uploads.types'
 
 @Injectable()
@@ -47,5 +51,25 @@ export class UploadsRepository {
       .returning({ id: files.id })
 
     return marked.length > 0
+  }
+
+  markAbandoned(createdBefore: Date): Promise<FileRow[]> {
+    const isUnused = ne(files.state, FILE_STATE.USED)
+
+    const abandoned = this.databaseService.db
+      .select({ id: files.id })
+      .from(files)
+      .where(and(isUnused, lte(files.createdAt, createdBefore)))
+      .limit(ABANDONED_FILES_LIMIT)
+
+    return this.databaseService.db
+      .update(files)
+      .set({ state: FILE_STATE.REMOVING })
+      .where(and(inArray(files.id, abandoned), isUnused))
+      .returning()
+  }
+
+  async deleteByIds(ids: string[]): Promise<void> {
+    await this.databaseService.db.delete(files).where(inArray(files.id, ids))
   }
 }

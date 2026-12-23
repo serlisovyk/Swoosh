@@ -6,12 +6,17 @@ import {
   type HttpException,
 } from '@nestjs/common'
 import type { Transaction } from '@/common/database'
+import { JobsService } from '@/common/jobs'
 import { StorageService } from '@/common/storage'
 import { ValidationException } from '@/common/validation'
 import { UploadsRepository } from './uploads.repository'
 import type { UploadInput } from './uploads.input'
 import { findWrongFields, toFileKey, toUploadKey } from './uploads.utils'
 import {
+  ABANDONED_AFTER_MS,
+  ABANDONED_FILES_CRON,
+  ABANDONED_FILES_JOB,
+  FILES_LEFT_MESSAGE,
   FILE_CHANGED_MESSAGE,
   FILE_NOT_FOUND_MESSAGE,
   FILE_STATE,
@@ -24,7 +29,14 @@ export class UploadsService {
   constructor(
     private readonly uploadsRepository: UploadsRepository,
     private readonly storageService: StorageService,
-  ) {}
+    jobsService: JobsService,
+  ) {
+    jobsService.register({
+      name: ABANDONED_FILES_JOB,
+      cron: ABANDONED_FILES_CRON,
+      handle: () => this.removeAbandoned(),
+    })
+  }
 
   async createUpload({ contentType, size }: UploadInput): Promise<Upload> {
     const key = randomUUID()
@@ -92,6 +104,30 @@ export class UploadsService {
     const isMarked = await this.uploadsRepository.markUsed(id, transaction)
 
     if (!isMarked) throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
+  }
+
+  async removeAbandoned(): Promise<void> {
+    const createdBefore = new Date(Date.now() - ABANDONED_AFTER_MS)
+
+    const abandoned = await this.uploadsRepository.markAbandoned(createdBefore)
+
+    const removedIds: string[] = []
+    let failure: unknown
+
+    for (const { id, key } of abandoned) {
+      try {
+        await this.storageService.remove(toUploadKey(key))
+        await this.storageService.remove(toFileKey(key))
+
+        removedIds.push(id)
+      } catch (error) {
+        failure = error
+      }
+    }
+
+    await this.uploadsRepository.deleteByIds(removedIds)
+
+    if (failure) throw new Error(FILES_LEFT_MESSAGE, { cause: failure })
   }
 
   private async findFile(id: string): Promise<FileRow> {

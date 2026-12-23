@@ -24,7 +24,7 @@ export async function startWhileUsersAreReadOnly(
   return results
 }
 
-async function waitForLockWaits(
+export async function waitForLockWaits(
   db: DatabaseService['db'],
   count: number,
 ): Promise<void> {
