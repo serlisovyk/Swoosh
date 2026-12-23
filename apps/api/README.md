@@ -62,8 +62,11 @@ pnpm db:up        # starts the database and waits until it is ready
 pnpm db:migrate   # applies the migrations that are not applied yet
 ```
 
-`pnpm db:down` stops it and keeps the data. The app starts without the database: only its queries
-fail.
+`pnpm db:down` stops it and keeps the data. The app starts without the database: its queries and
+adding a background job fail until the database is there.
+
+Background jobs live in the schema `pgboss` of the same database. The app creates and updates it at
+start, so its database user needs the right to create a schema.
 
 `pnpm test` needs no database. `pnpm test:integration` uses a second one, on port 5434, which
 `pnpm db:up` starts too. It is kept in memory: a restart empties it.

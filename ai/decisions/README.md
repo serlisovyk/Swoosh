@@ -35,4 +35,5 @@ without being asked; the author confirms it.
 - [Oxlint and Oxfmt instead of ESLint and Prettier](2026-12-22-oxlint-and-oxfmt.md)
 - [Jest runs the tests, not Vitest](2026-12-22-jest-over-vitest.md)
 - [SWC builds the API and the shared code](2026-12-22-swc-build.md)
+- [pg-boss for background jobs, no Redis](2026-12-23-pg-boss.md)
 - [Own logger on top of Nest's, no logging library](2026-12-22-own-logger.md)

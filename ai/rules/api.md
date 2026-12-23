@@ -56,6 +56,21 @@ A request goes one way: resolver or controller, service, repository.
 - A new constraint of class-validator that means more than `INVALID` gets its line in
   `common/validation`.
 
+## Background jobs
+
+- Work that calls a slow or unreliable service, such as an email or a photo, is a job: the request
+  only puts it into the queue with `jobsService.add(name, data)`.
+- A job that belongs to a change of data is added inside the same transaction, passed as the third
+  argument: a rollback removes the job too.
+- A feature registers its handler from its own module with `jobsService.register`, in a constructor:
+  the queue starts when all modules exist. The name is a constant of the feature.
+- The data is a class checked by class-validator when the job runs. It holds ids, not copies of
+  records, and no password or token: the queue stores it as it is.
+- A handler may run twice for one job, so the second run must do no harm.
+- `cron` makes a job run on a schedule, in UTC and once for all servers. It has no `data`; a job
+  without `cron` always names its class. A schedule that leaves the code is removed at the next
+  start.
+
 ## Limits and captcha
 
 - Every query and mutation has the general limit of `common/throttler`: there is nothing to add.
