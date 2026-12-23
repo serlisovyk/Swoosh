@@ -35,6 +35,9 @@ export const FAVORITES_MAX = 200
 export const CART_ITEMS_MAX = 20
 export const CART_ITEM_QUANTITY_MAX = 10
 
+export const PROMO_CODE_MAX_LENGTH = 30
+export const PROMO_CODE_USES_MAX = 1_000_000
+
 export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/

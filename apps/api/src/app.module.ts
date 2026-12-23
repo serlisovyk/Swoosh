@@ -18,6 +18,7 @@ import { FavoritesModule } from '@/modules/favorites'
 import { IndividualOrdersModule } from '@/modules/individual-orders'
 import { NewsletterModule } from '@/modules/newsletter'
 import { ProductsModule } from '@/modules/products'
+import { PromoCodesModule } from '@/modules/promo-codes'
 import { SystemModule } from '@/modules/system'
 import { UploadsModule } from '@/modules/uploads'
 import { UsersModule } from '@/modules/users'
@@ -46,6 +47,7 @@ import { UsersModule } from '@/modules/users'
     FavoritesModule,
     CartModule,
     NewsletterModule,
+    PromoCodesModule,
   ],
 })
 export class AppModule {}
