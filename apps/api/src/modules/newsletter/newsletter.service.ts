@@ -1,6 +1,12 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
+import { toPageWindow, type Page } from '@/common/pagination'
 import { NewsletterRepository } from './newsletter.repository'
-import type { NewsletterSubscriptionInput } from './newsletter.input'
+import type {
+  NewsletterSubscriptionInput,
+  NewsletterSubscriptionsInput,
+} from './newsletter.input'
+import { SUBSCRIPTION_NOT_FOUND_MESSAGE } from './newsletter.constants'
+import type { NewsletterSubscription } from './newsletter.types'
 
 @Injectable()
 export class NewsletterService {
@@ -8,5 +14,19 @@ export class NewsletterService {
 
   subscribe(input: NewsletterSubscriptionInput): Promise<void> {
     return this.newsletterRepository.insertIfNew(input)
+  }
+
+  findPage(
+    input: NewsletterSubscriptionsInput,
+  ): Promise<Page<NewsletterSubscription>> {
+    return this.newsletterRepository.findPage(toPageWindow(input))
+  }
+
+  async delete(id: string): Promise<void> {
+    const isDeleted = await this.newsletterRepository.delete(id)
+
+    if (!isDeleted) {
+      throw new NotFoundException(SUBSCRIPTION_NOT_FOUND_MESSAGE)
+    }
   }
 }

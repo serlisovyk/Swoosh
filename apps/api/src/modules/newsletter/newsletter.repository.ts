@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common'
+import { desc, eq } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
 import { newsletterSubscriptions } from './newsletter.tables'
 import type { NewsletterSubscriptionInput } from './newsletter.input'
+import type { NewsletterSubscription } from './newsletter.types'
 
 @Injectable()
 export class NewsletterRepository {
@@ -12,5 +15,34 @@ export class NewsletterRepository {
       .insert(newsletterSubscriptions)
       .values(row)
       .onConflictDoNothing()
+  }
+
+  async findPage({
+    limit,
+    offset,
+  }: PageWindow): Promise<Page<NewsletterSubscription>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(newsletterSubscriptions)
+        .orderBy(
+          desc(newsletterSubscriptions.createdAt),
+          desc(newsletterSubscriptions.id),
+        )
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(newsletterSubscriptions),
+    ])
+
+    return { items, total }
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(newsletterSubscriptions)
+      .where(eq(newsletterSubscriptions.id, id))
+      .returning({ id: newsletterSubscriptions.id })
+
+    return deleted.length > 0
   }
 }

@@ -1,10 +1,20 @@
-import { Args, Mutation, Resolver } from '@nestjs/graphql'
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
+import { IdArg } from '@/common/graphql'
+import type { Page } from '@/common/pagination'
+import { Roles, USER_ROLE } from '@/modules/users'
 import { NewsletterService } from './newsletter.service'
-import { NewsletterSubscriptionInput } from './newsletter.input'
+import {
+  NewsletterSubscriptionInput,
+  NewsletterSubscriptionsInput,
+} from './newsletter.input'
 import { SUBSCRIBE_LIMIT } from './newsletter.constants'
+import {
+  NewsletterSubscription,
+  NewsletterSubscriptionsPage,
+} from './newsletter.types'
 
 @Resolver()
 export class NewsletterResolver {
@@ -18,6 +28,22 @@ export class NewsletterResolver {
     @Args('input') input: NewsletterSubscriptionInput,
   ): Promise<boolean> {
     await this.newsletterService.subscribe(input)
+
+    return true
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => NewsletterSubscriptionsPage)
+  newsletterSubscriptions(
+    @Args('input') input: NewsletterSubscriptionsInput,
+  ): Promise<Page<NewsletterSubscription>> {
+    return this.newsletterService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Boolean)
+  async deleteNewsletterSubscription(@IdArg() id: string): Promise<boolean> {
+    await this.newsletterService.delete(id)
 
     return true
   }
