@@ -13,12 +13,11 @@ import sharp from 'sharp'
 import { PRODUCT_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
-import { UploadsService } from '@/modules/uploads'
 import { askAs } from '@/tests/utils/account.utils'
 import { createTestApp } from '@/tests/utils/app.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
-import { createCameraPicture } from '@/tests/utils/image.utils'
 import { waitForAllJobs, waitForJob } from '@/tests/utils/jobs.utils'
+import { countSizeObjects, uploadPhoto } from '@/tests/utils/photos.utils'
 import { UNKNOWN_ID } from '@/tests/utils/products.constants'
 import {
   createProduct,
@@ -27,7 +26,6 @@ import {
   removeProducts,
 } from '@/tests/utils/products.utils'
 import { PNG_FILE } from '@/tests/utils/sample-files.constants'
-import { putFile } from '@/tests/utils/storage.utils'
 
 const JOB_TIMEOUT_MS = 30_000
 
@@ -109,22 +107,6 @@ describe('photos of products', () => {
     await app.close()
   })
 
-  async function uploadFile(bytes?: Buffer): Promise<string> {
-    const uploads = app.get(UploadsService)
-    const picture = bytes ?? (await createCameraPicture(800, 400))
-    const contentType = bytes ? 'image/png' : 'image/jpeg'
-
-    const { id, url } = await uploads.createUpload({
-      contentType,
-      size: picture.length,
-    })
-
-    await putFile(url, Uint8Array.from(picture), contentType)
-    await uploads.finishUpload(id)
-
-    return id
-  }
-
   function update(photos: unknown, id = productId): Promise<unknown> {
     return askAs(app, cookie, UPDATE, { id, input: { photos } })
   }
@@ -163,19 +145,9 @@ describe('photos of products', () => {
     return rowCount
   }
 
-  async function countSizeObjects(photoId: string): Promise<number> {
-    const objects = await Promise.all(
-      [360, 768, 1920].map((width) =>
-        storage.readStart(`files/photos/${photoId}-${width}.webp`, 1),
-      ),
-    )
-
-    return objects.filter(Boolean).length
-  }
-
   test('shows the photos in order while their sizes are being made', async () => {
-    const first = await uploadFile()
-    const second = await uploadFile()
+    const first = await uploadPhoto(app)
+    const second = await uploadPhoto(app)
 
     const answer = await update([
       { fileId: first, alt: '  From the side  ' },
@@ -206,7 +178,7 @@ describe('photos of products', () => {
   })
 
   test('gives the addresses, widths and heights of ready sizes', async () => {
-    await update([{ fileId: await uploadFile(), alt: 'From the side' }])
+    await update([{ fileId: await uploadPhoto(app), alt: 'From the side' }])
 
     await waitForAllJobs(database, JOB)
 
@@ -234,7 +206,7 @@ describe('photos of products', () => {
   test('marks a broken picture as failed, logs why and does not try again', async () => {
     const warn = jest.spyOn(Logger.prototype, 'warn')
 
-    await update([{ fileId: await uploadFile(PNG_FILE), alt: 'Broken' }])
+    await update([{ fileId: await uploadPhoto(app, PNG_FILE), alt: 'Broken' }])
 
     await waitForAllJobs(database, JOB)
 
@@ -246,8 +218,8 @@ describe('photos of products', () => {
   })
 
   test('keeps the sizes of a photo that gets another place and description', async () => {
-    const first = await uploadFile()
-    const second = await uploadFile()
+    const first = await uploadPhoto(app)
+    const second = await uploadPhoto(app)
 
     await update([
       { fileId: first, alt: 'First' },
@@ -268,7 +240,7 @@ describe('photos of products', () => {
   })
 
   test('leaves the photos of an edit without them', async () => {
-    const fileId = await uploadFile()
+    const fileId = await uploadPhoto(app)
 
     await update([{ fileId, alt: 'Stays' }])
     await askAs(app, cookie, UPDATE, { id: productId, input: { isHit: false } })
@@ -279,8 +251,8 @@ describe('photos of products', () => {
   })
 
   test('removes the sizes of a replaced photo and gives its file back', async () => {
-    const old = await uploadFile()
-    const next = await uploadFile()
+    const old = await uploadPhoto(app)
+    const next = await uploadPhoto(app)
 
     await update([{ fileId: old, alt: 'Old' }])
     await waitForAllJobs(database, JOB)
@@ -290,7 +262,7 @@ describe('photos of products', () => {
     await update([{ fileId: next, alt: 'New' }])
     await waitForAllJobs(database, JOB)
 
-    expect(await countSizeObjects(oldPhotoId)).toBe(0)
+    expect(await countSizeObjects(app, oldPhotoId)).toBe(0)
     expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'USED' })
     expect(await findPhotos()).toMatchObject([{ fileId: next }])
 
@@ -302,7 +274,7 @@ describe('photos of products', () => {
   })
 
   test('leaves nothing of a photo that is removed while its job runs', async () => {
-    const fileId = await uploadFile()
+    const fileId = await uploadPhoto(app)
     const read = storage.read.bind(storage)
     let photoId = ''
 
@@ -317,12 +289,12 @@ describe('photos of products', () => {
     await update([{ fileId, alt: 'Gone' }])
     await waitForAllJobs(database, JOB)
 
-    expect(await countSizeObjects(photoId)).toBe(0)
+    expect(await countSizeObjects(app, photoId)).toBe(0)
     expect(await findPhotos()).toEqual([])
   })
 
   test('removes what it wrote for a photo that is gone by the end', async () => {
-    const fileId = await uploadFile()
+    const fileId = await uploadPhoto(app)
     const write = storage.write.bind(storage)
     let photoId = ''
 
@@ -337,13 +309,13 @@ describe('photos of products', () => {
     await waitForAllJobs(database, JOB)
 
     expect(photoId).not.toBe('')
-    expect(await countSizeObjects(photoId)).toBe(0)
+    expect(await countSizeObjects(app, photoId)).toBe(0)
   })
 
   test('tries again when the storage fails', async () => {
     jest.spyOn(storage, 'write').mockRejectedValue(new Error('No storage'))
 
-    await update([{ fileId: await uploadFile(), alt: 'Waits' }])
+    await update([{ fileId: await uploadPhoto(app), alt: 'Waits' }])
     await waitForJob(database, JOB, 'retry')
 
     expect(await findPhotos()).toMatchObject([{ state: 'PENDING', sizes: [] }])
@@ -357,7 +329,7 @@ describe('photos of products', () => {
   })
 
   test('takes each file once when two edits send it at the same moment', async () => {
-    const fileId = await uploadFile()
+    const fileId = await uploadPhoto(app)
     const photos = [{ fileId, alt: 'Once' }]
 
     const answers = await Promise.all([update(photos), update(photos)])
@@ -372,8 +344,8 @@ describe('photos of products', () => {
   })
 
   test('changes nothing when a file cannot be taken', async () => {
-    const taken = await uploadFile()
-    const free = await uploadFile()
+    const taken = await uploadPhoto(app)
+    const free = await uploadPhoto(app)
     const other = await createProduct(app, cookie, categoryId, {
       slug: 'other',
     })
