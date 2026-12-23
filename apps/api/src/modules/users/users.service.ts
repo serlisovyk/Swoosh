@@ -2,9 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { hash, verify } from 'argon2'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import type { Transaction } from '@/common/database'
+import { toPageWindow, type Page } from '@/common/pagination'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
-import type { AddressInput, NewUserInput, ProfileInput } from './users.input'
+import type {
+  AddressInput,
+  NewUserInput,
+  ProfileInput,
+  UsersInput,
+} from './users.input'
 import { USER_ROLE } from './users.constants'
 import type {
   Address,
@@ -52,6 +58,10 @@ export class UsersService {
     const passwordHash = await hash(password)
 
     await this.usersRepository.update(userId, { passwordHash }, transaction)
+  }
+
+  findPage({ search, ...input }: UsersInput): Promise<Page<User>> {
+    return this.usersRepository.findPage(search, toPageWindow(input))
   }
 
   async updateProfile(userId: string, input: ProfileInput): Promise<User> {

@@ -1,4 +1,5 @@
 import { Field, ID, ObjectType, registerEnumType } from '@nestjs/graphql'
+import { createPageType } from '@/common/pagination'
 import type { addresses, users } from './users.tables'
 import { USER_ROLE } from './users.constants'
 
@@ -30,6 +31,9 @@ export class User {
   @Field()
   createdAt!: Date
 }
+
+@ObjectType()
+export class UsersPage extends createPageType(User) {}
 
 export interface UserWithPasswordHash extends User {
   passwordHash: string

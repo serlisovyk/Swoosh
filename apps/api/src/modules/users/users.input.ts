@@ -15,6 +15,7 @@ import {
   PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
 } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
@@ -74,4 +75,13 @@ export class AddressInput {
 
   @AddressField()
   postalCode?: string | null
+}
+
+@InputType()
+export class UsersInput extends PaginationInput {
+  @Field(() => String, { nullable: true })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @MaxLength(EMAIL_MAX_LENGTH)
+  search?: string | null
 }

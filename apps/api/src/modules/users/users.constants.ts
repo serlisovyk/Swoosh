@@ -6,4 +6,6 @@ export const USER_ROLE = {
 
 export const ROLES_KEY = 'roles'
 
+export const LIKE_WILDCARD_PATTERN = /[\\%_]/g
+
 export const NAME_WITHOUT_LINK_PATTERN = /^(?!.*(\.[a-z]{2}|\.рф|:\/\/))/is

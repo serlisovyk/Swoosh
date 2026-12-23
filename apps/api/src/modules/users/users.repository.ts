@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common'
-import { and, eq } from 'drizzle-orm'
+import { and, desc, eq, ilike } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
 import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
+import { toContainsPattern } from './users.utils'
 import { USER_ROLE } from './users.constants'
 import type {
   Address,
@@ -37,6 +39,28 @@ export class UsersRepository {
       .returning(USER_COLUMNS)
 
     return user
+  }
+
+  async findPage(
+    search: string | null | undefined,
+    { limit, offset }: PageWindow,
+  ): Promise<Page<User>> {
+    const filter = search
+      ? ilike(users.email, toContainsPattern(search))
+      : undefined
+
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select(USER_COLUMNS)
+        .from(users)
+        .where(filter)
+        .orderBy(desc(users.createdAt), desc(users.id))
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(users, filter),
+    ])
+
+    return { items, total }
   }
 
   async findById(id: string): Promise<User | undefined> {

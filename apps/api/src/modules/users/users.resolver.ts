@@ -1,12 +1,21 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { CurrentUser } from '@/common/access'
+import type { Page } from '@/common/pagination'
 import { UsersService } from './users.service'
-import { AddressInput, ProfileInput } from './users.input'
-import { Address, User } from './users.types'
+import { AddressInput, ProfileInput, UsersInput } from './users.input'
+import { Roles } from './roles.decorator'
+import { USER_ROLE } from './users.constants'
+import { Address, User, UsersPage } from './users.types'
 
 @Resolver()
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
+
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => UsersPage)
+  users(@Args('input') input: UsersInput): Promise<Page<User>> {
+    return this.usersService.findPage(input)
+  }
 
   @Mutation(() => User)
   updateProfile(
