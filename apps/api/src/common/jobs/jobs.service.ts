@@ -93,6 +93,22 @@ export class JobsService
         for (const job of jobs) await this.run(definition, job)
       })
     }
+
+    await this.updateSchedules()
+  }
+
+  private async updateSchedules(): Promise<void> {
+    for (const { name, cron } of this.definitions) {
+      if (cron) await this.boss.schedule(name, cron)
+    }
+
+    for (const { name } of await this.boss.getSchedules()) {
+      const isScheduled = this.definitions.some(
+        (definition) => definition.name === name && definition.cron,
+      )
+
+      if (!isScheduled) await this.boss.unschedule(name)
+    }
   }
 
   private async run(

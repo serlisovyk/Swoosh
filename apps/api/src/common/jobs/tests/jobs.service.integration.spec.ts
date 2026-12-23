@@ -120,6 +120,42 @@ describe('JobsService with the queue', () => {
     expect(rows).toEqual([{ data: { subject: 'Saved' } }])
   })
 
+  test('keeps one schedule when two servers register it', async () => {
+    const job = {
+      name: 'close-unpaid-orders',
+      handle: sendLetter,
+      cron: '0 3 * * *',
+    }
+
+    const servers = [await createJobsApp(job), await createJobsApp(job)]
+
+    const { rows } = await database.db.$client.query(
+      'select name, cron from pgboss.schedule',
+    )
+
+    for (const server of servers) await server.close()
+
+    expect(rows).toEqual([{ name: 'close-unpaid-orders', cron: '0 3 * * *' }])
+  })
+
+  test('forgets a schedule that left the code', async () => {
+    const job = { name: 'old-report', handle: sendLetter }
+
+    const oldServer = await createJobsApp({ ...job, cron: '0 3 * * *' })
+
+    await oldServer.close()
+
+    const newServer = await createJobsApp(job)
+
+    await newServer.close()
+
+    const { rows } = await database.db.$client.query(
+      "select name from pgboss.schedule where name = 'old-report'",
+    )
+
+    expect(rows).toEqual([])
+  })
+
   test('finishes a running job before the database closes', async () => {
     const started = Promise.withResolvers<void>()
     const finish = Promise.withResolvers<void>()
