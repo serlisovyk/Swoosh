@@ -65,7 +65,11 @@ export class ArticlePhotosRepository {
       .values(rows)
       .onConflictDoUpdate({
         target: articlePhotos.fileId,
-        set: { alt: sql`excluded.alt`, position: sql`excluded.position` },
+        set: {
+          isCover: sql`excluded.is_cover`,
+          alt: sql`excluded.alt`,
+          position: sql`excluded.position`,
+        },
       })
   }
 

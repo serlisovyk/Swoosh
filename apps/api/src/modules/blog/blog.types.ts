@@ -53,6 +53,9 @@ export class ArticlePreview {
 export class Article extends ArticlePreview {
   @Field()
   text!: string
+
+  @Field(() => [ArticlePhoto])
+  photos!: ArticlePhoto[]
 }
 
 @ObjectType()

@@ -8,6 +8,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import { ARTICLE_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { IMAGE_TYPE } from '@/modules/uploads/uploads.constants'
 import { askAs } from '@/tests/utils/account.utils'
@@ -23,7 +24,9 @@ const JOB = 'sync-article-photo-sizes'
 
 const PHOTO = 'fileId alt state sizes { url width height }'
 
-const PHOTOS = `id cover { ${PHOTO} }`
+const PREVIEW = `id cover { ${PHOTO} }`
+
+const PHOTOS = `${PREVIEW} photos { ${PHOTO} }`
 
 const CREATE = `mutation ($input: ArticleInput!) {
   createArticle(input: $input) { ${PHOTOS} }
@@ -44,11 +47,11 @@ const ADMIN_ARTICLE = `query ($id: ID!) {
 }`
 
 const ADMIN_ARTICLES = `query {
-  adminArticles(input: {}) { items { ${PHOTOS} } }
+  adminArticles(input: {}) { items { ${PREVIEW} } }
 }`
 
 const ARTICLES = `query {
-  articles(input: {}) { items { ${PHOTOS} } total }
+  articles(input: {}) { items { ${PREVIEW} } total }
 }`
 
 const ARTICLE = `query ($slug: String!) {
@@ -65,7 +68,9 @@ interface PhotoAnswer {
 }
 
 interface ArticleAnswer {
-  data: { adminArticle: { cover: PhotoAnswer | null } }
+  data: {
+    adminArticle: { cover: PhotoAnswer | null; photos: PhotoAnswer[] }
+  }
 }
 
 function isArticleAnswer(value: unknown): value is ArticleAnswer {
@@ -137,12 +142,26 @@ describe('photos of articles', () => {
     return ask(UPDATE, { id, input })
   }
 
-  async function findCover(id = articleId): Promise<PhotoAnswer | null> {
+  async function findArticle(
+    id = articleId,
+  ): Promise<ArticleAnswer['data']['adminArticle']> {
     const answer = await ask(ADMIN_ARTICLE, { id })
 
     if (!isArticleAnswer(answer)) throw new Error('No article in the answer')
 
-    return answer.data.adminArticle.cover
+    return answer.data.adminArticle
+  }
+
+  async function findCover(id = articleId): Promise<PhotoAnswer | null> {
+    const { cover } = await findArticle(id)
+
+    return cover
+  }
+
+  async function findPhotos(): Promise<PhotoAnswer[]> {
+    const { photos } = await findArticle()
+
+    return photos
   }
 
   async function findFileStates(): Promise<unknown> {
@@ -197,16 +216,138 @@ describe('photos of articles', () => {
 
     expect(response.headers.get('content-type')).toBe(IMAGE_TYPE.WEBP)
 
-    const article = { id: articleId, cover: ready }
+    const preview = { id: articleId, cover: ready }
 
     expect(await ask(ADMIN_ARTICLES)).toEqual({
-      data: { adminArticles: { items: [article] } },
+      data: { adminArticles: { items: [preview] } },
     })
     expect(await sendQuery(app, ARTICLES)).toEqual({
-      data: { articles: { items: [article], total: 1 } },
+      data: { articles: { items: [preview], total: 1 } },
     })
     expect(await sendQuery(app, ARTICLE, { slug: 'sizes' })).toEqual({
-      data: { article },
+      data: { article: { ...preview, photos: [] } },
+    })
+  })
+
+  test('gives the photos of the text in their order with their sizes', async () => {
+    const first = await uploadPhoto(app)
+    const second = await uploadPhoto(app)
+
+    await update({
+      text: `![From above](${second})`,
+      photos: [
+        { fileId: first, alt: 'From the side' },
+        { fileId: second, alt: 'From above' },
+      ],
+    })
+    await waitForAllJobs(database, JOB)
+    await ask(PUBLISH, { id: articleId })
+
+    const photos = await findPhotos()
+
+    expect(photos).toMatchObject([
+      { fileId: first, alt: 'From the side', state: 'READY' },
+      { fileId: second, alt: 'From above', state: 'READY' },
+    ])
+    expect(photos[0]?.sizes).toHaveLength(3)
+    expect(await findCover()).toBeNull()
+    expect(await sendQuery(app, ARTICLE, { slug: 'sizes' })).toEqual({
+      data: { article: { id: articleId, cover: null, photos } },
+    })
+
+    await database.db.$client.query(
+      'update article_photos set position = 1 - position',
+    )
+
+    expect(await findPhotos()).toEqual([photos[1], photos[0]])
+  })
+
+  test('keeps a photo that stays in the list and removes one that left', async () => {
+    const stays = await uploadPhoto(app)
+    const leaves = await uploadPhoto(app)
+    const main = await uploadPhoto(app)
+
+    await update({
+      ...toCoverInput(main),
+      photos: [
+        { fileId: leaves, alt: 'Leaves' },
+        { fileId: stays, alt: 'Stays' },
+      ],
+    })
+    await waitForAllJobs(database, JOB)
+
+    const [removed, kept] = await findPhotos()
+    const cover = await findCover()
+
+    await update({ photos: [{ fileId: stays, alt: 'Moved' }] })
+    await update({ title: 'New' })
+    await waitForAllJobs(database, JOB)
+
+    expect(await findPhotos()).toEqual([{ ...kept, alt: 'Moved' }])
+    expect(await findCover()).toEqual(cover)
+    expect(await findFileStates()).toEqual({
+      [stays]: 'USED',
+      [leaves]: 'READY',
+      [main]: 'USED',
+    })
+
+    const response = await fetch(removed?.sizes[0]?.url ?? '')
+
+    expect(response.ok).toBe(false)
+
+    await update({ photos: [] })
+    await waitForAllJobs(database, JOB)
+
+    expect(await findPhotos()).toEqual([])
+    expect(await findCover()).toEqual(cover)
+  })
+
+  test('takes a file as the cover or as a photo of the text, not both', async () => {
+    const fileId = await uploadPhoto(app)
+    const photos = [{ fileId, alt: 'A shoe' }]
+
+    const isTaken = refusal({
+      code: 'VALIDATION_FAILED',
+      fields: { cover: 'TAKEN' },
+    })
+
+    expect(await update({ ...toCoverInput(fileId), photos })).toMatchObject(
+      isTaken,
+    )
+
+    await update(toCoverInput(fileId))
+
+    expect(await update({ photos })).toMatchObject(isTaken)
+    expect(await findFileStates()).toEqual({ [fileId]: 'USED' })
+
+    await update({ cover: null, photos })
+
+    expect(await update(toCoverInput(fileId))).toMatchObject(isTaken)
+
+    await waitForAllJobs(database, JOB)
+  })
+
+  test('swaps the cover and a photo of the text and keeps their sizes', async () => {
+    const first = await uploadPhoto(app)
+    const second = await uploadPhoto(app)
+
+    await update({
+      ...toCoverInput(first, 'First'),
+      photos: [{ fileId: second, alt: 'Second' }],
+    })
+    await waitForAllJobs(database, JOB)
+
+    const { cover, photos } = await findArticle()
+
+    await update({
+      ...toCoverInput(second, 'Second'),
+      photos: [{ fileId: first, alt: 'First' }],
+    })
+
+    expect(cover).toMatchObject({ fileId: first, state: 'READY' })
+    expect(await findArticle()).toMatchObject({
+      cover: photos[0],
+      photos: [cover],
     })
   })
 
@@ -262,11 +403,16 @@ describe('photos of articles', () => {
     const other = await uploadPhoto(app)
     const otherId = await createArticle('care')
 
-    await update(toCoverInput(own))
+    const inText = await uploadPhoto(app)
+
+    await update({
+      ...toCoverInput(own),
+      photos: [{ fileId: inText, alt: 'In the text' }],
+    })
     await update(toCoverInput(other), otherId)
     await waitForAllJobs(database, JOB)
 
-    const [ownPhotoId = ''] = await findPhotoIds()
+    const ownPhotoIds = await findPhotoIds()
     const [otherPhotoId = ''] = await findPhotoIds(otherId)
 
     expect(await ask(DELETE, { id: articleId })).toEqual({
@@ -275,10 +421,19 @@ describe('photos of articles', () => {
 
     await waitForAllJobs(database, JOB)
 
-    expect(await countSizeObjects(app, ownPhotoId)).toBe(0)
+    expect(ownPhotoIds).toHaveLength(2)
+
+    for (const photoId of ownPhotoIds) {
+      expect(await countSizeObjects(app, photoId)).toBe(0)
+    }
+
     expect(await countSizeObjects(app, otherPhotoId)).toBe(3)
     expect(await findCover(otherId)).toMatchObject({ state: 'READY' })
-    expect(await findFileStates()).toEqual({ [own]: 'READY', [other]: 'USED' })
+    expect(await findFileStates()).toEqual({
+      [own]: 'READY',
+      [inText]: 'READY',
+      [other]: 'USED',
+    })
   })
 
   test('gives back a cover that is set while the article is deleted', async () => {
@@ -343,6 +498,29 @@ describe('photos of articles', () => {
     ).toEqual({ data: { adminArticle: { title: 'Title' } } })
 
     await waitForAllJobs(database, JOB)
+  })
+
+  const photo = { fileId: UNKNOWN_ID, alt: 'A shoe' }
+
+  test.each([
+    ['no list', null, 'photos'],
+    ['one file twice', [photo, photo], 'photos'],
+    [
+      'too many photos',
+      Array.from({ length: ARTICLE_PHOTOS_MAX + 1 }, (_, index) => ({
+        ...photo,
+        fileId: UNKNOWN_ID.replace(/00$/, String(index).padStart(2, '0')),
+      })),
+      'photos',
+    ],
+    ['an empty description', [{ ...photo, alt: ' ' }], 'photos.0.alt'],
+  ])('refuses photos of the text with %s', async (_, photos, field) => {
+    expect(await update({ photos })).toMatchObject(
+      refusal({
+        code: 'VALIDATION_FAILED',
+        fields: { [field]: expect.any(String) },
+      }),
+    )
   })
 
   test.each([

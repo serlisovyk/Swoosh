@@ -7,6 +7,8 @@ import {
 } from '@nestjs/graphql'
 import { Transform, Type } from 'class-transformer'
 import {
+  ArrayMaxSize,
+  ArrayUnique,
   IsNotEmpty,
   IsOptional,
   Matches,
@@ -16,6 +18,7 @@ import {
   ValidateNested,
 } from 'class-validator'
 import {
+  ARTICLE_PHOTOS_MAX,
   ARTICLE_SUMMARY_MAX_LENGTH,
   ARTICLE_TEXT_MAX_LENGTH,
   ARTICLE_TITLE_MAX_LENGTH,
@@ -62,12 +65,21 @@ class ArticleChangesInput extends ArticleInput {
   @ValidateNested()
   @Type(() => PhotoInput)
   cover?: PhotoInput | null
+
+  @Field(() => [PhotoInput])
+  @ArrayMaxSize(ARTICLE_PHOTOS_MAX)
+  @ArrayUnique(({ fileId }: PhotoInput) => fileId)
+  @ValidateNested({ each: true })
+  @Type(() => PhotoInput)
+  photos!: PhotoInput[]
 }
 
 @InputType()
 export class UpdateArticleInput extends PartialType(ArticleChangesInput, {
   skipNullProperties: false,
 }) {}
+
+export type ArticlePhotosInput = Pick<UpdateArticleInput, 'cover' | 'photos'>
 
 @InputType()
 export class PublishArticleInput {

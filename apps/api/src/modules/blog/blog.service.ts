@@ -65,7 +65,7 @@ export class BlogService {
 
   async update(
     id: string,
-    { cover, ...changes }: UpdateArticleInput,
+    { cover, photos, ...changes }: UpdateArticleInput,
   ): Promise<Article> {
     const row = await this.databaseService.db
       .transaction(async (transaction) => {
@@ -77,9 +77,7 @@ export class BlogService {
 
         if (!updated) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
 
-        if (cover !== undefined) {
-          await this.articlePhotosService.saveCover(id, cover, transaction)
-        }
+        await this.articlePhotosService.save(id, { cover, photos }, transaction)
 
         return updated
       })
@@ -106,7 +104,11 @@ export class BlogService {
 
       if (!isFound) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
 
-      await this.articlePhotosService.saveCover(id, null, transaction)
+      await this.articlePhotosService.save(
+        id,
+        { cover: null, photos: [] },
+        transaction,
+      )
 
       await this.blogRepository.delete(id, transaction)
     })

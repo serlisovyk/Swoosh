@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import type { Transaction } from '@/common/database'
-import { PhotosService, type PhotoInput } from '@/modules/photos'
+import { ValidationException } from '@/common/validation'
+import { PhotosService } from '@/modules/photos'
 import { ArticlePhotosRepository } from './article-photos.repository'
+import type { ArticlePhotosInput } from './blog.input'
 import { ARTICLE_PHOTO_SIZES_JOB } from './blog.constants'
 import type { ArticlePhotoRow, PhotoOfArticle } from './blog.types'
 
@@ -29,9 +32,9 @@ export class ArticlePhotosService {
     return rows.map((row) => this.toPhoto(row))
   }
 
-  async saveCover(
+  async save(
     articleId: string,
-    cover: PhotoInput | null,
+    { cover, photos }: ArticlePhotosInput,
     transaction: Transaction,
   ): Promise<void> {
     const saved = await this.articlePhotosRepository.findByArticleId(
@@ -39,10 +42,20 @@ export class ArticlePhotosService {
       transaction,
     )
 
+    const savedCover = saved.find(({ isCover }) => isCover) ?? null
+    const savedPhotos = saved.filter(({ isCover }) => !isCover)
+
+    const nextCover = cover === undefined ? savedCover : cover
+    const nextPhotos = photos ?? savedPhotos
+
+    if (nextPhotos.some(({ fileId }) => fileId === nextCover?.fileId)) {
+      throw new ValidationException({ cover: FIELD_ERROR_CODE.TAKEN })
+    }
+
     const listed = await this.photosService.exchangeFiles(
       ARTICLE_PHOTO_SIZES_JOB,
       saved,
-      cover ? [cover] : [],
+      nextCover ? [nextCover, ...nextPhotos] : nextPhotos,
       transaction,
     )
 
@@ -56,7 +69,11 @@ export class ArticlePhotosService {
 
     if (listed.length === 0) return
 
-    const rows = listed.map((photo) => ({ ...photo, articleId, isCover: true }))
+    const rows = listed.map((photo) => ({
+      ...photo,
+      articleId,
+      isCover: photo.fileId === nextCover?.fileId,
+    }))
 
     await this.articlePhotosRepository.save(rows, transaction)
   }

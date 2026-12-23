@@ -22,6 +22,7 @@ export function toArticlePreviews(
 
 export function toArticle(row: ArticleRow, photos: PhotoOfArticle[]): Article {
   const cover = photos.find(({ isCover }) => isCover) ?? null
+  const photosOfText = photos.filter(({ isCover }) => !isCover)
 
-  return { ...row, cover }
+  return { ...row, cover, photos: photosOfText }
 }
