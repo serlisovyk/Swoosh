@@ -97,7 +97,7 @@ describe('abandoned files', () => {
 
   function take(id: string): Promise<void> {
     return database.db.transaction((transaction) =>
-      uploads.markUsed(id, transaction),
+      uploads.markUsed([id], transaction),
     )
   }
 
@@ -139,7 +139,7 @@ describe('abandoned files', () => {
     let removal: Promise<void> | undefined
 
     await database.db.transaction(async (transaction) => {
-      await uploads.markUsed(id, transaction)
+      await uploads.markUsed([id], transaction)
 
       removal = uploads.removeAbandoned()
 

@@ -314,7 +314,7 @@ describe('uploads', () => {
 
   function take(id: string): Promise<void> {
     return database.db.transaction((transaction) =>
-      app.get(UploadsService).markUsed(id, transaction),
+      app.get(UploadsService).markUsed([id], transaction),
     )
   }
 
@@ -343,11 +343,23 @@ describe('uploads', () => {
     expect(await finish(id)).toHaveProperty('data.finishUpload.id', id)
   })
 
+  test('takes none of the files when one of them cannot be taken', async () => {
+    const ready = await uploadReady()
+    const { id: pending } = await createUpload('image/png', PNG_FILE.length)
+
+    const taking = database.db.transaction((transaction) =>
+      app.get(UploadsService).markUsed([ready, pending], transaction),
+    )
+
+    await expect(taking).rejects.toThrow('File not found')
+    expect(await findState()).not.toContainEqual({ state: 'USED' })
+  })
+
   test('takes a file only with the rest of the transaction', async () => {
     const id = await uploadReady()
 
     const save = database.db.transaction(async (transaction) => {
-      await app.get(UploadsService).markUsed(id, transaction)
+      await app.get(UploadsService).markUsed([id], transaction)
 
       throw new Error('The record was not saved')
     })
@@ -356,12 +368,58 @@ describe('uploads', () => {
     expect(await findState()).toEqual([{ state: 'READY' }])
   })
 
+  function release(id: string): Promise<void> {
+    return database.db.transaction((transaction) =>
+      app.get(UploadsService).markUnused([id], transaction),
+    )
+  }
+
   test('does not let a feature take a file that is not checked', async () => {
     const { id } = await createUpload('image/png', PNG_FILE.length)
 
     await expect(take(id)).rejects.toThrow('File not found')
     await expect(take(UNKNOWN_ID)).rejects.toThrow('File not found')
     expect(await findState()).toEqual([{ state: 'PENDING' }])
+  })
+
+  test('gives a used file back, so that it goes with the unused ones', async () => {
+    const id = await uploadReady()
+
+    await take(id)
+    await release(id)
+
+    expect(await findState()).toEqual([{ state: 'READY' }])
+  })
+
+  test('gives a file back only with the rest of the transaction', async () => {
+    const id = await uploadReady()
+
+    await take(id)
+
+    const removal = database.db.transaction(async (transaction) => {
+      await app.get(UploadsService).markUnused([id], transaction)
+
+      throw new Error('The record was not removed')
+    })
+
+    await expect(removal).rejects.toThrow('The record was not removed')
+    expect(await findState()).toEqual([{ state: 'USED' }])
+  })
+
+  test('does not give back a file that is not used', async () => {
+    const { id } = await createUpload('image/png', PNG_FILE.length)
+
+    await release(id)
+
+    expect(await findState()).toEqual([{ state: 'PENDING' }])
+  })
+
+  test('reads the content of a checked file', async () => {
+    const id = await uploadReady()
+
+    const content = await app.get(UploadsService).readContent(id)
+
+    expect(Buffer.from(content)).toEqual(PNG_FILE)
   })
 
   test.each([

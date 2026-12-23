@@ -43,14 +43,21 @@ export class UploadsRepository {
     return marked.length > 0
   }
 
-  async markUsed(id: string, transaction: Transaction): Promise<boolean> {
+  async markUsed(ids: string[], transaction: Transaction): Promise<number> {
     const marked = await transaction
       .update(files)
       .set({ state: FILE_STATE.USED })
-      .where(and(eq(files.id, id), eq(files.state, FILE_STATE.READY)))
+      .where(and(inArray(files.id, ids), eq(files.state, FILE_STATE.READY)))
       .returning({ id: files.id })
 
-    return marked.length > 0
+    return marked.length
+  }
+
+  async markUnused(ids: string[], transaction: Transaction): Promise<void> {
+    await transaction
+      .update(files)
+      .set({ state: FILE_STATE.READY })
+      .where(and(inArray(files.id, ids), eq(files.state, FILE_STATE.USED)))
   }
 
   markAbandoned(createdBefore: Date): Promise<FileRow[]> {

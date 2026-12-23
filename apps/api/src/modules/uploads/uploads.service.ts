@@ -100,10 +100,22 @@ export class UploadsService {
     return this.toUploadedFile(file)
   }
 
-  async markUsed(id: string, transaction: Transaction): Promise<void> {
-    const isMarked = await this.uploadsRepository.markUsed(id, transaction)
+  async markUsed(ids: string[], transaction: Transaction): Promise<void> {
+    const marked = await this.uploadsRepository.markUsed(ids, transaction)
 
-    if (!isMarked) throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
+    if (marked !== ids.length) {
+      throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
+    }
+  }
+
+  async markUnused(ids: string[], transaction: Transaction): Promise<void> {
+    await this.uploadsRepository.markUnused(ids, transaction)
+  }
+
+  async readContent(id: string): Promise<Uint8Array> {
+    const { key } = await this.findFile(id)
+
+    return this.storageService.read(toFileKey(key))
   }
 
   async removeAbandoned(): Promise<void> {
