@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { GqlExecutionContext } from '@nestjs/graphql'
-import { IS_PUBLIC_KEY } from '@/common/access'
+import { IS_PUBLIC_KEY, IS_USER_OPTIONAL_KEY } from '@/common/access'
 import { ROLES_KEY, type UserRole } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
@@ -28,18 +28,27 @@ export class AuthGuard implements CanActivate {
       operation,
     )
 
+    const isUserOptional = this.reflector.get<boolean | undefined>(
+      IS_USER_OPTIONAL_KEY,
+      operation,
+    )
+
     const roles = this.reflector.get<UserRole[] | undefined>(
       ROLES_KEY,
       operation,
     )
 
-    if (isPublic && !roles) return true
+    const isOpen = isPublic && !roles
+
+    if (isOpen && !isUserOptional) return true
 
     const { req } =
       GqlExecutionContext.create(context).getContext<GraphqlContext>()
 
     const token = readSessionToken(req.headers.cookie)
     const user = token && (await this.authService.findSessionUser(token))
+
+    if (!user && isOpen) return true
 
     if (!user) throw new UnauthorizedException()
 

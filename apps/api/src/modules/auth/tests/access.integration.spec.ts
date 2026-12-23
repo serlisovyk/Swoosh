@@ -10,7 +10,7 @@ import {
   test,
 } from '@jest/globals'
 import { AppModule } from '@/app.module'
-import { CurrentUser, Public } from '@/common/access'
+import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { DatabaseService } from '@/common/database'
 import { Roles, User, USER_ROLE } from '@/modules/users'
 import { postQuery } from '@/tests/utils/app.utils'
@@ -51,6 +51,33 @@ class RestrictedResolver {
   @Query(() => String)
   contradiction(): string {
     return 'contradiction'
+  }
+
+  @Public()
+  @OptionalUser()
+  @Query(() => String)
+  visitor(@CurrentUser() user: User | undefined): string {
+    return user?.email ?? 'guest'
+  }
+
+  @Public()
+  @Query(() => String)
+  anyone(@CurrentUser() user: User | undefined): string {
+    return user?.email ?? 'guest'
+  }
+
+  @OptionalUser()
+  @Query(() => String)
+  closedVisitor(): string {
+    return 'closed'
+  }
+
+  @Public()
+  @OptionalUser()
+  @Roles(USER_ROLE.ADMIN)
+  @Query(() => String)
+  adminVisitor(): string {
+    return 'admin'
   }
 }
 
@@ -107,6 +134,8 @@ describe('access to operations', () => {
     '{ dailyWork }',
     '{ settings }',
     '{ contradiction }',
+    '{ closedVisitor }',
+    '{ adminVisitor }',
   ])('refuses a guest %s', async (query) => {
     expect(await ask(query)).toMatchObject(refusal('UNAUTHORIZED'))
   })
@@ -140,6 +169,44 @@ describe('access to operations', () => {
     expect(await ask('{ system { version } }')).toEqual({
       data: { system: { version: 'v1' } },
     })
+  })
+
+  test.each([
+    ['without a cookie', ''],
+    ['with an empty one', 'swoosh_session='],
+    ['with a forged one', 'swoosh_session=forged'],
+  ])('takes a visitor %s for a guest', async (_, cookie) => {
+    await signIn()
+
+    expect(await ask('{ visitor }', cookie)).toEqual({
+      data: { visitor: 'guest' },
+    })
+  })
+
+  test('takes a visitor with an expired session for a guest', async () => {
+    const cookie = await signIn()
+
+    await database.db.$client.query(
+      "update sessions set expires_at = now() - interval '1 second'",
+    )
+
+    expect(await ask('{ visitor }', cookie)).toEqual({
+      data: { visitor: 'guest' },
+    })
+  })
+
+  test('gives the signed-in user to an open operation that asks', async () => {
+    const cookie = await signIn()
+
+    expect(await ask('{ visitor anyone }', cookie)).toEqual({
+      data: { visitor: 'buyer@example.com', anyone: 'guest' },
+    })
+  })
+
+  test('keeps a closed operation closed after an open one', async () => {
+    expect(
+      await ask('{ visitor closedVisitor }', 'swoosh_session=forged'),
+    ).toMatchObject(refusal('UNAUTHORIZED'))
   })
 
   test.each([
