@@ -5,7 +5,7 @@ import { getEnv, type AppEnv } from '@/common/config'
 import { User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { CartService } from './cart.service'
-import { CartItemQuantityInput } from './cart.input'
+import { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { toVisitor, writeCartCookie } from './cart.utils'
 import { Cart, type CartAnswer, type Visitor } from './cart.types'
 
@@ -42,6 +42,44 @@ export class CartResolver {
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
       this.cartService.add(visitor, input),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Mutation(() => Cart)
+  changeCartItem(
+    @CurrentUser() user: User | undefined,
+    @Args('input') input: CartItemQuantityInput,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.change(visitor, input),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Mutation(() => Cart)
+  removeCartItem(
+    @CurrentUser() user: User | undefined,
+    @Args('input') input: CartItemInput,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.remove(visitor, input),
+    )
+  }
+
+  @Public()
+  @OptionalUser()
+  @Mutation(() => Cart)
+  clearCart(
+    @CurrentUser() user: User | undefined,
+    @Context() context: GraphqlContext,
+  ): Promise<Cart> {
+    return this.reply(context, user, (visitor) =>
+      this.cartService.clear(visitor),
     )
   }
 

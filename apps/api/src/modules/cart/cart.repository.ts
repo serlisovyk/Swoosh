@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { asc, eq } from 'drizzle-orm'
+import { and, asc, eq } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { cartItems, carts } from './cart.tables'
 import { toOwnerCondition } from './cart.utils'
@@ -70,5 +70,17 @@ export class CartRepository {
         target: [cartItems.cartId, cartItems.sizeId],
         set: { quantity },
       })
+  }
+
+  async deleteItems(
+    cartId: string,
+    transaction: Transaction,
+    sizeId?: string,
+  ): Promise<void> {
+    const isOfSize = sizeId ? eq(cartItems.sizeId, sizeId) : undefined
+
+    await transaction
+      .delete(cartItems)
+      .where(and(eq(cartItems.cartId, cartId), isOfSize))
   }
 }

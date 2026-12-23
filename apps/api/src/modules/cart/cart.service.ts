@@ -13,9 +13,12 @@ import {
 } from '@/modules/products'
 import { createToken, hashToken } from '@/shared/utils'
 import { CartRepository } from './cart.repository'
-import type { CartItemQuantityInput } from './cart.input'
+import type { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { toCart, toCartOwner, toMaxQuantity } from './cart.utils'
-import { CART_FULL_MESSAGE } from './cart.constants'
+import {
+  CART_FULL_MESSAGE,
+  CART_ITEM_NOT_FOUND_MESSAGE,
+} from './cart.constants'
 import type { Cart, CartAnswer, OpenedCart, Visitor } from './cart.types'
 
 @Injectable()
@@ -64,6 +67,77 @@ export class CartService {
     )
 
     return this.toChangedAnswer(visitor, token)
+  }
+
+  async change(
+    visitor: Visitor,
+    { sizeId, quantity }: CartItemQuantityInput,
+  ): Promise<CartAnswer> {
+    const size = await this.findSizeOnSale(sizeId)
+
+    const owner = toCartOwner(visitor)
+
+    if (!owner) throw new NotFoundException(CART_ITEM_NOT_FOUND_MESSAGE)
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const cartId = await this.cartRepository.lockAndProlong(
+        owner,
+        transaction,
+      )
+
+      const items = await this.cartRepository.findItems(owner, transaction)
+
+      const isSaved = items.some((item) => item.sizeId === sizeId)
+
+      if (!cartId || !isSaved) {
+        throw new NotFoundException(CART_ITEM_NOT_FOUND_MESSAGE)
+      }
+
+      this.checkQuantity(quantity, size)
+
+      await this.cartRepository.saveItem(
+        { cartId, sizeId, quantity },
+        transaction,
+      )
+    })
+
+    return this.toChangedAnswer(visitor, visitor.token)
+  }
+
+  remove(visitor: Visitor, { sizeId }: CartItemInput): Promise<CartAnswer> {
+    return this.removeItems(visitor, sizeId)
+  }
+
+  clear(visitor: Visitor): Promise<CartAnswer> {
+    return this.removeItems(visitor)
+  }
+
+  private async removeItems(
+    visitor: Visitor,
+    sizeId?: string,
+  ): Promise<CartAnswer> {
+    const owner = toCartOwner(visitor)
+
+    if (!owner) return this.readAnswer(visitor)
+
+    const isFound = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const cartId = await this.cartRepository.lockAndProlong(
+          owner,
+          transaction,
+        )
+
+        if (!cartId) return false
+
+        await this.cartRepository.deleteItems(cartId, transaction, sizeId)
+
+        return true
+      },
+    )
+
+    if (!isFound) return this.readAnswer(visitor)
+
+    return this.toChangedAnswer(visitor, visitor.token)
   }
 
   private async openCart(

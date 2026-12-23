@@ -9,6 +9,8 @@ export const CART_ITEM_STATE = {
   WITHDRAWN: 'WITHDRAWN',
 } as const
 
+export const CART_ITEM_NOT_FOUND_MESSAGE = 'The size is not in the cart'
+
 export const CART_FULL_MESSAGE = 'The cart is full'
 
 export const CART_NOT_INSERTED_MESSAGE = 'No cart was inserted'
