@@ -15,7 +15,8 @@ import {
   PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
 } from '@swoosh/shared'
-import { normalizeEmail, trimText } from './users.utils'
+import { trimText } from '@/shared/utils'
+import { normalizeEmail } from './users.utils'
 
 @InputType()
 export class NewUserInput {
