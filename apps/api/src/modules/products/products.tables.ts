@@ -49,6 +49,8 @@ export const products = pgTable(
   (table) => [
     uniqueIndex(PRODUCT_SLUG_INDEX).on(table.slug),
     index('products_category_id_index').on(table.categoryId),
+    index('products_created_at_index').on(table.createdAt, table.id),
+    index('products_price_index').on(table.price, table.id),
     foreignKey({
       name: PRODUCT_CATEGORY_KEY,
       columns: [table.categoryId],
