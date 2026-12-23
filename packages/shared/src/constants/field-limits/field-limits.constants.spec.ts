@@ -1,5 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import {
+  HEX_COLOR_PATTERN,
   PHONE_PATTERN,
   SLUG_PATTERN,
   UNQUOTED_ASCII_PATTERN,
@@ -77,5 +78,26 @@ describe('SLUG_PATTERN', () => {
     ['a line break at the end', 'sneakers\n'],
   ])('rejects %s', (_, slug) => {
     expect(SLUG_PATTERN.test(slug)).toBe(false)
+  })
+})
+
+describe('HEX_COLOR_PATTERN', () => {
+  test.each([
+    ['six digits after a hash', '#1a2b3c'],
+    ['capital letters', '#FFFFFF'],
+  ])('accepts %s', (_, color) => {
+    expect(HEX_COLOR_PATTERN.test(color)).toBe(true)
+  })
+
+  test.each([
+    ['an empty string', ''],
+    ['a color without a hash', '1a2b3c'],
+    ['three digits', '#fff'],
+    ['eight digits', '#1a2b3cff'],
+    ['a letter after f', '#1a2b3g'],
+    ['a name', 'black'],
+    ['a line break at the end', '#1a2b3c\n'],
+  ])('rejects %s', (_, color) => {
+    expect(HEX_COLOR_PATTERN.test(color)).toBe(false)
   })
 })
