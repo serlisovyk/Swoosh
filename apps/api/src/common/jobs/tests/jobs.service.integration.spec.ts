@@ -100,6 +100,26 @@ describe('JobsService with the queue', () => {
     )
   })
 
+  test('keeps a job of a transaction only when it commits', async () => {
+    const rolledBack = database.db.transaction(async (tx) => {
+      await jobsService.add('send-letter', { subject: 'Rolled back' }, tx)
+
+      throw new Error('the order was not saved')
+    })
+
+    await expect(rolledBack).rejects.toThrow('the order was not saved')
+
+    await database.db.transaction(async (tx) => {
+      await jobsService.add('send-letter', { subject: 'Saved' }, tx)
+    })
+
+    const { rows } = await database.db.$client.query(
+      "select data from pgboss.job where data->>'subject' in ('Rolled back', 'Saved')",
+    )
+
+    expect(rows).toEqual([{ data: { subject: 'Saved' } }])
+  })
+
   test('finishes a running job before the database closes', async () => {
     const started = Promise.withResolvers<void>()
     const finish = Promise.withResolvers<void>()

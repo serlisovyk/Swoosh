@@ -6,9 +6,13 @@ import {
   type PipeTransform,
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { PgBoss, type Job } from 'pg-boss'
+import { sql } from 'drizzle-orm'
+import { fromDrizzle, PgBoss, type Job } from 'pg-boss'
 import { getEnv, type AppEnv } from '@/common/config'
-import { DATABASE_CONNECTION_TIMEOUT_MS } from '@/common/database'
+import {
+  DATABASE_CONNECTION_TIMEOUT_MS,
+  type Transaction,
+} from '@/common/database'
 import { createValidationPipe, ValidationException } from '@/common/validation'
 import { JOB_QUEUE_OPTIONS, START_ATTEMPTS } from './jobs.constants'
 import type { JobDefinition } from './jobs.types'
@@ -45,8 +49,14 @@ export class JobsService
     this.definitions.push(definition)
   }
 
-  async add(name: string, data: object): Promise<void> {
-    await this.boss.send(name, data)
+  async add(
+    name: string,
+    data: object,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const options = transaction && { db: fromDrizzle(transaction, sql) }
+
+    await this.boss.send(name, data, options)
   }
 
   async onApplicationBootstrap(): Promise<void> {
