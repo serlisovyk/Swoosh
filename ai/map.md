@@ -80,4 +80,5 @@ A taken port is an error, not a silent move to the next one.
 - Packages without two consumers, such as `types`, `utils`, `hooks` or `config`.
 - Tailwind, UI kits and CSS-in-JS.
 - zod: `ai/decisions/2026-12-22-class-validator-over-zod.md`.
+- A state manager: `ai/decisions/2026-12-23-no-state-manager.md`.
 - A license file and npm publishing metadata: every package is private.
