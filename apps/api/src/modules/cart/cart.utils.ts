@@ -1,6 +1,6 @@
 import type { ServerResponse } from 'node:http'
 import { eq, type SQL } from 'drizzle-orm'
-import { CART_ITEM_QUANTITY_MAX } from '@swoosh/shared'
+import { CART_ITEM_QUANTITY_MAX, CART_ITEMS_MAX } from '@swoosh/shared'
 import type { SizeWithProduct } from '@/modules/products'
 import { hashToken, readCookie, writeCookie } from '@/shared/utils'
 import { carts } from './cart.tables'
@@ -58,6 +58,42 @@ export function toMaxQuantity({
   if (isWithdrawn) return 0
 
   return Math.min(stock, CART_ITEM_QUANTITY_MAX)
+}
+
+export function joinItems(
+  cartId: string,
+  ownItems: CartItemRow[],
+  guestItems: CartItemRow[],
+  sizes: SizeWithProduct[],
+): CartItemRow[] {
+  const sizeById = new Map(sizes.map((size) => [size.id, size]))
+  const ownBySizeId = new Map(ownItems.map((item) => [item.sizeId, item]))
+
+  const joined: CartItemRow[] = []
+  let freeLines = CART_ITEMS_MAX - ownItems.length
+
+  for (const item of guestItems) {
+    const own = ownBySizeId.get(item.sizeId)
+
+    if (own) {
+      const size = sizeById.get(item.sizeId)
+      const max = size ? toMaxQuantity(size) : 0
+      const quantity = addQuantities(own.quantity, item.quantity, max)
+
+      joined.push({ ...own, quantity })
+    } else if (freeLines > 0) {
+      joined.push({ ...item, cartId })
+      freeLines -= 1
+    }
+  }
+
+  return joined
+}
+
+function addQuantities(first: number, second: number, max: number): number {
+  const sum = Math.min(first + second, max)
+
+  return Math.max(first, second, sum)
 }
 
 export function toCart(rows: CartItemRow[], sizes: SizeWithProduct[]): Cart {

@@ -14,6 +14,8 @@ import { CART_ITEM_STATE } from './cart.constants'
 
 export type CartItemRow = typeof cartItems.$inferSelect
 
+export type NewCartItemRow = typeof cartItems.$inferInsert
+
 export type CartOwner = { userId: string } | { tokenHash: string }
 
 export type CartItemState =

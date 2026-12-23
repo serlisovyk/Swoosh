@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import type { SizeWithProduct } from '@/modules/products'
-import { toCart } from '../cart.utils'
+import { joinItems, toCart } from '../cart.utils'
 import type { CartItemRow } from '../cart.types'
 
 function createSize(changes: Partial<SizeWithProduct> = {}): SizeWithProduct {
@@ -96,5 +96,38 @@ describe('toCart', () => {
 
   test('leaves out a line whose size is gone', () => {
     expect(toCart([createRow(1, 'gone')], [createSize()]).items).toEqual([])
+  })
+})
+
+describe('joinItems', () => {
+  test.each([
+    ['adds up', 1, 2, 5, 3],
+    ['stops at the stock', 4, 3, 5, 5],
+    ['stops at the most of a line', 7, 6, 100, 10],
+    ['never lowers the own quantity', 3, 1, 1, 3],
+    ['never lowers the quantity of the guest', 1, 3, 0, 3],
+  ])('%s', (_, own, guest, stock, quantity) => {
+    const ownRow = createRow(own)
+
+    const joined = joinItems(
+      'cart',
+      [ownRow],
+      [{ ...createRow(guest), cartId: 'guest' }],
+      [createSize({ stock })],
+    )
+
+    expect(joined).toEqual([{ ...ownRow, quantity }])
+  })
+
+  test('moves the other lines while the cart has room', () => {
+    const own = Array.from({ length: 19 }, (_, index) =>
+      createRow(1, String(index)),
+    )
+    const first = { ...createRow(2, 'first'), cartId: 'guest' }
+    const second = { ...createRow(1, 'second'), cartId: 'guest' }
+
+    const joined = joinItems('cart', own, [first, second], [])
+
+    expect(joined).toEqual([{ ...first, cartId: 'cart' }])
   })
 })

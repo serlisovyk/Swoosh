@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq } from 'drizzle-orm'
+import { and, asc, eq, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { cartItems, carts } from './cart.tables'
 import { toOwnerCondition } from './cart.utils'
 import { CART_NOT_INSERTED_MESSAGE } from './cart.constants'
-import type { CartItemRow, CartOwner } from './cart.types'
+import type { CartItemRow, CartOwner, NewCartItemRow } from './cart.types'
 
 @Injectable()
 export class CartRepository {
@@ -57,18 +57,16 @@ export class CartRepository {
     return cart.id
   }
 
-  async saveItem(
-    row: typeof cartItems.$inferInsert,
+  async saveItems(
+    rows: NewCartItemRow[],
     transaction: Transaction,
   ): Promise<void> {
-    const { cartId, sizeId, quantity } = row
-
     await transaction
       .insert(cartItems)
-      .values({ cartId, sizeId, quantity })
+      .values(rows)
       .onConflictDoUpdate({
         target: [cartItems.cartId, cartItems.sizeId],
-        set: { quantity },
+        set: { quantity: sql`excluded.quantity` },
       })
   }
 
@@ -82,5 +80,9 @@ export class CartRepository {
     await transaction
       .delete(cartItems)
       .where(and(eq(cartItems.cartId, cartId), isOfSize))
+  }
+
+  async delete(owner: CartOwner, transaction: Transaction): Promise<void> {
+    await transaction.delete(carts).where(toOwnerCondition(owner))
   }
 }

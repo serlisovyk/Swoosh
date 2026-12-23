@@ -92,7 +92,9 @@ export class CartResolver {
 
     const { cart, token } = await callService(visitor)
 
-    if (token) {
+    const isGuestCookieSpent = Boolean(visitor.userId && visitor.token)
+
+    if (token || isGuestCookieSpent) {
       writeCartCookie(req.res, token, this.isCookieSecure)
     }
 

@@ -14,7 +14,7 @@ import {
 import { createToken, hashToken } from '@/shared/utils'
 import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
-import { toCart, toCartOwner, toMaxQuantity } from './cart.utils'
+import { joinItems, toCart, toCartOwner, toMaxQuantity } from './cart.utils'
 import {
   CART_FULL_MESSAGE,
   CART_ITEM_NOT_FOUND_MESSAGE,
@@ -29,7 +29,9 @@ export class CartService {
     private readonly databaseService: DatabaseService,
   ) {}
 
-  find(visitor: Visitor): Promise<CartAnswer> {
+  async find(visitor: Visitor): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
     return this.readAnswer(visitor)
   }
 
@@ -37,6 +39,8 @@ export class CartService {
     visitor: Visitor,
     { sizeId, quantity }: CartItemQuantityInput,
   ): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
     const size = await this.findSizeOnSale(sizeId)
 
     const token = await this.databaseService.db.transaction(
@@ -57,8 +61,8 @@ export class CartService {
 
         this.checkQuantity(total, size)
 
-        await this.cartRepository.saveItem(
-          { cartId: opened.cartId, sizeId, quantity: total },
+        await this.cartRepository.saveItems(
+          [{ cartId: opened.cartId, sizeId, quantity: total }],
           transaction,
         )
 
@@ -73,6 +77,8 @@ export class CartService {
     visitor: Visitor,
     { sizeId, quantity }: CartItemQuantityInput,
   ): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
     const size = await this.findSizeOnSale(sizeId)
 
     const owner = toCartOwner(visitor)
@@ -95,8 +101,8 @@ export class CartService {
 
       this.checkQuantity(quantity, size)
 
-      await this.cartRepository.saveItem(
-        { cartId, sizeId, quantity },
+      await this.cartRepository.saveItems(
+        [{ cartId, sizeId, quantity }],
         transaction,
       )
     })
@@ -116,6 +122,8 @@ export class CartService {
     visitor: Visitor,
     sizeId?: string,
   ): Promise<CartAnswer> {
+    await this.joinGuestCart(visitor)
+
     const owner = toCartOwner(visitor)
 
     if (!owner) return this.readAnswer(visitor)
@@ -138,6 +146,45 @@ export class CartService {
     if (!isFound) return this.readAnswer(visitor)
 
     return this.toChangedAnswer(visitor, visitor.token)
+  }
+
+  private async joinGuestCart({ userId, token }: Visitor): Promise<void> {
+    if (!userId || !token) return
+
+    const guest = { tokenHash: hashToken(token) }
+
+    const ownBefore = await this.cartRepository.findItems({ userId })
+    const guestBefore = await this.cartRepository.findItems(guest)
+
+    const seenSizeIds = [...ownBefore, ...guestBefore].map(
+      ({ sizeId }) => sizeId,
+    )
+
+    const sizes = await this.productsService.findSizes(seenSizeIds)
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const own = { userId }
+
+      const cartId = await this.cartRepository.insertOrProlong(own, transaction)
+
+      const guestId = await this.cartRepository.lockAndProlong(
+        guest,
+        transaction,
+      )
+
+      if (!guestId) return
+
+      const guestItems = await this.cartRepository.findItems(guest, transaction)
+      const ownItems = await this.cartRepository.findItems(own, transaction)
+
+      const joined = joinItems(cartId, ownItems, guestItems, sizes)
+
+      if (joined.length > 0) {
+        await this.cartRepository.saveItems(joined, transaction)
+      }
+
+      await this.cartRepository.delete(guest, transaction)
+    })
   }
 
   private async openCart(
