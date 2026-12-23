@@ -16,6 +16,7 @@ import {
   PHONE_PATTERN,
 } from '@swoosh/shared'
 import { trimText } from '@/shared/utils'
+import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
 import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
 
@@ -53,3 +54,24 @@ export class ProfileInput extends PickType(NewUserInput, [
   'name',
   'phone',
 ] as const) {}
+
+@InputType()
+export class AddressInput {
+  @AddressField()
+  company?: string | null
+
+  @AddressField()
+  region?: string | null
+
+  @AddressField()
+  city?: string | null
+
+  @AddressField()
+  street?: string | null
+
+  @AddressField()
+  house?: string | null
+
+  @AddressField()
+  postalCode?: string | null
+}

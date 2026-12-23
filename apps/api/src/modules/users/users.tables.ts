@@ -23,3 +23,24 @@ export const USER_COLUMNS = {
   role: users.role,
   createdAt: users.createdAt,
 }
+
+export const addresses = pgTable('addresses', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  company: text(),
+  region: text(),
+  city: text(),
+  street: text(),
+  house: text(),
+  postalCode: text('postal_code'),
+})
+
+export const ADDRESS_COLUMNS = {
+  company: addresses.company,
+  region: addresses.region,
+  city: addresses.city,
+  street: addresses.street,
+  house: addresses.house,
+  postalCode: addresses.postalCode,
+}

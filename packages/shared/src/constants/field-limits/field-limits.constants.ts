@@ -5,6 +5,7 @@ export const NAME_MAX_LENGTH = 100
 export const MESSAGE_MAX_LENGTH = 1000
 export const SLUG_MAX_LENGTH = 100
 export const POSITION_MAX = 1000
+export const ADDRESS_MAX_LENGTH = 100
 
 export const PHONE_PATTERN = /^\+?\d{10,15}$/
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/

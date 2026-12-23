@@ -4,9 +4,14 @@ import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import type { Transaction } from '@/common/database'
 import { ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
-import type { NewUserInput, ProfileInput } from './users.input'
+import type { AddressInput, NewUserInput, ProfileInput } from './users.input'
 import { USER_ROLE } from './users.constants'
-import type { User, UserRole, UserWithPasswordHash } from './users.types'
+import type {
+  Address,
+  User,
+  UserRole,
+  UserWithPasswordHash,
+} from './users.types'
 
 @Injectable()
 export class UsersService {
@@ -55,6 +60,17 @@ export class UsersService {
     if (!user) throw new NotFoundException()
 
     return user
+  }
+
+  findAddress(userId: string): Promise<Address | undefined> {
+    return this.usersRepository.findAddress(userId)
+  }
+
+  updateAddress(
+    userId: string,
+    input: AddressInput,
+  ): Promise<Address | undefined> {
+    return this.usersRepository.upsertAddress(userId, input)
   }
 
   async findByPassword(

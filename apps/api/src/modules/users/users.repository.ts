@@ -1,9 +1,15 @@
 import { Injectable } from '@nestjs/common'
 import { and, eq } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
-import { USER_COLUMNS, users } from './users.tables'
+import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
 import { USER_ROLE } from './users.constants'
-import type { NewUserRow, User, UserWithPasswordHash } from './users.types'
+import type {
+  Address,
+  NewAddressRow,
+  NewUserRow,
+  User,
+  UserWithPasswordHash,
+} from './users.types'
 
 @Injectable()
 export class UsersRepository {
@@ -72,6 +78,30 @@ export class UsersRepository {
       .where(eq(users.email, email))
 
     return user?.id
+  }
+
+  async findAddress(userId: string): Promise<Address | undefined> {
+    const [address] = await this.databaseService.db
+      .select(ADDRESS_COLUMNS)
+      .from(addresses)
+      .where(eq(addresses.userId, userId))
+
+    return address
+  }
+
+  async upsertAddress(
+    userId: string,
+    changes: Partial<NewAddressRow>,
+  ): Promise<Address | undefined> {
+    const row = { ...changes, userId }
+
+    const [address] = await this.databaseService.db
+      .insert(addresses)
+      .values(row)
+      .onConflictDoUpdate({ target: addresses.userId, set: row })
+      .returning(ADDRESS_COLUMNS)
+
+    return address
   }
 
   async hasAdmin(): Promise<boolean> {
