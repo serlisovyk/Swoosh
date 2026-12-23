@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesRepository } from './categories.repository'
 import type { CategoryInput, UpdateCategoryInput } from './categories.input'
+import { rethrowAsCategoryInUse } from './categories.utils'
 import {
   CATEGORY_NOT_FOUND_MESSAGE,
   FIELDS_BY_CONSTRAINT,
@@ -45,7 +46,9 @@ export class CategoriesService {
   }
 
   async delete(id: string): Promise<void> {
-    const isDeleted = await this.categoriesRepository.delete(id)
+    const isDeleted = await this.categoriesRepository
+      .delete(id)
+      .catch(rethrowAsCategoryInUse)
 
     if (!isDeleted) throw new NotFoundException(CATEGORY_NOT_FOUND_MESSAGE)
   }

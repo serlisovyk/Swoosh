@@ -54,6 +54,7 @@ describe('categories', () => {
   })
 
   beforeEach(async () => {
+    await database.db.$client.query('delete from products')
     await database.db.$client.query('delete from categories')
     await changeRole('ADMIN')
   })
@@ -281,6 +282,25 @@ describe('categories', () => {
     expect(await ask(UPDATE, { id, input: { [field]: null } })).toMatchObject(
       refusal({ code: 'VALIDATION_FAILED', fields: { [field]: error } }),
     )
+  })
+
+  test.each([
+    ['a product', false],
+    ['a withdrawn product', true],
+  ])('refuses to delete a category with %s', async (_, isWithdrawn) => {
+    const id = await create(SNEAKERS)
+
+    await database.db.$client.query(
+      `insert into products
+         (name, slug, description, price, category_id, is_hit, is_new, is_withdrawn)
+       values ('Air Max', 'air-max', 'Shoes', 100, $1, false, false, $2)`,
+      [id, isWithdrawn],
+    )
+
+    expect(await ask(DELETE, { id })).toMatchObject(
+      refusal({ code: 'CONFLICT' }),
+    )
+    expect(await findAll()).toEqual({ data: { categories: [SNEAKERS] } })
   })
 
   test.each([
