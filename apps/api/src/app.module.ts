@@ -8,6 +8,7 @@ import { JobsModule } from '@/common/jobs'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { AuthModule } from '@/modules/auth'
+import { CategoriesModule } from '@/modules/categories'
 import { SystemModule } from '@/modules/system'
 import { UsersModule } from '@/modules/users'
 
@@ -24,6 +25,7 @@ import { UsersModule } from '@/modules/users'
     SystemModule,
     UsersModule,
     AuthModule,
+    CategoriesModule,
   ],
 })
 export class AppModule {}
