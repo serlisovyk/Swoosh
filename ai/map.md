@@ -25,10 +25,11 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
-| `.../common/graphql`       | The Apollo driver and its settings                      |
+| `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Registration, login, sessions and the guard of access   |
+| `.../modules/categories`   | Categories of products                                  |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/users`        | Users, their roles and passwords                        |
 | `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |

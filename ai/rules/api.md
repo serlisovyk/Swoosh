@@ -7,7 +7,8 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
 
 - `src/modules/<name>/`: one feature, one folder, named in the plural if it holds many things. Files
   lie flat with their role as a suffix; a module has only the files it needs. `modules/system` shows
-  every layer: a new module follows it.
+  every layer: a new module follows it. `modules/categories` shows reading for anyone and writing
+  for the administrator.
 - `src/scripts/`: commands run by hand on the built app, such as the first administrator.
 - `src/common/`: what Nest creates and features share: modules, guards, filters.
 - `src/shared/`: code that does not need Nest's container: setup functions, constants, helpers,
@@ -49,7 +50,11 @@ A request goes one way: resolver or controller, service, repository.
 - Every property of an input class has a validator, `@IsOptional()` included: without one the pipe
   refuses the property as unknown.
 - Limits that the front ends also show (lengths, the phone format) come from `@swoosh/shared`.
+- An operation takes the id of a record with `@IdArg()` of `common/graphql`, which refuses a wrong
+  one.
 - Every text, number and list in an input has an upper limit.
+- A unique index refuses a duplicate, also between two requests at once; the service turns that
+  refusal into `TAKEN` of the field.
 - Services throw Nest exceptions; the status gives the code of the error. A new code is added to
   `@swoosh/shared`. No `try` / `catch` without a real way to recover. A message to the client never
   contains a query, a stack or a secret.
@@ -133,7 +138,7 @@ A request goes one way: resolver or controller, service, repository.
   as `@Roles(USER_ROLE.ADMIN)`; without it every signed-in user may call. `@CurrentUser()` of
   `common/access` gives the signed-in user.
 - The roles: `USER` has their own account. `MANAGER` runs orders, requests, messages and reviews.
-  `ADMIN` does all of that and also products, promo codes, the blog, users and roles.
+  `ADMIN` does all of that and also categories, products, promo codes, the blog, users and roles.
 - A role has no permissions of its own and none includes another: a mark lists every role it lets
   in. The daily work of the shop is `@Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)`, the rest of the
   admin panel `@Roles(USER_ROLE.ADMIN)`.
