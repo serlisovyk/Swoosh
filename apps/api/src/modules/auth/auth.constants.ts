@@ -3,8 +3,6 @@ import { FIELD_ERROR_CODE } from '@swoosh/shared'
 
 export const SESSION_COOKIE_NAME = 'swoosh_session'
 
-export const TOKEN_BYTES = 32
-
 export const SESSION_LIFETIME_SECONDS = 30 * 24 * 60 * 60
 
 export const EXPIRED_SESSIONS_JOB = 'remove-expired-sessions'

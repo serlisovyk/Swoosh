@@ -5,9 +5,9 @@ import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/users'
+import { createToken, hashToken } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import { PasswordResetJobData, type ResetPasswordInput } from './auth.input'
-import { createToken, hashToken } from './auth.utils'
 import {
   PASSWORD_RESET_JOB,
   PASSWORD_RESET_LIFETIME_SECONDS,

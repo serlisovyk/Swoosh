@@ -5,9 +5,9 @@ import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/users'
+import { createToken, hashToken } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import { EmailConfirmationJobData, type ConfirmEmailInput } from './auth.input'
-import { createToken, hashToken } from './auth.utils'
 import {
   EMAIL_CONFIRMATION_JOB,
   EMAIL_CONFIRMATION_LIFETIME_SECONDS,

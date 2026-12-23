@@ -4,3 +4,4 @@ export {
   MIN_SERVER_ERROR_STATUS,
 } from './http-status.constants'
 export { REQUEST_ID_HEADER } from './request-id.constants'
+export { TOKEN_BYTES } from './token.constants'

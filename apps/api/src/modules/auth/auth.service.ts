@@ -8,10 +8,10 @@ import {
   type NewUserInput,
   type User,
 } from '@/modules/users'
+import { createToken, hashToken } from '@/shared/utils'
 import { EmailConfirmationService } from './email-confirmation.service'
 import { AuthRepository } from './auth.repository'
 import type { ChangePasswordInput, LoginInput } from './auth.input'
-import { createToken, hashToken } from './auth.utils'
 import {
   EXPIRED_CLEANUP_CRON,
   EXPIRED_SESSIONS_JOB,
