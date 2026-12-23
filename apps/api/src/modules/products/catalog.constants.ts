@@ -1,6 +1,8 @@
 import { asc, desc } from 'drizzle-orm'
 import { products } from './products.tables'
 
+export const FILTER_VALUES_MAX = 50
+
 export const PRODUCT_SORT = {
   NEWEST: 'NEWEST',
   OLDEST: 'OLDEST',
