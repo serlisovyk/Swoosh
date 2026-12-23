@@ -1,0 +1,39 @@
+import { Field, ObjectType, PickType, registerEnumType } from '@nestjs/graphql'
+import { createPageType } from '@/common/pagination'
+import { PRODUCT_SORT } from './catalog.constants'
+import { Product, ProductColor } from './products.types'
+
+export type ProductSort = (typeof PRODUCT_SORT)[keyof typeof PRODUCT_SORT]
+
+registerEnumType(PRODUCT_SORT, { name: 'ProductSort' })
+
+@ObjectType()
+export class CatalogColor extends PickType(ProductColor, [
+  'name',
+  'hex',
+] as const) {}
+
+@ObjectType()
+export class CatalogProduct extends PickType(Product, [
+  'id',
+  'name',
+  'slug',
+  'price',
+  'oldPrice',
+  'isHit',
+  'isNew',
+  'category',
+] as const) {
+  @Field(() => [CatalogColor])
+  colors!: CatalogColor[]
+
+  @Field()
+  isInStock!: boolean
+}
+
+@ObjectType()
+export class CatalogPage extends createPageType(CatalogProduct) {}
+
+export interface ColorOfCatalogProduct extends CatalogColor {
+  productId: string
+}

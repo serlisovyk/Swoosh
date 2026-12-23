@@ -1,0 +1,16 @@
+import { asc, desc } from 'drizzle-orm'
+import { products } from './products.tables'
+
+export const PRODUCT_SORT = {
+  NEWEST: 'NEWEST',
+  OLDEST: 'OLDEST',
+  PRICE_ASC: 'PRICE_ASC',
+  PRICE_DESC: 'PRICE_DESC',
+} as const
+
+export const ORDER_BY_SORT = {
+  [PRODUCT_SORT.NEWEST]: [desc(products.createdAt), desc(products.id)],
+  [PRODUCT_SORT.OLDEST]: [asc(products.createdAt), asc(products.id)],
+  [PRODUCT_SORT.PRICE_ASC]: [asc(products.price), asc(products.id)],
+  [PRODUCT_SORT.PRICE_DESC]: [desc(products.price), desc(products.id)],
+}
