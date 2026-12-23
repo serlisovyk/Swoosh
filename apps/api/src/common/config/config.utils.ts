@@ -9,6 +9,7 @@ import type {
   AppEnv,
   CaptchaConfig,
   DatabaseConfig,
+  EmailConfig,
 } from './config.types'
 
 export function getConfigService(
@@ -44,6 +45,14 @@ export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
   return { secretKey: env.TURNSTILE_SECRET_KEY }
 }
 
+export function toEmailConfig(env: EnvSchema): EmailConfig {
+  const { RESEND_API_KEY: apiKey, EMAIL_FROM: from } = env
+
+  if (!apiKey) return {}
+
+  return { resend: { apiKey, from } }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -62,5 +71,6 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     app: toAppConfig(env),
     database: toDatabaseConfig(env),
     captcha: toCaptchaConfig(env),
+    email: toEmailConfig(env),
   }
 }

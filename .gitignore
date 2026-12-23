@@ -9,6 +9,8 @@ dist/
 
 coverage/
 
+.emails/
+
 *.tsbuildinfo
 next-env.d.ts
 

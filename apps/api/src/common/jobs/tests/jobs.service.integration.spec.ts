@@ -13,6 +13,7 @@ import { DatabaseService } from '@/common/database'
 import { resetDatabase } from '@/tests/utils/database.utils'
 import { createJobsApp, waitForJob } from '@/tests/utils/jobs.utils'
 import { JobsService } from '../jobs.service'
+import type { JobDefinition } from '../jobs.types'
 
 const JOB_TIMEOUT_MS = 20000
 
@@ -26,7 +27,7 @@ class Letter {
 }
 
 describe('JobsService with the queue', () => {
-  const sendLetter = jest.fn<(letter: Letter) => Promise<void>>()
+  const sendLetter = jest.fn<JobDefinition['handle']>()
   const logError = jest.spyOn(Logger.prototype, 'error')
   let app: INestApplication
   let jobsService: JobsService
@@ -65,6 +66,7 @@ describe('JobsService with the queue', () => {
 
     expect(sendLetter).toHaveBeenCalledWith(
       Object.assign(new Letter(), { subject: 'Hello' }),
+      expect.any(String),
     )
   })
 

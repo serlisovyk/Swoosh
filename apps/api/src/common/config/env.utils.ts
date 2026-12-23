@@ -1,8 +1,17 @@
+import type { EnvSchema } from './config.schema'
 import {
   DATABASE_PROTOCOLS,
+  NODE_ENV,
   WHOLE_NUMBER_PATTERN,
   URL_PROTOCOLS,
 } from './config.constants'
+
+export function isResendNeeded({
+  NODE_ENV: nodeEnv,
+  RESEND_API_KEY: apiKey,
+}: Pick<EnvSchema, 'NODE_ENV' | 'RESEND_API_KEY'>): boolean {
+  return nodeEnv === NODE_ENV.PRODUCTION || apiKey !== undefined
+}
 
 export function toWholeNumber(value: unknown): number {
   if (typeof value !== 'string' || !WHOLE_NUMBER_PATTERN.test(value)) {

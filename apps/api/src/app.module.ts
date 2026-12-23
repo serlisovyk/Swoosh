@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@/common/config'
 import { DatabaseModule } from '@/common/database'
+import { EmailModule } from '@/common/email'
 import { ErrorsModule } from '@/common/errors'
 import { GraphqlModule } from '@/common/graphql'
 import { JobsModule } from '@/common/jobs'
@@ -14,6 +15,7 @@ import { UsersModule } from '@/modules/users'
     ConfigModule,
     DatabaseModule,
     JobsModule,
+    EmailModule,
     ErrorsModule,
     ValidationModule,
     GraphqlModule,

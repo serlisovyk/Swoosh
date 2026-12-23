@@ -124,7 +124,7 @@ export class JobsService
         metatype: definition.data,
       })
 
-      await definition.handle(data)
+      await definition.handle(data, job.id)
     } catch (error) {
       const attempt = job.retryCount + 1
 

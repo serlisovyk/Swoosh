@@ -2,6 +2,8 @@ import '@nestjs/common'
 import '@nestjs/core'
 import 'reflect-metadata'
 
+delete process.env.RESEND_API_KEY
+
 Object.assign(process.env, {
   NODE_ENV: 'test',
   PORT: '4100',

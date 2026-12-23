@@ -25,11 +25,17 @@ describe('validateEnv', () => {
       },
       database: { url: VALID_ENV.DATABASE_URL },
       captcha: { secretKey: 'a-secret' },
+      email: {},
     })
   })
 
   test('recognizes production', () => {
-    const env = validateEnv({ ...VALID_ENV, NODE_ENV: 'production' })
+    const env = validateEnv({
+      ...VALID_ENV,
+      NODE_ENV: 'production',
+      RESEND_API_KEY: 're_key',
+      EMAIL_FROM: 'shop@example.com',
+    })
 
     expect(env.app.isProduction).toBe(true)
   })
@@ -116,6 +122,46 @@ describe('validateEnv', () => {
     const env = { ...VALID_ENV, TURNSTILE_SECRET_KEY: '' }
 
     expect(() => validateEnv(env)).toThrow('TURNSTILE_SECRET_KEY: ')
+  })
+
+  test('sends through Resend with a key and a sender', () => {
+    const env = validateEnv({
+      ...VALID_ENV,
+      RESEND_API_KEY: 're_key',
+      EMAIL_FROM: 'Swoosh Store <shop@example.com>',
+    })
+
+    expect(env.email.resend).toEqual({
+      apiKey: 're_key',
+      from: 'Swoosh Store <shop@example.com>',
+    })
+  })
+
+  test.each(['RESEND_API_KEY', 'EMAIL_FROM'])(
+    'does not start production without %s',
+    (name) => {
+      const env = {
+        ...VALID_ENV,
+        NODE_ENV: 'production',
+        RESEND_API_KEY: 're_key',
+        EMAIL_FROM: 'shop@example.com',
+        [name]: undefined,
+      }
+
+      expect(() => validateEnv(env)).toThrow(`${name}: `)
+    },
+  )
+
+  test('wants a sender for a key in development too', () => {
+    const env = { ...VALID_ENV, RESEND_API_KEY: 're_key' }
+
+    expect(() => validateEnv(env)).toThrow('EMAIL_FROM: ')
+  })
+
+  test('rejects an empty API key', () => {
+    const env = { ...VALID_ENV, RESEND_API_KEY: '' }
+
+    expect(() => validateEnv(env)).toThrow('RESEND_API_KEY: ')
   })
 
   test('accepts the short protocol of a database address', () => {

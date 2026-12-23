@@ -22,8 +22,18 @@ export interface CaptchaConfig {
   secretKey: string
 }
 
+export interface ResendConfig {
+  apiKey: string
+  from: string
+}
+
+export interface EmailConfig {
+  resend?: ResendConfig
+}
+
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
   captcha: CaptchaConfig
+  email: EmailConfig
 }

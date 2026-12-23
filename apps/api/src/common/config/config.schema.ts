@@ -1,6 +1,19 @@
 import { Transform } from 'class-transformer'
-import { IsIn, IsInt, IsNotEmpty, IsString, Max, Min } from 'class-validator'
-import { toDatabaseUrl, toOrigin, toWholeNumber } from './env.utils'
+import {
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsString,
+  Max,
+  Min,
+  ValidateIf,
+} from 'class-validator'
+import {
+  isResendNeeded,
+  toDatabaseUrl,
+  toOrigin,
+  toWholeNumber,
+} from './env.utils'
 import {
   DATABASE_URL_MESSAGE,
   LOG_LEVELS,
@@ -10,7 +23,7 @@ import {
   NODE_ENV,
   NODE_ENV_MESSAGE,
   PORT_MESSAGE,
-  SECRET_KEY_MESSAGE,
+  EMPTY_MESSAGE,
   TRUST_PROXY_MESSAGE,
   URL_MESSAGE,
 } from './config.constants'
@@ -45,6 +58,14 @@ export class EnvSchema {
   @IsInt({ message: TRUST_PROXY_MESSAGE })
   TRUST_PROXY: number = 0
 
-  @IsNotEmpty({ message: SECRET_KEY_MESSAGE })
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
   TURNSTILE_SECRET_KEY!: string
+
+  @ValidateIf(isResendNeeded)
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  RESEND_API_KEY?: string
+
+  @ValidateIf(isResendNeeded)
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  EMAIL_FROM!: string
 }
