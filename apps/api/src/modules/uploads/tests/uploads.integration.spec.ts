@@ -23,6 +23,7 @@ import {
 } from '@/tests/utils/sample-files.constants'
 import { putFile } from '@/tests/utils/storage.utils'
 import type { Upload } from '../uploads.types'
+import { UploadsService } from '..'
 
 const CREATE = `mutation ($input: UploadInput!) {
   createUpload(input: $input) { id url }
@@ -309,6 +310,58 @@ describe('uploads', () => {
     expect(await finish('picture')).toMatchObject(
       refusal({ code: 'BAD_REQUEST' }),
     )
+  })
+
+  function take(id: string): Promise<void> {
+    return database.db.transaction((transaction) =>
+      app.get(UploadsService).markUsed(id, transaction),
+    )
+  }
+
+  async function uploadReady(): Promise<string> {
+    const { id, url } = await createUpload('image/png', PNG_FILE.length)
+
+    await putFile(url, PNG_FILE, 'image/png')
+    await finish(id)
+
+    return id
+  }
+
+  async function findState(): Promise<unknown> {
+    const { rows } = await database.db.$client.query('select state from files')
+
+    return rows
+  }
+
+  test('lets a feature take a checked file once', async () => {
+    const id = await uploadReady()
+
+    await take(id)
+
+    expect(await findState()).toEqual([{ state: 'USED' }])
+    await expect(take(id)).rejects.toThrow('File not found')
+    expect(await finish(id)).toHaveProperty('data.finishUpload.id', id)
+  })
+
+  test('takes a file only with the rest of the transaction', async () => {
+    const id = await uploadReady()
+
+    const save = database.db.transaction(async (transaction) => {
+      await app.get(UploadsService).markUsed(id, transaction)
+
+      throw new Error('The record was not saved')
+    })
+
+    await expect(save).rejects.toThrow('The record was not saved')
+    expect(await findState()).toEqual([{ state: 'READY' }])
+  })
+
+  test('does not let a feature take a file that is not checked', async () => {
+    const { id } = await createUpload('image/png', PNG_FILE.length)
+
+    await expect(take(id)).rejects.toThrow('File not found')
+    await expect(take(UNKNOWN_ID)).rejects.toThrow('File not found')
+    expect(await findState()).toEqual([{ state: 'PENDING' }])
   })
 
   test.each([

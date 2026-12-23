@@ -5,5 +5,6 @@ import { UploadsRepository } from './uploads.repository'
 
 @Module({
   providers: [UploadsResolver, UploadsService, UploadsRepository],
+  exports: [UploadsService],
 })
 export class UploadsModule {}

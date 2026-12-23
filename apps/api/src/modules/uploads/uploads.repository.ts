@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { and, eq } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { files } from './uploads.tables'
 import { FILE_NOT_INSERTED_MESSAGE, FILE_STATE } from './uploads.constants'
 import type { FileRow, NewFileRow } from './uploads.types'
@@ -34,6 +34,16 @@ export class UploadsRepository {
       .update(files)
       .set({ state: FILE_STATE.READY })
       .where(and(eq(files.id, id), eq(files.state, FILE_STATE.PENDING)))
+      .returning({ id: files.id })
+
+    return marked.length > 0
+  }
+
+  async markUsed(id: string, transaction: Transaction): Promise<boolean> {
+    const marked = await transaction
+      .update(files)
+      .set({ state: FILE_STATE.USED })
+      .where(and(eq(files.id, id), eq(files.state, FILE_STATE.READY)))
       .returning({ id: files.id })
 
     return marked.length > 0

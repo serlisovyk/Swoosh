@@ -5,6 +5,7 @@ import {
   NotFoundException,
   type HttpException,
 } from '@nestjs/common'
+import type { Transaction } from '@/common/database'
 import { StorageService } from '@/common/storage'
 import { ValidationException } from '@/common/validation'
 import { UploadsRepository } from './uploads.repository'
@@ -85,6 +86,12 @@ export class UploadsService {
     await this.storageService.remove(uploadKey)
 
     return this.toUploadedFile(file)
+  }
+
+  async markUsed(id: string, transaction: Transaction): Promise<void> {
+    const isMarked = await this.uploadsRepository.markUsed(id, transaction)
+
+    if (!isMarked) throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
   }
 
   private async findFile(id: string): Promise<FileRow> {
