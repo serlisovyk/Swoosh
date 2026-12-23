@@ -43,6 +43,14 @@ const SIZES = {
 
 const CARE = { ...SIZES, title: 'Уход', slug: 'care' }
 
+const PUBLISH = `mutation ($id: ID!, $input: PublishArticleInput!) {
+  publishArticle(id: $id, input: $input) { publishedAt }
+}`
+
+const WITHDRAW = `mutation ($id: ID!) {
+  withdrawArticle(id: $id) { publishedAt }
+}`
+
 const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 
 function refusal(extensions: object): object {
@@ -146,13 +154,19 @@ describe('blog', () => {
   })
 
   test('lists all articles in pages, the newest created first', async () => {
-    await create(SIZES)
-    await create(CARE)
+    const older = await create(SIZES)
+    const newer = await create(CARE)
+
+    const later = { publishedAt: '2099-01-01T00:00:00.000Z' }
+    const earlier = { publishedAt: '2020-01-01T00:00:00.000Z' }
+
+    await ask(PUBLISH, { id: older, input: later })
+    await ask(PUBLISH, { id: newer, input: earlier })
 
     expect(await findAll({ page: 1, pageSize: 1 })).toEqual({
       data: {
         adminArticles: {
-          items: [{ slug: 'care', publishedAt: null }],
+          items: [{ slug: 'care', ...earlier }],
           total: 2,
         },
       },
@@ -162,6 +176,90 @@ describe('blog', () => {
       'sizes',
     )
   })
+
+  test('publishes now, moves the date and withdraws', async () => {
+    const id = await create(SIZES)
+    const before = Date.now()
+
+    await ask(PUBLISH, { id, input: {} })
+
+    const { rows } = await database.db.$client.query<{ published_at: Date }>(
+      'select published_at from articles',
+    )
+    const publishedAt = rows[0]?.published_at.getTime()
+
+    expect(publishedAt).toBeGreaterThanOrEqual(before)
+    expect(publishedAt).toBeLessThanOrEqual(Date.now())
+    expect(
+      await ask(PUBLISH, {
+        id,
+        input: { publishedAt: '2099-01-01T12:00:00+03:00' },
+      }),
+    ).toEqual({
+      data: { publishArticle: { publishedAt: '2099-01-01T09:00:00.000Z' } },
+    })
+    expect(await ask(WITHDRAW, { id })).toEqual({
+      data: { withdrawArticle: { publishedAt: null } },
+    })
+  })
+
+  test('keeps the date of a published article that changes', async () => {
+    const id = await create(SIZES)
+    const input = { publishedAt: '2020-05-01T00:00:00.000Z' }
+
+    await ask(PUBLISH, { id, input })
+
+    expect(await ask(UPDATE, { id, input: { title: 'Новый' } })).toHaveProperty(
+      'data.updateArticle.publishedAt',
+      input.publishedAt,
+    )
+    expect(await ask(PUBLISH, { id, input: {} })).toEqual({
+      data: { publishArticle: input },
+    })
+  })
+
+  test('publishes a scheduled article now', async () => {
+    const id = await create(SIZES)
+    const input = { publishedAt: '2099-01-01T00:00:00.000Z' }
+
+    await ask(PUBLISH, { id, input })
+
+    const before = Date.now()
+
+    await ask(PUBLISH, { id, input: {} })
+
+    const { rows } = await database.db.$client.query<{ published_at: Date }>(
+      'select published_at from articles',
+    )
+    const publishedAt = rows[0]?.published_at.getTime()
+
+    expect(publishedAt).toBeGreaterThanOrEqual(before)
+    expect(publishedAt).toBeLessThanOrEqual(Date.now())
+  })
+
+  test('refuses a date that is not one', async () => {
+    const id = await create(SIZES)
+
+    const input = { publishedAt: 'tomorrow' }
+
+    expect(await ask(PUBLISH, { id, input })).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+    })
+  })
+
+  test.each(['-000001-01-01T00:00:00Z', '2101-01-01T00:00:00Z'])(
+    'refuses the date %s',
+    async (publishedAt) => {
+      const id = await create(SIZES)
+
+      expect(await ask(PUBLISH, { id, input: { publishedAt } })).toMatchObject(
+        refusal({
+          code: 'VALIDATION_FAILED',
+          fields: { publishedAt: 'INVALID' },
+        }),
+      )
+    },
+  )
 
   test('takes the longest text in Cyrillic', async () => {
     const text = 'Ы\n'.repeat(15_000)
@@ -234,6 +332,8 @@ describe('blog', () => {
     ['read', ADMIN_ARTICLE, {}],
     ['changed', UPDATE, { input: {} }],
     ['deleted', DELETE, {}],
+    ['published', PUBLISH, { input: {} }],
+    ['withdrawn', WITHDRAW, {}],
   ])('says that there is no article to be %s', async (_, query, variables) => {
     expect(await ask(query, { id: UNKNOWN_ID, ...variables })).toMatchObject(
       refusal({ code: 'NOT_FOUND' }),
@@ -258,6 +358,8 @@ describe('blog', () => {
       [CREATE, { input: CARE }],
       [UPDATE, { id, input: { title: 'x' } }],
       [DELETE, { id }],
+      [PUBLISH, { id, input: {} }],
+      [WITHDRAW, { id }],
       [ADMIN_ARTICLE, { id }],
       [ADMIN_ARTICLES, { input: {} }],
     ] as const) {
@@ -268,6 +370,8 @@ describe('blog', () => {
 
     await changeRole('ADMIN')
 
-    expect(await findAll()).toHaveProperty('data.adminArticles.total', 1)
+    expect(await findAll()).toMatchObject({
+      data: { adminArticles: { items: [{ publishedAt: null }], total: 1 } },
+    })
   })
 })

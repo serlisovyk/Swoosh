@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
+import { desc, eq, sql } from 'drizzle-orm'
+import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ARTICLE_PREVIEW_COLUMNS, articles } from './blog.tables'
@@ -46,7 +47,7 @@ export class BlogRepository {
 
   async update(
     id: string,
-    changes: Partial<NewArticleRow>,
+    changes: PgUpdateSetSource<typeof articles>,
   ): Promise<Article | undefined> {
     const [article] = await this.databaseService.db
       .update(articles)
@@ -55,6 +56,13 @@ export class BlogRepository {
       .returning()
 
     return article
+  }
+
+  publish(id: string, publishedAt?: Date | null): Promise<Article | undefined> {
+    const now = sql.param(new Date(), articles.publishedAt)
+    const keptOrNow = sql`least(${articles.publishedAt}, ${now})`
+
+    return this.update(id, { publishedAt: publishedAt ?? keptOrNow })
   }
 
   async delete(id: string): Promise<boolean> {

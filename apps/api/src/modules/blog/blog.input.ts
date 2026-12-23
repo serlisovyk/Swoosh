@@ -1,6 +1,13 @@
 import { Field, InputType, PartialType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
-import { IsNotEmpty, Matches, MaxLength } from 'class-validator'
+import {
+  IsNotEmpty,
+  IsOptional,
+  Matches,
+  MaxDate,
+  MaxLength,
+  MinDate,
+} from 'class-validator'
 import {
   ARTICLE_SUMMARY_MAX_LENGTH,
   ARTICLE_TEXT_MAX_LENGTH,
@@ -10,7 +17,11 @@ import {
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
-import { NOT_BLANK_PATTERN } from './blog.constants'
+import {
+  NOT_BLANK_PATTERN,
+  PUBLICATION_DATE_MAX,
+  PUBLICATION_DATE_MIN,
+} from './blog.constants'
 
 @InputType()
 export class ArticleInput {
@@ -43,6 +54,15 @@ export class ArticleInput {
 export class UpdateArticleInput extends PartialType(ArticleInput, {
   skipNullProperties: false,
 }) {}
+
+@InputType()
+export class PublishArticleInput {
+  @Field(() => Date, { nullable: true })
+  @IsOptional()
+  @MinDate(PUBLICATION_DATE_MIN)
+  @MaxDate(PUBLICATION_DATE_MAX)
+  publishedAt?: Date | null
+}
 
 @InputType()
 export class ArticlesInput extends PaginationInput {}

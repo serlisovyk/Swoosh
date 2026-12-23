@@ -1,14 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { BlogRepository } from './blog.repository'
-import type {
-  ArticleInput,
-  ArticlesInput,
-  UpdateArticleInput,
-} from './blog.input'
+import type { ArticleInput, ArticlesInput } from './blog.input'
 import { rethrowAsTakenSlug } from './blog.utils'
 import { ARTICLE_NOT_FOUND_MESSAGE } from './blog.constants'
-import type { Article, ArticlePreview } from './blog.types'
+import type { Article, ArticlePreview, NewArticleRow } from './blog.types'
 
 @Injectable()
 export class BlogService {
@@ -30,7 +26,7 @@ export class BlogService {
     return this.blogRepository.insert(input).catch(rethrowAsTakenSlug)
   }
 
-  async update(id: string, changes: UpdateArticleInput): Promise<Article> {
+  async update(id: string, changes: Partial<NewArticleRow>): Promise<Article> {
     const article = await this.blogRepository
       .update(id, changes)
       .catch(rethrowAsTakenSlug)
@@ -38,6 +34,18 @@ export class BlogService {
     if (!article) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
 
     return article
+  }
+
+  async publish(id: string, publishedAt?: Date | null): Promise<Article> {
+    const article = await this.blogRepository.publish(id, publishedAt)
+
+    if (!article) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+
+    return article
+  }
+
+  withdraw(id: string): Promise<Article> {
+    return this.update(id, { publishedAt: null })
   }
 
   async delete(id: string): Promise<void> {

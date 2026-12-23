@@ -3,7 +3,12 @@ import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE } from '@/modules/users'
 import { BlogService } from './blog.service'
-import { ArticleInput, ArticlesInput, UpdateArticleInput } from './blog.input'
+import {
+  ArticleInput,
+  ArticlesInput,
+  PublishArticleInput,
+  UpdateArticleInput,
+} from './blog.input'
 import { Article, ArticlePreview, ArticlesPage } from './blog.types'
 
 @Resolver()
@@ -37,6 +42,21 @@ export class BlogResolver {
     @Args('input') input: UpdateArticleInput,
   ): Promise<Article> {
     return this.blogService.update(id, input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Article)
+  publishArticle(
+    @IdArg() id: string,
+    @Args('input') { publishedAt }: PublishArticleInput,
+  ): Promise<Article> {
+    return this.blogService.publish(id, publishedAt)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => Article)
+  withdrawArticle(@IdArg() id: string): Promise<Article> {
+    return this.blogService.withdraw(id)
   }
 
   @Roles(USER_ROLE.ADMIN)
