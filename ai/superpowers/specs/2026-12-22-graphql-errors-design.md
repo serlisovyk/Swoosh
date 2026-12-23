@@ -47,7 +47,8 @@ with `VALIDATION_FAILED`: the path of each wrong field and one code. `retryAfter
 | `INTERNAL`          | Anything else                                                |
 
 - Field codes: `REQUIRED`, `TOO_SHORT`, `TOO_LONG`, `INVALID`, and `TAKEN` for a value that another
-  record holds. New ones arrive with their feature.
+  record holds. New ones arrive with their feature, such as those of a
+  [promo code](2026-12-23-promo-codes-design.md).
 - A request refused by the schema, such as one with an unknown or a missing field, has no `fields`;
   the message names the field. No message suggests a name ("Did you mean").
 - `INTERNAL` has the message `Internal server error` and nothing else, in every environment. The
