@@ -36,6 +36,9 @@
     "helmet": "^9.0.0",
     "pg": "^8.23.1",
     "pg-boss": "^12.43.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-email": "^6.11.21",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
@@ -47,6 +50,7 @@
     "@swc/jest": "catalog:",
     "@types/node": "catalog:",
     "@types/pg": "^8.23.1",
+    "@types/react": "catalog:",
     "drizzle-kit": "1.0.0-rc.6",
     "jest": "catalog:",
     "typescript": "catalog:"
