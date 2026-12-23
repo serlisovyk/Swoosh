@@ -25,7 +25,7 @@ sizes by number.
 - `name`: trimmed, not empty, at most 100 characters. `slug`: as of a category, and unique.
 - `description`: trimmed, not empty, at most 2000 characters. `material`: the same at most 100, or
   `null`.
-- `price`, `oldPrice`: whole kopecks, from 1 to 100 000 000. `oldPrice` is greater than `price`, or
+- `price`, `oldPrice`: whole cents, from 1 to 100 000 000. `oldPrice` is greater than `price`, or
   `null`: an equal one makes no discount and is refused like a smaller one.
 - `discountPercent`: the share of `oldPrice` that was taken off, rounded and kept from 1 to 99; 0
   without `oldPrice`. It is not stored.

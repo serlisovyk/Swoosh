@@ -28,7 +28,7 @@ list.
 - `sizes`: sizes with something in stock.
 - `colors`, `materials`: names as `productFilters` gives them, in any case of letters. A name is
   compared whole.
-- `minPrice`, `maxPrice`: kopecks, both included.
+- `minPrice`, `maxPrice`: cents, both included.
 - `isHit`, `isNew`: `true` or `false`. `hasDiscount`: `true` has an `oldPrice`, `false` has none.
 - `search`: at most 100 characters, trimmed, looked for in the name.
 - `sort`: `NEWEST`, `OLDEST`, `PRICE_ASC`, `PRICE_DESC`. Without one a search puts the most alike

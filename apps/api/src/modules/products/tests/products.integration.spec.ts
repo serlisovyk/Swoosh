@@ -201,7 +201,7 @@ describe('products', () => {
     expect(await countProducts()).toBe(0)
   })
 
-  test('refuses a price with a fraction of a kopeck', async () => {
+  test('refuses a price with a fraction of a cent', async () => {
     expect(await create({ price: 1.5 })).toMatchObject({
       errors: [{ extensions: { code: 'BAD_REQUEST' } }],
     })

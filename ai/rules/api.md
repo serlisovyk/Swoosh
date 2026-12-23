@@ -135,7 +135,7 @@ A request goes one way: resolver or controller, service, repository.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index. Writes that belong together share one transaction.
 - A list reads each relation with one query by the ids of its page, another module's by its service.
-- Money is whole kopecks, an `integer` everywhere. A discount is computed, not stored.
+- Money is whole cents, an `integer` everywhere. A discount is computed, not stored.
 
 ## Security
 
