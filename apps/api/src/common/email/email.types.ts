@@ -39,3 +39,10 @@ export interface ContactRequestDetails {
   email: string
   message: string
 }
+
+export interface IndividualOrderDetails {
+  name: string
+  phone: string
+  email: string
+  message?: string | null
+}

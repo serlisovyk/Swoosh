@@ -30,6 +30,13 @@ const CONTACT_REQUEST = {
   message: 'Когда будет 42 размер?\r\nTo: victim@example.com',
 }
 
+const INDIVIDUAL_ORDER = {
+  name: 'Иван',
+  phone: '79161234567',
+  email: 'ivan@example.com',
+  message: 'Ищу Air Max 90',
+}
+
 const JOB_ID = '8f14e45f-ceea-467f-9a35-2f5f1c1a6d11'
 
 const RECIPIENT = {
@@ -116,6 +123,20 @@ describe('EmailService', () => {
       subject: 'Новое обращение в Swoosh Store',
       html: expect.stringContaining('Когда будет 42 размер?'),
       text: expect.stringContaining('Когда будет 42 размер?'),
+    })
+  })
+
+  test('queues an individual order for the manager, to answer its author', async () => {
+    const { data } = await queueEmail({}, (emailService) =>
+      emailService.sendIndividualOrder(INDIVIDUAL_ORDER),
+    )
+
+    expect(data).toEqual({
+      to: MANAGER_EMAIL,
+      replyTo: 'ivan@example.com',
+      subject: 'Новая заявка на индивидуальный заказ в Swoosh Store',
+      html: expect.stringContaining('Ищу Air Max 90'),
+      text: expect.stringContaining('79161234567'),
     })
   })
 

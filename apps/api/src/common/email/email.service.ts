@@ -13,6 +13,7 @@ import {
   EMAIL_CONFIRMATION_PATH,
   EMAIL_JOB,
   EMAIL_RETRY,
+  INDIVIDUAL_ORDER_SUBJECT,
   PASSWORD_RESET_PATH,
   PASSWORD_RESET_SUBJECT,
   WELCOME_SUBJECT,
@@ -20,11 +21,13 @@ import {
 import type {
   ContactRequestDetails,
   Email,
+  IndividualOrderDetails,
   PasswordResetRecipient,
   ResendSender,
   WelcomeRecipient,
 } from './email.types'
 import { ContactRequestTemplate } from './templates/contact-request'
+import { IndividualOrderTemplate } from './templates/individual-order'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 
@@ -98,6 +101,23 @@ export class EmailService {
         to: this.managerEmail,
         replyTo: details.email,
         subject: CONTACT_REQUEST_SUBJECT,
+        content,
+      },
+      transaction,
+    )
+  }
+
+  async sendIndividualOrder(
+    details: IndividualOrderDetails,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(IndividualOrderTemplate, details)
+
+    await this.send(
+      {
+        to: this.managerEmail,
+        replyTo: details.email,
+        subject: INDIVIDUAL_ORDER_SUBJECT,
         content,
       },
       transaction,
