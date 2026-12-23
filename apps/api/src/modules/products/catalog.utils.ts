@@ -1,4 +1,6 @@
+import { sql, type SQL } from 'drizzle-orm'
 import type { Category } from '@/modules/categories'
+import { products } from './products.tables'
 import { CATEGORY_MISSING_MESSAGE } from './products.constants'
 import type { CatalogProduct, ColorOfCatalogProduct } from './catalog.types'
 import type { ProductRow } from './products.types'
@@ -26,4 +28,8 @@ export function toCatalogProducts(
 
     return { ...row, category, colors: colorsOfProduct, isInStock }
   })
+}
+
+export function toNameSimilarity(search: string): SQL {
+  return sql`word_similarity(${search}, ${products.name})`
 }

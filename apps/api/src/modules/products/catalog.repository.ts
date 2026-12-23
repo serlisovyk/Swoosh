@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 import {
   and,
   asc,
+  desc,
   eq,
   exists,
   gt,
@@ -17,7 +18,12 @@ import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { productColors, products, productSizes } from './products.tables'
 import type { ProductsInput } from './catalog.input'
-import { ORDER_BY_SORT } from './catalog.constants'
+import { toNameSimilarity } from './catalog.utils'
+import {
+  ORDER_BY_SORT,
+  PRODUCT_SORT,
+  SEARCH_SIMILARITY,
+} from './catalog.constants'
 import type { ColorOfCatalogProduct } from './catalog.types'
 import type { ProductRow } from './products.types'
 
@@ -36,7 +42,7 @@ export class CatalogRepository {
         .select()
         .from(products)
         .where(filter)
-        .orderBy(...ORDER_BY_SORT[input.sort])
+        .orderBy(...this.toOrder(input))
         .limit(limit)
         .offset(offset),
       this.databaseService.db.$count(products, filter),
@@ -72,9 +78,19 @@ export class CatalogRepository {
     return rows.map(({ productId }) => productId)
   }
 
+  private toOrder({ sort, search }: ProductsInput): SQL[] {
+    if (sort) return ORDER_BY_SORT[sort]
+
+    const newestFirst = ORDER_BY_SORT[PRODUCT_SORT.NEWEST]
+
+    if (!search) return newestFirst
+
+    return [desc(toNameSimilarity(search)), ...newestFirst]
+  }
+
   private toFilter(input: ProductsInput): SQL | undefined {
     const { categoryIds, materials, minPrice, maxPrice } = input
-    const { isHit, isNew, hasDiscount } = input
+    const { isHit, isNew, hasDiscount, search } = input
 
     const conditions = [eq(products.isWithdrawn, false)]
 
@@ -110,6 +126,10 @@ export class CatalogRepository {
 
     if (hasDiscount === false) {
       conditions.push(isNull(products.oldPrice))
+    }
+
+    if (search) {
+      conditions.push(gte(toNameSimilarity(search), SEARCH_SIMILARITY))
     }
 
     return and(...conditions, this.toColorSizeFilter(input))

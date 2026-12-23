@@ -1,4 +1,5 @@
 import { Field, Float, ID, InputType, Int } from '@nestjs/graphql'
+import { Transform } from 'class-transformer'
 import {
   ArrayMaxSize,
   IsBoolean,
@@ -13,6 +14,7 @@ import {
 } from 'class-validator'
 import { NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { trimText } from '@/shared/utils'
 import { FILTER_VALUES_MAX, PRODUCT_SORT } from './catalog.constants'
 import type { ProductSort } from './catalog.types'
 
@@ -71,7 +73,14 @@ export class ProductsInput extends PaginationInput {
   @IsBoolean()
   hasDiscount?: boolean | null
 
-  @Field(() => PRODUCT_SORT, { defaultValue: PRODUCT_SORT.NEWEST })
+  @Field(() => String, { nullable: true })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @MaxLength(NAME_MAX_LENGTH)
+  search?: string | null
+
+  @Field(() => PRODUCT_SORT, { nullable: true })
+  @IsOptional()
   @IsEnum(PRODUCT_SORT)
-  sort!: ProductSort
+  sort?: ProductSort | null
 }

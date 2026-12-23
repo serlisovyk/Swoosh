@@ -3,6 +3,8 @@ import { products } from './products.tables'
 
 export const FILTER_VALUES_MAX = 50
 
+export const SEARCH_SIMILARITY = 0.3
+
 export const PRODUCT_SORT = {
   NEWEST: 'NEWEST',
   OLDEST: 'OLDEST',
