@@ -32,7 +32,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
-| `.../modules/blog`         | Articles of the blog                                    |
+| `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `.../modules/cart`         | Carts of guests and buyers                              |
 | `.../modules/categories`   | Categories of products                                  |
 | `.../modules/favorites`    | Favorite products of a user                             |
@@ -40,6 +40,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/delivery`     | Pickup in a shop, a courier and what they cost          |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../modules/newsletter`   | Addresses left in the newsletter form                   |
+| `.../modules/photos`       | Sizes and files of the photos of products and articles  |
 | `.../modules/products`     | Products: colors, sizes, stock, photos; the catalog     |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |
 | `.../modules/system`       | Version and state of the database                       |
