@@ -3,7 +3,7 @@ import type { INestApplication } from '@nestjs/common'
 import { createApp } from '@/app.factory'
 import type { DatabaseService } from '@/common/database'
 import { JobsService, type JobDefinition } from '@/common/jobs'
-import { JOB_CHECK_INTERVAL_MS } from './jobs.constants'
+import { JOB_CHECK_INTERVAL_MS, JOB_CHECK_LIMIT } from './jobs.constants'
 import type { StoredJob } from './jobs.types'
 
 export async function createJobsApp(
@@ -34,4 +34,22 @@ export async function waitForJob(
 
     await setTimeout(JOB_CHECK_INTERVAL_MS)
   }
+}
+
+export async function waitForAllJobs(
+  { db }: DatabaseService,
+  name: string,
+): Promise<void> {
+  for (let check = 0; check < JOB_CHECK_LIMIT; check += 1) {
+    const { rowCount } = await db.$client.query(
+      "select from pgboss.job where name = $1 and state <> 'completed'",
+      [name],
+    )
+
+    if (rowCount === 0) return
+
+    await setTimeout(JOB_CHECK_INTERVAL_MS)
+  }
+
+  throw new Error('The jobs did not complete')
 }

@@ -30,8 +30,10 @@ import {
   DESCRIPTION_MAX_LENGTH,
   HEX_COLOR_PATTERN,
   NAME_MAX_LENGTH,
+  PHOTO_ALT_MAX_LENGTH,
   PRICE_MAX,
   PRODUCT_COLORS_MAX,
+  PRODUCT_PHOTOS_MAX,
   SIZE_MAX,
   SIZE_MIN,
   SLUG_MAX_LENGTH,
@@ -129,11 +131,31 @@ export class ProductInput {
   isNew!: boolean
 }
 
+@InputType()
+export class PhotoInput {
+  @Field(() => ID)
+  @IsUUID()
+  fileId!: string
+
+  @Field()
+  @Transform(({ value }) => trimText(value))
+  @IsNotEmpty()
+  @MaxLength(PHOTO_ALT_MAX_LENGTH)
+  alt!: string
+}
+
 @InputType({ isAbstract: true })
 class ProductChangesInput extends ProductInput {
   @Field()
   @IsBoolean()
   isWithdrawn!: boolean
+
+  @Field(() => [PhotoInput])
+  @ArrayMaxSize(PRODUCT_PHOTOS_MAX)
+  @ArrayUnique(({ fileId }: PhotoInput) => fileId)
+  @ValidateNested({ each: true })
+  @Type(() => PhotoInput)
+  photos!: PhotoInput[]
 }
 
 @InputType()
@@ -159,3 +181,8 @@ export class ProductSlugArgs extends PickType(
   ['slug'] as const,
   ArgsType,
 ) {}
+
+export class PhotoSizesJobData {
+  @IsUUID()
+  photoId!: string
+}

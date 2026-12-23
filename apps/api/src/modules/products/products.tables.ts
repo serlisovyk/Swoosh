@@ -5,7 +5,9 @@ import {
   foreignKey,
   index,
   integer,
+  jsonb,
   numeric,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -13,8 +15,10 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 import { categories } from '@/modules/categories/categories.tables'
+import { files } from '@/modules/uploads/uploads.tables'
 import {
   COLOR_NAME_INDEX,
+  PHOTO_STATE,
   PRODUCT_CATEGORY_KEY,
   PRODUCT_OLD_PRICE_CHECK,
   PRODUCT_PRICE_CHECK,
@@ -22,6 +26,7 @@ import {
   SIZE_INDEX,
   STOCK_CHECK,
 } from './products.constants'
+import type { StoredPhotoSize } from './products.types'
 
 export const products = pgTable(
   'products',
@@ -85,5 +90,28 @@ export const productSizes = pgTable(
   (table) => [
     uniqueIndex(SIZE_INDEX).on(table.colorId, table.size),
     check(STOCK_CHECK, sql`${table.stock} >= 0`),
+  ],
+)
+
+export const photoState = pgEnum('photo_state', PHOTO_STATE)
+
+export const productPhotos = pgTable(
+  'product_photos',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    productId: uuid('product_id')
+      .notNull()
+      .references(() => products.id, { onDelete: 'cascade' }),
+    fileId: uuid('file_id')
+      .notNull()
+      .references(() => files.id),
+    alt: text().notNull(),
+    position: integer().notNull(),
+    state: photoState().notNull().default(PHOTO_STATE.PENDING),
+    sizes: jsonb().$type<StoredPhotoSize[]>().notNull().default([]),
+  },
+  (table) => [
+    uniqueIndex('product_photos_file_id_unique').on(table.fileId),
+    index('product_photos_product_id_index').on(table.productId),
   ],
 )

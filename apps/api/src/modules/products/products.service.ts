@@ -5,6 +5,7 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/categories'
+import { ProductPhotosService } from './product-photos.service'
 import { ProductsRepository } from './products.repository'
 import type {
   AdminProductsInput,
@@ -26,6 +27,7 @@ export class ProductsService {
   constructor(
     private readonly productsRepository: ProductsRepository,
     private readonly categoriesService: CategoriesService,
+    private readonly productPhotosService: ProductPhotosService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -59,7 +61,7 @@ export class ProductsService {
 
   async update(
     id: string,
-    { colors, ...changes }: UpdateProductInput,
+    { colors, photos, ...changes }: UpdateProductInput,
   ): Promise<Product> {
     await this.databaseService.db
       .transaction(async (transaction) => {
@@ -72,6 +74,10 @@ export class ProductsService {
         if (!isFound) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
 
         if (colors) await this.saveColors(id, colors, transaction)
+
+        if (photos) {
+          await this.productPhotosService.save(id, photos, transaction)
+        }
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
@@ -144,11 +150,12 @@ export class ProductsService {
     const productIds = rows.map(({ id }) => id)
     const categoryIds = rows.map(({ categoryId }) => categoryId)
 
-    const [colorSizes, categories] = await Promise.all([
+    const [colorSizes, categories, photos] = await Promise.all([
       this.productsRepository.findColorSizes(productIds),
       this.categoriesService.findByIds(categoryIds),
+      this.productPhotosService.findByProductIds(productIds),
     ])
 
-    return toProducts(rows, colorSizes, categories)
+    return toProducts(rows, colorSizes, categories, photos)
   }
 }

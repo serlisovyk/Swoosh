@@ -3,11 +3,13 @@ import {
   CATEGORY_MISSING_MESSAGE,
   MAX_DISCOUNT_PERCENT,
   MIN_DISCOUNT_PERCENT,
+  PHOTO_KEY_PREFIX,
 } from './products.constants'
 import type {
   ColorOfProduct,
   ColorSizeRow,
   ColorToSave,
+  PhotoOfProduct,
   Product,
   ProductRow,
 } from './products.types'
@@ -27,8 +29,11 @@ export function toProducts(
   rows: ProductRow[],
   colorSizes: ColorSizeRow[],
   categories: Category[],
+  photos: PhotoOfProduct[],
 ): Product[] {
   const colorsByProductId = groupColors(colorSizes)
+
+  const photosByProductId = Map.groupBy(photos, ({ productId }) => productId)
 
   const categoryById = new Map(
     categories.map((category) => [category.id, category]),
@@ -41,7 +46,9 @@ export function toProducts(
 
     const colors = colorsByProductId.get(row.id) ?? []
 
-    return { ...row, category, colors }
+    const ownPhotos = photosByProductId.get(row.id) ?? []
+
+    return { ...row, category, colors, photos: ownPhotos }
   })
 }
 
@@ -72,4 +79,8 @@ export function findLeftOutSizeIds(
   })
 
   return leftOut.map(({ size }) => size.id)
+}
+
+export function toPhotoKey(photoId: string, targetWidth: number): string {
+  return `${PHOTO_KEY_PREFIX}/${photoId}-${targetWidth}.webp`
 }

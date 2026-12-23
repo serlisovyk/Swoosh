@@ -1,0 +1,369 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5ec1cb1d-6fb5-4c78-a021-043a0fa295de",
+  "prevIds": [
+    "7edeaa38-da75-4919-ac05-de779c18920b"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "photo_state"
+      ],
+      "writes": [
+        "s|enum|public.photo_state",
+        "n|enum|public.photo_state",
+        "e|enum|public.photo_state",
+        "n|type|public.photo_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_photos"
+      ],
+      "writes": [
+        "s|tbl|public.product_photos",
+        "n|tbl|public.product_photos",
+        "e|tbl|public.product_photos",
+        "n|rel|public.product_photos",
+        "n|type|public.product_photos",
+        "n|rel|public.product_photos_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.photo_state"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "product_photos",
+        "product_photos_file_id_unique"
+      ],
+      "writes": [
+        "s|idx|public.product_photos_file_id_unique",
+        "n|idx|public.product_photos_file_id_unique",
+        "e|idx|public.product_photos_file_id_unique",
+        "n|rel|public.product_photos_file_id_unique"
+      ],
+      "reads": [
+        "n|tbl|public.product_photos",
+        "n|sch|public",
+        "n|col|public.product_photos.file_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "product_photos",
+        "product_photos_product_id_index"
+      ],
+      "writes": [
+        "s|idx|public.product_photos_product_id_index",
+        "n|idx|public.product_photos_product_id_index",
+        "e|idx|public.product_photos_product_id_index",
+        "n|rel|public.product_photos_product_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.product_photos",
+        "n|sch|public",
+        "n|col|public.product_photos.product_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_photos"
+      ],
+      "writes": [
+        "s|fk|public.product_photos.product_photos_product_id_products_id_fkey",
+        "n|fk|public.product_photos.product_photos_product_id_products_id_fkey",
+        "e|fk|public.product_photos.product_photos_product_id_products_id_fkey",
+        "n|con|public.product_photos.product_photos_product_id_products_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_photos",
+        "n|sch|public",
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.product_photos.product_id",
+        "n|col|public.products.id",
+        "e|uniqueness|public.products.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_photos"
+      ],
+      "writes": [
+        "s|fk|public.product_photos.product_photos_file_id_files_id_fkey",
+        "n|fk|public.product_photos.product_photos_file_id_files_id_fkey",
+        "e|fk|public.product_photos.product_photos_file_id_files_id_fkey",
+        "n|con|public.product_photos.product_photos_file_id_files_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.product_photos",
+        "n|sch|public",
+        "n|tbl|public.files",
+        "n|sch|public",
+        "n|col|public.product_photos.file_id",
+        "n|col|public.files.id",
+        "e|uniqueness|public.files.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "product_photos",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "photo_state",
+        "values": [
+          "PENDING",
+          "READY",
+          "FAILED"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "file_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "alt",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "position",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "state",
+        "type": "photo_state",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'PENDING'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "sizes",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_photos_file_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "file_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_photos_product_id_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "product_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_photos_product_id_products_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "product_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "products",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_photos_file_id_files_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "file_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "files",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "product_photos",
+        "name": "product_photos_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -21,6 +21,9 @@ export const PRICE_MAX = 100_000_000
 export const PRODUCT_COLORS_MAX = 20
 export const COLOR_SIZES_MAX = 30
 
+export const PRODUCT_PHOTOS_MAX = 10
+export const PHOTO_ALT_MAX_LENGTH = 200
+
 export const SIZE_MIN = 15
 export const SIZE_MAX = 60
 
