@@ -40,7 +40,8 @@ A file that no record of the shop uses is removed with its record after a day, c
 job runs once a day, so this happens one to two days after `createUpload`.
 
 A feature takes a checked file inside its own transaction. A file can be taken once; one that is not
-checked, is being removed or is taken already is refused as `NOT_FOUND`.
+checked, is being removed or is taken already is refused as `NOT_FOUND`. A feature that drops its
+record gives the file back: it is unused again.
 
 ## Errors
 

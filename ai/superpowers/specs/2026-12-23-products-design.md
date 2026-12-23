@@ -13,9 +13,9 @@ MY-849. What a client of `/graphql` gets.
 | `changeStock(id, input)`   | admin  | the `ProductSize` of that id |
 
 A `Product` has `id`, `name`, `slug`, `description`, `price`, `oldPrice`, `discountPercent`,
-`material`, `category`, `colors`, `isHit`, `isNew` and `isWithdrawn`. A color has `id`, `name`,
-`hex` and `sizes`; a size has `id`, `size` and `stock`. The id of a size names one pair of a color
-and a size: a cart and an order point to it.
+`material`, `category`, `colors`, `photos` ([photos](2026-12-23-product-photos-design.md)), `isHit`,
+`isNew` and `isWithdrawn`. A color has `id`, `name`, `hex` and `sizes`; a size has `id`, `size` and
+`stock`. The id of a size names one pair of a color and a size: a cart and an order point to it.
 
 Every size is listed, one with `stock: 0` too: it is shown as sold out. Colors are ordered by name,
 sizes by number.

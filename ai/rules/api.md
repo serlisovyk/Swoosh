@@ -97,8 +97,8 @@ A request goes one way: resolver or controller, service, repository.
 ## Files
 
 - A record keeps the id of a file, never its address. The service that saves it takes the file with
-  `UploadsService.markUsed` inside the same transaction: a file that is not taken is removed after a
-  day.
+  `UploadsService.markUsed` inside the same transaction, and gives it back with `markUnused`: a file
+  that is not taken is removed after a day.
 
 ## Limits and captcha
 

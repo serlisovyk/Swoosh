@@ -26,8 +26,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
+| `.../common/images`        | Sizes of a picture in WebP, on sharp                    |
 | `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
-| `.../common/storage`       | Files in S3: signed uploads, copy, read, remove         |
+| `.../common/storage`       | Files in S3: signed uploads, copy, read, write, remove  |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
@@ -35,7 +36,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/categories`   | Categories of products                                  |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
-| `.../modules/products`     | Products, their colors, sizes and stock                 |
+| `.../modules/products`     | Products, their colors, sizes, stock and photos         |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
