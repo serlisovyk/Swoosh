@@ -7,7 +7,7 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core'
-import { users } from '../users/users.tables'
+import { users } from '@/modules/users/users.tables'
 import { TOKEN_PURPOSE } from './auth.constants'
 
 export const sessions = pgTable(
