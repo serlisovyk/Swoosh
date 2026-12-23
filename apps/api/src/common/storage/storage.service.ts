@@ -77,6 +77,31 @@ export class StorageService implements OnApplicationShutdown {
     return `${this.publicUrl}/${key}`
   }
 
+  async read(key: string): Promise<Uint8Array> {
+    const command = new GetObjectCommand({ Bucket: this.bucket, Key: key })
+
+    const { Body } = await this.client.send(command)
+
+    const bytes = await Body?.transformToByteArray()
+
+    return bytes ?? new Uint8Array()
+  }
+
+  async write(
+    key: string,
+    bytes: Uint8Array,
+    contentType: string,
+  ): Promise<void> {
+    const command = new PutObjectCommand({
+      Bucket: this.bucket,
+      Key: key,
+      Body: bytes,
+      ContentType: contentType,
+    })
+
+    await this.client.send(command)
+  }
+
   async readStart(
     key: string,
     length: number,

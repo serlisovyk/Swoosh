@@ -143,6 +143,25 @@ describe('StorageService', () => {
     expect(isCopied).toBe(false)
   })
 
+  test('writes an object that it reads back whole', async () => {
+    const key = `files/${randomUUID()}`
+
+    await storage.write(key, BYTES, 'image/webp')
+
+    const response = await fetch(storage.toPublicUrl(key))
+
+    expect(response.headers.get('content-type')).toBe('image/webp')
+    expect(await storage.read(key)).toEqual(BYTES)
+
+    await storage.remove(key)
+  })
+
+  test('does not read an object that is not there', async () => {
+    const reading = storage.read(`files/${randomUUID()}`)
+
+    await expect(reading).rejects.toThrow('does not exist')
+  })
+
   test('reads the first bytes and the size of the whole file', async () => {
     const key = await upload()
 
