@@ -43,7 +43,8 @@
     "react-email": "^6.11.21",
     "reflect-metadata": "^0.2.2",
     "resend": "^6.50.1",
-    "rxjs": "^7.8.2"
+    "rxjs": "^7.8.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@jest/globals": "catalog:",

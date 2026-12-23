@@ -43,6 +43,7 @@ still planned.
 | Captcha           | Cloudflare Turnstile, checked by the API             | in place |
 | Rate limits       | `@nestjs/throttler`, counted in memory               | in place |
 | Files             | S3 through the AWS SDK; SeaweedFS in development     | in place |
+| Pictures          | sharp; sizes in WebP                                 | in place |
 
 A part arrives with its task: do not install it earlier. A library that is not in the table needs
 the author's yes.
