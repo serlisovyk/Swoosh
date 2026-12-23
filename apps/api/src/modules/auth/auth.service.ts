@@ -11,8 +11,9 @@ import { AuthRepository } from './auth.repository'
 import type { LoginInput } from './auth.input'
 import { createToken, hashToken } from './auth.utils'
 import {
-  EXPIRED_SESSIONS_CRON,
+  EXPIRED_CLEANUP_CRON,
   EXPIRED_SESSIONS_JOB,
+  EXPIRED_TOKENS_JOB,
   SESSION_LIFETIME_SECONDS,
   WRONG_CREDENTIALS_MESSAGE,
 } from './auth.constants'
@@ -28,8 +29,14 @@ export class AuthService {
   ) {
     jobsService.register({
       name: EXPIRED_SESSIONS_JOB,
-      cron: EXPIRED_SESSIONS_CRON,
+      cron: EXPIRED_CLEANUP_CRON,
       handle: () => authRepository.deleteExpiredSessions(new Date()),
+    })
+
+    jobsService.register({
+      name: EXPIRED_TOKENS_JOB,
+      cron: EXPIRED_CLEANUP_CRON,
+      handle: () => authRepository.deleteExpiredOneTimeTokens(new Date()),
     })
   }
 

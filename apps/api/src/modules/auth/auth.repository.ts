@@ -75,6 +75,12 @@ export class AuthRepository {
       .where(lte(sessions.expiresAt, now))
   }
 
+  async deleteExpiredOneTimeTokens(now: Date): Promise<void> {
+    await this.databaseService.db
+      .delete(oneTimeTokens)
+      .where(lte(oneTimeTokens.expiresAt, now))
+  }
+
   async findSessionUserId(
     tokenHash: string,
     now: Date,

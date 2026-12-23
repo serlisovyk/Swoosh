@@ -8,7 +8,9 @@ export const SESSION_LIFETIME_SECONDS = 30 * 24 * 60 * 60
 
 export const EXPIRED_SESSIONS_JOB = 'remove-expired-sessions'
 
-export const EXPIRED_SESSIONS_CRON = '0 3 * * *'
+export const EXPIRED_CLEANUP_CRON = '0 3 * * *'
+
+export const EXPIRED_TOKENS_JOB = 'remove-expired-tokens'
 
 export const WRONG_CREDENTIALS_MESSAGE = 'Wrong email or password'
 
