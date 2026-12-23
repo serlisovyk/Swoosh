@@ -1,7 +1,7 @@
 # @swoosh/shared
 
 Constants and pure functions that more than one app uses: the shop name, the limits of form fields,
-the phone format, the error codes of the API.
+the formats of a phone and a slug, the error codes of the API.
 
 ```ts
 import { SHOP_NAME } from '@swoosh/shared'
