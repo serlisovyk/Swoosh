@@ -63,6 +63,12 @@ describe('users', () => {
     })
   })
 
+  test('keeps the role of a manager', async () => {
+    const user = await usersService.create(INPUT, USER_ROLE.MANAGER)
+
+    expect(user).toMatchObject({ role: 'MANAGER' })
+  })
+
   test('stores an argon2 hash of the password', async () => {
     await usersService.create(INPUT, USER_ROLE.USER)
 
