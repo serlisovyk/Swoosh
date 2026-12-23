@@ -19,8 +19,9 @@ cart, so nobody can ask for the cart of another person.
 
 ## The cart
 
-A `Cart` has `items`, the line added first coming first, `subtotal`, `discount` and `total`. An
-empty cart has no items and three zeros. All money is whole cents.
+A `Cart` has `items`, the line added first coming first, `subtotal`, `discount`, `total` and
+[`promoCode`](2026-12-23-promo-codes-design.md). An empty cart has no items and three zeros. All
+money is whole cents.
 
 A line has `sizeId`, `name`, `slug`, `photo` (as in the [catalog](2026-12-23-catalog-design.md)),
 `color`, `size`, `price`, `oldPrice`, `quantity`, `maxQuantity`, `state` and `sum`. Names, prices
@@ -37,9 +38,9 @@ withdrawn product.
 | `WITHDRAWN`        | the product is withdrawn        |
 
 A line keeps the quantity the buyer chose, and counts the smaller of `quantity` and `maxQuantity`.
-`sum` is `price` times that count, `total` adds the sums, `discount` adds what the old prices would
-take more, `subtotal` is `total` plus `discount`. A size that the administrator removes takes its
-lines with it.
+`sum` is `price` times that count, `discount` adds what the old prices would take more, `subtotal`
+is the sums plus `discount`, and `total` is the sums less the discount of the promo code. A size
+that the administrator removes takes its lines with it.
 
 ## Limits and errors
 
