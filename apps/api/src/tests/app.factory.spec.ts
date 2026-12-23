@@ -1,5 +1,13 @@
 import type { INestApplication } from '@nestjs/common'
-import { afterEach, beforeEach, describe, expect, test } from '@jest/globals'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { JobsService } from '@/common/jobs'
 import { createApp } from '../app.factory'
 
 const JSON_HEADERS = { 'content-type': 'application/json' }
@@ -20,6 +28,10 @@ describe('createApp', () => {
   beforeEach(async () => {
     signalListeners = process.listenerCount('SIGTERM')
 
+    jest
+      .spyOn(JobsService.prototype, 'onApplicationBootstrap')
+      .mockResolvedValue()
+
     app = await createApp({ logger: false })
 
     await app.listen(0, '127.0.0.1')
@@ -29,6 +41,8 @@ describe('createApp', () => {
 
   afterEach(async () => {
     await app.close()
+
+    jest.restoreAllMocks()
   })
 
   test.each([
