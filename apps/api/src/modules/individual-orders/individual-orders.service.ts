@@ -1,12 +1,14 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
+  IndividualOrderStatusInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
+import { INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE } from './individual-orders.constants'
 import type { IndividualOrder } from './individual-orders.types'
 
 @Injectable()
@@ -30,5 +32,26 @@ export class IndividualOrdersService {
     ...input
   }: IndividualOrdersInput): Promise<Page<IndividualOrder>> {
     return this.individualOrdersRepository.findPage(status, toPageWindow(input))
+  }
+
+  async changeStatus(
+    id: string,
+    { status }: IndividualOrderStatusInput,
+  ): Promise<IndividualOrder> {
+    const order = await this.individualOrdersRepository.updateStatus(id, status)
+
+    if (!order) {
+      throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
+    }
+
+    return order
+  }
+
+  async delete(id: string): Promise<void> {
+    const isDeleted = await this.individualOrdersRepository.delete(id)
+
+    if (!isDeleted) {
+      throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
+    }
   }
 }

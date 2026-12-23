@@ -50,6 +50,13 @@ export class IndividualOrderInput {
 }
 
 @InputType()
+export class IndividualOrderStatusInput {
+  @Field(() => INDIVIDUAL_ORDER_STATUS)
+  @IsEnum(INDIVIDUAL_ORDER_STATUS)
+  status!: IndividualOrderStatus
+}
+
+@InputType()
 export class IndividualOrdersInput extends PaginationInput {
   @Field(() => INDIVIDUAL_ORDER_STATUS, { nullable: true })
   @IsOptional()

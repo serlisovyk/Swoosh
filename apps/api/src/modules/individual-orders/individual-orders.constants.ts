@@ -10,3 +10,5 @@ export const INDIVIDUAL_ORDER_STATUS = {
 } as const
 
 export const CREATE_INDIVIDUAL_ORDER_LIMIT = { limit: 5, ttl: minutes(5) }
+
+export const INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE = 'Individual order not found'

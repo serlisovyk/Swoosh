@@ -44,6 +44,14 @@ const LIST_IDS = `query {
   individualOrders(input: {}) { items { id } }
 }`
 
+const CHANGE_STATUS = `mutation ($id: ID!, $input: IndividualOrderStatusInput!) {
+  changeIndividualOrderStatus(id: $id, input: $input) { name status }
+}`
+
+const DELETE = 'mutation ($id: ID!) { deleteIndividualOrder(id: $id) }'
+
+const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
+
 const TAKEN_IN = { data: { createIndividualOrder: true } }
 
 function refusal(extensions: object): object {
@@ -145,6 +153,27 @@ describe('individual orders', () => {
       'update individual_orders set status = $2 where name = $1',
       [name, status],
     )
+  }
+
+  async function readId(name: string): Promise<string> {
+    const { rows } = await database.db.$client.query<{ id: string }>(
+      'select id from individual_orders where name = $1',
+      [name],
+    )
+
+    const [order] = rows
+
+    if (!order) throw new Error('The request is not there')
+
+    return order.id
+  }
+
+  function changeStatus(
+    cookie: string,
+    id: string,
+    status: string,
+  ): Promise<unknown> {
+    return askAs(app, cookie, CHANGE_STATUS, { id, input: { status } })
   }
 
   describe('from a guest', () => {
@@ -259,6 +288,52 @@ describe('individual orders', () => {
         },
       })
     })
+
+    test('moves a request from any status to any other', async () => {
+      await insertOrders('first', 'second')
+
+      const id = await readId('first')
+
+      for (const status of [
+        'IN_PROGRESS',
+        'CONTACTED',
+        'COMPLETED',
+        'SPAM',
+        'ARCHIVED',
+        'NEW',
+      ]) {
+        expect(await changeStatus(cookie, id, status)).toEqual({
+          data: { changeIndividualOrderStatus: { name: 'first', status } },
+        })
+        expect(await list(cookie, { status })).toMatchObject({
+          data: {
+            individualOrders: {
+              items: expect.arrayContaining([
+                expect.objectContaining({ name: 'first' }),
+              ]),
+            },
+          },
+        })
+      }
+
+      expect(await readOrders()).toContainEqual(
+        expect.objectContaining({ name: 'second', status: 'NEW' }),
+      )
+    })
+
+    test('deletes a request once', async () => {
+      await insertOrders('first', 'second')
+
+      const id = await readId('first')
+
+      expect(await askAs(app, cookie, DELETE, { id })).toEqual({
+        data: { deleteIndividualOrder: true },
+      })
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code: 'NOT_FOUND' }),
+      )
+      expect(await list(cookie)).toMatchObject(page(1, 'second'))
+    })
   })
 
   describe('list', () => {
@@ -321,6 +396,32 @@ describe('individual orders', () => {
       })
     })
 
+    test.each([
+      ['a wrong', 'first', 'BAD_REQUEST'],
+      ['an unknown', UNKNOWN_ID, 'NOT_FOUND'],
+    ])('neither changes nor deletes by %s id', async (_, id, code) => {
+      await insertOrders('first')
+
+      expect(await changeStatus(cookie, id, 'SPAM')).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await readOrders()).toMatchObject([{ status: 'NEW' }])
+    })
+
+    test('does not set a status that does not exist', async () => {
+      await insertOrders('first')
+
+      const id = await readId('first')
+
+      expect(await changeStatus(cookie, id, 'DONE')).toMatchObject({
+        errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+      })
+      expect(await readOrders()).toMatchObject([{ status: 'NEW' }])
+    })
+
     test('refuses a page that is too large', async () => {
       expect(await list(cookie, { pageSize: 101 })).toMatchObject(
         refusal({
@@ -347,6 +448,24 @@ describe('individual orders', () => {
       expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(
         refusal({ code }),
       )
+    })
+
+    test('changes no status', async () => {
+      const id = await readId('first')
+
+      expect(await changeStatus(cookie, id, 'SPAM')).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await readOrders()).toMatchObject([{ status: 'NEW' }])
+    })
+
+    test('deletes nothing', async () => {
+      const id = await readId('first')
+
+      expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
+        refusal({ code }),
+      )
+      expect(await readOrders()).toHaveLength(1)
     })
   })
 })

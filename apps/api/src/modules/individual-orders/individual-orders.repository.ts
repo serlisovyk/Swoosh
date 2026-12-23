@@ -39,4 +39,26 @@ export class IndividualOrdersRepository {
 
     return { items, total }
   }
+
+  async updateStatus(
+    id: string,
+    status: IndividualOrderStatus,
+  ): Promise<IndividualOrder | undefined> {
+    const [order] = await this.databaseService.db
+      .update(individualOrders)
+      .set({ status })
+      .where(eq(individualOrders.id, id))
+      .returning()
+
+    return order
+  }
+
+  async delete(id: string): Promise<boolean> {
+    const deleted = await this.databaseService.db
+      .delete(individualOrders)
+      .where(eq(individualOrders.id, id))
+      .returning({ id: individualOrders.id })
+
+    return deleted.length > 0
+  }
 }
