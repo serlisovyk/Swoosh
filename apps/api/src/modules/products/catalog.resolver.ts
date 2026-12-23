@@ -11,7 +11,7 @@ import type { Page } from '@/common/pagination'
 import { CatalogService } from './catalog.service'
 import { ProductsInput } from './catalog.input'
 import { toDiscountPercent } from './products.utils'
-import { CatalogPage, CatalogProduct } from './catalog.types'
+import { CatalogPage, CatalogProduct, ProductFilters } from './catalog.types'
 
 @Resolver(() => CatalogProduct)
 export class CatalogResolver {
@@ -21,6 +21,12 @@ export class CatalogResolver {
   @Query(() => CatalogPage)
   products(@Args('input') input: ProductsInput): Promise<Page<CatalogProduct>> {
     return this.catalogService.findPage(input)
+  }
+
+  @Public()
+  @Query(() => ProductFilters)
+  productFilters(): Promise<ProductFilters> {
+    return this.catalogService.findFilters()
   }
 
   @ResolveField(() => Int)

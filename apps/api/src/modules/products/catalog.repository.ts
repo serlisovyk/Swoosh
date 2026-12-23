@@ -11,6 +11,8 @@ import {
   isNotNull,
   isNull,
   lte,
+  max,
+  min,
   sql,
   type SQL,
 } from 'drizzle-orm'
@@ -20,11 +22,12 @@ import { productColors, products, productSizes } from './products.tables'
 import type { ProductsInput } from './catalog.input'
 import { toNameSimilarity } from './catalog.utils'
 import {
+  FILTER_OPTIONS_MAX,
   ORDER_BY_SORT,
   PRODUCT_SORT,
   SEARCH_SIMILARITY,
 } from './catalog.constants'
-import type { ColorOfCatalogProduct } from './catalog.types'
+import type { ColorOfCatalogProduct, PriceRange } from './catalog.types'
 import type { ProductRow } from './products.types'
 
 @Injectable()
@@ -76,6 +79,71 @@ export class CatalogRepository {
       )
 
     return rows.map(({ productId }) => productId)
+  }
+
+  async findCategoryIds(): Promise<string[]> {
+    const rows = await this.databaseService.db
+      .selectDistinct({ categoryId: products.categoryId })
+      .from(products)
+      .where(eq(products.isWithdrawn, false))
+
+    return rows.map(({ categoryId }) => categoryId)
+  }
+
+  async findSizesInStock(): Promise<number[]> {
+    const rows = await this.databaseService.db
+      .selectDistinct({ size: productSizes.size })
+      .from(products)
+      .innerJoin(productColors, eq(productColors.productId, products.id))
+      .innerJoin(productSizes, eq(productSizes.colorId, productColors.id))
+      .where(and(eq(products.isWithdrawn, false), gt(productSizes.stock, 0)))
+      .orderBy(asc(productSizes.size))
+
+    return rows.map(({ size }) => size)
+  }
+
+  async findColorNames(): Promise<string[]> {
+    const loweredName = sql`lower(${productColors.name})`
+
+    const rows = await this.databaseService.db
+      .selectDistinctOn([loweredName], { name: productColors.name })
+      .from(products)
+      .innerJoin(productColors, eq(productColors.productId, products.id))
+      .where(eq(products.isWithdrawn, false))
+      .orderBy(loweredName, asc(productColors.name))
+      .limit(FILTER_OPTIONS_MAX)
+
+    return rows.map(({ name }) => name)
+  }
+
+  async findMaterials(): Promise<string[]> {
+    const loweredMaterial = sql`lower(${products.material})`
+
+    const rows = await this.databaseService.db
+      .selectDistinctOn([loweredMaterial], {
+        material: sql<string>`${products.material}`,
+      })
+      .from(products)
+      .where(and(eq(products.isWithdrawn, false), isNotNull(products.material)))
+      .orderBy(loweredMaterial, asc(products.material))
+      .limit(FILTER_OPTIONS_MAX)
+
+    return rows.map(({ material }) => material)
+  }
+
+  async findPriceRange(): Promise<PriceRange> {
+    const [range] = await this.databaseService.db
+      .select({
+        minPrice: min(products.price),
+        maxPrice: max(products.price),
+      })
+      .from(products)
+      .where(eq(products.isWithdrawn, false))
+
+    const minPrice = range?.minPrice ?? null
+    const maxPrice = range?.maxPrice ?? null
+
+    return { minPrice, maxPrice }
   }
 
   private toOrder({ sort, search }: ProductsInput): SQL[] {

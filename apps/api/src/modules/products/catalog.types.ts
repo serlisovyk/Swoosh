@@ -1,5 +1,13 @@
-import { Field, ObjectType, PickType, registerEnumType } from '@nestjs/graphql'
+import {
+  Field,
+  Float,
+  Int,
+  ObjectType,
+  PickType,
+  registerEnumType,
+} from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
+import { Category } from '@/modules/categories'
 import { PRODUCT_SORT } from './catalog.constants'
 import { Product, ProductColor } from './products.types'
 
@@ -33,6 +41,29 @@ export class CatalogProduct extends PickType(Product, [
 
 @ObjectType()
 export class CatalogPage extends createPageType(CatalogProduct) {}
+
+@ObjectType()
+export class ProductFilters {
+  @Field(() => [Category])
+  categories!: Category[]
+
+  @Field(() => [Float])
+  sizes!: number[]
+
+  @Field(() => [String])
+  colors!: string[]
+
+  @Field(() => [String])
+  materials!: string[]
+
+  @Field(() => Int, { nullable: true })
+  minPrice!: number | null
+
+  @Field(() => Int, { nullable: true })
+  maxPrice!: number | null
+}
+
+export type PriceRange = Pick<ProductFilters, 'minPrice' | 'maxPrice'>
 
 export interface ColorOfCatalogProduct extends CatalogColor {
   productId: string

@@ -4,7 +4,7 @@ import { CategoriesService } from '@/modules/categories'
 import { CatalogRepository } from './catalog.repository'
 import type { ProductsInput } from './catalog.input'
 import { toCatalogProducts } from './catalog.utils'
-import type { CatalogProduct } from './catalog.types'
+import type { CatalogProduct, ProductFilters } from './catalog.types'
 
 @Injectable()
 export class CatalogService {
@@ -31,5 +31,23 @@ export class CatalogService {
     const cards = toCatalogProducts(items, colors, idsInStock, categories)
 
     return { items: cards, total }
+  }
+
+  async findFilters(): Promise<ProductFilters> {
+    const [allCategories, categoryIds, sizes, colors, materials, priceRange] =
+      await Promise.all([
+        this.categoriesService.findAll(),
+        this.catalogRepository.findCategoryIds(),
+        this.catalogRepository.findSizesInStock(),
+        this.catalogRepository.findColorNames(),
+        this.catalogRepository.findMaterials(),
+        this.catalogRepository.findPriceRange(),
+      ])
+
+    const categories = allCategories.filter(({ id }) =>
+      categoryIds.includes(id),
+    )
+
+    return { categories, sizes, colors, materials, ...priceRange }
   }
 }
