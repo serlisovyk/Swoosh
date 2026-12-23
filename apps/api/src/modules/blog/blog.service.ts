@@ -10,6 +10,18 @@ import type { Article, ArticlePreview, NewArticleRow } from './blog.types'
 export class BlogService {
   constructor(private readonly blogRepository: BlogRepository) {}
 
+  findPublishedPage(input: ArticlesInput): Promise<Page<ArticlePreview>> {
+    return this.blogRepository.findPublishedPage(toPageWindow(input))
+  }
+
+  async findPublishedBySlug(slug: string): Promise<Article> {
+    const article = await this.blogRepository.findPublishedBySlug(slug)
+
+    if (!article) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+
+    return article
+  }
+
   findPage(input: ArticlesInput): Promise<Page<ArticlePreview>> {
     return this.blogRepository.findPage(toPageWindow(input))
   }

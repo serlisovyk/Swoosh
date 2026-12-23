@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
@@ -11,18 +11,25 @@ import type { Article, ArticlePreview, NewArticleRow } from './blog.types'
 export class BlogRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async findPage({ limit, offset }: PageWindow): Promise<Page<ArticlePreview>> {
-    const [items, total] = await Promise.all([
-      this.databaseService.db
-        .select(ARTICLE_PREVIEW_COLUMNS)
-        .from(articles)
-        .orderBy(desc(articles.createdAt), desc(articles.id))
-        .limit(limit)
-        .offset(offset),
-      this.databaseService.db.$count(articles),
-    ])
+  findPage(window: PageWindow): Promise<Page<ArticlePreview>> {
+    const order = [desc(articles.createdAt), desc(articles.id)]
 
-    return { items, total }
+    return this.selectPage(window, order)
+  }
+
+  findPublishedPage(window: PageWindow): Promise<Page<ArticlePreview>> {
+    const order = [desc(articles.publishedAt), desc(articles.id)]
+
+    return this.selectPage(window, order, this.isPublished())
+  }
+
+  async findPublishedBySlug(slug: string): Promise<Article | undefined> {
+    const [article] = await this.databaseService.db
+      .select()
+      .from(articles)
+      .where(and(eq(articles.slug, slug), this.isPublished()))
+
+    return article
   }
 
   async findById(id: string): Promise<Article | undefined> {
@@ -72,5 +79,28 @@ export class BlogRepository {
       .returning({ id: articles.id })
 
     return deleted.length > 0
+  }
+
+  private async selectPage(
+    { limit, offset }: PageWindow,
+    order: SQL[],
+    filter?: SQL,
+  ): Promise<Page<ArticlePreview>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select(ARTICLE_PREVIEW_COLUMNS)
+        .from(articles)
+        .where(filter)
+        .orderBy(...order)
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(articles, filter),
+    ])
+
+    return { items, total }
+  }
+
+  private isPublished(): SQL {
+    return lte(articles.publishedAt, new Date())
   }
 }

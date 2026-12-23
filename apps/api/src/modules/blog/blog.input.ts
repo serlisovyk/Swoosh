@@ -1,4 +1,10 @@
-import { Field, InputType, PartialType } from '@nestjs/graphql'
+import {
+  ArgsType,
+  Field,
+  InputType,
+  PartialType,
+  PickType,
+} from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsNotEmpty,
@@ -66,3 +72,10 @@ export class PublishArticleInput {
 
 @InputType()
 export class ArticlesInput extends PaginationInput {}
+
+@ArgsType()
+export class ArticleSlugArgs extends PickType(
+  ArticleInput,
+  ['slug'] as const,
+  ArgsType,
+) {}
