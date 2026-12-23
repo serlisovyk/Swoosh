@@ -17,6 +17,7 @@ import {
 } from '@swoosh/shared'
 import { trimText } from '@/shared/utils'
 import { normalizeEmail } from './users.utils'
+import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
 
 @InputType()
 export class NewUserInput {
@@ -38,6 +39,7 @@ export class NewUserInput {
   @IsOptional()
   @IsNotEmpty()
   @MaxLength(NAME_MAX_LENGTH)
+  @Matches(NAME_WITHOUT_LINK_PATTERN)
   name?: string
 
   @Field({ nullable: true })

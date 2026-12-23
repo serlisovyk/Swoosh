@@ -34,6 +34,18 @@ describe('NewUserInput', () => {
   })
 
   test.each([
+    'Анна-Мария О’Нил',
+    "Jean-Pierre D'Arc",
+    'J. R. R. Tolkien',
+    'J.R.R. Tolkien',
+    'А.С.Пушкин',
+    'Martin Luther King Jr.',
+    '李小龙',
+  ])('takes the name %s', async (name) => {
+    expect(await transform({ ...INPUT, name })).toEqual({ ...INPUT, name })
+  })
+
+  test.each([
     ['email', undefined, 'REQUIRED'],
     ['email', 'buyer', 'INVALID'],
     ['email', `${'a'.repeat(250)}@b.io`, 'TOO_LONG'],
@@ -43,6 +55,12 @@ describe('NewUserInput', () => {
     ['name', '', 'REQUIRED'],
     ['name', '   ', 'REQUIRED'],
     ['name', 'a'.repeat(101), 'TOO_LONG'],
+    ['name', 'Ann evil.com', 'INVALID'],
+    ['name', 'https://evil.io/gift', 'INVALID'],
+    ['name', 'http://127.0.0.1', 'INVALID'],
+    ['name', 'WWW.EVIL.RU', 'INVALID'],
+    ['name', 'приз.рф', 'INVALID'],
+    ['name', 'Ann\nevil.com', 'INVALID'],
     ['phone', '12345', 'INVALID'],
   ])('refuses the %s %j as %s', async (field, value, code) => {
     const error = await transform({ ...INPUT, [field]: value }).catch(
