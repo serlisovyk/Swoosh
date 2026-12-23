@@ -16,6 +16,7 @@ import { ContactRequestsModule } from '@/modules/contact-requests'
 import { DeliveryModule } from '@/modules/delivery'
 import { FavoritesModule } from '@/modules/favorites'
 import { IndividualOrdersModule } from '@/modules/individual-orders'
+import { NewsletterModule } from '@/modules/newsletter'
 import { ProductsModule } from '@/modules/products'
 import { SystemModule } from '@/modules/system'
 import { UploadsModule } from '@/modules/uploads'
@@ -44,6 +45,7 @@ import { UsersModule } from '@/modules/users'
     BlogModule,
     FavoritesModule,
     CartModule,
+    NewsletterModule,
   ],
 })
 export class AppModule {}
