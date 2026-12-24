@@ -5,22 +5,34 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ARTICLE_PREVIEW_COLUMNS, articles } from './blog.tables'
 import { ARTICLE_NOT_INSERTED_MESSAGE } from './blog.constants'
-import type { ArticlePreviewRow, ArticleRow, NewArticleRow } from './blog.types'
+import type {
+  ArticlePreviewRow,
+  ArticleRow,
+  ArticleTopic,
+  NewArticleRow,
+} from './blog.types'
 
 @Injectable()
 export class BlogRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  findPage(window: PageWindow): Promise<Page<ArticlePreviewRow>> {
+  findPage(
+    window: PageWindow,
+    topic?: ArticleTopic | null,
+  ): Promise<Page<ArticlePreviewRow>> {
     const order = [desc(articles.createdAt), desc(articles.id)]
 
-    return this.selectPage(window, order)
+    return this.selectPage(window, order, this.hasTopic(topic))
   }
 
-  findPublishedPage(window: PageWindow): Promise<Page<ArticlePreviewRow>> {
+  findPublishedPage(
+    window: PageWindow,
+    topic?: ArticleTopic | null,
+  ): Promise<Page<ArticlePreviewRow>> {
     const order = [desc(articles.publishedAt), desc(articles.id)]
+    const filter = and(this.isPublished(), this.hasTopic(topic))
 
-    return this.selectPage(window, order, this.isPublished())
+    return this.selectPage(window, order, filter)
   }
 
   async findPublishedBySlug(slug: string): Promise<ArticleRow | undefined> {
@@ -109,6 +121,12 @@ export class BlogRepository {
     ])
 
     return { items, total }
+  }
+
+  private hasTopic(topic?: ArticleTopic | null): SQL | undefined {
+    if (!topic) return
+
+    return eq(articles.topic, topic)
   }
 
   private isPublished(): SQL {

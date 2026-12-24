@@ -140,6 +140,7 @@ enum ArticleTopic {
 input ArticlesInput {
   page: Int! = 1
   pageSize: Int! = 20
+  topic: ArticleTopic
 }
 
 type ArticlesPage {

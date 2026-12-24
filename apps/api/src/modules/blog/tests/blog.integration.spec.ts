@@ -63,6 +63,8 @@ const ARTICLE = `query ($slug: String!) {
 
 const MOMENT = '2030-01-01T12:00:00.000Z'
 
+const PAST = '2020-01-01T00:00:00.000Z'
+
 const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 
 function refusal(extensions: object): object {
@@ -141,11 +143,15 @@ describe('blog', () => {
     return ask(ADMIN_ARTICLES, { input })
   }
 
-  async function insert(slug: string, publishedAt: string | null) {
+  async function insert(
+    slug: string,
+    publishedAt: string | null,
+    topic = 'ARTICLES',
+  ) {
     await database.db.$client.query(
-      `insert into articles (title, slug, summary, text, published_at)
-       values ('Title', $1, 'Summary', 'Text', $2)`,
-      [slug, publishedAt],
+      `insert into articles (title, slug, summary, text, published_at, topic)
+       values ('Title', $1, 'Summary', 'Text', $2, $3)`,
+      [slug, publishedAt, topic],
     )
   }
 
@@ -232,6 +238,38 @@ describe('blog', () => {
       expect(answer).toHaveProperty('data.articles.items.0.slug', slug)
     }
   })
+
+  test('narrows both lists to one topic', async () => {
+    await insert('sizes', PAST, 'TIPS')
+    await insert('care', PAST, 'TIPS')
+    await insert('drop', PAST, 'NEWS')
+    await insert('draft', null, 'TIPS')
+
+    const input = { topic: 'TIPS', pageSize: 1 }
+
+    expect(await findPublished(input)).toHaveProperty('data.articles.total', 2)
+    expect(await findPublished({ topic: 'NEWS' })).toEqual({
+      data: {
+        articles: { items: [{ slug: 'drop', publishedAt: PAST }], total: 1 },
+      },
+    })
+    expect(await findAll(input)).toHaveProperty('data.adminArticles.total', 3)
+    expect(await findPublished({ topic: null })).toHaveProperty(
+      'data.articles.total',
+      3,
+    )
+  })
+
+  test.each([ARTICLES, ADMIN_ARTICLES])(
+    'refuses a list of an unknown topic',
+    async (query) => {
+      const input = { topic: 'SALES' }
+
+      expect(await ask(query, { input })).toMatchObject({
+        errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+      })
+    },
+  )
 
   test('gives no text in the list', async () => {
     expect(

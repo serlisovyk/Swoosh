@@ -32,6 +32,7 @@ export class BlogService {
   async findPublishedPage(input: ArticlesInput): Promise<Page<ArticlePreview>> {
     const page = await this.blogRepository.findPublishedPage(
       toPageWindow(input),
+      input.topic,
     )
 
     return this.loadPage(page)
@@ -44,7 +45,10 @@ export class BlogService {
   }
 
   async findPage(input: ArticlesInput): Promise<Page<ArticlePreview>> {
-    const page = await this.blogRepository.findPage(toPageWindow(input))
+    const page = await this.blogRepository.findPage(
+      toPageWindow(input),
+      input.topic,
+    )
 
     return this.loadPage(page)
   }

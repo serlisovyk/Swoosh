@@ -98,7 +98,12 @@ export class PublishArticleInput {
 }
 
 @InputType()
-export class ArticlesInput extends PaginationInput {}
+export class ArticlesInput extends PaginationInput {
+  @Field(() => ARTICLE_TOPIC, { nullable: true })
+  @IsOptional()
+  @IsEnum(ARTICLE_TOPIC)
+  topic?: ArticleTopic | null
+}
 
 @ArgsType()
 export class ArticleSlugArgs extends PickType(
