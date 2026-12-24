@@ -15,7 +15,7 @@ describe('HomePage', () => {
   test('links to the home page', () => {
     render(<HomePage />)
 
-    const link = screen.getByRole('link', { name: 'На главную' })
+    const link = screen.getByRole('link', { name: 'Go to the home page' })
 
     expect(link.getAttribute('href')).toBe('/')
   })

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="ru" className={ibmPlexSans.variable}>
+    <html lang="en" className={ibmPlexSans.variable}>
       <body>{children}</body>
     </html>
   )

@@ -8,7 +8,7 @@ export function App() {
       <title>{SHOP_NAME}</title>
       <h1>{SHOP_NAME}</h1>
       <ButtonLink href="/" variant="orange" icon="arrow-right">
-        На главную
+        Go to the home page
       </ButtonLink>
     </main>
   )

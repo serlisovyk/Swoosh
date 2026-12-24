@@ -14,7 +14,7 @@ describe('findViolations', () => {
   })
 
   test('reports nothing for a button with a name', async () => {
-    const { container } = render(<button type="button">Подробнее</button>)
+    const { container } = render(<button type="button">Learn more</button>)
 
     const violations = await findViolations(container)
 

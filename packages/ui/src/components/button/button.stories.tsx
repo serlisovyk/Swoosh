@@ -4,7 +4,7 @@ import { Button } from './button'
 const meta = preview.meta({
   title: 'Button',
   component: Button,
-  args: { children: 'Подробнее' },
+  args: { children: 'Learn more' },
 })
 
 export const Black = meta.story()
@@ -16,7 +16,7 @@ export const BlackDisabled = meta.story({
 })
 
 export const AddToCart = meta.story({
-  args: { icon: 'shopping-bag', children: 'Добавить в корзину' },
+  args: { icon: 'shopping-bag', children: 'Add to cart' },
 })
 
 export const BlackFocused = meta.story({
@@ -37,9 +37,9 @@ export const OrangeDisabled = meta.story({
 })
 
 export const Outline = meta.story({
-  args: { variant: 'outline', children: 'Оставить отзыв' },
+  args: { variant: 'outline', children: 'Leave a review' },
 })
 
 export const OutlineDisabled = meta.story({
-  args: { variant: 'outline', children: 'Оставить отзыв', disabled: true },
+  args: { variant: 'outline', children: 'Leave a review', disabled: true },
 })

@@ -8,7 +8,7 @@ export default function HomePage() {
     <main className={styles.page}>
       <h1>{SHOP_NAME}</h1>
       <ButtonLink as={Link} href="/" variant="orange" icon="arrow-right">
-        На главную
+        Go to the home page
       </ButtonLink>
     </main>
   )

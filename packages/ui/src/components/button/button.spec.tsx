@@ -7,8 +7,8 @@ describe('Button', () => {
   test('calls onClick', () => {
     const handleClick = jest.fn()
 
-    render(<Button onClick={handleClick}>Подробнее</Button>)
-    fireEvent.click(screen.getByRole('button', { name: 'Подробнее' }))
+    render(<Button onClick={handleClick}>Learn more</Button>)
+    fireEvent.click(screen.getByRole('button', { name: 'Learn more' }))
 
     expect(handleClick).toHaveBeenCalledTimes(1)
   })
@@ -18,10 +18,10 @@ describe('Button', () => {
 
     render(
       <Button disabled onClick={handleClick}>
-        Подробнее
+        Learn more
       </Button>,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Подробнее' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Learn more' }))
 
     expect(handleClick).not.toHaveBeenCalled()
   })
@@ -29,22 +29,22 @@ describe('Button', () => {
   test('submits a form only when it is asked to', () => {
     render(
       <>
-        <Button>Отмена</Button>
-        <Button type="submit">Отправить</Button>
+        <Button>Cancel</Button>
+        <Button type="submit">Send</Button>
       </>,
     )
 
-    const cancel = screen.getByRole('button', { name: 'Отмена' })
-    const submit = screen.getByRole('button', { name: 'Отправить' })
+    const cancel = screen.getByRole('button', { name: 'Cancel' })
+    const submit = screen.getByRole('button', { name: 'Send' })
 
     expect(cancel.getAttribute('type')).toBe('button')
     expect(submit.getAttribute('type')).toBe('submit')
   })
 
   test('is black by default and keeps the class it is given', () => {
-    render(<Button className="wide">Подробнее</Button>)
+    render(<Button className="wide">Learn more</Button>)
 
-    const button = screen.getByRole('button', { name: 'Подробнее' })
+    const button = screen.getByRole('button', { name: 'Learn more' })
 
     expect([...button.classList]).toEqual(['button', 'black', 'wide'])
   })
@@ -52,30 +52,30 @@ describe('Button', () => {
   test.each(['black', 'orange', 'outline'] as const)(
     'takes the class of the %s variant',
     (variant) => {
-      render(<Button variant={variant}>Подробнее</Button>)
+      render(<Button variant={variant}>Learn more</Button>)
 
-      const button = screen.getByRole('button', { name: 'Подробнее' })
+      const button = screen.getByRole('button', { name: 'Learn more' })
 
       expect([...button.classList]).toEqual(['button', variant])
     },
   )
 
   test('shows an icon only when it is given one', () => {
-    const { container, rerender } = render(<Button>Подробнее</Button>)
+    const { container, rerender } = render(<Button>Learn more</Button>)
 
     expect(container.querySelector('svg')).toBeNull()
 
-    rerender(<Button icon="arrow-right">Подробнее</Button>)
+    rerender(<Button icon="arrow-right">Learn more</Button>)
 
     expect(container.querySelector('svg')).not.toBeNull()
-    expect(screen.getByRole('button', { name: 'Подробнее' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Learn more' })).toBeDefined()
   })
 
   test('has no accessibility violations', async () => {
     const { container } = render(
       <>
-        <Button icon="shopping-bag">Добавить в корзину</Button>
-        <Button disabled>Подробнее</Button>
+        <Button icon="shopping-bag">Add to cart</Button>
+        <Button disabled>Learn more</Button>
       </>,
     )
 

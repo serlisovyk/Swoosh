@@ -16,11 +16,11 @@ describe('ButtonLink', () => {
   test('is a plain link that looks like a button', () => {
     render(
       <ButtonLink href="/catalog" variant="orange" icon="arrow-right">
-        Каталог
+        Catalog
       </ButtonLink>,
     )
 
-    const link = screen.getByRole('link', { name: 'Каталог' })
+    const link = screen.getByRole('link', { name: 'Catalog' })
 
     expect(link.getAttribute('href')).toBe('/catalog')
     expect([...link.classList]).toEqual(['button', 'orange'])
@@ -30,11 +30,11 @@ describe('ButtonLink', () => {
   test('renders the link component it is given', () => {
     render(
       <ButtonLink as={RouterLink} href="/catalog" className="wide">
-        Каталог
+        Catalog
       </ButtonLink>,
     )
 
-    const link = screen.getByRole('link', { name: 'Каталог' })
+    const link = screen.getByRole('link', { name: 'Catalog' })
 
     expect(link.hasAttribute('data-router')).toBe(true)
     expect(link.getAttribute('href')).toBe('/catalog')
@@ -44,7 +44,7 @@ describe('ButtonLink', () => {
   test('has no accessibility violations', async () => {
     const { container } = render(
       <ButtonLink href="/catalog" icon="arrow-right">
-        Каталог
+        Catalog
       </ButtonLink>,
     )
 
