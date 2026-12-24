@@ -1,9 +1,9 @@
 import type { INestApplication } from '@nestjs/common'
 import { IMAGE_WIDTHS } from '@/common/images'
 import { StorageService } from '@/common/storage'
-import { toPhotoKey } from '@/modules/photos/photos.utils'
-import { UploadsService } from '@/modules/uploads'
-import { IMAGE_TYPE } from '@/modules/uploads/uploads.constants'
+import { toPhotoKey } from '@/modules/platform/photos/photos.utils'
+import { UploadsService } from '@/modules/platform/uploads'
+import { IMAGE_TYPE } from '@/modules/platform/uploads/uploads.constants'
 import { createCameraPicture } from './image.utils'
 import { putFile } from './storage.utils'
 

@@ -10,10 +10,10 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
-import type { StoredPhotoSize } from '@/modules/photos'
-import { PHOTO_STATE } from '@/modules/photos/photos.constants'
-import { photoState } from '@/modules/photos/photos.tables'
-import { files } from '@/modules/uploads/uploads.tables'
+import type { StoredPhotoSize } from '@/modules/platform/photos'
+import { PHOTO_STATE } from '@/modules/platform/photos/photos.constants'
+import { photoState } from '@/modules/platform/photos/photos.tables'
+import { files } from '@/modules/platform/uploads/uploads.tables'
 import {
   ARTICLE_PUBLISHED_AT_INDEX,
   ARTICLE_SLUG_INDEX,

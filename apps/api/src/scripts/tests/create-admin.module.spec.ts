@@ -2,7 +2,7 @@ import type { INestApplicationContext } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 import { JobsService } from '@/common/jobs'
-import { UsersService } from '@/modules/users'
+import { UsersService } from '@/modules/identity/users'
 import { CreateAdminModule } from '../create-admin.module'
 
 describe('CreateAdminModule', () => {

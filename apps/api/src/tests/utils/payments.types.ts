@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import type { CheckoutSession, RefundAttempt } from '@/modules/payments'
+import type { CheckoutSession, RefundAttempt } from '@/modules/sales/payments'
 
 export interface FakeSession extends CheckoutSession {
   url: string

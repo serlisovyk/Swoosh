@@ -1,6 +1,6 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
-import { Photo } from '@/modules/photos'
+import { Photo } from '@/modules/platform/photos'
 import type {
   ARTICLE_PREVIEW_COLUMNS,
   articlePhotos,

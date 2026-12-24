@@ -27,7 +27,7 @@ import {
   SLUG_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
-import { PhotoInput } from '@/modules/photos'
+import { PhotoInput } from '@/modules/platform/photos'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
 import { trimText } from '@/shared/utils'
 import { ARTICLE_TOPIC, NOT_BLANK_PATTERN } from './blog.constants'

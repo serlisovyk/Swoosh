@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common'
-import { PhotosModule } from '@/modules/photos'
+import { PhotosModule } from '@/modules/platform/photos'
 import { BlogResolver } from './blog.resolver'
 import { ArticlePhotosService } from './article-photos.service'
 import { BlogService } from './blog.service'

@@ -1,0 +1,151 @@
+import { Injectable } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { EmailService } from '@/common/email'
+import { ValidationException } from '@/common/validation'
+import { ProductsService } from '@/modules/catalog/products'
+import { AuthService } from '@/modules/identity/auth'
+import { UsersService, type User } from '@/modules/identity/users'
+import {
+  CART_ITEM_STATE,
+  CartService,
+  type Visitor,
+} from '@/modules/sales/cart'
+import { toDeliveryPrice, type PickupShop } from '@/modules/sales/delivery'
+import { OrdersRepository } from './orders.repository'
+import type { OrderInput } from './orders.input'
+import {
+  checkOrderInput,
+  toNewAccount,
+  toOrder,
+  toOrderAccount,
+  toOrderLetter,
+  toOrderLines,
+  toOrderRow,
+  toOrderSums,
+} from './orders.utils'
+import type { Order } from './orders.types'
+
+@Injectable()
+export class OrdersService {
+  constructor(
+    private readonly ordersRepository: OrdersRepository,
+    private readonly cartService: CartService,
+    private readonly productsService: ProductsService,
+    private readonly usersService: UsersService,
+    private readonly authService: AuthService,
+    private readonly emailService: EmailService,
+    private readonly databaseService: DatabaseService,
+  ) {}
+
+  hasCompletedOrderWithProduct(
+    user: User,
+    productId: string,
+  ): Promise<boolean> {
+    return this.ordersRepository.hasCompletedOrderWithProduct(user, productId)
+  }
+
+  lockPlacedBy(userId: string, transaction: Transaction): Promise<void> {
+    return this.ordersRepository.lockByUserId(userId, transaction)
+  }
+
+  async create(visitor: Visitor, input: OrderInput): Promise<Order> {
+    const shop = checkOrderInput(input, Boolean(visitor.userId))
+
+    const passwordHash = input.password
+      ? await this.usersService.hashPassword(input.password)
+      : undefined
+
+    await this.cartService.joinGuestCart(visitor)
+
+    return this.databaseService.db.transaction(async (transaction) => {
+      const isCartLocked = await this.cartService.lockForOrder(
+        visitor,
+        transaction,
+      )
+
+      const repeated = await this.ordersRepository.findByRequestId(
+        input.requestId,
+        transaction,
+      )
+
+      if (repeated) return toOrder(repeated)
+
+      if (!isCartLocked) {
+        throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
+      }
+
+      return this.checkOut(visitor, input, shop, passwordHash, transaction)
+    })
+  }
+
+  private async checkOut(
+    visitor: Visitor,
+    input: OrderInput,
+    shop: PickupShop | undefined,
+    passwordHash: string | undefined,
+    transaction: Transaction,
+  ): Promise<Order> {
+    const taken = await this.cartService.takeForOrder(visitor, transaction)
+
+    const { items, total, promoCode } = taken.cart
+
+    if (items.length === 0) {
+      throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
+    }
+
+    const isEachAvailable = items.every(
+      ({ state }) => state === CART_ITEM_STATE.AVAILABLE,
+    )
+
+    if (!isEachAvailable) {
+      throw new ValidationException({ cart: FIELD_ERROR_CODE.UNAVAILABLE })
+    }
+
+    const lines = toOrderLines(taken)
+
+    const promoDiscount = promoCode?.discount ?? 0
+    const deliveryPrice = toDeliveryPrice(input.deliveryMethod, total)
+
+    const sums = toOrderSums(lines, promoDiscount, deliveryPrice)
+
+    if (sums.total !== input.expectedTotal) {
+      throw new ValidationException({ expectedTotal: FIELD_ERROR_CODE.CHANGED })
+    }
+
+    await this.productsService.takeStock(items, transaction)
+
+    const userId =
+      visitor.userId ??
+      (await this.openAccount(input, passwordHash, transaction))
+
+    const row = toOrderRow(input, shop, {
+      userId,
+      promoCode,
+      promoCodeId: taken.promoCodeId,
+      deliveryPrice,
+      total: sums.total,
+    })
+
+    const saved = await this.ordersRepository.insert(row, lines, transaction)
+
+    const account = passwordHash ? toOrderAccount(userId) : undefined
+    const letter = toOrderLetter(saved, account)
+
+    await this.emailService.sendOrder(letter, transaction)
+
+    return toOrder(saved)
+  }
+
+  private async openAccount(
+    input: OrderInput,
+    passwordHash: string | undefined,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    if (!passwordHash) return
+
+    const account = toNewAccount(input, passwordHash)
+
+    return this.authService.openAccount(account, transaction)
+  }
+}

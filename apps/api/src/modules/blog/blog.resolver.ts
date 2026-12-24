@@ -2,7 +2,7 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { Roles, USER_ROLE } from '@/modules/users'
+import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { BlogService } from './blog.service'
 import {
   ArticleInput,

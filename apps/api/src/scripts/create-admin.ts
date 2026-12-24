@@ -2,7 +2,7 @@ import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { DrizzleQueryError } from 'drizzle-orm'
 import { createValidationPipe, ValidationException } from '@/common/validation'
-import { NewUserInput, UsersService } from '@/modules/users'
+import { NewUserInput, UsersService } from '@/modules/identity/users'
 import { CreateAdminModule } from './create-admin.module'
 
 const logger = new Logger('CreateAdmin')

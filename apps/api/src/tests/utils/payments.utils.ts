@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common'
 import { jest } from '@jest/globals'
 import { Stripe } from 'stripe'
-import { StripeService } from '@/modules/payments'
+import { StripeService } from '@/modules/sales/payments'
 import { WEBHOOK_PATH, WEBHOOK_SECRET } from './payments.constants'
 import type {
   FakeRefund,
