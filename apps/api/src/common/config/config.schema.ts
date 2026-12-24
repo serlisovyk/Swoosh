@@ -75,6 +75,10 @@ export class EnvSchema {
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   TURNSTILE_SECRET_KEY!: string
 
+  @IsOptional()
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  WEB_SERVER_SECRET?: string
+
   @IsEmail({}, { message: EMAIL_ADDRESS_MESSAGE })
   MANAGER_EMAIL!: string
 

@@ -32,6 +32,7 @@ describe('validateEnv', () => {
       },
       database: { url: VALID_ENV.DATABASE_URL },
       captcha: { secretKey: 'a-secret' },
+      throttler: {},
       email: { managerEmail: 'manager@example.com' },
       storage: {
         region: 'auto',
@@ -134,6 +135,20 @@ describe('validateEnv', () => {
       )
     },
   )
+
+  test('keeps the secret of the server of the storefront', () => {
+    const env = validateEnv({ ...VALID_ENV, WEB_SERVER_SECRET: 'a-web-secret' })
+
+    expect(env.throttler).toEqual({ webServerSecret: 'a-web-secret' })
+  })
+
+  test('rejects an empty secret of the server of the storefront', () => {
+    const env = { ...VALID_ENV, WEB_SERVER_SECRET: '' }
+
+    expect(() => validateEnv(env)).toThrow(
+      'WEB_SERVER_SECRET: must not be empty',
+    )
+  })
 
   test('rejects an empty secret key of the captcha', () => {
     const env = { ...VALID_ENV, TURNSTILE_SECRET_KEY: '' }

@@ -12,6 +12,7 @@ import type {
   EmailConfig,
   PaymentsConfig,
   StorageConfig,
+  ThrottlerConfig,
 } from './config.types'
 
 export function getConfigService(
@@ -45,6 +46,10 @@ export function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
 
 export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
   return { secretKey: env.TURNSTILE_SECRET_KEY }
+}
+
+export function toThrottlerConfig(env: EnvSchema): ThrottlerConfig {
+  return { webServerSecret: env.WEB_SERVER_SECRET }
 }
 
 export function toEmailConfig(env: EnvSchema): EmailConfig {
@@ -98,6 +103,7 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     app: toAppConfig(env),
     database: toDatabaseConfig(env),
     captcha: toCaptchaConfig(env),
+    throttler: toThrottlerConfig(env),
     email: toEmailConfig(env),
     storage: toStorageConfig(env),
     payments: toPaymentsConfig(env),

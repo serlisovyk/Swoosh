@@ -22,6 +22,10 @@ export interface CaptchaConfig {
   secretKey: string
 }
 
+export interface ThrottlerConfig {
+  webServerSecret?: string
+}
+
 export interface ResendConfig {
   apiKey: string
   from: string
@@ -51,6 +55,7 @@ export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
   captcha: CaptchaConfig
+  throttler: ThrottlerConfig
   email: EmailConfig
   storage: StorageConfig
   payments?: PaymentsConfig
