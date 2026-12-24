@@ -156,6 +156,12 @@ describe('online payment', () => {
     return session
   }
 
+  function age(interval: string): Promise<void> {
+    return query(
+      `update orders set created_at = now() - interval '${interval}'`,
+    )
+  }
+
   function findState({ token }: Placed): Promise<unknown> {
     return askAs(app, '', PAYMENT_STATUS_OF, { input: { token } })
   }
@@ -402,6 +408,27 @@ describe('online payment', () => {
         { status: 'EXPIRED' },
         { status: 'OPEN' },
       ])
+    })
+
+    test('makes no new page for an order that waited too long', async () => {
+      const { token } = await order()
+      await age('2 hours')
+
+      const reply = await pay({ token })
+
+      expect(reply).toMatchObject(CONFLICT)
+      expect(stripe.sessions).toHaveLength(0)
+      expect(await findPayments()).toEqual([])
+    })
+
+    test('still answers a good page of an order that waited too long', async () => {
+      const { token } = await order()
+      const first = await pay({ token })
+      await age('2 hours')
+
+      const second = await pay({ token })
+
+      expect(second).toEqual(first)
     })
 
     test('takes 10 calls a minute from one address', async () => {

@@ -8,7 +8,12 @@ import { PaymentEventsService } from './payment-events.service'
 import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import type { PayOrderInput } from './payments.input'
-import { checkOrderProof, isPayable, toSessionRequest } from './payments.utils'
+import {
+  checkOrderProof,
+  isOverdue,
+  isPayable,
+  toSessionRequest,
+} from './payments.utils'
 import {
   KEY_IN_USE_CODE,
   MIN_SESSION_LIFETIME_MS,
@@ -91,6 +96,10 @@ export class PaymentsService {
       const open = await this.paymentsRepository.findOpen(orderId, transaction)
 
       if (open) return { payment: open, order }
+
+      if (isOverdue(order)) {
+        throw new ConflictException(NOT_PAYABLE_MESSAGE)
+      }
 
       const amount = await this.orderPaymentService.findTotal(
         order,

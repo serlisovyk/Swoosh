@@ -1,5 +1,6 @@
 import { minutes } from '@nestjs/throttler'
 import type { Stripe } from 'stripe'
+import { PAYMENT_WAIT_HOURS } from '@swoosh/shared'
 import type { Listed } from './payments.types'
 
 export const PAYMENT_SESSION_STATUS = {
@@ -16,6 +17,8 @@ export const CARD_METHOD = 'card'
 export const SESSION_LIFETIME_MS = 3_600_000
 
 export const MIN_SESSION_LIFETIME_MS = 1_860_000
+
+export const PAYMENT_WAIT_MS = PAYMENT_WAIT_HOURS * 3_600_000
 
 export const SUCCESS_PATH = '/payment/success'
 

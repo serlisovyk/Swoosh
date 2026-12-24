@@ -13,6 +13,7 @@ import {
   CANCEL_PATH,
   CARD_METHOD,
   PAYMENT_CURRENCY,
+  PAYMENT_WAIT_MS,
   SUCCESS_PATH,
   STRIPE_REFUND_STATUS,
   CHECKOUT_MODE,
@@ -54,6 +55,10 @@ export function isPayable({
     status === ORDER_STATUS.PROCESSING &&
     paymentStatus === PAYMENT_STATUS.UNPAID
   )
+}
+
+export function isOverdue({ createdAt }: OrderRow): boolean {
+  return createdAt.getTime() <= Date.now() - PAYMENT_WAIT_MS
 }
 
 export function isRefundable({ paymentStatus }: OrderRow): boolean {
