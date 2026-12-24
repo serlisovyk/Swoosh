@@ -3,13 +3,21 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import type { DatabaseService } from '@/common/database'
 import { LOCK_CHECK_INTERVAL_MS, LOCK_CHECK_LIMIT } from './database.constants'
 
-export async function startWhileUsersAreReadOnly(
-  { db }: DatabaseService,
+export function startWhileUsersAreReadOnly(
+  database: DatabaseService,
   ...writes: (() => Promise<unknown>)[]
 ): Promise<PromiseSettledResult<unknown>[]> {
+  return startWhileLocked(database, 'lock table users in share mode', ...writes)
+}
+
+export async function startWhileLocked<T>(
+  { db }: DatabaseService,
+  lockQuery: string,
+  ...writes: (() => Promise<T>)[]
+): Promise<PromiseSettledResult<T>[]> {
   const holder = await db.$client.connect()
 
-  await holder.query('begin; lock table users in share mode')
+  await holder.query(`begin; ${lockQuery}`)
 
   const results = Promise.allSettled(writes.map((write) => write()))
 
