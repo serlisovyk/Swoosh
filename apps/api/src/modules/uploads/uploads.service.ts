@@ -21,8 +21,9 @@ import {
   FILE_NOT_FOUND_MESSAGE,
   FILE_STATE,
   IMAGE_SIGNATURE_LENGTH,
+  TOO_MANY_UNUSED_FILES_MESSAGE,
 } from './uploads.constants'
-import type { FileRow, Upload, UploadedFile } from './uploads.types'
+import type { FileRow, NewFileRow, Upload, UploadedFile } from './uploads.types'
 
 @Injectable()
 export class UploadsService {
@@ -38,19 +39,22 @@ export class UploadsService {
     })
   }
 
-  async createUpload({ contentType, size }: UploadInput): Promise<Upload> {
+  async createUpload(
+    { contentType, size }: UploadInput,
+    ownerId?: string,
+  ): Promise<Upload> {
     const key = randomUUID()
 
-    const { id } = await this.uploadsRepository.insert({
-      key,
-      contentType,
-      size,
-    })
+    const { id, isPrivate } = await this.insertFile(
+      { key, contentType, size },
+      ownerId,
+    )
 
     const url = await this.storageService.createUploadUrl(
       toUploadKey(key),
       contentType,
       size,
+      isPrivate,
     )
 
     return { id, url }
@@ -59,19 +63,40 @@ export class UploadsService {
   async finishUpload(id: string): Promise<UploadedFile> {
     const file = await this.findFile(id)
 
-    if (file.state !== FILE_STATE.PENDING) return this.toUploadedFile(file)
+    if (file.isPrivate) throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
+
+    await this.checkFile(file)
+
+    return this.toUploadedFile(file)
+  }
+
+  async finishPrivateUpload(id: string, ownerId: string): Promise<void> {
+    const file = await this.findFile(id)
+
+    const isOwn = file.isPrivate && file.ownerId === ownerId
+
+    if (!isOwn) throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
+
+    await this.checkFile(file)
+  }
+
+  private async checkFile(file: FileRow): Promise<void> {
+    const { id, isPrivate } = file
+
+    if (file.state !== FILE_STATE.PENDING) return
 
     const uploadKey = toUploadKey(file.key)
 
     const stored = await this.storageService.readStart(
       uploadKey,
       IMAGE_SIGNATURE_LENGTH,
+      isPrivate,
     )
 
     if (!stored) {
       const refusal = new NotFoundException(FILE_NOT_FOUND_MESSAGE)
 
-      return this.findFinishedFile(id, refusal)
+      return this.requireFinished(id, refusal)
     }
 
     const wrongFields = findWrongFields(stored, file)
@@ -83,25 +108,36 @@ export class UploadsService {
       toFileKey(file.key),
       file.contentType,
       stored.etag,
+      isPrivate,
     )
 
     if (!isCopied) {
       const refusal = new ConflictException(FILE_CHANGED_MESSAGE)
 
-      return this.findFinishedFile(id, refusal)
+      return this.requireFinished(id, refusal)
     }
 
     const isMarked = await this.uploadsRepository.markReady(id)
 
-    if (!isMarked) return this.toUploadedFile(await this.findFile(id))
+    if (!isMarked) {
+      await this.findFile(id)
 
-    await this.storageService.remove(uploadKey)
+      return
+    }
 
-    return this.toUploadedFile(file)
+    await this.storageService.remove(uploadKey, isPrivate)
   }
 
-  async markUsed(ids: string[], transaction: Transaction): Promise<void> {
-    const marked = await this.uploadsRepository.markUsed(ids, transaction)
+  async markUsed(
+    ids: string[],
+    transaction: Transaction,
+    ownerId?: string,
+  ): Promise<void> {
+    const marked = await this.uploadsRepository.markUsed(
+      ids,
+      transaction,
+      ownerId,
+    )
 
     if (marked !== ids.length) {
       throw new NotFoundException(FILE_NOT_FOUND_MESSAGE)
@@ -112,10 +148,22 @@ export class UploadsService {
     await this.uploadsRepository.markUnused(ids, transaction)
   }
 
-  async readContent(id: string): Promise<Uint8Array> {
-    const { key } = await this.findFile(id)
+  async discard(ids: string[], transaction: Transaction): Promise<void> {
+    await this.uploadsRepository.discard(ids, transaction)
+  }
 
-    return this.storageService.read(toFileKey(key))
+  async readContent(id: string): Promise<Uint8Array> {
+    const { key, isPrivate } = await this.findFile(id)
+
+    return this.storageService.read(toFileKey(key), isPrivate)
+  }
+
+  async removeContent(id: string): Promise<void> {
+    const file = await this.uploadsRepository.findById(id)
+
+    if (!file) return
+
+    await this.removeObjects(file)
   }
 
   async removeAbandoned(): Promise<void> {
@@ -126,10 +174,9 @@ export class UploadsService {
     const removedIds: string[] = []
     let failure: unknown
 
-    for (const { id, key } of abandoned) {
+    for (const { id, key, isPrivate } of abandoned) {
       try {
-        await this.storageService.remove(toUploadKey(key))
-        await this.storageService.remove(toFileKey(key))
+        await this.removeObjects({ key, isPrivate })
 
         removedIds.push(id)
       } catch (error) {
@@ -142,6 +189,27 @@ export class UploadsService {
     if (failure) throw new Error(FILES_LEFT_MESSAGE, { cause: failure })
   }
 
+  private async removeObjects({
+    key,
+    isPrivate,
+  }: Pick<FileRow, 'key' | 'isPrivate'>): Promise<void> {
+    await this.storageService.remove(toUploadKey(key), isPrivate)
+    await this.storageService.remove(toFileKey(key), isPrivate)
+  }
+
+  private async insertFile(
+    row: NewFileRow,
+    ownerId?: string,
+  ): Promise<FileRow> {
+    if (!ownerId) return this.uploadsRepository.insert(row)
+
+    const file = await this.uploadsRepository.insertWithinLimit(row, ownerId)
+
+    if (!file) throw new ConflictException(TOO_MANY_UNUSED_FILES_MESSAGE)
+
+    return file
+  }
+
   private async findFile(id: string): Promise<FileRow> {
     const file = await this.uploadsRepository.findById(id)
 
@@ -152,15 +220,13 @@ export class UploadsService {
     return file
   }
 
-  private async findFinishedFile(
+  private async requireFinished(
     id: string,
     refusal: HttpException,
-  ): Promise<UploadedFile> {
+  ): Promise<void> {
     const file = await this.findFile(id)
 
     if (file.state === FILE_STATE.PENDING) throw refusal
-
-    return this.toUploadedFile(file)
   }
 
   private toUploadedFile({ id, key }: FileRow): UploadedFile {
