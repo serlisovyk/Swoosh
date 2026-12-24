@@ -46,7 +46,7 @@ describe('OrderTemplate', () => {
   test('shows the order and the link that opens it', async () => {
     const text = await renderOrder()
 
-    expect(text).toContain('Заказ № 10001 от 24 декабря 2026 принят')
+    expect(text).toContain('Заказ № 10001 от December 24, 2026 принят')
     expect(text).toContain('Air Max, White, размер 42.5: 2 × $90 = $180')
     expect(text).toContain('Товары: $240')
     expect(text).toContain('Скидка: −$60')

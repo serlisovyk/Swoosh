@@ -6,8 +6,7 @@ export const PRICE_FORMAT = new Intl.NumberFormat('en-US', {
   trailingZeroDisplay: 'stripIfInteger',
 })
 
-export const DAY_AND_MONTH_FORMAT = new Intl.DateTimeFormat('ru', {
-  day: 'numeric',
-  month: 'long',
+export const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long',
   timeZone: 'UTC',
 })
