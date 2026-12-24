@@ -1,4 +1,6 @@
 .button {
+  composes: focusRing colorTransition from '../../styles/interaction.module.css';
+
   --button-padding: 23px 45px;
   --button-icon-width: 65px;
 
@@ -16,24 +18,9 @@
   background-color: var(--button-color);
   cursor: pointer;
 
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-dark-black);
-    outline-offset: var(--focus-ring-width);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-white);
-  }
-
   &:disabled {
     opacity: var(--opacity-disabled);
     cursor: not-allowed;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    &,
-    & .icon {
-      transition:
-        color var(--transition-duration),
-        background-color var(--transition-duration);
-    }
   }
 }
 
@@ -43,6 +30,7 @@
 }
 
 .icon {
+  composes: colorTransition from '../../styles/interaction.module.css';
   display: grid;
   flex: none;
   place-items: center;

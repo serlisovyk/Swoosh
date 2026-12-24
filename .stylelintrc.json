@@ -9,6 +9,8 @@
       "transition-property": ["all"]
     },
     "property-disallowed-list": ["font"],
+    "property-no-unknown": [true, { "ignoreProperties": ["composes"] }],
+    "value-keyword-case": ["lower", { "ignoreProperties": ["composes"] }],
     "selector-class-pattern": [
       "^[a-z][a-zA-Z0-9]*$",
       { "message": "Expected class selector to be camelCase" }
