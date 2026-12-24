@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, count, eq, inArray } from 'drizzle-orm'
+import { and, avg, count, eq, inArray } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import { REVIEW_STATUS } from '@/modules/reviews/reviews.constants'
 import { reviews } from '@/modules/reviews/reviews.tables'
@@ -24,5 +24,18 @@ export class ProductRatingsRepository {
         ),
       )
       .groupBy(reviews.productId, reviews.rating)
+  }
+
+  toTotals() {
+    return this.databaseService.db
+      .select({
+        productId: reviews.productId,
+        average: avg(reviews.rating).as('average'),
+        total: count().as('total'),
+      })
+      .from(reviews)
+      .where(eq(reviews.status, REVIEW_STATUS.PUBLISHED))
+      .groupBy(reviews.productId)
+      .as('rating_totals')
   }
 }

@@ -5,6 +5,7 @@ import {
   desc,
   eq,
   exists,
+  getColumns,
   gt,
   gte,
   inArray,
@@ -18,6 +19,7 @@ import {
 } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
+import { ProductRatingsRepository } from './product-ratings.repository'
 import { productColors, products, productSizes } from './products.tables'
 import type { ProductsInput } from './catalog.input'
 import { toNameSimilarity } from './catalog.utils'
@@ -32,22 +34,21 @@ import type { ProductRow } from './products.types'
 
 @Injectable()
 export class CatalogRepository {
-  constructor(private readonly databaseService: DatabaseService) {}
+  constructor(
+    private readonly databaseService: DatabaseService,
+    private readonly productRatingsRepository: ProductRatingsRepository,
+  ) {}
 
   async findPage(
     input: ProductsInput,
-    { limit, offset }: PageWindow,
+    window: PageWindow,
   ): Promise<Page<ProductRow>> {
     const filter = this.toFilter(input)
 
     const [items, total] = await Promise.all([
-      this.databaseService.db
-        .select()
-        .from(products)
-        .where(filter)
-        .orderBy(...this.toOrder(input))
-        .limit(limit)
-        .offset(offset),
+      input.sort === PRODUCT_SORT.RATING_DESC
+        ? this.findRowsByRating(filter, window)
+        : this.findRows(input, filter, window),
       this.databaseService.db.$count(products, filter),
     ])
 
@@ -151,6 +152,40 @@ export class CatalogRepository {
     const maxPrice = range?.maxPrice ?? null
 
     return { minPrice, maxPrice }
+  }
+
+  private findRows(
+    input: ProductsInput,
+    filter: SQL | undefined,
+    { limit, offset }: PageWindow,
+  ): Promise<ProductRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(products)
+      .where(filter)
+      .orderBy(...this.toOrder(input))
+      .limit(limit)
+      .offset(offset)
+  }
+
+  private findRowsByRating(
+    filter: SQL | undefined,
+    { limit, offset }: PageWindow,
+  ): Promise<ProductRow[]> {
+    const totals = this.productRatingsRepository.toTotals()
+
+    return this.databaseService.db
+      .select(getColumns(products))
+      .from(products)
+      .leftJoin(totals, eq(totals.productId, products.id))
+      .where(filter)
+      .orderBy(
+        sql`${totals.average} desc nulls last`,
+        sql`${totals.total} desc nulls last`,
+        ...ORDER_BY_SORT[PRODUCT_SORT.RATING_DESC],
+      )
+      .limit(limit)
+      .offset(offset)
   }
 
   private toOrder({ sort, search }: ProductsInput): SQL[] {

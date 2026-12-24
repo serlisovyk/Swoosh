@@ -12,11 +12,15 @@ export const PRODUCT_SORT = {
   OLDEST: 'OLDEST',
   PRICE_ASC: 'PRICE_ASC',
   PRICE_DESC: 'PRICE_DESC',
+  RATING_DESC: 'RATING_DESC',
 } as const
 
+const NEWEST_FIRST = [desc(products.createdAt), desc(products.id)]
+
 export const ORDER_BY_SORT = {
-  [PRODUCT_SORT.NEWEST]: [desc(products.createdAt), desc(products.id)],
+  [PRODUCT_SORT.NEWEST]: NEWEST_FIRST,
   [PRODUCT_SORT.OLDEST]: [asc(products.createdAt), asc(products.id)],
   [PRODUCT_SORT.PRICE_ASC]: [asc(products.price), asc(products.id)],
   [PRODUCT_SORT.PRICE_DESC]: [desc(products.price), desc(products.id)],
+  [PRODUCT_SORT.RATING_DESC]: NEWEST_FIRST,
 }

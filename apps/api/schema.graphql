@@ -654,6 +654,7 @@ enum ProductSort {
   OLDEST
   PRICE_ASC
   PRICE_DESC
+  RATING_DESC
 }
 
 input ProductsInput {
