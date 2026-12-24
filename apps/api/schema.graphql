@@ -401,6 +401,7 @@ type Mutation {
   removeCartItem(input: CartItemInput!): Cart!
   removeFavorite(id: ID!): Boolean!
   removePromoCode: Cart!
+  requestEmailChange(input: RequestEmailChangeInput!): Boolean!
   requestEmailConfirmation: Boolean!
   requestPasswordReset(input: RequestPasswordResetInput!): Boolean!
   resetPassword(input: ResetPasswordInput!): Boolean!
@@ -831,6 +832,11 @@ type Query {
 type RatingCount {
   count: Int!
   rating: Int!
+}
+
+input RequestEmailChangeInput {
+  currentPassword: String!
+  email: String!
 }
 
 input RequestPasswordResetInput {

@@ -1,0 +1,72 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d8133171-7b07-45df-a4b3-87965e20e3cb",
+  "prevIds": [
+    "f67190c9-a233-4dcf-98c4-9c18e169f279"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "token_purpose"
+      ],
+      "writes": [
+        "s|enum|public.token_purpose"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "one_time_tokens",
+        "new_email"
+      ],
+      "writes": [
+        "s|col|public.one_time_tokens.new_email",
+        "n|col|public.one_time_tokens.new_email",
+        "e|col|public.one_time_tokens.new_email"
+      ],
+      "reads": [
+        "n|tbl|public.one_time_tokens",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "one_time_tokens",
+        "name": "new_email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"token_purpose\"]",
+      "set": {
+        "values": [
+          "PASSWORD_RESET",
+          "EMAIL_CONFIRMATION",
+          "EMAIL_CHANGE"
+        ]
+      }
+    }
+  ]
+}

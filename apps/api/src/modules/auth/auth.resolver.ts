@@ -7,12 +7,14 @@ import { getEnv, type AppEnv } from '@/common/config'
 import { NewUserInput, User } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
+import { EmailChangeService } from './email-change.service'
 import { EmailConfirmationService } from './email-confirmation.service'
 import { PasswordResetService } from './password-reset.service'
 import {
   ChangePasswordInput,
   ConfirmEmailInput,
   LoginInput,
+  RequestEmailChangeInput,
   RequestPasswordResetInput,
   ResetPasswordInput,
 } from './auth.input'
@@ -23,6 +25,7 @@ import {
 } from './auth.utils'
 import {
   CHANGE_PASSWORD_LIMIT,
+  EMAIL_CHANGE_LIMIT,
   EMAIL_CONFIRMATION_LIMIT,
   LOGIN_LIMIT,
   PASSWORD_RESET_LIMIT,
@@ -37,6 +40,7 @@ export class AuthResolver {
     private readonly authService: AuthService,
     private readonly passwordResetService: PasswordResetService,
     private readonly emailConfirmationService: EmailConfirmationService,
+    private readonly emailChangeService: EmailChangeService,
     configService: ConfigService<AppEnv, true>,
   ) {
     this.isCookieSecure = getEnv(configService, 'app.isProduction')
@@ -135,6 +139,17 @@ export class AuthResolver {
     const token = readSessionToken(req.headers.cookie)
 
     await this.authService.changePassword(user, input, token)
+
+    return true
+  }
+
+  @Throttle({ default: EMAIL_CHANGE_LIMIT })
+  @Mutation(() => Boolean)
+  async requestEmailChange(
+    @CurrentUser() user: User,
+    @Args('input') input: RequestEmailChangeInput,
+  ): Promise<boolean> {
+    await this.emailChangeService.requestChange(user, input)
 
     return true
   }

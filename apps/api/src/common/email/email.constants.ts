@@ -4,6 +4,8 @@ export const WELCOME_SUBJECT = `Welcome to ${SHOP_NAME}`
 
 export const PASSWORD_RESET_SUBJECT = `Password reset at ${SHOP_NAME}`
 
+export const EMAIL_CHANGE_SUBJECT = `Confirm your new email at ${SHOP_NAME}`
+
 export const CONTACT_REQUEST_SUBJECT = `New contact request at ${SHOP_NAME}`
 
 export const INDIVIDUAL_ORDER_SUBJECT = `New individual order request at ${SHOP_NAME}`
@@ -20,6 +22,8 @@ export const ORDER_PATH = '/order'
 export const PASSWORD_RESET_PATH = '/reset-password'
 
 export const EMAIL_CONFIRMATION_PATH = '/confirm-email'
+
+export const EMAIL_CHANGE_PATH = '/confirm-email-change'
 
 export const EMAIL_JOB = 'send-email'
 

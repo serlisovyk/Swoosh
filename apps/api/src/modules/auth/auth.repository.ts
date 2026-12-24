@@ -50,14 +50,14 @@ export class AuthRepository {
     row: NewOneTimeTokenRow,
     transaction: Transaction,
   ): Promise<void> {
-    const { tokenHash, expiresAt } = row
+    const { tokenHash, expiresAt, newEmail } = row
 
     await transaction
       .insert(oneTimeTokens)
       .values(row)
       .onConflictDoUpdate({
         target: [oneTimeTokens.userId, oneTimeTokens.purpose],
-        set: { tokenHash, expiresAt },
+        set: { tokenHash, expiresAt, newEmail },
       })
   }
 

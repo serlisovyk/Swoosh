@@ -1,4 +1,4 @@
-import { Field, InputType, PickType } from '@nestjs/graphql'
+import { Field, InputType, IntersectionType, PickType } from '@nestjs/graphql'
 import { IsEmail, IsNotEmpty, IsUUID, MaxLength } from 'class-validator'
 import { PASSWORD_MAX_LENGTH } from '@swoosh/shared'
 import { NewUserInput } from '@/modules/users'
@@ -19,6 +19,12 @@ export class ChangePasswordInput extends PickType(NewUserInput, [
   @MaxLength(PASSWORD_MAX_LENGTH)
   currentPassword!: string
 }
+
+@InputType()
+export class RequestEmailChangeInput extends IntersectionType(
+  PickType(NewUserInput, ['email'] as const),
+  PickType(ChangePasswordInput, ['currentPassword'] as const),
+) {}
 
 @InputType()
 export class RequestPasswordResetInput extends PickType(NewUserInput, [

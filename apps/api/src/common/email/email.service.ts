@@ -11,6 +11,8 @@ import { EmailJobData } from './email.input'
 import { saveEmailToFile } from './email.utils'
 import {
   CONTACT_REQUEST_SUBJECT,
+  EMAIL_CHANGE_PATH,
+  EMAIL_CHANGE_SUBJECT,
   EMAIL_CONFIRMATION_PATH,
   EMAIL_JOB,
   EMAIL_RETRY,
@@ -24,6 +26,7 @@ import {
 import type {
   ContactRequestDetails,
   Email,
+  EmailChangeRecipient,
   IndividualOrderDetails,
   OrderPaymentRecipient,
   OrderRecipient,
@@ -33,6 +36,7 @@ import type {
   WelcomeRecipient,
 } from './email.types'
 import { ContactRequestTemplate } from './templates/contact-request'
+import { EmailChangeTemplate } from './templates/email-change'
 import { IndividualOrderTemplate } from './templates/individual-order'
 import { OrderTemplate } from './templates/order'
 import { OrderPaymentTemplate } from './templates/order-payment'
@@ -97,6 +101,17 @@ export class EmailService {
       { to, subject: PASSWORD_RESET_SUBJECT, content },
       transaction,
     )
+  }
+
+  async sendEmailChange(
+    { to, token }: EmailChangeRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(EmailChangeTemplate, {
+      confirmationUrl: `${this.shopUrl}${EMAIL_CHANGE_PATH}?token=${token}`,
+    })
+
+    await this.send({ to, subject: EMAIL_CHANGE_SUBJECT, content }, transaction)
   }
 
   async sendContactRequest(

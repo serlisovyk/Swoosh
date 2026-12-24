@@ -26,6 +26,15 @@ export interface WelcomeTemplateProps {
   confirmationUrl: string
 }
 
+export interface EmailChangeRecipient {
+  to: string
+  token: string
+}
+
+export interface EmailChangeTemplateProps {
+  confirmationUrl: string
+}
+
 export interface PasswordResetRecipient {
   to: string
   token: string
