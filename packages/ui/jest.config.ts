@@ -1,6 +1,6 @@
 import type { Config } from 'jest'
 
-const config: Config = {
+const jestConfig: Config = {
   roots: ['<rootDir>/src'],
   testEnvironment: 'jsdom',
   moduleNameMapper: {
@@ -15,4 +15,4 @@ const config: Config = {
   },
 }
 
-export default config
+export default jestConfig

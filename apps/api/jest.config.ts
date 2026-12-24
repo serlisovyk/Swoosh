@@ -1,6 +1,6 @@
 import type { Config } from 'jest'
 
-const config: Config = {
+const jestConfig: Config = {
   roots: ['<rootDir>/src'],
   setupFiles: ['<rootDir>/jest.setup.ts'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
@@ -23,4 +23,4 @@ const config: Config = {
   },
 }
 
-export default config
+export default jestConfig
