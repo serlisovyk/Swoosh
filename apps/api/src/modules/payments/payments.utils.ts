@@ -56,6 +56,14 @@ export function isPayable({
   )
 }
 
+export function isRefundable({ paymentStatus }: OrderRow): boolean {
+  return (
+    paymentStatus === PAYMENT_STATUS.PAID ||
+    paymentStatus === PAYMENT_STATUS.REFUNDING ||
+    paymentStatus === PAYMENT_STATUS.REFUND_FAILED
+  )
+}
+
 export function toSessionRequest(
   { payment, order }: ReservedPayment,
   shopUrl: string,

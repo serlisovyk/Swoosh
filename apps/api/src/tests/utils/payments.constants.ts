@@ -9,3 +9,7 @@ export const PAY_ORDER = `mutation ($input: PayOrderInput!) {
 export const PAYMENT_STATUS_OF = `query ($input: OrderTokenInput!) {
   orderByToken(input: $input) { status paymentStatus }
 }`
+
+export const REFUND_ORDER = `mutation ($id: ID!) {
+  refundOrder(id: $id) { status paymentStatus statusChangedBy { email } }
+}`

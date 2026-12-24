@@ -1,15 +1,33 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, OptionalUser, Public } from '@/common/access'
-import type { User } from '@/modules/users'
+import { IdArg } from '@/common/graphql'
+import { AdminOrder, OrderHistoryService } from '@/modules/orders'
+import { Roles, USER_ROLE, type User } from '@/modules/users'
 import { PaymentsService } from './payments.service'
+import { RefundsService } from './refunds.service'
 import { PayOrderInput } from './payments.input'
 import { PAY_ORDER_LIMIT } from './payments.constants'
 import { PaymentLink } from './payments.types'
 
 @Resolver()
 export class PaymentsResolver {
-  constructor(private readonly paymentsService: PaymentsService) {}
+  constructor(
+    private readonly paymentsService: PaymentsService,
+    private readonly refundsService: RefundsService,
+    private readonly orderHistoryService: OrderHistoryService,
+  ) {}
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => AdminOrder)
+  async refundOrder(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+  ): Promise<AdminOrder> {
+    await this.refundsService.refundOrder(id, user.id)
+
+    return this.orderHistoryService.findById(id)
+  }
 
   @Public()
   @OptionalUser()

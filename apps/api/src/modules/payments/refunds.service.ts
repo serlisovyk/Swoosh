@@ -1,16 +1,35 @@
-import { Injectable } from '@nestjs/common'
+import {
+  ConflictException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
-import { OrderPaymentService } from '@/modules/orders'
+import {
+  ORDER_NOT_FOUND_MESSAGE,
+  ORDER_STATUS,
+  OrderPaymentService,
+  PAYMENT_STATUS,
+  type OrderRow,
+} from '@/modules/orders'
 import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import { RefundJobData } from './payments.input'
-import { toPromisedSum, toRefundStatus } from './payments.utils'
-import { PAYMENT_SESSION_STATUS, REFUND_JOB } from './payments.constants'
+import { isRefundable, toPromisedSum, toRefundStatus } from './payments.utils'
+import {
+  FAILED_REJECTED_REFUND_MESSAGE,
+  NOT_REFUNDABLE_MESSAGE,
+  PAYMENT_SESSION_STATUS,
+  REFUND_JOB,
+  STRIPE_REFUND_STATUS,
+} from './payments.constants'
 import type { PaymentRow, RefundAttempt } from './payments.types'
 
 @Injectable()
 export class RefundsService {
+  private readonly logger = new Logger(RefundsService.name)
+
   constructor(
     private readonly paymentsRepository: PaymentsRepository,
     private readonly orderPaymentService: OrderPaymentService,
@@ -27,6 +46,54 @@ export class RefundsService {
 
   async queue(paymentId: string, transaction: Transaction): Promise<void> {
     await this.jobsService.add(REFUND_JOB, { paymentId }, transaction)
+  }
+
+  async refundOrder(orderId: string, authorId: string): Promise<void> {
+    await this.databaseService.db.transaction(async (transaction) => {
+      const order = await this.orderPaymentService.lock(orderId, transaction)
+
+      if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
+
+      const payment = await this.paymentsRepository.findPaid(
+        orderId,
+        transaction,
+      )
+
+      if (!payment || !isRefundable(order)) {
+        throw new ConflictException(NOT_REFUNDABLE_MESSAGE)
+      }
+
+      await this.startRefund(order, authorId, transaction)
+
+      await this.queue(payment.id, transaction)
+    })
+  }
+
+  async sync(paymentIntentId: string): Promise<void> {
+    const payment =
+      await this.paymentsRepository.findByPaymentIntentId(paymentIntentId)
+
+    if (!payment) return
+
+    const made = await this.stripeService.listRefunds(paymentIntentId)
+
+    await this.apply(payment, made)
+  }
+
+  private async startRefund(
+    { id, status }: OrderRow,
+    authorId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await this.orderPaymentService.changePaymentStatus(
+      id,
+      PAYMENT_STATUS.REFUNDING,
+      transaction,
+    )
+
+    if (status === ORDER_STATUS.PROCESSING) {
+      await this.orderPaymentService.cancel(id, authorId, transaction)
+    }
   }
 
   private async refund(paymentId: string): Promise<void> {
@@ -49,7 +116,11 @@ export class RefundsService {
     payment: PaymentRow,
     refunds: RefundAttempt[],
   ): Promise<void> {
-    if (payment.status !== PAYMENT_SESSION_STATUS.PAID) return
+    if (payment.status !== PAYMENT_SESSION_STATUS.PAID) {
+      this.reportRejected(payment, refunds)
+
+      return
+    }
 
     await this.databaseService.db.transaction(async (transaction) => {
       const order = await this.orderPaymentService.lock(
@@ -73,5 +144,14 @@ export class RefundsService {
         transaction,
       )
     })
+  }
+
+  private reportRejected(
+    { orderId }: PaymentRow,
+    refunds: RefundAttempt[],
+  ): void {
+    if (refunds.some(({ status }) => status === STRIPE_REFUND_STATUS.FAILED)) {
+      this.logger.error(FAILED_REJECTED_REFUND_MESSAGE, { orderId })
+    }
   }
 }

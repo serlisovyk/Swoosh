@@ -35,6 +35,8 @@ export const REFUND_JOB = 'refund-payment'
 
 export const NOT_PAYABLE_MESSAGE = 'The order can not be paid now'
 
+export const NOT_REFUNDABLE_MESSAGE = 'The order has no payment to return'
+
 export const NOT_SET_UP_MESSAGE = 'Online payment is not set up'
 
 export const INVALID_SIGNATURE_MESSAGE = 'Invalid signature'
@@ -45,6 +47,9 @@ export const NO_SESSION_URL_MESSAGE = 'Stripe gave a session without a page'
 
 export const UNKNOWN_SESSION_MESSAGE = 'A payment came for an unknown session'
 
+export const FAILED_REJECTED_REFUND_MESSAGE =
+  'The return of rejected money failed: use the dashboard of Stripe'
+
 export const REJECTED_PAYMENT_MESSAGE =
   'A payment that the order does not take is returned'
 
@@ -54,6 +59,9 @@ export const CHECKOUT_MODE =
 export const STRIPE_EVENT = {
   SESSION_COMPLETED: 'checkout.session.completed',
   SESSION_EXPIRED: 'checkout.session.expired',
+  REFUND_CREATED: 'refund.created',
+  REFUND_UPDATED: 'refund.updated',
+  REFUND_FAILED: 'refund.failed',
 } as const satisfies Record<string, Stripe.Event.Type>
 
 export const STRIPE_PAYMENT_STATUS = { PAID: 'paid' } as const satisfies Record<

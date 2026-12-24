@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common'
+import type { Stripe } from 'stripe'
 import { DatabaseService, type Transaction } from '@/common/database'
 import {
   OrderPaymentService,
@@ -45,6 +46,14 @@ export class PaymentEventsService {
     if (event.type === STRIPE_EVENT.SESSION_EXPIRED) {
       await this.paymentsRepository.closeBySessionId(event.data.object.id)
     }
+
+    if (
+      event.type === STRIPE_EVENT.REFUND_CREATED ||
+      event.type === STRIPE_EVENT.REFUND_UPDATED ||
+      event.type === STRIPE_EVENT.REFUND_FAILED
+    ) {
+      await this.syncRefunds(event.data.object.payment_intent)
+    }
   }
 
   async complete(session: CheckoutSession): Promise<void> {
@@ -73,6 +82,16 @@ export class PaymentEventsService {
 
       await this.accept(session, payment, order, transaction)
     })
+
+    await this.syncRefunds(session.payment_intent)
+  }
+
+  private async syncRefunds(
+    intent: Stripe.Refund['payment_intent'],
+  ): Promise<void> {
+    const paymentIntentId = toPaymentIntentId(intent)
+
+    if (paymentIntentId) await this.refundsService.sync(paymentIntentId)
   }
 
   private async accept(

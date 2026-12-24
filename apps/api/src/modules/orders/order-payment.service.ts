@@ -6,6 +6,7 @@ import {
   type PaymentLetter,
 } from '@/common/email'
 import type { User } from '@/modules/users'
+import { OrderStatusService } from './order-status.service'
 import { OrdersRepository } from './orders.repository'
 import { toOrderSums } from './orders.utils'
 import { ORDER_NOT_FOUND_MESSAGE, PAYMENT_STATUS } from './orders.constants'
@@ -15,6 +16,7 @@ import type { OrderProof, OrderRow, PaymentStatus } from './orders.types'
 export class OrderPaymentService {
   constructor(
     private readonly ordersRepository: OrdersRepository,
+    private readonly orderStatusService: OrderStatusService,
     private readonly emailService: EmailService,
   ) {}
 
@@ -58,6 +60,14 @@ export class OrderPaymentService {
     if (status === PAYMENT_STATUS.REFUNDED) {
       await this.sendLetter(order, PAYMENT_LETTER.REFUNDED, transaction)
     }
+  }
+
+  async cancel(
+    id: string,
+    authorId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await this.orderStatusService.cancel(id, authorId, transaction)
   }
 
   private async findByProof(

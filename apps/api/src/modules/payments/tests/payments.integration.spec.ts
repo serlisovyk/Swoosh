@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { INestApplication } from '@nestjs/common'
+import { Logger, type INestApplication } from '@nestjs/common'
 import {
   afterAll,
   afterEach,
@@ -22,6 +22,7 @@ import {
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
   PICKUP_ORDER,
+  UNKNOWN_ORDER_ID,
 } from '@/tests/utils/orders.constants'
 import {
   createOrderProducts,
@@ -29,8 +30,16 @@ import {
   selectRows,
   sendOrder,
 } from '@/tests/utils/orders.utils'
-import { PAY_ORDER, PAYMENT_STATUS_OF } from '@/tests/utils/payments.constants'
-import type { FakeSession, FakeStripe } from '@/tests/utils/payments.types'
+import {
+  PAY_ORDER,
+  PAYMENT_STATUS_OF,
+  REFUND_ORDER,
+} from '@/tests/utils/payments.constants'
+import type {
+  FakeRefund,
+  FakeSession,
+  FakeStripe,
+} from '@/tests/utils/payments.types'
 import { fakeStripe, notify, toPaidSession } from '@/tests/utils/payments.utils'
 import { acceptEveryCall } from '@/tests/utils/throttler.utils'
 
@@ -53,6 +62,10 @@ const ONLINE_ORDER = {
 }
 
 const CONFLICT = refusal('CONFLICT')
+
+interface PaidOrder extends Placed {
+  session: FakeSession
+}
 
 interface Placed {
   id: string
@@ -578,6 +591,34 @@ describe('online payment', () => {
       expect(await findSubjects()).toEqual([])
     })
 
+    test('logs the return of rejected money that fails', async () => {
+      const placed = await order()
+      const session = await openSession(placed)
+      const log = jest.spyOn(Logger.prototype, 'error')
+      stripe.nextRefundStatus = 'failed'
+
+      await notify(app, COMPLETED, {
+        ...toPaidSession(session),
+        currency: 'eur',
+      })
+      await refunded()
+
+      expect(log).toHaveBeenCalledWith(
+        'The return of rejected money failed: use the dashboard of Stripe',
+        { orderId: placed.id },
+      )
+    })
+
+    test('shows a refund that was made before the payment was known', async () => {
+      const placed = await order()
+      const session = await openSession(placed)
+      madeByStripe(session, FULL_PRICE, 'succeeded')
+
+      await notify(app, COMPLETED, toPaidSession(session))
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'REFUNDED'))
+    })
+
     test('returns the money of a cancelled order by itself', async () => {
       const placed = await order()
       const session = await openSession(placed)
@@ -613,6 +654,216 @@ describe('online payment', () => {
         stateOf('PROCESSING', 'PAID'),
         stateOf('CANCELLED', 'REFUNDED'),
       ]).toContainEqual(state)
+    })
+  })
+
+  async function paidOrder(): Promise<PaidOrder> {
+    const placed = await order()
+    const session = await openSession(placed)
+
+    await notify(app, COMPLETED, toPaidSession(session))
+    await forgetLetters()
+
+    return { ...placed, session }
+  }
+
+  function refund(id: string, cookie = admin): Promise<unknown> {
+    return askAs(app, cookie, REFUND_ORDER, { id })
+  }
+
+  function madeByStripe(
+    { payment_intent }: FakeSession,
+    amount: number,
+    status: string,
+  ): FakeRefund {
+    const made = { amount, status, payment_intent }
+    const before = stripe.refunds.get(payment_intent) ?? []
+
+    stripe.refunds.set(payment_intent, [...before, made])
+
+    return made
+  }
+
+  describe('refundOrder', () => {
+    test('returns the money and cancels a processed order', async () => {
+      const placed = await paidOrder()
+
+      expect(await refund(placed.id)).toEqual({
+        data: {
+          refundOrder: {
+            status: 'CANCELLED',
+            paymentStatus: 'REFUNDING',
+            statusChangedBy: { email: 'admin@example.com' },
+          },
+        },
+      })
+
+      await refunded()
+
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDED'))
+      expect(stripe.created).toMatchObject([{ amount: FULL_PRICE }])
+      expect(await findStock()).toEqual([{ stock: STOCK }])
+      expect(await findSubjects()).toEqual([
+        { subject: `Order #${placed.number}: canceled` },
+        { subject: `Order #${placed.number}: money returned` },
+      ])
+    })
+
+    test('keeps the status and the pairs of a completed order', async () => {
+      const placed = await paidOrder()
+      await query("update orders set status = 'COMPLETED'")
+
+      await refund(placed.id)
+      await refunded()
+
+      expect(await findState(placed)).toEqual(stateOf('COMPLETED', 'REFUNDED'))
+      expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    })
+
+    test.each(['UNPAID', 'REFUNDED'])(
+      'refuses an order that is %s',
+      async (status) => {
+        const placed = await paidOrder()
+        await query(`update orders set payment_status = '${status}'`)
+
+        expect(await refund(placed.id)).toMatchObject(CONFLICT)
+        expect(await findState(placed)).toEqual(stateOf('PROCESSING', status))
+      },
+    )
+
+    test('knows no unknown order', async () => {
+      expect(await refund(UNKNOWN_ORDER_ID)).toMatchObject(refusal('NOT_FOUND'))
+    })
+
+    test.each([
+      ['a guest', null, 'UNAUTHORIZED'],
+      ['a manager', 'MANAGER', 'FORBIDDEN'],
+      ['a customer', 'USER', 'FORBIDDEN'],
+    ])('refuses %s', async (_name, role, code) => {
+      const placed = await paidOrder()
+      let cookie = ''
+
+      if (role) {
+        cookie = await registerCustomer(app, 'u@example.com', 'secret123')
+        await query(
+          `update users set role = '${role}' where email = 'u@example.com'`,
+        )
+      }
+
+      expect(await refund(placed.id, cookie)).toMatchObject(refusal(code))
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+    })
+
+    test('cancels once and returns once for two calls at once', async () => {
+      const placed = await paidOrder()
+
+      await startWhileLocked(
+        database,
+        LOCK_ORDERS,
+        () => refund(placed.id),
+        () => refund(placed.id),
+      )
+      await refunded()
+
+      expect(stripe.created).toHaveLength(1)
+      expect(await findStock()).toEqual([{ stock: STOCK }])
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDED'))
+    })
+
+    test('waits for a pending refund and returns nothing twice', async () => {
+      const placed = await paidOrder()
+      stripe.nextRefundStatus = 'pending'
+      await refund(placed.id)
+      await refunded()
+
+      await refund(placed.id)
+      await refunded()
+
+      expect(stripe.created).toHaveLength(1)
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDING'))
+    })
+
+    test('tries again after a failed refund', async () => {
+      const placed = await paidOrder()
+      stripe.nextRefundStatus = 'failed'
+      await refund(placed.id)
+      await refunded()
+
+      expect(await findState(placed)).toEqual(
+        stateOf('CANCELLED', 'REFUND_FAILED'),
+      )
+      expect(await findSubjects()).toEqual([
+        { subject: `Order #${placed.number}: canceled` },
+      ])
+
+      stripe.nextRefundStatus = 'succeeded'
+      await refund(placed.id)
+      await refunded()
+
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDED'))
+    })
+  })
+
+  describe('a notification of a refund', () => {
+    test('shows a refund of the dashboard and does not cancel', async () => {
+      const placed = await paidOrder()
+      const made = madeByStripe(placed.session, FULL_PRICE, 'succeeded')
+
+      expect(await notify(app, 'refund.created', made)).toBe(200)
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'REFUNDED'))
+      expect(await notify(app, 'refund.updated', made)).toBe(200)
+      expect(await findSubjects()).toEqual([
+        { subject: `Order #${placed.number}: money returned` },
+      ])
+    })
+
+    test('keeps a partly refunded order paid and returns the rest', async () => {
+      const placed = await paidOrder()
+      const made = madeByStripe(placed.session, 1000, 'succeeded')
+
+      await notify(app, 'refund.created', made)
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+
+      await refund(placed.id)
+      await refunded()
+
+      expect(stripe.created).toMatchObject([{ amount: FULL_PRICE - 1000 }])
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDED'))
+    })
+
+    test('shows a refund that fails after it succeeded', async () => {
+      const placed = await paidOrder()
+      const made = madeByStripe(placed.session, FULL_PRICE, 'succeeded')
+      await notify(app, 'refund.created', made)
+
+      made.status = 'failed'
+      await notify(app, 'refund.failed', made)
+
+      expect(await findState(placed)).toEqual(
+        stateOf('PROCESSING', 'REFUND_FAILED'),
+      )
+    })
+
+    test('reads the refunds of Stripe, whatever the event says', async () => {
+      const placed = await paidOrder()
+      const made = madeByStripe(placed.session, FULL_PRICE, 'succeeded')
+
+      await notify(app, 'refund.created', { ...made, status: 'pending' })
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'REFUNDED'))
+    })
+
+    test('ignores a refund of a payment that is not ours', async () => {
+      const placed = await paidOrder()
+
+      const status = await notify(app, 'refund.created', {
+        payment_intent: 'pi_other',
+      })
+
+      expect(status).toBe(200)
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
     })
   })
 })

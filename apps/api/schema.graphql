@@ -374,6 +374,7 @@ type Mutation {
   payOrder(input: PayOrderInput!): PaymentLink!
   publishArticle(id: ID!, input: PublishArticleInput!): Article!
   publishReview(id: ID!, input: ReviewVersionInput!): AdminReview!
+  refundOrder(id: ID!): AdminOrder!
   register(input: NewUserInput!): User!
   rejectReview(id: ID!, input: ReviewVersionInput!): AdminReview!
   removeCartItem(input: CartItemInput!): Cart!
