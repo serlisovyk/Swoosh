@@ -33,6 +33,6 @@
     "jest": "catalog:",
     "jest-environment-jsdom": "catalog:",
     "typescript": "catalog:",
-    "vite": "^8.4.5"
+    "vite": "catalog:"
   }
 }

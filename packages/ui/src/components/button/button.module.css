@@ -1,0 +1,95 @@
+.button {
+  --button-padding: 23px 45px;
+  --button-icon-width: 65px;
+
+  display: inline-flex;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-medium);
+  color: var(--color-white);
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--button-color);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-dark-black);
+    outline-offset: var(--focus-ring-width);
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-white);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &,
+    & .icon {
+      transition:
+        color var(--transition-duration),
+        background-color var(--transition-duration);
+    }
+  }
+}
+
+.label {
+  flex: 1;
+  padding: var(--button-padding);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--button-icon-width);
+  background-color: var(--button-icon-color);
+}
+
+.black {
+  --button-color: var(--color-light-black);
+  --button-icon-color: var(--color-dark-black);
+
+  &:hover:not(:disabled) {
+    --button-color: var(--color-dark-black);
+    --button-icon-color: var(--color-light-black);
+  }
+}
+
+.orange {
+  --button-color: var(--color-light-orange);
+  --button-icon-color: var(--color-dark-orange);
+
+  &:hover:not(:disabled) {
+    --button-color: var(--color-light-orange-hover);
+    --button-icon-color: var(--color-dark-orange-hover);
+  }
+}
+
+.black,
+.orange {
+  &:hover:not(:disabled) {
+    color: var(--color-white-faded);
+  }
+}
+
+.outline {
+  --button-color: var(--color-white);
+  --button-padding: 15px 19px;
+
+  border: var(--border-width) solid var(--color-light-black);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-black);
+  text-transform: uppercase;
+
+  &:hover:not(:disabled) {
+    --button-color: var(--color-light-black);
+
+    color: var(--color-white);
+  }
+}
