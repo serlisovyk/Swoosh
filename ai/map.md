@@ -43,7 +43,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/newsletter`   | Addresses left in the newsletter form                   |
 | `.../modules/orders`       | Checkout, the history of orders and their statuses      |
 | `.../modules/photos`       | Sizes and files of the photos of products and articles  |
-| `.../modules/products`     | Products: colors, sizes, stock, photos; the catalog     |
+| `.../modules/products`     | Products: colors, sizes, stock, photos, rating; catalog |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |
 | `.../modules/reviews`      | Reviews of products and their check by the staff        |
 | `.../modules/system`       | Version and state of the database                       |

@@ -11,10 +11,10 @@ MY-851. What anyone gets from `/graphql` about the products on sale. The product
 | `productFilters`  | the values that the filters can take    |
 
 An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `isHit`,
-`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, and `photo`. Sizes, stock and
-the description are in `product(slug)`. A withdrawn product is never shown. A sold-out one is, with
-`isInStock: false`: it is `true` when any size of the product has stock. The list gives no numbers
-of stock.
+`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photo` and `rating`, see
+[ratings](2026-12-24-ratings-design.md). Sizes, stock and the description are in `product(slug)`. A
+withdrawn product is never shown. A sold-out one is, with `isInStock: false`: it is `true` when any
+size of the product has stock. The list gives no numbers of stock.
 
 `photo` is the first photo of the product whose sizes are ready, with `alt` and `sizes`, see
 [photos](2026-12-23-product-photos-design.md). It is `null` when there is none.
@@ -31,8 +31,8 @@ list.
 - `minPrice`, `maxPrice`: cents, both included.
 - `isHit`, `isNew`: `true` or `false`. `hasDiscount`: `true` has an `oldPrice`, `false` has none.
 - `search`: at most 100 characters, trimmed, looked for in the name.
-- `sort`: `NEWEST`, `OLDEST`, `PRICE_ASC`, `PRICE_DESC`. Without one a search puts the most alike
-  names first, then the newest; without a search the order is `NEWEST`.
+- `sort`: `NEWEST`, `OLDEST`, `PRICE_ASC`, `PRICE_DESC`, `RATING_DESC`. Without one a search puts
+  the most alike names first, then the newest; without a search the order is `NEWEST`.
 
 A list takes at most 50 values. Values of one filter are alternatives: a product matches any of
 them. Different filters must all hold. With both `colors` and `sizes`, one color of the product has

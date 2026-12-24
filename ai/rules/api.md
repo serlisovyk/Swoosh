@@ -30,6 +30,8 @@ A request goes one way: resolver or controller, service, repository.
 - A **service** holds the logic and the errors. It knows nothing about the request or the response,
   and builds no queries.
 - A **repository** holds the queries of its module and nothing else. Other modules do not use it.
+- One exception to that: `products` only reads the table of reviews, for the rating, because
+  `reviews` already depends on `products`.
 - A module reaches another one only through the service exported from its `index.ts`. Two modules
   never depend on each other: pick one direction.
 
@@ -137,7 +139,8 @@ A request goes one way: resolver or controller, service, repository.
   `await`: without it a query does not run.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index. Writes that belong together share one transaction.
-- A list reads each relation with one query by the ids of its page, another module's by its service.
+- A list reads each relation with one query by the ids of its page, another module's by its service,
+  except for the rating, see Layers.
 - Inside a transaction every query goes through it: a second connection of the pool may not come.
 - A transaction that locks several things takes them in one order: the cart, the order, the sizes by
   id, the promo code, the email of a new account.
