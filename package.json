@@ -4,7 +4,7 @@
   "private": true,
   "description": "Swoosh Store: an online sneaker shop with a storefront, an admin panel and an API",
   "type": "module",
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build build-storybook",
