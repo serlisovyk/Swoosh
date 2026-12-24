@@ -5,6 +5,7 @@
     "jsx": "react-jsx",
     "plugins": [{ "name": "next" }],
     "paths": {
+      "@/*": ["./src/*"],
       "@ui/*": ["../../packages/ui/src/*"]
     }
   },

@@ -1,11 +1,11 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { SHOP_NAME } from '@swoosh/shared'
-import HomePage from './page'
+import { HomeScreen } from './home-screen'
 
-describe('HomePage', () => {
+describe('HomeScreen', () => {
   test('shows the shop name as its main heading', () => {
-    render(<HomePage />)
+    render(<HomeScreen />)
 
     const heading = screen.getByRole('heading', { level: 1 })
 
@@ -13,7 +13,7 @@ describe('HomePage', () => {
   })
 
   test('links to the home page', () => {
-    render(<HomePage />)
+    render(<HomeScreen />)
 
     const link = screen.getByRole('link', { name: 'Go to the home page' })
 

@@ -1,0 +1,11 @@
+.screen {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --content-gap: 24px;
+
+  display: grid;
+  flex: 1;
+  gap: var(--content-gap);
+  place-content: center;
+  text-align: center;
+}

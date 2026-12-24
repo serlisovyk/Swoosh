@@ -6,6 +6,7 @@ const jestConfig: Config = {
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
     '\\.css$': 'identity-obj-proxy',
+    '^@/(.*)$': '<rootDir>/src/$1',
     '^@ui/(.*)$': '<rootDir>/../../packages/ui/src/$1',
   },
   transform: {
