@@ -10,6 +10,8 @@
     "./fonts.css": "./src/styles/fonts.css"
   },
   "scripts": {
+    "dev": "storybook dev --port 6006 --exact-port",
+    "build-storybook": "storybook build --output-dir dist",
     "typecheck": "tsc",
     "test": "jest"
   },
@@ -20,19 +22,26 @@
     "react": "catalog:"
   },
   "devDependencies": {
+    "@babel/core": "catalog:",
     "@jest/globals": "catalog:",
+    "@rolldown/plugin-babel": "catalog:",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
     "axe-core": "^4.14.1",
+    "babel-plugin-react-compiler": "catalog:",
     "identity-obj-proxy": "catalog:",
     "jest": "catalog:",
     "jest-environment-jsdom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "storybook": "^11.1.0",
     "typescript": "catalog:",
     "vite": "catalog:"
   }

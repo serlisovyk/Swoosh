@@ -7,14 +7,14 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "turbo run dev",
-    "build": "turbo run build",
+    "build": "turbo run build build-storybook",
     "typecheck": "tsc && turbo run typecheck",
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
     "lint": "oxlint && stylelint \"**/*.css\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "verify": "pnpm format:check && pnpm typecheck && turbo run test build && pnpm lint",
+    "verify": "pnpm format:check && pnpm typecheck && turbo run test build build-storybook && pnpm lint",
     "prepare": "husky"
   },
   "devEngines": {

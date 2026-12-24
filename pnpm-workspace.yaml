@@ -10,7 +10,9 @@ allowBuilds:
   esbuild: false
 
 catalog:
+  '@babel/core': ^8.1.9
   '@jest/globals': ^30.5.2
+  '@rolldown/plugin-babel': ^0.3.2
   '@swc/cli': ^0.8.2
   '@swc/core': ^1.16.32
   '@swc/jest': ^0.2.39
@@ -19,6 +21,7 @@ catalog:
   '@types/node': ^24
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
+  '@vitejs/plugin-react': ^6.3.1
   babel-plugin-react-compiler: ^1.0.0
   graphql: ^16.15.0
   identity-obj-proxy: ^3.0.0

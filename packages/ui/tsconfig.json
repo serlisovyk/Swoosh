@@ -5,8 +5,9 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
-      "@ui/*": ["./src/*"]
+      "@ui/*": ["./src/*"],
+      "@ui/storybook/*": ["./.storybook/*"]
     }
   },
-  "include": ["src", "*.config.ts"]
+  "include": ["src", ".storybook", "*.config.ts"]
 }
