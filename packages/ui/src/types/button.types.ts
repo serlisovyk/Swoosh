@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react'
 import type { IconName } from './icon.types'
 
 export type ButtonVariant = 'black' | 'orange' | 'outline'
@@ -10,6 +10,14 @@ export interface ButtonLook {
 
 export interface ButtonProps
   extends ButtonLook, ComponentPropsWithRef<'button'> {}
+
+export interface LinkProps extends ComponentPropsWithRef<'a'> {
+  href: string
+}
+
+export interface ButtonLinkProps extends ButtonLook, LinkProps {
+  as?: 'a' | ComponentType<LinkProps>
+}
 
 export interface ButtonContentProps {
   icon: IconName | undefined
