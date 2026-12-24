@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@swoosh/shared": "workspace:*",
+    "@swoosh/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

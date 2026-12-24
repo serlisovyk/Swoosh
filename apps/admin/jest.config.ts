@@ -4,7 +4,10 @@ const config: Config = {
   roots: ['<rootDir>/src'],
   testEnvironment: 'jsdom',
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
-  moduleNameMapper: { '\\.css$': 'identity-obj-proxy' },
+  moduleNameMapper: {
+    '\\.css$': 'identity-obj-proxy',
+    '^@ui/(.*)$': '<rootDir>/../../packages/ui/src/$1',
+  },
   transform: {
     '\\.tsx?$': [
       '@swc/jest',

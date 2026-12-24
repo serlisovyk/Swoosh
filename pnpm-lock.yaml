@@ -208,6 +208,9 @@ importers:
       '@swoosh/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@swoosh/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       react:
         specifier: 'catalog:'
         version: 19.3.1
