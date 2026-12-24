@@ -1,6 +1,7 @@
 'use client'
 
 import { useId } from 'react'
+import { Heading } from '@ui/components/heading'
 import { IconButton } from '@ui/components/icon-button'
 import { useModal } from '@ui/hooks'
 import { joinClassNames } from '@ui/utils'
@@ -36,9 +37,9 @@ export function Dialog({
         onClick={handleCloseClick}
       />
       <div className={styles.box}>
-        <h2 id={titleId} className={styles.title}>
+        <Heading level={2} id={titleId} className={styles.title}>
           {title}
-        </h2>
+        </Heading>
         <div className={styles.body}>{children}</div>
       </div>
     </dialog>

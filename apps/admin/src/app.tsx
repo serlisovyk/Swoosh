@@ -1,12 +1,12 @@
 import { SHOP_NAME } from '@swoosh/shared'
-import { ButtonLink } from '@swoosh/ui'
+import { ButtonLink, Heading } from '@swoosh/ui'
 import styles from './app.module.css'
 
 export function App() {
   return (
     <main className={styles.page}>
       <title>{SHOP_NAME}</title>
-      <h1>{SHOP_NAME}</h1>
+      <Heading level={1}>{SHOP_NAME}</Heading>
       <ButtonLink href="/" variant="orange" icon="arrow-right">
         Go to the home page
       </ButtonLink>

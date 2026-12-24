@@ -1,4 +1,8 @@
 .page {
-  padding: 24px;
-  text-align: center;
+  --page-gap: 24px;
+
+  display: grid;
+  gap: var(--page-gap);
+  justify-items: center;
+  padding: var(--page-gap);
 }

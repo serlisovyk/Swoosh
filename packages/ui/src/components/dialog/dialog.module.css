@@ -10,7 +10,6 @@
   --dialog-margin-inline: 15px;
   --dialog-space: 20px;
   --dialog-title-padding: 0 30px;
-  --dialog-title-size: var(--font-size-large);
 
   width: min(var(--dialog-width), 100% - 2 * var(--dialog-margin-inline));
   max-width: none;
@@ -33,9 +32,8 @@
     --dialog-margin-inline: 78px;
   }
 
-  @media (width >= 1024px) {
+  @media (width >= 1200px) {
     --dialog-space: 40px;
-    --dialog-title-size: var(--font-size-extra-large);
   }
 }
 
@@ -54,13 +52,7 @@
 }
 
 .title {
-  margin: 0;
   padding: var(--dialog-title-padding);
-  overflow-wrap: anywhere;
-  font-size: var(--dialog-title-size);
-  font-weight: var(--font-weight-medium);
-  line-height: normal;
-  color: var(--color-graphite);
   text-align: center;
 }
 
