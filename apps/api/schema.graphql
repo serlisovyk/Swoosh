@@ -371,6 +371,7 @@ type Mutation {
   finishUpload(id: ID!): UploadedFile!
   login(input: LoginInput!): User!
   logout: Boolean!
+  payOrder(input: PayOrderInput!): PaymentLink!
   publishArticle(id: ID!, input: PublishArticleInput!): Article!
   publishReview(id: ID!, input: ReviewVersionInput!): AdminReview!
   register(input: NewUserInput!): User!
@@ -565,6 +566,16 @@ type OwnReviewPhoto {
   fileId: ID!
   sizes: [PhotoSize!]!
   state: PhotoState!
+}
+
+input PayOrderInput {
+  orderId: ID
+  requestId: ID
+  token: String
+}
+
+type PaymentLink {
+  url: String!
 }
 
 enum PaymentMethod {

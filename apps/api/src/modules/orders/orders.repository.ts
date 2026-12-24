@@ -30,6 +30,7 @@ import type {
   OrderRow,
   OrderStatusChange,
   OrderWithItems,
+  PaymentStatus,
   StatusGuard,
 } from './orders.types'
 
@@ -63,6 +64,40 @@ export class OrdersRepository {
       .select()
       .from(orders)
       .where(and(eq(orders.id, id), isOwnedBy(user)))
+  }
+
+  findByRequest(requestId: string): Promise<OrderRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(orders)
+      .where(eq(orders.requestId, requestId))
+  }
+
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<OrderRow | undefined> {
+    const [order] = await transaction
+      .select()
+      .from(orders)
+      .where(eq(orders.id, id))
+      .for('no key update')
+
+    return order
+  }
+
+  async savePaymentStatus(
+    id: string,
+    paymentStatus: PaymentStatus,
+    transaction: Transaction,
+  ): Promise<OrderRow | undefined> {
+    const [order] = await transaction
+      .update(orders)
+      .set({ paymentStatus })
+      .where(eq(orders.id, id))
+      .returning()
+
+    return order
   }
 
   findByToken(token: string): Promise<OrderRow[]> {

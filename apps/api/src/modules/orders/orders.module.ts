@@ -6,6 +6,7 @@ import { PromoCodesModule } from '@/modules/promo-codes'
 import { UsersModule } from '@/modules/users'
 import { OrdersResolver } from './orders.resolver'
 import { OrderHistoryService } from './order-history.service'
+import { OrderPaymentService } from './order-payment.service'
 import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import { OrdersRepository } from './orders.repository'
@@ -23,8 +24,9 @@ import { OrdersRepository } from './orders.repository'
     OrdersService,
     OrderHistoryService,
     OrderStatusService,
+    OrderPaymentService,
     OrdersRepository,
   ],
-  exports: [OrdersService],
+  exports: [OrdersService, OrderPaymentService],
 })
 export class OrdersModule {}

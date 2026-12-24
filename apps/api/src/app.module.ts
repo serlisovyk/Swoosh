@@ -18,6 +18,7 @@ import { FavoritesModule } from '@/modules/favorites'
 import { IndividualOrdersModule } from '@/modules/individual-orders'
 import { NewsletterModule } from '@/modules/newsletter'
 import { OrdersModule } from '@/modules/orders'
+import { PaymentsModule } from '@/modules/payments'
 import { ProductsModule } from '@/modules/products'
 import { PromoCodesModule } from '@/modules/promo-codes'
 import { ReviewsModule } from '@/modules/reviews'
@@ -51,6 +52,7 @@ import { UsersModule } from '@/modules/users'
     NewsletterModule,
     PromoCodesModule,
     OrdersModule,
+    PaymentsModule,
     ReviewsModule,
   ],
 })

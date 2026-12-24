@@ -194,6 +194,12 @@ export interface StatusGuard {
   barredPaymentStatuses: PaymentStatus[]
 }
 
+export interface OrderProof {
+  orderId?: string | null
+  token?: string | null
+  requestId?: string | null
+}
+
 export interface OrderFilter {
   status?: OrderStatus | null
   search?: string | null
