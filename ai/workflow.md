@@ -85,6 +85,8 @@ diff:
 - Only an explicit yes to this branch is an approval. Silence, «продолжай» or a yes to another
   branch is not.
 - Requested changes go back through steps 5 to 9 on the same branch.
+- A remark that can come up again becomes a rule in `ai/rules/` in the same branch, or a line of the
+  task that brings the rule and the code together.
 - The author may edit the branch directly: look at their changes first, keep them, and put them into
   the commits they belong to.
 

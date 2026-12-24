@@ -1,7 +1,8 @@
 # @swoosh/web
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
-Modules. For now it is one placeholder page with the shop name.
+Modules. For now it has a placeholder home page with the shop name, a 404 page and the screens of an
+error.
 
 ## Commands
 

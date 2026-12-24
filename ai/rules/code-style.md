@@ -61,6 +61,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
   in `src`. A topic with more than one file gets its own folder there and an `index.ts`:
   `constants/field-limits/`. Constants stay in `constants/`, also those that only one function uses.
+  The exceptions are in React: a value that one component needs is a variable in it, and a text of
+  the interface is written in place.
 - A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
   `apps/api` it lies outside `src`, in `tests/unit` or `tests/integration`, in the folders of its
   module without `modules`: `tests/unit/common/config/config.utils.spec.ts`.

@@ -23,6 +23,7 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 
 - The design has three widths: 360, 768 and 1920. Base rules are the narrow layout;
   `@media (width >= ...)` adds width. Nothing may break between them.
+- The layout of 1920 starts at 1200px, where its columns fit.
 - `@media`, states and modifiers are nested inside their selector.
 - A grid column with content is `minmax(0, 1fr)`: a bare `1fr` grows with its content.
 

@@ -13,6 +13,16 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - A component that knows nothing about the shop goes to `ui`, even when one app needs it so far. One
   that knows the shop stays in its app.
 
+## Folders of an app
+
+- `src/app`, `src/features` and `src/shared`, as the
+  [decision](../decisions/2026-12-23-front-end-structure.md) says.
+- Imports go one way: `app` takes from `features` and `shared`, a feature takes from `shared`, and
+  `shared` takes from neither. A feature does not import another one.
+- In the storefront another feature or folder of `src` is reached through `@/`; inside its own
+  feature a file is reached by a relative path.
+- The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
+
 ## Requests
 
 - A request is a `.graphql` file in `graphql/` of its feature. Its operations have names that are
@@ -33,15 +43,17 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 
 - A component is a server component until it needs state, an effect or a browser API. `'use client'`
   goes on the smallest part that needs it.
-- Files in the `app` folder of Next stay thin: they compose components and hold no logic.
+- The `app` folder of Next holds only routes, layouts, error files and global styles, each a few
+  lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with
   `NEXT_PUBLIC_` is public.
-- Images go through `next/image`, fonts through `next/font`, inner links through Next's `Link`.
+- Images go through `next/image`, inner links through Next's `Link`.
 
 ## `@swoosh/ui`
 
 - Components know nothing about the shop, the router or the API: they take props.
 - A link component is passed in from outside, through `as` (borders: `ai/map.md`).
+- A heading is `<Heading level={1}>`, also inside an app: a bare `<h1>` has no styles.
 - An icon is `<Icon name="..." />`. A new one is added to the list of `Icon`; `lucide-react` is
   imported nowhere else.
 - Every component has a story for each variant and state.

@@ -60,6 +60,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `docker/storage.json`      | Keys and public reading of the local storage            |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
+| `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
+| `apps/web/src/features`    | Screens: home, 404 and errors (`status-pages`)          |
+| `apps/web/src/shared`      | Page shell, page addresses, common styles               |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, value formats, error codes |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |

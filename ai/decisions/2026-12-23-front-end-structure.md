@@ -1,6 +1,6 @@
 # Both front ends are built from features
 
-Date: 2026-12-23 · Status: accepted, not built
+Date: 2026-12-23 · Status: accepted
 
 ## Context
 
@@ -13,7 +13,7 @@ to read.
   what several features need. The admin panel also has `src/pages`; in Next the `app` folder does
   that job.
 - A feature keeps its parts together: `graphql/` for the requests, `api/` for the functions and
-  hooks around them, `ui/` for the components, and an `index.ts` for what is used outside.
+  hooks around them, `components/` for the components, and an `index.ts` for what is used outside.
 - Imports go one way: `app`, `pages`, `features`, `shared`. Features do not import each other; a
   page puts them together.
 - The client and the reading of API errors live in `shared/apollo`, the current user in
