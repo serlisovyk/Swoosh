@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { OrdersService } from '@/modules/orders'
@@ -181,6 +181,20 @@ export class ReviewsService {
       await this.reviewPhotosService.save(id, userId, [], transaction)
       await this.reviewsRepository.delete(id, transaction)
     })
+  }
+
+  async discardPhotosOfAuthor(
+    userId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    const reviewIds = await this.reviewsRepository.lockIdsByAuthor(
+      userId,
+      transaction,
+    )
+
+    for (const reviewId of reviewIds) {
+      await this.reviewPhotosService.save(reviewId, userId, [], transaction)
+    }
   }
 
   async findPage({

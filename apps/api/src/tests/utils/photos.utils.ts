@@ -29,12 +29,13 @@ export async function uploadPhoto(
 export async function countSizeObjects(
   app: INestApplication,
   photoId: string,
+  isPrivate = false,
 ): Promise<number> {
   const storage = app.get(StorageService)
 
   const objects = await Promise.all(
     IMAGE_WIDTHS.map((width) =>
-      storage.readStart(toPhotoKey(photoId, width), 1),
+      storage.readStart(toPhotoKey(photoId, width), 1, isPrivate),
     ),
   )
 

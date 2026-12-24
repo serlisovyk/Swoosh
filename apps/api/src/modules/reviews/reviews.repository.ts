@@ -135,6 +135,20 @@ export class ReviewsRepository {
     return locked.length > 0
   }
 
+  async lockIdsByAuthor(
+    userId: string,
+    transaction: Transaction,
+  ): Promise<string[]> {
+    const locked = await transaction
+      .select({ id: reviews.id })
+      .from(reviews)
+      .where(eq(reviews.userId, userId))
+      .orderBy(reviews.id)
+      .for('update')
+
+    return locked.map(({ id }) => id)
+  }
+
   async delete(id: string, transaction: Transaction): Promise<void> {
     await transaction.delete(reviews).where(eq(reviews.id, id))
   }

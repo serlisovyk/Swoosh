@@ -25,5 +25,6 @@ import { ReviewsRepository } from './reviews.repository'
     ReviewsRepository,
     ReviewPhotosRepository,
   ],
+  exports: [ReviewsService],
 })
 export class ReviewsModule {}

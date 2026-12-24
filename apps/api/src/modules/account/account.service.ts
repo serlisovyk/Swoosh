@@ -4,6 +4,7 @@ import { ValidationException } from '@/common/validation'
 import { WRONG_CURRENT_PASSWORD } from '@/modules/auth'
 import { CartService } from '@/modules/cart'
 import { OrdersService } from '@/modules/orders'
+import { ReviewsService } from '@/modules/reviews'
 import { UsersService, type User } from '@/modules/users'
 import type { DeleteAccountInput } from './account.input'
 
@@ -13,6 +14,7 @@ export class AccountService {
     private readonly usersService: UsersService,
     private readonly cartService: CartService,
     private readonly ordersService: OrdersService,
+    private readonly reviewsService: ReviewsService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -35,6 +37,7 @@ export class AccountService {
 
       if (!isCurrent) throw new ValidationException(WRONG_CURRENT_PASSWORD)
 
+      await this.reviewsService.discardPhotosOfAuthor(user.id, transaction)
       await this.usersService.remove(user.id, transaction)
     })
   }
