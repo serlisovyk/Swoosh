@@ -14,6 +14,8 @@ export const REVIEW_SORT = {
 
 export const WHITESPACE_PATTERN = /\s+/
 
+export const PHOTO_SIZES_JOB = 'sync-review-photo-sizes'
+
 export const REVIEW_AUTHOR_INDEX = 'reviews_user_id_product_id_unique'
 
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([

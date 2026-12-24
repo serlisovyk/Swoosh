@@ -3,6 +3,7 @@ import {
   check,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -10,7 +11,11 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
+import type { StoredPhotoSize } from '@/modules/photos'
+import { PHOTO_STATE } from '@/modules/photos/photos.constants'
+import { photoState } from '@/modules/photos/photos.tables'
 import { products } from '@/modules/products/products.tables'
+import { files } from '@/modules/uploads/uploads.tables'
 import { users } from '@/modules/users/users.tables'
 import {
   REVIEW_AUTHOR_INDEX,
@@ -52,6 +57,26 @@ export const reviews = pgTable(
     ),
     index('reviews_status_index').on(table.status, table.updatedAt, table.id),
     check('reviews_rating_check', sql`${table.rating} between 1 and 5`),
+  ],
+)
+
+export const reviewPhotos = pgTable(
+  'review_photos',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    reviewId: uuid('review_id')
+      .notNull()
+      .references(() => reviews.id, { onDelete: 'cascade' }),
+    fileId: uuid('file_id')
+      .notNull()
+      .references(() => files.id),
+    position: integer().notNull(),
+    state: photoState().notNull().default(PHOTO_STATE.PENDING),
+    sizes: jsonb().$type<StoredPhotoSize[]>().notNull().default([]),
+  },
+  (table) => [
+    uniqueIndex('review_photos_file_id_unique').on(table.fileId),
+    index('review_photos_review_id_index').on(table.reviewId),
   ],
 )
 

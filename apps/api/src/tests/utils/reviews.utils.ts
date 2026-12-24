@@ -2,8 +2,16 @@ import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from './account.utils'
+import { createCameraPicture } from './image.utils'
 import { findId } from './products.utils'
-import { CREATE_REVIEW, REVIEW } from './reviews.constants'
+import { putFile } from './storage.utils'
+import {
+  CREATE_REVIEW,
+  CREATE_REVIEW_UPLOAD,
+  FINISH_REVIEW_UPLOAD,
+  REVIEW,
+} from './reviews.constants'
+import type { CreateReviewUploadAnswer } from './reviews.types'
 
 export async function insertOrder(
   app: INestApplication,
@@ -62,4 +70,29 @@ export async function createReview(
     'select id from reviews where product_id = $1 order by created_at desc limit 1',
     productId,
   )
+}
+
+function isUploadAnswer(value: unknown): value is CreateReviewUploadAnswer {
+  return typeof value === 'object' && value !== null && 'data' in value
+}
+
+export async function sendReviewPhoto(
+  app: INestApplication,
+  cookie: string,
+  productId: string,
+): Promise<string> {
+  const picture = await createCameraPicture(800, 400)
+  const contentType = 'image/jpeg'
+  const input = { productId, contentType, size: picture.length }
+
+  const answer = await askAs(app, cookie, CREATE_REVIEW_UPLOAD, { input })
+
+  if (!isUploadAnswer(answer)) throw new Error('No upload in the answer')
+
+  const { id, url } = answer.data.createReviewUpload
+
+  await putFile(url, Uint8Array.from(picture), contentType)
+  await askAs(app, cookie, FINISH_REVIEW_UPLOAD, { id })
+
+  return id
 }

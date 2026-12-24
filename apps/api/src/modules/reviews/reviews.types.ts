@@ -1,6 +1,6 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
-import type { reviews } from './reviews.tables'
+import type { reviewPhotos, reviews } from './reviews.tables'
 import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
 
 export type ReviewStatus = (typeof REVIEW_STATUS)[keyof typeof REVIEW_STATUS]
@@ -14,6 +14,10 @@ registerEnumType(REVIEW_SORT, { name: 'ReviewSort' })
 export type NewReviewRow = typeof reviews.$inferInsert
 
 export type ReviewRow = typeof reviews.$inferSelect
+
+export type NewReviewPhotoRow = typeof reviewPhotos.$inferInsert
+
+export type ReviewPhotoRow = typeof reviewPhotos.$inferSelect
 
 export type ReviewChanges = Pick<ReviewRow, 'rating' | 'text' | 'authorName'>
 

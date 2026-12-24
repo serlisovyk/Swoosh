@@ -39,3 +39,11 @@ export const REJECT_REVIEW = `mutation ($id: ID!, $input: ReviewVersionInput!) {
 export const REVIEWS = `query ($input: ReviewsInput!) {
   reviews(input: $input) { total items { id rating text authorName createdAt } }
 }`
+
+export const CREATE_REVIEW_UPLOAD = `mutation ($input: ReviewUploadInput!) {
+  createReviewUpload(input: $input) { id url }
+}`
+
+export const FINISH_REVIEW_UPLOAD = `mutation ($id: ID!) {
+  finishReviewUpload(id: $id)
+}`

@@ -3,6 +3,7 @@ import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { Upload } from '@/modules/uploads'
 import { Roles, USER_ROLE, type User } from '@/modules/users'
 import { ReviewsService } from './reviews.service'
 import {
@@ -10,6 +11,7 @@ import {
   CreateReviewInput,
   ReviewInput,
   ReviewsInput,
+  ReviewUploadInput,
   ReviewVersionInput,
 } from './reviews.input'
 import { REVIEW_STATUS } from './reviews.constants'
@@ -38,6 +40,24 @@ export class ReviewsResolver {
     @Args('productId', { type: () => ID }, ParseUUIDPipe) productId: string,
   ): Promise<MyReview> {
     return this.reviewsService.findMine(user, productId)
+  }
+
+  @Mutation(() => Upload)
+  createReviewUpload(
+    @CurrentUser() user: User,
+    @Args('input') input: ReviewUploadInput,
+  ): Promise<Upload> {
+    return this.reviewsService.createUpload(user, input)
+  }
+
+  @Mutation(() => Boolean)
+  async finishReviewUpload(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+  ): Promise<boolean> {
+    await this.reviewsService.finishUpload(user.id, id)
+
+    return true
   }
 
   @Mutation(() => OwnReview)

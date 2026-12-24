@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, sql, type SQL } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ORDER_BY_SORT, reviews } from './reviews.tables'
 import { REVIEW_NOT_INSERTED_MESSAGE, REVIEW_STATUS } from './reviews.constants'
@@ -60,11 +60,11 @@ export class ReviewsRepository {
     return review
   }
 
-  async insert(row: NewReviewRow): Promise<ReviewRow> {
-    const [review] = await this.databaseService.db
-      .insert(reviews)
-      .values(row)
-      .returning()
+  async insert(
+    row: NewReviewRow,
+    transaction: Transaction,
+  ): Promise<ReviewRow> {
+    const [review] = await transaction.insert(reviews).values(row).returning()
 
     if (!review) throw new Error(REVIEW_NOT_INSERTED_MESSAGE)
 
@@ -75,8 +75,9 @@ export class ReviewsRepository {
     id: string,
     userId: string,
     changes: ReviewChanges,
+    transaction: Transaction,
   ): Promise<ReviewRow | undefined> {
-    const [review] = await this.databaseService.db
+    const [review] = await transaction
       .update(reviews)
       .set({
         ...changes,
@@ -104,13 +105,22 @@ export class ReviewsRepository {
     return review
   }
 
-  async deleteOwn(id: string, userId: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
-      .delete(reviews)
+  async lockOwn(
+    id: string,
+    userId: string,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const locked = await transaction
+      .select({ id: reviews.id })
+      .from(reviews)
       .where(and(eq(reviews.id, id), eq(reviews.userId, userId)))
-      .returning({ id: reviews.id })
+      .for('update')
 
-    return deleted.length > 0
+    return locked.length > 0
+  }
+
+  async delete(id: string, transaction: Transaction): Promise<void> {
+    await transaction.delete(reviews).where(eq(reviews.id, id))
   }
 
   private async selectPage(

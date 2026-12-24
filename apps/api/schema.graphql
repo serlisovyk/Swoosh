@@ -264,6 +264,7 @@ type ContactRequestsPage {
 }
 
 input CreateReviewInput {
+  photoIds: [ID!]
   productId: ID!
   rating: Int!
   text: String!
@@ -356,6 +357,7 @@ type Mutation {
   createProduct(input: ProductInput!): Product!
   createPromoCode(input: PromoCodeInput!): PromoCode!
   createReview(input: CreateReviewInput!): OwnReview!
+  createReviewUpload(input: ReviewUploadInput!): Upload!
   createUpload(input: UploadInput!): Upload!
   deleteArticle(id: ID!): Boolean!
   deleteCategory(id: ID!): Boolean!
@@ -363,6 +365,7 @@ type Mutation {
   deleteIndividualOrder(id: ID!): Boolean!
   deleteNewsletterSubscription(id: ID!): Boolean!
   deleteReview(id: ID!): Boolean!
+  finishReviewUpload(id: ID!): Boolean!
   finishUpload(id: ID!): UploadedFile!
   login(input: LoginInput!): User!
   logout: Boolean!
@@ -783,6 +786,7 @@ type Review {
 }
 
 input ReviewInput {
+  photoIds: [ID!]
   rating: Int!
   text: String!
 }
@@ -797,6 +801,12 @@ enum ReviewStatus {
   PENDING
   PUBLISHED
   REJECTED
+}
+
+input ReviewUploadInput {
+  contentType: String!
+  productId: ID!
+  size: Int!
 }
 
 input ReviewVersionInput {

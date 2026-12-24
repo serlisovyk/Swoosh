@@ -4,17 +4,21 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { OrdersService } from '@/modules/orders'
 import { CatalogService, ProductsService } from '@/modules/products'
+import { UploadsService, type Upload } from '@/modules/uploads'
 import { UsersService, type User } from '@/modules/users'
+import { ReviewPhotosService } from './review-photos.service'
 import { ReviewsRepository } from './reviews.repository'
 import type {
   AdminReviewsInput,
   CreateReviewInput,
   ReviewInput,
   ReviewsInput,
+  ReviewUploadInput,
 } from './reviews.input'
 import { toAdminReviews, toReview } from './reviews.utils'
 import {
@@ -36,6 +40,9 @@ import type {
 export class ReviewsService {
   constructor(
     private readonly reviewsRepository: ReviewsRepository,
+    private readonly reviewPhotosService: ReviewPhotosService,
+    private readonly uploadsService: UploadsService,
+    private readonly databaseService: DatabaseService,
     private readonly catalogService: CatalogService,
     private readonly productsService: ProductsService,
     private readonly ordersService: OrdersService,
@@ -72,30 +79,47 @@ export class ReviewsService {
     return { canReview, review: null }
   }
 
+  async createUpload(
+    user: User,
+    { productId, ...input }: ReviewUploadInput,
+  ): Promise<Upload> {
+    const review = await this.reviewsRepository.findByAuthor(user.id, productId)
+
+    if (!review) await this.requireRightToReview(user, productId)
+
+    return this.uploadsService.createUpload(input, user.id)
+  }
+
+  async finishUpload(userId: string, id: string): Promise<void> {
+    await this.uploadsService.finishPrivateUpload(id, userId)
+  }
+
   async create(
     user: User,
-    { productId, rating, text }: CreateReviewInput,
+    { productId, rating, text, photoIds }: CreateReviewInput,
   ): Promise<OwnReview> {
-    const isOnSale = await this.isOnSale(productId)
+    await this.requireRightToReview(user, productId)
 
-    if (!isOnSale) {
-      throw new NotFoundException(REVIEWED_PRODUCT_NOT_FOUND_MESSAGE)
+    const row = {
+      userId: user.id,
+      productId,
+      rating,
+      text,
+      authorName: user.name,
     }
 
-    const isReceived = await this.ordersService.hasCompletedOrderWithProduct(
-      user,
-      productId,
-    )
+    return this.databaseService.db
+      .transaction(async (transaction) => {
+        const review = await this.reviewsRepository.insert(row, transaction)
 
-    if (!isReceived) throw new ForbiddenException(NOT_RECEIVED_MESSAGE)
+        await this.reviewPhotosService.save(
+          review.id,
+          user.id,
+          photoIds ?? [],
+          transaction,
+        )
 
-    return this.reviewsRepository
-      .insert({
-        userId: user.id,
-        productId,
-        rating,
-        text,
-        authorName: user.name,
+        return review
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
   }
@@ -103,23 +127,41 @@ export class ReviewsService {
   async update(
     user: User,
     id: string,
-    { rating, text }: ReviewInput,
+    { rating, text, photoIds }: ReviewInput,
   ): Promise<OwnReview> {
-    const review = await this.reviewsRepository.updateOwn(id, user.id, {
-      rating,
-      text,
-      authorName: user.name,
+    const changes = { rating, text, authorName: user.name }
+
+    return this.databaseService.db.transaction(async (transaction) => {
+      const review = await this.reviewsRepository.updateOwn(
+        id,
+        user.id,
+        changes,
+        transaction,
+      )
+
+      if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+
+      if (photoIds) {
+        await this.reviewPhotosService.save(id, user.id, photoIds, transaction)
+      }
+
+      return review
     })
-
-    if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
-
-    return review
   }
 
   async delete(userId: string, id: string): Promise<void> {
-    const isDeleted = await this.reviewsRepository.deleteOwn(id, userId)
+    await this.databaseService.db.transaction(async (transaction) => {
+      const isFound = await this.reviewsRepository.lockOwn(
+        id,
+        userId,
+        transaction,
+      )
 
-    if (!isDeleted) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+      if (!isFound) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+
+      await this.reviewPhotosService.save(id, userId, [], transaction)
+      await this.reviewsRepository.delete(id, transaction)
+    })
   }
 
   async findPage({
@@ -162,6 +204,24 @@ export class ReviewsService {
     ])
 
     return toAdminReviews(rows, authors, products)
+  }
+
+  private async requireRightToReview(
+    user: User,
+    productId: string,
+  ): Promise<void> {
+    const isOnSale = await this.isOnSale(productId)
+
+    if (!isOnSale) {
+      throw new NotFoundException(REVIEWED_PRODUCT_NOT_FOUND_MESSAGE)
+    }
+
+    const isReceived = await this.ordersService.hasCompletedOrderWithProduct(
+      user,
+      productId,
+    )
+
+    if (!isReceived) throw new ForbiddenException(NOT_RECEIVED_MESSAGE)
   }
 
   private async isOnSale(productId: string): Promise<boolean> {

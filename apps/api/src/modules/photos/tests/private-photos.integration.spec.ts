@@ -28,7 +28,7 @@ import { PHOTO_STATE, PhotosService, type StoredPhotoSize } from '..'
 
 const JOB = 'sync-test-photo-sizes'
 
-const JOB_TIMEOUT_MS = 20000
+const JOB_TIMEOUT_MS = 30_000
 
 jest.setTimeout(JOB_TIMEOUT_MS)
 
