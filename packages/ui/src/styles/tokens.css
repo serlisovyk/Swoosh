@@ -11,12 +11,17 @@
   --color-purple: #603fbc;
   --color-green: #11a342;
   --color-red: #f81d2a;
+  --color-graphite: #2c2f30;
+  --color-dark-grey: #4b4646;
+  --color-backdrop: rgb(0 0 0 / 90%);
 
   --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
   --font-size-tiny: 9px;
   --font-size-extra-small: 11px;
   --font-size-small: 13px;
   --font-size-medium: 16px;
+  --font-size-large: 22px;
+  --font-size-extra-large: 35px;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --line-height-extra-small: 12px;

@@ -1,0 +1,56 @@
+.modal {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+  color: var(--color-dark-black);
+  background-color: var(--color-white);
+
+  &::backdrop {
+    background-color: var(--modal-backdrop-color);
+    opacity: 0;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity var(--transition-duration),
+      translate var(--transition-duration),
+      display var(--transition-duration) allow-discrete,
+      overlay var(--transition-duration) allow-discrete;
+
+    &::backdrop {
+      transition:
+        opacity var(--transition-duration),
+        display var(--transition-duration) allow-discrete,
+        overlay var(--transition-duration) allow-discrete;
+    }
+
+    @starting-style {
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.modal .close {
+  --icon-button-size: var(--close-size);
+  --close-stroke-width: 1.2;
+
+  position: absolute;
+  color: var(--close-color);
+  background-color: transparent;
+
+  & svg {
+    stroke-width: var(--close-stroke-width);
+  }
+}
+
+:global(html):has(.modal[open]) {
+  padding-right: var(--scrollbar-width);
+  overflow: hidden;
+}
