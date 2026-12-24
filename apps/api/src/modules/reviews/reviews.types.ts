@@ -1,4 +1,5 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
+import { createPageType } from '@/common/pagination'
 import type { reviews } from './reviews.tables'
 import { REVIEW_STATUS } from './reviews.constants'
 
@@ -38,3 +39,36 @@ export class MyReview {
   @Field(() => OwnReview, { nullable: true })
   review!: OwnReview | null
 }
+
+@ObjectType()
+export class ReviewedProduct {
+  @Field(() => ID)
+  id!: string
+
+  @Field()
+  name!: string
+
+  @Field()
+  slug!: string
+}
+
+@ObjectType()
+export class AdminReview extends OwnReview {
+  @Field(() => Int)
+  version!: number
+
+  @Field()
+  updatedAt!: Date
+
+  @Field(() => String, { nullable: true })
+  authorName!: string | null
+
+  @Field()
+  authorEmail!: string
+
+  @Field(() => ReviewedProduct)
+  product!: ReviewedProduct
+}
+
+@ObjectType()
+export class AdminReviewsPage extends createPageType(AdminReview) {}

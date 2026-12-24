@@ -3,26 +3,41 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common'
-import { rethrowAsFieldErrors } from '@/common/validation'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { toPageWindow, type Page } from '@/common/pagination'
+import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { OrdersService } from '@/modules/orders'
-import { CatalogService } from '@/modules/products'
-import type { User } from '@/modules/users'
+import { CatalogService, ProductsService } from '@/modules/products'
+import { UsersService, type User } from '@/modules/users'
 import { ReviewsRepository } from './reviews.repository'
-import type { CreateReviewInput, ReviewInput } from './reviews.input'
+import type {
+  AdminReviewsInput,
+  CreateReviewInput,
+  ReviewInput,
+} from './reviews.input'
+import { toAdminReviews } from './reviews.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   NOT_RECEIVED_MESSAGE,
   REVIEW_NOT_FOUND_MESSAGE,
   REVIEWED_PRODUCT_NOT_FOUND_MESSAGE,
 } from './reviews.constants'
-import type { MyReview, OwnReview } from './reviews.types'
+import type {
+  AdminReview,
+  MyReview,
+  OwnReview,
+  ReviewRow,
+  ReviewStatus,
+} from './reviews.types'
 
 @Injectable()
 export class ReviewsService {
   constructor(
     private readonly reviewsRepository: ReviewsRepository,
     private readonly catalogService: CatalogService,
+    private readonly productsService: ProductsService,
     private readonly ordersService: OrdersService,
+    private readonly usersService: UsersService,
   ) {}
 
   async findMine(user: User, productId: string): Promise<MyReview> {
@@ -85,6 +100,48 @@ export class ReviewsService {
     const isDeleted = await this.reviewsRepository.deleteOwn(id, userId)
 
     if (!isDeleted) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+  }
+
+  async findPage({
+    status,
+    ...input
+  }: AdminReviewsInput): Promise<Page<AdminReview>> {
+    const { items, total } = await this.reviewsRepository.findPage(
+      status,
+      toPageWindow(input),
+    )
+
+    return { items: await this.loadAdminReviews(items), total }
+  }
+
+  async moderate(
+    id: string,
+    version: number,
+    status: ReviewStatus,
+  ): Promise<AdminReview> {
+    const row = await this.reviewsRepository.setStatus(id, version, status)
+
+    const [review] = await this.loadAdminReviews(row ? [row] : [])
+
+    if (review) return review
+
+    const isFound = await this.reviewsRepository.exists(id)
+
+    if (!isFound) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+
+    throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+  }
+
+  private async loadAdminReviews(rows: ReviewRow[]): Promise<AdminReview[]> {
+    const userIds = rows.map(({ userId }) => userId)
+    const productIds = rows.map(({ productId }) => productId)
+
+    const [authors, products] = await Promise.all([
+      this.usersService.findByIds(userIds),
+      this.productsService.findNames(productIds),
+    ])
+
+    return toAdminReviews(rows, authors, products)
   }
 
   private async isOnSale(productId: string): Promise<boolean> {

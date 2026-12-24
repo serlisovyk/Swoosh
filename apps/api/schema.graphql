@@ -57,6 +57,30 @@ input AdminProductsInput {
   pageSize: Int! = 20
 }
 
+type AdminReview {
+  authorEmail: String!
+  authorName: String
+  createdAt: DateTime!
+  id: ID!
+  product: ReviewedProduct!
+  rating: Int!
+  status: ReviewStatus!
+  text: String!
+  updatedAt: DateTime!
+  version: Int!
+}
+
+input AdminReviewsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  status: ReviewStatus
+}
+
+type AdminReviewsPage {
+  items: [AdminReview!]!
+  total: Int!
+}
+
 type AppliedPromoCode {
   code: String!
   discount: Float!
@@ -342,7 +366,9 @@ type Mutation {
   login(input: LoginInput!): User!
   logout: Boolean!
   publishArticle(id: ID!, input: PublishArticleInput!): Article!
+  publishReview(id: ID!, input: ReviewVersionInput!): AdminReview!
   register(input: NewUserInput!): User!
+  rejectReview(id: ID!, input: ReviewVersionInput!): AdminReview!
   removeCartItem(input: CartItemInput!): Cart!
   removeFavorite(id: ID!): Boolean!
   removePromoCode: Cart!
@@ -698,6 +724,7 @@ type Query {
   adminOrder(id: ID!): AdminOrder!
   adminOrders(input: AdminOrdersInput!): OrderDetailsPage!
   adminProducts(input: AdminProductsInput!): ProductsPage!
+  adminReviews(input: AdminReviewsInput!): AdminReviewsPage!
   article(slug: String!): Article!
   articles(input: ArticlesInput!): ArticlesPage!
   cart: Cart!
@@ -741,6 +768,16 @@ enum ReviewStatus {
   PENDING
   PUBLISHED
   REJECTED
+}
+
+input ReviewVersionInput {
+  version: Int!
+}
+
+type ReviewedProduct {
+  id: ID!
+  name: String!
+  slug: String!
 }
 
 input StockChangeInput {

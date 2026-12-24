@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, ilike } from 'drizzle-orm'
+import { and, desc, eq, ilike, inArray } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { toContainsPattern } from '@/shared/utils'
@@ -42,6 +42,13 @@ export class UsersRepository {
       .returning(USER_COLUMNS)
 
     return user
+  }
+
+  findByIds(ids: string[]): Promise<User[]> {
+    return this.databaseService.db
+      .select(USER_COLUMNS)
+      .from(users)
+      .where(inArray(users.id, ids))
   }
 
   async findPage(

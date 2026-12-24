@@ -21,6 +21,8 @@ export type NewProductRow = typeof products.$inferInsert
 
 export type ProductRow = typeof products.$inferSelect
 
+export type ProductName = Pick<ProductRow, 'id' | 'name' | 'slug'>
+
 export type NewPhotoRow = typeof productPhotos.$inferInsert
 
 export type PhotoRow = typeof productPhotos.$inferSelect

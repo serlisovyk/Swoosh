@@ -18,3 +18,20 @@ export const MY_REVIEW = `query ($productId: ID!) {
 }`
 
 export const REVIEW = { rating: 5, text: 'Light and comfortable' }
+
+export const ADMIN_REVIEWS = `query ($input: AdminReviewsInput!) {
+  adminReviews(input: $input) {
+    total
+    items { id status version authorName authorEmail product { name slug } }
+  }
+}`
+
+const MODERATED = 'id status version'
+
+export const PUBLISH_REVIEW = `mutation ($id: ID!, $input: ReviewVersionInput!) {
+  publishReview(id: $id, input: $input) { ${MODERATED} }
+}`
+
+export const REJECT_REVIEW = `mutation ($id: ID!, $input: ReviewVersionInput!) {
+  rejectReview(id: $id, input: $input) { ${MODERATED} }
+}`

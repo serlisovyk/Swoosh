@@ -8,6 +8,7 @@ import type {
   ColorSizeRow,
   ColorToSave,
   NewProductRow,
+  ProductName,
   ProductRow,
   ProductSizeRows,
   ProductSlugRow,
@@ -23,6 +24,13 @@ export class ProductsRepository {
       .select()
       .from(products)
       .where(eq(products.id, id))
+  }
+
+  findNames(ids: string[]): Promise<ProductName[]> {
+    return this.databaseService.db
+      .select({ id: products.id, name: products.name, slug: products.slug })
+      .from(products)
+      .where(inArray(products.id, ids))
   }
 
   findOnSaleBySlug(slug: string): Promise<ProductRow[]> {

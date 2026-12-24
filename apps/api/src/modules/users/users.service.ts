@@ -75,6 +75,10 @@ export class UsersService {
     return this.usersRepository.findById(id)
   }
 
+  findByIds(ids: string[]): Promise<User[]> {
+    return this.usersRepository.findByIds(ids)
+  }
+
   findIdByEmail(email: string): Promise<string | undefined> {
     return this.usersRepository.findIdByEmail(email)
   }

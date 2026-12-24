@@ -29,6 +29,7 @@ import {
 import type {
   LockedSizes,
   Product,
+  ProductName,
   ProductRow,
   ProductSize,
   ReturnedStock,
@@ -49,6 +50,10 @@ export class ProductsService {
     const rows = await this.productsRepository.findOnSaleBySlug(slug)
 
     return this.loadFirstProduct(rows)
+  }
+
+  findNames(ids: string[]): Promise<ProductName[]> {
+    return this.productsRepository.findNames(ids)
   }
 
   async findSizes(sizeIds: string[]): Promise<SizeWithProduct[]> {

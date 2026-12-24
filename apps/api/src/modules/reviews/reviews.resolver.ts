@@ -2,10 +2,22 @@ import { ParseUUIDPipe } from '@nestjs/common'
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { CurrentUser } from '@/common/access'
 import { IdArg } from '@/common/graphql'
-import type { User } from '@/modules/users'
+import type { Page } from '@/common/pagination'
+import { Roles, USER_ROLE, type User } from '@/modules/users'
 import { ReviewsService } from './reviews.service'
-import { CreateReviewInput, ReviewInput } from './reviews.input'
-import { MyReview, OwnReview } from './reviews.types'
+import {
+  AdminReviewsInput,
+  CreateReviewInput,
+  ReviewInput,
+  ReviewVersionInput,
+} from './reviews.input'
+import { REVIEW_STATUS } from './reviews.constants'
+import {
+  AdminReview,
+  AdminReviewsPage,
+  MyReview,
+  OwnReview,
+} from './reviews.types'
 
 @Resolver()
 export class ReviewsResolver {
@@ -44,5 +56,31 @@ export class ReviewsResolver {
     await this.reviewsService.delete(user.id, id)
 
     return true
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => AdminReviewsPage)
+  adminReviews(
+    @Args('input') input: AdminReviewsInput,
+  ): Promise<Page<AdminReview>> {
+    return this.reviewsService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => AdminReview)
+  publishReview(
+    @IdArg() id: string,
+    @Args('input') { version }: ReviewVersionInput,
+  ): Promise<AdminReview> {
+    return this.reviewsService.moderate(id, version, REVIEW_STATUS.PUBLISHED)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => AdminReview)
+  rejectReview(
+    @IdArg() id: string,
+    @Args('input') { version }: ReviewVersionInput,
+  ): Promise<AdminReview> {
+    return this.reviewsService.moderate(id, version, REVIEW_STATUS.REJECTED)
   }
 }
