@@ -1,6 +1,6 @@
 # Articles of the blog
 
-MY-850, photos from MY-856. What a client of `/graphql` gets.
+MY-850, photos from MY-856, topics from MY-929. What a client of `/graphql` gets.
 
 ## Operations
 
@@ -8,6 +8,7 @@ MY-850, photos from MY-856. What a client of `/graphql` gets.
 | --------------------------- | ------ | ------------------------------- |
 | `articles(input)`           | anyone | a page of published previews    |
 | `article(slug)`             | anyone | the published `Article`         |
+| `articleTopics`             | anyone | every topic with its `count`    |
 | `adminArticles(input)`      | admin  | a page of the previews of all   |
 | `adminArticle(id)`          | admin  | any `Article`, to read and edit |
 | `createArticle(input)`      | admin  | the new `Article`, a draft      |
@@ -16,9 +17,9 @@ MY-850, photos from MY-856. What a client of `/graphql` gets.
 | `withdrawArticle(id)`       | admin  | the `Article`, a draft again    |
 | `deleteArticle(id)`         | admin  | `true`                          |
 
-A preview, `ArticlePreview`, has `id`, `title`, `slug`, `summary`, `publishedAt` and `cover`; an
-`Article` also has `text` and `photos`. A page has `items` and `total`, its `input` is `page` and
-`pageSize`.
+A preview, `ArticlePreview`, has `id`, `title`, `slug`, `summary`, `topic`, `publishedAt` and
+`cover`; an `Article` also has `text` and `photos`. A page has `items` and `total`, its `input` is
+`page`, `pageSize` and an optional `topic`.
 
 ## Fields
 
@@ -26,10 +27,20 @@ A preview, `ArticlePreview`, has `id`, `title`, `slug`, `summary`, `publishedAt`
 - `slug`: the format and the limit of the slug of a category. The administrator gives it.
 - `summary`: trimmed, not empty, at most 300 characters.
 - `text`: not blank, at most 30 000 characters.
+- `topic`: one `ArticleTopic`: `NEWS`, `ARTICLES`, `TIPS` or `REVIEWS`.
 
-`createArticle` needs all four, also for a draft. `updateArticle` changes only the fields that were
+`createArticle` needs all five, also for a draft. `updateArticle` changes only the fields that were
 sent; a field sent as `null` is refused, except `cover`. It does not change the date of publication.
 A changed slug of a published article makes the old address `NOT_FOUND`: there is no redirect.
+
+## Topics
+
+The topics are the four of the design and cannot be added or renamed; the storefront writes their
+labels. An article that existed before them is in `ARTICLES`.
+
+`articleTopics` gives all four, always in the order `NEWS`, `ARTICLES`, `TIPS`, `REVIEWS`, each as
+`{ topic, count }`. `count` is the number of published articles, `0` included: a draft and a
+scheduled article are not counted. The storefront adds the four up for the list of all.
 
 ## Cover and photos of the text
 
@@ -71,6 +82,9 @@ app when they are asked.
 - `articles`: the newest publication first.
 - `adminArticles`: the newest created first, whatever its state.
 
+With `topic`, both give only the articles of that topic, and `total` counts only them; without it or
+with `null`, all.
+
 ## The text is Markdown
 
 The API keeps the text and gives it out exactly as it was written; it makes no HTML. The page that
@@ -89,4 +103,4 @@ shows it (storefront, and a preview in the admin panel) must:
 - A field or a slug of a wrong format, or a date out of range: `VALIDATION_FAILED` with the field.
 - More than 20 photos or one file twice in them: `photos`. A wrong `alt`: `cover.alt` or
   `photos.0.alt`.
-- An id that is not a UUID or a date that is not one: `BAD_REQUEST`.
+- An id that is not a UUID, a date that is not one or an unknown topic: `BAD_REQUEST`.
