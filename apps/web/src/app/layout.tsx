@@ -5,7 +5,7 @@ import '@swoosh/ui/tokens.css'
 import './globals.css'
 
 const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['cyrillic', 'latin'],
+  subsets: ['latin'],
   variable: '--font-ibm-plex-sans',
 })
 
