@@ -1,0 +1,30 @@
+.spinner {
+  --spinner-duration: 1s;
+  --spinner-text-size: 1px;
+
+  position: relative;
+  display: inline-grid;
+
+  & svg {
+    animation: turn var(--spinner-duration) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --spinner-duration: 4s;
+  }
+}
+
+.text {
+  position: absolute;
+  width: var(--spinner-text-size);
+  height: var(--spinner-text-size);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
