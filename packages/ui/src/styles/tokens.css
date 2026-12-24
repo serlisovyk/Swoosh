@@ -1,0 +1,22 @@
+:root {
+  --color-white: #fff;
+  --color-light-black: #1e1e1e;
+  --color-dark-black: #000;
+  --color-light-orange: #ff6915;
+  --color-dark-orange: #fb5a00;
+  --color-light-orange-hover: #ff9315;
+  --color-dark-orange-hover: #fb7800;
+  --color-white-faded: rgb(255 255 255 / 80%);
+
+  --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
+  --font-size-small: 13px;
+  --font-size-medium: 16px;
+  --font-weight-medium: 500;
+  --line-height-small: 16px;
+  --line-height-medium: 19px;
+
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --opacity-disabled: 0.5;
+  --transition-duration: 0.2s;
+}

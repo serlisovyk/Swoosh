@@ -11,7 +11,7 @@ const FRAMEWORK_PACKAGES = [
   'vite',
 ]
 
-const API_ROLES = [
+const ROLES = [
   'module',
   'resolver',
   'controller',
@@ -37,15 +37,23 @@ const BASE_GROUPS = [
   { groupName: 'workspace', elementNamePattern: ['@swoosh/**'] },
 ]
 
-const apiParentGroups = API_ROLES.map((role) => ({
+const aliasGroups = ROLES.map((role) => ({
+  groupName: `alias-${role}`,
+  elementNamePattern: [`@ui/${role}`],
+}))
+
+const parentGroups = ROLES.map((role) => ({
   groupName: `parent-${role}`,
   elementNamePattern: [`../**/*.${role}`],
 }))
 
-const apiSiblingGroups = API_ROLES.map((role) => ({
+const siblingGroups = ROLES.map((role) => ({
   groupName: `sibling-${role}`,
   elementNamePattern: [`./**/*.${role}`],
 }))
+
+const toNames = (groups: { groupName: string }[]) =>
+  groups.map(({ groupName }) => groupName)
 
 const PACKAGE_GROUPS = ['builtin', 'framework', 'external', 'workspace']
 
@@ -57,11 +65,19 @@ export default defineConfig({
   sortPackageJson: false,
   sortImports: {
     newlinesBetween: false,
-    customGroups: BASE_GROUPS,
+    customGroups: [
+      ...BASE_GROUPS,
+      ...aliasGroups,
+      ...parentGroups,
+      ...siblingGroups,
+    ],
     groups: [
       ...PACKAGE_GROUPS,
       ['internal', 'subpath'],
+      ...toNames(aliasGroups),
+      ...toNames(parentGroups),
       'parent',
+      ...toNames(siblingGroups),
       ['sibling', 'index'],
       'style',
       'unknown',
@@ -77,28 +93,6 @@ export default defineConfig({
     {
       files: ['**/*.md'],
       options: { printWidth: 100, proseWrap: 'always' },
-    },
-    {
-      files: ['apps/api/**/*.ts'],
-      options: {
-        sortImports: {
-          newlinesBetween: false,
-          customGroups: [
-            ...BASE_GROUPS,
-            ...apiParentGroups,
-            ...apiSiblingGroups,
-          ],
-          groups: [
-            ...PACKAGE_GROUPS,
-            ['internal', 'subpath'],
-            ...apiParentGroups.map(({ groupName }) => groupName),
-            'parent',
-            ...apiSiblingGroups.map(({ groupName }) => groupName),
-            ['sibling', 'index'],
-            'unknown',
-          ],
-        },
-      },
     },
   ],
 })

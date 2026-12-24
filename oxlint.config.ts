@@ -65,7 +65,11 @@ export default defineConfig({
       },
     },
     {
-      files: ['apps/web/**/*.{ts,tsx}', 'apps/admin/**/*.{ts,tsx}'],
+      files: [
+        'apps/web/**/*.{ts,tsx}',
+        'apps/admin/**/*.{ts,tsx}',
+        'packages/ui/**/*.{ts,tsx}',
+      ],
       plugins: ['react', 'jsx-a11y'],
       rules: {
         'react/rules-of-hooks': 'error',
