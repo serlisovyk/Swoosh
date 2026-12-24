@@ -19,6 +19,7 @@ export function WelcomeTemplate({
       <Button href={confirmationUrl} style={BUTTON_STYLE}>
         Подтвердить почту
       </Button>
+      <Text>Кнопка сработает после входа в аккаунт.</Text>
       <Text>Ссылка действует 3 дня и срабатывает один раз.</Text>
       <Text>Если вы не регистрировались, не нажимайте на кнопку.</Text>
       <Link href={shopUrl}>Перейти в магазин</Link>

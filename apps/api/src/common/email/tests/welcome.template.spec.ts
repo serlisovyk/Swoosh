@@ -31,6 +31,7 @@ describe('WelcomeTemplate', () => {
     expect(text).toContain('Подтвердить почту')
     expect(text).toContain(PROPS.confirmationUrl)
     expect(text).toContain('3 дня')
+    expect(text).toContain('после входа в аккаунт')
     expect(text).toContain('Если вы не регистрировались')
   })
 

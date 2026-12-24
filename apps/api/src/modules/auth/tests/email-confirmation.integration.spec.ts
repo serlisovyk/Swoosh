@@ -14,17 +14,24 @@ import { JobsService } from '@/common/jobs'
 import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp, postQuery, sendQuery } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
+import { refusal } from '@/tests/utils/cart.utils'
 import {
   resetDatabase,
   startWhileUsersAreReadOnly,
 } from '@/tests/utils/database.utils'
-import { createJobsApp, waitForJob } from '@/tests/utils/jobs.utils'
+import {
+  createJobsApp,
+  waitForAllJobs,
+  waitForJob,
+} from '@/tests/utils/jobs.utils'
 
 const JOB_TIMEOUT_MS = 30000
 
 jest.setTimeout(JOB_TIMEOUT_MS)
 
 const EMAIL = 'buyer@example.com'
+
+const OTHER_EMAIL = 'stranger@example.com'
 
 const PASSWORD = 'old-secret'
 
@@ -117,15 +124,19 @@ describe('email confirmation', () => {
     return registerCustomer(app, EMAIL, PASSWORD)
   }
 
-  async function insertUser(): Promise<void> {
-    await database.db.$client.query(
-      "insert into users (email, password_hash, role) values ($1, 'hash', 'USER')",
-      [EMAIL],
-    )
+  async function signUp(email = EMAIL): Promise<string> {
+    const cookie = await registerCustomer(app, email, PASSWORD)
+
+    await waitForAllJobs(database, 'send-email-confirmation')
+
+    await database.db.$client.query('delete from pgboss.job')
+    await database.db.$client.query('delete from one_time_tokens')
+
+    return cookie
   }
 
-  function confirm(token = TOKEN): Promise<unknown> {
-    return sendQuery(app, CONFIRM, { input: { token } })
+  function confirm(cookie: string, token = TOKEN): Promise<unknown> {
+    return askAs(app, cookie, CONFIRM, { input: { token } })
   }
 
   async function insertToken(
@@ -189,26 +200,55 @@ describe('email confirmation', () => {
     })
   })
 
-  test('confirms the email for a guest, without signing in', async () => {
-    await insertUser()
+  test('confirms the email of the signed-in user by the link', async () => {
+    const cookie = await signUp()
     await insertToken()
 
-    const response = await postQuery(app, CONFIRM, {
-      input: { token: TOKEN },
-    })
+    const response = await postQuery(
+      app,
+      CONFIRM,
+      { input: { token: TOKEN } },
+      { cookie },
+    )
 
     expect(await response.json()).toEqual(CONFIRMED)
     expect(response.headers.get('set-cookie')).toBeNull()
     expect(await findConfirmationDate()).toBeInstanceOf(Date)
   })
 
-  test('works once', async () => {
-    await insertUser()
+  test('confirms nothing for a guest and keeps the link', async () => {
+    const cookie = await signUp()
     await insertToken()
-    await confirm()
+
+    const body = await confirm('')
+
+    expect(body).toMatchObject(refusal('UNAUTHORIZED'))
+    expect(await findConfirmationDate()).toBeNull()
+    expect(await confirm(cookie)).toEqual(CONFIRMED)
+  })
+
+  test('confirms nothing in another account and keeps the link', async () => {
+    const cookie = await signUp()
+    const otherCookie = await signUp(OTHER_EMAIL)
+    await insertToken()
+
+    const body = await confirm(otherCookie)
+
+    expect(body).toMatchObject(BAD_TOKEN)
+    expect(await findConfirmationDate()).toBeNull()
+    expect(await askAs(app, otherCookie, ME)).toEqual({
+      data: { me: { email: OTHER_EMAIL, emailConfirmedAt: null } },
+    })
+    expect(await confirm(cookie)).toEqual(CONFIRMED)
+  })
+
+  test('works once', async () => {
+    const cookie = await signUp()
+    await insertToken()
+    await confirm(cookie)
     const date = await findConfirmationDate()
 
-    const body = await confirm()
+    const body = await confirm(cookie)
 
     expect(body).toMatchObject(BAD_TOKEN)
     expect(await findConfirmationDate()).toEqual(date)
@@ -219,17 +259,17 @@ describe('email confirmation', () => {
     ['a token of no one', 'another-token', '1 hour', 'EMAIL_CONFIRMATION'],
     ['a token of a password reset', TOKEN, '1 hour', 'PASSWORD_RESET'],
   ])('refuses %s with the same answer', async (_name, token, ...stored) => {
-    await insertUser()
+    const cookie = await signUp()
     await insertToken(...stored)
 
-    const body = await confirm(token)
+    const body = await confirm(cookie, token)
 
     expect(body).toMatchObject(BAD_TOKEN)
     expect(await findConfirmationDate()).toBeNull()
   })
 
   test('resets no password with a confirmation token', async () => {
-    await insertUser()
+    const cookie = await signUp()
     await insertToken()
 
     const response = await postQuery(
@@ -242,14 +282,18 @@ describe('email confirmation', () => {
     const body = await response.json()
 
     expect(body).toMatchObject(BAD_TOKEN)
-    expect(await confirm()).toEqual(CONFIRMED)
+    expect(await confirm(cookie)).toEqual(CONFIRMED)
   })
 
   test('lets one of two requests at the same moment pass', async () => {
-    await insertUser()
+    const cookie = await signUp()
     await insertToken()
 
-    const results = await startWhileUsersAreReadOnly(database, confirm, confirm)
+    const results = await startWhileUsersAreReadOnly(
+      database,
+      () => confirm(cookie),
+      () => confirm(cookie),
+    )
 
     const bodies = results.map(
       (result) => result.status === 'fulfilled' && result.value,
@@ -311,7 +355,7 @@ describe('email confirmation', () => {
     const cookie = await register()
     const [letter] = await findLetters()
 
-    const body = await confirm(readToken(letter))
+    const body = await confirm(cookie, readToken(letter))
 
     expect(body).toEqual(CONFIRMED)
     expect(await askAs(app, cookie, ME)).toEqual({
@@ -344,13 +388,13 @@ describe('email confirmation', () => {
 
     expect(body).toEqual(REQUESTED)
     expect(second?.to).toBe(EMAIL)
-    expect(await confirm(readToken(first))).toMatchObject(BAD_TOKEN)
-    expect(await confirm(readToken(second))).toEqual(CONFIRMED)
+    expect(await confirm(cookie, readToken(first))).toMatchObject(BAD_TOKEN)
+    expect(await confirm(cookie, readToken(second))).toEqual(CONFIRMED)
   })
 
   test('sends nothing when the email is already confirmed', async () => {
     const [cookie, letter] = await registerAndReadLetter()
-    await confirm(readToken(letter))
+    await confirm(cookie, readToken(letter))
     const date = await findConfirmationDate()
 
     const body = await askAs(app, cookie, REQUEST)
@@ -376,7 +420,7 @@ describe('email confirmation', () => {
 
     await database.db.$client.query('drop function refuse cascade')
 
-    expect(await confirm(readToken(first))).toEqual(CONFIRMED)
+    expect(await confirm(cookie, readToken(first))).toEqual(CONFIRMED)
   })
 
   test('sends no letter for a guest', async () => {
@@ -402,9 +446,11 @@ describe('email confirmation', () => {
   })
 
   test('allows 5 confirmations in 5 minutes', async () => {
-    for (let attempt = 0; attempt < 5; attempt += 1) await confirm('')
+    const cookie = await signUp()
 
-    const body = await confirm('')
+    for (let attempt = 0; attempt < 5; attempt += 1) await confirm(cookie)
+
+    const body = await confirm(cookie)
 
     expect(body).toMatchObject({
       errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 300 } }],

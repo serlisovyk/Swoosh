@@ -106,13 +106,13 @@ export class AuthResolver {
     return true
   }
 
-  @Public()
   @Throttle({ default: EMAIL_CONFIRMATION_LIMIT })
   @Mutation(() => Boolean)
   async confirmEmail(
+    @CurrentUser() user: User,
     @Args('input') input: ConfirmEmailInput,
   ): Promise<boolean> {
-    await this.emailConfirmationService.confirmEmail(input)
+    await this.emailConfirmationService.confirmEmail(user.id, input)
 
     return true
   }

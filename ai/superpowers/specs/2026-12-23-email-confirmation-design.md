@@ -35,5 +35,5 @@ MY-867. What a client of `/graphql` gets.
   the welcome letter.
 - If that job cannot be queued at registration, the registration still succeeds and the log has the
   reason. The user asks for the letter again.
-- The welcome letter has the button «Подтвердить почту», says how long the link lives, asks a person
-  who did not register not to press it, and links to the shop.
+- The welcome letter has the button «Подтвердить почту», says that it works after a sign-in and how
+  long the link lives, asks a person who did not register not to press it, and links to the shop.

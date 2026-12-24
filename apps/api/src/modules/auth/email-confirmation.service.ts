@@ -34,16 +34,19 @@ export class EmailConfirmationService {
     await this.jobsService.add(EMAIL_CONFIRMATION_JOB, { userId }, transaction)
   }
 
-  async confirmEmail({ token }: ConfirmEmailInput): Promise<void> {
+  async confirmEmail(
+    userId: string,
+    { token }: ConfirmEmailInput,
+  ): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      const userId = await this.authRepository.takeOneTimeToken(
+      const ownerId = await this.authRepository.takeOneTimeToken(
         hashToken(token),
         TOKEN_PURPOSE.EMAIL_CONFIRMATION,
         new Date(),
         transaction,
       )
 
-      if (!userId) {
+      if (ownerId !== userId) {
         throw new ValidationException({ token: FIELD_ERROR_CODE.INVALID })
       }
 
