@@ -138,8 +138,8 @@ A request goes one way: resolver or controller, service, repository.
   index. Writes that belong together share one transaction.
 - A list reads each relation with one query by the ids of its page, another module's by its service.
 - Inside a transaction every query goes through it: a second connection of the pool may not come.
-- A transaction that locks several things takes them in one order: the cart, the sizes by id, the
-  promo code, the email of a new account.
+- A transaction that locks several things takes them in one order: the cart, the order, the sizes by
+  id, the promo code, the email of a new account.
 - Money is whole cents, an `integer` everywhere. A discount is computed, not stored; an order keeps
   what its promo code took off, as a `bigint`.
 
