@@ -6,13 +6,17 @@ import {
   DATABASE_CHECK_TIMEOUT_MS,
   DATABASE_UNAVAILABLE_MESSAGE,
 } from './system.constants'
-import type { SystemInfo } from './system.types'
+import type { Greeting, SystemInfo } from './system.types'
 
 @Injectable()
 export class SystemService {
   private readonly logger = new Logger(SystemService.name)
 
   constructor(private readonly systemRepository: SystemRepository) {}
+
+  getGreeting(): Greeting {
+    return { message: 'Welcome to the Swoosh API', version: API_VERSION }
+  }
 
   async checkHealth(): Promise<void> {
     const { isDatabaseAvailable } = await this.getSystemInfo()

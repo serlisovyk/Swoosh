@@ -36,6 +36,38 @@ describe('system query', () => {
   })
 })
 
+describe('GET /', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  test('greets with the version without asking the database', async () => {
+    const check = jest.spyOn(SystemRepository.prototype, 'isDatabaseAvailable')
+
+    const response = await fetch(await app.getUrl())
+
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      message: 'Welcome to the Swoosh API',
+      version: 'v1',
+    })
+    expect(check).not.toHaveBeenCalled()
+  })
+
+  test('is not counted by the general limit', async () => {
+    const url = await app.getUrl()
+    const calls = Array.from({ length: GENERAL_LIMIT.limit + 1 }, () =>
+      fetch(url),
+    )
+
+    const responses = await Promise.all(calls)
+
+    const statuses = new Set(responses.map(({ status }) => status))
+
+    expect([...statuses]).toEqual([200])
+  })
+})
+
 describe('GET /health', () => {
   afterEach(() => {
     jest.restoreAllMocks()
