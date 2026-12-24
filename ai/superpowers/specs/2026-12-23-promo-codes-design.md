@@ -22,7 +22,7 @@ MY-855. What a client of `/graphql` gets.
 | `createPromoCode(input: PromoCodeInput)` | creates a code                              |
 | `updatePromoCode(id, input)`, the same   | replaces the code: a limit left out is gone |
 
-`isActive: false` switches a code off. No code is removed: orders will point to them.
+`isActive: false` switches a code off. No code is removed. An order keeps the code it used.
 
 A wrong value answers `VALIDATION_FAILED` with the field: `code: TAKEN` for a code that exists,
 `percent` and `amount` both `INVALID` when not exactly one of them is set. A code that does not

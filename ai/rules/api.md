@@ -79,7 +79,7 @@ A request goes one way: resolver or controller, service, repository.
   records, and no password or token: the queue stores it as it is.
 - A letter with a secret link is the accepted exception: the queue keeps the letter, and so the
   token, for up to 7 days. Such a link is dead long before, as the one that resets a password is
-  after an hour.
+  after an hour. The link of an order stays alive and is accepted too.
 - A handler may run twice for one job, so the second run must do no harm. The id of the job, its
   second argument, stays the same for every try.
 - A job has 3 attempts; `retry` of its definition changes that.
@@ -137,10 +137,16 @@ A request goes one way: resolver or controller, service, repository.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index. Writes that belong together share one transaction.
 - A list reads each relation with one query by the ids of its page, another module's by its service.
-- Money is whole cents, an `integer` everywhere. A discount is computed, not stored.
+- Inside a transaction every query goes through it: a second connection of the pool may not come.
+- A transaction that locks several things takes them in one order: the cart, the sizes by id, the
+  promo code, the email of a new account.
+- Money is whole cents, an `integer` everywhere. A discount is computed, not stored; an order keeps
+  what its promo code took off, as a `bigint`.
 
 ## Security
 
+- A token of a secret link is stored as a hash. The one of an order is the exception: it is stored
+  as it is, since it opens only what lies in the same row and later letters need it again.
 - Tokens, passwords, cookies and personal data are never logged.
 - Code logs through Nest's `Logger`. The logger censors keys of logged objects, not text: no secret
   and no input goes into a message.

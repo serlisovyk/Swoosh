@@ -32,7 +32,8 @@ a pair that the catalog does not have:
 [favorites](../../ai/superpowers/specs/2026-12-23-favorites-design.md). The cart:
 [cart](../../ai/superpowers/specs/2026-12-23-cart-design.md). The newsletter form:
 [newsletter](../../ai/superpowers/specs/2026-12-23-newsletter-design.md). Promo codes:
-[promo codes](../../ai/superpowers/specs/2026-12-23-promo-codes-design.md).
+[promo codes](../../ai/superpowers/specs/2026-12-23-promo-codes-design.md). Checkout:
+[orders](../../ai/superpowers/specs/2026-12-24-orders-design.md).
 
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.

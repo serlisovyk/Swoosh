@@ -41,6 +41,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/delivery`     | Pickup in a shop, a courier and what they cost          |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../modules/newsletter`   | Addresses left in the newsletter form                   |
+| `.../modules/orders`       | Checkout: an order made from a cart                     |
 | `.../modules/photos`       | Sizes and files of the photos of products and articles  |
 | `.../modules/products`     | Products: colors, sizes, stock, photos; the catalog     |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |

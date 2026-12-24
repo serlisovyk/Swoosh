@@ -24,5 +24,6 @@ other service is asked, and the administrator does not change them.
 ## Price
 
 The server counts it from the method and the sum of the products. Exactly `freeCourierFrom` is
-already free, one cent less is not. No operation takes a price from a client. The order (MY-857)
-adds the price to its sum and keeps the method with the shop or the address.
+already free, one cent less is not. No operation takes a price from a client. An
+[order](2026-12-24-orders-design.md) adds the price to its sum and keeps the method with the shop or
+the address.
