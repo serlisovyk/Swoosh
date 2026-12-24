@@ -32,9 +32,9 @@ Any status may change to any other one.
 ## The letter
 
 The request and its letter are saved together: both or neither. The letter goes to `MANAGER_EMAIL`,
-in Russian, with the name, the phone, the address and the message, if there is one, as plain text.
-Its reply address is the one of the buyer, and its subject holds nothing the person typed. How
-letters leave: [emails](2026-12-23-emails-design.md).
+with the name, the phone, the address and the message, if there is one, as plain text. Its reply
+address is the one of the buyer, and its subject holds nothing the person typed. How letters leave:
+[emails](2026-12-23-emails-design.md).
 
 ## The list
 

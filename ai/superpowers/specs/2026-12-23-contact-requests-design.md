@@ -25,9 +25,9 @@ domain passes in its `xn--` form.
 ## The letter
 
 The request and its letter are saved together: both or neither. The letter goes to `MANAGER_EMAIL`,
-in Russian, with the name, the address and the message as plain text, the line breaks of the message
-kept. Its reply address is the one of the author, and its subject holds nothing the person typed.
-How letters leave: [emails](2026-12-23-emails-design.md).
+with the name, the address and the message as plain text, the line breaks of the message kept. Its
+reply address is the one of the author, and its subject holds nothing the person typed. How letters
+leave: [emails](2026-12-23-emails-design.md).
 
 ## The list
 

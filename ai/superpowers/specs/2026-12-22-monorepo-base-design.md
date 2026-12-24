@@ -147,8 +147,8 @@ look and the old code only helps to build it. The design has no admin screens.
   `as`, so the package never imports `next/link` **[proposed]**. The storefront passes Next's
   `Link`.
 - **Font**: the design uses Pragmatica, a commercial font. IBM Plex Sans replaces it, as in the old
-  shop **[proposed]**, with the Cyrillic subset, which the old shop did not load. The storefront
-  loads it with `next/font`, the admin panel and Storybook from the files in `@swoosh/ui`.
+  shop **[proposed]**. The storefront loads it with `next/font`, which preloads the Latin subset;
+  the admin panel and Storybook use the Latin files in `@swoosh/ui`.
 - **Storybook** shows every variant and state, with an accessibility panel. The tests of a component
   check its accessibility with `axe-core` and fail on a violation; they do not open Storybook.
 

@@ -39,12 +39,12 @@ created; what happens to orders later does not touch it, and an edit does not ch
 
 `myReview` tells a page what to show:
 
-| Who asks                        | Answer                        | The page shows       |
-| ------------------------------- | ----------------------------- | -------------------- |
-| a guest                         | `UNAUTHORIZED`                | «войдите»            |
-| has a review of the product     | `canReview: false`, review    | the review instead   |
-| received the product, no review | `canReview: true`, no review  | the form             |
-| did not receive it              | `canReview: false`, no review | «нужно купить товар» |
+| Who asks                        | Answer                        | The page shows     |
+| ------------------------------- | ----------------------------- | ------------------ |
+| a guest                         | `UNAUTHORIZED`                | "sign in"          |
+| has a review of the product     | `canReview: false`, review    | the review instead |
+| received the product, no review | `canReview: true`, no review  | the form           |
+| did not receive it              | `canReview: false`, no review | "buy it first"     |
 
 For a product that is withdrawn from sale or unknown `canReview` is `false`, also for a person who
 received it: `createReview` refuses. The author's review of a withdrawn product is still answered.
@@ -68,17 +68,17 @@ checked is what is shown: a later rename of the account changes no review.
 
 `authorName` of `Review` is made of that copy. Words are what spaces separate, any number of them.
 
-| Name of the account     | Shown       |
-| ----------------------- | ----------- |
-| `Сергей Лисовик`        | `Сергей Л.` |
-| `  сергей   лисовик  `  | `сергей Л.` |
-| `Иван Петрович Сидоров` | `Иван С.`   |
-| `Сергей`                | `Сергей`    |
-| no name                 | `null`      |
+| Name of the account | Shown     |
+| ------------------- | --------- |
+| `Jane Doe`          | `Jane D.` |
+| `  jane   öberg  `  | `jane Ö.` |
+| `John Adam Smith`   | `John S.` |
+| `Jane`              | `Jane`    |
+| no name             | `null`    |
 
 The first word stays as typed, the letter of the last one is a capital. A page shows its own word,
-such as «Покупатель», for `null`. A person who typed the last name first shows it: the API cannot
-tell the words apart.
+such as "Buyer", for `null`. A person who typed the last name first shows it: the API cannot tell
+the words apart.
 
 ## The lists
 

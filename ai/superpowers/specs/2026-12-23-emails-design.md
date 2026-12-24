@@ -22,11 +22,11 @@ not start without the key and the sender address.
 
 ## The letter
 
-Every letter has the shop's name on top, HTML and a plain text version. What a person typed is
-escaped. The log never holds a letter or an address.
+Every letter is in English and has the shop's name on top, HTML and a plain text version. What a
+person typed is escaped. The log never holds a letter or an address.
 
-**Welcome**, in Russian: greets the customer by name, or without one when there is none, asks to
-confirm the email, and links to the shop. When it leaves and where its button leads:
+**Welcome**: greets the customer by name, or without one when there is none, asks to confirm the
+email, and links to the shop. When it leaves and where its button leads:
 [email confirmation](2026-12-23-email-confirmation-design.md).
 
 **Contact request**, to the manager: [contact requests](2026-12-23-contact-requests-design.md).

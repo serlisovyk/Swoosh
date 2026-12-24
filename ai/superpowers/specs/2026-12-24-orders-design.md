@@ -9,21 +9,21 @@ captcha and takes 5 calls in 5 minutes from one address. It orders the whole car
 
 ## Input
 
-| Field                   | Rule                                                               |
-| ----------------------- | ------------------------------------------------------------------ |
-| `requestId`             | a UUID the client makes for one filled form                        |
-| `expectedTotal`         | the total the buyer saw, delivery included, in cents               |
-| `firstName`, `lastName` | required, at most 49 characters each, no links                     |
-| `email`, `phone`        | required, the formats of a registration                            |
-| `deliveryMethod`        | `PICKUP` or `COURIER`                                              |
-| `shopId`                | required for `PICKUP`, refused for `COURIER`                       |
-| `address`               | required for `COURIER`, refused for `PICKUP`                       |
-| `address.*`             | `region`, `city`, `street`, `postalCode`, `house` (with the flat)  |
-|                         | required, `company` optional; at most 100 characters each          |
-| `paymentMethod`         | `ONLINE`, `CARD_ON_RECEIPT` or `CASH`                              |
-| `comment`               | optional, at most 1000 characters                                  |
-| `password`              | optional, 6 to 128; sent when «Создать аккаунт» is marked, refused |
-|                         | for a signed-in user                                               |
+| Field                   | Rule                                                                 |
+| ----------------------- | -------------------------------------------------------------------- |
+| `requestId`             | a UUID the client makes for one filled form                          |
+| `expectedTotal`         | the total the buyer saw, delivery included, in cents                 |
+| `firstName`, `lastName` | required, at most 49 characters each, no links                       |
+| `email`, `phone`        | required, the formats of a registration                              |
+| `deliveryMethod`        | `PICKUP` or `COURIER`                                                |
+| `shopId`                | required for `PICKUP`, refused for `COURIER`                         |
+| `address`               | required for `COURIER`, refused for `PICKUP`                         |
+| `address.*`             | `region`, `city`, `street`, `postalCode`, `house` (with the flat)    |
+|                         | required, `company` optional; at most 100 characters each            |
+| `paymentMethod`         | `ONLINE`, `CARD_ON_RECEIPT` or `CASH`                                |
+| `comment`               | optional, at most 1000 characters                                    |
+| `password`              | optional, 6 to 128; sent when "Create an account" is marked, refused |
+|                         | for a signed-in user                                                 |
 
 ## Answer
 
@@ -61,19 +61,19 @@ Nothing is changed by a refused call.
 After `cart` or `expectedTotal` the client reads `cart` again, shows it and lets the buyer send the
 form once more.
 
-## «Создать аккаунт»
+## "Create an account"
 
 The answer is the same for a free and a taken email: the same order, no cookie, no sign-in.
 
-| Email | What happens                                       | What the buyer gets by email             |
-| ----- | -------------------------------------------------- | ---------------------------------------- |
-| free  | an account with the name, phone and address of the | the order letter: «аккаунт создан,       |
-|       | form; the order is its order                       | войдите с паролем»; and the welcome      |
-|       |                                                    | letter with «Подтвердить почту»          |
-| taken | nothing changes in the account; the order is a     | the order letter: «на эту почту уже есть |
-|       | guest order                                        | аккаунт, войдите или сбросьте пароль»    |
+| Email | What happens                                       | What the buyer gets by email                         |
+| ----- | -------------------------------------------------- | ---------------------------------------------------- |
+| free  | an account with the name, phone and address of the | the order letter: "We created your account: sign in  |
+|       | form; the order is its order                       | with the password from your order."; and the welcome |
+|       |                                                    | letter with "Confirm email"                          |
+| taken | nothing changes in the account; the order is a     | the order letter: "This email already has an         |
+|       | guest order                                        | account: sign in or reset the password."             |
 
-On the screen both see the same, such as «Подробности об аккаунте отправлены на почту».
+On the screen both see the same, such as "We sent the details of your account by email".
 
 A later `login` with the typed password works only for a free email. So it tells what `register`
 tells already; `createOrder` itself tells nothing.

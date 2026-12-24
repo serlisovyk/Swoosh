@@ -33,5 +33,5 @@ MY-841. What a client of `/graphql` gets.
 
 ## The letter
 
-In Russian: a new password was asked for, a button to set it, the link lives an hour, and a person
-who did not ask may ignore the letter: the password stays.
+A new password was asked for, a button to set it, the link lives an hour, and a person who did not
+ask may ignore the letter: the password stays.
