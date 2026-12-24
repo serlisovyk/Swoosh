@@ -7,6 +7,7 @@
   --color-light-orange-hover: #ff9315;
   --color-dark-orange-hover: #fb7800;
   --color-white-faded: rgb(255 255 255 / 80%);
+  --color-white-dimmed: rgb(255 255 255 / 70%);
   --color-blue: #4070bc;
   --color-purple: #603fbc;
   --color-green: #11a342;
@@ -14,6 +15,7 @@
   --color-graphite: #2c2f30;
   --color-dark-grey: #4b4646;
   --color-backdrop: rgb(0 0 0 / 90%);
+  --color-backdrop-light: rgb(0 0 0 / 70%);
 
   --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
   --font-size-tiny: 9px;
