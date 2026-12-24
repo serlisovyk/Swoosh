@@ -50,7 +50,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../forms/newsletter`     | Addresses left in the newsletter form                   |
 | `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
-| `.../platform/system`      | Version and state of the database                       |
+| `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
 | `apps/api/src/shared`      | Code without Nest's container                           |

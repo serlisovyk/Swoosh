@@ -12,6 +12,9 @@ environment, 4100 in development, and serves GraphQL at `/graphql`:
 }
 ```
 
+`GET /` greets with the version of the API. Hosting checks the server with `GET /health`: 200 while
+the database answers, 503 when it does not. Neither needs a sign-in or has a limit of calls.
+
 Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loads its scripts from
 `unpkg.com`. What a request may be, its limits, the captcha and what an error looks like:
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md). Registration, login,
