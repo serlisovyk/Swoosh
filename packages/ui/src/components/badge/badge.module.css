@@ -1,0 +1,66 @@
+.badge {
+  --badge-padding: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--badge-padding);
+  font-family: var(--font-family);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-extra-small);
+  color: var(--color-white);
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: var(--badge-color);
+}
+
+.black {
+  --badge-color: var(--color-dark-black);
+}
+
+.blue {
+  --badge-color: var(--color-blue);
+}
+
+.purple {
+  --badge-color: var(--color-purple);
+}
+
+.orange {
+  --badge-color: var(--color-light-orange);
+}
+
+.orangeOutline,
+.greenOutline,
+.redOutline {
+  --badge-padding: 4px 11px;
+  --badge-dot-size: 5px;
+  --badge-gap: 9px;
+
+  gap: var(--badge-gap);
+  border: var(--border-width) solid var(--badge-color);
+  line-height: var(--line-height-large);
+  color: var(--badge-color);
+  background-color: var(--color-white);
+
+  &::before {
+    width: var(--badge-dot-size);
+    height: var(--badge-dot-size);
+    border-radius: 50%;
+    background-color: currentcolor;
+    content: '';
+  }
+}
+
+.orangeOutline {
+  --badge-color: var(--color-light-orange);
+}
+
+.greenOutline {
+  --badge-color: var(--color-green);
+}
+
+.redOutline {
+  --badge-color: var(--color-red);
+}

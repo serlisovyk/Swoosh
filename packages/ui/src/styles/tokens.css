@@ -7,15 +7,22 @@
   --color-light-orange-hover: #ff9315;
   --color-dark-orange-hover: #fb7800;
   --color-white-faded: rgb(255 255 255 / 80%);
+  --color-blue: #4070bc;
+  --color-purple: #603fbc;
+  --color-green: #11a342;
+  --color-red: #f81d2a;
 
   --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
   --font-size-tiny: 9px;
+  --font-size-extra-small: 11px;
   --font-size-small: 13px;
   --font-size-medium: 16px;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
+  --line-height-extra-small: 12px;
   --line-height-small: 16px;
   --line-height-medium: 19px;
+  --line-height-large: 24px;
 
   --border-width: 1px;
   --focus-ring-width: 2px;
