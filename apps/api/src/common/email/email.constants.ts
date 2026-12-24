@@ -8,6 +8,13 @@ export const CONTACT_REQUEST_SUBJECT = `New contact request at ${SHOP_NAME}`
 
 export const INDIVIDUAL_ORDER_SUBJECT = `New individual order request at ${SHOP_NAME}`
 
+export const PAYMENT_LETTER = { PAID: 'PAID', REFUNDED: 'REFUNDED' } as const
+
+export const PAYMENT_LETTER_SUBJECTS = {
+  [PAYMENT_LETTER.PAID]: 'payment received',
+  [PAYMENT_LETTER.REFUNDED]: 'money returned',
+}
+
 export const ORDER_PATH = '/order'
 
 export const PASSWORD_RESET_PATH = '/reset-password'

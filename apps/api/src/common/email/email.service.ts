@@ -16,6 +16,7 @@ import {
   EMAIL_RETRY,
   INDIVIDUAL_ORDER_SUBJECT,
   ORDER_PATH,
+  PAYMENT_LETTER_SUBJECTS,
   PASSWORD_RESET_PATH,
   PASSWORD_RESET_SUBJECT,
   WELCOME_SUBJECT,
@@ -24,6 +25,7 @@ import type {
   ContactRequestDetails,
   Email,
   IndividualOrderDetails,
+  OrderPaymentRecipient,
   OrderRecipient,
   OrderStatusRecipient,
   PasswordResetRecipient,
@@ -33,6 +35,7 @@ import type {
 import { ContactRequestTemplate } from './templates/contact-request'
 import { IndividualOrderTemplate } from './templates/individual-order'
 import { OrderTemplate } from './templates/order'
+import { OrderPaymentTemplate } from './templates/order-payment'
 import { OrderStatusTemplate } from './templates/order-status'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
@@ -157,6 +160,22 @@ export class EmailService {
     })
 
     const subject = `Order #${number}: ${status}`
+
+    await this.send({ to, subject, content }, transaction)
+  }
+
+  async sendOrderPayment(
+    { to, token, ...details }: OrderPaymentRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(OrderPaymentTemplate, {
+      ...details,
+      shopUrl: this.shopUrl,
+      orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
+    })
+
+    const { number, event } = details
+    const subject = `Order #${number}: ${PAYMENT_LETTER_SUBJECTS[event]}`
 
     await this.send({ to, subject, content }, transaction)
   }

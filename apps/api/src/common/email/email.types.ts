@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import type { Resend } from 'resend'
-import type { ORDER_ACCOUNT } from './email.constants'
+import type { ORDER_ACCOUNT, PAYMENT_LETTER } from './email.constants'
 
 export interface Email {
   to: string
@@ -97,6 +97,24 @@ export interface OrderStatusRecipient extends OrderStatusDetails {
 }
 
 export interface OrderStatusTemplateProps extends OrderStatusDetails {
+  orderUrl: string
+  shopUrl: string
+}
+
+export type PaymentLetter = (typeof PAYMENT_LETTER)[keyof typeof PAYMENT_LETTER]
+
+export interface OrderPaymentDetails {
+  number: number
+  total: number
+  event: PaymentLetter
+}
+
+export interface OrderPaymentRecipient extends OrderPaymentDetails {
+  to: string
+  token: string
+}
+
+export interface OrderPaymentTemplateProps extends OrderPaymentDetails {
   orderUrl: string
   shopUrl: string
 }
