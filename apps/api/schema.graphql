@@ -700,6 +700,12 @@ enum ProductSort {
   RATING_DESC
 }
 
+input ProductsByIdsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  productIds: [ID!]!
+}
+
 input ProductsInput {
   categoryIds: [ID!]
   colors: [String!]
@@ -798,6 +804,7 @@ type Query {
   product(slug: String!): Product!
   productFilters: ProductFilters!
   products(input: ProductsInput!): CatalogPage!
+  productsByIds(input: ProductsByIdsInput!): CatalogPage!
   promoCodes(input: PromoCodesInput!): PromoCodesPage!
   reviews(input: ReviewsInput!): ReviewsPage!
   system: SystemInfo!

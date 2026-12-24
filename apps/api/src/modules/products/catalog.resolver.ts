@@ -9,7 +9,7 @@ import {
 import { Public } from '@/common/access'
 import type { Page } from '@/common/pagination'
 import { CatalogService } from './catalog.service'
-import { ProductsInput } from './catalog.input'
+import { ProductsByIdsInput, ProductsInput } from './catalog.input'
 import { toDiscountPercent } from './products.utils'
 import { CatalogPage, CatalogProduct, ProductFilters } from './catalog.types'
 
@@ -21,6 +21,14 @@ export class CatalogResolver {
   @Query(() => CatalogPage)
   products(@Args('input') input: ProductsInput): Promise<Page<CatalogProduct>> {
     return this.catalogService.findPage(input)
+  }
+
+  @Public()
+  @Query(() => CatalogPage)
+  productsByIds(
+    @Args('input') input: ProductsByIdsInput,
+  ): Promise<Page<CatalogProduct>> {
+    return this.catalogService.findPageByIds(input.productIds, input)
   }
 
   @Public()

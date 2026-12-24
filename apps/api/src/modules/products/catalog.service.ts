@@ -41,10 +41,12 @@ export class CatalogService {
     ids: string[],
     input: PaginationInput,
   ): Promise<Page<CatalogProduct>> {
-    const rows = await this.catalogRepository.findOnSaleByIds(ids)
+    const uniqueIds = [...new Set(ids.map((id) => id.toLowerCase()))]
+
+    const rows = await this.catalogRepository.findOnSaleByIds(uniqueIds)
 
     const rowById = new Map(rows.map((row) => [row.id, row]))
-    const orderedRows = ids.flatMap((id) => rowById.get(id) ?? [])
+    const orderedRows = uniqueIds.flatMap((id) => rowById.get(id) ?? [])
 
     const { limit, offset } = toPageWindow(input)
     const rowsOfPage = orderedRows.slice(offset, offset + limit)

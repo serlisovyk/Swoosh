@@ -12,11 +12,19 @@ import {
   MaxLength,
   Min,
 } from 'class-validator'
-import { NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
+import { FAVORITES_MAX, NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 import { FILTER_VALUES_MAX, PRODUCT_SORT } from './catalog.constants'
 import type { ProductSort } from './catalog.types'
+
+@InputType()
+export class ProductsByIdsInput extends PaginationInput {
+  @Field(() => [ID])
+  @ArrayMaxSize(FAVORITES_MAX)
+  @IsUUID(undefined, { each: true })
+  productIds!: string[]
+}
 
 @InputType()
 export class ProductsInput extends PaginationInput {
