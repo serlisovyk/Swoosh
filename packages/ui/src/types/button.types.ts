@@ -9,7 +9,9 @@ export interface ButtonLook {
 }
 
 export interface ButtonProps
-  extends ButtonLook, ComponentPropsWithRef<'button'> {}
+  extends ButtonLook, ComponentPropsWithRef<'button'> {
+  isLoading?: boolean
+}
 
 export interface LinkProps extends ComponentPropsWithRef<'a'> {
   href: string
@@ -21,5 +23,6 @@ export interface ButtonLinkProps extends ButtonLook, LinkProps {
 
 export interface ButtonContentProps {
   icon: IconName | undefined
+  isLoading?: boolean
   children: ReactNode
 }
