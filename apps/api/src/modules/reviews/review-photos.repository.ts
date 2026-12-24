@@ -1,8 +1,17 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  eq,
+  getTableColumns,
+  inArray,
+  notInArray,
+  sql,
+} from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { PHOTO_STATE, type StoredPhotoSize } from '@/modules/photos'
-import { reviewPhotos } from './reviews.tables'
+import { reviewPhotos, reviews } from './reviews.tables'
+import { REVIEW_STATUS } from './reviews.constants'
 import type { NewReviewPhotoRow, ReviewPhotoRow } from './reviews.types'
 
 @Injectable()
@@ -19,6 +28,21 @@ export class ReviewPhotosRepository {
       .select()
       .from(reviewPhotos)
       .where(inArray(reviewPhotos.reviewId, reviewIds))
+      .orderBy(asc(reviewPhotos.position), asc(reviewPhotos.id))
+  }
+
+  findPublished(reviewIds: string[]): Promise<ReviewPhotoRow[]> {
+    const isShown = and(
+      inArray(reviewPhotos.reviewId, reviewIds),
+      eq(reviewPhotos.state, PHOTO_STATE.READY),
+      eq(reviews.status, REVIEW_STATUS.PUBLISHED),
+    )
+
+    return this.databaseService.db
+      .select(getTableColumns(reviewPhotos))
+      .from(reviewPhotos)
+      .innerJoin(reviews, eq(reviews.id, reviewPhotos.reviewId))
+      .where(isShown)
       .orderBy(asc(reviewPhotos.position), asc(reviewPhotos.id))
   }
 

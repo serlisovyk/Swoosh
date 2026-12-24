@@ -20,7 +20,7 @@ import type {
   ReviewsInput,
   ReviewUploadInput,
 } from './reviews.input'
-import { toAdminReviews, toReview } from './reviews.utils'
+import { toAdminReviews, toOwnReviews, toReviews } from './reviews.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   NOT_RECEIVED_MESSAGE,
@@ -64,13 +64,19 @@ export class ReviewsService {
       toPageWindow(input),
     )
 
-    return { items: items.map(toReview), total }
+    const reviewIds = items.map(({ id }) => id)
+
+    const photos = await this.reviewPhotosService.findPublished(reviewIds)
+
+    return { items: toReviews(items, photos), total }
   }
 
   async findMine(user: User, productId: string): Promise<MyReview> {
     const review = await this.reviewsRepository.findByAuthor(user.id, productId)
 
-    if (review) return { canReview: false, review }
+    if (review) {
+      return { canReview: false, review: await this.loadOwnReview(review) }
+    }
 
     const canReview =
       (await this.isOnSale(productId)) &&
@@ -108,7 +114,7 @@ export class ReviewsService {
       authorName: user.name,
     }
 
-    return this.databaseService.db
+    const created = await this.databaseService.db
       .transaction(async (transaction) => {
         const review = await this.reviewsRepository.insert(row, transaction)
 
@@ -122,6 +128,8 @@ export class ReviewsService {
         return review
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+
+    return this.loadOwnReview(created)
   }
 
   async update(
@@ -131,22 +139,31 @@ export class ReviewsService {
   ): Promise<OwnReview> {
     const changes = { rating, text, authorName: user.name }
 
-    return this.databaseService.db.transaction(async (transaction) => {
-      const review = await this.reviewsRepository.updateOwn(
-        id,
-        user.id,
-        changes,
-        transaction,
-      )
+    const updated = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const review = await this.reviewsRepository.updateOwn(
+          id,
+          user.id,
+          changes,
+          transaction,
+        )
 
-      if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+        if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
 
-      if (photoIds) {
-        await this.reviewPhotosService.save(id, user.id, photoIds, transaction)
-      }
+        if (photoIds) {
+          await this.reviewPhotosService.save(
+            id,
+            user.id,
+            photoIds,
+            transaction,
+          )
+        }
 
-      return review
-    })
+        return review
+      },
+    )
+
+    return this.loadOwnReview(updated)
   }
 
   async delete(userId: string, id: string): Promise<void> {
@@ -194,16 +211,24 @@ export class ReviewsService {
     throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
   }
 
+  private async loadOwnReview(row: ReviewRow): Promise<OwnReview> {
+    const photos = await this.reviewPhotosService.findByReviewIds([row.id])
+
+    return { ...row, photos }
+  }
+
   private async loadAdminReviews(rows: ReviewRow[]): Promise<AdminReview[]> {
+    const reviewIds = rows.map(({ id }) => id)
     const userIds = rows.map(({ userId }) => userId)
     const productIds = rows.map(({ productId }) => productId)
 
-    const [authors, products] = await Promise.all([
+    const [authors, products, photos] = await Promise.all([
       this.usersService.findByIds(userIds),
       this.productsService.findNames(productIds),
+      this.reviewPhotosService.findByReviewIds(reviewIds),
     ])
 
-    return toAdminReviews(rows, authors, products)
+    return toAdminReviews(toOwnReviews(rows, photos), authors, products)
   }
 
   private async requireRightToReview(

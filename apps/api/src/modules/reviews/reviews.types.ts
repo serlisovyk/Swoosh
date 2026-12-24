@@ -1,5 +1,6 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
+import { PHOTO_STATE, PhotoSize, type PhotoState } from '@/modules/photos'
 import type { reviewPhotos, reviews } from './reviews.tables'
 import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
 
@@ -22,6 +23,33 @@ export type ReviewPhotoRow = typeof reviewPhotos.$inferSelect
 export type ReviewChanges = Pick<ReviewRow, 'rating' | 'text' | 'authorName'>
 
 @ObjectType()
+export class ReviewPhoto {
+  @Field(() => [PhotoSize])
+  sizes!: PhotoSize[]
+}
+
+@ObjectType()
+export class OwnReviewPhoto extends ReviewPhoto {
+  @Field(() => ID)
+  fileId!: string
+
+  @Field(() => PHOTO_STATE)
+  state!: PhotoState
+}
+
+export interface PublicPhotoOfReview extends ReviewPhoto {
+  reviewId: string
+}
+
+export interface PhotoOfReview extends OwnReviewPhoto {
+  reviewId: string
+}
+
+export interface ReviewWithPhotos extends ReviewRow {
+  photos: PhotoOfReview[]
+}
+
+@ObjectType()
 export class Review {
   @Field(() => ID)
   id!: string
@@ -34,6 +62,9 @@ export class Review {
 
   @Field(() => String, { nullable: true })
   authorName!: string | null
+
+  @Field(() => [ReviewPhoto])
+  photos!: ReviewPhoto[]
 
   @Field()
   createdAt!: Date
@@ -55,6 +86,9 @@ export class OwnReview {
 
   @Field(() => REVIEW_STATUS)
   status!: ReviewStatus
+
+  @Field(() => [OwnReviewPhoto])
+  photos!: OwnReviewPhoto[]
 
   @Field()
   createdAt!: Date

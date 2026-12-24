@@ -3,6 +3,7 @@ import type { Transaction } from '@/common/database'
 import { PhotosService } from '@/modules/photos'
 import { ReviewPhotosRepository } from './review-photos.repository'
 import { PHOTO_SIZES_JOB } from './reviews.constants'
+import type { PhotoOfReview, PublicPhotoOfReview } from './reviews.types'
 
 @Injectable()
 export class ReviewPhotosService {
@@ -14,6 +15,30 @@ export class ReviewPhotosService {
       PHOTO_SIZES_JOB,
       reviewPhotosRepository,
       true,
+    )
+  }
+
+  async findPublished(reviewIds: string[]): Promise<PublicPhotoOfReview[]> {
+    const rows = await this.reviewPhotosRepository.findPublished(reviewIds)
+
+    return Promise.all(
+      rows.map(async ({ id, reviewId, sizes }) => ({
+        reviewId,
+        sizes: await this.photosService.toPrivateSizes(id, sizes),
+      })),
+    )
+  }
+
+  async findByReviewIds(reviewIds: string[]): Promise<PhotoOfReview[]> {
+    const rows = await this.reviewPhotosRepository.findByReviewIds(reviewIds)
+
+    return Promise.all(
+      rows.map(async ({ id, reviewId, fileId, state, sizes }) => ({
+        reviewId,
+        fileId,
+        state,
+        sizes: await this.photosService.toPrivateSizes(id, sizes),
+      })),
     )
   }
 

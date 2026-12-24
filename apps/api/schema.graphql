@@ -62,6 +62,7 @@ type AdminReview {
   authorName: String
   createdAt: DateTime!
   id: ID!
+  photos: [OwnReviewPhoto!]!
   product: ReviewedProduct!
   rating: Int!
   status: ReviewStatus!
@@ -551,9 +552,16 @@ type OrdersPage {
 type OwnReview {
   createdAt: DateTime!
   id: ID!
+  photos: [OwnReviewPhoto!]!
   rating: Int!
   status: ReviewStatus!
   text: String!
+}
+
+type OwnReviewPhoto {
+  fileId: ID!
+  sizes: [PhotoSize!]!
+  state: PhotoState!
 }
 
 enum PaymentMethod {
@@ -781,6 +789,7 @@ type Review {
   authorName: String
   createdAt: DateTime!
   id: ID!
+  photos: [ReviewPhoto!]!
   rating: Int!
   text: String!
 }
@@ -789,6 +798,10 @@ input ReviewInput {
   photoIds: [ID!]
   rating: Int!
   text: String!
+}
+
+type ReviewPhoto {
+  sizes: [PhotoSize!]!
 }
 
 enum ReviewSort {

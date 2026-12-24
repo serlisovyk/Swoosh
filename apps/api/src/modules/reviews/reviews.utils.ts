@@ -2,9 +2,12 @@ import type { User } from '@/modules/users'
 import { WHITESPACE_PATTERN } from './reviews.constants'
 import type {
   AdminReview,
+  PhotoOfReview,
+  PublicPhotoOfReview,
   Review,
   ReviewedProduct,
   ReviewRow,
+  ReviewWithPhotos,
 } from './reviews.types'
 
 export function toShortName(name: string | null): string | null {
@@ -21,18 +24,32 @@ export function toShortName(name: string | null): string | null {
   return `${first} ${initial.toUpperCase()}.`
 }
 
-export function toReview({
-  id,
-  rating,
-  text,
-  authorName,
-  createdAt,
-}: ReviewRow): Review {
-  return { id, rating, text, authorName: toShortName(authorName), createdAt }
+export function toOwnReviews(
+  rows: ReviewRow[],
+  photos: PhotoOfReview[],
+): ReviewWithPhotos[] {
+  return rows.map((row) => ({
+    ...row,
+    photos: photos.filter(({ reviewId }) => reviewId === row.id),
+  }))
+}
+
+export function toReviews(
+  rows: ReviewRow[],
+  photos: PublicPhotoOfReview[],
+): Review[] {
+  return rows.map(({ id, rating, text, authorName, createdAt }) => ({
+    id,
+    rating,
+    text,
+    authorName: toShortName(authorName),
+    photos: photos.filter(({ reviewId }) => reviewId === id),
+    createdAt,
+  }))
 }
 
 export function toAdminReviews(
-  rows: ReviewRow[],
+  rows: ReviewWithPhotos[],
   authors: User[],
   products: ReviewedProduct[],
 ): AdminReview[] {

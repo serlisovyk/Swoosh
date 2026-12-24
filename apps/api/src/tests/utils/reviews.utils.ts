@@ -80,9 +80,10 @@ export async function sendReviewPhoto(
   app: INestApplication,
   cookie: string,
   productId: string,
+  bytes?: Buffer,
 ): Promise<string> {
-  const picture = await createCameraPicture(800, 400)
-  const contentType = 'image/jpeg'
+  const picture = bytes ?? (await createCameraPicture(800, 400))
+  const contentType = bytes ? 'image/png' : 'image/jpeg'
   const input = { productId, contentType, size: picture.length }
 
   const answer = await askAs(app, cookie, CREATE_REVIEW_UPLOAD, { input })
