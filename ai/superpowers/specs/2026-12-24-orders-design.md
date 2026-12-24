@@ -30,7 +30,8 @@ captcha and takes 5 calls in 5 minutes from one address. It orders the whole car
 `id`, `number`, `createdAt`, `status` (`PROCESSING`, later also `COMPLETED` and `CANCELLED`),
 `paymentMethod`, `deliveryMethod`, `shop` (name and address, `null` for a courier), `items` (`name`,
 `slug`, `color`, `size`, `price`, `oldPrice`, `quantity`, `sum`), `subtotal`, `discount`,
-`promoCode`, `promoDiscount`, `deliveryPrice`, `total`.
+`promoCode`, `promoDiscount`, `deliveryPrice`, `total`, and `paymentStatus` of online payment
+(`2026-12-24-payments-design.md`).
 
 `total` is `subtotal - discount - promoDiscount + deliveryPrice`. The courier is free when
 `subtotal - discount - promoDiscount` reaches `freeCourierFrom`. A `total` of 0 needs no payment,

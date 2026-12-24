@@ -55,6 +55,7 @@ the exact number. Both are optional and work together.
 
 - `changeOrderStatus` takes `status`. A move that the table does not have, the same status included,
   is `VALIDATION_FAILED` with `status: INVALID`. No order: `NOT_FOUND`.
+- A move that the payment does not allow is refused the same way: `2026-12-24-payments-design.md`.
 - Of two changes at the same moment, one passes.
 - The order keeps who made the change and when. A status changes at most once, so that is its whole
   history.

@@ -150,6 +150,24 @@ an HTML file and a text file, and the log names it: open the file in a browser. 
 must be an address of a domain verified there. The log of a refused letter has only the kind of the
 refusal; the reason is in the dashboard of Resend.
 
+## Payments
+
+An `ONLINE` order is paid on the page of
+[Stripe Checkout](https://docs.stripe.com/payments/checkout), in test mode only: no real money
+moves. What a client gets is in the
+[spec](../../ai/superpowers/specs/2026-12-24-payments-design.md).
+
+1. Put the secret key of the test mode of your account into `STRIPE_SECRET_KEY`.
+2. Run the command below next to the API. It passes the notifications of Stripe to your machine and
+   prints a signing secret: put it into `STRIPE_WEBHOOK_SECRET` and restart the API.
+3. Pay with a [test card](https://docs.stripe.com/testing) of Stripe.
+
+```sh
+stripe listen --events checkout.session.completed,checkout.session.expired,refund.created,refund.updated,refund.failed --forward-to localhost:4100/payments/stripe/webhook
+```
+
+In production the same five events go to `POST /payments/stripe/webhook`.
+
 ## Administrator
 
 With the migrations applied and the project built by `pnpm build` in the root, run the command here

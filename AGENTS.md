@@ -44,6 +44,7 @@ still planned.
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |
 | Password hashes   | argon2                                               | in place |
 | Captcha           | Cloudflare Turnstile, checked by the API             | in place |
+| Payments          | Stripe Checkout, test mode only                      | in place |
 | Rate limits       | `@nestjs/throttler`, counted in memory               | in place |
 | Files             | S3 through the AWS SDK; SeaweedFS in development     | in place |
 | Pictures          | sharp; sizes in WebP                                 | in place |
