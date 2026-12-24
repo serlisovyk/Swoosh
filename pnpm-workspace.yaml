@@ -9,6 +9,11 @@ allowBuilds:
   argon2: false
   esbuild: false
 
+overrides:
+  '@apollo/server>@graphql-tools/merge': ^9.2.8
+  '@apollo/server>@graphql-tools/schema': ^10.1.5
+  '@apollo/server>@graphql-tools/utils': ^12.1.0
+
 catalog:
   '@babel/core': ^8.1.9
   '@jest/globals': ^30.5.2
