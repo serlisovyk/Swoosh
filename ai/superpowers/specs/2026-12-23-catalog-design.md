@@ -9,20 +9,28 @@ MY-851. What anyone gets from `/graphql` about the products on sale. The product
 | ----------------- | --------------------------------------- |
 | `products(input)` | a page of the products on sale, `total` |
 | `productFilters`  | the values that the filters can take    |
+| `productsByIds`   | the cards of the listed products        |
 
 An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `isHit`,
-`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photo` and `rating`, see
+`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photos` and `rating`, see
 [ratings](2026-12-24-ratings-design.md). Sizes, stock and the description are in `product(slug)`. A
 withdrawn product is never shown. A sold-out one is, with `isInStock: false`: it is `true` when any
 size of the product has stock. The list gives no numbers of stock.
 
-`photo` is the first photo of the product whose sizes are ready, with `alt` and `sizes`, see
-[photos](2026-12-23-product-photos-design.md). It is `null` when there is none.
+`photos` are the first 5 photos of the product whose sizes are ready, in their order, each with
+`alt` and `sizes`, see [photos](2026-12-23-product-photos-design.md). Without one the list is empty.
+
+## Cards by ids
+
+`productsByIds(input)` takes `productIds`, at most 200, `page` and `pageSize`, such as the favorites
+of a guest. The answer is a page like that of `products`, in the order of the list. Ids of no
+product and of withdrawn products are skipped and not counted in `total`; an id listed twice gives
+one card. More than 200 ids, or one that is not a UUID, is `VALIDATION_FAILED` with `productIds`.
 
 ## Input
 
-Every field but `page` and `pageSize` narrows the list and may be left out, be `null` or an empty
-list.
+Of `products`, every field but `page` and `pageSize` narrows the list and may be left out, be `null`
+or an empty list.
 
 - `categoryIds`: ids of categories.
 - `sizes`: sizes with something in stock.

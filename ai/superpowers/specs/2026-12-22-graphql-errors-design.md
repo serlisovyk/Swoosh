@@ -60,6 +60,10 @@ Both lists of codes live in `@swoosh/shared`.
 ## Limits
 
 - One address may call one operation 60 times a minute. An operation may have a stricter limit.
+- The server of the storefront calls for all its visitors from one address. A request with the value
+  of `WEB_SERVER_SECRET` in the header `x-web-server-secret` is not counted by the limit of 60. An
+  own limit of an operation and the captcha still hold. Without the variable, or with another value,
+  the header changes nothing.
 - Every alias of an operation in a request is a call of its own.
 - Above the limit the operation is refused until the time in `retryAfter` has passed.
 - A request that the schema refuses runs no operation and is not counted.

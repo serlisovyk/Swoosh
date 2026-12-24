@@ -50,7 +50,8 @@ is always in English, whatever the language of the browser.
 
 After the payment Stripe returns the browser to `<WEB_URL>/payment/success`, after «back» to
 `<WEB_URL>/payment/cancelled` (pages of MY-911). Neither address holds a token or an id, and neither
-proves a payment: only `paymentStatus` does. It may lag a few seconds behind the redirect.
+proves a payment: only `paymentStatus` does. It may lag a few seconds behind the redirect. A guest
+reads it with `orderByRequest`, see [orders](2026-12-24-orders-design.md).
 
 ## Unpaid orders
 

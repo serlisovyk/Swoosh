@@ -23,9 +23,9 @@ A `Cart` has `items`, the line added first coming first, `subtotal`, `discount`,
 [`promoCode`](2026-12-23-promo-codes-design.md). An empty cart has no items and three zeros. All
 money is whole cents.
 
-A line has `sizeId`, `name`, `slug`, `photo` (as in the [catalog](2026-12-23-catalog-design.md)),
-`color`, `size`, `price`, `oldPrice`, `quantity`, `maxQuantity`, `state` and `sum`. Names, prices
-and photos are those of the product now.
+A line has `sizeId`, `name`, `slug`, `photo`, `color`, `size`, `price`, `oldPrice`, `quantity`,
+`maxQuantity`, `state` and `sum`. `photo` is the first photo of the product whose sizes are ready,
+with `alt` and `sizes`, or `null`. Names, prices and photos are those of the product now.
 
 `maxQuantity` is the most pairs the line may hold now: the stock, but no more than 10, and 0 for a
 withdrawn product.

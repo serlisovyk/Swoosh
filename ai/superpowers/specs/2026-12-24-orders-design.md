@@ -45,8 +45,15 @@ letter. A code of the cart that does not fit at that moment is not spent and tak
 
 A second call with the same `requestId` answers with the order of the first one and does nothing
 else, also when both run at once. Whoever knows a `requestId` gets that order, also after a sign-in.
-This is safe only while the client makes it at random (`crypto.randomUUID()`) and `createOrder`
-never answers with contact data, the address of the buyer or the link token.
+This is safe only while the client makes it at random (`crypto.randomUUID()`) and `createOrder` and
+`orderByRequest` never answer with contact data, the address of the buyer or the link token.
+
+## The order of a `requestId`
+
+`orderByRequest(input: { requestId }): Order`, for anyone, 30 calls a minute from one address: a
+page that waits for a payment asks every few seconds. The answer is the one of `createOrder`, as the
+order is now, also after the account of the buyer is deleted. No order of that id is `NOT_FOUND`, an
+id that is not a UUID is `VALIDATION_FAILED` with `requestId`.
 
 ## Refusals
 
