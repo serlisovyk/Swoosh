@@ -45,6 +45,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/photos`       | Sizes and files of the photos of products and articles  |
 | `.../modules/products`     | Products: colors, sizes, stock, photos; the catalog     |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |
+| `.../modules/reviews`      | Reviews of products and their check by the staff        |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
