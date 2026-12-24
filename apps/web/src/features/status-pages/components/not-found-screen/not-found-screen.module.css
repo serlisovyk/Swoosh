@@ -1,0 +1,104 @@
+.screen {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --screen-spacing: 16px 64px;
+  --content-gap: 24px;
+  --text-max-width: 501px;
+  --text-color: #292929;
+  --lead-gap: 12px;
+  --lead-line-width: 60px;
+  --digits-color: #f4f4f4;
+  --digits-width-share: 52cqi;
+  --digits-max-size: 240px;
+  --columns-min-height: 538px;
+
+  padding-block: var(--screen-spacing);
+
+  @media (width >= 1200px) {
+    --screen-spacing: 24px 96px;
+    --text-max-width: 555px;
+    --lead-line-width: 120px;
+    --digits-max-size: 420px;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'heading'
+    'picture'
+    'details';
+  gap: var(--content-gap);
+
+  @media (width >= 1200px) {
+    grid-template:
+      '. picture' 1fr
+      'heading picture' auto
+      'details picture' auto
+      '. picture' 1fr
+      / minmax(0, var(--text-max-width)) minmax(0, 1fr);
+    min-height: var(--columns-min-height);
+  }
+}
+
+.heading {
+  grid-area: heading;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--lead-gap);
+
+  &::after {
+    content: '';
+    width: var(--lead-line-width);
+    height: var(--border-width);
+    background-color: currentcolor;
+  }
+}
+
+.title {
+  display: block;
+}
+
+.picture {
+  grid-area: picture;
+  container-type: inline-size;
+  align-self: center;
+}
+
+.digits {
+  display: block;
+  font-size: min(var(--digits-width-share), var(--digits-max-size));
+  font-style: italic;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--digits-color);
+  text-align: center;
+  user-select: none;
+}
+
+.details {
+  display: grid;
+  grid-area: details;
+  gap: var(--content-gap);
+  justify-items: center;
+  text-align: center;
+
+  @media (width >= 1200px) {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+.text {
+  composes: text from '../../styles/status-page.module.css';
+  max-width: var(--text-max-width);
+  color: var(--text-color);
+}
+
+.actions {
+  composes: actions from '../../styles/status-page.module.css';
+}

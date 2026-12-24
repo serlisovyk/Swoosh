@@ -1,0 +1,23 @@
+.text {
+  --text-font-size: 15px;
+  --text-line-height: 24px;
+
+  margin: 0;
+  font-size: var(--text-font-size);
+  line-height: var(--text-line-height);
+
+  @media (width >= 1200px) {
+    --text-font-size: 18px;
+    --text-line-height: 29px;
+  }
+}
+
+.actions {
+  --actions-gap: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--actions-gap);
+}
