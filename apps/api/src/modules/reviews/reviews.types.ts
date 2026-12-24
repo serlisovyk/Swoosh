@@ -1,17 +1,42 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import type { reviews } from './reviews.tables'
-import { REVIEW_STATUS } from './reviews.constants'
+import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
 
 export type ReviewStatus = (typeof REVIEW_STATUS)[keyof typeof REVIEW_STATUS]
 
 registerEnumType(REVIEW_STATUS, { name: 'ReviewStatus' })
+
+export type ReviewSort = (typeof REVIEW_SORT)[keyof typeof REVIEW_SORT]
+
+registerEnumType(REVIEW_SORT, { name: 'ReviewSort' })
 
 export type NewReviewRow = typeof reviews.$inferInsert
 
 export type ReviewRow = typeof reviews.$inferSelect
 
 export type ReviewChanges = Pick<ReviewRow, 'rating' | 'text' | 'authorName'>
+
+@ObjectType()
+export class Review {
+  @Field(() => ID)
+  id!: string
+
+  @Field(() => Int)
+  rating!: number
+
+  @Field()
+  text!: string
+
+  @Field(() => String, { nullable: true })
+  authorName!: string | null
+
+  @Field()
+  createdAt!: Date
+}
+
+@ObjectType()
+export class ReviewsPage extends createPageType(Review) {}
 
 @ObjectType()
 export class OwnReview {

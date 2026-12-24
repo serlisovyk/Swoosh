@@ -746,6 +746,7 @@ type Query {
   productFilters: ProductFilters!
   products(input: ProductsInput!): CatalogPage!
   promoCodes(input: PromoCodesInput!): PromoCodesPage!
+  reviews(input: ReviewsInput!): ReviewsPage!
   system: SystemInfo!
   users(input: UsersInput!): UsersPage!
 }
@@ -759,9 +760,23 @@ input ResetPasswordInput {
   token: String!
 }
 
+type Review {
+  authorName: String
+  createdAt: DateTime!
+  id: ID!
+  rating: Int!
+  text: String!
+}
+
 input ReviewInput {
   rating: Int!
   text: String!
+}
+
+enum ReviewSort {
+  HIGHEST_RATING
+  LOWEST_RATING
+  NEWEST
 }
 
 enum ReviewStatus {
@@ -778,6 +793,18 @@ type ReviewedProduct {
   id: ID!
   name: String!
   slug: String!
+}
+
+input ReviewsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  productId: ID!
+  sort: ReviewSort! = NEWEST
+}
+
+type ReviewsPage {
+  items: [Review!]!
+  total: Int!
 }
 
 input StockChangeInput {

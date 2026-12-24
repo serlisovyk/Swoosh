@@ -17,8 +17,8 @@ import {
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
-import { REVIEW_STATUS } from './reviews.constants'
-import type { ReviewStatus } from './reviews.types'
+import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
+import type { ReviewSort, ReviewStatus } from './reviews.types'
 
 @InputType()
 export class ReviewInput {
@@ -56,4 +56,15 @@ export class AdminReviewsInput extends PaginationInput {
   @IsOptional()
   @IsEnum(REVIEW_STATUS)
   status?: ReviewStatus | null
+}
+
+@InputType()
+export class ReviewsInput extends PaginationInput {
+  @Field(() => ID)
+  @IsUUID()
+  productId!: string
+
+  @Field(() => REVIEW_SORT, { defaultValue: REVIEW_SORT.NEWEST })
+  @IsEnum(REVIEW_SORT)
+  sort!: ReviewSort
 }

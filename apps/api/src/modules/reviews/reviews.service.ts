@@ -14,8 +14,9 @@ import type {
   AdminReviewsInput,
   CreateReviewInput,
   ReviewInput,
+  ReviewsInput,
 } from './reviews.input'
-import { toAdminReviews } from './reviews.utils'
+import { toAdminReviews, toReview } from './reviews.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   NOT_RECEIVED_MESSAGE,
@@ -26,6 +27,7 @@ import type {
   AdminReview,
   MyReview,
   OwnReview,
+  Review,
   ReviewRow,
   ReviewStatus,
 } from './reviews.types'
@@ -39,6 +41,24 @@ export class ReviewsService {
     private readonly ordersService: OrdersService,
     private readonly usersService: UsersService,
   ) {}
+
+  async findPublishedPage({
+    productId,
+    sort,
+    ...input
+  }: ReviewsInput): Promise<Page<Review>> {
+    const isOnSale = await this.isOnSale(productId)
+
+    if (!isOnSale) return { items: [], total: 0 }
+
+    const { items, total } = await this.reviewsRepository.findPublishedPage(
+      productId,
+      sort,
+      toPageWindow(input),
+    )
+
+    return { items: items.map(toReview), total }
+  }
 
   async findMine(user: User, productId: string): Promise<MyReview> {
     const review = await this.reviewsRepository.findByAuthor(user.id, productId)

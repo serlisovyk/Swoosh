@@ -6,6 +6,14 @@ export const REVIEW_STATUS = {
   REJECTED: 'REJECTED',
 } as const
 
+export const REVIEW_SORT = {
+  NEWEST: 'NEWEST',
+  HIGHEST_RATING: 'HIGHEST_RATING',
+  LOWEST_RATING: 'LOWEST_RATING',
+} as const
+
+export const WHITESPACE_PATTERN = /\s+/
+
 export const REVIEW_AUTHOR_INDEX = 'reviews_user_id_product_id_unique'
 
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([

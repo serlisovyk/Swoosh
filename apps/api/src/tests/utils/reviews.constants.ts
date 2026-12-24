@@ -35,3 +35,7 @@ export const PUBLISH_REVIEW = `mutation ($id: ID!, $input: ReviewVersionInput!) 
 export const REJECT_REVIEW = `mutation ($id: ID!, $input: ReviewVersionInput!) {
   rejectReview(id: $id, input: $input) { ${MODERATED} }
 }`
+
+export const REVIEWS = `query ($input: ReviewsInput!) {
+  reviews(input: $input) { total items { id rating text authorName createdAt } }
+}`

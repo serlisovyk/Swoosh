@@ -1,6 +1,6 @@
 import { ParseUUIDPipe } from '@nestjs/common'
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
-import { CurrentUser } from '@/common/access'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE, type User } from '@/modules/users'
@@ -9,6 +9,7 @@ import {
   AdminReviewsInput,
   CreateReviewInput,
   ReviewInput,
+  ReviewsInput,
   ReviewVersionInput,
 } from './reviews.input'
 import { REVIEW_STATUS } from './reviews.constants'
@@ -17,11 +18,19 @@ import {
   AdminReviewsPage,
   MyReview,
   OwnReview,
+  Review,
+  ReviewsPage,
 } from './reviews.types'
 
 @Resolver()
 export class ReviewsResolver {
   constructor(private readonly reviewsService: ReviewsService) {}
+
+  @Public()
+  @Query(() => ReviewsPage)
+  reviews(@Args('input') input: ReviewsInput): Promise<Page<Review>> {
+    return this.reviewsService.findPublishedPage(input)
+  }
 
   @Query(() => MyReview)
   myReview(

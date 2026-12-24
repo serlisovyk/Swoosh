@@ -1,13 +1,14 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, sql, type SQL } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import { reviews } from './reviews.tables'
+import { ORDER_BY_SORT, reviews } from './reviews.tables'
 import { REVIEW_NOT_INSERTED_MESSAGE, REVIEW_STATUS } from './reviews.constants'
 import type {
   NewReviewRow,
   ReviewChanges,
   ReviewRow,
+  ReviewSort,
   ReviewStatus,
 } from './reviews.types'
 
@@ -15,24 +16,27 @@ import type {
 export class ReviewsRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async findPage(
-    status: ReviewStatus | null | undefined,
-    { limit, offset }: PageWindow,
+  findPublishedPage(
+    productId: string,
+    sort: ReviewSort,
+    window: PageWindow,
   ): Promise<Page<ReviewRow>> {
+    const isPublished = and(
+      eq(reviews.productId, productId),
+      eq(reviews.status, REVIEW_STATUS.PUBLISHED),
+    )
+
+    return this.selectPage(window, ORDER_BY_SORT[sort], isPublished)
+  }
+
+  findPage(
+    status: ReviewStatus | null | undefined,
+    window: PageWindow,
+  ): Promise<Page<ReviewRow>> {
+    const order = [desc(reviews.updatedAt), desc(reviews.id)]
     const filter = status ? eq(reviews.status, status) : undefined
 
-    const [items, total] = await Promise.all([
-      this.databaseService.db
-        .select()
-        .from(reviews)
-        .where(filter)
-        .orderBy(desc(reviews.updatedAt), desc(reviews.id))
-        .limit(limit)
-        .offset(offset),
-      this.databaseService.db.$count(reviews, filter),
-    ])
-
-    return { items, total }
+    return this.selectPage(window, order, filter)
   }
 
   async exists(id: string): Promise<boolean> {
@@ -107,5 +111,24 @@ export class ReviewsRepository {
       .returning({ id: reviews.id })
 
     return deleted.length > 0
+  }
+
+  private async selectPage(
+    { limit, offset }: PageWindow,
+    order: SQL[],
+    filter?: SQL,
+  ): Promise<Page<ReviewRow>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(reviews)
+        .where(filter)
+        .orderBy(...order)
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(reviews, filter),
+    ])
+
+    return { items, total }
   }
 }

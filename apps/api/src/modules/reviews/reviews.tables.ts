@@ -1,4 +1,4 @@
-import { sql } from 'drizzle-orm'
+import { asc, desc, sql } from 'drizzle-orm'
 import {
   check,
   index,
@@ -12,7 +12,11 @@ import {
 } from 'drizzle-orm/pg-core'
 import { products } from '@/modules/products/products.tables'
 import { users } from '@/modules/users/users.tables'
-import { REVIEW_AUTHOR_INDEX, REVIEW_STATUS } from './reviews.constants'
+import {
+  REVIEW_AUTHOR_INDEX,
+  REVIEW_SORT,
+  REVIEW_STATUS,
+} from './reviews.constants'
 
 export const reviewStatus = pgEnum('review_status', REVIEW_STATUS)
 
@@ -50,3 +54,11 @@ export const reviews = pgTable(
     check('reviews_rating_check', sql`${table.rating} between 1 and 5`),
   ],
 )
+
+const NEWEST_FIRST = [desc(reviews.createdAt), desc(reviews.id)]
+
+export const ORDER_BY_SORT = {
+  [REVIEW_SORT.NEWEST]: NEWEST_FIRST,
+  [REVIEW_SORT.HIGHEST_RATING]: [desc(reviews.rating), ...NEWEST_FIRST],
+  [REVIEW_SORT.LOWEST_RATING]: [asc(reviews.rating), ...NEWEST_FIRST],
+}
