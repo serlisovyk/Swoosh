@@ -46,7 +46,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   imported nowhere else.
 - Every component has a story for each variant and state.
 - The folder of a component holds the component, its styles, its tests, its stories and an
-  `index.tsx`. Types, constants and helpers lie in `src/types`, `src/constants` and `src/utils`.
+  `index.tsx`. Types, constants, hooks and helpers lie in `src/types`, `src/constants`, `src/hooks`
+  and `src/utils`.
 - A component that belongs to another one lies in a folder of its own inside that one:
   `button/button-content/`. Other components do not import it from there.
 

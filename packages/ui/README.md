@@ -13,6 +13,11 @@ import '@swoosh/ui/tokens.css'
 The number of the counter of `IconButton` is hidden from screen readers, so the label of the button
 holds it: `Cart, 7 items`.
 
+`Dialog` and `Drawer` are opened by their `isOpen`. `onClose` is called when a person closes one: by
+the cross, by Esc or, in a browser with `closedby`, by the backdrop. Their content stays in the page
+while they are closed. jsdom has no `showModal`: the tests of the package add it with
+`installDialogStubs`.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
