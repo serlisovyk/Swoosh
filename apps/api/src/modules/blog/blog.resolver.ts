@@ -11,7 +11,12 @@ import {
   PublishArticleInput,
   UpdateArticleInput,
 } from './blog.input'
-import { Article, ArticlePreview, ArticlesPage } from './blog.types'
+import {
+  Article,
+  ArticlePreview,
+  ArticlesPage,
+  ArticleTopicCount,
+} from './blog.types'
 
 @Resolver()
 export class BlogResolver {
@@ -27,6 +32,12 @@ export class BlogResolver {
   @Query(() => Article)
   article(@Args() { slug }: ArticleSlugArgs): Promise<Article> {
     return this.blogService.findPublishedBySlug(slug)
+  }
+
+  @Public()
+  @Query(() => [ArticleTopicCount])
+  articleTopics(): Promise<ArticleTopicCount[]> {
+    return this.blogService.countByTopic()
   }
 
   @Roles(USER_ROLE.ADMIN)

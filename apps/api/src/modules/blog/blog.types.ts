@@ -1,4 +1,4 @@
-import { Field, ID, ObjectType, registerEnumType } from '@nestjs/graphql'
+import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import { Photo } from '@/modules/photos'
 import type {
@@ -31,6 +31,15 @@ export class ArticlePhoto extends Photo {}
 export interface PhotoOfArticle extends ArticlePhoto {
   articleId: string
   isCover: boolean
+}
+
+@ObjectType()
+export class ArticleTopicCount {
+  @Field(() => ARTICLE_TOPIC)
+  topic!: ArticleTopic
+
+  @Field(() => Int)
+  count!: number
 }
 
 @ObjectType()

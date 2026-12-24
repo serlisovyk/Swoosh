@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
+import { and, count, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
@@ -9,6 +9,7 @@ import type {
   ArticlePreviewRow,
   ArticleRow,
   ArticleTopic,
+  ArticleTopicCount,
   NewArticleRow,
 } from './blog.types'
 
@@ -33,6 +34,14 @@ export class BlogRepository {
     const filter = and(this.isPublished(), this.hasTopic(topic))
 
     return this.selectPage(window, order, filter)
+  }
+
+  countPublishedByTopic(): Promise<ArticleTopicCount[]> {
+    return this.databaseService.db
+      .select({ topic: articles.topic, count: count() })
+      .from(articles)
+      .where(this.isPublished())
+      .groupBy(articles.topic)
   }
 
   async findPublishedBySlug(slug: string): Promise<ArticleRow | undefined> {

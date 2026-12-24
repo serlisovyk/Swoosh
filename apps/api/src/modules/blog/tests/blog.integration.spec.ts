@@ -61,6 +61,8 @@ const ARTICLE = `query ($slug: String!) {
   article(slug: $slug) { ${ARTICLE_FIELDS} }
 }`
 
+const TOPICS = '{ articleTopics { topic count } }'
+
 const MOMENT = '2030-01-01T12:00:00.000Z'
 
 const PAST = '2020-01-01T00:00:00.000Z'
@@ -270,6 +272,25 @@ describe('blog', () => {
       })
     },
   )
+
+  test('counts the published articles of every topic', async () => {
+    await insert('sizes', PAST, 'TIPS')
+    await insert('care', PAST, 'TIPS')
+    await insert('drop', PAST, 'NEWS')
+    await insert('draft', null, 'TIPS')
+    await insert('later', '2099-01-01T00:00:00.000Z', 'REVIEWS')
+
+    expect(await sendQuery(app, TOPICS)).toEqual({
+      data: {
+        articleTopics: [
+          { topic: 'NEWS', count: 1 },
+          { topic: 'ARTICLES', count: 0 },
+          { topic: 'TIPS', count: 2 },
+          { topic: 'REVIEWS', count: 0 },
+        ],
+      },
+    })
+  })
 
   test('gives no text in the list', async () => {
     expect(

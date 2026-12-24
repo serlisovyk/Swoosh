@@ -137,6 +137,11 @@ enum ArticleTopic {
   TIPS
 }
 
+type ArticleTopicCount {
+  count: Int!
+  topic: ArticleTopic!
+}
+
 input ArticlesInput {
   page: Int! = 1
   pageSize: Int! = 20
@@ -795,6 +800,7 @@ type Query {
   adminProducts(input: AdminProductsInput!): ProductsPage!
   adminReviews(input: AdminReviewsInput!): AdminReviewsPage!
   article(slug: String!): Article!
+  articleTopics: [ArticleTopicCount!]!
   articles(input: ArticlesInput!): ArticlesPage!
   cart: Cart!
   categories: [Category!]!

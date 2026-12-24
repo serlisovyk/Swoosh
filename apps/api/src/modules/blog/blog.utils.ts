@@ -1,10 +1,21 @@
+import { ARTICLE_TOPIC } from './blog.constants'
 import type {
   Article,
   ArticlePreview,
   ArticlePreviewRow,
   ArticleRow,
+  ArticleTopicCount,
   PhotoOfArticle,
 } from './blog.types'
+
+export function toTopicCounts(rows: ArticleTopicCount[]): ArticleTopicCount[] {
+  const countsByTopic = new Map(rows.map(({ topic, count }) => [topic, count]))
+
+  return Object.values(ARTICLE_TOPIC).map((topic) => ({
+    topic,
+    count: countsByTopic.get(topic) ?? 0,
+  }))
+}
 
 export function toArticlePreviews(
   rows: ArticlePreviewRow[],

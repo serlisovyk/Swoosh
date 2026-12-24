@@ -9,7 +9,7 @@ import type {
   ArticlesInput,
   UpdateArticleInput,
 } from './blog.input'
-import { toArticle, toArticlePreviews } from './blog.utils'
+import { toArticle, toArticlePreviews, toTopicCounts } from './blog.utils'
 import {
   ARTICLE_NOT_FOUND_MESSAGE,
   FIELDS_BY_CONSTRAINT,
@@ -19,6 +19,7 @@ import type {
   ArticlePreview,
   ArticlePreviewRow,
   ArticleRow,
+  ArticleTopicCount,
 } from './blog.types'
 
 @Injectable()
@@ -42,6 +43,12 @@ export class BlogService {
     const row = await this.blogRepository.findPublishedBySlug(slug)
 
     return this.loadArticle(row)
+  }
+
+  async countByTopic(): Promise<ArticleTopicCount[]> {
+    const rows = await this.blogRepository.countPublishedByTopic()
+
+    return toTopicCounts(rows)
   }
 
   async findPage(input: ArticlesInput): Promise<Page<ArticlePreview>> {
