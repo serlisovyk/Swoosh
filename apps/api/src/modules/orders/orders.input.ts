@@ -22,6 +22,7 @@ import {
   PHONE_PATTERN,
   SLUG_MAX_LENGTH,
 } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
 import { DELIVERY_METHOD, type DeliveryMethod } from '@/modules/delivery'
 import {
   AddressField,
@@ -30,7 +31,7 @@ import {
 } from '@/modules/users'
 import { trimText } from '@/shared/utils'
 import { AddressLineField } from './address-line-field.decorator'
-import { PAYMENT_METHOD } from './orders.constants'
+import { ORDER_TOKEN_MAX_LENGTH, PAYMENT_METHOD } from './orders.constants'
 import type { PaymentMethod } from './orders.types'
 
 @InputType()
@@ -117,4 +118,15 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
   @MinLength(PASSWORD_MIN_LENGTH)
   @MaxLength(PASSWORD_MAX_LENGTH)
   password?: string | null
+}
+
+@InputType()
+export class MyOrdersInput extends PaginationInput {}
+
+@InputType()
+export class OrderTokenInput {
+  @Field()
+  @IsNotEmpty()
+  @MaxLength(ORDER_TOKEN_MAX_LENGTH)
+  token!: string
 }

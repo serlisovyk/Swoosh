@@ -1,12 +1,53 @@
 import { Injectable } from '@nestjs/common'
-import { asc, eq } from 'drizzle-orm'
-import type { Transaction } from '@/common/database'
+import { and, asc, desc, eq, inArray, isNull, or, type SQL } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
+import type { Page, PageWindow } from '@/common/pagination'
+import type { User } from '@/modules/users'
 import { orderItems, orders } from './orders.tables'
 import { ORDER_NOT_INSERTED_MESSAGE } from './orders.constants'
-import type { NewOrderRow, OrderLine, OrderWithItems } from './orders.types'
+import type {
+  NewOrderRow,
+  OrderItemRow,
+  OrderLine,
+  OrderRow,
+  OrderWithItems,
+} from './orders.types'
 
 @Injectable()
 export class OrdersRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  findOwnedPage(user: User, window: PageWindow): Promise<Page<OrderRow>> {
+    return this.findPageWhere(isOwnedBy(user), window)
+  }
+
+  findOwned(id: string, user: User): Promise<OrderRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(orders)
+      .where(and(eq(orders.id, id), isOwnedBy(user)))
+  }
+
+  findByToken(token: string): Promise<OrderRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(orders)
+      .where(eq(orders.accessToken, token))
+  }
+
+  findItems(
+    orderIds: string[],
+    transaction?: Transaction,
+  ): Promise<OrderItemRow[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor
+      .select()
+      .from(orderItems)
+      .where(inArray(orderItems.orderId, orderIds))
+      .orderBy(asc(orderItems.orderId), asc(orderItems.position))
+  }
+
   async findByRequestId(
     requestId: string,
     transaction: Transaction,
@@ -43,4 +84,32 @@ export class OrdersRepository {
 
     return { order, items }
   }
+
+  private async findPageWhere(
+    filter: SQL | undefined,
+    { limit, offset }: PageWindow,
+  ): Promise<Page<OrderRow>> {
+    const [items, total] = await Promise.all([
+      this.databaseService.db
+        .select()
+        .from(orders)
+        .where(filter)
+        .orderBy(desc(orders.createdAt), desc(orders.id))
+        .limit(limit)
+        .offset(offset),
+      this.databaseService.db.$count(orders, filter),
+    ])
+
+    return { items, total }
+  }
+}
+
+function isOwnedBy({ id, email, emailConfirmedAt }: User): SQL | undefined {
+  const isOwn = eq(orders.userId, id)
+
+  if (!emailConfirmedAt) return isOwn
+
+  const isGuestOrder = and(isNull(orders.userId), eq(orders.email, email))
+
+  return or(isOwn, isGuestOrder)
 }

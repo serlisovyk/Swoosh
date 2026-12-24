@@ -40,3 +40,25 @@ export const COURIER_ORDER = {
   address: ADDRESS,
   paymentMethod: 'ONLINE',
 }
+
+export const DETAILS_FIELDS = `
+  id number status firstName lastName email phone comment
+  address { company region city street house postalCode }
+  shop { name address }
+  items { name slug productSlug price quantity sum }
+  total
+`
+
+export const MY_ORDERS = `query ($input: MyOrdersInput!) {
+  myOrders(input: $input) { total items { id number status total items { name } } }
+}`
+
+export const MY_ORDER = `query ($id: ID!) {
+  myOrder(id: $id) { ${DETAILS_FIELDS} }
+}`
+
+export const ORDER_BY_TOKEN = `query ($input: OrderTokenInput!) {
+  orderByToken(input: $input) { ${DETAILS_FIELDS} }
+}`
+
+export const UNKNOWN_ORDER_ID = '00000000-0000-4000-8000-000000000000'

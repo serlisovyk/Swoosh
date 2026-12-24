@@ -10,6 +10,8 @@ import type {
 } from './products.tables'
 import type { ColorInput } from './products.input'
 
+export type ProductSlugRow = Pick<ProductRow, 'id' | 'slug'>
+
 export type NewProductRow = typeof products.$inferInsert
 
 export type ProductRow = typeof products.$inferSelect

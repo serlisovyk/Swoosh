@@ -59,6 +59,12 @@ export class ProductsService {
     return toSizesWithProducts(rows, photos)
   }
 
+  async findSlugsOnSale(productIds: string[]): Promise<Map<string, string>> {
+    const rows = await this.productsRepository.findSlugsOnSale(productIds)
+
+    return new Map(rows.map(({ id, slug }) => [id, slug]))
+  }
+
   async lockSizes(
     sizeIds: string[],
     transaction: Transaction,

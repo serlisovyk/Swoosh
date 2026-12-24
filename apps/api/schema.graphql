@@ -318,6 +318,11 @@ type Mutation {
   withdrawArticle(id: ID!): Article!
 }
 
+input MyOrdersInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
 input NewUserInput {
   email: String!
   name: String
@@ -371,6 +376,41 @@ input OrderAddressInput {
   street: String!
 }
 
+type OrderDetails {
+  address: Address
+  comment: String
+  createdAt: DateTime!
+  deliveryMethod: DeliveryMethod!
+  deliveryPrice: Int!
+  discount: Float!
+  email: String!
+  firstName: String!
+  id: ID!
+  items: [OrderDetailsItem!]!
+  lastName: String!
+  number: Int!
+  paymentMethod: PaymentMethod!
+  phone: String!
+  promoCode: String
+  promoDiscount: Float!
+  shop: OrderShop
+  status: OrderStatus!
+  subtotal: Float!
+  total: Float!
+}
+
+type OrderDetailsItem {
+  color: String!
+  name: String!
+  oldPrice: Int
+  price: Int!
+  productSlug: String
+  quantity: Int!
+  size: Float!
+  slug: String!
+  sum: Float!
+}
+
 input OrderInput {
   address: OrderAddressInput
   comment: String
@@ -406,6 +446,15 @@ enum OrderStatus {
   CANCELLED
   COMPLETED
   PROCESSING
+}
+
+input OrderTokenInput {
+  token: String!
+}
+
+type OrdersPage {
+  items: [Order!]!
+  total: Int!
 }
 
 enum PaymentMethod {
@@ -590,7 +639,10 @@ type Query {
   individualOrders(input: IndividualOrdersInput!): IndividualOrdersPage!
   me: User!
   myAddress: Address
+  myOrder(id: ID!): OrderDetails!
+  myOrders(input: MyOrdersInput!): OrdersPage!
   newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
+  orderByToken(input: OrderTokenInput!): OrderDetails!
   product(slug: String!): Product!
   productFilters: ProductFilters!
   products(input: ProductsInput!): CatalogPage!

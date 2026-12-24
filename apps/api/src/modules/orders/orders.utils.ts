@@ -23,7 +23,10 @@ import type {
   NewOrderRow,
   Order,
   OrderCharges,
+  OrderDetails,
+  OrderItemRow,
   OrderLine,
+  OrderRow,
   OrderSums,
   OrderWithItems,
 } from './orders.types'
@@ -147,19 +150,56 @@ export function toOrderSums(
 }
 
 export function toOrder({ order, items }: OrderWithItems): Order {
+  const lines = items.map(toOrderItem)
+
+  return { ...toOrderFields(order, items), items: lines }
+}
+
+export function toOrderDetails(
+  { order, items }: OrderWithItems,
+  slugByProductId: Map<string, string>,
+): OrderDetails {
+  const lines = items.map((item) => ({
+    ...toOrderItem(item),
+    productSlug: slugByProductId.get(item.productId) ?? null,
+  }))
+
+  const { company, region, city, street, house, postalCode } = order
+
+  const isCourier = order.deliveryMethod === DELIVERY_METHOD.COURIER
+
+  const address = isCourier
+    ? { company, region, city, street, house, postalCode }
+    : null
+
+  return { ...toOrderFields(order, items), items: lines, address }
+}
+
+export function toOrdersWithItems(
+  orders: OrderRow[],
+  items: OrderItemRow[],
+): OrderWithItems[] {
+  const itemsByOrderId = Map.groupBy(items, ({ orderId }) => orderId)
+
+  return orders.map((order) => ({
+    order,
+    items: itemsByOrderId.get(order.id) ?? [],
+  }))
+}
+
+function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
   const { shopName, shopAddress, promoDiscount, deliveryPrice } = order
 
   const shop =
     shopName && shopAddress ? { name: shopName, address: shopAddress } : null
 
-  const lines = items.map((item) => ({
-    ...item,
-    sum: item.price * item.quantity,
-  }))
-
   const sums = toOrderSums(items, promoDiscount, deliveryPrice)
 
-  return { ...order, ...sums, shop, items: lines }
+  return { ...order, ...sums, shop }
+}
+
+function toOrderItem(item: OrderItemRow) {
+  return { ...item, sum: item.price * item.quantity }
 }
 
 export function toOrderAccount(userId: string | undefined): OrderAccount {

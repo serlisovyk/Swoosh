@@ -10,6 +10,7 @@ import type {
   NewProductRow,
   ProductRow,
   ProductSizeRows,
+  ProductSlugRow,
   SizeRow,
 } from './products.types'
 
@@ -29,6 +30,13 @@ export class ProductsRepository {
       .select()
       .from(products)
       .where(and(eq(products.slug, slug), eq(products.isWithdrawn, false)))
+  }
+
+  findSlugsOnSale(ids: string[]): Promise<ProductSlugRow[]> {
+    return this.databaseService.db
+      .select({ id: products.id, slug: products.slug })
+      .from(products)
+      .where(and(inArray(products.id, ids), eq(products.isWithdrawn, false)))
   }
 
   async findPage({ limit, offset }: PageWindow): Promise<Page<ProductRow>> {

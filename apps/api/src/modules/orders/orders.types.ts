@@ -4,9 +4,11 @@ import {
   ID,
   Int,
   ObjectType,
+  OmitType,
   PickType,
   registerEnumType,
 } from '@nestjs/graphql'
+import { createPageType } from '@/common/pagination'
 import { CartItem } from '@/modules/cart'
 import {
   DELIVERY_METHOD,
@@ -14,6 +16,7 @@ import {
   type DeliveryMethod,
 } from '@/modules/delivery'
 import type { AppliedPromoCode } from '@/modules/promo-codes'
+import { Address } from '@/modules/users'
 import type { orderItems, orders } from './orders.tables'
 import { ORDER_STATUS, PAYMENT_METHOD } from './orders.constants'
 
@@ -116,4 +119,37 @@ export class Order {
 
   @Field(() => Float)
   total!: number
+}
+
+@ObjectType()
+export class OrdersPage extends createPageType(Order) {}
+
+@ObjectType()
+export class OrderDetailsItem extends OrderItem {
+  @Field(() => String, { nullable: true })
+  productSlug!: string | null
+}
+
+@ObjectType()
+export class OrderDetails extends OmitType(Order, ['items'] as const) {
+  @Field(() => [OrderDetailsItem])
+  items!: OrderDetailsItem[]
+
+  @Field()
+  firstName!: string
+
+  @Field()
+  lastName!: string
+
+  @Field()
+  email!: string
+
+  @Field()
+  phone!: string
+
+  @Field(() => String, { nullable: true })
+  comment!: string | null
+
+  @Field(() => Address, { nullable: true })
+  address!: Address | null
 }

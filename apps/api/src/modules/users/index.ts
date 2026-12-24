@@ -8,5 +8,5 @@ export {
   USER_ROLE,
   ROLES_KEY,
 } from './users.constants'
-export { User } from './users.types'
+export { Address, User } from './users.types'
 export type { NewAccount, UserRole } from './users.types'

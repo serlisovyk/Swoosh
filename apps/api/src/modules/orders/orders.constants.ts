@@ -28,6 +28,12 @@ export const FIRST_ORDER_NUMBER = 10_001
 
 export const CREATE_ORDER_LIMIT = { limit: 5, ttl: minutes(5) }
 
+export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
+
+export const ORDER_TOKEN_MAX_LENGTH = 64
+
+export const ORDER_NOT_FOUND_MESSAGE = 'Order not found'
+
 export const ORDER_NOT_INSERTED_MESSAGE = 'No order was inserted'
 
 export const ORDERED_SIZE_MISSING_MESSAGE = 'An ordered size is not locked'
