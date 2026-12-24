@@ -6,15 +6,15 @@ MY-867. What a client of `/graphql` gets.
 
 | Operation                  | Who    | Answer | Limit of its own |
 | -------------------------- | ------ | ------ | ---------------- |
-| `confirmEmail(input)`      | anyone | `true` | 5 in 5 minutes   |
+| `confirmEmail(input)`      | signed | `true` | 5 in 5 minutes   |
 | `requestEmailConfirmation` | signed | `true` | 5 in 5 minutes   |
 
 - A `User` has `emailConfirmedAt`, `null` until the email is confirmed. The user reads it on their
   own record; the administrator, who reads every `User`, sees it too.
 - A new account is unconfirmed, and so are the first administrator and every account made before.
 - An unconfirmed email blocks nothing.
-- `confirmEmail` takes `token`. It needs no sign-in and no captcha, and signs no one in: a letter is
-  often opened on another device.
+- `confirmEmail` takes `token` and needs no captcha. It confirms only the signed-in account that the
+  link was sent for: `2026-12-24-order-statuses-design.md`, MY-858.
 - `requestEmailConfirmation` sends the welcome letter once more. For a confirmed email it answers
   the same and sends nothing.
 
@@ -24,8 +24,9 @@ MY-867. What a client of `/graphql` gets.
   not exist yet.
 - The link lives 3 days and works once. A new one replaces the previous one of the same user. The
   database keeps only the hash of the token.
-- A used, expired, replaced and unknown token, and the token of a password reset, give the same
-  answer: `VALIDATION_FAILED` with `token: INVALID`. A confirmation link resets no password.
+- A used, expired, replaced and unknown token, the token of a password reset and the token of
+  another account give the same answer: `VALIDATION_FAILED` with `token: INVALID`. A confirmation
+  link resets no password.
 - Of two requests with one token at the same moment, one passes.
 
 ## The letter
