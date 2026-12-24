@@ -18,7 +18,10 @@ ways. The storefront follows its Figma design almost one to one.
 - IBM Plex Sans replaces Pragmatica, the commercial font of the design.
 - White text on the orange button stays, as in the design. Its contrast is 2.9 to 1, and about 2 to
   1 under the mouse, where WCAG AA asks for 4.5. The exception covers the orange `Button` and
-  `ButtonLink` only.
+  `ButtonLink`.
+- The same design colors stay in the small texts of `Badge` and of the counter. White on orange, in
+  the orange `Badge` and the counter of `IconButton`, is 2.9 to 1. The text of the outlined badges
+  on white is 2.9 to 1 in orange, 3.3 in green and 4.0 in red. No other look is excepted.
 
 Rejected:
 
@@ -29,5 +32,5 @@ Rejected:
 ## Consequences
 
 - An icon is added to the list of `Icon` before it is used; an unknown name fails the type check.
-- The accessibility panel of Storybook keeps reporting the contrast of the orange button. That
-  report is expected; any other one is not.
+- The accessibility panel of Storybook keeps reporting the contrast of these looks. Those reports
+  are expected; any other one is not.

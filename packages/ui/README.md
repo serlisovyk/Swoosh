@@ -7,7 +7,13 @@ import { Button, ButtonLink } from '@swoosh/ui'
 import '@swoosh/ui/tokens.css'
 ```
 
-`ButtonLink` is a plain `<a>`. The link of a router is passed in: `<ButtonLink as={Link} href="/">`.
+`ButtonLink` and `IconButtonLink` are a plain `<a>`. The link of a router is passed in:
+`<ButtonLink as={Link} href="/">`.
+
+The number of the counter of `IconButton` is hidden from screen readers, so the label of the button
+holds it: `Cart, 7 items`.
+
+The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
 
