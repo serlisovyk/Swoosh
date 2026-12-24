@@ -1,0 +1,620 @@
+input AddFavoritesInput {
+  productIds: [ID!]!
+}
+
+type Address {
+  city: String
+  company: String
+  house: String
+  postalCode: String
+  region: String
+  street: String
+}
+
+input AddressInput {
+  city: String
+  company: String
+  house: String
+  postalCode: String
+  region: String
+  street: String
+}
+
+input AdminProductsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type AppliedPromoCode {
+  code: String!
+  discount: Float!
+  problem: PromoCodeProblem
+}
+
+input ApplyPromoCodeInput {
+  code: String!
+}
+
+type Article {
+  cover: ArticlePhoto
+  id: ID!
+  photos: [ArticlePhoto!]!
+  publishedAt: DateTime
+  slug: String!
+  summary: String!
+  text: String!
+  title: String!
+}
+
+input ArticleInput {
+  slug: String!
+  summary: String!
+  text: String!
+  title: String!
+}
+
+type ArticlePhoto {
+  alt: String!
+  fileId: ID!
+  sizes: [PhotoSize!]!
+  state: PhotoState!
+}
+
+type ArticlePreview {
+  cover: ArticlePhoto
+  id: ID!
+  publishedAt: DateTime
+  slug: String!
+  summary: String!
+  title: String!
+}
+
+input ArticlesInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type ArticlesPage {
+  items: [ArticlePreview!]!
+  total: Int!
+}
+
+type Cart {
+  discount: Float!
+  items: [CartItem!]!
+  promoCode: AppliedPromoCode
+  subtotal: Float!
+  total: Float!
+}
+
+type CartItem {
+  color: String!
+  maxQuantity: Int!
+  name: String!
+  oldPrice: Int
+  photo: CatalogPhoto
+  price: Int!
+  quantity: Int!
+  size: Float!
+  sizeId: ID!
+  slug: String!
+  state: CartItemState!
+  sum: Int!
+}
+
+input CartItemInput {
+  sizeId: ID!
+}
+
+input CartItemQuantityInput {
+  quantity: Int!
+  sizeId: ID!
+}
+
+enum CartItemState {
+  AVAILABLE
+  NOT_ENOUGH_STOCK
+  OUT_OF_STOCK
+  WITHDRAWN
+}
+
+type CatalogColor {
+  hex: String!
+  name: String!
+}
+
+type CatalogPage {
+  items: [CatalogProduct!]!
+  total: Int!
+}
+
+type CatalogPhoto {
+  alt: String!
+  sizes: [PhotoSize!]!
+}
+
+type CatalogProduct {
+  category: Category!
+  colors: [CatalogColor!]!
+  discountPercent: Int!
+  id: ID!
+  isHit: Boolean!
+  isInStock: Boolean!
+  isNew: Boolean!
+  name: String!
+  oldPrice: Int
+  photo: CatalogPhoto
+  price: Int!
+  slug: String!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  position: Int!
+  slug: String!
+}
+
+input CategoryInput {
+  name: String!
+  position: Int!
+  slug: String!
+}
+
+input ChangePasswordInput {
+  currentPassword: String!
+  password: String!
+}
+
+input ChangeUserRoleInput {
+  role: UserRole!
+  userId: ID!
+}
+
+input ColorInput {
+  hex: String!
+  id: ID
+  name: String!
+  sizes: [Float!]!
+}
+
+input ConfirmEmailInput {
+  token: String!
+}
+
+type ContactRequest {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  message: String!
+  name: String!
+}
+
+input ContactRequestInput {
+  email: String!
+  message: String!
+  name: String!
+}
+
+input ContactRequestsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type ContactRequestsPage {
+  items: [ContactRequest!]!
+  total: Int!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Delivery {
+  courierPrice: Int!
+  freeCourierFrom: Int!
+  shops: [PickupShop!]!
+}
+
+input FavoritesInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type IndividualOrder {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  message: String
+  name: String!
+  phone: String!
+  status: IndividualOrderStatus!
+}
+
+input IndividualOrderInput {
+  email: String!
+  message: String
+  name: String!
+  phone: String!
+}
+
+enum IndividualOrderStatus {
+  ARCHIVED
+  COMPLETED
+  CONTACTED
+  IN_PROGRESS
+  NEW
+  SPAM
+}
+
+input IndividualOrderStatusInput {
+  status: IndividualOrderStatus!
+}
+
+input IndividualOrdersInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  status: IndividualOrderStatus
+}
+
+type IndividualOrdersPage {
+  items: [IndividualOrder!]!
+  total: Int!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  addFavorites(input: AddFavoritesInput!): Boolean!
+  addToCart(input: CartItemQuantityInput!): Cart!
+  applyPromoCode(input: ApplyPromoCodeInput!): Cart!
+  changeCartItem(input: CartItemQuantityInput!): Cart!
+  changeIndividualOrderStatus(id: ID!, input: IndividualOrderStatusInput!): IndividualOrder!
+  changePassword(input: ChangePasswordInput!): Boolean!
+  changeStock(input: StockInput!): [ProductSize!]!
+  changeUserRole(input: ChangeUserRoleInput!): User!
+  clearCart: Cart!
+  confirmEmail(input: ConfirmEmailInput!): Boolean!
+  createArticle(input: ArticleInput!): Article!
+  createCategory(input: CategoryInput!): Category!
+  createContactRequest(input: ContactRequestInput!): Boolean!
+  createIndividualOrder(input: IndividualOrderInput!): Boolean!
+  createProduct(input: ProductInput!): Product!
+  createPromoCode(input: PromoCodeInput!): PromoCode!
+  createUpload(input: UploadInput!): Upload!
+  deleteArticle(id: ID!): Boolean!
+  deleteCategory(id: ID!): Boolean!
+  deleteContactRequest(id: ID!): Boolean!
+  deleteIndividualOrder(id: ID!): Boolean!
+  deleteNewsletterSubscription(id: ID!): Boolean!
+  finishUpload(id: ID!): UploadedFile!
+  login(input: LoginInput!): User!
+  logout: Boolean!
+  publishArticle(id: ID!, input: PublishArticleInput!): Article!
+  register(input: NewUserInput!): User!
+  removeCartItem(input: CartItemInput!): Cart!
+  removeFavorite(id: ID!): Boolean!
+  removePromoCode: Cart!
+  requestEmailConfirmation: Boolean!
+  requestPasswordReset(input: RequestPasswordResetInput!): Boolean!
+  resetPassword(input: ResetPasswordInput!): Boolean!
+  subscribeToNewsletter(input: NewsletterSubscriptionInput!): Boolean!
+  updateAddress(input: AddressInput!): Address!
+  updateArticle(id: ID!, input: UpdateArticleInput!): Article!
+  updateCategory(id: ID!, input: UpdateCategoryInput!): Category!
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  updateProfile(input: ProfileInput!): User!
+  updatePromoCode(id: ID!, input: PromoCodeInput!): PromoCode!
+  withdrawArticle(id: ID!): Article!
+}
+
+input NewUserInput {
+  email: String!
+  name: String
+  password: String!
+  phone: String
+}
+
+type NewsletterSubscription {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+}
+
+input NewsletterSubscriptionInput {
+  email: String!
+}
+
+input NewsletterSubscriptionsInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type NewsletterSubscriptionsPage {
+  items: [NewsletterSubscription!]!
+  total: Int!
+}
+
+input PhotoInput {
+  alt: String!
+  fileId: ID!
+}
+
+type PhotoSize {
+  height: Int!
+  url: String!
+  width: Int!
+}
+
+enum PhotoState {
+  FAILED
+  PENDING
+  READY
+}
+
+type PickupShop {
+  address: String!
+  id: ID!
+  name: String!
+  openingHours: String!
+}
+
+type Product {
+  category: Category!
+  colors: [ProductColor!]!
+  description: String!
+  discountPercent: Int!
+  id: ID!
+  isHit: Boolean!
+  isNew: Boolean!
+  isWithdrawn: Boolean!
+  material: String
+  name: String!
+  oldPrice: Int
+  photos: [ProductPhoto!]!
+  price: Int!
+  slug: String!
+}
+
+type ProductColor {
+  hex: String!
+  id: ID!
+  name: String!
+  sizes: [ProductSize!]!
+}
+
+type ProductFilters {
+  categories: [Category!]!
+  colors: [String!]!
+  materials: [String!]!
+  maxPrice: Int
+  minPrice: Int
+  sizes: [Float!]!
+}
+
+input ProductInput {
+  categoryId: ID!
+  colors: [ColorInput!]!
+  description: String!
+  isHit: Boolean!
+  isNew: Boolean!
+  material: String
+  name: String!
+  oldPrice: Int
+  price: Int!
+  slug: String!
+}
+
+type ProductPhoto {
+  alt: String!
+  fileId: ID!
+  sizes: [PhotoSize!]!
+  state: PhotoState!
+}
+
+type ProductSize {
+  id: ID!
+  size: Float!
+  stock: Int!
+}
+
+enum ProductSort {
+  NEWEST
+  OLDEST
+  PRICE_ASC
+  PRICE_DESC
+}
+
+input ProductsInput {
+  categoryIds: [ID!]
+  colors: [String!]
+  hasDiscount: Boolean
+  isHit: Boolean
+  isNew: Boolean
+  materials: [String!]
+  maxPrice: Int
+  minPrice: Int
+  page: Int! = 1
+  pageSize: Int! = 20
+  search: String
+  sizes: [Float!]
+  sort: ProductSort
+}
+
+type ProductsPage {
+  items: [Product!]!
+  total: Int!
+}
+
+input ProfileInput {
+  name: String
+  phone: String
+}
+
+type PromoCode {
+  amount: Int
+  code: String!
+  expiresAt: DateTime
+  id: ID!
+  isActive: Boolean!
+  maxUses: Int
+  minimumSum: Int
+  percent: Int
+  uses: Int!
+}
+
+input PromoCodeInput {
+  amount: Int = null
+  code: String!
+  expiresAt: DateTime = null
+  isActive: Boolean!
+  maxUses: Int = null
+  minimumSum: Int = null
+  percent: Int = null
+}
+
+enum PromoCodeProblem {
+  BELOW_MINIMUM
+  EXPIRED
+  NO_FULL_PRICE_ITEMS
+  SWITCHED_OFF
+  USED_UP
+}
+
+input PromoCodesInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+}
+
+type PromoCodesPage {
+  items: [PromoCode!]!
+  total: Int!
+}
+
+input PublishArticleInput {
+  publishedAt: DateTime
+}
+
+type Query {
+  adminArticle(id: ID!): Article!
+  adminArticles(input: ArticlesInput!): ArticlesPage!
+  adminProducts(input: AdminProductsInput!): ProductsPage!
+  article(slug: String!): Article!
+  articles(input: ArticlesInput!): ArticlesPage!
+  cart: Cart!
+  categories: [Category!]!
+  category(slug: String!): Category!
+  contactRequests(input: ContactRequestsInput!): ContactRequestsPage!
+  delivery: Delivery!
+  favoriteProductIds: [ID!]!
+  favorites(input: FavoritesInput!): CatalogPage!
+  individualOrders(input: IndividualOrdersInput!): IndividualOrdersPage!
+  me: User!
+  myAddress: Address
+  newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
+  product(slug: String!): Product!
+  productFilters: ProductFilters!
+  products(input: ProductsInput!): CatalogPage!
+  promoCodes(input: PromoCodesInput!): PromoCodesPage!
+  system: SystemInfo!
+  users(input: UsersInput!): UsersPage!
+}
+
+input RequestPasswordResetInput {
+  email: String!
+}
+
+input ResetPasswordInput {
+  password: String!
+  token: String!
+}
+
+input StockChangeInput {
+  change: Int!
+  sizeId: ID!
+}
+
+input StockInput {
+  changes: [StockChangeInput!]!
+}
+
+type SystemInfo {
+  isDatabaseAvailable: Boolean!
+  version: String!
+}
+
+input UpdateArticleInput {
+  cover: PhotoInput
+  photos: [PhotoInput!]
+  slug: String
+  summary: String
+  text: String
+  title: String
+}
+
+input UpdateCategoryInput {
+  name: String
+  position: Int
+  slug: String
+}
+
+input UpdateProductInput {
+  categoryId: ID
+  colors: [ColorInput!]
+  description: String
+  isHit: Boolean
+  isNew: Boolean
+  isWithdrawn: Boolean
+  material: String
+  name: String
+  oldPrice: Int
+  photos: [PhotoInput!]
+  price: Int
+  slug: String
+}
+
+type Upload {
+  id: ID!
+  url: String!
+}
+
+input UploadInput {
+  contentType: String!
+  size: Int!
+}
+
+type UploadedFile {
+  id: ID!
+  url: String!
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  emailConfirmedAt: DateTime
+  id: ID!
+  name: String
+  phone: String
+  role: UserRole!
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  USER
+}
+
+input UsersInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  search: String
+}
+
+type UsersPage {
+  items: [User!]!
+  total: Int!
+}

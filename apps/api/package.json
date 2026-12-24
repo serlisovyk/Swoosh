@@ -15,6 +15,7 @@
     "db:migrate": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.js migrate",
     "admin:create": "node --env-file-if-exists=.env dist/scripts/create-admin.js",
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --testPathIgnorePatterns integration",
+    "schema:write": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --testRegex=schema.write.ts",
     "test:integration": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js integration --runInBand"
   },
   "dependencies": {

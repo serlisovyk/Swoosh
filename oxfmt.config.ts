@@ -67,7 +67,12 @@ export default defineConfig({
       'unknown',
     ],
   },
-  ignorePatterns: ['pnpm-lock.yaml', '.claude/worktrees/**', '**/drizzle/**'],
+  ignorePatterns: [
+    'pnpm-lock.yaml',
+    '.claude/worktrees/**',
+    '**/drizzle/**',
+    'schema.graphql',
+  ],
   overrides: [
     {
       files: ['**/*.md'],
