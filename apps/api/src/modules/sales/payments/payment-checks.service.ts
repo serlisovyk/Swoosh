@@ -3,7 +3,6 @@ import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { OrderPaymentService } from '@/modules/sales/orders'
 import { PaymentsService } from './payments.service'
-import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import { isPayable } from './payments.utils'
 import {
@@ -15,6 +14,7 @@ import {
   UNCANCELLED_ORDER_MESSAGE,
   UNCHECKED_PAYMENT_MESSAGE,
 } from './payments.constants'
+import { StripeService } from './stripe'
 
 @Injectable()
 export class PaymentChecksService {

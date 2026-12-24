@@ -11,8 +11,8 @@ import {
   NOT_SET_UP_MESSAGE,
   REFUND_LIST_LIMIT,
   STRIPE_OPTIONS,
-} from './payments.constants'
-import type { CheckoutSession, RefundAttempt } from './payments.types'
+} from '../payments.constants'
+import type { CheckoutSession, RefundAttempt } from '../payments.types'
 import { StripeRequestError } from './stripe.errors'
 
 @Injectable()

@@ -8,9 +8,9 @@ import {
 } from '@nestjs/graphql'
 import { Public } from '@/common/access'
 import type { Page } from '@/common/pagination'
+import { toDiscountPercent } from '../products.utils'
 import { CatalogService } from './catalog.service'
 import { ProductsByIdsInput, ProductsInput } from './catalog.input'
-import { toDiscountPercent } from './products.utils'
 import { CatalogPage, CatalogProduct, ProductFilters } from './catalog.types'
 
 @Resolver(() => CatalogProduct)

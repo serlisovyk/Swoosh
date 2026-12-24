@@ -3,10 +3,10 @@ import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import type { Transaction } from '@/common/database'
 import { ValidationException } from '@/common/validation'
 import { PhotosService } from '@/modules/platform/photos'
+import type { ArticlePhotosInput } from '../blog.input'
+import { ARTICLE_PHOTO_SIZES_JOB } from '../blog.constants'
+import type { ArticlePhotoRow, PhotoOfArticle } from '../blog.types'
 import { ArticlePhotosRepository } from './article-photos.repository'
-import type { ArticlePhotosInput } from './blog.input'
-import { ARTICLE_PHOTO_SIZES_JOB } from './blog.constants'
-import type { ArticlePhotoRow, PhotoOfArticle } from './blog.types'
 
 @Injectable()
 export class ArticlePhotosService {

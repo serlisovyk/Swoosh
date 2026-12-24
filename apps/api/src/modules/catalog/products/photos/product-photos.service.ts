@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import type { Transaction } from '@/common/database'
 import { PhotosService, type PhotoInput } from '@/modules/platform/photos'
+import { PHOTO_SIZES_JOB } from '../products.constants'
+import type { PhotoOfProduct, PhotoRow } from '../products.types'
 import { ProductPhotosRepository } from './product-photos.repository'
-import { PHOTO_SIZES_JOB } from './products.constants'
-import type { PhotoOfProduct, PhotoRow } from './products.types'
 
 @Injectable()
 export class ProductPhotosService {

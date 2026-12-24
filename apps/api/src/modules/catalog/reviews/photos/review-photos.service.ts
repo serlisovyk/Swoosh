@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import type { Transaction } from '@/common/database'
 import { PhotosService } from '@/modules/platform/photos'
+import { PHOTO_SIZES_JOB } from '../reviews.constants'
+import type { PhotoOfReview, PublicPhotoOfReview } from '../reviews.types'
 import { ReviewPhotosRepository } from './review-photos.repository'
-import { PHOTO_SIZES_JOB } from './reviews.constants'
-import type { PhotoOfReview, PublicPhotoOfReview } from './reviews.types'
 
 @Injectable()
 export class ReviewPhotosService {

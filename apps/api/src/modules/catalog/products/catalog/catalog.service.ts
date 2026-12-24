@@ -5,13 +5,13 @@ import {
   type PaginationInput,
 } from '@/common/pagination'
 import { CategoriesService } from '@/modules/catalog/categories'
-import { ProductPhotosService } from './product-photos.service'
+import { ProductRatingsRepository } from '../product-ratings.repository'
+import type { ProductRow } from '../products.types'
+import { ProductPhotosService } from '../photos'
 import { CatalogRepository } from './catalog.repository'
-import { ProductRatingsRepository } from './product-ratings.repository'
 import type { ProductsInput } from './catalog.input'
 import { toCatalogProducts } from './catalog.utils'
 import type { CatalogProduct, ProductFilters } from './catalog.types'
-import type { ProductRow } from './products.types'
 
 @Injectable()
 export class CatalogService {

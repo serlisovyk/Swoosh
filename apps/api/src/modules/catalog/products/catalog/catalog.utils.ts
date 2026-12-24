@@ -1,10 +1,10 @@
 import { sql, type SQL } from 'drizzle-orm'
-import { products } from './products.tables'
-import { findReadyPhotos, toProductRating } from './products.utils'
+import { products } from '../products.tables'
+import { findReadyPhotos, toProductRating } from '../products.utils'
+import { CATEGORY_MISSING_MESSAGE } from '../products.constants'
+import type { ProductRow } from '../products.types'
 import { CARD_PHOTOS_MAX } from './catalog.constants'
-import { CATEGORY_MISSING_MESSAGE } from './products.constants'
 import type { CatalogProduct, CatalogProductParts } from './catalog.types'
-import type { ProductRow } from './products.types'
 
 export function toCatalogProducts(
   rows: ProductRow[],

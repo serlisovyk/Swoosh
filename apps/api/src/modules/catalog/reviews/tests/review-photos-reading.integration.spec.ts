@@ -37,7 +37,7 @@ import {
 } from '@/tests/utils/reviews.utils'
 import { PNG_FILE } from '@/tests/utils/sample-files.constants'
 import { acceptEveryCall } from '@/tests/utils/throttler.utils'
-import { ReviewPhotosRepository } from '../review-photos.repository'
+import { ReviewPhotosRepository } from '../photos/review-photos.repository'
 import { ReviewsRepository } from '../reviews.repository'
 
 const JOB = 'sync-review-photo-sizes'

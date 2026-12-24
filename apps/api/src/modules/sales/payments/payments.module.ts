@@ -6,8 +6,8 @@ import { PaymentChecksService } from './payment-checks.service'
 import { PaymentEventsService } from './payment-events.service'
 import { PaymentsService } from './payments.service'
 import { RefundsService } from './refunds.service'
-import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
+import { StripeService } from './stripe'
 
 @Module({
   imports: [OrdersModule],

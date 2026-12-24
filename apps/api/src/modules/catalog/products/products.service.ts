@@ -5,7 +5,6 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/catalog/categories'
-import { ProductPhotosService } from './product-photos.service'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 import type {
@@ -37,6 +36,7 @@ import type {
   SizeWithProduct,
   TakenStock,
 } from './products.types'
+import { ProductPhotosService } from './photos'
 
 @Injectable()
 export class ProductsService {

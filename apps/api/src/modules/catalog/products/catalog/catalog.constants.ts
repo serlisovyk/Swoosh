@@ -1,5 +1,5 @@
 import { asc, desc } from 'drizzle-orm'
-import { products } from './products.tables'
+import { products } from '../products.tables'
 
 export const FILTER_VALUES_MAX = 50
 

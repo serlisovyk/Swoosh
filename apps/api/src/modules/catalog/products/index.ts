@@ -1,7 +1,11 @@
 export { ProductsModule } from './products.module'
 export { ProductsService } from './products.service'
-export { CatalogService } from './catalog.service'
+export {
+  CatalogService,
+  CatalogPage,
+  CatalogPhoto,
+  CatalogProduct,
+} from './catalog'
 export { SIZE_NOT_FOUND_MESSAGE } from './products.constants'
 export { ProductSize } from './products.types'
-export { CatalogPage, CatalogPhoto, CatalogProduct } from './catalog.types'
 export type { LockedSizes, SizeWithProduct } from './products.types'

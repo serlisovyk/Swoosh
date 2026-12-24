@@ -19,8 +19,9 @@ import {
 } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import { ProductRatingsRepository } from './product-ratings.repository'
-import { productColors, products, productSizes } from './products.tables'
+import { ProductRatingsRepository } from '../product-ratings.repository'
+import { productColors, products, productSizes } from '../products.tables'
+import type { ProductRow } from '../products.types'
 import type { ProductsInput } from './catalog.input'
 import { toNameSimilarity } from './catalog.utils'
 import {
@@ -30,7 +31,6 @@ import {
   SEARCH_SIMILARITY,
 } from './catalog.constants'
 import type { ColorOfCatalogProduct, PriceRange } from './catalog.types'
-import type { ProductRow } from './products.types'
 
 @Injectable()
 export class CatalogRepository {

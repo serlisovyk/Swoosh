@@ -8,7 +8,6 @@ import {
 } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import { Category } from '@/modules/catalog/categories'
-import { PRODUCT_SORT } from './catalog.constants'
 import {
   Product,
   ProductColor,
@@ -16,7 +15,8 @@ import {
   ProductRating,
   type PhotoOfProduct,
   type RatingCountOfProduct,
-} from './products.types'
+} from '../products.types'
+import { PRODUCT_SORT } from './catalog.constants'
 
 export type ProductSort = (typeof PRODUCT_SORT)[keyof typeof PRODUCT_SORT]
 

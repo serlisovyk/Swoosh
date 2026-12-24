@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common'
 import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { PHOTO_STATE, type StoredPhotoSize } from '@/modules/platform/photos'
-import { articlePhotos } from './blog.tables'
-import type { ArticlePhotoRow, NewArticlePhotoRow } from './blog.types'
+import { articlePhotos } from '../blog.tables'
+import type { ArticlePhotoRow, NewArticlePhotoRow } from '../blog.types'
 
 @Injectable()
 export class ArticlePhotosRepository {

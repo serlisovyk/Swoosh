@@ -13,7 +13,6 @@ import {
   PAYMENT_STATUS,
   type OrderRow,
 } from '@/modules/sales/orders'
-import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import { RefundJobData } from './payments.input'
 import { isRefundable, toPromisedSum, toRefundStatus } from './payments.utils'
@@ -25,6 +24,7 @@ import {
   STRIPE_REFUND_STATUS,
 } from './payments.constants'
 import type { PaymentRow, RefundAttempt } from './payments.types'
+import { StripeService } from './stripe'
 
 @Injectable()
 export class RefundsService {

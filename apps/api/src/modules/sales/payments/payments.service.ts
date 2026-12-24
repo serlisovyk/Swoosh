@@ -5,7 +5,6 @@ import { DatabaseService } from '@/common/database'
 import type { User } from '@/modules/identity/users'
 import { OrderPaymentService } from '@/modules/sales/orders'
 import { PaymentEventsService } from './payment-events.service'
-import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import type { PayOrderInput } from './payments.input'
 import {
@@ -26,7 +25,7 @@ import {
   STRIPE_SESSION_STATUS,
 } from './payments.constants'
 import type { PaymentLink, PaymentRow, ReservedPayment } from './payments.types'
-import { StripeRequestError } from './stripe.errors'
+import { StripeService, StripeRequestError } from './stripe'
 
 @Injectable()
 export class PaymentsService {

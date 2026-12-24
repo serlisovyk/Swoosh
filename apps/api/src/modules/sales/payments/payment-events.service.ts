@@ -8,7 +8,6 @@ import {
   type OrderRow,
 } from '@/modules/sales/orders'
 import { RefundsService } from './refunds.service'
-import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
 import { toPaymentIntentId } from './payments.utils'
 import {
@@ -20,6 +19,7 @@ import {
   STRIPE_PAYMENT_STATUS,
 } from './payments.constants'
 import type { CheckoutSession, PaymentRow } from './payments.types'
+import { StripeService } from './stripe'
 
 @Injectable()
 export class PaymentEventsService {

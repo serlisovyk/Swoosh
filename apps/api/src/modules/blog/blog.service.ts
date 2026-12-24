@@ -2,7 +2,6 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors } from '@/common/validation'
-import { ArticlePhotosService } from './article-photos.service'
 import { BlogRepository } from './blog.repository'
 import type {
   ArticleInput,
@@ -21,6 +20,7 @@ import type {
   ArticleRow,
   ArticleTopicCount,
 } from './blog.types'
+import { ArticlePhotosService } from './photos'
 
 @Injectable()
 export class BlogService {

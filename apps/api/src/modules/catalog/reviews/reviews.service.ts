@@ -12,7 +12,6 @@ import { CatalogService, ProductsService } from '@/modules/catalog/products'
 import { UsersService, type User } from '@/modules/identity/users'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
 import { OrdersService } from '@/modules/sales/orders'
-import { ReviewPhotosService } from './review-photos.service'
 import { ReviewsRepository } from './reviews.repository'
 import type {
   AdminReviewsInput,
@@ -37,6 +36,7 @@ import type {
   ReviewRow,
   ReviewStatus,
 } from './reviews.types'
+import { ReviewPhotosService } from './photos'
 
 @Injectable()
 export class ReviewsService {
