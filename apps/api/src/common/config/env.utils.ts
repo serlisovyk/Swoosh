@@ -1,3 +1,4 @@
+import type { ValidationArguments } from 'class-validator'
 import type { EnvSchema } from './config.schema'
 import {
   BASE_URL_TRAILING_SLASHES_PATTERN,
@@ -12,6 +13,13 @@ export function isResendNeeded({
   RESEND_API_KEY: apiKey,
 }: Pick<EnvSchema, 'NODE_ENV' | 'RESEND_API_KEY'>): boolean {
   return nodeEnv === NODE_ENV.PRODUCTION || apiKey !== undefined
+}
+
+export function isAnotherBucket(
+  value: unknown,
+  { object }: ValidationArguments,
+): boolean {
+  return !('S3_BUCKET' in object) || object.S3_BUCKET !== value
 }
 
 export function toWholeNumber(value: unknown): number {

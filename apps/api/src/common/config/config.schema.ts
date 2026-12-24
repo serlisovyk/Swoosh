@@ -8,9 +8,11 @@ import {
   IsString,
   Max,
   Min,
+  ValidateBy,
   ValidateIf,
 } from 'class-validator'
 import {
+  isAnotherBucket,
   isResendNeeded,
   toBaseUrl,
   toDatabaseUrl,
@@ -30,6 +32,7 @@ import {
   PORT_MESSAGE,
   EMPTY_MESSAGE,
   TRUST_PROXY_MESSAGE,
+  SAME_BUCKET_MESSAGE,
   URL_MESSAGE,
 } from './config.constants'
 import type { LogThreshold, NodeEnv } from './config.types'
@@ -87,6 +90,13 @@ export class EnvSchema {
 
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   S3_BUCKET!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  @ValidateBy(
+    { name: 'isAnotherBucket', validator: { validate: isAnotherBucket } },
+    { message: SAME_BUCKET_MESSAGE },
+  )
+  S3_PRIVATE_BUCKET!: string
 
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   S3_ACCESS_KEY_ID!: string

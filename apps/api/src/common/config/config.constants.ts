@@ -32,6 +32,8 @@ export const BASE_URL_TRAILING_SLASHES_PATTERN = /\/+$/
 
 export const EMPTY_MESSAGE = 'must not be empty'
 
+export const SAME_BUCKET_MESSAGE = 'must be another bucket than S3_BUCKET'
+
 export const URL_MESSAGE = 'must be an http or https address'
 
 export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'

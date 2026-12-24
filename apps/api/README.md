@@ -63,6 +63,7 @@ MANAGER_EMAIL=manager@example.com
 S3_ENDPOINT=http://127.0.0.1:8334
 S3_REGION=us-east-1
 S3_BUCKET=swoosh
+S3_PRIVATE_BUCKET=swoosh-private
 S3_ACCESS_KEY_ID=swoosh
 S3_SECRET_ACCESS_KEY=swoosh-secret
 S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
@@ -113,10 +114,11 @@ read it and commit it. For SQL written by hand add `--custom`.
 
 The browser sends a file straight to an S3 storage; the API only signs the link and checks what
 arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
-8334, started by `pnpm db:up`. `docker-compose.yml` gives it the bucket `swoosh`, another one for
-the tests, and CORS for `http://localhost:3100` and `http://localhost:5200`: other addresses of the
-front ends go to `-s3.allowedOrigins` there. The keys above and public reading of `files/` are in
-`docker/storage.json`.
+8334, started by `pnpm db:up`. `docker-compose.yml` gives it the buckets `swoosh` and
+`swoosh-private`, two more for the tests, and CORS for `http://localhost:3100` and
+`http://localhost:5200`: other addresses of the front ends go to `-s3.allowedOrigins` there. The
+keys above and public reading of `files/` in `swoosh` are in `docker/storage.json`. Nothing of
+`swoosh-private` is public: the API gives signed links to it.
 
 In production, with AWS S3 or Cloudflare R2, set by hand on the bucket:
 
@@ -126,6 +128,10 @@ In production, with AWS S3 or Cloudflare R2, set by hand on the bucket:
   "Block public access" off for policies. R2: a custom domain of the bucket, which opens all of it.
   `S3_PUBLIC_URL` is the address the files then have.
 - A lifecycle rule that removes objects under `uploads/` after a day.
+
+The bucket of `S3_PRIVATE_BUCKET` gets the same CORS and lifecycle rules and no public reading of
+any kind: no bucket policy, no custom domain, no `r2.dev` address. The access key needs the same
+rights on it.
 
 On AWS the access key also needs `s3:ListBucket` on the bucket: without it a missing object answers
 403 instead of 404.

@@ -12,6 +12,7 @@ const VALID_ENV = {
   MANAGER_EMAIL: 'manager@example.com',
   S3_REGION: 'auto',
   S3_BUCKET: 'swoosh',
+  S3_PRIVATE_BUCKET: 'swoosh-private',
   S3_ACCESS_KEY_ID: 'a-key',
   S3_SECRET_ACCESS_KEY: 'a-secret-key',
   S3_PUBLIC_URL: 'https://files.example.com',
@@ -35,6 +36,7 @@ describe('validateEnv', () => {
       storage: {
         region: 'auto',
         bucket: 'swoosh',
+        privateBucket: 'swoosh-private',
         accessKeyId: 'a-key',
         secretAccessKey: 'a-secret-key',
         publicUrl: 'https://files.example.com',
@@ -239,6 +241,12 @@ describe('validateEnv', () => {
       )
     },
   )
+
+  test('refuses one bucket for the private files and the public ones', () => {
+    const env = { ...VALID_ENV, S3_PRIVATE_BUCKET: VALID_ENV.S3_BUCKET }
+
+    expect(() => validateEnv(env)).toThrow('S3_PRIVATE_BUCKET: ')
+  })
 
   test('keeps only the origin of an address', () => {
     const env = validateEnv({ ...VALID_ENV, WEB_URL: 'https://Swoosh.shop/' })

@@ -10,6 +10,7 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { getEnv, type AppEnv } from '@/common/config'
 import {
+  DOWNLOAD_LINK_LIFETIME_SECONDS,
   MISSING_OBJECT_ERROR,
   SIGNED_UPLOAD_HEADERS,
   STORAGE_CONNECT_TIMEOUT_MS,
@@ -25,6 +26,8 @@ export class StorageService implements OnApplicationShutdown {
 
   private readonly bucket: string
 
+  private readonly privateBucket: string
+
   private readonly publicUrl: string
 
   constructor(configService: ConfigService<AppEnv, true>) {
@@ -32,6 +35,7 @@ export class StorageService implements OnApplicationShutdown {
       endpoint,
       region,
       bucket,
+      privateBucket,
       accessKeyId,
       secretAccessKey,
       publicUrl,
@@ -52,6 +56,7 @@ export class StorageService implements OnApplicationShutdown {
     })
 
     this.bucket = bucket
+    this.privateBucket = privateBucket
     this.publicUrl = publicUrl
   }
 
@@ -59,9 +64,10 @@ export class StorageService implements OnApplicationShutdown {
     key: string,
     contentType: string,
     size: number,
+    isPrivate = false,
   ): Promise<string> {
     const command = new PutObjectCommand({
-      Bucket: this.bucket,
+      Bucket: this.toBucket(isPrivate),
       Key: key,
       ContentType: contentType,
       ContentLength: size,
@@ -73,12 +79,26 @@ export class StorageService implements OnApplicationShutdown {
     })
   }
 
+  createDownloadUrl(key: string): Promise<string> {
+    const command = new GetObjectCommand({
+      Bucket: this.privateBucket,
+      Key: key,
+    })
+
+    return getSignedUrl(this.client, command, {
+      expiresIn: DOWNLOAD_LINK_LIFETIME_SECONDS,
+    })
+  }
+
   toPublicUrl(key: string): string {
     return `${this.publicUrl}/${key}`
   }
 
-  async read(key: string): Promise<Uint8Array> {
-    const command = new GetObjectCommand({ Bucket: this.bucket, Key: key })
+  async read(key: string, isPrivate = false): Promise<Uint8Array> {
+    const command = new GetObjectCommand({
+      Bucket: this.toBucket(isPrivate),
+      Key: key,
+    })
 
     const { Body } = await this.client.send(command)
 
@@ -91,9 +111,10 @@ export class StorageService implements OnApplicationShutdown {
     key: string,
     bytes: Uint8Array,
     contentType: string,
+    isPrivate = false,
   ): Promise<void> {
     const command = new PutObjectCommand({
-      Bucket: this.bucket,
+      Bucket: this.toBucket(isPrivate),
       Key: key,
       Body: bytes,
       ContentType: contentType,
@@ -105,9 +126,10 @@ export class StorageService implements OnApplicationShutdown {
   async readStart(
     key: string,
     length: number,
+    isPrivate = false,
   ): Promise<ObjectStart | undefined> {
     const command = new GetObjectCommand({
-      Bucket: this.bucket,
+      Bucket: this.toBucket(isPrivate),
       Key: key,
       Range: `bytes=0-${length - 1}`,
     })
@@ -139,11 +161,14 @@ export class StorageService implements OnApplicationShutdown {
     targetKey: string,
     contentType: string,
     etag: string,
+    isPrivate = false,
   ): Promise<boolean> {
+    const bucket = this.toBucket(isPrivate)
+
     const command = new CopyObjectCommand({
-      Bucket: this.bucket,
+      Bucket: bucket,
       Key: targetKey,
-      CopySource: `${this.bucket}/${sourceKey}`,
+      CopySource: `${bucket}/${sourceKey}`,
       CopySourceIfMatch: etag,
       ContentType: contentType,
       MetadataDirective: 'REPLACE',
@@ -163,13 +188,22 @@ export class StorageService implements OnApplicationShutdown {
     return true
   }
 
-  async remove(key: string): Promise<void> {
-    const command = new DeleteObjectCommand({ Bucket: this.bucket, Key: key })
+  async remove(key: string, isPrivate = false): Promise<void> {
+    const command = new DeleteObjectCommand({
+      Bucket: this.toBucket(isPrivate),
+      Key: key,
+    })
 
     await this.client.send(command)
   }
 
   onApplicationShutdown(): void {
     this.client.destroy()
+  }
+
+  private toBucket(isPrivate: boolean): string {
+    if (isPrivate) return this.privateBucket
+
+    return this.bucket
   }
 }

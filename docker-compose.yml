@@ -38,7 +38,7 @@ services:
     command:
       - mini
       - -dir=/data
-      - -bucket=swoosh,swoosh-test
+      - -bucket=swoosh,swoosh-test,swoosh-private,swoosh-private-test
       - -s3.config=/etc/seaweedfs/s3.json
       - -s3.allowedOrigins=http://localhost:3100,http://localhost:5200
     ports:
@@ -55,7 +55,7 @@ services:
         - aws:amz:us-east-1:s3
         - -u
         - swoosh:swoosh-secret
-        - http://127.0.0.1:8333/swoosh-test
+        - http://127.0.0.1:8333/swoosh-private-test
       interval: 5s
       timeout: 5s
       retries: 20

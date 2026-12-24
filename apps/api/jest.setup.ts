@@ -17,6 +17,7 @@ Object.assign(process.env, {
   S3_ENDPOINT: 'http://127.0.0.1:8334',
   S3_REGION: 'us-east-1',
   S3_BUCKET: 'swoosh-test',
+  S3_PRIVATE_BUCKET: 'swoosh-private-test',
   S3_ACCESS_KEY_ID: 'swoosh',
   S3_SECRET_ACCESS_KEY: 'swoosh-secret',
   S3_PUBLIC_URL: 'http://127.0.0.1:8334/swoosh-test',

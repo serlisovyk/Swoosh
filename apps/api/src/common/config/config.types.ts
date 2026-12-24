@@ -36,6 +36,7 @@ export interface StorageConfig {
   endpoint?: string
   region: string
   bucket: string
+  privateBucket: string
   accessKeyId: string
   secretAccessKey: string
   publicUrl: string
