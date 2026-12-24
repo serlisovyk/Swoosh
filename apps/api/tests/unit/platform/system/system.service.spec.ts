@@ -1,5 +1,5 @@
 import { createServer, type Socket } from 'node:net'
-import { Logger } from '@nestjs/common'
+import { Logger, ServiceUnavailableException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
@@ -31,6 +31,14 @@ describe('SystemService', () => {
       isDatabaseAvailable: false,
     })
     expect(warn.mock.calls).toEqual([['The database does not answer']])
+  })
+
+  test('refuses the health check of a stopped database', async () => {
+    jest.spyOn(Logger.prototype, 'warn').mockReturnValue()
+
+    const check = createService(CLOSED_PORT).checkHealth()
+
+    await expect(check).rejects.toThrow(ServiceUnavailableException)
   })
 
   test('does not wait for a database that never answers', async () => {

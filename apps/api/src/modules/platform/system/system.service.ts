@@ -1,5 +1,5 @@
 import { setTimeout as delay } from 'node:timers/promises'
-import { Injectable, Logger } from '@nestjs/common'
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
 import { API_VERSION } from '@/shared/constants'
 import { SystemRepository } from './system.repository'
 import {
@@ -13,6 +13,12 @@ export class SystemService {
   private readonly logger = new Logger(SystemService.name)
 
   constructor(private readonly systemRepository: SystemRepository) {}
+
+  async checkHealth(): Promise<void> {
+    const { isDatabaseAvailable } = await this.getSystemInfo()
+
+    if (!isDatabaseAvailable) throw new ServiceUnavailableException()
+  }
 
   async getSystemInfo(): Promise<SystemInfo> {
     const isDatabaseAvailable = await Promise.race([
