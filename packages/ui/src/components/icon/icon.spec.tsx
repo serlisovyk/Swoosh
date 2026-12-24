@@ -31,6 +31,18 @@ describe('Icon', () => {
     expect(checkedBag?.childElementCount).toBe(3)
   })
 
+  test.each(['heart', 'star'] as const)('fills the %s when asked', (name) => {
+    const { container, rerender } = render(<Icon name={name} />)
+
+    const icon = container.querySelector('svg')
+
+    expect(icon?.getAttribute('fill')).toBe('none')
+
+    rerender(<Icon name={name} isFilled />)
+
+    expect(icon?.getAttribute('fill')).toBe('currentColor')
+  })
+
   test('has no accessibility violations', async () => {
     const { container } = render(<Icon name="arrow-right" />)
 

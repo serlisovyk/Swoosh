@@ -27,3 +27,11 @@ export const Handbag = meta.story({ args: { name: 'handbag' } })
 export const HandbagCheck = meta.story({
   args: { name: 'handbag-check' },
 })
+
+export const FilledHeart = meta.story({
+  args: { name: 'heart', isFilled: true },
+})
+
+export const FilledStar = meta.story({
+  args: { name: 'star', isFilled: true },
+})
