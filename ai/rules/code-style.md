@@ -22,8 +22,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
   record. The one exception is the version after a pinned action in a GitHub workflow, which update
   tools read.
-- Blank lines separate the steps of a function: read, compute, write. A value that is taken apart
-  and a value computed from it are two steps:
+- Blank lines separate the steps of a function: read, compute, write; in a test: render, act,
+  expect. A value that is taken apart and a value computed from it are two steps:
 
   ```ts
   const { name, cause } = value

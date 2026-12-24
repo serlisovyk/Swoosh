@@ -8,6 +8,7 @@ describe('Button', () => {
     const handleClick = jest.fn()
 
     render(<Button onClick={handleClick}>Learn more</Button>)
+
     fireEvent.click(screen.getByRole('button', { name: 'Learn more' }))
 
     expect(handleClick).toHaveBeenCalledTimes(1)
@@ -21,6 +22,7 @@ describe('Button', () => {
         Learn more
       </Button>,
     )
+
     fireEvent.click(screen.getByRole('button', { name: 'Learn more' }))
 
     expect(handleClick).not.toHaveBeenCalled()
