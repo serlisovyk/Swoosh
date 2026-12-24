@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common'
+import { ConflictException, Injectable, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { getEnv, type AppEnv } from '@/common/config'
 import { DatabaseService } from '@/common/database'
@@ -17,6 +17,8 @@ import {
 import {
   KEY_IN_USE_CODE,
   MIN_SESSION_LIFETIME_MS,
+  MISSING_RESOURCE_CODE,
+  MISSING_SESSION_MESSAGE,
   NO_SESSION_URL_MESSAGE,
   NOT_PAYABLE_MESSAGE,
   SESSION_LIFETIME_MS,
@@ -28,6 +30,8 @@ import { StripeRequestError } from './stripe.errors'
 
 @Injectable()
 export class PaymentsService {
+  private readonly logger = new Logger(PaymentsService.name)
+
   private readonly shopUrl: string
 
   constructor(
@@ -52,6 +56,18 @@ export class PaymentsService {
     return this.openLink(orderId)
   }
 
+  async settleIfOver(payment: PaymentRow): Promise<void> {
+    if (payment.expiresAt.getTime() <= Date.now()) return this.settle(payment)
+
+    if (!payment.sessionId) return
+
+    const session = await this.stripeService.retrieveSession(payment.sessionId)
+
+    if (session.status === STRIPE_SESSION_STATUS.OPEN) return
+
+    await this.settle(payment)
+  }
+
   private async openLink(orderId: string): Promise<PaymentLink> {
     const reserved = await this.reserve(orderId)
 
@@ -69,20 +85,32 @@ export class PaymentsService {
     return this.openLink(orderId)
   }
 
-  private async settle({ id, sessionId }: PaymentRow): Promise<void> {
+  private async settle({ id, orderId, sessionId }: PaymentRow): Promise<void> {
     if (sessionId) {
-      const session = await this.stripeService.retrieveSession(sessionId)
+      const session = await this.stripeService
+        .retrieveSession(sessionId)
+        .catch((error: unknown) => this.skipMissing(orderId, error))
 
-      if (session.payment_status === STRIPE_PAYMENT_STATUS.PAID) {
+      if (session?.payment_status === STRIPE_PAYMENT_STATUS.PAID) {
         return this.paymentEventsService.complete(session)
       }
 
-      if (session.status === STRIPE_SESSION_STATUS.OPEN) {
+      if (session?.status === STRIPE_SESSION_STATUS.OPEN) {
         await this.stripeService.expireSession(session.id)
       }
     }
 
     await this.paymentsRepository.close(id)
+  }
+
+  private skipMissing(orderId: string, error: unknown): undefined {
+    const isMissing =
+      error instanceof StripeRequestError &&
+      error.code === MISSING_RESOURCE_CODE
+
+    if (!isMissing) throw error
+
+    this.logger.warn(MISSING_SESSION_MESSAGE, { orderId })
   }
 
   private reserve(orderId: string): Promise<ReservedPayment> {

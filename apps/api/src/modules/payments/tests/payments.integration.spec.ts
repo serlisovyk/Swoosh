@@ -11,6 +11,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { JobsService } from '@/common/jobs'
 import { StripeRequestError, StripeService } from '@/modules/payments'
 import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp } from '@/tests/utils/app.utils'
@@ -197,6 +198,26 @@ describe('online payment', () => {
 
   function refunded(): Promise<void> {
     return waitForAllJobs(database, 'refund-payment')
+  }
+
+  async function checkPayments(): Promise<void> {
+    await app.get(JobsService).add('check-payments', {})
+
+    await waitForAllJobs(database, 'check-payments')
+  }
+
+  function makePaymentsOld(): Promise<void> {
+    return query("update payments set created_at = now() - interval '10 min'")
+  }
+
+  function forgetSessions(): void {
+    jest
+      .spyOn(app.get(StripeService), 'retrieveSession')
+      .mockRejectedValue(new StripeRequestError('unknown', 'resource_missing'))
+  }
+
+  function endPages(): Promise<void> {
+    return query("update payments set expires_at = now() - interval '1 min'")
   }
 
   describe('payOrder', () => {
@@ -891,6 +912,151 @@ describe('online payment', () => {
 
       expect(status).toBe(200)
       expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+    })
+  })
+
+  describe('the check of payments', () => {
+    test('runs every 5 minutes', async () => {
+      expect(
+        await selectRows(
+          app,
+          "select cron from pgboss.schedule where name = 'check-payments'",
+        ),
+      ).toEqual([{ cron: '*/5 * * * *' }])
+    })
+
+    test('marks an order paid when no notification came', async () => {
+      const placed = await order()
+      const session = await openSession(placed)
+      Object.assign(session, toPaidSession(session))
+      await makePaymentsOld()
+      await forgetLetters()
+
+      await checkPayments()
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+      expect(await findPayments()).toEqual([{ status: 'PAID' }])
+      expect(await findSubjects()).toEqual([
+        { subject: `Order #${placed.number}: payment received` },
+      ])
+    })
+
+    test('does not ask about a page opened just now', async () => {
+      await openSession(await order())
+      const retrieve = jest.spyOn(app.get(StripeService), 'retrieveSession')
+
+      await checkPayments()
+
+      expect(retrieve).not.toHaveBeenCalled()
+    })
+
+    test('only reads a page that is still good', async () => {
+      const session = await openSession(await order())
+      await makePaymentsOld()
+
+      await checkPayments()
+
+      expect(session.status).toBe('open')
+      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+    })
+
+    test('closes an attempt that Stripe no longer holds open', async () => {
+      const session = await openSession(await order())
+      session.status = 'expired'
+      await makePaymentsOld()
+
+      await checkPayments()
+
+      expect(await findPayments()).toEqual([{ status: 'EXPIRED' }])
+    })
+
+    test('expires a page whose hour is over', async () => {
+      const session = await openSession(await order())
+      await makePaymentsOld()
+      await endPages()
+
+      await checkPayments()
+
+      expect(session.status).toBe('expired')
+      expect(await findPayments()).toEqual([{ status: 'EXPIRED' }])
+    })
+
+    test('closes an attempt whose page Stripe no longer knows', async () => {
+      const placed = await order()
+      await openSession(placed)
+      await makePaymentsOld()
+      await endPages()
+      forgetSessions()
+      const warn = jest.spyOn(Logger.prototype, 'warn')
+
+      await checkPayments()
+
+      expect(await findPayments()).toEqual([{ status: 'EXPIRED' }])
+      expect(warn).toHaveBeenCalledWith(
+        'Stripe no longer knows the page of a payment',
+        { orderId: placed.id },
+      )
+    })
+
+    test('keeps an unknown page while its hour lasts', async () => {
+      await openSession(await order())
+      await makePaymentsOld()
+      forgetSessions()
+
+      await checkPayments()
+
+      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+    })
+
+    test('closes an attempt that never got a page', async () => {
+      const { token } = await order()
+      jest
+        .spyOn(app.get(StripeService), 'createSession')
+        .mockRejectedValueOnce(
+          new StripeRequestError('in use', 'idempotency_key_in_use'),
+        )
+      await pay({ token })
+      await makePaymentsOld()
+      await endPages()
+
+      await checkPayments()
+
+      expect(await findPayments()).toEqual([{ status: 'EXPIRED' }])
+    })
+
+    test('goes on when Stripe does not answer for one order', async () => {
+      const first = await order()
+      const second = await order()
+      const lost = await openSession(first)
+      const paid = await openSession(second)
+      Object.assign(paid, toPaidSession(paid))
+      await makePaymentsOld()
+      jest
+        .spyOn(app.get(StripeService), 'retrieveSession')
+        .mockImplementation(async (id) => {
+          if (id === lost.id) throw new StripeRequestError('down', undefined)
+
+          return paid
+        })
+
+      await checkPayments()
+
+      expect(await findState(first)).toEqual(stateOf('PROCESSING', 'UNPAID'))
+      expect(await findState(second)).toEqual(stateOf('PROCESSING', 'PAID'))
+    })
+
+    test('does nothing without the keys of Stripe', async () => {
+      await openSession(await order())
+      await makePaymentsOld()
+      jest
+        .spyOn(app.get(StripeService), 'isSetUp', 'get')
+        .mockReturnValue(false)
+      const retrieve = jest.spyOn(app.get(StripeService), 'retrieveSession')
+
+      await checkPayments()
+
+      expect(retrieve).not.toHaveBeenCalled()
+      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
     })
   })
 })

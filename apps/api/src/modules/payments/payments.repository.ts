@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, eq, isNull, type SQL } from 'drizzle-orm'
+import { and, asc, eq, isNull, lte, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { payments } from './payments.tables'
 import {
@@ -24,6 +24,15 @@ export class PaymentsRepository {
     const isOpenOfOrder = and(eq(payments.orderId, orderId), isOpen())
 
     return this.findFirst(isOpenOfOrder, transaction)
+  }
+
+  findOpenCreatedBefore(before: Date, limit: number): Promise<PaymentRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(payments)
+      .where(and(isOpen(), lte(payments.createdAt, before)))
+      .orderBy(asc(payments.createdAt), asc(payments.id))
+      .limit(limit)
   }
 
   findPaid(

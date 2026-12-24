@@ -20,6 +20,14 @@ export const MIN_SESSION_LIFETIME_MS = 1_860_000
 
 export const PAYMENT_WAIT_MS = PAYMENT_WAIT_HOURS * 3_600_000
 
+export const CHECK_PAYMENTS_JOB = 'check-payments'
+
+export const CHECK_PAYMENTS_CRON = '*/5 * * * *'
+
+export const CHECK_AFTER_MS = 300_000
+
+export const CHECK_LIMIT = 20
+
 export const SUCCESS_PATH = '/payment/success'
 
 export const CANCEL_PATH = '/payment/cancelled'
@@ -34,6 +42,8 @@ export const REFUND_LIST_LIMIT = 100
 
 export const KEY_IN_USE_CODE = 'idempotency_key_in_use'
 
+export const MISSING_RESOURCE_CODE = 'resource_missing'
+
 export const REFUND_JOB = 'refund-payment'
 
 export const NOT_PAYABLE_MESSAGE = 'The order can not be paid now'
@@ -47,6 +57,11 @@ export const INVALID_SIGNATURE_MESSAGE = 'Invalid signature'
 export const PAYMENT_NOT_INSERTED_MESSAGE = 'No payment was inserted'
 
 export const NO_SESSION_URL_MESSAGE = 'Stripe gave a session without a page'
+
+export const UNCHECKED_PAYMENT_MESSAGE = 'A payment was not checked'
+
+export const MISSING_SESSION_MESSAGE =
+  'Stripe no longer knows the page of a payment'
 
 export const UNKNOWN_SESSION_MESSAGE = 'A payment came for an unknown session'
 

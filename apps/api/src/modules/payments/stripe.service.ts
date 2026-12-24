@@ -28,6 +28,10 @@ export class StripeService {
     this.webhookSecret = keys?.webhookSecret
   }
 
+  get isSetUp(): boolean {
+    return Boolean(this.client)
+  }
+
   createSession(
     request: Stripe.Checkout.SessionCreateParams,
     idempotencyKey: string,
