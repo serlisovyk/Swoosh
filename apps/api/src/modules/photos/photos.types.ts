@@ -17,12 +17,19 @@ export interface SavedPhoto {
 }
 
 export interface ListedPhoto extends SavedPhoto {
-  alt: string
   position: number
 }
 
+export interface FilePhoto {
+  fileId: string
+}
+
+export interface StoredPhoto extends SavedPhoto {
+  state: PhotoState
+}
+
 export interface PhotoRecords {
-  findById(id: string): Promise<SavedPhoto | undefined>
+  findById(id: string): Promise<StoredPhoto | undefined>
   markReady(id: string, sizes: StoredPhotoSize[]): Promise<boolean>
   markFailed(id: string): Promise<void>
 }
