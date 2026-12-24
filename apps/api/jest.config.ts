@@ -1,10 +1,13 @@
 import type { Config } from 'jest'
 
 const jestConfig: Config = {
-  roots: ['<rootDir>/src'],
+  roots: ['<rootDir>/tests'],
   setupFiles: ['<rootDir>/jest.setup.ts'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
-  moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^@tests/(.*)$': '<rootDir>/tests/$1',
+  },
   transform: {
     '\\.tsx?$': [
       '@swc/jest',

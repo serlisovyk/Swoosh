@@ -64,6 +64,7 @@ export default defineConfig({
   printWidth: 80,
   sortPackageJson: false,
   sortImports: {
+    internalPattern: ['~/', '@/', '@tests/'],
     newlinesBetween: false,
     customGroups: [
       ...BASE_GROUPS,

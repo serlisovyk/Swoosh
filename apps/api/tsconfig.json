@@ -6,8 +6,15 @@
     "emitDecoratorMetadata": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@tests/*": ["./tests/*"]
     }
   },
-  "include": ["src", "drizzle.config.ts", "jest.config.ts", "jest.setup.ts"]
+  "include": [
+    "src",
+    "tests",
+    "drizzle.config.ts",
+    "jest.config.ts",
+    "jest.setup.ts"
+  ]
 }
