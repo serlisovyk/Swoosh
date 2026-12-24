@@ -50,6 +50,8 @@ describe('validateEnv', () => {
       NODE_ENV: 'production',
       RESEND_API_KEY: 're_key',
       EMAIL_FROM: 'shop@example.com',
+      STRIPE_SECRET_KEY: 'sk_test_fake',
+      STRIPE_WEBHOOK_SECRET: 'whsec_fake',
     })
 
     expect(env.app.isProduction).toBe(true)
@@ -252,5 +254,72 @@ describe('validateEnv', () => {
     const env = validateEnv({ ...VALID_ENV, WEB_URL: 'https://Swoosh.shop/' })
 
     expect(env.app.webUrl).toBe('https://swoosh.shop')
+  })
+
+  const STRIPE_KEYS = {
+    STRIPE_SECRET_KEY: 'sk_test_fake',
+    STRIPE_WEBHOOK_SECRET: 'whsec_fake',
+  }
+
+  test('takes the keys of the test mode of Stripe', () => {
+    const env = validateEnv({ ...VALID_ENV, ...STRIPE_KEYS })
+
+    expect(env.payments).toEqual({
+      secretKey: 'sk_test_fake',
+      webhookSecret: 'whsec_fake',
+    })
+  })
+
+  test('takes a restricted key of the test mode', () => {
+    const env = validateEnv({
+      ...VALID_ENV,
+      ...STRIPE_KEYS,
+      STRIPE_SECRET_KEY: 'rk_test_fake',
+    })
+
+    expect(env.payments?.secretKey).toBe('rk_test_fake')
+  })
+
+  test.each(['sk_live_fake', 'rk_live_fake', 'pk_test_fake', 'sk_test_', ''])(
+    'refuses the secret key "%s" without printing it',
+    (key) => {
+      const env = { ...VALID_ENV, ...STRIPE_KEYS, STRIPE_SECRET_KEY: key }
+
+      expect(() => validateEnv(env)).toThrow('STRIPE_SECRET_KEY: ')
+
+      expect(() => validateEnv(env)).not.toThrow(/fake/)
+    },
+  )
+
+  test('refuses a secret of another kind for the webhook', () => {
+    const env = {
+      ...VALID_ENV,
+      ...STRIPE_KEYS,
+      STRIPE_WEBHOOK_SECRET: 'sk_test_fake',
+    }
+
+    expect(() => validateEnv(env)).toThrow('STRIPE_WEBHOOK_SECRET: ')
+  })
+
+  test.each(['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'])(
+    'wants both keys of Stripe, not only one without %s',
+    (name) => {
+      const env = { ...VALID_ENV, ...STRIPE_KEYS, [name]: undefined }
+
+      expect(() => validateEnv(env)).toThrow(`${name}: `)
+    },
+  )
+
+  test('wants the keys of Stripe in production', () => {
+    const env = {
+      ...VALID_ENV,
+      NODE_ENV: 'production',
+      RESEND_API_KEY: 're_key',
+      EMAIL_FROM: 'shop@example.com',
+    }
+
+    expect(() => validateEnv(env)).toThrow(
+      /STRIPE_SECRET_KEY: [\s\S]*STRIPE_WEBHOOK_SECRET: /,
+    )
   })
 })

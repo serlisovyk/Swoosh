@@ -28,6 +28,10 @@ export const PORT_MESSAGE = `must be a whole number from ${MIN_PORT} to ${MAX_PO
 
 export const TRUST_PROXY_MESSAGE = 'must be a whole number of proxies'
 
+export const STRIPE_SECRET_KEY_PATTERN = /^(sk|rk)_test_./
+
+export const STRIPE_WEBHOOK_SECRET_PATTERN = /^whsec_./
+
 export const BASE_URL_TRAILING_SLASHES_PATTERN = /\/+$/
 
 export const EMPTY_MESSAGE = 'must not be empty'
@@ -39,6 +43,12 @@ export const URL_MESSAGE = 'must be an http or https address'
 export const DATABASE_URL_MESSAGE = 'must be a postgres or postgresql address'
 
 export const EMAIL_ADDRESS_MESSAGE = 'must be an email address'
+
+export const STRIPE_SECRET_KEY_MESSAGE =
+  'must be a secret or restricted key of the test mode of Stripe'
+
+export const STRIPE_WEBHOOK_SECRET_MESSAGE =
+  'must be the signing secret of a webhook, whsec_...'
 
 export const LOG_LEVEL_MESSAGE = `must be one of: ${LOG_LEVELS.join(', ')}`
 

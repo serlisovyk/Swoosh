@@ -22,6 +22,21 @@ export function isAnotherBucket(
   return !('S3_BUCKET' in object) || object.S3_BUCKET !== value
 }
 
+export function isStripeNeeded({
+  NODE_ENV: nodeEnv,
+  STRIPE_SECRET_KEY: secretKey,
+  STRIPE_WEBHOOK_SECRET: webhookSecret,
+}: Pick<
+  EnvSchema,
+  'NODE_ENV' | 'STRIPE_SECRET_KEY' | 'STRIPE_WEBHOOK_SECRET'
+>): boolean {
+  return (
+    nodeEnv === NODE_ENV.PRODUCTION ||
+    secretKey !== undefined ||
+    webhookSecret !== undefined
+  )
+}
+
 export function toWholeNumber(value: unknown): number {
   if (typeof value !== 'string' || !WHOLE_NUMBER_PATTERN.test(value)) {
     return Number.NaN

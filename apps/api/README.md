@@ -67,6 +67,9 @@ S3_PRIVATE_BUCKET=swoosh-private
 S3_ACCESS_KEY_ID=swoosh
 S3_SECRET_ACCESS_KEY=swoosh-secret
 S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
+
+STRIPE_SECRET_KEY=<secret key of the test mode>
+STRIPE_WEBHOOK_SECRET=<signing secret of the webhook>
 ```
 
 `TURNSTILE_SECRET_KEY` above is Cloudflare's public
@@ -81,6 +84,9 @@ and `EMAIL_FROM`.
 
 `MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form and
 about individual orders.
+
+The two variables of Stripe are filled from your own account: see [Payments](#payments). Outside
+production leave both lines out to run without online payment.
 
 `S3_ENDPOINT` is left out for AWS S3. Every other variable is required. With a missing or wrong one
 the app does not start and lists each by name, without its value.

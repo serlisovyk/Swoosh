@@ -6,6 +6,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   Max,
   Min,
   ValidateBy,
@@ -14,6 +15,7 @@ import {
 import {
   isAnotherBucket,
   isResendNeeded,
+  isStripeNeeded,
   toBaseUrl,
   toDatabaseUrl,
   toOptionalOrigin,
@@ -31,6 +33,10 @@ import {
   NODE_ENV_MESSAGE,
   PORT_MESSAGE,
   EMPTY_MESSAGE,
+  STRIPE_SECRET_KEY_MESSAGE,
+  STRIPE_SECRET_KEY_PATTERN,
+  STRIPE_WEBHOOK_SECRET_MESSAGE,
+  STRIPE_WEBHOOK_SECRET_PATTERN,
   TRUST_PROXY_MESSAGE,
   SAME_BUCKET_MESSAGE,
   URL_MESSAGE,
@@ -107,4 +113,14 @@ export class EnvSchema {
   @Transform(({ value }) => toBaseUrl(value))
   @IsString({ message: URL_MESSAGE })
   S3_PUBLIC_URL!: string
+
+  @ValidateIf(isStripeNeeded)
+  @Matches(STRIPE_SECRET_KEY_PATTERN, { message: STRIPE_SECRET_KEY_MESSAGE })
+  STRIPE_SECRET_KEY?: string
+
+  @ValidateIf(isStripeNeeded)
+  @Matches(STRIPE_WEBHOOK_SECRET_PATTERN, {
+    message: STRIPE_WEBHOOK_SECRET_MESSAGE,
+  })
+  STRIPE_WEBHOOK_SECRET?: string
 }

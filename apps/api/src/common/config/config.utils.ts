@@ -10,6 +10,7 @@ import type {
   CaptchaConfig,
   DatabaseConfig,
   EmailConfig,
+  PaymentsConfig,
   StorageConfig,
 } from './config.types'
 
@@ -70,6 +71,15 @@ export function toStorageConfig(env: EnvSchema): StorageConfig {
   }
 }
 
+export function toPaymentsConfig({
+  STRIPE_SECRET_KEY: secretKey,
+  STRIPE_WEBHOOK_SECRET: webhookSecret,
+}: EnvSchema): PaymentsConfig | undefined {
+  if (!secretKey || !webhookSecret) return
+
+  return { secretKey, webhookSecret }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -90,5 +100,6 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     captcha: toCaptchaConfig(env),
     email: toEmailConfig(env),
     storage: toStorageConfig(env),
+    payments: toPaymentsConfig(env),
   }
 }

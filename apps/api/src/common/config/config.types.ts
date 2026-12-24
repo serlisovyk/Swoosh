@@ -42,10 +42,16 @@ export interface StorageConfig {
   publicUrl: string
 }
 
+export interface PaymentsConfig {
+  secretKey: string
+  webhookSecret: string
+}
+
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
   captcha: CaptchaConfig
   email: EmailConfig
   storage: StorageConfig
+  payments?: PaymentsConfig
 }
