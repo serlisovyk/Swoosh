@@ -17,14 +17,14 @@ describe('PasswordResetTemplate', () => {
   test('says what was asked and links to the new password', async () => {
     const text = await renderText()
 
-    expect(text).toContain('новый пароль')
+    expect(text).toContain('new password')
     expect(text).toContain(RESET_URL)
   })
 
   test('says how long the link lives and what a stranger does', async () => {
     const text = await renderText()
 
-    expect(text).toContain('1 час')
-    expect(text).toContain('Если это были не вы')
+    expect(text).toContain('1 hour')
+    expect(text).toContain('If this was not you')
   })
 })

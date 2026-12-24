@@ -259,8 +259,8 @@ describe('changeOrderStatus', () => {
   })
 
   test.each([
-    ['COMPLETED', 'выполнен'],
-    ['CANCELLED', 'отменён'],
+    ['COMPLETED', 'completed'],
+    ['CANCELLED', 'canceled'],
   ])('tells the buyer by email about %s', async (status, label) => {
     const id = await order()
     const token = await findToken(app, id)
@@ -271,7 +271,7 @@ describe('changeOrderStatus', () => {
     expect(await findLetters()).toEqual([
       {
         to: PICKUP_ORDER.email,
-        subject: expect.stringMatching(new RegExp(`^Заказ № \\d+: ${label}$`)),
+        subject: expect.stringMatching(new RegExp(`^Order #\\d+: ${label}$`)),
       },
     ])
     expect(await findLetterText()).toContain(`/order?token=${token}`)

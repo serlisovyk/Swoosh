@@ -5,9 +5,9 @@ import { BODY_STYLE, CONTAINER_STYLE } from './layout.styles'
 
 export function LayoutTemplate({ children }: PropsWithChildren) {
   return (
-    <Html lang="ru">
+    <Html>
       <Head />
-      <Body lang="ru" style={BODY_STYLE}>
+      <Body style={BODY_STYLE}>
         <Container style={CONTAINER_STYLE}>
           <Heading>{SHOP_NAME}</Heading>
           {children}

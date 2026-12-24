@@ -20,8 +20,8 @@ describe('ContactRequestTemplate', () => {
   test('shows who asked and what', async () => {
     const text = toPlainText(await renderContactRequest(DETAILS))
 
-    expect(text).toContain('Имя: Иван')
-    expect(text).toContain('Почта: ivan@example.com')
+    expect(text).toContain('Name: Иван')
+    expect(text).toContain('Email: ivan@example.com')
     expect(text).toContain('Когда будет 42 размер?')
   })
 

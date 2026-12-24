@@ -10,13 +10,13 @@ export function IndividualOrderTemplate({
 }: IndividualOrderDetails) {
   return (
     <LayoutTemplate>
-      <Text>Новая заявка на индивидуальный заказ.</Text>
-      <Text>Имя: {name}</Text>
-      <Text>Телефон: {phone}</Text>
-      <Text>Почта: {email}</Text>
+      <Text>New request for an individual order.</Text>
+      <Text>Name: {name}</Text>
+      <Text>Phone: {phone}</Text>
+      <Text>Email: {email}</Text>
       {message && (
         <>
-          <Text>Сообщение:</Text>
+          <Text>Message:</Text>
           <pre style={MESSAGE_STYLE}>{message}</pre>
         </>
       )}

@@ -8,15 +8,17 @@ export function PasswordResetTemplate({
 }: PasswordResetTemplateProps) {
   return (
     <LayoutTemplate>
-      <Text>Для вашего аккаунта в {SHOP_NAME} запросили новый пароль.</Text>
+      <Text>
+        Someone asked for a new password for your {SHOP_NAME} account.
+      </Text>
       <Button href={resetUrl} style={BUTTON_STYLE}>
-        Задать новый пароль
+        Set a new password
       </Button>
       <Text>
-        Ссылка действует 1 час с момента запроса и срабатывает один раз.
+        The link is valid for 1 hour after the request and works once.
       </Text>
       <Text>
-        Если это были не вы, ничего не делайте: пароль останется прежним.
+        If this was not you, do nothing: your password stays the same.
       </Text>
     </LayoutTemplate>
   )

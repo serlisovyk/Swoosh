@@ -194,7 +194,7 @@ describe('password reset', () => {
     const { rows } = await database.db.$client.query<Letter>(
       `select data->>'to' as "to", data->>'text' as text
       from pgboss.job
-      where name = 'send-email' and data->>'subject' like 'Сброс пароля%'`,
+      where name = 'send-email' and data->>'subject' like 'Password reset%'`,
     )
 
     return rows

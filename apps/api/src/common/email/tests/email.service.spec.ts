@@ -90,11 +90,11 @@ describe('EmailService', () => {
 
     expect(data).toEqual({
       to: 'olena@example.com',
-      subject: 'Добро пожаловать в Swoosh Store',
+      subject: 'Welcome to Swoosh Store',
       html: expect.stringContaining(
         'href="http://localhost:3100/confirm-email?token=a-token"',
       ),
-      text: expect.stringContaining('Здравствуйте, Олена!'),
+      text: expect.stringContaining('Hello, Олена!'),
     })
   })
 
@@ -105,7 +105,7 @@ describe('EmailService', () => {
 
     expect(data).toMatchObject({
       to: 'olena@example.com',
-      subject: 'Сброс пароля в Swoosh Store',
+      subject: 'Password reset at Swoosh Store',
       html: expect.stringContaining(
         'href="http://localhost:3100/reset-password?token=a-token"',
       ),
@@ -120,7 +120,7 @@ describe('EmailService', () => {
     expect(data).toEqual({
       to: MANAGER_EMAIL,
       replyTo: 'ivan@example.com',
-      subject: 'Новое обращение в Swoosh Store',
+      subject: 'New contact request at Swoosh Store',
       html: expect.stringContaining('Когда будет 42 размер?'),
       text: expect.stringContaining('Когда будет 42 размер?'),
     })
@@ -134,7 +134,7 @@ describe('EmailService', () => {
     expect(data).toEqual({
       to: MANAGER_EMAIL,
       replyTo: 'ivan@example.com',
-      subject: 'Новая заявка на индивидуальный заказ в Swoosh Store',
+      subject: 'New individual order request at Swoosh Store',
       html: expect.stringContaining('Ищу Air Max 90'),
       text: expect.stringContaining('12025550123'),
     })
@@ -157,7 +157,7 @@ describe('EmailService', () => {
       from: RESEND.from,
       to: MANAGER_EMAIL,
       reply_to: 'ivan@example.com',
-      subject: 'Новое обращение в Swoosh Store',
+      subject: 'New contact request at Swoosh Store',
       html: expect.any(String),
       text: expect.any(String),
     })
@@ -175,7 +175,7 @@ describe('EmailService', () => {
     const textPath = path.replace(/\.html$/, '.txt')
 
     expect(path).toContain(join(EMAIL_FILES_DIRECTORY, ''))
-    expect(await readFile(path, 'utf8')).toContain('Здравствуйте, Олена!')
+    expect(await readFile(path, 'utf8')).toContain('Hello, Олена!')
     expect(await readFile(textPath, 'utf8')).toContain('SWOOSH STORE')
     expect(String(message)).not.toContain('olena')
     expect(resend).not.toHaveBeenCalled()
@@ -201,7 +201,7 @@ describe('EmailService', () => {
     expect(await first?.json()).toMatchObject({
       from: RESEND.from,
       to: 'olena@example.com',
-      text: expect.stringContaining('Здравствуйте, Олена!'),
+      text: expect.stringContaining('Hello, Олена!'),
     })
   })
 

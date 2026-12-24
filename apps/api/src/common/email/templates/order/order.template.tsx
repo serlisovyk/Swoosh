@@ -26,36 +26,36 @@ export function OrderTemplate({
   return (
     <LayoutTemplate>
       <Text>
-        Заказ № {number} от {date} принят.
+        We received your order #{number} on {date}.
       </Text>
       {items.map((item) => (
         <Text key={`${item.name}-${item.color}-${item.size}`}>
-          {item.name}, {item.color}, размер {item.size}: {item.quantity} ×{' '}
+          {item.name}, {item.color}, size {item.size}: {item.quantity} ×{' '}
           {formatPrice(item.price)} = {formatPrice(item.sum)}
         </Text>
       ))}
-      <Text>Товары: {formatPrice(subtotal)}</Text>
-      {discount > 0 && <Text>Скидка: −{formatPrice(discount)}</Text>}
+      <Text>Subtotal: {formatPrice(subtotal)}</Text>
+      {discount > 0 && <Text>Discount: −{formatPrice(discount)}</Text>}
       {promoCode && (
         <Text>
-          Промокод {promoCode}: −{formatPrice(promoDiscount)}
+          Promo code {promoCode}: −{formatPrice(promoDiscount)}
         </Text>
       )}
-      <Text>Доставка: {formatPrice(deliveryPrice)}</Text>
-      <Text>Итого: {formatPrice(total)}</Text>
-      <Text>Способ доставки: {delivery}</Text>
+      <Text>Delivery: {formatPrice(deliveryPrice)}</Text>
+      <Text>Total: {formatPrice(total)}</Text>
+      <Text>Delivery method: {delivery}</Text>
       {shop && (
         <Text>
-          Магазин: {shop.name}, {shop.address}
+          Store: {shop.name}, {shop.address}
         </Text>
       )}
-      <Text>Способ оплаты: {payment}</Text>
+      <Text>Payment method: {payment}</Text>
       {account && <Text>{ORDER_ACCOUNT_SENTENCES[account]}</Text>}
       <Button href={orderUrl} style={BUTTON_STYLE}>
-        Открыть заказ
+        View order
       </Button>
       <Text>
-        <Link href={shopUrl}>Перейти в {SHOP_NAME}</Link>
+        <Link href={shopUrl}>Go to {SHOP_NAME}</Link>
       </Text>
     </LayoutTemplate>
   )

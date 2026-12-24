@@ -140,7 +140,7 @@ export class EmailService {
       orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
     })
 
-    const subject = `Заказ № ${details.number} в ${SHOP_NAME}`
+    const subject = `Order #${details.number} at ${SHOP_NAME}`
 
     await this.send({ to, subject, content }, transaction)
   }
@@ -156,7 +156,7 @@ export class EmailService {
       orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
     })
 
-    const subject = `Заказ № ${number}: ${status}`
+    const subject = `Order #${number}: ${status}`
 
     await this.send({ to, subject, content }, transaction)
   }

@@ -12,13 +12,13 @@ export function OrderStatusTemplate({
   return (
     <LayoutTemplate>
       <Text>
-        Статус заказа № {number}: {status}.
+        Your order #{number} is now {status}.
       </Text>
       <Button href={orderUrl} style={BUTTON_STYLE}>
-        Открыть заказ
+        View order
       </Button>
       <Text>
-        <Link href={shopUrl}>Перейти в {SHOP_NAME}</Link>
+        <Link href={shopUrl}>Go to {SHOP_NAME}</Link>
       </Text>
     </LayoutTemplate>
   )

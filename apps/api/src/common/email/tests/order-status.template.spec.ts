@@ -5,7 +5,7 @@ import { OrderStatusTemplate } from '../templates/order-status'
 
 const PROPS = {
   number: 10_001,
-  status: 'отменён',
+  status: 'canceled',
   orderUrl: 'http://localhost:3100/order?token=a-token',
   shopUrl: 'http://localhost:3100',
 }
@@ -16,7 +16,7 @@ describe('OrderStatusTemplate', () => {
 
     const text = toPlainText(html, { wordwrap: false })
 
-    expect(text).toContain('Статус заказа № 10001: отменён.')
+    expect(text).toContain('Your order #10001 is now canceled.')
     expect(text).toContain(`${PROPS.orderUrl}\n`)
     expect(html).toContain('href="http://localhost:3100"')
   })

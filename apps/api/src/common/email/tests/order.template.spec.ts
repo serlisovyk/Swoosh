@@ -25,8 +25,8 @@ const PROPS: OrderTemplateProps = {
   promoDiscount: 1800,
   deliveryPrice: 1000,
   total: 17_200,
-  delivery: 'Курьер',
-  payment: 'Наличными',
+  delivery: 'Courier',
+  payment: 'Cash',
   shop: null,
   orderUrl: ORDER_URL,
   shopUrl: 'http://localhost:3100',
@@ -46,18 +46,20 @@ describe('OrderTemplate', () => {
   test('shows the order and the link that opens it', async () => {
     const text = await renderOrder()
 
-    expect(text).toContain('Заказ № 10001 от December 24, 2026 принят')
-    expect(text).toContain('Air Max, White, размер 42.5: 2 × $90 = $180')
-    expect(text).toContain('Товары: $240')
-    expect(text).toContain('Скидка: −$60')
-    expect(text).toContain('Промокод SALE: −$18')
-    expect(text).toContain('Доставка: $10')
-    expect(text).toContain('Итого: $172')
-    expect(text).toContain('Способ доставки: Курьер')
-    expect(text).toContain('Способ оплаты: Наличными')
+    expect(text).toContain(
+      'We received your order #10001 on December 24, 2026.',
+    )
+    expect(text).toContain('Air Max, White, size 42.5: 2 × $90 = $180')
+    expect(text).toContain('Subtotal: $240')
+    expect(text).toContain('Discount: −$60')
+    expect(text).toContain('Promo code SALE: −$18')
+    expect(text).toContain('Delivery: $10')
+    expect(text).toContain('Total: $172')
+    expect(text).toContain('Delivery method: Courier')
+    expect(text).toContain('Payment method: Cash')
     expect(text).toContain(`${ORDER_URL}\n`)
-    expect(text).not.toContain('аккаунт')
-    expect(text).not.toContain('Магазин:')
+    expect(text).not.toContain('account')
+    expect(text).not.toContain('Store:')
   })
 
   test('leaves out the discounts an order does not have', async () => {
@@ -67,21 +69,21 @@ describe('OrderTemplate', () => {
       promoDiscount: 0,
     })
 
-    expect(text).not.toContain('Скидка')
-    expect(text).not.toContain('Промокод')
+    expect(text).not.toContain('Discount')
+    expect(text).not.toContain('Promo code')
   })
 
   test('shows the shop of a pickup', async () => {
-    const shop = { name: 'Swoosh', address: 'ул. Садовая, 45' }
+    const shop = { name: 'Swoosh', address: '45 Garden Street' }
 
     const text = await renderOrder({ shop })
 
-    expect(text).toContain('Магазин: Swoosh, ул. Садовая, 45')
+    expect(text).toContain('Store: Swoosh, 45 Garden Street')
   })
 
   test.each([
-    ['CREATED' as const, 'Аккаунт создан'],
-    ['TAKEN' as const, 'уже есть аккаунт'],
+    ['CREATED' as const, 'We created your account'],
+    ['TAKEN' as const, 'already has an account'],
   ])('tells what happened with a %s account', async (account, sentence) => {
     expect(await renderOrder({ account })).toContain(sentence)
   })

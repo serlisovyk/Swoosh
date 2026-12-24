@@ -18,7 +18,7 @@ describe('WelcomeTemplate', () => {
   test('greets by name and links to the shop', async () => {
     const html = await renderWelcome(PROPS)
 
-    expect(html).toContain('Здравствуйте, Олена!')
+    expect(html).toContain('Hello, Олена!')
     expect(html).toContain('href="http://localhost:3100"')
   })
 
@@ -28,11 +28,11 @@ describe('WelcomeTemplate', () => {
     const text = toPlainText(html)
 
     expect(html).toContain(`href="${PROPS.confirmationUrl}"`)
-    expect(text).toContain('Подтвердить почту')
+    expect(text).toContain('Confirm email')
     expect(text).toContain(PROPS.confirmationUrl)
-    expect(text).toContain('3 дня')
-    expect(text).toContain('после входа в аккаунт')
-    expect(text).toContain('Если вы не регистрировались')
+    expect(text).toContain('3 days')
+    expect(text).toContain('after you sign in')
+    expect(text).toContain('If you did not sign up')
   })
 
   test('keeps the name, the shop and the link in the text version', async () => {
@@ -41,20 +41,21 @@ describe('WelcomeTemplate', () => {
     const text = toPlainText(html)
 
     expect(text).toContain('SWOOSH STORE')
-    expect(text).toContain('Здравствуйте, Олена!')
+    expect(text).toContain('Hello, Олена!')
     expect(text).toContain('http://localhost:3100')
   })
 
   test('greets a customer without a name', async () => {
     const html = await renderWelcome({ ...PROPS, name: null })
 
-    expect(html).toContain('Здравствуйте!')
+    expect(html).toContain('Hello!')
   })
 
-  test('says that the whole letter is in Russian', async () => {
+  test('says that the whole letter is in English', async () => {
     const html = await renderWelcome(PROPS)
 
-    expect(html).not.toContain('lang="en"')
+    expect(html).toContain('lang="en"')
+    expect(html).not.toMatch(/lang="(?!en")/)
   })
 
   test('escapes a name with a script', async () => {

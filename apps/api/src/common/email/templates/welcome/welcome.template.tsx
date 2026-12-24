@@ -8,21 +8,21 @@ export function WelcomeTemplate({
   shopUrl,
   confirmationUrl,
 }: WelcomeTemplateProps) {
-  const greeting = name ? `Здравствуйте, ${name}!` : 'Здравствуйте!'
+  const greeting = name ? `Hello, ${name}!` : 'Hello!'
 
   return (
     <LayoutTemplate>
       <Text>{greeting}</Text>
       <Text>
-        Спасибо за регистрацию. Рады видеть вас среди покупателей {SHOP_NAME}.
+        Thank you for signing up. We are glad to have you at {SHOP_NAME}.
       </Text>
       <Button href={confirmationUrl} style={BUTTON_STYLE}>
-        Подтвердить почту
+        Confirm email
       </Button>
-      <Text>Кнопка сработает после входа в аккаунт.</Text>
-      <Text>Ссылка действует 3 дня и срабатывает один раз.</Text>
-      <Text>Если вы не регистрировались, не нажимайте на кнопку.</Text>
-      <Link href={shopUrl}>Перейти в магазин</Link>
+      <Text>The button works after you sign in.</Text>
+      <Text>The link is valid for 3 days and works once.</Text>
+      <Text>If you did not sign up, do not click the button.</Text>
+      <Link href={shopUrl}>Go to the store</Link>
     </LayoutTemplate>
   )
 }

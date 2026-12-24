@@ -14,9 +14,9 @@ export const ORDER_STATUS_TRANSITIONS = {
 } as const
 
 export const ORDER_STATUS_LABELS = {
-  [ORDER_STATUS.PROCESSING]: 'в обработке',
-  [ORDER_STATUS.COMPLETED]: 'выполнен',
-  [ORDER_STATUS.CANCELLED]: 'отменён',
+  [ORDER_STATUS.PROCESSING]: 'processing',
+  [ORDER_STATUS.COMPLETED]: 'completed',
+  [ORDER_STATUS.CANCELLED]: 'canceled',
 }
 
 export const PAYMENT_METHOD = {
@@ -26,14 +26,14 @@ export const PAYMENT_METHOD = {
 } as const
 
 export const DELIVERY_LABELS = {
-  [DELIVERY_METHOD.PICKUP]: 'Самовывоз из магазина',
-  [DELIVERY_METHOD.COURIER]: 'Курьер',
+  [DELIVERY_METHOD.PICKUP]: 'Store pickup',
+  [DELIVERY_METHOD.COURIER]: 'Courier',
 }
 
 export const PAYMENT_LABELS = {
-  [PAYMENT_METHOD.ONLINE]: 'Онлайн',
-  [PAYMENT_METHOD.CARD_ON_RECEIPT]: 'Картой при получении',
-  [PAYMENT_METHOD.CASH]: 'Наличными',
+  [PAYMENT_METHOD.ONLINE]: 'Online',
+  [PAYMENT_METHOD.CARD_ON_RECEIPT]: 'Card on delivery or pickup',
+  [PAYMENT_METHOD.CASH]: 'Cash',
 }
 
 export const FIRST_ORDER_NUMBER = 10_001

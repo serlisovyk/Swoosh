@@ -218,18 +218,18 @@ describe('an account opened with an order', () => {
     expect(rest).toEqual([])
     expect(token).toEqual({ access_token: expect.any(String) })
     expect(letter).toContain('/order?token=')
-    expect(letter).toContain('Forum, Green, размер 40')
-    expect(letter).toContain('Самовывоз')
+    expect(letter).toContain('Forum, Green, size 40')
+    expect(letter).toContain('Store pickup')
     expect(letter).not.toContain('Иван')
     expect(letter).not.toContain('Позвоните')
-    expect(letter).not.toContain('аккаунт')
+    expect(letter).not.toContain('account')
   })
 
   test('tells the buyer of a free email that the account is there', async () => {
     await askOrder(ACCOUNT_ORDER)
 
     expect(await readLetters()).toEqual([
-      expect.stringContaining('Аккаунт создан'),
+      expect.stringContaining('We created your account'),
     ])
   })
 
@@ -240,7 +240,7 @@ describe('an account opened with an order', () => {
     await askOrder(ACCOUNT_ORDER)
 
     expect(await readLetters()).toEqual([
-      expect.stringContaining('уже есть аккаунт'),
+      expect.stringContaining('already has an account'),
     ])
   })
 

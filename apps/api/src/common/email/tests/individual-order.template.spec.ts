@@ -21,9 +21,9 @@ describe('IndividualOrderTemplate', () => {
   test('shows who asked and what', async () => {
     const text = toPlainText(await renderIndividualOrder(DETAILS))
 
-    expect(text).toContain('Имя: Иван')
-    expect(text).toContain('Телефон: 12025550123')
-    expect(text).toContain('Почта: ivan@example.com')
+    expect(text).toContain('Name: Иван')
+    expect(text).toContain('Phone: 12025550123')
+    expect(text).toContain('Email: ivan@example.com')
     expect(text).toContain('Ищу Air Max 90, 42 размер')
   })
 
@@ -32,7 +32,7 @@ describe('IndividualOrderTemplate', () => {
     async (message) => {
       const html = await renderIndividualOrder({ ...DETAILS, message })
 
-      expect(toPlainText(html)).not.toContain('Сообщение')
+      expect(toPlainText(html)).not.toContain('Message')
     },
   )
 
