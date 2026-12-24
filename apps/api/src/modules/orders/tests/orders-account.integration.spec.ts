@@ -166,8 +166,8 @@ describe('an account opened with an order', () => {
     expect(answer.headers.map(([name]) => name)).not.toContain('set-cookie')
     expect(await readUsers()).toEqual([
       expect.objectContaining({
-        email: 'ivan@example.com',
-        name: 'Иван Петров',
+        email: 'jane@example.com',
+        name: 'Jane Doe',
         phone: '12025550123',
         role: 'USER',
       }),
@@ -186,13 +186,13 @@ describe('an account opened with an order', () => {
         house: ADDRESS.house,
       },
     ])
-    expect(await readOwners()).toEqual([{ email: 'ivan@example.com' }])
+    expect(await readOwners()).toEqual([{ email: 'jane@example.com' }])
     expect(await readConfirmationJobs()).toHaveLength(1)
     expect(await selectRows(app, 'select user_id from sessions')).toHaveLength(
       1,
     )
-    expect(await logIn('ivan@example.com')).toEqual({
-      data: { login: { email: 'ivan@example.com' } },
+    expect(await logIn('jane@example.com')).toEqual({
+      data: { login: { email: 'jane@example.com' } },
     })
   })
 
@@ -207,7 +207,7 @@ describe('an account opened with an order', () => {
   test('sends the letter of an order with its link', async () => {
     const answer = await askOrder({
       ...PICKUP_ORDER,
-      comment: 'Позвоните заранее',
+      comment: 'Call first',
       expectedTotal: FULL_PRICE,
     })
 
@@ -220,8 +220,8 @@ describe('an account opened with an order', () => {
     expect(letter).toContain('/order?token=')
     expect(letter).toContain('Forum, Green, size 40')
     expect(letter).toContain('Store pickup')
-    expect(letter).not.toContain('Иван')
-    expect(letter).not.toContain('Позвоните')
+    expect(letter).not.toContain('Jane')
+    expect(letter).not.toContain('Call first')
     expect(letter).not.toContain('account')
   })
 
@@ -234,7 +234,7 @@ describe('an account opened with an order', () => {
   })
 
   test('tells the buyer of a taken email to sign in', async () => {
-    await registerCustomer(app, 'ivan@example.com', PASSWORD)
+    await registerCustomer(app, 'jane@example.com', PASSWORD)
     await query('delete from pgboss.job')
 
     await askOrder(ACCOUNT_ORDER)
@@ -307,7 +307,7 @@ describe('an account opened with an order', () => {
 
     await query('delete from orders')
     await query("delete from users where email <> 'admin@example.com'")
-    await registerCustomer(app, 'ivan@example.com', 'another123')
+    await registerCustomer(app, 'jane@example.com', 'another123')
     await query('delete from pgboss.job')
 
     const before = await readUsers()
@@ -320,7 +320,7 @@ describe('an account opened with an order', () => {
     expect(await selectRows(app, 'select user_id from addresses')).toEqual([])
     expect(await readOwners()).toEqual([{ email: null }])
     expect(await readConfirmationJobs()).toEqual([])
-    expect(await logIn('ivan@example.com')).toMatchObject(
+    expect(await logIn('jane@example.com')).toMatchObject(
       refusal('UNAUTHORIZED'),
     )
   })
@@ -362,7 +362,7 @@ describe('an account opened with an order', () => {
     ],
     [
       'a password of a signed in user',
-      'olga@example.com',
+      'john@example.com',
       {},
       { password: 'INVALID' },
     ],

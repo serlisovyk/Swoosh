@@ -25,23 +25,23 @@ const RESEND = {
 const MANAGER_EMAIL = 'manager@example.com'
 
 const CONTACT_REQUEST = {
-  name: 'Иван\r\nBcc: victim@example.com',
-  email: 'ivan@example.com',
-  message: 'Когда будет 42 размер?\r\nTo: victim@example.com',
+  name: 'Jane\r\nBcc: victim@example.com',
+  email: 'jane@example.com',
+  message: 'When will size 42 be back?\r\nTo: victim@example.com',
 }
 
 const INDIVIDUAL_ORDER = {
-  name: 'Иван',
+  name: 'Jane',
   phone: '12025550123',
-  email: 'ivan@example.com',
-  message: 'Ищу Air Max 90',
+  email: 'jane@example.com',
+  message: 'Looking for Air Max 90',
 }
 
 const JOB_ID = '8f14e45f-ceea-467f-9a35-2f5f1c1a6d11'
 
 const RECIPIENT = {
-  to: 'olena@example.com',
-  name: 'Олена',
+  to: 'john@example.com',
+  name: 'John',
   token: 'a-token',
 }
 
@@ -89,12 +89,12 @@ describe('EmailService', () => {
     const { data } = await queueEmail({})
 
     expect(data).toEqual({
-      to: 'olena@example.com',
+      to: 'john@example.com',
       subject: 'Welcome to Swoosh Store',
       html: expect.stringContaining(
         'href="http://localhost:3100/confirm-email?token=a-token"',
       ),
-      text: expect.stringContaining('Hello, Олена!'),
+      text: expect.stringContaining('Hello, John!'),
     })
   })
 
@@ -104,7 +104,7 @@ describe('EmailService', () => {
     )
 
     expect(data).toMatchObject({
-      to: 'olena@example.com',
+      to: 'john@example.com',
       subject: 'Password reset at Swoosh Store',
       html: expect.stringContaining(
         'href="http://localhost:3100/reset-password?token=a-token"',
@@ -119,10 +119,10 @@ describe('EmailService', () => {
 
     expect(data).toEqual({
       to: MANAGER_EMAIL,
-      replyTo: 'ivan@example.com',
+      replyTo: 'jane@example.com',
       subject: 'New contact request at Swoosh Store',
-      html: expect.stringContaining('Когда будет 42 размер?'),
-      text: expect.stringContaining('Когда будет 42 размер?'),
+      html: expect.stringContaining('When will size 42 be back?'),
+      text: expect.stringContaining('When will size 42 be back?'),
     })
   })
 
@@ -133,9 +133,9 @@ describe('EmailService', () => {
 
     expect(data).toEqual({
       to: MANAGER_EMAIL,
-      replyTo: 'ivan@example.com',
+      replyTo: 'jane@example.com',
       subject: 'New individual order request at Swoosh Store',
-      html: expect.stringContaining('Ищу Air Max 90'),
+      html: expect.stringContaining('Looking for Air Max 90'),
       text: expect.stringContaining('12025550123'),
     })
   })
@@ -156,7 +156,7 @@ describe('EmailService', () => {
     expect(body).toEqual({
       from: RESEND.from,
       to: MANAGER_EMAIL,
-      reply_to: 'ivan@example.com',
+      reply_to: 'jane@example.com',
       subject: 'New contact request at Swoosh Store',
       html: expect.any(String),
       text: expect.any(String),
@@ -175,9 +175,9 @@ describe('EmailService', () => {
     const textPath = path.replace(/\.html$/, '.txt')
 
     expect(path).toContain(join(EMAIL_FILES_DIRECTORY, ''))
-    expect(await readFile(path, 'utf8')).toContain('Hello, Олена!')
+    expect(await readFile(path, 'utf8')).toContain('Hello, John!')
     expect(await readFile(textPath, 'utf8')).toContain('SWOOSH STORE')
-    expect(String(message)).not.toContain('olena')
+    expect(String(message)).not.toContain('john')
     expect(resend).not.toHaveBeenCalled()
 
     await rm(path)
@@ -200,8 +200,8 @@ describe('EmailService', () => {
     expect(second?.headers.get('Idempotency-Key')).toBe(JOB_ID)
     expect(await first?.json()).toMatchObject({
       from: RESEND.from,
-      to: 'olena@example.com',
-      text: expect.stringContaining('Hello, Олена!'),
+      to: 'john@example.com',
+      text: expect.stringContaining('Hello, John!'),
     })
   })
 
@@ -210,26 +210,26 @@ describe('EmailService', () => {
 
     const { definition, data } = await queueEmail({ resend: RESEND })
 
-    await definition.handle({ ...data, replyTo: 'ivan@example.com' }, JOB_ID)
+    await definition.handle({ ...data, replyTo: 'jane@example.com' }, JOB_ID)
 
     const [request] = resend.mock.calls.map((call) => new Request(...call))
 
     expect(await request?.json()).toMatchObject({
-      to: 'olena@example.com',
-      reply_to: 'ivan@example.com',
+      to: 'john@example.com',
+      reply_to: 'jane@example.com',
     })
   })
 
   test('writes the reply address to the text file of the letter', async () => {
     const { definition, data } = await queueEmail({})
 
-    await definition.handle({ ...data, replyTo: 'ivan@example.com' }, JOB_ID)
+    await definition.handle({ ...data, replyTo: 'jane@example.com' }, JOB_ID)
 
     const path = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.html`)
     const textPath = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.txt`)
 
     expect(await readFile(textPath, 'utf8')).toMatch(
-      /^Reply-To: ivan@example\.com\n\nSWOOSH STORE/,
+      /^Reply-To: jane@example\.com\n\nSWOOSH STORE/,
     )
 
     await rm(path)
@@ -242,7 +242,7 @@ describe('EmailService', () => {
         {
           name: 'validation_error',
           statusCode: 403,
-          message: 'You can not send to olena@example.com',
+          message: 'You can not send to john@example.com',
         },
         { status: 403 },
       ),

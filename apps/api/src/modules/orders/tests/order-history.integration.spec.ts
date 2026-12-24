@@ -197,7 +197,7 @@ describe('order history', () => {
       const id = await placeOrder(
         app,
         size,
-        { ...COURIER_ORDER, comment: 'Позвоните', expectedTotal: 10_000 },
+        { ...COURIER_ORDER, comment: 'Call first', expectedTotal: 10_000 },
         cookie,
       )
 
@@ -205,11 +205,11 @@ describe('order history', () => {
         data: {
           myOrder: {
             id,
-            firstName: 'Иван',
-            lastName: 'Петров',
+            firstName: 'Jane',
+            lastName: 'Doe',
             email: EMAIL,
             phone: COURIER_ORDER.phone,
-            comment: 'Позвоните',
+            comment: 'Call first',
             address: { ...ADDRESS, company: null },
             shop: null,
             items: [{ name: 'Air Max', productSlug: 'air-max', quantity: 1 }],

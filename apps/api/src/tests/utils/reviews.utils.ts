@@ -18,7 +18,7 @@ export async function insertOrder(
        insert into orders (request_id, access_token, user_id, status,
          payment_method, delivery_method, first_name, last_name, email, phone,
          promo_discount, delivery_price)
-       select $1, $2, id, $3, 'CASH', 'PICKUP', 'Иван', 'Петров', email,
+       select $1, $2, id, $3, 'CASH', 'PICKUP', 'Jane', 'Doe', email,
          '12025550123', 0, 0
        from users where email = $4
        returning id

@@ -21,7 +21,7 @@ describe('NewUserInput', () => {
     })
   })
 
-  test.each(["o'brien+shop@example.com", 'ivan@xn--80a1acny.xn--p1ai'])(
+  test.each(["o'brien+shop@example.com", 'jane@xn--bcher-kva.xn--p1ai'])(
     'takes the email %s',
     async (email) => {
       expect(await transform({ ...INPUT, email })).toEqual({ ...INPUT, email })
@@ -41,13 +41,13 @@ describe('NewUserInput', () => {
   })
 
   test.each([
-    'Анна-Мария О’Нил',
-    "Jean-Pierre D'Arc",
-    'J. R. R. Tolkien',
-    'J.R.R. Tolkien',
-    'Т.Г.Шевченко',
-    'Martin Luther King Jr.',
-    '李小龙',
+    'Zoë-Marie O’Neil',
+    "Mary-Ann O'Neil",
+    'J. A. B. Smith',
+    'J.A.B. Smith',
+    'J.A.Öberg',
+    'John Adam Smith Jr.',
+    '王小明',
   ])('takes the name %s', async (name) => {
     expect(await transform({ ...INPUT, name })).toEqual({ ...INPUT, name })
   })
@@ -58,7 +58,7 @@ describe('NewUserInput', () => {
     ['email', '"a\r\nBcc: x@evil.com"@example.com', 'INVALID'],
     ['email', 'a\u2028b@example.com', 'INVALID'],
     ['email', 'a\u202Eb@example.com', 'INVALID'],
-    ['email', 'iv\u0430n@example.com', 'INVALID'],
+    ['email', 'j\u0430ne@example.com', 'INVALID'],
     ['email', `${'a'.repeat(250)}@b.io`, 'TOO_LONG'],
     ['password', undefined, 'REQUIRED'],
     ['password', '12345', 'TOO_SHORT'],
@@ -70,7 +70,7 @@ describe('NewUserInput', () => {
     ['name', 'https://evil.io/gift', 'INVALID'],
     ['name', 'http://127.0.0.1', 'INVALID'],
     ['name', 'WWW.EVIL.IO', 'INVALID'],
-    ['name', 'приз.онлайн', 'INVALID'],
+    ['name', 'prize.été', 'INVALID'],
     ['name', 'Ann\nevil.com', 'INVALID'],
     ['phone', '+12025550123', 'INVALID'],
   ])('refuses the %s %j as %s', async (field, value, code) => {

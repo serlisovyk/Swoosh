@@ -26,10 +26,10 @@ import {
 import { acceptEveryCall } from '@/tests/utils/throttler.utils'
 
 const AUTHORS = [
-  ['first@example.com', 'Сергей Лисовик', 3],
-  ['second@example.com', 'Анна', 5],
+  ['first@example.com', 'Jane Doe', 3],
+  ['second@example.com', 'Alice', 5],
   ['third@example.com', null, 1],
-  ['fourth@example.com', 'Олег Котов', 5],
+  ['fourth@example.com', 'John Smith', 5],
 ] as const
 
 function listed(total: number, ...texts: string[]): object {
@@ -104,15 +104,15 @@ describe('the open list of reviews', () => {
       data: {
         reviews: {
           items: [
-            { authorName: 'Олег К.' },
+            { authorName: 'John S.' },
             { authorName: null },
-            { authorName: 'Анна' },
-            { authorName: 'Сергей Л.' },
+            { authorName: 'Alice' },
+            { authorName: 'Jane D.' },
           ],
         },
       },
     })
-    expect(JSON.stringify(answer)).not.toMatch(/example\.com|Лисовик|Котов/)
+    expect(JSON.stringify(answer)).not.toMatch(/example\.com|Doe|Smith/)
   })
 
   test.each(['authorEmail', 'status', 'userId'])(

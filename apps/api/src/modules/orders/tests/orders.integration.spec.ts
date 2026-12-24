@@ -178,7 +178,7 @@ describe('createOrder', () => {
   })
 
   test('orders the cart of a user for a courier', async () => {
-    const user = await registerCustomer(app, 'olga@example.com', 'secret123')
+    const user = await registerCustomer(app, 'john@example.com', 'secret123')
 
     await fillCart(user)
 
@@ -202,7 +202,7 @@ describe('createOrder', () => {
         app,
         'select users.email from orders join users on users.id = user_id',
       ),
-    ).toEqual([{ email: 'olga@example.com' }])
+    ).toEqual([{ email: 'john@example.com' }])
     expect(
       await selectRows(
         app,
@@ -222,7 +222,7 @@ describe('createOrder', () => {
 
   test('adds the guest cart of a signed in user to the order', async () => {
     const guest = await addToCart(app, full, 1)
-    const user = await registerCustomer(app, 'olga@example.com', 'secret123')
+    const user = await registerCustomer(app, 'john@example.com', 'secret123')
 
     await addToCart(app, reduced, 2, user)
 
@@ -486,7 +486,7 @@ describe('createOrder', () => {
     [
       'a wrong email and phone',
       PICKUP_ORDER,
-      { email: 'ivan', phone: '+1 202' },
+      { email: 'jane', phone: '+1 202' },
       { email: 'INVALID', phone: 'INVALID' },
     ],
     [

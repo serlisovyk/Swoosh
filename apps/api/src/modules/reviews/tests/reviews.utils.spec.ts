@@ -3,11 +3,11 @@ import { toShortName } from '../reviews.utils'
 
 describe('toShortName', () => {
   test.each([
-    ['Сергей Лисовик', 'Сергей Л.'],
-    ['  сергей   лисовик  ', 'сергей Л.'],
-    ['Иван Петрович Сидоров', 'Иван С.'],
-    ['Сергей\u00a0Лисовик', 'Сергей Л.'],
-    ['Сергей', 'Сергей'],
+    ['Jane Doe', 'Jane D.'],
+    ['  jane   öberg  ', 'jane Ö.'],
+    ['John Adam Smith', 'John S.'],
+    ['Jane\u00a0Doe', 'Jane D.'],
+    ['Jane', 'Jane'],
     ['   ', null],
     [null, null],
   ])('shows %j as %j', (name, shown) => {

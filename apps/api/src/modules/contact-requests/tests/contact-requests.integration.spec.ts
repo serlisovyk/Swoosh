@@ -27,9 +27,9 @@ const CREATE = `mutation ($input: ContactRequestInput!) {
 }`
 
 const QUESTION = {
-  name: 'Иван',
-  email: 'ivan@example.com',
-  message: 'Когда будет 42 размер?',
+  name: 'Jane',
+  email: 'jane@example.com',
+  message: 'When will size 42 be back?',
 }
 
 const LIST = `query ($input: ContactRequestsInput!) {
@@ -162,17 +162,17 @@ describe('contact requests', () => {
 
       expect(await readRequests()).toEqual([QUESTION])
       expect(await readLetters()).toMatchObject([
-        { to: 'manager@example.com', replyTo: 'ivan@example.com' },
+        { to: 'manager@example.com', replyTo: 'jane@example.com' },
       ])
     })
 
     test('trims the fields and takes the longest ones', async () => {
       const name = 'a'.repeat(100)
-      const message = 'я'.repeat(1000)
+      const message = 'é'.repeat(1000)
 
       await send({
         name: ` ${name} `,
-        email: ' ivan@example.com ',
+        email: ' jane@example.com ',
         message: `\n${message}\n`,
       })
 
@@ -193,15 +193,15 @@ describe('contact requests', () => {
       [{ name: ' ' }, { name: 'REQUIRED' }],
       [{ name: 'a'.repeat(101) }, { name: 'TOO_LONG' }],
       [{ email: '' }, { email: 'REQUIRED' }],
-      [{ email: 'ivan' }, { email: 'INVALID' }],
+      [{ email: 'jane' }, { email: 'INVALID' }],
       [{ email: `${'a'.repeat(250)}@example.com` }, { email: 'TOO_LONG' }],
-      [{ email: 'ivan@example.com, x@example.com' }, { email: 'INVALID' }],
-      [{ email: 'ivan@example.com\r\nBcc: x@evil.com' }, { email: 'INVALID' }],
+      [{ email: 'jane@example.com, x@example.com' }, { email: 'INVALID' }],
+      [{ email: 'jane@example.com\r\nBcc: x@evil.com' }, { email: 'INVALID' }],
       [{ email: '"a\r\nBcc: x@evil.com"@example.com' }, { email: 'INVALID' }],
       [{ email: '"<x@evil.com>, y"@example.com' }, { email: 'INVALID' }],
       [{ email: 'a\u2028b@example.com' }, { email: 'INVALID' }],
       [{ email: 'a\u202Eb@example.com' }, { email: 'INVALID' }],
-      [{ email: 'iv\u0430n@example.com' }, { email: 'INVALID' }],
+      [{ email: 'j\u0430ne@example.com' }, { email: 'INVALID' }],
       [{ message: '\n' }, { message: 'REQUIRED' }],
       [{ message: 'a'.repeat(1001) }, { message: 'TOO_LONG' }],
     ])('refuses %j at its field', async (changes, fields) => {

@@ -17,11 +17,11 @@ const PASSWORD = 'secret123'
 
 const ADDRESS = {
   company: 'Swoosh',
-  region: 'Киевская',
-  city: 'Киев',
-  street: 'Крещатик',
+  region: 'Illinois',
+  city: 'Springfield',
+  street: 'Main Street',
   house: '1/2',
-  postalCode: '01001',
+  postalCode: '62701',
 }
 
 const FIELDS = 'company region city street house postalCode'
@@ -67,7 +67,7 @@ describe('address of a customer', () => {
   })
 
   test('saves an address without its outer spaces', async () => {
-    const body = await updateAddress({ ...ADDRESS, city: '  Киев ' })
+    const body = await updateAddress({ ...ADDRESS, city: '  Springfield ' })
 
     expect(body).toEqual({ data: { updateAddress: ADDRESS } })
     expect(await myAddress()).toEqual({ data: { myAddress: ADDRESS } })
@@ -88,11 +88,11 @@ describe('address of a customer', () => {
     const other = await registerCustomer(app, 'other@example.com', PASSWORD)
 
     await updateAddress(ADDRESS)
-    await updateAddress({ city: 'Львов' }, other)
+    await updateAddress({ city: 'Riverside' }, other)
 
     expect(await myAddress()).toEqual({ data: { myAddress: ADDRESS } })
     expect(await myAddress(other)).toMatchObject({
-      data: { myAddress: { city: 'Львов', street: null } },
+      data: { myAddress: { city: 'Riverside', street: null } },
     })
   })
 

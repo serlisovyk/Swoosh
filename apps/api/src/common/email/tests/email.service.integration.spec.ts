@@ -19,8 +19,8 @@ const JOB_TIMEOUT_MS = 20000
 jest.setTimeout(JOB_TIMEOUT_MS)
 
 const RECIPIENT = {
-  to: 'olena@example.com',
-  name: 'Олена',
+  to: 'jane@example.com',
+  name: 'Jane',
   token: 'a-token',
 }
 

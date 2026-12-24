@@ -5,7 +5,7 @@ import type { WelcomeTemplateProps } from '../email.types'
 import { WelcomeTemplate } from '../templates/welcome'
 
 const PROPS = {
-  name: 'Олена',
+  name: 'Jane',
   shopUrl: 'http://localhost:3100',
   confirmationUrl: 'http://localhost:3100/confirm-email?token=a-token',
 }
@@ -18,7 +18,7 @@ describe('WelcomeTemplate', () => {
   test('greets by name and links to the shop', async () => {
     const html = await renderWelcome(PROPS)
 
-    expect(html).toContain('Hello, Олена!')
+    expect(html).toContain('Hello, Jane!')
     expect(html).toContain('href="http://localhost:3100"')
   })
 
@@ -41,7 +41,7 @@ describe('WelcomeTemplate', () => {
     const text = toPlainText(html)
 
     expect(text).toContain('SWOOSH STORE')
-    expect(text).toContain('Hello, Олена!')
+    expect(text).toContain('Hello, Jane!')
     expect(text).toContain('http://localhost:3100')
   })
 

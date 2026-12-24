@@ -5,9 +5,9 @@ import type { ContactRequestDetails } from '../email.types'
 import { ContactRequestTemplate } from '../templates/contact-request'
 
 const DETAILS = {
-  name: 'Иван',
-  email: 'ivan@example.com',
-  message: 'Когда будет 42 размер?',
+  name: 'Jane',
+  email: 'jane@example.com',
+  message: 'When will size 42 be back?',
 }
 
 async function renderContactRequest(
@@ -20,13 +20,13 @@ describe('ContactRequestTemplate', () => {
   test('shows who asked and what', async () => {
     const text = toPlainText(await renderContactRequest(DETAILS))
 
-    expect(text).toContain('Name: Иван')
-    expect(text).toContain('Email: ivan@example.com')
-    expect(text).toContain('Когда будет 42 размер?')
+    expect(text).toContain('Name: Jane')
+    expect(text).toContain('Email: jane@example.com')
+    expect(text).toContain('When will size 42 be back?')
   })
 
   test('keeps the lines of the message', async () => {
-    const message = 'Здравствуйте!\n\nЕсть ли 42 размер?\n  И 43?'
+    const message = 'Hello!\n\nDo you have size 42?\n  And 43?'
 
     const html = await renderContactRequest({ ...DETAILS, message })
 

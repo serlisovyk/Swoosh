@@ -27,10 +27,10 @@ const CREATE = `mutation ($input: IndividualOrderInput!) {
 }`
 
 const ORDER = {
-  name: 'Иван',
+  name: 'Jane',
   phone: '12025550123',
-  email: 'ivan@example.com',
-  message: 'Ищу Air Max 90, 42 размер',
+  email: 'jane@example.com',
+  message: 'Looking for Air Max 90, size 42',
 }
 
 const LIST = `query ($input: IndividualOrdersInput!) {
@@ -182,7 +182,7 @@ describe('individual orders', () => {
 
       expect(await readOrders()).toEqual([{ ...ORDER, status: 'NEW' }])
       expect(await readLetters()).toMatchObject([
-        { to: 'manager@example.com', replyTo: 'ivan@example.com' },
+        { to: 'manager@example.com', replyTo: 'jane@example.com' },
       ])
     })
 
@@ -201,12 +201,12 @@ describe('individual orders', () => {
 
     test('trims the texts and takes the longest ones', async () => {
       const name = 'a'.repeat(100)
-      const message = 'я'.repeat(1000)
+      const message = 'é'.repeat(1000)
 
       await send({
         ...ORDER,
         name: ` ${name} `,
-        email: ' ivan@example.com ',
+        email: ' jane@example.com ',
         message: `\n${message}\n`,
       })
 
@@ -222,7 +222,7 @@ describe('individual orders', () => {
       [{ phone: '123456789012345678901' }, { phone: 'INVALID' }],
       [{ phone: '+1 202 555-01-23' }, { phone: 'INVALID' }],
       [{ email: '' }, { email: 'REQUIRED' }],
-      [{ email: 'ivan' }, { email: 'INVALID' }],
+      [{ email: 'jane' }, { email: 'INVALID' }],
       [{ email: `${'a'.repeat(250)}@example.com` }, { email: 'TOO_LONG' }],
       [{ email: '"<x@evil.com>, y"@example.com' }, { email: 'INVALID' }],
       [{ message: '\n' }, { message: 'REQUIRED' }],

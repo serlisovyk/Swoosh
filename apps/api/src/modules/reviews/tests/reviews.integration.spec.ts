@@ -60,7 +60,7 @@ describe('reviews of a buyer', () => {
     await resetDatabase(database)
 
     admin = await registerAdmin(app)
-    buyer = await registerBuyer(app, BUYER, 'Сергей Лисовик')
+    buyer = await registerBuyer(app, BUYER, 'Jane Doe')
     other = await registerBuyer(app, OTHER)
 
     jest.restoreAllMocks()
@@ -232,7 +232,7 @@ describe('reviews of a buyer', () => {
         rating: 5,
         status: 'PENDING',
         version: 1,
-        author_name: 'Сергей Лисовик',
+        author_name: 'Jane Doe',
       },
     ])
   })
@@ -320,7 +320,7 @@ describe('reviews of a buyer', () => {
 
     await database.db.$client.query("update reviews set status = 'PUBLISHED'")
     await database.db.$client.query(
-      "update users set name = 'Сергей Новый' where email = $1",
+      "update users set name = 'Jane Smith' where email = $1",
       [BUYER],
     )
 
@@ -335,12 +335,12 @@ describe('reviews of a buyer', () => {
         rating: 5,
         status: 'PENDING',
         version: 2,
-        author_name: 'Сергей Новый',
+        author_name: 'Jane Smith',
       },
     ])
 
     await database.db.$client.query(
-      "update users set name = 'Сергей Лисовик' where email = $1",
+      "update users set name = 'Jane Doe' where email = $1",
       [BUYER],
     )
   })

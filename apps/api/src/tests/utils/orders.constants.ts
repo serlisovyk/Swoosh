@@ -14,9 +14,9 @@ export const REDUCED_OLD_PRICE = 12_000
 export const FULL_PRICE = 10_001
 
 export const PICKUP_ORDER = {
-  firstName: 'Иван',
-  lastName: 'Петров',
-  email: 'ivan@example.com',
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
   phone: '12025550123',
   deliveryMethod: 'PICKUP',
   shopId: 'central',
@@ -24,17 +24,17 @@ export const PICKUP_ORDER = {
 }
 
 export const ADDRESS = {
-  region: 'Киевская',
-  city: 'Киев',
-  street: 'Крещатик',
-  postalCode: '01001',
-  house: '1, кв. 2',
+  region: 'Illinois',
+  city: 'Springfield',
+  street: 'Main Street',
+  postalCode: '62701',
+  house: '1, apt. 2',
 }
 
 export const COURIER_ORDER = {
-  firstName: 'Иван',
-  lastName: 'Петров',
-  email: 'ivan@example.com',
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
   phone: '12025550123',
   deliveryMethod: 'COURIER',
   address: ADDRESS,

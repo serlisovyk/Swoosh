@@ -5,10 +5,10 @@ import type { IndividualOrderDetails } from '../email.types'
 import { IndividualOrderTemplate } from '../templates/individual-order'
 
 const DETAILS = {
-  name: 'Иван',
+  name: 'Jane',
   phone: '12025550123',
-  email: 'ivan@example.com',
-  message: 'Ищу Air Max 90, 42 размер',
+  email: 'jane@example.com',
+  message: 'Looking for Air Max 90, size 42',
 }
 
 async function renderIndividualOrder(
@@ -21,10 +21,10 @@ describe('IndividualOrderTemplate', () => {
   test('shows who asked and what', async () => {
     const text = toPlainText(await renderIndividualOrder(DETAILS))
 
-    expect(text).toContain('Name: Иван')
+    expect(text).toContain('Name: Jane')
     expect(text).toContain('Phone: 12025550123')
-    expect(text).toContain('Email: ivan@example.com')
-    expect(text).toContain('Ищу Air Max 90, 42 размер')
+    expect(text).toContain('Email: jane@example.com')
+    expect(text).toContain('Looking for Air Max 90, size 42')
   })
 
   test.each([undefined, null])(
@@ -37,7 +37,7 @@ describe('IndividualOrderTemplate', () => {
   )
 
   test('keeps the lines of the message', async () => {
-    const message = 'Здравствуйте!\n\nНужен 42 размер.\n  Или 43.'
+    const message = 'Hello!\n\nI need size 42.\n  Or 43.'
 
     const html = await renderIndividualOrder({ ...DETAILS, message })
 

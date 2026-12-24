@@ -319,8 +319,8 @@ describe('email confirmation', () => {
       app,
       cookie,
       `mutation {
-        updateProfile(input: { name: "Olena" }) { name emailConfirmedAt }
-        updateAddress(input: { city: "Kyiv" }) { city }
+        updateProfile(input: { name: "Jane" }) { name emailConfirmedAt }
+        updateAddress(input: { city: "Springfield" }) { city }
         changePassword(
           input: { currentPassword: "${PASSWORD}", password: "new-secret" }
         )
@@ -329,8 +329,8 @@ describe('email confirmation', () => {
 
     expect(body).toEqual({
       data: {
-        updateProfile: { name: 'Olena', emailConfirmedAt: null },
-        updateAddress: { city: 'Kyiv' },
+        updateProfile: { name: 'Jane', emailConfirmedAt: null },
+        updateAddress: { city: 'Springfield' },
         changePassword: true,
       },
     })

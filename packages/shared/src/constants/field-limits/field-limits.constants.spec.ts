@@ -8,22 +8,22 @@ import {
 
 describe('UNQUOTED_ASCII_PATTERN', () => {
   test.each([
-    ['an address', 'ivan@example.com'],
+    ['an address', 'jane@example.com'],
     ['signs before the at', "o'brien+shop@example.com"],
-    ['an international domain as xn--', 'ivan@xn--80a1acny.xn--p1ai'],
+    ['an international domain as xn--', 'jane@xn--bcher-kva.example'],
   ])('accepts %s', (_, value) => {
     expect(UNQUOTED_ASCII_PATTERN.test(value)).toBe(true)
   })
 
   test.each([
     ['an empty string', ''],
-    ['a quote', '"ivan"@example.com'],
-    ['a space', 'iv an@example.com'],
-    ['a line break at the end', 'ivan@example.com\n'],
+    ['a quote', '"jane"@example.com'],
+    ['a space', 'ja ne@example.com'],
+    ['a line break at the end', 'jane@example.com\n'],
     ['a line separator', 'a\u2028b@example.com'],
     ['a direction override', 'a\u202Eb@example.com'],
     ['a full-width comma', 'a\uFF0Cb@example.com'],
-    ['a Cyrillic letter', 'iv\u0430n@example.com'],
+    ['a Cyrillic letter', 'j\u0430ne@example.com'],
   ])('rejects %s', (_, value) => {
     expect(UNQUOTED_ASCII_PATTERN.test(value)).toBe(false)
   })
@@ -71,7 +71,7 @@ describe('SLUG_PATTERN', () => {
     ['a space', 'air max'],
     ['an underscore', 'air_max'],
     ['a slash', 'air/max'],
-    ['letters of another alphabet', 'кеды'],
+    ['a letter with an accent', 'café'],
     ['a line break at the end', 'sneakers\n'],
   ])('rejects %s', (_, slug) => {
     expect(SLUG_PATTERN.test(slug)).toBe(false)

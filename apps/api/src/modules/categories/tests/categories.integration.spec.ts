@@ -29,7 +29,7 @@ const UPDATE = `mutation ($id: ID!, $input: UpdateCategoryInput!) {
 
 const DELETE = 'mutation ($id: ID!) { deleteCategory(id: $id) }'
 
-const SNEAKERS = { name: 'Кроссовки', slug: 'sneakers', position: 1 }
+const SNEAKERS = { name: 'Café sneakers', slug: 'sneakers', position: 1 }
 
 const BOOTS = { name: 'Boots', slug: 'boots', position: 2 }
 
@@ -211,13 +211,13 @@ describe('categories', () => {
   })
 
   test('trims the name', async () => {
-    await create({ ...SNEAKERS, name: '  Кроссовки  ' })
+    await create({ ...SNEAKERS, name: '  Café sneakers  ' })
 
     expect(await findAll()).toEqual({ data: { categories: [SNEAKERS] } })
   })
 
   test.each([
-    ['name', { ...BOOTS, name: 'КРОССОВКИ' }],
+    ['name', { ...BOOTS, name: 'CAFÉ SNEAKERS' }],
     ['slug', { ...BOOTS, slug: 'sneakers' }],
   ])('refuses a taken %s', async (field, input) => {
     await create(SNEAKERS)
@@ -238,7 +238,7 @@ describe('categories', () => {
   })
 
   test.each([
-    ['name', { ...BOOTS, name: 'кроссовки' }],
+    ['name', { ...BOOTS, name: 'café sneakers' }],
     ['slug', { ...BOOTS, slug: 'sneakers' }],
   ])(
     'creates one category when two with one %s come at once',

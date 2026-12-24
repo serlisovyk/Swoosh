@@ -143,7 +143,7 @@ describe('orders at the same moment', () => {
 
   test.each([
     ['a guest', async () => ''],
-    ['a user', () => registerCustomer(app, 'olga@example.com', 'secret123')],
+    ['a user', () => registerCustomer(app, 'john@example.com', 'secret123')],
   ])('answers a repeat of %s with the first order', async (_, signIn) => {
     await insertPromoCode(app, {})
 
@@ -180,7 +180,7 @@ describe('orders at the same moment', () => {
 
   test.each([
     ['a guest', async () => ''],
-    ['a user', () => registerCustomer(app, 'olga@example.com', 'secret123')],
+    ['a user', () => registerCustomer(app, 'john@example.com', 'secret123')],
   ])('makes one order of a form %s sends twice at once', async (_, signIn) => {
     const session = await signIn()
     const added = await addToCart(app, full, 1, session)

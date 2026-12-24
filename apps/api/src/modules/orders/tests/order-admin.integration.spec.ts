@@ -153,15 +153,15 @@ describe('the orders of the admin panel', () => {
   })
 
   test.each([
-    ['a part of the email', 'OLGA@exam'],
+    ['a part of the email', 'ZOE@exam'],
     ['a part of the phone', '7700'],
-    ['the full name', 'ольга коваль'],
+    ['the full name', 'zoë öberg'],
   ])('finds an order by %s', async (_name, search) => {
     await order()
     const wanted = await order({
-      firstName: 'Ольга',
-      lastName: 'Коваль',
-      email: 'olga@example.com',
+      firstName: 'Zoë',
+      lastName: 'Öberg',
+      email: 'zoe@example.com',
       phone: '12027700123',
     })
 
@@ -189,7 +189,7 @@ describe('the orders of the admin panel', () => {
   test('applies the search and the status together', async () => {
     await order()
 
-    const body = await ask({ search: 'ivan', status: 'COMPLETED' })
+    const body = await ask({ search: 'jane', status: 'COMPLETED' })
 
     expect(body).toMatchObject(listed())
   })

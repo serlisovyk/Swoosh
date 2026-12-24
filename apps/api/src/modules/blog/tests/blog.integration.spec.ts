@@ -36,13 +36,13 @@ const ADMIN_ARTICLES = `query ($input: ArticlesInput!) {
 }`
 
 const SIZES = {
-  title: 'Как выбрать размер',
+  title: 'How to choose a size',
   slug: 'sizes',
-  summary: 'Коротко о размерах',
-  text: '  # Размеры\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
+  summary: 'A short guide to sizes',
+  text: '  # Sizes\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
 }
 
-const CARE = { ...SIZES, title: 'Уход', slug: 'care' }
+const CARE = { ...SIZES, title: 'Care', slug: 'care' }
 
 const PUBLISH = `mutation ($id: ID!, $input: PublishArticleInput!) {
   publishArticle(id: $id, input: $input) { publishedAt }
@@ -266,19 +266,19 @@ describe('blog', () => {
 
     await create(CARE)
 
-    expect(await ask(UPDATE, { id, input: { title: ' Новый ' } })).toEqual({
+    expect(await ask(UPDATE, { id, input: { title: ' New ' } })).toEqual({
       data: {
         updateArticle: {
           id,
           ...SIZES,
-          title: 'Новый',
+          title: 'New',
           publishedAt: null,
         },
       },
     })
     expect(await ask(UPDATE, { id, input: {} })).toHaveProperty(
       'data.updateArticle.title',
-      'Новый',
+      'New',
     )
     expect(await ask(DELETE, { id })).toEqual({
       data: { deleteArticle: true },
@@ -349,7 +349,7 @@ describe('blog', () => {
 
     await ask(PUBLISH, { id, input })
 
-    expect(await ask(UPDATE, { id, input: { title: 'Новый' } })).toHaveProperty(
+    expect(await ask(UPDATE, { id, input: { title: 'New' } })).toHaveProperty(
       'data.updateArticle.publishedAt',
       input.publishedAt,
     )
@@ -401,8 +401,8 @@ describe('blog', () => {
     },
   )
 
-  test('takes the longest text in Cyrillic', async () => {
-    const text = 'Ы\n'.repeat(15_000)
+  test('takes the longest text with letters of two bytes', async () => {
+    const text = 'É\n'.repeat(15_000)
 
     const id = await create({ ...SIZES, text })
 
@@ -441,7 +441,7 @@ describe('blog', () => {
     ['an empty summary', { summary: ' ' }, { summary: 'REQUIRED' }],
     ['a long summary', { summary: 'a'.repeat(301) }, { summary: 'TOO_LONG' }],
     ['a blank text', { text: ' \n ' }, { text: 'INVALID' }],
-    ['a long text', { text: 'ы'.repeat(30_001) }, { text: 'TOO_LONG' }],
+    ['a long text', { text: 'é'.repeat(30_001) }, { text: 'TOO_LONG' }],
   ])('refuses %s', async (_, change, fields) => {
     const refused = refusal({ code: 'VALIDATION_FAILED', fields })
 

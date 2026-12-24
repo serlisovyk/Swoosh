@@ -59,7 +59,7 @@ describe('checking of reviews', () => {
 
     admin = await registerAdmin(app)
     manager = await registerBuyer(app, 'manager@example.com')
-    buyer = await registerBuyer(app, BUYER, 'Сергей Лисовик')
+    buyer = await registerBuyer(app, BUYER, 'Jane Doe')
     other = await registerBuyer(app, OTHER)
 
     await database.db.$client.query(
@@ -146,7 +146,7 @@ describe('checking of reviews', () => {
           id: reviewId,
           status: 'PENDING',
           version: 1,
-          authorName: 'Сергей Лисовик',
+          authorName: 'Jane Doe',
           authorEmail: BUYER,
           product: { name: 'Air Max', slug: 'air-max' },
         }),
