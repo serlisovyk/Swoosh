@@ -36,7 +36,7 @@ still planned.
 | Background jobs   | pg-boss on the same PostgreSQL                       | in place |
 | Emails            | Resend; templates with React Email                   | in place |
 | API style         | GraphQL, Apollo, schema generated from Nest classes  | in place |
-| GraphQL types     | GraphQL Code Generator                               | MY-884   |
+| GraphQL types     | GraphQL Code Generator                               | in place |
 | GraphQL client    | Apollo Client                                        | MY-886   |
 | Validation        | class-validator and class-transformer                | in place |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |

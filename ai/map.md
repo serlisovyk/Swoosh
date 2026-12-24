@@ -15,6 +15,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.github/workflows/ci.yml` | The checks of `pnpm verify` on every push               |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
+| `apps/api/schema.graphql`  | The GraphQL schema, written by `pnpm schema:write`      |
 | `apps/api/src/common`      | What Nest creates and features share                    |
 | `.../common/access`        | `@Public()`, `@OptionalUser()`, `@CurrentUser()`        |
 | `.../common/config`        | Environment variables, checked at start                 |
@@ -53,6 +54,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `docker-compose.yml`       | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `docker/storage.json`      | Keys and public reading of the local storage            |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
+| `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, value formats, error codes |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
@@ -71,8 +73,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | ------------- | ------------ | ------------------------------------ | --------------- | ------ |
 | `packages/ui` | `@swoosh/ui` | Design tokens, components, Storybook | 6006, Storybook | MY-822 |
 
-In `turbo.json`, the type check of `web` waits for its build, because Next writes both to `.next`,
-and the watcher of `shared` waits for the first build, because both write to `dist`.
+In `turbo.json`, `build` and `test` wait for `codegen`, the type check of `web` waits for its build,
+because Next writes both to `.next`, and the watcher of `shared` waits for the first build, because
+both write to `dist`.
 
 A taken port is an error, not a silent move to the next one.
 
@@ -81,7 +84,7 @@ A taken port is an error, not a silent move to the next one.
 - `apps/*` may use `packages/*`. A package never imports from an app, an app never from another app.
 - `shared` has no dependencies and runs in Node and in the browser.
 - `ui` knows nothing about Next: no import of `next/*`.
-- Types of API responses will come from the GraphQL schema, not from `shared`.
+- Types of API responses come from the GraphQL schema, not from `shared`.
 
 ## Left out on purpose
 

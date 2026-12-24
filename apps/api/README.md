@@ -172,3 +172,7 @@ Run them here. The app loads the compiled `@swoosh/shared`; from the root,
   `@swoosh/shared`.
 - `pnpm build` compiles to `dist` without checking types; `pnpm start` runs the result.
 - `pnpm typecheck`, `pnpm test` and `pnpm test:integration` check the app.
+- `pnpm schema:write` writes `schema.graphql`, from which the front ends generate their types. It
+  needs neither `.env` nor a database. Run it after a change of the GraphQL schema and after a merge
+  conflict in the file; `pnpm test` fails while the file is out of date. It needs the compiled
+  `@swoosh/shared`, so on a fresh clone run `pnpm build` in the root first.

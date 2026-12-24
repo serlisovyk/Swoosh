@@ -39,7 +39,9 @@ A request goes one way: resolver or controller, service, repository.
   cannot send GraphQL, such as a payment service, and is agreed with the author first.
 - The schema is built from classes. Every field names its type in the decorator when TypeScript
   cannot say it: a number, a list, an enum, a nullable value.
-- The schema is built in memory at start and is not kept in git.
+- The schema is built in memory at start. Its copy `apps/api/schema.graphql` is kept in git for the
+  front ends: after a change of a resolver or of a GraphQL class write it with `pnpm schema:write`
+  and commit it. `pnpm test` fails while it is out of date.
 - Every list has a bounded page size: nothing else limits the depth or the cost of a query. A list
   with numbered pages takes them from `common/pagination`; its search and order are its own, and the
   order ends with a unique column.

@@ -12,6 +12,15 @@ For `apps/web`, `apps/admin` and `packages/ui` (the last one planned, MY-822).
 - List keys are stable ids, not indexes.
 - A component that both front ends need goes to `ui`; one that a single app needs stays in the app.
 
+## Requests
+
+- A request is a `.graphql` file in `graphql/` of its feature. Its operations have names that are
+  unique in the app.
+- `codegen` turns it into `<Name>Document`, with the types of its result and variables, in
+  `src/shared/graphql/generated.ts`. That file is not kept in git and is never edited.
+- A new scalar of the schema gets its type in `codegen.ts`: without it the generator fails.
+- Only the storefront has the generator; the admin panel gets it with its first request.
+
 ## State and effects
 
 - An effect only connects to something outside React and cleans up after itself. A reaction to a
