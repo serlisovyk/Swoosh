@@ -75,12 +75,15 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - An import names no extension and no `index`: `./products`. SWC completes the path when it builds
   the API and `packages/shared`.
 - In `apps/api` another folder of `common`, `modules` or `shared` is reached through the alias:
-  `@/common/config`. Inside its own folder a file is reached by a relative path.
+  `@/common/config`. In `packages/ui` it is `@ui/`: `@ui/components/icon`. Both apps compile that
+  package as source, so their `tsconfig.json` names the same alias, and `@/` there is the folder of
+  the app. Inside its own folder a file is reached by a relative path.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.
-- In `apps/api` the parent and sibling files go by role: `module`, `resolver`, `controller`,
-  `middleware`, `service`, `repository`, `storage`, `schema`, `tables`, `input`, `decorator`,
-  `guard`, `filter`, `exception`, `utils`, `config`, `constants`, `types`, then the rest.
+- The parent and sibling files, and the aliases of `packages/ui`, go by role: `module`, `resolver`,
+  `controller`, `middleware`, `service`, `repository`, `storage`, `schema`, `tables`, `input`,
+  `decorator`, `guard`, `filter`, `exception`, `utils`, `config`, `constants`, `types`, then the
+  rest.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

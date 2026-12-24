@@ -25,13 +25,14 @@ its [README](apps/api/README.md#environment) lists the values, and
 Start everything, or one app:
 
 ```bash
-pnpm dev                             # all three; Ctrl+C stops them
-pnpm dev --filter=@swoosh/api...     # http://localhost:4100
-pnpm dev --filter=@swoosh/web...     # http://localhost:3100
-pnpm dev --filter=@swoosh/admin...   # http://localhost:5200
+pnpm dev                                                 # everything; Ctrl+C stops it
+pnpm dev --filter=@swoosh/api --filter=@swoosh/shared    # http://localhost:4100
+pnpm dev --filter=@swoosh/web --filter=@swoosh/shared    # http://localhost:3100
+pnpm dev --filter=@swoosh/admin --filter=@swoosh/shared  # http://localhost:5200
+pnpm dev --filter=@swoosh/ui                             # Storybook, http://localhost:6006
 ```
 
-The dots after a name add the packages it uses, so a change in `shared` is picked up too.
+The second filter picks up a change in `shared` too.
 
 ## Checks
 
@@ -49,6 +50,7 @@ repository. Before a commit, a hook checks and formats the staged files.
 - [`apps/web`](apps/web/README.md): the storefront, Next
 - [`apps/admin`](apps/admin/README.md): the admin panel, React and Vite
 - [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
+- [`packages/ui`](packages/ui/README.md): design tokens and components, Storybook
 
 ## Documents
 

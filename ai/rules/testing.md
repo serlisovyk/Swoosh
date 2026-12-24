@@ -19,6 +19,8 @@ which Jest cannot load without that flag.
 - The API through its public entry, in process: the result and each error, including input that is
   refused and access that is denied.
 - Components by what a person sees and does: each state that looks different.
+- Every component of `@swoosh/ui`: no accessibility violations, with `findViolations`. It cannot see
+  the contrast: that is read in the accessibility panel of Storybook.
 - Every app: that it starts and answers or renders.
 
 Not tested: plain constant values (a regular expression is tested), styles, the internals of a

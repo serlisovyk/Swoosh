@@ -10,9 +10,12 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 
 ## Tokens
 
-- Colors, fonts and repeated sizes are CSS variables. The values come from the Figma design.
+- Colors, font sizes, weights, line heights, radii, borders and durations are CSS variables. The
+  values come from the Figma design. A size that only one component has, such as its padding, is a
+  variable at the top of that component: `--button-padding`.
 - A token is added when a component needs it, not in advance. A module does not repeat a raw value
   that has a token.
+- No `font` shorthand: each property is written on its own.
 
 ## Layout
 

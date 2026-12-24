@@ -1,6 +1,6 @@
 # React
 
-For `apps/web`, `apps/admin` and `packages/ui` (the last one planned, MY-822).
+For `apps/web`, `apps/admin` and `packages/ui`.
 
 ## Components
 
@@ -10,7 +10,8 @@ For `apps/web`, `apps/admin` and `packages/ui` (the last one planned, MY-822).
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
 - `condition && <Element />` for optional markup; a number is compared first: `count > 0 &&`.
 - List keys are stable ids, not indexes.
-- A component that both front ends need goes to `ui`; one that a single app needs stays in the app.
+- A component that knows nothing about the shop goes to `ui`, even when one app needs it so far. One
+  that knows the shop stays in its app.
 
 ## Requests
 
@@ -40,15 +41,21 @@ For `apps/web`, `apps/admin` and `packages/ui` (the last one planned, MY-822).
 ## `@swoosh/ui`
 
 - Components know nothing about the shop, the router or the API: they take props.
-- A link component is passed in from outside (borders: `ai/map.md`).
+- A link component is passed in from outside, through `as` (borders: `ai/map.md`).
+- An icon is `<Icon name="..." />`. A new one is added to the list of `Icon`; `lucide-react` is
+  imported nowhere else.
 - Every component has a story for each variant and state.
+- The folder of a component holds the component, its styles, its tests, its stories and an
+  `index.tsx`. Types, constants and helpers lie in `src/types`, `src/constants` and `src/utils`.
+- A component that belongs to another one lies in a folder of its own inside that one:
+  `button/button-content/`. Other components do not import it from there.
 
 ## Accessibility
 
 - Real elements: `<button>` for an action, `<a>` for navigation. A `div` with `onClick` is a
   mistake.
 - Every field has a visible label; every other control has a name from its text or `aria-label`.
-- A field with an error has `aria-invalid` and points to its message.
+- A field with an error has `aria-invalid` and points to its message, which stands under the field.
 - Everything works from the keyboard, and the focus is visible.
 - One `h1` per page, no skipped heading levels. An image has a meaningful `alt`, or an empty one
   when it is decoration.

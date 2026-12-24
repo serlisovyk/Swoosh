@@ -148,14 +148,13 @@ look and the old code only helps to build it. The design has no admin screens.
   `Link`.
 - **Font**: the design uses Pragmatica, a commercial font. IBM Plex Sans replaces it, as in the old
   shop **[proposed]**, with the Cyrillic subset, which the old shop did not load. The storefront
-  loads it with `next/font`, the admin panel and Storybook from a local font package; each sets the
-  font variable **[proposed]**.
-- **Storybook** shows every variant and state. An accessibility violation in a story fails the
-  tests.
+  loads it with `next/font`, the admin panel and Storybook from the files in `@swoosh/ui`.
+- **Storybook** shows every variant and state, with an accessibility panel. The tests of a component
+  check its accessibility with `axe-core` and fail on a violation; they do not open Storybook.
 
 The design has white text on the orange button. Its contrast is about 2.9 to 1, and WCAG AA asks for
-4.5. The text stays white because the design is followed; the contrast rule is switched off for the
-orange button only, with a note why **[proposed]**.
+4.5. The text stays white because the design is followed. The tests cannot measure contrast, the
+panel of Storybook reports it, and `ai/decisions/2026-12-24-ui-package.md` records the exception.
 
 ### Linter and formatter
 

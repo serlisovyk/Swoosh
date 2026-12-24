@@ -58,6 +58,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop name, value formats, error codes |
+| `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |
 | `ai/task-template.md`      | Structure of a task in the tracker                      |
@@ -67,12 +68,6 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `ai/decisions/`            | Dated decisions with their reasons                      |
 | `ai/superpowers/specs/`    | Designs                                                 |
 | `ai/superpowers/plans/`    | Plans of tasks                                          |
-
-## Planned
-
-| Path          | Package      | What it will be                      | Port            | Task   |
-| ------------- | ------------ | ------------------------------------ | --------------- | ------ |
-| `packages/ui` | `@swoosh/ui` | Design tokens, components, Storybook | 6006, Storybook | MY-822 |
 
 In `turbo.json`, `build` and `test` wait for `codegen`, the type check of `web` waits for its build,
 because Next writes both to `.next`, and the watcher of `shared` waits for the first build, because

@@ -48,3 +48,4 @@ without being asked; the author confirms it.
 - [No state manager](2026-12-23-no-state-manager.md)
 - [Own components, toasts and sliders included](2026-12-23-own-components.md)
 - [React Router in the admin panel](2026-12-23-react-router.md)
+- [What belongs in `@swoosh/ui`, its icons and its colors](2026-12-24-ui-package.md)

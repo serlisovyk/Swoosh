@@ -6,7 +6,8 @@ Modules. For now it is one placeholder page with the shop name.
 ## Commands
 
 Run them here. The app loads the compiled `@swoosh/shared`; from the root,
-`pnpm dev --filter=@swoosh/web...`, `pnpm build` and `pnpm test` compile it first.
+`pnpm dev --filter=@swoosh/web --filter=@swoosh/shared`, `pnpm build` and `pnpm test` compile it
+first.
 
 - `pnpm dev` starts the development server on http://localhost:3100.
 - `pnpm build` builds the app, and `pnpm start` serves that build on the same port.
