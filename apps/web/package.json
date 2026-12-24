@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3100",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "codegen:watch": "graphql-codegen --config codegen.ts --watch",
     "build": "next build",
     "start": "next start --port 3100",
     "typecheck": "next typegen && tsc",
@@ -18,7 +20,12 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/typed-document-node": "^8.0.0",
+    "@graphql-codegen/typescript-operations": "^7.0.5",
+    "@graphql-typed-document-node/core": "^3.3.0",
     "@jest/globals": "catalog:",
+    "@parcel/watcher": "^2.6.0",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
     "@testing-library/dom": "catalog:",
@@ -27,6 +34,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "babel-plugin-react-compiler": "catalog:",
+    "graphql": "catalog:",
     "identity-obj-proxy": "catalog:",
     "jest": "catalog:",
     "jest-environment-jsdom": "catalog:",

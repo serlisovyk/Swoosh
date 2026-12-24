@@ -2,8 +2,21 @@
   "$schema": "./node_modules/turbo/schema.json",
   "globalDependencies": ["tsconfig.base.json"],
   "tasks": {
+    "codegen": {
+      "inputs": [
+        "package.json",
+        "codegen.ts",
+        "src/**/*.graphql",
+        "$TURBO_ROOT$/apps/api/schema.graphql"
+      ],
+      "outputs": ["src/shared/graphql/generated.ts"]
+    },
+    "codegen:watch": {
+      "cache": false,
+      "persistent": true
+    },
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "codegen"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
@@ -14,7 +27,7 @@
       "dependsOn": ["^typecheck", "build"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build", "codegen"]
     },
     "test:integration": {
       "dependsOn": ["^build"],
@@ -27,6 +40,12 @@
     },
     "dev": {
       "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@swoosh/web#dev": {
+      "dependsOn": ["^build", "codegen"],
+      "with": ["codegen:watch"],
       "cache": false,
       "persistent": true
     }

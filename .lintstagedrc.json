@@ -1,5 +1,6 @@
 {
   "*.{ts,tsx}": ["oxlint --fix", "oxfmt"],
   "*.css": ["stylelint --fix", "oxfmt"],
+  "*.graphql": "oxfmt --no-error-on-unmatched-pattern",
   "*.{html,json,md,yaml,yml}": "oxfmt --no-error-on-unmatched-pattern"
 }
