@@ -19,8 +19,9 @@ the session cookie and who may call what:
 [accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md). Its removal by the
 owner: [deletion of an account](../../ai/superpowers/specs/2026-12-24-account-deletion-design.md). A
 forgotten password:
-[password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md). The profile, the
-address, the password and the users:
+[password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md). A new email:
+[change of the email](../../ai/superpowers/specs/2026-12-24-email-change-design.md). The profile,
+the address, the password and the users:
 [profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md). The proof that an
 email is the user's:
 [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
