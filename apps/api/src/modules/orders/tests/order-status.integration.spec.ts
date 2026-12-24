@@ -30,6 +30,7 @@ import {
 } from '@/tests/utils/orders.constants'
 import {
   createOrderProducts,
+  findToken,
   insertPromoCode,
   placeOrder,
   selectRows,
@@ -155,6 +156,22 @@ describe('changeOrderStatus', () => {
     return selectRows(app, 'select uses from promo_codes')
   }
 
+  async function findLetters(): Promise<unknown[]> {
+    return selectRows(
+      app,
+      `select data->>'to' as "to", data->>'subject' as subject
+      from pgboss.job where name = 'send-email'`,
+    )
+  }
+
+  async function findLetterText(): Promise<string> {
+    const { rows } = await database.db.$client.query<{ text: string }>(
+      "select data->>'text' as text from pgboss.job where name = 'send-email'",
+    )
+
+    return rows[0]?.text ?? ''
+  }
+
   async function atTheSameMoment(
     ...writes: (() => Promise<unknown>)[]
   ): Promise<string> {
@@ -239,6 +256,57 @@ describe('changeOrderStatus', () => {
 
     expect(await change(id, 'CANCELLED', cookie)).toMatchObject(refusal(code))
     expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+  })
+
+  test.each([
+    ['COMPLETED', 'выполнен'],
+    ['CANCELLED', 'отменён'],
+  ])('tells the buyer by email about %s', async (status, label) => {
+    const id = await order()
+    const token = await findToken(app, id)
+    await query('delete from pgboss.job')
+
+    await change(id, status)
+
+    expect(await findLetters()).toEqual([
+      {
+        to: PICKUP_ORDER.email,
+        subject: expect.stringMatching(new RegExp(`^Заказ № \\d+: ${label}$`)),
+      },
+    ])
+    expect(await findLetterText()).toContain(`/order?token=${token}`)
+  })
+
+  test('sends one letter for two cancellations at once', async () => {
+    const id = await order()
+    await query('delete from pgboss.job')
+
+    await atTheSameMoment(
+      () => change(id, 'CANCELLED'),
+      () => change(id, 'CANCELLED'),
+    )
+
+    expect(await findLetters()).toHaveLength(1)
+  })
+
+  test('changes nothing when the letter can not be queued', async () => {
+    const id = await orderWithCode()
+    await query(`
+      create function refuse() returns trigger language plpgsql
+        as $$ begin raise exception 'refused'; end $$;
+      create trigger refuse before insert on pgboss.job
+        for each row when (new.name = 'send-email')
+        execute function refuse();
+    `)
+
+    const body = await change(id, 'CANCELLED')
+
+    await query('drop function refuse cascade')
+
+    expect(body).toMatchObject(refusal('INTERNAL'))
+    expect(await findStatus()).toBe('PROCESSING')
+    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findUses()).toEqual([{ uses: 1 }])
   })
 
   test('returns the pairs and the use of the code on a cancellation', async () => {

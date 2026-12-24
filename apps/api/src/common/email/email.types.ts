@@ -85,6 +85,21 @@ export interface OrderRecipient extends OrderDetails {
   token: string
 }
 
+export interface OrderStatusDetails {
+  number: number
+  status: string
+}
+
+export interface OrderStatusRecipient extends OrderStatusDetails {
+  to: string
+  token: string
+}
+
+export interface OrderStatusTemplateProps extends OrderStatusDetails {
+  orderUrl: string
+  shopUrl: string
+}
+
 export interface OrderTemplateProps extends OrderDetails {
   orderUrl: string
   shopUrl: string

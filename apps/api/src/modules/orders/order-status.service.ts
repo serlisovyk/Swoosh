@@ -1,13 +1,18 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
+import { EmailService } from '@/common/email'
 import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/products'
 import { PromoCodesService } from '@/modules/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
 import { findStatusSources } from './orders.utils'
-import { ORDER_NOT_FOUND_MESSAGE, ORDER_STATUS } from './orders.constants'
+import {
+  ORDER_NOT_FOUND_MESSAGE,
+  ORDER_STATUS,
+  ORDER_STATUS_LABELS,
+} from './orders.constants'
 import type { OrderRow, OrderStatus } from './orders.types'
 
 @Injectable()
@@ -16,6 +21,7 @@ export class OrderStatusService {
     private readonly ordersRepository: OrdersRepository,
     private readonly productsService: ProductsService,
     private readonly promoCodesService: PromoCodesService,
+    private readonly emailService: EmailService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -59,7 +65,7 @@ export class OrderStatusService {
     return true
   }
 
-  private move(
+  private async move(
     id: string,
     status: OrderStatus,
     authorId: string | null,
@@ -71,12 +77,30 @@ export class OrderStatusService {
       statusChangedBy: authorId,
     }
 
-    return this.ordersRepository.changeStatus(
+    const order = await this.ordersRepository.changeStatus(
       id,
       findStatusSources(status),
       change,
       transaction,
     )
+
+    if (order) await this.sendLetter(order, transaction)
+
+    return order
+  }
+
+  private async sendLetter(
+    { email, accessToken, number, status }: OrderRow,
+    transaction: Transaction,
+  ): Promise<void> {
+    const letter = {
+      to: email,
+      token: accessToken,
+      number,
+      status: ORDER_STATUS_LABELS[status],
+    }
+
+    await this.emailService.sendOrderStatus(letter, transaction)
   }
 
   private async refuse(id: string, transaction: Transaction): Promise<never> {

@@ -13,6 +13,12 @@ export const ORDER_STATUS_TRANSITIONS = {
   [ORDER_STATUS.CANCELLED]: [],
 } as const
 
+export const ORDER_STATUS_LABELS = {
+  [ORDER_STATUS.PROCESSING]: 'в обработке',
+  [ORDER_STATUS.COMPLETED]: 'выполнен',
+  [ORDER_STATUS.CANCELLED]: 'отменён',
+}
+
 export const PAYMENT_METHOD = {
   ONLINE: 'ONLINE',
   CARD_ON_RECEIPT: 'CARD_ON_RECEIPT',

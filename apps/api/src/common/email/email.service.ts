@@ -25,6 +25,7 @@ import type {
   Email,
   IndividualOrderDetails,
   OrderRecipient,
+  OrderStatusRecipient,
   PasswordResetRecipient,
   ResendSender,
   WelcomeRecipient,
@@ -32,6 +33,7 @@ import type {
 import { ContactRequestTemplate } from './templates/contact-request'
 import { IndividualOrderTemplate } from './templates/individual-order'
 import { OrderTemplate } from './templates/order'
+import { OrderStatusTemplate } from './templates/order-status'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 
@@ -139,6 +141,22 @@ export class EmailService {
     })
 
     const subject = `Заказ № ${details.number} в ${SHOP_NAME}`
+
+    await this.send({ to, subject, content }, transaction)
+  }
+
+  async sendOrderStatus(
+    { to, token, number, status }: OrderStatusRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(OrderStatusTemplate, {
+      number,
+      status,
+      shopUrl: this.shopUrl,
+      orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
+    })
+
+    const subject = `Заказ № ${number}: ${status}`
 
     await this.send({ to, subject, content }, transaction)
   }
