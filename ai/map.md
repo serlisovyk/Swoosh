@@ -42,7 +42,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../modules/newsletter`   | Addresses left in the newsletter form                   |
 | `.../modules/orders`       | Checkout, the history of orders and their statuses      |
-| `.../modules/payments`     | Online payment by Stripe Checkout and refunds           |
+| `.../modules/payments`     | Payment by Stripe Checkout, refunds, unpaid orders      |
 | `.../modules/photos`       | Sizes and files of the photos of products and articles  |
 | `.../modules/products`     | Products: colors, sizes, stock, photos, rating; catalog |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |

@@ -11,8 +11,8 @@ real money may move, and card data must never reach it.
 
 - Stripe Checkout, the page that Stripe hosts, through the library `stripe`. The API makes a session
   and answers its address.
-- The shop learns about money from signed notifications only, never from the redirect of the
-  browser.
+- The shop learns about money from Stripe only, by its signed notifications and by asking it on a
+  schedule, never from the redirect of the browser.
 - Test mode only: the API does not start with a key of the live mode.
 - Refunds are of the whole total, by an administrator. Money that an order does not take is returned
   by itself.

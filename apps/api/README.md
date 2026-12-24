@@ -168,6 +168,10 @@ stripe listen --events checkout.session.completed,checkout.session.expired,refun
 
 In production the same five events go to `POST /payments/stripe/webhook`.
 
+Every 5 minutes the API asks Stripe about the payments that have no notification yet, so without
+`stripe listen` a paid order becomes `PAID` some minutes later. The same job cancels an `ONLINE`
+order that was not paid in 2 hours. Without the two keys it does nothing.
+
 ## Administrator
 
 With the migrations applied and the project built by `pnpm build` in the root, run the command here
