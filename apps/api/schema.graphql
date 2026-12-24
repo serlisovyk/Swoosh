@@ -201,6 +201,7 @@ type CatalogProduct {
   oldPrice: Int
   photo: CatalogPhoto
   price: Int!
+  rating: ProductRating!
   slug: String!
 }
 
@@ -596,6 +597,7 @@ type Product {
   oldPrice: Int
   photos: [ProductPhoto!]!
   price: Int!
+  rating: ProductRating!
   slug: String!
 }
 
@@ -633,6 +635,12 @@ type ProductPhoto {
   fileId: ID!
   sizes: [PhotoSize!]!
   state: PhotoState!
+}
+
+type ProductRating {
+  average: Float
+  breakdown: [RatingCount!]!
+  count: Int!
 }
 
 type ProductSize {
@@ -749,6 +757,11 @@ type Query {
   reviews(input: ReviewsInput!): ReviewsPage!
   system: SystemInfo!
   users(input: UsersInput!): UsersPage!
+}
+
+type RatingCount {
+  count: Int!
+  rating: Int!
 }
 
 input RequestPasswordResetInput {

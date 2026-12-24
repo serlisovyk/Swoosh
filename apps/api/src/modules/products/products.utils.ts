@@ -1,4 +1,9 @@
-import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+import {
+  FIELD_ERROR_CODE,
+  REVIEW_RATING_MAX,
+  REVIEW_RATING_MIN,
+  type FieldErrors,
+} from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
 import type { Category } from '@/modules/categories'
 import { PHOTO_STATE } from '@/modules/photos'
@@ -14,11 +19,14 @@ import type {
   ColorToSave,
   PhotoOfProduct,
   Product,
+  ProductRating,
   ProductRow,
   ProductSizeRows,
   SizeRow,
   SizeWithProduct,
   ReturnedStock,
+  RatingCount,
+  RatingCountOfProduct,
 } from './products.types'
 
 export function findMainPhoto(
@@ -44,15 +52,47 @@ export function toDiscountPercent(
   return Math.min(Math.max(percent, MIN_DISCOUNT_PERCENT), MAX_DISCOUNT_PERCENT)
 }
 
+export function toProductRating(counts: RatingCount[]): ProductRating {
+  const countByRating = new Map(
+    counts.map(({ rating, count }) => [rating, count]),
+  )
+
+  const ratings = Array.from(
+    { length: REVIEW_RATING_MAX - REVIEW_RATING_MIN + 1 },
+    (_, index) => REVIEW_RATING_MAX - index,
+  )
+
+  const breakdown = ratings.map((rating) => ({
+    rating,
+    count: countByRating.get(rating) ?? 0,
+  }))
+
+  const count = breakdown.reduce((total, item) => total + item.count, 0)
+  const sum = breakdown.reduce(
+    (total, item) => total + item.rating * item.count,
+    0,
+  )
+
+  const average = count ? Math.round((sum * 10) / count) / 10 : null
+
+  return { average, count, breakdown }
+}
+
 export function toProducts(
   rows: ProductRow[],
   colorSizes: ColorSizeRow[],
   categories: Category[],
   photos: PhotoOfProduct[],
+  ratingCounts: RatingCountOfProduct[],
 ): Product[] {
   const colorsByProductId = groupColors(colorSizes)
 
   const photosByProductId = Map.groupBy(photos, ({ productId }) => productId)
+
+  const countsByProductId = Map.groupBy(
+    ratingCounts,
+    ({ productId }) => productId,
+  )
 
   const categoryById = new Map(
     categories.map((category) => [category.id, category]),
@@ -67,7 +107,9 @@ export function toProducts(
 
     const ownPhotos = photosByProductId.get(row.id) ?? []
 
-    return { ...row, category, colors, photos: ownPhotos }
+    const rating = toProductRating(countsByProductId.get(row.id) ?? [])
+
+    return { ...row, category, colors, photos: ownPhotos, rating }
   })
 }
 

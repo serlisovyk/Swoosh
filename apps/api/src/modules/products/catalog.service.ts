@@ -7,6 +7,7 @@ import {
 import { CategoriesService } from '@/modules/categories'
 import { ProductPhotosService } from './product-photos.service'
 import { CatalogRepository } from './catalog.repository'
+import { ProductRatingsRepository } from './product-ratings.repository'
 import type { ProductsInput } from './catalog.input'
 import { toCatalogProducts } from './catalog.utils'
 import type { CatalogProduct, ProductFilters } from './catalog.types'
@@ -18,6 +19,7 @@ export class CatalogService {
     private readonly catalogRepository: CatalogRepository,
     private readonly categoriesService: CategoriesService,
     private readonly productPhotosService: ProductPhotosService,
+    private readonly productRatingsRepository: ProductRatingsRepository,
   ) {}
 
   async findPage(input: ProductsInput): Promise<Page<CatalogProduct>> {
@@ -74,18 +76,22 @@ export class CatalogService {
     const productIds = rows.map(({ id }) => id)
     const categoryIds = rows.map(({ categoryId }) => categoryId)
 
-    const [colors, photos, idsInStock, categories] = await Promise.all([
+    const parts = await Promise.all([
       this.catalogRepository.findColors(productIds),
       this.productPhotosService.findByProductIds(productIds),
       this.catalogRepository.findIdsInStock(productIds),
       this.categoriesService.findByIds(categoryIds),
+      this.productRatingsRepository.findCounts(productIds),
     ])
+
+    const [colors, photos, idsInStock, categories, ratingCounts] = parts
 
     return toCatalogProducts(rows, {
       colors,
       photos,
       idsInStock,
       categories,
+      ratingCounts,
     })
   }
 }

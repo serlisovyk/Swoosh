@@ -8,6 +8,7 @@ import { ProductPhotosService } from './product-photos.service'
 import { ProductsService } from './products.service'
 import { CatalogRepository } from './catalog.repository'
 import { ProductPhotosRepository } from './product-photos.repository'
+import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 
 @Module({
@@ -18,6 +19,7 @@ import { ProductsRepository } from './products.repository'
     ProductPhotosService,
     ProductsRepository,
     ProductPhotosRepository,
+    ProductRatingsRepository,
     CatalogResolver,
     CatalogService,
     CatalogRepository,

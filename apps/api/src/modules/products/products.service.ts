@@ -6,6 +6,7 @@ import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/categories'
 import { ProductPhotosService } from './product-photos.service'
+import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 import type {
   AdminProductsInput,
@@ -43,6 +44,7 @@ export class ProductsService {
     private readonly productsRepository: ProductsRepository,
     private readonly categoriesService: CategoriesService,
     private readonly productPhotosService: ProductPhotosService,
+    private readonly productRatingsRepository: ProductRatingsRepository,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -238,12 +240,13 @@ export class ProductsService {
     const productIds = rows.map(({ id }) => id)
     const categoryIds = rows.map(({ categoryId }) => categoryId)
 
-    const [colorSizes, categories, photos] = await Promise.all([
+    const [colorSizes, categories, photos, ratingCounts] = await Promise.all([
       this.productsRepository.findColorSizes(productIds),
       this.categoriesService.findByIds(categoryIds),
       this.productPhotosService.findByProductIds(productIds),
+      this.productRatingsRepository.findCounts(productIds),
     ])
 
-    return toProducts(rows, colorSizes, categories, photos)
+    return toProducts(rows, colorSizes, categories, photos, ratingCounts)
   }
 }

@@ -1,0 +1,28 @@
+import { Injectable } from '@nestjs/common'
+import { and, count, eq, inArray } from 'drizzle-orm'
+import { DatabaseService } from '@/common/database'
+import { REVIEW_STATUS } from '@/modules/reviews/reviews.constants'
+import { reviews } from '@/modules/reviews/reviews.tables'
+import type { RatingCountOfProduct } from './products.types'
+
+@Injectable()
+export class ProductRatingsRepository {
+  constructor(private readonly databaseService: DatabaseService) {}
+
+  findCounts(productIds: string[]): Promise<RatingCountOfProduct[]> {
+    return this.databaseService.db
+      .select({
+        productId: reviews.productId,
+        rating: reviews.rating,
+        count: count(),
+      })
+      .from(reviews)
+      .where(
+        and(
+          inArray(reviews.productId, productIds),
+          eq(reviews.status, REVIEW_STATUS.PUBLISHED),
+        ),
+      )
+      .groupBy(reviews.productId, reviews.rating)
+  }
+}

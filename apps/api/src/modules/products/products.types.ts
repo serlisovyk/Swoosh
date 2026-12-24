@@ -62,6 +62,31 @@ export class ProductColor {
 export class ProductPhoto extends Photo {}
 
 @ObjectType()
+export class RatingCount {
+  @Field(() => Int)
+  rating!: number
+
+  @Field(() => Int)
+  count!: number
+}
+
+@ObjectType()
+export class ProductRating {
+  @Field(() => Float, { nullable: true })
+  average!: number | null
+
+  @Field(() => Int)
+  count!: number
+
+  @Field(() => [RatingCount])
+  breakdown!: RatingCount[]
+}
+
+export interface RatingCountOfProduct extends RatingCount {
+  productId: string
+}
+
+@ObjectType()
 export class Product {
   @Field(() => ID)
   id!: string
@@ -92,6 +117,9 @@ export class Product {
 
   @Field(() => [ProductPhoto])
   photos!: ProductPhoto[]
+
+  @Field(() => ProductRating)
+  rating!: ProductRating
 
   @Field()
   isHit!: boolean

@@ -2,6 +2,7 @@ import { describe, expect, test } from '@jest/globals'
 import {
   toChangedSizes,
   toDiscountPercent,
+  toProductRating,
   toReturnedSizes,
 } from '../products.utils'
 
@@ -72,5 +73,57 @@ describe('toChangedSizes', () => {
     expect(() => toChangedSizes(rows, changes)).toThrow(
       expect.objectContaining({ fields }),
     )
+  })
+})
+
+describe('toProductRating', () => {
+  test('gives no average and five zeros without a review', () => {
+    expect(toProductRating([])).toEqual({
+      average: null,
+      count: 0,
+      breakdown: [
+        { rating: 5, count: 0 },
+        { rating: 4, count: 0 },
+        { rating: 3, count: 0 },
+        { rating: 2, count: 0 },
+        { rating: 1, count: 0 },
+      ],
+    })
+  })
+
+  test('counts the reviews and puts each rating in its place', () => {
+    const counts = [
+      { rating: 1, count: 1 },
+      { rating: 5, count: 3 },
+    ]
+
+    expect(toProductRating(counts)).toEqual({
+      average: 4,
+      count: 4,
+      breakdown: [
+        { rating: 5, count: 3 },
+        { rating: 4, count: 0 },
+        { rating: 3, count: 0 },
+        { rating: 2, count: 0 },
+        { rating: 1, count: 1 },
+      ],
+    })
+  })
+
+  test.each([
+    [[5, 4, 4, 4], 4.3],
+    [[5, 5, 4], 4.7],
+    [[4, 4, 5], 4.3],
+    [[...Array<number>(24).fill(5), 4], 5],
+    [[1], 1],
+  ])('rounds the average of %j to one decimal, half up', (ratings, average) => {
+    const grouped = Map.groupBy(ratings, (rating) => rating)
+
+    const rows = [...grouped].map(([rating, same]) => ({
+      rating,
+      count: same.length,
+    }))
+
+    expect(toProductRating(rows).average).toBe(average)
   })
 })

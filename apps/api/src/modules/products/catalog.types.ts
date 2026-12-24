@@ -13,7 +13,9 @@ import {
   Product,
   ProductColor,
   ProductPhoto,
+  ProductRating,
   type PhotoOfProduct,
+  type RatingCountOfProduct,
 } from './products.types'
 
 export type ProductSort = (typeof PRODUCT_SORT)[keyof typeof PRODUCT_SORT]
@@ -51,6 +53,9 @@ export class CatalogProduct extends PickType(Product, [
 
   @Field()
   isInStock!: boolean
+
+  @Field(() => ProductRating)
+  rating!: ProductRating
 }
 
 @ObjectType()
@@ -88,4 +93,5 @@ export interface CatalogProductParts {
   photos: PhotoOfProduct[]
   idsInStock: string[]
   categories: Category[]
+  ratingCounts: RatingCountOfProduct[]
 }
