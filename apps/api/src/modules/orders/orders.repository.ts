@@ -7,6 +7,7 @@ import {
   ilike,
   inArray,
   isNull,
+  notInArray,
   or,
   sql,
   type SQL,
@@ -27,9 +28,9 @@ import type {
   OrderItemRow,
   OrderLine,
   OrderRow,
-  OrderStatus,
   OrderStatusChange,
   OrderWithItems,
+  StatusGuard,
 } from './orders.types'
 
 @Injectable()
@@ -73,14 +74,21 @@ export class OrdersRepository {
 
   async changeStatus(
     id: string,
-    sources: OrderStatus[],
+    { sources, barredPaymentStatuses }: StatusGuard,
     change: OrderStatusChange,
     transaction: Transaction,
   ): Promise<OrderRow | undefined> {
+    const isPaidAsNeeded = or(
+      isNull(orders.paymentStatus),
+      notInArray(orders.paymentStatus, barredPaymentStatuses),
+    )
+
     const [order] = await transaction
       .update(orders)
       .set(change)
-      .where(and(eq(orders.id, id), inArray(orders.status, sources)))
+      .where(
+        and(eq(orders.id, id), inArray(orders.status, sources), isPaidAsNeeded),
+      )
       .returning()
 
     return order

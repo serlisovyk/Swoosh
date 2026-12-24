@@ -189,6 +189,11 @@ export type OrderStatusChange = Pick<
   'status' | 'statusChangedAt' | 'statusChangedBy'
 >
 
+export interface StatusGuard {
+  sources: OrderStatus[]
+  barredPaymentStatuses: PaymentStatus[]
+}
+
 export interface OrderFilter {
   status?: OrderStatus | null
   search?: string | null

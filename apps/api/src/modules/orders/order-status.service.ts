@@ -7,7 +7,7 @@ import { ProductsService } from '@/modules/products'
 import { PromoCodesService } from '@/modules/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
-import { findStatusSources } from './orders.utils'
+import { toStatusGuard } from './orders.utils'
 import {
   ORDER_NOT_FOUND_MESSAGE,
   ORDER_STATUS,
@@ -79,7 +79,7 @@ export class OrderStatusService {
 
     const order = await this.ordersRepository.changeStatus(
       id,
-      findStatusSources(status),
+      toStatusGuard(status),
       change,
       transaction,
     )

@@ -218,6 +218,40 @@ describe('changeOrderStatus', () => {
     expect(await findStatus()).toBe(from)
   })
 
+  async function payAs(status: string): Promise<void> {
+    await query(`update orders set payment_status = '${status}'`)
+  }
+
+  test.each([
+    ['COMPLETED', 'UNPAID'],
+    ['COMPLETED', 'REFUNDING'],
+    ['COMPLETED', 'REFUNDED'],
+    ['COMPLETED', 'REFUND_FAILED'],
+    ['CANCELLED', 'PAID'],
+  ])('refuses to make %s an order that is %s', async (status, payment) => {
+    const id = await order()
+    await payAs(payment)
+
+    const body = await change(id, status)
+
+    expect(body).toMatchObject(REFUSED)
+    expect(await findStatus()).toBe('PROCESSING')
+    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+  })
+
+  test.each([
+    ['COMPLETED', 'PAID'],
+    ['CANCELLED', 'UNPAID'],
+    ['CANCELLED', 'REFUNDING'],
+    ['CANCELLED', 'REFUNDED'],
+    ['CANCELLED', 'REFUND_FAILED'],
+  ])('makes %s an order that is %s', async (status, payment) => {
+    const id = await order()
+    await payAs(payment)
+
+    expect(await change(id, status)).toMatchObject(changed(status))
+  })
+
   test('refuses to move a processed order to PROCESSING', async () => {
     const id = await order()
 

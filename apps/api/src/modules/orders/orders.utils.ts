@@ -23,6 +23,7 @@ import {
   PAYMENT_LABELS,
   PAYMENT_METHOD,
   PAYMENT_STATUS,
+  PAYMENT_STATUSES_BARRING,
 } from './orders.constants'
 import type {
   NewOrderRow,
@@ -37,6 +38,7 @@ import type {
   OrderWithItems,
   PaymentMethod,
   PaymentStatus,
+  StatusGuard,
 } from './orders.types'
 
 export function checkOrderInput(
@@ -262,5 +264,12 @@ export function toOrderLetter(
     shop: order.shop,
     isPaymentDue: order.paymentStatus === PAYMENT_STATUS.UNPAID,
     account,
+  }
+}
+
+export function toStatusGuard(target: OrderStatus): StatusGuard {
+  return {
+    sources: findStatusSources(target),
+    barredPaymentStatuses: [...PAYMENT_STATUSES_BARRING[target]],
   }
 }
