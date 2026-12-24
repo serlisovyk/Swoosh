@@ -1,7 +1,12 @@
 export { UsersModule } from './users.module'
 export { UsersService } from './users.service'
 export { NewUserInput } from './users.input'
+export { AddressField } from './address-field.decorator'
 export { Roles } from './roles.decorator'
-export { USER_ROLE, ROLES_KEY } from './users.constants'
+export {
+  NAME_WITHOUT_LINK_PATTERN,
+  USER_ROLE,
+  ROLES_KEY,
+} from './users.constants'
 export { User } from './users.types'
 export type { UserRole } from './users.types'

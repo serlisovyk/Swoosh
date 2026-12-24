@@ -17,6 +17,7 @@ import { DeliveryModule } from '@/modules/delivery'
 import { FavoritesModule } from '@/modules/favorites'
 import { IndividualOrdersModule } from '@/modules/individual-orders'
 import { NewsletterModule } from '@/modules/newsletter'
+import { OrdersModule } from '@/modules/orders'
 import { ProductsModule } from '@/modules/products'
 import { PromoCodesModule } from '@/modules/promo-codes'
 import { SystemModule } from '@/modules/system'
@@ -48,6 +49,7 @@ import { UsersModule } from '@/modules/users'
     CartModule,
     NewsletterModule,
     PromoCodesModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}

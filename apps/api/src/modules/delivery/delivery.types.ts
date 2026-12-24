@@ -1,8 +1,10 @@
-import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
-import type { DELIVERY_METHOD } from './delivery.constants'
+import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
+import { DELIVERY_METHOD } from './delivery.constants'
 
 export type DeliveryMethod =
   (typeof DELIVERY_METHOD)[keyof typeof DELIVERY_METHOD]
+
+registerEnumType(DELIVERY_METHOD, { name: 'DeliveryMethod' })
 
 @ObjectType()
 export class PickupShop {

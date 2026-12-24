@@ -1,0 +1,118 @@
+import {
+  Field,
+  Float,
+  ID,
+  Int,
+  ObjectType,
+  PickType,
+  registerEnumType,
+} from '@nestjs/graphql'
+import { CartItem } from '@/modules/cart'
+import {
+  DELIVERY_METHOD,
+  PickupShop,
+  type DeliveryMethod,
+} from '@/modules/delivery'
+import type { AppliedPromoCode } from '@/modules/promo-codes'
+import type { orderItems, orders } from './orders.tables'
+import { ORDER_STATUS, PAYMENT_METHOD } from './orders.constants'
+
+export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
+
+export type PaymentMethod = (typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD]
+
+registerEnumType(ORDER_STATUS, { name: 'OrderStatus' })
+
+registerEnumType(PAYMENT_METHOD, { name: 'PaymentMethod' })
+
+export type OrderRow = typeof orders.$inferSelect
+
+export type NewOrderRow = typeof orders.$inferInsert
+
+export type OrderItemRow = typeof orderItems.$inferSelect
+
+export type NewOrderItemRow = typeof orderItems.$inferInsert
+
+export type OrderLine = Omit<NewOrderItemRow, 'orderId'>
+
+export interface OrderWithItems {
+  order: OrderRow
+  items: OrderItemRow[]
+}
+
+export interface OrderCharges {
+  userId: string | undefined
+  promoCode: AppliedPromoCode | null
+  deliveryPrice: number
+}
+
+export interface OrderSums {
+  subtotal: number
+  discount: number
+  total: number
+}
+
+@ObjectType()
+export class OrderItem extends PickType(CartItem, [
+  'name',
+  'slug',
+  'color',
+  'size',
+  'price',
+  'oldPrice',
+  'quantity',
+] as const) {
+  @Field(() => Float)
+  sum!: number
+}
+
+@ObjectType()
+export class OrderShop extends PickType(PickupShop, [
+  'name',
+  'address',
+] as const) {}
+
+@ObjectType()
+export class Order {
+  @Field(() => ID)
+  id!: string
+
+  @Field(() => Int)
+  number!: number
+
+  @Field()
+  createdAt!: Date
+
+  @Field(() => ORDER_STATUS)
+  status!: OrderStatus
+
+  @Field(() => PAYMENT_METHOD)
+  paymentMethod!: PaymentMethod
+
+  @Field(() => DELIVERY_METHOD)
+  deliveryMethod!: DeliveryMethod
+
+  @Field(() => OrderShop, { nullable: true })
+  shop!: OrderShop | null
+
+  @Field(() => [OrderItem])
+  items!: OrderItem[]
+
+  @Field(() => Float)
+  subtotal!: number
+
+  @Field(() => Float)
+  discount!: number
+
+  @Field(() => String, { nullable: true })
+  promoCode!: string | null
+
+  @Field(() => Float)
+  promoDiscount!: number
+
+  @Field(() => Int)
+  deliveryPrice!: number
+
+  @Field(() => Float)
+  total!: number
+}

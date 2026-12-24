@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import type { Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { PromoCodesRepository } from './promo-codes.repository'
@@ -24,6 +25,24 @@ export class PromoCodesService {
     if (!promoCode) return
 
     return toAppliedPromoCode(promoCode, fullPriceSum, new Date())
+  }
+
+  async spend(
+    id: string,
+    fullPriceSum: number,
+    transaction: Transaction,
+  ): Promise<AppliedPromoCode | undefined> {
+    const promoCode = await this.promoCodesRepository.lockById(id, transaction)
+
+    if (!promoCode) return
+
+    const applied = toAppliedPromoCode(promoCode, fullPriceSum, new Date())
+
+    if (!applied.problem) {
+      await this.promoCodesRepository.addUse(id, transaction)
+    }
+
+    return applied
   }
 
   async findFittingId(code: string, fullPriceSum: number): Promise<string> {

@@ -1,0 +1,142 @@
+import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+import { ValidationException } from '@/common/validation'
+import type { TakenCart } from '@/modules/cart'
+import {
+  DELIVERY_METHOD,
+  findPickupShop,
+  type PickupShop,
+} from '@/modules/delivery'
+import { createToken } from '@/shared/utils'
+import type { OrderInput } from './orders.input'
+import { ORDERED_SIZE_MISSING_MESSAGE } from './orders.constants'
+import type {
+  NewOrderRow,
+  Order,
+  OrderCharges,
+  OrderLine,
+  OrderSums,
+  OrderWithItems,
+} from './orders.types'
+
+export function findOrderShop({
+  deliveryMethod,
+  shopId,
+  address,
+}: OrderInput): PickupShop | undefined {
+  const isPickup = deliveryMethod === DELIVERY_METHOD.PICKUP
+  const shop = shopId ? findPickupShop(shopId) : undefined
+
+  const errors: FieldErrors = {}
+
+  if (isPickup && !shop) {
+    errors.shopId = shopId
+      ? FIELD_ERROR_CODE.INVALID
+      : FIELD_ERROR_CODE.REQUIRED
+  }
+
+  if (!isPickup && shopId) errors.shopId = FIELD_ERROR_CODE.INVALID
+
+  if (isPickup && address) errors.address = FIELD_ERROR_CODE.INVALID
+
+  if (!isPickup && !address) errors.address = FIELD_ERROR_CODE.REQUIRED
+
+  if (Object.keys(errors).length > 0) throw new ValidationException(errors)
+
+  return shop
+}
+
+export function toOrderLines({
+  cart,
+  productIdBySizeId,
+}: TakenCart): OrderLine[] {
+  return cart.items.map((item, position) => {
+    const { sizeId, name, slug, color, size, price, oldPrice, quantity } = item
+
+    const productId = productIdBySizeId.get(sizeId)
+
+    if (!productId) throw new Error(ORDERED_SIZE_MISSING_MESSAGE)
+
+    return {
+      position,
+      productId,
+      sizeId,
+      name,
+      slug,
+      color,
+      size,
+      price,
+      oldPrice,
+      quantity,
+    }
+  })
+}
+
+export function toOrderRow(
+  input: OrderInput,
+  shop: PickupShop | undefined,
+  { userId, promoCode, deliveryPrice }: OrderCharges,
+): NewOrderRow {
+  const { address } = input
+
+  const isCodeSpent = promoCode && !promoCode.problem
+
+  return {
+    requestId: input.requestId,
+    accessToken: createToken(),
+    userId,
+    paymentMethod: input.paymentMethod,
+    deliveryMethod: input.deliveryMethod,
+    firstName: input.firstName,
+    lastName: input.lastName,
+    email: input.email,
+    phone: input.phone,
+    comment: input.comment,
+    shopName: shop?.name,
+    shopAddress: shop?.address,
+    company: address?.company,
+    region: address?.region,
+    city: address?.city,
+    street: address?.street,
+    house: address?.house,
+    postalCode: address?.postalCode,
+    promoCode: isCodeSpent ? promoCode.code : null,
+    promoDiscount: promoCode?.discount ?? 0,
+    deliveryPrice,
+  }
+}
+
+export function toOrderSums(
+  lines: OrderLine[],
+  promoDiscount: number,
+  deliveryPrice: number,
+): OrderSums {
+  let subtotal = 0
+  let discount = 0
+
+  for (const { price, oldPrice, quantity } of lines) {
+    const fullPrice = oldPrice ?? price
+
+    subtotal += fullPrice * quantity
+    discount += (fullPrice - price) * quantity
+  }
+
+  const total = subtotal - discount - promoDiscount + deliveryPrice
+
+  return { subtotal, discount, total }
+}
+
+export function toOrder({ order, items }: OrderWithItems): Order {
+  const { shopName, shopAddress, promoDiscount, deliveryPrice } = order
+
+  const shop =
+    shopName && shopAddress ? { name: shopName, address: shopAddress } : null
+
+  const lines = items.map((item) => ({
+    ...item,
+    sum: item.price * item.quantity,
+  }))
+
+  const sums = toOrderSums(items, promoDiscount, deliveryPrice)
+
+  return { ...order, ...sums, shop, items: lines }
+}

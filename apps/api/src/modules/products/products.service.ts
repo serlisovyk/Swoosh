@@ -11,6 +11,7 @@ import type {
   AdminProductsInput,
   ColorInput,
   ProductInput,
+  StockChangeInput,
   StockInput,
   UpdateProductInput,
 } from './products.input'
@@ -25,10 +26,12 @@ import {
   PRODUCT_NOT_FOUND_MESSAGE,
 } from './products.constants'
 import type {
+  LockedSizes,
   Product,
   ProductRow,
   ProductSize,
   SizeWithProduct,
+  TakenStock,
 } from './products.types'
 
 @Injectable()
@@ -54,6 +57,33 @@ export class ProductsService {
     const photos = await this.productPhotosService.findByProductIds(productIds)
 
     return toSizesWithProducts(rows, photos)
+  }
+
+  async lockSizes(
+    sizeIds: string[],
+    transaction: Transaction,
+  ): Promise<LockedSizes> {
+    await this.productsRepository.lockSizes(sizeIds, transaction)
+
+    const rows = await this.productsRepository.findSizes(sizeIds, transaction)
+
+    const productIdBySizeId = new Map(
+      rows.map(({ product, size }) => [size.id, product.id]),
+    )
+
+    return { sizes: toSizesWithProducts(rows, []), productIdBySizeId }
+  }
+
+  async takeStock(
+    taken: TakenStock[],
+    transaction: Transaction,
+  ): Promise<void> {
+    const changes = taken.map(({ sizeId, quantity }) => ({
+      sizeId,
+      change: -quantity,
+    }))
+
+    await this.applyStockChanges(changes, transaction)
   }
 
   async findPage(input: AdminProductsInput): Promise<Page<Product>> {
@@ -104,17 +134,24 @@ export class ProductsService {
   }
 
   changeStock({ changes }: StockInput): Promise<ProductSize[]> {
+    return this.databaseService.db.transaction((transaction) =>
+      this.applyStockChanges(changes, transaction),
+    )
+  }
+
+  private async applyStockChanges(
+    changes: StockChangeInput[],
+    transaction: Transaction,
+  ): Promise<ProductSize[]> {
     const sizeIds = changes.map(({ sizeId }) => sizeId)
 
-    return this.databaseService.db.transaction(async (transaction) => {
-      const rows = await this.productsRepository.lockSizes(sizeIds, transaction)
+    const rows = await this.productsRepository.lockSizes(sizeIds, transaction)
 
-      const changedRows = toChangedSizes(rows, changes)
+    const changedRows = toChangedSizes(rows, changes)
 
-      await this.productsRepository.saveStocks(changedRows, transaction)
+    await this.productsRepository.saveStocks(changedRows, transaction)
 
-      return changedRows
-    })
+    return changedRows
   }
 
   private async saveColors(

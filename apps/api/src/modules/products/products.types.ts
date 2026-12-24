@@ -116,6 +116,16 @@ export interface SizeWithProduct
   photo: ProductPhoto | null
 }
 
+export interface LockedSizes {
+  sizes: SizeWithProduct[]
+  productIdBySizeId: Map<string, string>
+}
+
+export interface TakenStock {
+  sizeId: string
+  quantity: number
+}
+
 export interface ColorOfProduct extends ProductColor {
   productId: string
 }

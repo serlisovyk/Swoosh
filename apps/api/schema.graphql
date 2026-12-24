@@ -217,6 +217,11 @@ type Delivery {
   shops: [PickupShop!]!
 }
 
+enum DeliveryMethod {
+  COURIER
+  PICKUP
+}
+
 input FavoritesInput {
   page: Int! = 1
   pageSize: Int! = 20
@@ -283,6 +288,7 @@ type Mutation {
   createCategory(input: CategoryInput!): Category!
   createContactRequest(input: ContactRequestInput!): Boolean!
   createIndividualOrder(input: IndividualOrderInput!): Boolean!
+  createOrder(input: OrderInput!): Order!
   createProduct(input: ProductInput!): Product!
   createPromoCode(input: PromoCodeInput!): PromoCode!
   createUpload(input: UploadInput!): Upload!
@@ -337,6 +343,74 @@ input NewsletterSubscriptionsInput {
 type NewsletterSubscriptionsPage {
   items: [NewsletterSubscription!]!
   total: Int!
+}
+
+type Order {
+  createdAt: DateTime!
+  deliveryMethod: DeliveryMethod!
+  deliveryPrice: Int!
+  discount: Float!
+  id: ID!
+  items: [OrderItem!]!
+  number: Int!
+  paymentMethod: PaymentMethod!
+  promoCode: String
+  promoDiscount: Float!
+  shop: OrderShop
+  status: OrderStatus!
+  subtotal: Float!
+  total: Float!
+}
+
+input OrderAddressInput {
+  city: String!
+  company: String
+  house: String!
+  postalCode: String!
+  region: String!
+  street: String!
+}
+
+input OrderInput {
+  address: OrderAddressInput
+  comment: String
+  deliveryMethod: DeliveryMethod!
+  email: String!
+  expectedTotal: Float!
+  firstName: String!
+  lastName: String!
+  paymentMethod: PaymentMethod!
+  phone: String!
+  requestId: ID!
+  shopId: ID
+}
+
+type OrderItem {
+  color: String!
+  name: String!
+  oldPrice: Int
+  price: Int!
+  quantity: Int!
+  size: Float!
+  slug: String!
+  sum: Float!
+}
+
+type OrderShop {
+  address: String!
+  name: String!
+}
+
+enum OrderStatus {
+  CANCELLED
+  COMPLETED
+  PROCESSING
+}
+
+enum PaymentMethod {
+  CARD_ON_RECEIPT
+  CASH
+  ONLINE
 }
 
 input PhotoInput {

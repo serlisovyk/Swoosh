@@ -8,5 +8,6 @@ import { CartRepository } from './cart.repository'
 @Module({
   imports: [ProductsModule, PromoCodesModule],
   providers: [CartResolver, CartService, CartRepository],
+  exports: [CartService],
 })
 export class CartModule {}

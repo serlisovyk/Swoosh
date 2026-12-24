@@ -63,8 +63,13 @@ export class ProductsRepository {
       )
   }
 
-  findSizes(sizeIds: string[]): Promise<ProductSizeRows[]> {
-    return this.databaseService.db
+  findSizes(
+    sizeIds: string[],
+    transaction?: Transaction,
+  ): Promise<ProductSizeRows[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor
       .select({
         product: products,
         color: productColors,

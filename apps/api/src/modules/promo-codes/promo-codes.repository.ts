@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { desc, eq, sql } from 'drizzle-orm'
+import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { promoCodes } from './promo-codes.tables'
 import { PROMO_CODE_NOT_INSERTED_MESSAGE } from './promo-codes.constants'
@@ -31,6 +31,26 @@ export class PromoCodesRepository {
       .where(eq(promoCodes.id, id))
 
     return promoCode
+  }
+
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<PromoCodeRow | undefined> {
+    const [promoCode] = await transaction
+      .select()
+      .from(promoCodes)
+      .where(eq(promoCodes.id, id))
+      .for('no key update')
+
+    return promoCode
+  }
+
+  async addUse(id: string, transaction: Transaction): Promise<void> {
+    await transaction
+      .update(promoCodes)
+      .set({ uses: sql`${promoCodes.uses} + 1` })
+      .where(eq(promoCodes.id, id))
   }
 
   async findByCode(code: string): Promise<PromoCodeRow | undefined> {

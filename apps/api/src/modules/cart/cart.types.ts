@@ -87,3 +87,8 @@ export interface CartAnswer {
   cart: Cart
   token?: string
 }
+
+export interface TakenCart {
+  cart: Cart
+  productIdBySizeId: Map<string, string>
+}

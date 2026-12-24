@@ -34,7 +34,13 @@ import {
   CART_ITEM_NOT_FOUND_MESSAGE,
   CART_LIFETIME_SECONDS,
 } from './cart.constants'
-import type { Cart, CartAnswer, OpenedCart, Visitor } from './cart.types'
+import type {
+  Cart,
+  CartAnswer,
+  OpenedCart,
+  TakenCart,
+  Visitor,
+} from './cart.types'
 
 @Injectable()
 export class CartService {
@@ -50,6 +56,108 @@ export class CartService {
       cron: ABANDONED_CARTS_CRON,
       handle: () => this.removeAbandoned(),
     })
+  }
+
+  async joinGuestCart({ userId, token }: Visitor): Promise<void> {
+    if (!userId || !token) return
+
+    const guest = { tokenHash: hashToken(token) }
+
+    const ownBefore = await this.cartRepository.findItems({ userId })
+    const guestBefore = await this.cartRepository.findItems(guest)
+
+    const seenSizeIds = [...ownBefore, ...guestBefore].map(
+      ({ sizeId }) => sizeId,
+    )
+
+    const sizes = await this.productsService.findSizes(seenSizeIds)
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const own = { userId }
+
+      const cartId = await this.cartRepository.insertOrProlong(own, transaction)
+
+      const guestId = await this.cartRepository.lockAndProlong(
+        guest,
+        transaction,
+      )
+
+      if (!guestId) return
+
+      const guestItems = await this.cartRepository.findItems(guest, transaction)
+      const ownItems = await this.cartRepository.findItems(own, transaction)
+
+      const joined = joinItems(cartId, ownItems, guestItems, sizes)
+
+      if (joined.length > 0) {
+        await this.cartRepository.saveItems(joined, transaction)
+      }
+
+      const guestPromoCodeId = await this.cartRepository.findPromoCodeId(
+        guest,
+        transaction,
+      )
+
+      if (guestPromoCodeId) {
+        await this.cartRepository.setPromoCode(
+          cartId,
+          guestPromoCodeId,
+          transaction,
+        )
+      }
+
+      await this.cartRepository.delete(guest, transaction)
+    })
+  }
+
+  async lockForOrder(
+    visitor: Visitor,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const owner = toCartOwner(visitor)
+
+    if (!owner) return false
+
+    const cartId = await this.cartRepository.lockAndProlong(owner, transaction)
+
+    return Boolean(cartId)
+  }
+
+  async takeForOrder(
+    visitor: Visitor,
+    transaction: Transaction,
+  ): Promise<TakenCart> {
+    const owner = toCartOwner(visitor)
+
+    const rows = owner
+      ? await this.cartRepository.findItems(owner, transaction)
+      : []
+
+    const { sizes, productIdBySizeId } = await this.productsService.lockSizes(
+      rows.map(({ sizeId }) => sizeId),
+      transaction,
+    )
+
+    const cart = toCart(rows, sizes)
+
+    if (!owner) return { cart, productIdBySizeId }
+
+    const promoCodeId = await this.cartRepository.findPromoCodeId(
+      owner,
+      transaction,
+    )
+
+    const promoCode = promoCodeId
+      ? await this.promoCodesService.spend(
+          promoCodeId,
+          toFullPriceSum(cart.items),
+          transaction,
+        )
+      : undefined
+
+    await this.cartRepository.delete(owner, transaction)
+
+    return { cart: withPromoCode(cart, promoCode), productIdBySizeId }
   }
 
   async find(visitor: Visitor): Promise<CartAnswer> {
@@ -215,58 +323,6 @@ export class CartService {
     if (!isSaved) return this.readAnswer(visitor)
 
     return this.toChangedAnswer(visitor, visitor.token)
-  }
-
-  private async joinGuestCart({ userId, token }: Visitor): Promise<void> {
-    if (!userId || !token) return
-
-    const guest = { tokenHash: hashToken(token) }
-
-    const ownBefore = await this.cartRepository.findItems({ userId })
-    const guestBefore = await this.cartRepository.findItems(guest)
-
-    const seenSizeIds = [...ownBefore, ...guestBefore].map(
-      ({ sizeId }) => sizeId,
-    )
-
-    const sizes = await this.productsService.findSizes(seenSizeIds)
-
-    await this.databaseService.db.transaction(async (transaction) => {
-      const own = { userId }
-
-      const cartId = await this.cartRepository.insertOrProlong(own, transaction)
-
-      const guestId = await this.cartRepository.lockAndProlong(
-        guest,
-        transaction,
-      )
-
-      if (!guestId) return
-
-      const guestItems = await this.cartRepository.findItems(guest, transaction)
-      const ownItems = await this.cartRepository.findItems(own, transaction)
-
-      const joined = joinItems(cartId, ownItems, guestItems, sizes)
-
-      if (joined.length > 0) {
-        await this.cartRepository.saveItems(joined, transaction)
-      }
-
-      const guestPromoCodeId = await this.cartRepository.findPromoCodeId(
-        guest,
-        transaction,
-      )
-
-      if (guestPromoCodeId) {
-        await this.cartRepository.setPromoCode(
-          cartId,
-          guestPromoCodeId,
-          transaction,
-        )
-      }
-
-      await this.cartRepository.delete(guest, transaction)
-    })
   }
 
   private async openCart(

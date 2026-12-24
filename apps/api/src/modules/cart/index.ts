@@ -1,1 +1,6 @@
 export { CartModule } from './cart.module'
+export { CartService } from './cart.service'
+export { toVisitor } from './cart.utils'
+export { CART_ITEM_STATE } from './cart.constants'
+export { CartItem } from './cart.types'
+export type { TakenCart, Visitor } from './cart.types'

@@ -1,0 +1,99 @@
+import { Injectable } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { ValidationException } from '@/common/validation'
+import { CART_ITEM_STATE, CartService, type Visitor } from '@/modules/cart'
+import { toDeliveryPrice, type PickupShop } from '@/modules/delivery'
+import { ProductsService } from '@/modules/products'
+import { OrdersRepository } from './orders.repository'
+import type { OrderInput } from './orders.input'
+import {
+  findOrderShop,
+  toOrder,
+  toOrderLines,
+  toOrderRow,
+  toOrderSums,
+} from './orders.utils'
+import type { Order } from './orders.types'
+
+@Injectable()
+export class OrdersService {
+  constructor(
+    private readonly ordersRepository: OrdersRepository,
+    private readonly cartService: CartService,
+    private readonly productsService: ProductsService,
+    private readonly databaseService: DatabaseService,
+  ) {}
+
+  async create(visitor: Visitor, input: OrderInput): Promise<Order> {
+    const shop = findOrderShop(input)
+
+    await this.cartService.joinGuestCart(visitor)
+
+    return this.databaseService.db.transaction(async (transaction) => {
+      const isCartLocked = await this.cartService.lockForOrder(
+        visitor,
+        transaction,
+      )
+
+      const repeated = await this.ordersRepository.findByRequestId(
+        input.requestId,
+        transaction,
+      )
+
+      if (repeated) return toOrder(repeated)
+
+      if (!isCartLocked) {
+        throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
+      }
+
+      return this.checkOut(visitor, input, shop, transaction)
+    })
+  }
+
+  private async checkOut(
+    visitor: Visitor,
+    input: OrderInput,
+    shop: PickupShop | undefined,
+    transaction: Transaction,
+  ): Promise<Order> {
+    const taken = await this.cartService.takeForOrder(visitor, transaction)
+
+    const { items, total, promoCode } = taken.cart
+
+    if (items.length === 0) {
+      throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
+    }
+
+    const isEachAvailable = items.every(
+      ({ state }) => state === CART_ITEM_STATE.AVAILABLE,
+    )
+
+    if (!isEachAvailable) {
+      throw new ValidationException({ cart: FIELD_ERROR_CODE.UNAVAILABLE })
+    }
+
+    const lines = toOrderLines(taken)
+
+    const promoDiscount = promoCode?.discount ?? 0
+    const deliveryPrice = toDeliveryPrice(input.deliveryMethod, total)
+
+    const sums = toOrderSums(lines, promoDiscount, deliveryPrice)
+
+    if (sums.total !== input.expectedTotal) {
+      throw new ValidationException({ expectedTotal: FIELD_ERROR_CODE.CHANGED })
+    }
+
+    await this.productsService.takeStock(items, transaction)
+
+    const row = toOrderRow(input, shop, {
+      userId: visitor.userId,
+      promoCode,
+      deliveryPrice,
+    })
+
+    const saved = await this.ordersRepository.insert(row, lines, transaction)
+
+    return toOrder(saved)
+  }
+}
