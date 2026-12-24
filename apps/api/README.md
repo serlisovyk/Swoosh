@@ -58,6 +58,8 @@ LOG_LEVEL=log
 
 TRUST_PROXY=0
 
+WEB_SERVER_SECRET=<a long random string>
+
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
 MANAGER_EMAIL=manager@example.com
@@ -81,6 +83,11 @@ every token of a test widget.
 Behind a reverse proxy set `TRUST_PROXY` to the number of proxies, for example `1`. Without it the
 limits count the address of the connection, which is then the one of the proxy.
 
+The server of the storefront calls for all its visitors from one address. Give it and the API the
+same `WEB_SERVER_SECRET`, and its calls are not counted by the general limit, see
+[the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md#limits). Without the
+variable every caller is counted.
+
 Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
 and `EMAIL_FROM`.
 
@@ -90,8 +97,9 @@ about individual orders.
 The two variables of Stripe are filled from your own account: see [Payments](#payments). Outside
 production leave both lines out to run without online payment.
 
-`S3_ENDPOINT` is left out for AWS S3. Every other variable is required. With a missing or wrong one
-the app does not start and lists each by name, without its value.
+`S3_ENDPOINT` is left out for AWS S3, `WEB_SERVER_SECRET` may be left out. Every other variable is
+required. With a missing or wrong one the app does not start and lists each by name, without its
+value.
 
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.

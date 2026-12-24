@@ -108,7 +108,9 @@ A request goes one way: resolver or controller, service, repository.
 
 ## Limits and captcha
 
-- Every query and mutation has the general limit of `common/throttler`: there is nothing to add.
+- Every query and mutation has the general limit of `common/throttler`: there is nothing to add. The
+  server of the storefront passes it with its secret, so what must be limited for it too gets a
+  limit of its own, with other numbers than the general one.
 - An operation that checks a secret or sends a message has a stricter one, set on its resolver
   method with `@Throttle({ default: { limit, ttl } })`: a login 5 calls a minute, a registration 5
   calls in 5 minutes.
