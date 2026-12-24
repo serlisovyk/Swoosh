@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
@@ -6,7 +6,10 @@ import { ValidationException } from '@/common/validation'
 import { UsersService, type User } from '@/modules/users'
 import { createToken, hashToken } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
-import type { RequestEmailChangeInput } from './auth.input'
+import type {
+  ConfirmEmailChangeInput,
+  RequestEmailChangeInput,
+} from './auth.input'
 import {
   EMAIL_CHANGE_LIFETIME_SECONDS,
   TOKEN_PURPOSE,
@@ -71,6 +74,55 @@ export class EmailChangeService {
         { to: newEmail, token },
         transaction,
       )
+    })
+  }
+
+  async confirmChange(
+    { id, email }: User,
+    { token }: ConfirmEmailChangeInput,
+    sessionToken: string | undefined,
+  ): Promise<void> {
+    if (!sessionToken) throw new UnauthorizedException()
+
+    const sessionHash = hashToken(sessionToken)
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const lockedId = await this.usersService.lockIdByEmail(
+        email,
+        'update',
+        transaction,
+      )
+
+      const sessionUserId = await this.authRepository.findSessionUserId(
+        sessionHash,
+        new Date(),
+        transaction,
+      )
+
+      if (sessionUserId !== id) throw new UnauthorizedException()
+
+      const taken = await this.authRepository.takeOneTimeToken(
+        hashToken(token),
+        TOKEN_PURPOSE.EMAIL_CHANGE,
+        new Date(),
+        transaction,
+      )
+
+      if (lockedId !== id || taken?.userId !== id || !taken.newEmail) {
+        throw new ValidationException({ token: FIELD_ERROR_CODE.INVALID })
+      }
+
+      await this.usersService.changeEmail(id, taken.newEmail, transaction)
+
+      await this.authRepository.deleteUserOneTimeTokens(id, transaction)
+
+      await this.authRepository.deleteOtherSessions(
+        id,
+        sessionHash,
+        transaction,
+      )
+
+      await this.emailService.sendEmailChanged({ to: email }, transaction)
     })
   }
 }

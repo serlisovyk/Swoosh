@@ -76,13 +76,21 @@ export class AuthService {
     const { passwordHash, ...user } = found
 
     return this.databaseService.db.transaction(async (transaction) => {
+      const lockedId = await this.usersService.lockIdByEmail(
+        user.email,
+        'no key update',
+        transaction,
+      )
+
       const isCurrent = await this.usersService.lockPasswordHash(
         user.id,
         passwordHash,
         transaction,
       )
 
-      if (!isCurrent) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+      if (lockedId !== user.id || !isCurrent) {
+        throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+      }
 
       return this.openSession(user, transaction)
     })

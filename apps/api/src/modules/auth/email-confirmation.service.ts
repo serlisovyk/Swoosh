@@ -39,14 +39,14 @@ export class EmailConfirmationService {
     { token }: ConfirmEmailInput,
   ): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      const ownerId = await this.authRepository.takeOneTimeToken(
+      const taken = await this.authRepository.takeOneTimeToken(
         hashToken(token),
         TOKEN_PURPOSE.EMAIL_CONFIRMATION,
         new Date(),
         transaction,
       )
 
-      if (ownerId !== userId) {
+      if (taken?.userId !== userId) {
         throw new ValidationException({ token: FIELD_ERROR_CODE.INVALID })
       }
 
@@ -67,6 +67,14 @@ export class EmailConfirmationService {
     )
 
     await this.databaseService.db.transaction(async (transaction) => {
+      const lockedId = await this.usersService.lockIdByEmail(
+        email,
+        'key share',
+        transaction,
+      )
+
+      if (lockedId !== userId) return
+
       await this.authRepository.saveOneTimeToken(
         {
           userId,

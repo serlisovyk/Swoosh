@@ -5,6 +5,7 @@ import { oneTimeTokens, sessions } from './auth.tables'
 import type {
   NewOneTimeTokenRow,
   NewSessionRow,
+  TakenOneTimeToken,
   TokenPurpose,
 } from './auth.types'
 
@@ -66,7 +67,7 @@ export class AuthRepository {
     purpose: TokenPurpose,
     now: Date,
     transaction: Transaction,
-  ): Promise<string | undefined> {
+  ): Promise<TakenOneTimeToken | undefined> {
     const [token] = await transaction
       .delete(oneTimeTokens)
       .where(
@@ -76,9 +77,21 @@ export class AuthRepository {
           gt(oneTimeTokens.expiresAt, now),
         ),
       )
-      .returning({ userId: oneTimeTokens.userId })
+      .returning({
+        userId: oneTimeTokens.userId,
+        newEmail: oneTimeTokens.newEmail,
+      })
 
-    return token?.userId
+    return token
+  }
+
+  async deleteUserOneTimeTokens(
+    userId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
+      .delete(oneTimeTokens)
+      .where(eq(oneTimeTokens.userId, userId))
   }
 
   async deleteExpiredSessions(now: Date): Promise<void> {
@@ -96,8 +109,9 @@ export class AuthRepository {
   async findSessionUserId(
     tokenHash: string,
     now: Date,
+    transaction?: Transaction,
   ): Promise<string | undefined> {
-    const [session] = await this.databaseService.db
+    const [session] = await (transaction ?? this.databaseService.db)
       .select({ userId: sessions.userId })
       .from(sessions)
       .where(

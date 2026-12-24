@@ -6,6 +6,11 @@ export type NewSessionRow = typeof sessions.$inferInsert
 
 export type NewOneTimeTokenRow = typeof oneTimeTokens.$inferInsert
 
+export type TakenOneTimeToken = Pick<
+  typeof oneTimeTokens.$inferSelect,
+  'userId' | 'newEmail'
+>
+
 export type TokenPurpose = (typeof TOKEN_PURPOSE)[keyof typeof TOKEN_PURPOSE]
 
 export interface SignIn {

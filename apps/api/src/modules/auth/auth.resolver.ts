@@ -12,6 +12,7 @@ import { EmailConfirmationService } from './email-confirmation.service'
 import { PasswordResetService } from './password-reset.service'
 import {
   ChangePasswordInput,
+  ConfirmEmailChangeInput,
   ConfirmEmailInput,
   LoginInput,
   RequestEmailChangeInput,
@@ -150,6 +151,20 @@ export class AuthResolver {
     @Args('input') input: RequestEmailChangeInput,
   ): Promise<boolean> {
     await this.emailChangeService.requestChange(user, input)
+
+    return true
+  }
+
+  @Throttle({ default: EMAIL_CHANGE_LIMIT })
+  @Mutation(() => Boolean)
+  async confirmEmailChange(
+    @CurrentUser() user: User,
+    @Args('input') input: ConfirmEmailChangeInput,
+    @Context() { req }: GraphqlContext,
+  ): Promise<boolean> {
+    const token = readSessionToken(req.headers.cookie)
+
+    await this.emailChangeService.confirmChange(user, input, token)
 
     return true
   }

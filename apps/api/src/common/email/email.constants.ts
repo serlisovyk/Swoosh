@@ -6,6 +6,8 @@ export const PASSWORD_RESET_SUBJECT = `Password reset at ${SHOP_NAME}`
 
 export const EMAIL_CHANGE_SUBJECT = `Confirm your new email at ${SHOP_NAME}`
 
+export const EMAIL_CHANGED_SUBJECT = `Your email was changed at ${SHOP_NAME}`
+
 export const CONTACT_REQUEST_SUBJECT = `New contact request at ${SHOP_NAME}`
 
 export const INDIVIDUAL_ORDER_SUBJECT = `New individual order request at ${SHOP_NAME}`

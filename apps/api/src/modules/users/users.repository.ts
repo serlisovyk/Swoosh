@@ -116,6 +116,20 @@ export class UsersRepository {
     return user?.id
   }
 
+  async lockIdByEmail(
+    email: string,
+    strength: LockStrength,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    const [user] = await transaction
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, email))
+      .for(strength)
+
+    return user?.id
+  }
+
   async findAddress(userId: string): Promise<Address | undefined> {
     const [address] = await this.databaseService.db
       .select(ADDRESS_COLUMNS)

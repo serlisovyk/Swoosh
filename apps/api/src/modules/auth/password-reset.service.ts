@@ -36,16 +36,18 @@ export class PasswordResetService {
 
   async resetPassword({ token, password }: ResetPasswordInput): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      const userId = await this.authRepository.takeOneTimeToken(
+      const taken = await this.authRepository.takeOneTimeToken(
         hashToken(token),
         TOKEN_PURPOSE.PASSWORD_RESET,
         new Date(),
         transaction,
       )
 
-      if (!userId) {
+      if (!taken) {
         throw new ValidationException({ token: FIELD_ERROR_CODE.INVALID })
       }
+
+      const { userId } = taken
 
       await this.usersService.setPassword(userId, password, transaction)
 
@@ -54,16 +56,20 @@ export class PasswordResetService {
   }
 
   private async sendLink(email: string): Promise<void> {
-    const userId = await this.usersService.findIdByEmail(email)
-
-    if (!userId) return
-
     const token = createToken()
     const expiresAt = new Date(
       Date.now() + PASSWORD_RESET_LIFETIME_SECONDS * 1000,
     )
 
     await this.databaseService.db.transaction(async (transaction) => {
+      const userId = await this.usersService.lockIdByEmail(
+        email,
+        'key share',
+        transaction,
+      )
+
+      if (!userId) return
+
       await this.authRepository.saveOneTimeToken(
         {
           userId,

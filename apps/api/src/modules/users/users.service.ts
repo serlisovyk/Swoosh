@@ -4,10 +4,11 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { hash, verify } from 'argon2'
+import type { LockStrength } from 'drizzle-orm/pg-core'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
-import { ValidationException } from '@/common/validation'
+import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { UsersRepository } from './users.repository'
 import type {
   AddressInput,
@@ -20,6 +21,7 @@ import { isOnlyAdmin } from './users.utils'
 import {
   LAST_ADMIN_ACCOUNT_MESSAGE,
   LAST_ADMIN_MESSAGE,
+  USER_FIELDS_BY_CONSTRAINT,
   USER_ROLE,
 } from './users.constants'
 import type {
@@ -104,6 +106,26 @@ export class UsersService {
       { emailConfirmedAt: new Date() },
       transaction,
     )
+  }
+
+  async changeEmail(
+    userId: string,
+    email: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    const changes = { email, emailConfirmedAt: new Date() }
+
+    await this.usersRepository
+      .update(userId, changes, transaction)
+      .catch(rethrowAsFieldErrors(USER_FIELDS_BY_CONSTRAINT))
+  }
+
+  lockIdByEmail(
+    email: string,
+    strength: LockStrength,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    return this.usersRepository.lockIdByEmail(email, strength, transaction)
   }
 
   findPage({ search, ...input }: UsersInput): Promise<Page<User>> {

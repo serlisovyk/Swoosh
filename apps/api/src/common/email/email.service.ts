@@ -13,6 +13,7 @@ import {
   CONTACT_REQUEST_SUBJECT,
   EMAIL_CHANGE_PATH,
   EMAIL_CHANGE_SUBJECT,
+  EMAIL_CHANGED_SUBJECT,
   EMAIL_CONFIRMATION_PATH,
   EMAIL_JOB,
   EMAIL_RETRY,
@@ -27,6 +28,7 @@ import type {
   ContactRequestDetails,
   Email,
   EmailChangeRecipient,
+  EmailChangedRecipient,
   IndividualOrderDetails,
   OrderPaymentRecipient,
   OrderRecipient,
@@ -37,6 +39,7 @@ import type {
 } from './email.types'
 import { ContactRequestTemplate } from './templates/contact-request'
 import { EmailChangeTemplate } from './templates/email-change'
+import { EmailChangedTemplate } from './templates/email-changed'
 import { IndividualOrderTemplate } from './templates/individual-order'
 import { OrderTemplate } from './templates/order'
 import { OrderPaymentTemplate } from './templates/order-payment'
@@ -112,6 +115,20 @@ export class EmailService {
     })
 
     await this.send({ to, subject: EMAIL_CHANGE_SUBJECT, content }, transaction)
+  }
+
+  async sendEmailChanged(
+    { to }: EmailChangedRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(EmailChangedTemplate, {
+      shopUrl: this.shopUrl,
+    })
+
+    await this.send(
+      { to, subject: EMAIL_CHANGED_SUBJECT, content },
+      transaction,
+    )
   }
 
   async sendContactRequest(
