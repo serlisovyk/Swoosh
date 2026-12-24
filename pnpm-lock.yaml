@@ -390,6 +390,9 @@ importers:
       '@swoosh/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@swoosh/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       next:
         specifier: ^16.5.3
         version: 16.5.3(@babel/core@7.29.21(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

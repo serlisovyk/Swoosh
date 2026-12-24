@@ -11,4 +11,12 @@ describe('HomePage', () => {
 
     expect(heading.textContent).toBe(SHOP_NAME)
   })
+
+  test('links to the home page', () => {
+    render(<HomePage />)
+
+    const link = screen.getByRole('link', { name: 'На главную' })
+
+    expect(link.getAttribute('href')).toBe('/')
+  })
 })
