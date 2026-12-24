@@ -42,6 +42,14 @@ a pair that the catalog does not have:
 A taken port is an error: the app does not move to another one. On Windows a program that listens on
 one address only, such as `127.0.0.1`, does not count as taking it, so both start.
 
+## Layout
+
+- `src/common`, `src/shared`: what every feature uses.
+- `src/modules`: the features, in the groups `identity`, `catalog`, `sales`, `forms` and `platform`;
+  the blog stands alone.
+- `src/scripts`: commands run by hand.
+- `tests`: `unit`, `integration` with the database, and `support`, what they share.
+
 ## Environment
 
 Create `.env` next to `.env.example`, which describes every variable. For development:

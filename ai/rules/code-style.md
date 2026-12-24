@@ -59,11 +59,11 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - Classes, components and types are PascalCase, functions and variables camelCase, constants
   UPPER_SNAKE_CASE.
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
-  in `src`. A topic with more than one file gets its own folder there with its tests and an
-  `index.ts`: `constants/field-limits/`. Constants stay in `constants/`, also those that only one
-  function uses.
-- A test sits next to the file it covers and repeats its name: `price.utils.spec.ts`. In `apps/api`
-  it lies in a `tests/` folder there: `config/tests/config.utils.spec.ts`.
+  in `src`. A topic with more than one file gets its own folder there and an `index.ts`:
+  `constants/field-limits/`. Constants stay in `constants/`, also those that only one function uses.
+- A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
+  `apps/api` it lies outside `src`, in `tests/unit` or `tests/integration`, in the folders of its
+  module without `modules`: `tests/unit/common/config/config.utils.spec.ts`.
 - A file or a folder appears when there is something to put in it.
 
 ## Imports and exports
@@ -77,7 +77,11 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - In `apps/api` another folder of `common`, `modules` or `shared` is reached through the alias:
   `@/common/config`. In `packages/ui` it is `@ui/`: `@ui/components/icon`. Both apps compile that
   package as source, so their `tsconfig.json` names the same alias, and `@/` there is the folder of
-  the app. Inside its own folder a file is reached by a relative path.
+  the app. Inside its own folder a file is reached by a relative path; a module and the folders in
+  it count as one.
+- A test of `apps/api` reaches the code through `@/`, a file that no index exports included, and
+  what lies in `tests/support` through `@tests/`. Helpers reach each other by a relative path inside
+  their folder.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.

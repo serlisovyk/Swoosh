@@ -43,12 +43,12 @@ library.
 For `apps/api`: what depends on PostgreSQL, such as a repository, a transaction or a constraint, is
 tested on a real one, never on a stub.
 
-- The file is `<name>.integration.spec.ts`, in the same `tests/` folder. `pnpm test:integration`
-  runs it.
+- The file is `<name>.integration.spec.ts`, in `tests/integration`. `pnpm test:integration` runs it.
 - The files run one after another on one database. A file calls `resetDatabase` before its tests: it
   empties the database and applies the migrations.
 - `createTestApp` starts the whole app and `sendQuery` sends a GraphQL request to it. Close the app
   in `afterAll`.
-- What several tests share lies in `src/tests/utils/`.
+- What several tests share lies in `tests/support/`: helpers in `utils/`, the GraphQL API that
+  stands in for the app in `probe/`.
 - `jest.setup.ts` of the API loads `@nestjs/common` and `@nestjs/core` first: without that Jest
   cannot load a CommonJS package that requires them, such as `@nestjs/throttler`.

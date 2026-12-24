@@ -5,10 +5,14 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
 
 ## Folders
 
-- `src/modules/<name>/`: one feature, one folder, named in the plural if it holds many things. Files
-  lie flat with their role as a suffix; a module has only the files it needs. `modules/system` shows
-  every layer: a new module follows it. `modules/categories` shows reading for anyone and writing
-  for the administrator.
+- `src/modules/<group>/<name>/`: one feature, one folder, named in the plural if it holds many
+  things. A group has a `<group>.module.ts`, which `app.module.ts` imports, and an `index.ts`; a
+  module never imports the index of its own group. A feature that fits no group, such as `blog`,
+  lies in `modules` itself.
+- Files of a module lie flat with their role as a suffix; a module has only the files it needs. A
+  part with a topic of its own, such as its photos, may have a folder with an `index.ts`.
+- `modules/platform/system` shows every layer: a new module follows it. `modules/catalog/categories`
+  shows reading for anyone and writing for the administrator.
 - `src/scripts/`: commands run by hand on the built app, such as the first administrator.
 - `src/common/`: what Nest creates and features share: modules, guards, filters.
 - `src/shared/`: code that does not need Nest's container: setup functions, constants, helpers,
@@ -165,8 +169,9 @@ A request goes one way: resolver or controller, service, repository.
   a new one.
 - Marks on the resolver method, never on the class, change that. `@Public()` of `common/access`
   opens an operation to anyone; `@OptionalUser()` next to it still gives the user. `@Roles()` of
-  `modules/users` leaves it to the roles it names, such as `@Roles(USER_ROLE.ADMIN)`; without it
-  every signed-in user may call. `@CurrentUser()` of `common/access` gives the signed-in user.
+  `modules/identity/users` leaves it to the roles it names, such as `@Roles(USER_ROLE.ADMIN)`;
+  without it every signed-in user may call. `@CurrentUser()` of `common/access` gives the signed-in
+  user.
 - The roles: `USER` has their own account. `MANAGER` runs orders, requests, messages and reviews.
   `ADMIN` does all of that and also categories, products, promo codes, the blog, users and roles.
 - A role has no permissions of its own and none includes another: a mark lists every role it lets

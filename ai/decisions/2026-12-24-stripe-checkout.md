@@ -28,4 +28,4 @@ Rejected:
 
 - The page looks like Stripe, not like the shop.
 - In development the notifications reach the API through `stripe listen`.
-- Another payment service means a new module in place of `modules/payments`, and a new record.
+- Another payment service means a new module in place of `modules/sales/payments`, and a new record.

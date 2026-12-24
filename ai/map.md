@@ -31,29 +31,30 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
 | `.../common/storage`       | Files in S3: signed links, copy, read, write, remove    |
 | `.../common/logger`        | The logger and the number of a request                  |
-| `apps/api/src/modules`     | Features, one folder each                               |
-| `.../modules/account`      | Deletion of the own account                             |
-| `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
-| `.../modules/blog`         | Articles of the blog, their covers and photos           |
-| `.../modules/cart`         | Carts of guests and buyers                              |
-| `.../modules/categories`   | Categories of products                                  |
-| `.../modules/favorites`    | Favorite products of a user                             |
+| `apps/api/src/modules`     | Features, one folder each, most of them in groups       |
+| `.../identity/auth`        | Accounts, sessions, their links by email, access guard  |
+| `.../identity/users`       | Users, their roles, passwords, profiles and addresses   |
+| `.../identity/account`     | Deletion of the own account                             |
+| `.../catalog/categories`   | Categories of products                                  |
+| `.../catalog/products`     | Products: colors, sizes, stock, photos, rating; catalog |
+| `.../catalog/reviews`      | Reviews of products, their photos and their check       |
+| `.../catalog/favorites`    | Favorite products of a user                             |
+| `.../sales/cart`           | Carts of guests and buyers                              |
+| `.../sales/promo-codes`    | Promo codes and what one takes off a cart               |
+| `.../sales/delivery`       | Pickup in a shop, a courier and what they cost          |
+| `.../sales/orders`         | Checkout, the history of orders and their statuses      |
+| `.../sales/payments`       | Payment by Stripe Checkout, refunds, unpaid orders      |
+| `.../modules/forms`        | Group: what a visitor sends through a form              |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
-| `.../modules/delivery`     | Pickup in a shop, a courier and what they cost          |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
-| `.../modules/newsletter`   | Addresses left in the newsletter form                   |
-| `.../modules/orders`       | Checkout, the history of orders and their statuses      |
-| `.../modules/payments`     | Payment by Stripe Checkout, refunds, unpaid orders      |
-| `.../modules/photos`       | Sizes and files of the photos of products and articles  |
-| `.../modules/products`     | Products: colors, sizes, stock, photos, rating; catalog |
-| `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |
-| `.../modules/reviews`      | Reviews of products, their photos and their check       |
-| `.../modules/system`       | Version and state of the database                       |
-| `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
-| `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |
+| `.../forms/newsletter`     | Addresses left in the newsletter form                   |
+| `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
+| `.../platform/photos`      | Sizes and files of the photos of products and articles  |
+| `.../platform/system`      | Version and state of the database                       |
+| `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
-| `apps/api/src/tests`       | Tests of the whole app; `probe` is their GraphQL API    |
+| `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `docker-compose.yml`       | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `docker/storage.json`      | Keys and public reading of the local storage            |

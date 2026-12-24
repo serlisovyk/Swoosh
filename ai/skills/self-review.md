@@ -20,7 +20,7 @@ First look with the author's eye. These remarks came back again and again; each 
   in the report.
 - **"Why is it here?"** Look at the tree, not only at the diff: `git diff --stat main...HEAD`. No
   file loose in `src` of a package or in `shared/`, no topic inside another topic, helpers of tests
-  in `tests/utils/`.
+  in `tests/utils/`, those of `apps/api` in `tests/support/`.
 - **"There should be a blank line."** Look at every function with two or more steps.
 - **"Look at the commits."** Read `git log --stat main..HEAD` as a story: one step each, no fix of
   an earlier commit at the end, removal apart from new code.

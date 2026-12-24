@@ -53,3 +53,4 @@ without being asked; the author confirms it.
 - [The rating of a product is counted, not stored](2026-12-24-rating-counted.md)
 - [Photos of reviews lie in a private bucket](2026-12-24-private-review-photos.md)
 - [Online payment on the page of Stripe Checkout](2026-12-24-stripe-checkout.md)
+- [Modules of the API in groups, its tests next to src](2026-12-24-module-groups.md)
