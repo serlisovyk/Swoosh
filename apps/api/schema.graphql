@@ -20,6 +20,38 @@ input AddressInput {
   street: String
 }
 
+type AdminOrder {
+  address: Address
+  comment: String
+  createdAt: DateTime!
+  deliveryMethod: DeliveryMethod!
+  deliveryPrice: Int!
+  discount: Float!
+  email: String!
+  firstName: String!
+  id: ID!
+  items: [OrderDetailsItem!]!
+  lastName: String!
+  number: Int!
+  paymentMethod: PaymentMethod!
+  phone: String!
+  promoCode: String
+  promoDiscount: Float!
+  shop: OrderShop
+  status: OrderStatus!
+  statusChangedAt: DateTime
+  statusChangedBy: OrderStatusAuthor
+  subtotal: Float!
+  total: Float!
+}
+
+input AdminOrdersInput {
+  page: Int! = 1
+  pageSize: Int! = 20
+  search: String
+  status: OrderStatus
+}
+
 input AdminProductsInput {
   page: Int! = 1
   pageSize: Int! = 20
@@ -411,6 +443,11 @@ type OrderDetailsItem {
   sum: Float!
 }
 
+type OrderDetailsPage {
+  items: [OrderDetails!]!
+  total: Int!
+}
+
 input OrderInput {
   address: OrderAddressInput
   comment: String
@@ -446,6 +483,11 @@ enum OrderStatus {
   CANCELLED
   COMPLETED
   PROCESSING
+}
+
+type OrderStatusAuthor {
+  email: String!
+  name: String
 }
 
 input OrderTokenInput {
@@ -626,6 +668,8 @@ input PublishArticleInput {
 type Query {
   adminArticle(id: ID!): Article!
   adminArticles(input: ArticlesInput!): ArticlesPage!
+  adminOrder(id: ID!): AdminOrder!
+  adminOrders(input: AdminOrdersInput!): OrderDetailsPage!
   adminProducts(input: AdminProductsInput!): ProductsPage!
   article(slug: String!): Article!
   articles(input: ArticlesInput!): ArticlesPage!

@@ -15,6 +15,7 @@ import {
   ValidateNested,
 } from 'class-validator'
 import {
+  EMAIL_MAX_LENGTH,
   MESSAGE_MAX_LENGTH,
   NAME_PART_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
@@ -31,8 +32,12 @@ import {
 } from '@/modules/users'
 import { trimText } from '@/shared/utils'
 import { AddressLineField } from './address-line-field.decorator'
-import { ORDER_TOKEN_MAX_LENGTH, PAYMENT_METHOD } from './orders.constants'
-import type { PaymentMethod } from './orders.types'
+import {
+  ORDER_STATUS,
+  ORDER_TOKEN_MAX_LENGTH,
+  PAYMENT_METHOD,
+} from './orders.constants'
+import type { OrderStatus, PaymentMethod } from './orders.types'
 
 @InputType()
 export class OrderAddressInput {
@@ -129,4 +134,18 @@ export class OrderTokenInput {
   @IsNotEmpty()
   @MaxLength(ORDER_TOKEN_MAX_LENGTH)
   token!: string
+}
+
+@InputType()
+export class AdminOrdersInput extends PaginationInput {
+  @Field(() => ORDER_STATUS, { nullable: true })
+  @IsOptional()
+  @IsEnum(ORDER_STATUS)
+  status?: OrderStatus | null
+
+  @Field(() => String, { nullable: true })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @MaxLength(EMAIL_MAX_LENGTH)
+  search?: string | null
 }

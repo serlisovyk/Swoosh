@@ -16,7 +16,7 @@ import {
   type DeliveryMethod,
 } from '@/modules/delivery'
 import type { AppliedPromoCode } from '@/modules/promo-codes'
-import { Address } from '@/modules/users'
+import { Address, User } from '@/modules/users'
 import type { orderItems, orders } from './orders.tables'
 import { ORDER_STATUS, PAYMENT_METHOD } from './orders.constants'
 
@@ -152,4 +152,27 @@ export class OrderDetails extends OmitType(Order, ['items'] as const) {
 
   @Field(() => Address, { nullable: true })
   address!: Address | null
+}
+
+@ObjectType()
+export class OrderDetailsPage extends createPageType(OrderDetails) {}
+
+@ObjectType()
+export class OrderStatusAuthor extends PickType(User, [
+  'name',
+  'email',
+] as const) {}
+
+@ObjectType()
+export class AdminOrder extends OrderDetails {
+  @Field(() => Date, { nullable: true })
+  statusChangedAt!: Date | null
+
+  @Field(() => OrderStatusAuthor, { nullable: true })
+  statusChangedBy!: OrderStatusAuthor | null
+}
+
+export interface OrderFilter {
+  status?: OrderStatus | null
+  search?: string | null
 }

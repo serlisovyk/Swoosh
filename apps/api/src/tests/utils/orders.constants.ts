@@ -61,4 +61,16 @@ export const ORDER_BY_TOKEN = `query ($input: OrderTokenInput!) {
   orderByToken(input: $input) { ${DETAILS_FIELDS} }
 }`
 
+export const ADMIN_ORDERS = `query ($input: AdminOrdersInput!) {
+  adminOrders(input: $input) { total items { id number email status } }
+}`
+
+export const ADMIN_FIELDS = `
+  id status email statusChangedAt statusChangedBy { name email }
+`
+
+export const ADMIN_ORDER = `query ($id: ID!) {
+  adminOrder(id: $id) { ${ADMIN_FIELDS} }
+}`
+
 export const UNKNOWN_ORDER_ID = '00000000-0000-4000-8000-000000000000'

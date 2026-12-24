@@ -32,6 +32,8 @@ export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
 
 export const ORDER_TOKEN_MAX_LENGTH = 64
 
+export const ORDER_NUMBER_SEARCH_PATTERN = /^\d{1,9}$/
+
 export const ORDER_NOT_FOUND_MESSAGE = 'Order not found'
 
 export const ORDER_NOT_INSERTED_MESSAGE = 'No order was inserted'

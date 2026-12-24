@@ -5,13 +5,24 @@ import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { toVisitor } from '@/modules/cart'
-import { User } from '@/modules/users'
+import { Roles, User, USER_ROLE } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { OrderHistoryService } from './order-history.service'
 import { OrdersService } from './orders.service'
-import { MyOrdersInput, OrderInput, OrderTokenInput } from './orders.input'
+import {
+  AdminOrdersInput,
+  MyOrdersInput,
+  OrderInput,
+  OrderTokenInput,
+} from './orders.input'
 import { CREATE_ORDER_LIMIT, ORDER_BY_TOKEN_LIMIT } from './orders.constants'
-import { Order, OrderDetails, OrdersPage } from './orders.types'
+import {
+  AdminOrder,
+  Order,
+  OrderDetails,
+  OrderDetailsPage,
+  OrdersPage,
+} from './orders.types'
 
 @Resolver()
 export class OrdersResolver {
@@ -34,6 +45,20 @@ export class OrdersResolver {
     @IdArg() id: string,
   ): Promise<OrderDetails> {
     return this.orderHistoryService.findOwn(user, id)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => OrderDetailsPage)
+  adminOrders(
+    @Args('input') input: AdminOrdersInput,
+  ): Promise<Page<OrderDetails>> {
+    return this.orderHistoryService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => AdminOrder)
+  adminOrder(@IdArg() id: string): Promise<AdminOrder> {
+    return this.orderHistoryService.findById(id)
   }
 
   @Public()

@@ -1,15 +1,21 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ProductsService } from '@/modules/products'
-import type { User } from '@/modules/users'
+import { UsersService, type User } from '@/modules/users'
 import { OrdersRepository } from './orders.repository'
-import type { MyOrdersInput, OrderTokenInput } from './orders.input'
+import type {
+  AdminOrdersInput,
+  MyOrdersInput,
+  OrderTokenInput,
+} from './orders.input'
 import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
 import type {
+  AdminOrder,
   Order,
   OrderDetails,
   OrderRow,
+  OrderStatusAuthor,
   OrderWithItems,
 } from './orders.types'
 
@@ -18,6 +24,7 @@ export class OrderHistoryService {
   constructor(
     private readonly ordersRepository: OrdersRepository,
     private readonly productsService: ProductsService,
+    private readonly usersService: UsersService,
   ) {}
 
   async findOwnPage(user: User, input: MyOrdersInput): Promise<Page<Order>> {
@@ -41,6 +48,40 @@ export class OrderHistoryService {
     const rows = await this.ordersRepository.findByToken(token)
 
     return this.loadFirstDetails(rows)
+  }
+
+  async findPage(input: AdminOrdersInput): Promise<Page<OrderDetails>> {
+    const { items: rows, total } = await this.ordersRepository.findPage(
+      input,
+      toPageWindow(input),
+    )
+
+    return { items: await this.loadDetails(rows), total }
+  }
+
+  async findById(id: string): Promise<AdminOrder> {
+    const [row] = await this.ordersRepository.findById(id)
+
+    if (!row) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
+
+    const order = await this.loadFirstDetails([row])
+
+    const { statusChangedAt } = row
+    const statusChangedBy = await this.findAuthor(row.statusChangedBy)
+
+    return Object.assign(order, { statusChangedAt, statusChangedBy })
+  }
+
+  private async findAuthor(
+    userId: string | null,
+  ): Promise<OrderStatusAuthor | null> {
+    if (!userId) return null
+
+    const user = await this.usersService.findById(userId)
+
+    if (!user) return null
+
+    return { name: user.name, email: user.email }
   }
 
   private async loadItems(rows: OrderRow[]): Promise<OrderWithItems[]> {

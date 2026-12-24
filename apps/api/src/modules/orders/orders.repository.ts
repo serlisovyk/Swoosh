@@ -1,12 +1,28 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, desc, eq, inArray, isNull, or, type SQL } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  isNull,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/users'
+import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
-import { ORDER_NOT_INSERTED_MESSAGE } from './orders.constants'
+import {
+  ORDER_NOT_INSERTED_MESSAGE,
+  ORDER_NUMBER_SEARCH_PATTERN,
+} from './orders.constants'
 import type {
   NewOrderRow,
+  OrderFilter,
   OrderItemRow,
   OrderLine,
   OrderRow,
@@ -19,6 +35,23 @@ export class OrdersRepository {
 
   findOwnedPage(user: User, window: PageWindow): Promise<Page<OrderRow>> {
     return this.findPageWhere(isOwnedBy(user), window)
+  }
+
+  findPage(
+    { status, search }: OrderFilter,
+    window: PageWindow,
+  ): Promise<Page<OrderRow>> {
+    const byStatus = status ? eq(orders.status, status) : undefined
+    const bySearch = search ? isFoundBy(search) : undefined
+
+    return this.findPageWhere(and(byStatus, bySearch), window)
+  }
+
+  findById(id: string): Promise<OrderRow[]> {
+    return this.databaseService.db
+      .select()
+      .from(orders)
+      .where(eq(orders.id, id))
   }
 
   findOwned(id: string, user: User): Promise<OrderRow[]> {
@@ -112,4 +145,19 @@ function isOwnedBy({ id, email, emailConfirmedAt }: User): SQL | undefined {
   const isGuestOrder = and(isNull(orders.userId), eq(orders.email, email))
 
   return or(isOwn, isGuestOrder)
+}
+
+function isFoundBy(search: string): SQL | undefined {
+  const pattern = toContainsPattern(search)
+  const fullName = sql`${orders.firstName} || ' ' || ${orders.lastName}`
+
+  const isNumber = ORDER_NUMBER_SEARCH_PATTERN.test(search)
+  const byNumber = isNumber ? eq(orders.number, Number(search)) : undefined
+
+  return or(
+    ilike(orders.email, pattern),
+    ilike(orders.phone, pattern),
+    ilike(fullName, pattern),
+    byNumber,
+  )
 }
