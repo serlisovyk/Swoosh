@@ -102,6 +102,7 @@ type Article {
   summary: String!
   text: String!
   title: String!
+  topic: ArticleTopic!
 }
 
 input ArticleInput {
@@ -109,6 +110,7 @@ input ArticleInput {
   summary: String!
   text: String!
   title: String!
+  topic: ArticleTopic!
 }
 
 type ArticlePhoto {
@@ -125,6 +127,14 @@ type ArticlePreview {
   slug: String!
   summary: String!
   title: String!
+  topic: ArticleTopic!
+}
+
+enum ArticleTopic {
+  ARTICLES
+  NEWS
+  REVIEWS
+  TIPS
 }
 
 input ArticlesInput {
@@ -905,6 +915,7 @@ input UpdateArticleInput {
   summary: String
   text: String
   title: String
+  topic: ArticleTopic
 }
 
 input UpdateCategoryInput {

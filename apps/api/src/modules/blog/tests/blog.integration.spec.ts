@@ -15,7 +15,7 @@ import { createTestApp, postQuery, sendQuery } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
 
-const ARTICLE_FIELDS = 'id title slug summary text publishedAt'
+const ARTICLE_FIELDS = 'id title slug summary topic text publishedAt'
 
 const CREATE = `mutation ($input: ArticleInput!) {
   createArticle(input: $input) { ${ARTICLE_FIELDS} }
@@ -39,6 +39,7 @@ const SIZES = {
   title: 'How to choose a size',
   slug: 'sizes',
   summary: 'A short guide to sizes',
+  topic: 'TIPS',
   text: '  # Sizes\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
 }
 
@@ -261,6 +262,31 @@ describe('blog', () => {
     })
   })
 
+  test('moves an article to another topic', async () => {
+    const id = await create(SIZES)
+
+    const input = { topic: 'REVIEWS' }
+
+    expect(await ask(UPDATE, { id, input })).toHaveProperty(
+      'data.updateArticle.topic',
+      'REVIEWS',
+    )
+    expect(await ask(ADMIN_ARTICLE, { id })).toHaveProperty(
+      'data.adminArticle.topic',
+      'REVIEWS',
+    )
+  })
+
+  test.each([
+    ['no topic', undefined],
+    ['an unknown topic', 'SALES'],
+  ])('refuses a new article with %s', async (_, topic) => {
+    expect(await ask(CREATE, { input: { ...SIZES, topic } })).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+    })
+    expect(await findAll()).toHaveProperty('data.adminArticles.total', 0)
+  })
+
   test('changes only what was sent and deletes', async () => {
     const id = await create(SIZES)
 
@@ -454,7 +480,7 @@ describe('blog', () => {
     expect(await ask(UPDATE, { id, input: change })).toMatchObject(refused)
   })
 
-  test.each(['title', 'slug', 'summary', 'text'])(
+  test.each(['title', 'slug', 'summary', 'topic', 'text'])(
     'refuses null as the new %s',
     async (field) => {
       const id = await create(SIZES)

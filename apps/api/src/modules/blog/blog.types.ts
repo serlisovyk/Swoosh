@@ -1,4 +1,4 @@
-import { Field, ID, ObjectType } from '@nestjs/graphql'
+import { Field, ID, ObjectType, registerEnumType } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import { Photo } from '@/modules/photos'
 import type {
@@ -6,6 +6,11 @@ import type {
   articlePhotos,
   articles,
 } from './blog.tables'
+import { ARTICLE_TOPIC } from './blog.constants'
+
+registerEnumType(ARTICLE_TOPIC, { name: 'ArticleTopic' })
+
+export type ArticleTopic = (typeof ARTICLE_TOPIC)[keyof typeof ARTICLE_TOPIC]
 
 export type NewArticleRow = typeof articles.$inferInsert
 
@@ -41,6 +46,9 @@ export class ArticlePreview {
 
   @Field()
   summary!: string
+
+  @Field(() => ARTICLE_TOPIC)
+  topic!: ArticleTopic
 
   @Field(() => Date, { nullable: true })
   publishedAt!: Date | null

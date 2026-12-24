@@ -9,6 +9,7 @@ import { Transform, Type } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayUnique,
+  IsEnum,
   IsNotEmpty,
   IsOptional,
   Matches,
@@ -29,7 +30,8 @@ import { PaginationInput } from '@/common/pagination'
 import { PhotoInput } from '@/modules/photos'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
 import { trimText } from '@/shared/utils'
-import { NOT_BLANK_PATTERN } from './blog.constants'
+import { ARTICLE_TOPIC, NOT_BLANK_PATTERN } from './blog.constants'
+import type { ArticleTopic } from './blog.types'
 
 @InputType()
 export class ArticleInput {
@@ -50,6 +52,11 @@ export class ArticleInput {
   @IsNotEmpty()
   @MaxLength(ARTICLE_SUMMARY_MAX_LENGTH)
   summary!: string
+
+  @Field(() => ARTICLE_TOPIC)
+  @IsNotEmpty()
+  @IsEnum(ARTICLE_TOPIC)
+  topic!: ArticleTopic
 
   @Field()
   @IsNotEmpty()

@@ -126,7 +126,13 @@ describe('photos of articles', () => {
   }
 
   async function createArticle(slug: string): Promise<string> {
-    const input = { title: 'Title', slug, summary: 'Summary', text: 'Text' }
+    const input = {
+      title: 'Title',
+      slug,
+      summary: 'Summary',
+      topic: 'NEWS',
+      text: 'Text',
+    }
 
     await ask(CREATE, { input })
 

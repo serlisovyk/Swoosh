@@ -3,6 +3,7 @@ import {
   index,
   integer,
   jsonb,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -16,7 +17,11 @@ import { files } from '@/modules/uploads/uploads.tables'
 import {
   ARTICLE_PUBLISHED_AT_INDEX,
   ARTICLE_SLUG_INDEX,
+  ARTICLE_TOPIC,
+  ARTICLE_TOPIC_INDEX,
 } from './blog.constants'
+
+export const articleTopic = pgEnum('article_topic', ARTICLE_TOPIC)
 
 export const articles = pgTable(
   'articles',
@@ -26,6 +31,7 @@ export const articles = pgTable(
     slug: text().notNull(),
     summary: text().notNull(),
     text: text().notNull(),
+    topic: articleTopic().notNull().default(ARTICLE_TOPIC.ARTICLES),
     publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
@@ -34,6 +40,7 @@ export const articles = pgTable(
   (table) => [
     uniqueIndex(ARTICLE_SLUG_INDEX).on(table.slug),
     index(ARTICLE_PUBLISHED_AT_INDEX).on(table.publishedAt, table.id),
+    index(ARTICLE_TOPIC_INDEX).on(table.topic),
   ],
 )
 
@@ -64,5 +71,6 @@ export const ARTICLE_PREVIEW_COLUMNS = {
   title: articles.title,
   slug: articles.slug,
   summary: articles.summary,
+  topic: articles.topic,
   publishedAt: articles.publishedAt,
 }
