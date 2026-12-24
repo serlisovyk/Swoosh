@@ -13,6 +13,7 @@ import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
 import { askAs } from '@/tests/utils/account.utils'
 import { createTestApp, sendQuery } from '@/tests/utils/app.utils'
+import { refusal } from '@/tests/utils/cart.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
 import { createCameraPicture } from '@/tests/utils/image.utils'
 import { waitForAllJobs } from '@/tests/utils/jobs.utils'
@@ -36,6 +37,7 @@ import {
 } from '@/tests/utils/reviews.utils'
 import { PNG_FILE } from '@/tests/utils/sample-files.constants'
 import { acceptEveryCall } from '@/tests/utils/throttler.utils'
+import { ReviewPhotosRepository } from '../review-photos.repository'
 import { ReviewsRepository } from '../reviews.repository'
 
 const JOB = 'sync-review-photo-sizes'
@@ -70,6 +72,11 @@ interface PhotoAnswer {
   fileId: string
   state: string
   sizes: Size[]
+}
+
+interface HeldReview {
+  id: string
+  release: () => void
 }
 
 interface Answers {
@@ -168,6 +175,15 @@ describe('photos in the lists of reviews', () => {
   async function findVersion(): Promise<number> {
     const { rows } = await database.db.$client.query<{ version: number }>(
       'select version from reviews',
+    )
+
+    return rows[0]?.version ?? 0
+  }
+
+  async function findVersionOf(reviewId: string): Promise<number> {
+    const { rows } = await database.db.$client.query<{ version: number }>(
+      'select version from reviews where id = $1',
+      [reviewId],
     )
 
     return rows[0]?.version ?? 0
@@ -340,5 +356,129 @@ describe('photos in the lists of reviews', () => {
         },
       },
     })
+  })
+
+  async function publishAt(id: string, version: number): Promise<unknown> {
+    return askAs(app, admin, PUBLISH_REVIEW, { id, input: { version } })
+  }
+
+  async function writeWhileSizesWait(): Promise<HeldReview> {
+    const repository = app.get(ReviewPhotosRepository)
+    const markReady = repository.markReady.bind(repository)
+    const gate = Promise.withResolvers<void>()
+
+    jest
+      .spyOn(repository, 'markReady')
+      .mockImplementationOnce(async (...args) => {
+        await gate.promise
+
+        return markReady(...args)
+      })
+
+    const id = await write(await send())
+
+    return { id, release: () => gate.resolve() }
+  }
+
+  test('publishes a review only once its photo is ready', async () => {
+    const { id, release } = await writeWhileSizesWait()
+
+    const early = await publishAt(id, 1)
+
+    release()
+    await done()
+
+    expect(early).toMatchObject(refusal('CONFLICT'))
+    expect(await publishAt(id, 1)).toMatchObject({
+      errors: [{ extensions: { fields: { version: 'CHANGED' } } }],
+    })
+    expect(await publishAt(id, 2)).toMatchObject({
+      data: { publishReview: { status: 'PUBLISHED' } },
+    })
+  })
+
+  test('rejects a review whose photo is not ready yet', async () => {
+    const { id, release } = await writeWhileSizesWait()
+
+    const answer = await moderate(REJECT_REVIEW, id)
+
+    release()
+    await done()
+
+    expect(answer).toMatchObject({
+      data: { rejectReview: { status: 'REJECTED' } },
+    })
+  })
+
+  test.each([
+    ['is made', undefined],
+    ['can not be made', PNG_FILE],
+  ])('refuses a decision made before the photo %s', async (_, bytes) => {
+    const reviewId = await write(await send(bytes))
+
+    await done()
+
+    const answer = await askAs(app, admin, PUBLISH_REVIEW, {
+      id: reviewId,
+      input: { version: 1 },
+    })
+
+    expect(answer).toMatchObject({
+      errors: [{ extensions: { fields: { version: 'CHANGED' } } }],
+    })
+    expect(await findVersion()).toBe(2)
+  })
+
+  test('keeps a change and the sizes made at the same moment', async () => {
+    const reviewId = await write(await send(), await send())
+
+    const answer = await askAs(app, buyer, UPDATE_REVIEW, {
+      id: reviewId,
+      input: { ...REVIEW, photoIds: [] },
+    })
+
+    await done()
+
+    expect(answer).toHaveProperty('data.updateReview.id')
+    expect(await findMine()).toEqual([])
+  })
+
+  test('keeps the photos and the checks of two reviews apart', async () => {
+    const other = await registerBuyer(app, `other-${productId}@example.com`)
+
+    await insertOrder(app, `other-${productId}@example.com`, productId)
+
+    const theirs = await sendReviewPhoto(app, other, productId)
+    const mine = await send()
+
+    await createReview(app, other, productId, { photoIds: [theirs] })
+    await done()
+
+    await database.db.$client.query(
+      "update review_photos set state = 'PENDING'",
+    )
+
+    const reviewId = await write(mine)
+
+    await done()
+
+    const version = await findVersionOf(reviewId)
+
+    expect(version).toBe(2)
+    expect(
+      await askAs(app, admin, PUBLISH_REVIEW, {
+        id: reviewId,
+        input: { version },
+      }),
+    ).toMatchObject({ data: { publishReview: { status: 'PUBLISHED' } } })
+
+    const [photos] = await findPublic()
+    const listed = await findForStaff(admin)
+
+    expect(photos).toHaveLength(1)
+    expect((await findMine()).map(({ fileId }) => fileId)).toEqual([mine])
+    expect(listed.map(({ fileId }) => fileId).toSorted()).toEqual(
+      [mine, theirs].toSorted(),
+    )
   })
 })

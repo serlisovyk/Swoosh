@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, sql, type SQL } from 'drizzle-orm'
+import { and, desc, eq, notExists, sql, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import { ORDER_BY_SORT, reviews } from './reviews.tables'
+import { PHOTO_STATE } from '@/modules/photos'
+import { ORDER_BY_SORT, reviewPhotos, reviews } from './reviews.tables'
 import { REVIEW_NOT_INSERTED_MESSAGE, REVIEW_STATUS } from './reviews.constants'
 import type {
   NewReviewRow,
@@ -39,13 +40,13 @@ export class ReviewsRepository {
     return this.selectPage(window, order, filter)
   }
 
-  async exists(id: string): Promise<boolean> {
-    const count = await this.databaseService.db.$count(
-      reviews,
-      eq(reviews.id, id),
-    )
+  async findVersion(id: string): Promise<number | undefined> {
+    const [review] = await this.databaseService.db
+      .select({ version: reviews.version })
+      .from(reviews)
+      .where(eq(reviews.id, id))
 
-    return count > 0
+    return review?.version
   }
 
   async findByAuthor(
@@ -96,10 +97,25 @@ export class ReviewsRepository {
     version: number,
     status: ReviewStatus,
   ): Promise<ReviewRow | undefined> {
+    const pendingPhotos = this.databaseService.db
+      .select()
+      .from(reviewPhotos)
+      .where(
+        and(
+          eq(reviewPhotos.reviewId, reviews.id),
+          eq(reviewPhotos.state, PHOTO_STATE.PENDING),
+        ),
+      )
+
+    const hasNothingUnseen =
+      status === REVIEW_STATUS.PUBLISHED ? notExists(pendingPhotos) : undefined
+
     const [review] = await this.databaseService.db
       .update(reviews)
       .set({ status })
-      .where(and(eq(reviews.id, id), eq(reviews.version, version)))
+      .where(
+        and(eq(reviews.id, id), eq(reviews.version, version), hasNothingUnseen),
+      )
       .returning()
 
     return review

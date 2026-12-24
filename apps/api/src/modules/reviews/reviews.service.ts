@@ -1,4 +1,5 @@
 import {
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -24,6 +25,7 @@ import { toAdminReviews, toOwnReviews, toReviews } from './reviews.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   NOT_RECEIVED_MESSAGE,
+  PHOTOS_PENDING_MESSAGE,
   REVIEW_NOT_FOUND_MESSAGE,
   REVIEWED_PRODUCT_NOT_FOUND_MESSAGE,
 } from './reviews.constants'
@@ -204,11 +206,17 @@ export class ReviewsService {
 
     if (review) return review
 
-    const isFound = await this.reviewsRepository.exists(id)
+    const currentVersion = await this.reviewsRepository.findVersion(id)
 
-    if (!isFound) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+    if (currentVersion === undefined) {
+      throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+    }
 
-    throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+    if (currentVersion !== version) {
+      throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+    }
+
+    throw new ConflictException(PHOTOS_PENDING_MESSAGE)
   }
 
   private async loadOwnReview(row: ReviewRow): Promise<OwnReview> {

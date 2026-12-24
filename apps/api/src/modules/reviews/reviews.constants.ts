@@ -28,4 +28,6 @@ export const REVIEWED_PRODUCT_NOT_FOUND_MESSAGE = 'Product not found'
 
 export const NOT_RECEIVED_MESSAGE = 'The product was not received'
 
+export const PHOTOS_PENDING_MESSAGE = 'The photos are not processed yet'
+
 export const REVIEW_NOT_INSERTED_MESSAGE = 'No review was inserted'

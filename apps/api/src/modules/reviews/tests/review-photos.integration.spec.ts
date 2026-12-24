@@ -156,6 +156,14 @@ describe('photos of a review', () => {
     return photos.map(({ fileId }) => fileId)
   }
 
+  async function findReview(): Promise<object[]> {
+    const { rows } = await database.db.$client.query<object>(
+      'select version, status from reviews',
+    )
+
+    return rows
+  }
+
   async function countRows(table: string): Promise<number | null> {
     const { rowCount } = await database.db.$client.query(`select from ${table}`)
 
@@ -287,15 +295,15 @@ describe('photos of a review', () => {
     const photoId = await send()
     const reviewId = await writeWith(photoId)
 
+    await done()
+
+    const before = await findReview()
+
     expect(await change(reviewId, [photoId, UNKNOWN_ID])).toMatchObject(
       refusal('NOT_FOUND'),
     )
 
-    const { rows } = await database.db.$client.query(
-      'select version from reviews',
-    )
-
-    expect(rows).toEqual([{ version: 1 }])
+    expect(await findReview()).toEqual(before)
     expect(await findFileIds()).toEqual([photoId])
   })
 

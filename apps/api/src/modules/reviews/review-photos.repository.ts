@@ -81,20 +81,43 @@ export class ReviewPhotosRepository {
       })
   }
 
-  async markReady(id: string, sizes: StoredPhotoSize[]): Promise<boolean> {
-    const marked = await this.databaseService.db
-      .update(reviewPhotos)
-      .set({ state: PHOTO_STATE.READY, sizes })
-      .where(eq(reviewPhotos.id, id))
-      .returning({ id: reviewPhotos.id })
+  markReady(id: string, sizes: StoredPhotoSize[]): Promise<boolean> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      await this.raiseReviewVersion(id, transaction)
 
-    return marked.length > 0
+      const marked = await transaction
+        .update(reviewPhotos)
+        .set({ state: PHOTO_STATE.READY, sizes })
+        .where(eq(reviewPhotos.id, id))
+        .returning({ id: reviewPhotos.id })
+
+      return marked.length > 0
+    })
   }
 
   async markFailed(id: string): Promise<void> {
-    await this.databaseService.db
-      .update(reviewPhotos)
-      .set({ state: PHOTO_STATE.FAILED })
-      .where(eq(reviewPhotos.id, id))
+    await this.databaseService.db.transaction(async (transaction) => {
+      await this.raiseReviewVersion(id, transaction)
+
+      await transaction
+        .update(reviewPhotos)
+        .set({ state: PHOTO_STATE.FAILED })
+        .where(eq(reviewPhotos.id, id))
+    })
+  }
+
+  private async raiseReviewVersion(
+    photoId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    const reviewOfPhoto = transaction
+      .select({ id: reviewPhotos.reviewId })
+      .from(reviewPhotos)
+      .where(eq(reviewPhotos.id, photoId))
+
+    await transaction
+      .update(reviews)
+      .set({ version: sql`${reviews.version} + 1` })
+      .where(inArray(reviews.id, reviewOfPhoto))
   }
 }
