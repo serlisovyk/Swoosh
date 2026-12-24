@@ -41,6 +41,10 @@ export class OrdersService {
     return this.ordersRepository.hasCompletedOrderWithProduct(user, productId)
   }
 
+  lockPlacedBy(userId: string, transaction: Transaction): Promise<void> {
+    return this.ordersRepository.lockByUserId(userId, transaction)
+  }
+
   async create(visitor: Visitor, input: OrderInput): Promise<Order> {
     const shop = checkOrderInput(input, Boolean(visitor.userId))
 

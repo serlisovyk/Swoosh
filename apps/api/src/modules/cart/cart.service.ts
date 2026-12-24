@@ -123,6 +123,10 @@ export class CartService {
     return Boolean(cartId)
   }
 
+  async lockOfUser(userId: string, transaction: Transaction): Promise<void> {
+    await this.cartRepository.lockAndProlong({ userId }, transaction)
+  }
+
   async takeForOrder(
     visitor: Visitor,
     transaction: Transaction,

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, ilike, inArray } from 'drizzle-orm'
+import type { LockStrength } from 'drizzle-orm/pg-core'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { toContainsPattern } from '@/shared/utils'
@@ -95,12 +96,13 @@ export class UsersRepository {
     id: string,
     passwordHash: string,
     transaction: Transaction,
+    strength: LockStrength = 'no key update',
   ): Promise<boolean> {
     const locked = await transaction
       .select({ id: users.id })
       .from(users)
       .where(and(eq(users.id, id), eq(users.passwordHash, passwordHash)))
-      .for('no key update')
+      .for(strength)
 
     return locked.length > 0
   }
@@ -148,6 +150,10 @@ export class UsersRepository {
       .for('update')
 
     return admins.map(({ id }) => id)
+  }
+
+  async delete(id: string, transaction: Transaction): Promise<void> {
+    await transaction.delete(users).where(eq(users.id, id))
   }
 
   async hasAdmin(): Promise<boolean> {

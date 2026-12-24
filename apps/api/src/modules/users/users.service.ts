@@ -17,7 +17,11 @@ import type {
   UsersInput,
 } from './users.input'
 import { isOnlyAdmin } from './users.utils'
-import { LAST_ADMIN_MESSAGE, USER_ROLE } from './users.constants'
+import {
+  LAST_ADMIN_ACCOUNT_MESSAGE,
+  LAST_ADMIN_MESSAGE,
+  USER_ROLE,
+} from './users.constants'
 import type {
   Address,
   NewAccount,
@@ -175,6 +179,28 @@ export class UsersService {
       passwordHash,
       transaction,
     )
+  }
+
+  async lockForRemoval(
+    { id, passwordHash }: UserWithPasswordHash,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const adminIds = await this.usersRepository.lockAdminIds(transaction)
+
+    if (isOnlyAdmin(adminIds, id)) {
+      throw new ConflictException(LAST_ADMIN_ACCOUNT_MESSAGE)
+    }
+
+    return this.usersRepository.lockPasswordHash(
+      id,
+      passwordHash,
+      transaction,
+      'update',
+    )
+  }
+
+  remove(userId: string, transaction: Transaction): Promise<void> {
+    return this.usersRepository.delete(userId, transaction)
   }
 
   async createFirstAdmin(input: NewUserInput): Promise<User | undefined> {

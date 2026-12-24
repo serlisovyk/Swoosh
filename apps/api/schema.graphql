@@ -277,6 +277,10 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+input DeleteAccountInput {
+  currentPassword: String!
+}
+
 type Delivery {
   courierPrice: Int!
   freeCourierFrom: Int!
@@ -361,6 +365,7 @@ type Mutation {
   createReview(input: CreateReviewInput!): OwnReview!
   createReviewUpload(input: ReviewUploadInput!): Upload!
   createUpload(input: UploadInput!): Upload!
+  deleteAccount(input: DeleteAccountInput!): Boolean!
   deleteArticle(id: ID!): Boolean!
   deleteCategory(id: ID!): Boolean!
   deleteContactRequest(id: ID!): Boolean!

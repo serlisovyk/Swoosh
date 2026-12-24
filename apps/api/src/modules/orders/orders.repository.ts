@@ -105,6 +105,15 @@ export class OrdersRepository {
     return found.map(({ id }) => id)
   }
 
+  async lockByUserId(userId: string, transaction: Transaction): Promise<void> {
+    await transaction
+      .select({ id: orders.id })
+      .from(orders)
+      .where(eq(orders.userId, userId))
+      .orderBy(orders.id)
+      .for('no key update')
+  }
+
   async savePaymentStatus(
     id: string,
     paymentStatus: PaymentStatus,

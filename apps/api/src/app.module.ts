@@ -8,6 +8,7 @@ import { JobsModule } from '@/common/jobs'
 import { StorageModule } from '@/common/storage'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
+import { AccountModule } from '@/modules/account'
 import { AuthModule } from '@/modules/auth'
 import { BlogModule } from '@/modules/blog'
 import { CartModule } from '@/modules/cart'
@@ -40,6 +41,7 @@ import { UsersModule } from '@/modules/users'
     SystemModule,
     UsersModule,
     AuthModule,
+    AccountModule,
     CategoriesModule,
     ProductsModule,
     UploadsModule,

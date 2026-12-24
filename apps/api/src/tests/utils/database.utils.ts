@@ -32,6 +32,32 @@ export async function startWhileLocked<T>(
   return results
 }
 
+export async function startInTurnWhileLocked<T>(
+  { db }: DatabaseService,
+  lockQuery: string,
+  ...writes: (() => Promise<T>)[]
+): Promise<PromiseSettledResult<T>[]> {
+  const holder = await db.$client.connect()
+
+  await holder.query(`begin; ${lockQuery}`)
+
+  const started: Promise<T>[] = []
+
+  try {
+    for (const write of writes) {
+      started.push(write())
+
+      await waitForLockWaits(db, started.length)
+    }
+  } finally {
+    await holder.query('commit')
+
+    holder.release()
+  }
+
+  return Promise.allSettled(started)
+}
+
 export async function waitForLockWaits(
   db: DatabaseService['db'],
   count: number,
