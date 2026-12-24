@@ -16,7 +16,7 @@ export const BlackDisabled = meta.story({
 })
 
 export const AddToCart = meta.story({
-  args: { icon: 'shopping-bag', children: 'Add to cart' },
+  args: { icon: 'handbag', children: 'Add to cart' },
 })
 
 export const BlackFocused = meta.story({

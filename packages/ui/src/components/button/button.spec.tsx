@@ -76,7 +76,7 @@ describe('Button', () => {
   test('has no accessibility violations', async () => {
     const { container } = render(
       <>
-        <Button icon="shopping-bag">Add to cart</Button>
+        <Button icon="handbag">Add to cart</Button>
         <Button disabled>Learn more</Button>
       </>,
     )

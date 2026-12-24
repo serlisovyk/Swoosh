@@ -1,15 +1,34 @@
 import { describe, expect, test } from '@jest/globals'
 import { render } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
+import { getIconNames } from '@ui/utils'
 import { Icon } from './icon'
 
 describe('Icon', () => {
-  test('is hidden from screen readers', () => {
-    const { container } = render(<Icon name="shopping-bag" />)
+  test.each(getIconNames())(
+    'draws %s and hides it from screen readers',
+    (name) => {
+      const { container } = render(<Icon name={name} />)
 
-    const icon = container.querySelector('svg')
+      const icon = container.querySelector('svg')
 
-    expect(icon?.getAttribute('aria-hidden')).toBe('true')
+      expect(icon?.childElementCount).toBeGreaterThan(0)
+      expect(icon?.getAttribute('aria-hidden')).toBe('true')
+    },
+  )
+
+  test('draws the bag of Lucide with a check in it', () => {
+    const { container } = render(
+      <>
+        <Icon name="handbag" />
+        <Icon name="handbag-check" />
+      </>,
+    )
+
+    const [bag, checkedBag] = container.querySelectorAll('svg')
+
+    expect(checkedBag?.innerHTML).toContain(bag?.innerHTML)
+    expect(checkedBag?.childElementCount).toBe(3)
   })
 
   test('has no accessibility violations', async () => {
