@@ -38,17 +38,35 @@ It is apart from `status`: a paid order stays `PROCESSING` until the staff compl
 - An order that can not be paid now is `CONFLICT`: not `ONLINE`, not `PROCESSING`, or its
   `paymentStatus` is not `UNPAID`. The client reads the order again to see why.
 - `url` is the page of Stripe, good for an hour. A second call in that hour, also at the same
-  moment, answers the same page. Later it answers a new one.
+  moment, answers the same page. Later it answers a new one, until the order is 2 hours old: then
+  `CONFLICT`.
 - Stripe fails or does not answer: `INTERNAL`, nothing is charged, the buyer may try again. The same
   without keys, outside production.
 
 The page shows one line, `Swoosh Store order #10001`, with the total in dollars, as the shop shows
 it, and the email of the order. Cards only, Apple Pay and Google Pay included. A declined card stays
-on that page with the reason of Stripe, and the order stays `UNPAID`; so does a closed tab.
+on that page with the reason of Stripe, and the order stays `UNPAID`; so does a closed tab. The page
+is always in English, whatever the language of the browser.
 
 After the payment Stripe returns the browser to `<WEB_URL>/payment/success`, after «back» to
 `<WEB_URL>/payment/cancelled` (pages of MY-911). Neither address holds a token or an id, and neither
 proves a payment: only `paymentStatus` does. It may lag a few seconds behind the redirect.
+
+## Unpaid orders
+
+The shop waits 2 hours from the making of the order for an `ONLINE` payment. Then it cancels the
+order by itself, as `changeOrderStatus` to `CANCELLED` does: the pairs and the use of the promo code
+go back, the buyer gets the letter, and `statusChangedBy` is `null`.
+
+- A page of Stripe that was opened in time stays good for its hour, and the order waits with it: 3
+  hours at most, and up to 5 minutes more until the check comes.
+- Every 5 minutes the shop asks Stripe about the pages that are 5 minutes old and have no answer
+  yet: a payment without a notification makes the order `PAID`, with the same letter.
+- While Stripe does not answer about the page of an order, the order is not cancelled.
+- A page that Stripe no longer knows, such as one of another test account, ends with its hour.
+- Orders with payment on receipt, and totals under 50 cents, are never cancelled.
+- A payment that arrives while the order is being cancelled makes it `PAID`, or is returned.
+- Without keys, outside production, nothing is checked and nothing is cancelled.
 
 ## Money that the shop does not keep
 
@@ -84,7 +102,10 @@ Two moves of the order status now depend on the payment. A refused one is `VALID
 
 ## Letters
 
-- The letter of an `UNPAID` order says that it waits for the payment, made from its page.
+- The letter of an `UNPAID` order says that it waits for the payment: pay on its page within 2
+  hours, or it will be canceled.
+- The letter about a cancellation adds «We did not receive the payment within 2 hours» only when the
+  shop canceled the order by itself.
 - «Payment received» when the order becomes `PAID`; «Money returned» when it becomes `REFUNDED`.
   Each has the number, the sum and the link to the order.
 - No letter for a declined or abandoned payment, or for a failed refund.
