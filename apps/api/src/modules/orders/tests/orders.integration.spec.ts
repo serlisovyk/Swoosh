@@ -63,8 +63,8 @@ const FULL_LINE = {
 }
 
 const CENTRAL_SHOP = {
-  name: 'Swoosh на Центральной',
-  address: 'ул. Центральная, 12',
+  name: 'Swoosh Central',
+  address: '12 Central Street',
 }
 
 function ordered(fields: object): object {

@@ -10,14 +10,14 @@ export const FREE_COURIER_FROM = 15_000
 export const PICKUP_SHOPS = [
   {
     id: 'central',
-    name: 'Swoosh на Центральной',
-    address: 'ул. Центральная, 12',
-    openingHours: 'Ежедневно с 10:00 до 22:00',
+    name: 'Swoosh Central',
+    address: '12 Central Street',
+    openingHours: 'Daily from 10 AM to 10 PM',
   },
   {
     id: 'garden',
-    name: 'Swoosh на Садовой',
-    address: 'ул. Садовая, 45',
-    openingHours: 'Ежедневно с 11:00 до 21:00',
+    name: 'Swoosh Garden',
+    address: '45 Garden Street',
+    openingHours: 'Daily from 11 AM to 9 PM',
   },
 ]
