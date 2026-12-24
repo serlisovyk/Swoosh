@@ -1,4 +1,5 @@
 import { minutes } from '@nestjs/throttler'
+import { DELIVERY_METHOD } from '@/modules/delivery/delivery.constants'
 
 export const ORDER_STATUS = {
   PROCESSING: 'PROCESSING',
@@ -11,6 +12,17 @@ export const PAYMENT_METHOD = {
   CARD_ON_RECEIPT: 'CARD_ON_RECEIPT',
   CASH: 'CASH',
 } as const
+
+export const DELIVERY_LABELS = {
+  [DELIVERY_METHOD.PICKUP]: 'Самовывоз из магазина',
+  [DELIVERY_METHOD.COURIER]: 'Курьер',
+}
+
+export const PAYMENT_LABELS = {
+  [PAYMENT_METHOD.ONLINE]: 'Онлайн',
+  [PAYMENT_METHOD.CARD_ON_RECEIPT]: 'Картой при получении',
+  [PAYMENT_METHOD.CASH]: 'Наличными',
+}
 
 export const FIRST_ORDER_NUMBER = 10_001
 

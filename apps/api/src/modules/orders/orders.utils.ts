@@ -1,4 +1,9 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+import {
+  ORDER_ACCOUNT,
+  type OrderAccount,
+  type OrderRecipient,
+} from '@/common/email'
 import { ValidationException } from '@/common/validation'
 import type { TakenCart } from '@/modules/cart'
 import {
@@ -9,7 +14,11 @@ import {
 import type { NewAccount } from '@/modules/users'
 import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
-import { ORDERED_SIZE_MISSING_MESSAGE } from './orders.constants'
+import {
+  DELIVERY_LABELS,
+  ORDERED_SIZE_MISSING_MESSAGE,
+  PAYMENT_LABELS,
+} from './orders.constants'
 import type {
   NewOrderRow,
   Order,
@@ -150,4 +159,37 @@ export function toOrder({ order, items }: OrderWithItems): Order {
   const sums = toOrderSums(items, promoDiscount, deliveryPrice)
 
   return { ...order, ...sums, shop, items: lines }
+}
+
+export function toOrderAccount(userId: string | undefined): OrderAccount {
+  if (userId) return ORDER_ACCOUNT.CREATED
+
+  return ORDER_ACCOUNT.TAKEN
+}
+
+export function toOrderLetter(
+  saved: OrderWithItems,
+  account: OrderAccount | undefined,
+): OrderRecipient {
+  const { email, accessToken } = saved.order
+
+  const order = toOrder(saved)
+
+  return {
+    to: email,
+    token: accessToken,
+    number: order.number,
+    createdAt: order.createdAt.toISOString(),
+    items: order.items,
+    subtotal: order.subtotal,
+    discount: order.discount,
+    promoCode: order.promoCode,
+    promoDiscount: order.promoDiscount,
+    deliveryPrice: order.deliveryPrice,
+    total: order.total,
+    delivery: DELIVERY_LABELS[order.deliveryMethod],
+    payment: PAYMENT_LABELS[order.paymentMethod],
+    shop: order.shop,
+    account,
+  }
 }

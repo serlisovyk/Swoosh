@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
+import { EmailService } from '@/common/email'
 import { ValidationException } from '@/common/validation'
 import { AuthService } from '@/modules/auth'
 import { CART_ITEM_STATE, CartService, type Visitor } from '@/modules/cart'
@@ -13,6 +14,8 @@ import {
   checkOrderInput,
   toNewAccount,
   toOrder,
+  toOrderAccount,
+  toOrderLetter,
   toOrderLines,
   toOrderRow,
   toOrderSums,
@@ -27,6 +30,7 @@ export class OrdersService {
     private readonly productsService: ProductsService,
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
+    private readonly emailService: EmailService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -107,6 +111,11 @@ export class OrdersService {
     })
 
     const saved = await this.ordersRepository.insert(row, lines, transaction)
+
+    const account = passwordHash ? toOrderAccount(userId) : undefined
+    const letter = toOrderLetter(saved, account)
+
+    await this.emailService.sendOrder(letter, transaction)
 
     return toOrder(saved)
   }

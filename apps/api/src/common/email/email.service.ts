@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config'
 import { createElement } from 'react'
 import { render, toPlainText } from 'react-email'
 import { Resend } from 'resend'
+import { SHOP_NAME } from '@swoosh/shared'
 import { getEnv, type AppEnv } from '@/common/config'
 import type { Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
@@ -14,6 +15,7 @@ import {
   EMAIL_JOB,
   EMAIL_RETRY,
   INDIVIDUAL_ORDER_SUBJECT,
+  ORDER_PATH,
   PASSWORD_RESET_PATH,
   PASSWORD_RESET_SUBJECT,
   WELCOME_SUBJECT,
@@ -22,12 +24,14 @@ import type {
   ContactRequestDetails,
   Email,
   IndividualOrderDetails,
+  OrderRecipient,
   PasswordResetRecipient,
   ResendSender,
   WelcomeRecipient,
 } from './email.types'
 import { ContactRequestTemplate } from './templates/contact-request'
 import { IndividualOrderTemplate } from './templates/individual-order'
+import { OrderTemplate } from './templates/order'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 
@@ -122,6 +126,21 @@ export class EmailService {
       },
       transaction,
     )
+  }
+
+  async sendOrder(
+    { to, token, ...details }: OrderRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(OrderTemplate, {
+      ...details,
+      shopUrl: this.shopUrl,
+      orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
+    })
+
+    const subject = `Заказ № ${details.number} в ${SHOP_NAME}`
+
+    await this.send({ to, subject, content }, transaction)
   }
 
   private async send(

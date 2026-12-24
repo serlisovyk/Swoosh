@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import type { Resend } from 'resend'
+import type { ORDER_ACCOUNT } from './email.constants'
 
 export interface Email {
   to: string
@@ -45,4 +46,46 @@ export interface IndividualOrderDetails {
   phone: string
   email: string
   message?: string | null
+}
+
+export type OrderAccount = (typeof ORDER_ACCOUNT)[keyof typeof ORDER_ACCOUNT]
+
+export interface OrderDetailsLine {
+  name: string
+  color: string
+  size: number
+  price: number
+  quantity: number
+  sum: number
+}
+
+export interface OrderDetailsShop {
+  name: string
+  address: string
+}
+
+export interface OrderDetails {
+  number: number
+  createdAt: string
+  items: OrderDetailsLine[]
+  subtotal: number
+  discount: number
+  promoCode: string | null
+  promoDiscount: number
+  deliveryPrice: number
+  total: number
+  delivery: string
+  payment: string
+  shop: OrderDetailsShop | null
+  account?: OrderAccount
+}
+
+export interface OrderRecipient extends OrderDetails {
+  to: string
+  token: string
+}
+
+export interface OrderTemplateProps extends OrderDetails {
+  orderUrl: string
+  shopUrl: string
 }
