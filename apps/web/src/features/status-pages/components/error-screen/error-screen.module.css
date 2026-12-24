@@ -1,0 +1,22 @@
+.screen {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --content-gap: 24px;
+  --screen-spacing: 64px;
+
+  display: grid;
+  flex: 1;
+  gap: var(--content-gap);
+  place-content: center;
+  justify-items: center;
+  padding-block: var(--screen-spacing);
+  text-align: center;
+}
+
+.text {
+  composes: text from '../../styles/status-page.module.css';
+}
+
+.actions {
+  composes: actions from '../../styles/status-page.module.css';
+}
