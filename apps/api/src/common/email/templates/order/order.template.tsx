@@ -17,6 +17,7 @@ export function OrderTemplate({
   delivery,
   payment,
   shop,
+  isPaymentDue,
   account,
   orderUrl,
   shopUrl,
@@ -50,6 +51,11 @@ export function OrderTemplate({
         </Text>
       )}
       <Text>Payment method: {payment}</Text>
+      {isPaymentDue && (
+        <Text>
+          Your order is waiting for the payment: you can pay on its page.
+        </Text>
+      )}
       {account && <Text>{ORDER_ACCOUNT_SENTENCES[account]}</Text>}
       <Button href={orderUrl} style={BUTTON_STYLE}>
         View order

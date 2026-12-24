@@ -1,5 +1,5 @@
 export const ORDER_FIELDS = `
-  id number createdAt status paymentMethod deliveryMethod
+  id number createdAt status paymentMethod paymentStatus deliveryMethod
   shop { name address }
   items { name slug color size price oldPrice quantity sum }
   subtotal discount promoCode promoDiscount deliveryPrice total

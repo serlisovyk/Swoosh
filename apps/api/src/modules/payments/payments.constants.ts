@@ -1,0 +1,6 @@
+export const PAYMENT_SESSION_STATUS = {
+  OPEN: 'OPEN',
+  EXPIRED: 'EXPIRED',
+  PAID: 'PAID',
+  REJECTED: 'REJECTED',
+} as const

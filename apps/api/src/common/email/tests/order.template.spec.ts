@@ -28,6 +28,7 @@ const PROPS: OrderTemplateProps = {
   delivery: 'Courier',
   payment: 'Cash',
   shop: null,
+  isPaymentDue: false,
   orderUrl: ORDER_URL,
   shopUrl: 'http://localhost:3100',
 }
@@ -60,6 +61,7 @@ describe('OrderTemplate', () => {
     expect(text).toContain(`${ORDER_URL}\n`)
     expect(text).not.toContain('account')
     expect(text).not.toContain('Store:')
+    expect(text).not.toContain('waiting for the payment')
   })
 
   test('leaves out the discounts an order does not have', async () => {
@@ -71,6 +73,14 @@ describe('OrderTemplate', () => {
 
     expect(text).not.toContain('Discount')
     expect(text).not.toContain('Promo code')
+  })
+
+  test('says that an unpaid online order waits for the payment', async () => {
+    const text = await renderOrder({ isPaymentDue: true })
+
+    expect(text).toContain(
+      'Your order is waiting for the payment: you can pay on its page.',
+    )
   })
 
   test('shows the shop of a pickup', async () => {

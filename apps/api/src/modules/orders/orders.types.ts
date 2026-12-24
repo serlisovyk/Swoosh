@@ -18,11 +18,19 @@ import {
 import type { AppliedPromoCode } from '@/modules/promo-codes'
 import { Address, User } from '@/modules/users'
 import type { orderItems, orders } from './orders.tables'
-import { ORDER_STATUS, PAYMENT_METHOD } from './orders.constants'
+import {
+  ORDER_STATUS,
+  PAYMENT_METHOD,
+  PAYMENT_STATUS,
+} from './orders.constants'
 
 export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
 
 export type PaymentMethod = (typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD]
+
+export type PaymentStatus = (typeof PAYMENT_STATUS)[keyof typeof PAYMENT_STATUS]
+
+registerEnumType(PAYMENT_STATUS, { name: 'PaymentStatus' })
 
 registerEnumType(ORDER_STATUS, { name: 'OrderStatus' })
 
@@ -48,6 +56,7 @@ export interface OrderCharges {
   promoCode: AppliedPromoCode | null
   promoCodeId: string | null
   deliveryPrice: number
+  total: number
 }
 
 export interface OrderSums {
@@ -92,6 +101,9 @@ export class Order {
 
   @Field(() => PAYMENT_METHOD)
   paymentMethod!: PaymentMethod
+
+  @Field(() => PAYMENT_STATUS, { nullable: true })
+  paymentStatus!: PaymentStatus | null
 
   @Field(() => DELIVERY_METHOD)
   deliveryMethod!: DeliveryMethod

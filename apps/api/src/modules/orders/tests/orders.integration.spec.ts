@@ -191,6 +191,7 @@ describe('createOrder', () => {
     expect(reply.body).toMatchObject(
       ordered({
         paymentMethod: 'ONLINE',
+        paymentStatus: 'UNPAID',
         deliveryMethod: 'COURIER',
         shop: null,
         deliveryPrice: 0,
@@ -312,7 +313,7 @@ describe('createOrder', () => {
     )
 
     expect(reply.body).toMatchObject(
-      ordered({ paymentMethod: 'ONLINE', total: 0 }),
+      ordered({ paymentMethod: 'ONLINE', paymentStatus: null, total: 0 }),
     )
   })
 
@@ -526,6 +527,7 @@ describe('createOrder', () => {
       'items',
       'number',
       'paymentMethod',
+      'paymentStatus',
       'promoCode',
       'promoDiscount',
       'shop',

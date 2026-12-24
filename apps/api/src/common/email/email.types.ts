@@ -77,6 +77,7 @@ export interface OrderDetails {
   delivery: string
   payment: string
   shop: OrderDetailsShop | null
+  isPaymentDue: boolean
   account?: OrderAccount
 }
 

@@ -34,6 +34,7 @@ type AdminOrder {
   lastName: String!
   number: Int!
   paymentMethod: PaymentMethod!
+  paymentStatus: PaymentStatus
   phone: String!
   promoCode: String
   promoDiscount: Float!
@@ -437,6 +438,7 @@ type Order {
   items: [OrderItem!]!
   number: Int!
   paymentMethod: PaymentMethod!
+  paymentStatus: PaymentStatus
   promoCode: String
   promoDiscount: Float!
   shop: OrderShop
@@ -468,6 +470,7 @@ type OrderDetails {
   lastName: String!
   number: Int!
   paymentMethod: PaymentMethod!
+  paymentStatus: PaymentStatus
   phone: String!
   promoCode: String
   promoDiscount: Float!
@@ -568,6 +571,14 @@ enum PaymentMethod {
   CARD_ON_RECEIPT
   CASH
   ONLINE
+}
+
+enum PaymentStatus {
+  PAID
+  REFUNDED
+  REFUNDING
+  REFUND_FAILED
+  UNPAID
 }
 
 input PhotoInput {

@@ -16,10 +16,13 @@ import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
 import {
   DELIVERY_LABELS,
+  MIN_ONLINE_PAYMENT,
   ORDER_STATUS,
   ORDER_STATUS_TRANSITIONS,
   ORDERED_SIZE_MISSING_MESSAGE,
   PAYMENT_LABELS,
+  PAYMENT_METHOD,
+  PAYMENT_STATUS,
 } from './orders.constants'
 import type {
   NewOrderRow,
@@ -32,6 +35,8 @@ import type {
   OrderStatus,
   OrderSums,
   OrderWithItems,
+  PaymentMethod,
+  PaymentStatus,
 } from './orders.types'
 
 export function checkOrderInput(
@@ -91,7 +96,7 @@ export function toOrderLines({
 export function toOrderRow(
   input: OrderInput,
   shop: PickupShop | undefined,
-  { userId, promoCode, promoCodeId, deliveryPrice }: OrderCharges,
+  { userId, promoCode, promoCodeId, deliveryPrice, total }: OrderCharges,
 ): NewOrderRow {
   const { address } = input
 
@@ -102,6 +107,7 @@ export function toOrderRow(
     accessToken: createToken(),
     userId,
     paymentMethod: input.paymentMethod,
+    paymentStatus: toPaymentStatus(input.paymentMethod, total),
     deliveryMethod: input.deliveryMethod,
     firstName: input.firstName,
     lastName: input.lastName,
@@ -121,6 +127,18 @@ export function toOrderRow(
     promoDiscount: promoCode?.discount ?? 0,
     deliveryPrice,
   }
+}
+
+export function toPaymentStatus(
+  method: PaymentMethod,
+  total: number,
+): PaymentStatus | null {
+  const isPaidOnline =
+    method === PAYMENT_METHOD.ONLINE && total >= MIN_ONLINE_PAYMENT
+
+  if (!isPaidOnline) return null
+
+  return PAYMENT_STATUS.UNPAID
 }
 
 export function toNewAccount(
@@ -242,6 +260,7 @@ export function toOrderLetter(
     delivery: DELIVERY_LABELS[order.deliveryMethod],
     payment: PAYMENT_LABELS[order.paymentMethod],
     shop: order.shop,
+    isPaymentDue: order.paymentStatus === PAYMENT_STATUS.UNPAID,
     account,
   }
 }

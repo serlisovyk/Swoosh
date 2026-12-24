@@ -18,11 +18,14 @@ import {
   FIRST_ORDER_NUMBER,
   ORDER_STATUS,
   PAYMENT_METHOD,
+  PAYMENT_STATUS,
 } from './orders.constants'
 
 export const orderStatus = pgEnum('order_status', ORDER_STATUS)
 
 export const paymentMethod = pgEnum('payment_method', PAYMENT_METHOD)
+
+export const paymentStatus = pgEnum('payment_status', PAYMENT_STATUS)
 
 export const deliveryMethod = pgEnum('delivery_method', DELIVERY_METHOD)
 
@@ -40,6 +43,7 @@ export const orders = pgTable(
     }),
     status: orderStatus().notNull().default(ORDER_STATUS.PROCESSING),
     paymentMethod: paymentMethod('payment_method').notNull(),
+    paymentStatus: paymentStatus('payment_status'),
     deliveryMethod: deliveryMethod('delivery_method').notNull(),
     firstName: text('first_name').notNull(),
     lastName: text('last_name').notNull(),

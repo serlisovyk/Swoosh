@@ -25,6 +25,16 @@ export const PAYMENT_METHOD = {
   CASH: 'CASH',
 } as const
 
+export const PAYMENT_STATUS = {
+  UNPAID: 'UNPAID',
+  PAID: 'PAID',
+  REFUNDING: 'REFUNDING',
+  REFUNDED: 'REFUNDED',
+  REFUND_FAILED: 'REFUND_FAILED',
+} as const
+
+export const MIN_ONLINE_PAYMENT = 50
+
 export const DELIVERY_LABELS = {
   [DELIVERY_METHOD.PICKUP]: 'Store pickup',
   [DELIVERY_METHOD.COURIER]: 'Courier',

@@ -116,6 +116,7 @@ export class OrdersService {
       promoCode,
       promoCodeId: taken.promoCodeId,
       deliveryPrice,
+      total: sums.total,
     })
 
     const saved = await this.ordersRepository.insert(row, lines, transaction)
