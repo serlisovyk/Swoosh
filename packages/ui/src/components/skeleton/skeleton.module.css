@@ -1,0 +1,32 @@
+.skeleton {
+  --skeleton-duration: 1s;
+  --skeleton-faded-opacity: 0.5;
+
+  display: block;
+  background-color: var(--color-light-grey);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: blink var(--skeleton-duration) ease-in-out infinite alternate;
+  }
+}
+
+.line {
+  --line-width: 240px;
+  --line-height: 16px;
+
+  width: var(--line-width);
+  height: var(--line-height);
+}
+
+.picture {
+  --picture-size: 240px;
+
+  width: var(--picture-size);
+  height: var(--picture-size);
+}
+
+@keyframes blink {
+  to {
+    opacity: var(--skeleton-faded-opacity);
+  }
+}
