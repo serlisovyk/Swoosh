@@ -93,8 +93,8 @@ the words apart.
 - A product that is withdrawn from sale keeps its reviews: the open list is empty and no new review
   is taken. Its authors still see, edit and delete theirs, and the staff see and check them. Back on
   sale, the published ones show again.
-- No operation removes a product or an account. A record removed in the database takes its reviews
-  with it.
+- The [deletion of an account](2026-12-24-account-deletion-design.md) takes its reviews with it.
+- No operation removes a product. One removed in the database takes its reviews with it.
 
 ## Errors
 

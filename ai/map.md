@@ -32,6 +32,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/storage`       | Files in S3: signed links, copy, read, write, remove    |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
+| `.../modules/account`      | Deletion of the own account                             |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `.../modules/cart`         | Carts of guests and buyers                              |

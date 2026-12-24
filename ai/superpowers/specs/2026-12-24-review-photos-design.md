@@ -81,9 +81,9 @@ then.
 ## Removal
 
 Deleting a review removes its photos from the storage; an original whose sizes were not made yet
-goes with the next daily cleanup. No operation removes an account or a product: the deletion of an
-account (MY-926) removes the photos of its reviews itself, and products are only withdrawn from
-sale.
+goes with the next daily cleanup. The
+[deletion of an account](2026-12-24-account-deletion-design.md) does the same with the photos of its
+reviews. No operation removes a product: it is only withdrawn from sale.
 
 ## Errors
 

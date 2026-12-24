@@ -16,7 +16,9 @@ Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loa
 `unpkg.com`. What a request may be, its limits, the captcha and what an error looks like:
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md). Registration, login,
 the session cookie and who may call what:
-[accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md). A forgotten password:
+[accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md). Its removal by the
+owner: [deletion of an account](../../ai/superpowers/specs/2026-12-24-account-deletion-design.md). A
+forgotten password:
 [password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md). The profile, the
 address, the password and the users:
 [profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md). The proof that an
