@@ -13,6 +13,10 @@ import '@swoosh/ui/tokens.css'
 The number of the counter of `IconButton` is hidden from screen readers, so the label of the button
 holds it: `Cart, 7 items`.
 
+`Button` with `isLoading` shows a `Spinner` in place of its icon, or of its text when it has none,
+and keeps its size, its name and the focus. Clicks do nothing meanwhile. `Skeleton` is a grey
+placeholder; its `className` gives it a size.
+
 `Dialog` and `Drawer` are opened by their `isOpen`. `onClose` is called when a person closes one: by
 the cross, by Esc or, in a browser with `closedby`, by the backdrop. Their content stays in the page
 while they are closed. jsdom has no `showModal`: the tests of the package add it with
