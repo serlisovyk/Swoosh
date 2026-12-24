@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, ComponentType } from 'react'
+import type { LinkProps } from './button.types'
 import type { IconName } from './icon.types'
 
 export interface IconButtonLook {
@@ -15,4 +16,9 @@ export interface IconButtonProps
 export interface IconButtonContentProps {
   icon: IconName
   count: number
+}
+
+export interface IconButtonLinkProps
+  extends IconButtonLook, Omit<LinkProps, 'children' | 'aria-label'> {
+  as?: 'a' | ComponentType<LinkProps>
 }
