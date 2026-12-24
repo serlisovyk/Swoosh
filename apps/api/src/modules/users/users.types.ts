@@ -11,6 +11,14 @@ export type NewUserRow = typeof users.$inferInsert
 
 export type NewAddressRow = typeof addresses.$inferInsert
 
+export interface NewAccount {
+  email: string
+  passwordHash: string
+  name: string
+  phone: string
+  address?: Partial<Omit<NewAddressRow, 'userId'>>
+}
+
 @ObjectType()
 export class User {
   @Field(() => ID)

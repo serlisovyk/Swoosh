@@ -2,13 +2,16 @@ import { Injectable } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { ValidationException } from '@/common/validation'
+import { AuthService } from '@/modules/auth'
 import { CART_ITEM_STATE, CartService, type Visitor } from '@/modules/cart'
 import { toDeliveryPrice, type PickupShop } from '@/modules/delivery'
 import { ProductsService } from '@/modules/products'
+import { UsersService } from '@/modules/users'
 import { OrdersRepository } from './orders.repository'
 import type { OrderInput } from './orders.input'
 import {
-  findOrderShop,
+  checkOrderInput,
+  toNewAccount,
   toOrder,
   toOrderLines,
   toOrderRow,
@@ -22,11 +25,17 @@ export class OrdersService {
     private readonly ordersRepository: OrdersRepository,
     private readonly cartService: CartService,
     private readonly productsService: ProductsService,
+    private readonly usersService: UsersService,
+    private readonly authService: AuthService,
     private readonly databaseService: DatabaseService,
   ) {}
 
   async create(visitor: Visitor, input: OrderInput): Promise<Order> {
-    const shop = findOrderShop(input)
+    const shop = checkOrderInput(input, Boolean(visitor.userId))
+
+    const passwordHash = input.password
+      ? await this.usersService.hashPassword(input.password)
+      : undefined
 
     await this.cartService.joinGuestCart(visitor)
 
@@ -47,7 +56,7 @@ export class OrdersService {
         throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
       }
 
-      return this.checkOut(visitor, input, shop, transaction)
+      return this.checkOut(visitor, input, shop, passwordHash, transaction)
     })
   }
 
@@ -55,6 +64,7 @@ export class OrdersService {
     visitor: Visitor,
     input: OrderInput,
     shop: PickupShop | undefined,
+    passwordHash: string | undefined,
     transaction: Transaction,
   ): Promise<Order> {
     const taken = await this.cartService.takeForOrder(visitor, transaction)
@@ -86,8 +96,12 @@ export class OrdersService {
 
     await this.productsService.takeStock(items, transaction)
 
+    const userId =
+      visitor.userId ??
+      (await this.openAccount(input, passwordHash, transaction))
+
     const row = toOrderRow(input, shop, {
-      userId: visitor.userId,
+      userId,
       promoCode,
       deliveryPrice,
     })
@@ -95,5 +109,17 @@ export class OrdersService {
     const saved = await this.ordersRepository.insert(row, lines, transaction)
 
     return toOrder(saved)
+  }
+
+  private async openAccount(
+    input: OrderInput,
+    passwordHash: string | undefined,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    if (!passwordHash) return
+
+    const account = toNewAccount(input, passwordHash)
+
+    return this.authService.openAccount(account, transaction)
   }
 }

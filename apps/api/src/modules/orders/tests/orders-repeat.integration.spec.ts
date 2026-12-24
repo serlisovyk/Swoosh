@@ -305,7 +305,7 @@ describe('orders at the same moment', () => {
     try {
       const total = FULL_PRICE - Math.round(FULL_PRICE / 10)
 
-      const reply = await order(cookie, total)
+      const reply = await order(cookie, total, { password: 'secret123' })
 
       expect(reply.body).toMatchObject({ data: { createOrder: {} } })
     } finally {

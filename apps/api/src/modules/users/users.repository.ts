@@ -17,8 +17,11 @@ import type {
 export class UsersRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
-  async insert(row: NewUserRow): Promise<User | undefined> {
-    const [user] = await this.databaseService.db
+  async insert(
+    row: NewUserRow,
+    transaction?: Transaction,
+  ): Promise<User | undefined> {
+    const [user] = await (transaction ?? this.databaseService.db)
       .insert(users)
       .values(row)
       .onConflictDoNothing()
@@ -116,10 +119,11 @@ export class UsersRepository {
   async upsertAddress(
     userId: string,
     changes: Partial<NewAddressRow>,
+    transaction?: Transaction,
   ): Promise<Address | undefined> {
     const row = { ...changes, userId }
 
-    const [address] = await this.databaseService.db
+    const [address] = await (transaction ?? this.databaseService.db)
       .insert(addresses)
       .values(row)
       .onConflictDoUpdate({ target: addresses.userId, set: row })

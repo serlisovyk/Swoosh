@@ -19,6 +19,7 @@ import type {
 import { LAST_ADMIN_MESSAGE, USER_ROLE } from './users.constants'
 import type {
   Address,
+  NewAccount,
   User,
   UserRole,
   UserWithPasswordHash,
@@ -35,7 +36,7 @@ export class UsersService {
     { password, ...details }: NewUserInput,
     role: UserRole,
   ): Promise<User> {
-    const passwordHash = await hash(password)
+    const passwordHash = await this.hashPassword(password)
 
     const user = await this.usersRepository.insert({
       ...details,
@@ -45,6 +46,26 @@ export class UsersService {
 
     if (!user) {
       throw new ValidationException({ email: FIELD_ERROR_CODE.TAKEN })
+    }
+
+    return user
+  }
+
+  hashPassword(password: string): Promise<string> {
+    return hash(password)
+  }
+
+  async createIfEmailFree(
+    { address, ...account }: NewAccount,
+    transaction: Transaction,
+  ): Promise<User | undefined> {
+    const user = await this.usersRepository.insert(
+      { ...account, role: USER_ROLE.USER },
+      transaction,
+    )
+
+    if (user && address) {
+      await this.usersRepository.upsertAddress(user.id, address, transaction)
     }
 
     return user

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
@@ -30,8 +30,8 @@ export class EmailConfirmationService {
     })
   }
 
-  async requestLink(userId: string): Promise<void> {
-    await this.jobsService.add(EMAIL_CONFIRMATION_JOB, { userId })
+  async requestLink(userId: string, transaction?: Transaction): Promise<void> {
+    await this.jobsService.add(EMAIL_CONFIRMATION_JOB, { userId }, transaction)
   }
 
   async confirmEmail({ token }: ConfirmEmailInput): Promise<void> {

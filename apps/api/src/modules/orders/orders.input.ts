@@ -11,11 +11,14 @@ import {
   Max,
   MaxLength,
   Min,
+  MinLength,
   ValidateNested,
 } from 'class-validator'
 import {
   MESSAGE_MAX_LENGTH,
   NAME_PART_MAX_LENGTH,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
   SLUG_MAX_LENGTH,
 } from '@swoosh/shared'
@@ -108,4 +111,10 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
   @IsNotEmpty()
   @MaxLength(MESSAGE_MAX_LENGTH)
   comment?: string | null
+
+  @Field(() => String, { nullable: true })
+  @IsOptional()
+  @MinLength(PASSWORD_MIN_LENGTH)
+  @MaxLength(PASSWORD_MAX_LENGTH)
+  password?: string | null
 }

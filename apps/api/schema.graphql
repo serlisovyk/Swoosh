@@ -379,6 +379,7 @@ input OrderInput {
   expectedTotal: Float!
   firstName: String!
   lastName: String!
+  password: String
   paymentMethod: PaymentMethod!
   phone: String!
   requestId: ID!

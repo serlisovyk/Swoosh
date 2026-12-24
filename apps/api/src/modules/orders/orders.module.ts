@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common'
+import { AuthModule } from '@/modules/auth'
 import { CartModule } from '@/modules/cart'
 import { ProductsModule } from '@/modules/products'
+import { UsersModule } from '@/modules/users'
 import { OrdersResolver } from './orders.resolver'
 import { OrdersService } from './orders.service'
 import { OrdersRepository } from './orders.repository'
 
 @Module({
-  imports: [CartModule, ProductsModule],
+  imports: [AuthModule, CartModule, ProductsModule, UsersModule],
   providers: [OrdersResolver, OrdersService, OrdersRepository],
 })
 export class OrdersModule {}

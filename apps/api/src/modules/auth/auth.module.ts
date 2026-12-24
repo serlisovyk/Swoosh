@@ -18,5 +18,6 @@ import { AuthGuard } from './auth.guard'
     AuthRepository,
     { provide: APP_GUARD, useClass: AuthGuard },
   ],
+  exports: [AuthService],
 })
 export class AuthModule {}

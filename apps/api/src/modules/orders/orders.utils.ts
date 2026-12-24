@@ -6,6 +6,7 @@ import {
   findPickupShop,
   type PickupShop,
 } from '@/modules/delivery'
+import type { NewAccount } from '@/modules/users'
 import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
 import { ORDERED_SIZE_MISSING_MESSAGE } from './orders.constants'
@@ -18,11 +19,10 @@ import type {
   OrderWithItems,
 } from './orders.types'
 
-export function findOrderShop({
-  deliveryMethod,
-  shopId,
-  address,
-}: OrderInput): PickupShop | undefined {
+export function checkOrderInput(
+  { deliveryMethod, shopId, address, password }: OrderInput,
+  isSignedIn: boolean,
+): PickupShop | undefined {
   const isPickup = deliveryMethod === DELIVERY_METHOD.PICKUP
   const shop = shopId ? findPickupShop(shopId) : undefined
 
@@ -39,6 +39,8 @@ export function findOrderShop({
   if (isPickup && address) errors.address = FIELD_ERROR_CODE.INVALID
 
   if (!isPickup && !address) errors.address = FIELD_ERROR_CODE.REQUIRED
+
+  if (isSignedIn && password) errors.password = FIELD_ERROR_CODE.INVALID
 
   if (Object.keys(errors).length > 0) throw new ValidationException(errors)
 
@@ -103,6 +105,15 @@ export function toOrderRow(
     promoDiscount: promoCode?.discount ?? 0,
     deliveryPrice,
   }
+}
+
+export function toNewAccount(
+  { email, firstName, lastName, phone, address }: OrderInput,
+  passwordHash: string,
+): NewAccount {
+  const name = `${firstName} ${lastName}`
+
+  return { email, passwordHash, name, phone, address: address ?? undefined }
 }
 
 export function toOrderSums(

@@ -9,4 +9,4 @@ export {
   ROLES_KEY,
 } from './users.constants'
 export { User } from './users.types'
-export type { UserRole } from './users.types'
+export type { NewAccount, UserRole } from './users.types'

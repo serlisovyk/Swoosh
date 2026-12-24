@@ -5,6 +5,7 @@ import { ValidationException } from '@/common/validation'
 import {
   UsersService,
   USER_ROLE,
+  type NewAccount,
   type NewUserInput,
   type User,
 } from '@/modules/users'
@@ -52,6 +53,19 @@ export class AuthService {
     await this.queueConfirmationLetter(user.id)
 
     return this.openSession(user)
+  }
+
+  async openAccount(
+    account: NewAccount,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    const user = await this.usersService.createIfEmailFree(account, transaction)
+
+    if (!user) return
+
+    await this.emailConfirmationService.requestLink(user.id, transaction)
+
+    return user.id
   }
 
   async login({ email, password }: LoginInput): Promise<SignIn> {
