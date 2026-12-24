@@ -120,8 +120,9 @@ A request goes one way: resolver or controller, service, repository.
   which the app does not need to start.
 - A new variable goes to the class in `config.schema.ts`, to `AppEnv`, `.env.example`,
   `jest.setup.ts` and the README. Node loads `.env`, the config module only checks what is there.
-- `.env.example` describes each value in words, with an example, and separates the variables by an
-  empty line.
+- `.env.example` describes each value in words, with an example. Variables of one thing, such as the
+  storage, stand together; an empty line separates the groups. The `.env` of the README has the same
+  order.
 - Real `.env` files stay out of git.
 - `get<Name>Config` returns options and changes nothing; `setup<Name>(app)` changes the app and
   returns nothing. The entry file and the tests use the same setup.

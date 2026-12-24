@@ -45,31 +45,26 @@ Create `.env` next to `.env.example`, which describes every variable. For develo
 
 ```dotenv
 NODE_ENV=development
-
 PORT=4100
 
 WEB_URL=http://localhost:3100
-
 ADMIN_URL=http://localhost:5200
 
 DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
 
 LOG_LEVEL=log
 
+TRUST_PROXY=0
+
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
 MANAGER_EMAIL=manager@example.com
 
 S3_ENDPOINT=http://127.0.0.1:8334
-
 S3_REGION=us-east-1
-
 S3_BUCKET=swoosh
-
 S3_ACCESS_KEY_ID=swoosh
-
 S3_SECRET_ACCESS_KEY=swoosh-secret
-
 S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
 ```
 
