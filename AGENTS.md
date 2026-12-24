@@ -8,7 +8,7 @@ the author in Russian; tasks are in Russian; code, commits and docs are in Engli
 Swoosh Store is an online sneaker shop: a storefront, an admin panel and an API in one pnpm
 monorepo, in strict TypeScript. It is rebuilt from scratch and is a portfolio project of one
 developer: clean, practical, proportional code that a stranger can read. The storefront follows its
-Figma design almost one to one.
+Figma design almost one to one, with English texts in place of its Russian ones.
 
 `ai/map.md` says what exists today. In the table below, a row that names a task or a milestone is
 still planned.

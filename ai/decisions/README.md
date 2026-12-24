@@ -49,3 +49,4 @@ without being asked; the author confirms it.
 - [Own components, toasts and sliders included](2026-12-23-own-components.md)
 - [React Router in the admin panel](2026-12-23-react-router.md)
 - [What belongs in `@swoosh/ui`, its icons and its colors](2026-12-24-ui-package.md)
+- [The shop speaks English only](2026-12-24-english-shop.md)

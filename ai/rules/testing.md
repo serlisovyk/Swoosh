@@ -35,6 +35,8 @@ library.
 - Replace only what is outside the unit: the network, the clock. Keep a stub small.
 - Wait for a state, never for a time.
 - A test creates its own data and does not depend on `.env` or on another test.
+- Test data is in English and names nobody real: Jane Doe, `jane@example.com`. Letters outside ASCII
+  appear only where they are what is tested.
 
 ## Tests with the database
 
