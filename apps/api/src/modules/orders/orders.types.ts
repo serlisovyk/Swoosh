@@ -172,6 +172,11 @@ export class AdminOrder extends OrderDetails {
   statusChangedBy!: OrderStatusAuthor | null
 }
 
+export type OrderStatusChange = Pick<
+  NewOrderRow,
+  'status' | 'statusChangedAt' | 'statusChangedBy'
+>
+
 export interface OrderFilter {
   status?: OrderStatus | null
   search?: string | null

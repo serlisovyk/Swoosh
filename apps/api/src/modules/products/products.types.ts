@@ -10,6 +10,11 @@ import type {
 } from './products.tables'
 import type { ColorInput } from './products.input'
 
+export interface ReturnedStock {
+  sizeId: string | null
+  quantity: number
+}
+
 export type ProductSlugRow = Pick<ProductRow, 'id' | 'slug'>
 
 export type NewProductRow = typeof products.$inferInsert

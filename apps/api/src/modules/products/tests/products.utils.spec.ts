@@ -1,5 +1,9 @@
 import { describe, expect, test } from '@jest/globals'
-import { toChangedSizes, toDiscountPercent } from '../products.utils'
+import {
+  toChangedSizes,
+  toDiscountPercent,
+  toReturnedSizes,
+} from '../products.utils'
 
 describe('toDiscountPercent', () => {
   test.each([
@@ -13,6 +17,25 @@ describe('toDiscountPercent', () => {
     [1000, null, 0],
   ])('of %d with the old price %s is %d', (price, oldPrice, percent) => {
     expect(toDiscountPercent(price, oldPrice)).toBe(percent)
+  })
+})
+
+describe('toReturnedSizes', () => {
+  test('adds each quantity to its own size', () => {
+    const rows = [
+      { id: 'a', colorId: 'white', size: 42, stock: 1 },
+      { id: 'b', colorId: 'white', size: 43, stock: 5 },
+    ]
+    const returned = [
+      { sizeId: 'b', quantity: 3 },
+      { sizeId: null, quantity: 7 },
+      { sizeId: 'a', quantity: 2 },
+    ]
+
+    expect(toReturnedSizes(rows, returned)).toEqual([
+      { id: 'a', colorId: 'white', size: 42, stock: 3 },
+      { id: 'b', colorId: 'white', size: 43, stock: 8 },
+    ])
   })
 })
 

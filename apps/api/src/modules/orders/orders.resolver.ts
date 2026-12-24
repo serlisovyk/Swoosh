@@ -8,11 +8,13 @@ import { toVisitor } from '@/modules/cart'
 import { Roles, User, USER_ROLE } from '@/modules/users'
 import type { GraphqlContext } from '@/shared/types'
 import { OrderHistoryService } from './order-history.service'
+import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import {
   AdminOrdersInput,
   MyOrdersInput,
   OrderInput,
+  OrderStatusInput,
   OrderTokenInput,
 } from './orders.input'
 import { CREATE_ORDER_LIMIT, ORDER_BY_TOKEN_LIMIT } from './orders.constants'
@@ -29,6 +31,7 @@ export class OrdersResolver {
   constructor(
     private readonly ordersService: OrdersService,
     private readonly orderHistoryService: OrderHistoryService,
+    private readonly orderStatusService: OrderStatusService,
   ) {}
 
   @Query(() => OrdersPage)
@@ -58,6 +61,18 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => AdminOrder)
   adminOrder(@IdArg() id: string): Promise<AdminOrder> {
+    return this.orderHistoryService.findById(id)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => AdminOrder)
+  async changeOrderStatus(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+    @Args('input') input: OrderStatusInput,
+  ): Promise<AdminOrder> {
+    await this.orderStatusService.change(id, input, user.id)
+
     return this.orderHistoryService.findById(id)
   }
 

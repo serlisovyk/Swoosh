@@ -137,6 +137,13 @@ export class OrderTokenInput {
 }
 
 @InputType()
+export class OrderStatusInput {
+  @Field(() => ORDER_STATUS)
+  @IsEnum(ORDER_STATUS)
+  status!: OrderStatus
+}
+
+@InputType()
 export class AdminOrdersInput extends PaginationInput {
   @Field(() => ORDER_STATUS, { nullable: true })
   @IsOptional()

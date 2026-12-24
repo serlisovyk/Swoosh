@@ -1,0 +1,89 @@
+import { Injectable, NotFoundException } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
+import { ValidationException } from '@/common/validation'
+import { ProductsService } from '@/modules/products'
+import { PromoCodesService } from '@/modules/promo-codes'
+import { OrdersRepository } from './orders.repository'
+import type { OrderStatusInput } from './orders.input'
+import { findStatusSources } from './orders.utils'
+import { ORDER_NOT_FOUND_MESSAGE, ORDER_STATUS } from './orders.constants'
+import type { OrderRow, OrderStatus } from './orders.types'
+
+@Injectable()
+export class OrderStatusService {
+  constructor(
+    private readonly ordersRepository: OrdersRepository,
+    private readonly productsService: ProductsService,
+    private readonly promoCodesService: PromoCodesService,
+    private readonly databaseService: DatabaseService,
+  ) {}
+
+  async change(
+    id: string,
+    { status }: OrderStatusInput,
+    authorId: string,
+  ): Promise<void> {
+    await this.databaseService.db.transaction(async (transaction) => {
+      const isChanged =
+        status === ORDER_STATUS.CANCELLED
+          ? await this.cancel(id, authorId, transaction)
+          : Boolean(await this.move(id, status, authorId, transaction))
+
+      if (!isChanged) await this.refuse(id, transaction)
+    })
+  }
+
+  async cancel(
+    id: string,
+    authorId: string | null,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const order = await this.move(
+      id,
+      ORDER_STATUS.CANCELLED,
+      authorId,
+      transaction,
+    )
+
+    if (!order) return false
+
+    const items = await this.ordersRepository.findItems([id], transaction)
+
+    await this.productsService.returnStock(items, transaction)
+
+    if (order.promoCodeId) {
+      await this.promoCodesService.takeUseBack(order.promoCodeId, transaction)
+    }
+
+    return true
+  }
+
+  private move(
+    id: string,
+    status: OrderStatus,
+    authorId: string | null,
+    transaction: Transaction,
+  ): Promise<OrderRow | undefined> {
+    const change = {
+      status,
+      statusChangedAt: new Date(),
+      statusChangedBy: authorId,
+    }
+
+    return this.ordersRepository.changeStatus(
+      id,
+      findStatusSources(status),
+      change,
+      transaction,
+    )
+  }
+
+  private async refuse(id: string, transaction: Transaction): Promise<never> {
+    const isFound = await this.ordersRepository.exists(id, transaction)
+
+    if (!isFound) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
+
+    throw new ValidationException({ status: FIELD_ERROR_CODE.INVALID })
+  }
+}

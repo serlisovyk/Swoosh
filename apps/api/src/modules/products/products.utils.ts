@@ -18,6 +18,7 @@ import type {
   ProductSizeRows,
   SizeRow,
   SizeWithProduct,
+  ReturnedStock,
 } from './products.types'
 
 export function findMainPhoto(
@@ -121,6 +122,20 @@ export function findLeftOutSizeIds(
   })
 
   return leftOut.map(({ size }) => size.id)
+}
+
+export function toReturnedSizes(
+  rows: SizeRow[],
+  returned: ReturnedStock[],
+): SizeRow[] {
+  const quantityBySizeId = new Map(
+    returned.map(({ sizeId, quantity }) => [sizeId, quantity]),
+  )
+
+  return rows.map((row) => ({
+    ...row,
+    stock: row.stock + (quantityBySizeId.get(row.id) ?? 0),
+  }))
 }
 
 export function toChangedSizes(

@@ -26,6 +26,8 @@ import type {
   OrderItemRow,
   OrderLine,
   OrderRow,
+  OrderStatus,
+  OrderStatusChange,
   OrderWithItems,
 } from './orders.types'
 
@@ -66,6 +68,30 @@ export class OrdersRepository {
       .select()
       .from(orders)
       .where(eq(orders.accessToken, token))
+  }
+
+  async changeStatus(
+    id: string,
+    sources: OrderStatus[],
+    change: OrderStatusChange,
+    transaction: Transaction,
+  ): Promise<OrderRow | undefined> {
+    const [order] = await transaction
+      .update(orders)
+      .set(change)
+      .where(and(eq(orders.id, id), inArray(orders.status, sources)))
+      .returning()
+
+    return order
+  }
+
+  async exists(id: string, transaction: Transaction): Promise<boolean> {
+    const found = await transaction
+      .select({ id: orders.id })
+      .from(orders)
+      .where(eq(orders.id, id))
+
+    return found.length > 0
   }
 
   findItems(

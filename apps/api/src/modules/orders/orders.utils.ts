@@ -16,6 +16,8 @@ import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
 import {
   DELIVERY_LABELS,
+  ORDER_STATUS,
+  ORDER_STATUS_TRANSITIONS,
   ORDERED_SIZE_MISSING_MESSAGE,
   PAYMENT_LABELS,
 } from './orders.constants'
@@ -27,6 +29,7 @@ import type {
   OrderItemRow,
   OrderLine,
   OrderRow,
+  OrderStatus,
   OrderSums,
   OrderWithItems,
 } from './orders.types'
@@ -200,6 +203,14 @@ function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
 
 function toOrderItem(item: OrderItemRow) {
   return { ...item, sum: item.price * item.quantity }
+}
+
+export function findStatusSources(target: OrderStatus): OrderStatus[] {
+  return Object.values(ORDER_STATUS).filter((status) => {
+    const targets: readonly OrderStatus[] = ORDER_STATUS_TRANSITIONS[status]
+
+    return targets.includes(target)
+  })
 }
 
 export function toOrderAccount(userId: string | undefined): OrderAccount {

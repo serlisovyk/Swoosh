@@ -73,4 +73,8 @@ export const ADMIN_ORDER = `query ($id: ID!) {
   adminOrder(id: $id) { ${ADMIN_FIELDS} }
 }`
 
+export const CHANGE_ORDER_STATUS = `mutation ($id: ID!, $input: OrderStatusInput!) {
+  changeOrderStatus(id: $id, input: $input) { ${ADMIN_FIELDS} }
+}`
+
 export const UNKNOWN_ORDER_ID = '00000000-0000-4000-8000-000000000000'

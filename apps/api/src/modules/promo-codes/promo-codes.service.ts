@@ -45,6 +45,10 @@ export class PromoCodesService {
     return applied
   }
 
+  async takeUseBack(id: string, transaction: Transaction): Promise<void> {
+    await this.promoCodesRepository.removeUse(id, transaction)
+  }
+
   async findFittingId(code: string, fullPriceSum: number): Promise<string> {
     const promoCode = await this.promoCodesRepository.findByCode(code)
 

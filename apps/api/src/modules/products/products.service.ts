@@ -18,6 +18,7 @@ import type {
 import {
   findLeftOutSizeIds,
   toChangedSizes,
+  toReturnedSizes,
   toProducts,
   toSizesWithProducts,
 } from './products.utils'
@@ -30,6 +31,7 @@ import type {
   Product,
   ProductRow,
   ProductSize,
+  ReturnedStock,
   SizeWithProduct,
   TakenStock,
 } from './products.types'
@@ -90,6 +92,21 @@ export class ProductsService {
     }))
 
     await this.applyStockChanges(changes, transaction)
+  }
+
+  async returnStock(
+    returned: ReturnedStock[],
+    transaction: Transaction,
+  ): Promise<void> {
+    const sizeIds = returned.flatMap(({ sizeId }) => (sizeId ? [sizeId] : []))
+
+    const rows = await this.productsRepository.lockSizes(sizeIds, transaction)
+
+    if (rows.length === 0) return
+
+    const changedRows = toReturnedSizes(rows, returned)
+
+    await this.productsRepository.saveStocks(changedRows, transaction)
   }
 
   async findPage(input: AdminProductsInput): Promise<Page<Product>> {

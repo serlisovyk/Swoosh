@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq, sql } from 'drizzle-orm'
+import { and, desc, eq, gt, sql } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { promoCodes } from './promo-codes.tables'
@@ -51,6 +51,13 @@ export class PromoCodesRepository {
       .update(promoCodes)
       .set({ uses: sql`${promoCodes.uses} + 1` })
       .where(eq(promoCodes.id, id))
+  }
+
+  async removeUse(id: string, transaction: Transaction): Promise<void> {
+    await transaction
+      .update(promoCodes)
+      .set({ uses: sql`${promoCodes.uses} - 1` })
+      .where(and(eq(promoCodes.id, id), gt(promoCodes.uses, 0)))
   }
 
   async findByCode(code: string): Promise<PromoCodeRow | undefined> {

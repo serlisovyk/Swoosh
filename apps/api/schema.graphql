@@ -311,6 +311,7 @@ type Mutation {
   applyPromoCode(input: ApplyPromoCodeInput!): Cart!
   changeCartItem(input: CartItemQuantityInput!): Cart!
   changeIndividualOrderStatus(id: ID!, input: IndividualOrderStatusInput!): IndividualOrder!
+  changeOrderStatus(id: ID!, input: OrderStatusInput!): AdminOrder!
   changePassword(input: ChangePasswordInput!): Boolean!
   changeStock(input: StockInput!): [ProductSize!]!
   changeUserRole(input: ChangeUserRoleInput!): User!
@@ -488,6 +489,10 @@ enum OrderStatus {
 type OrderStatusAuthor {
   email: String!
   name: String
+}
+
+input OrderStatusInput {
+  status: OrderStatus!
 }
 
 input OrderTokenInput {
