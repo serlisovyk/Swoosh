@@ -90,5 +90,6 @@ export interface CartAnswer {
 
 export interface TakenCart {
   cart: Cart
+  promoCodeId: string | null
   productIdBySizeId: Map<string, string>
 }

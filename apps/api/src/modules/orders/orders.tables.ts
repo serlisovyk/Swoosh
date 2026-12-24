@@ -12,6 +12,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { DELIVERY_METHOD } from '@/modules/delivery/delivery.constants'
 import { products, productSizes } from '@/modules/products/products.tables'
+import { promoCodes } from '@/modules/promo-codes/promo-codes.tables'
 import { users } from '@/modules/users/users.tables'
 import {
   FIRST_ORDER_NUMBER,
@@ -54,13 +55,24 @@ export const orders = pgTable(
     house: text(),
     postalCode: text('postal_code'),
     promoCode: text('promo_code'),
+    promoCodeId: uuid('promo_code_id').references(() => promoCodes.id),
     promoDiscount: bigint('promo_discount', { mode: 'number' }).notNull(),
     deliveryPrice: integer('delivery_price').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
+    statusChangedAt: timestamp('status_changed_at', { withTimezone: true }),
+    statusChangedBy: uuid('status_changed_by').references(() => users.id, {
+      onDelete: 'set null',
+    }),
   },
-  (table) => [index('orders_user_id_index').on(table.userId)],
+  (table) => [
+    index('orders_user_id_index').on(table.userId),
+    index('orders_email_index').on(table.email),
+    index('orders_status_index').on(table.status),
+    index('orders_promo_code_id_index').on(table.promoCodeId),
+    index('orders_status_changed_by_index').on(table.statusChangedBy),
+  ],
 )
 
 export const orderItems = pgTable(

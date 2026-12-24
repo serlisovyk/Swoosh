@@ -107,6 +107,7 @@ export class OrdersService {
     const row = toOrderRow(input, shop, {
       userId,
       promoCode,
+      promoCodeId: taken.promoCodeId,
       deliveryPrice,
     })
 

@@ -85,7 +85,7 @@ export function toOrderLines({
 export function toOrderRow(
   input: OrderInput,
   shop: PickupShop | undefined,
-  { userId, promoCode, deliveryPrice }: OrderCharges,
+  { userId, promoCode, promoCodeId, deliveryPrice }: OrderCharges,
 ): NewOrderRow {
   const { address } = input
 
@@ -111,6 +111,7 @@ export function toOrderRow(
     house: address?.house,
     postalCode: address?.postalCode,
     promoCode: isCodeSpent ? promoCode.code : null,
+    promoCodeId: isCodeSpent ? promoCodeId : null,
     promoDiscount: promoCode?.discount ?? 0,
     deliveryPrice,
   }

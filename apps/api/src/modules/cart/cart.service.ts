@@ -140,7 +140,7 @@ export class CartService {
 
     const cart = toCart(rows, sizes)
 
-    if (!owner) return { cart, productIdBySizeId }
+    if (!owner) return { cart, promoCodeId: null, productIdBySizeId }
 
     const promoCodeId = await this.cartRepository.findPromoCodeId(
       owner,
@@ -157,7 +157,11 @@ export class CartService {
 
     await this.cartRepository.delete(owner, transaction)
 
-    return { cart: withPromoCode(cart, promoCode), productIdBySizeId }
+    return {
+      cart: withPromoCode(cart, promoCode),
+      promoCodeId: promoCodeId ?? null,
+      productIdBySizeId,
+    }
   }
 
   async find(visitor: Visitor): Promise<CartAnswer> {

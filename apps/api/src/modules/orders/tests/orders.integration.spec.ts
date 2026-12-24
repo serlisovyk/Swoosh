@@ -271,6 +271,13 @@ describe('createOrder', () => {
     expect(await selectRows(app, 'select uses from promo_codes')).toEqual([
       { uses: 1 },
     ])
+    expect(
+      await selectRows(
+        app,
+        `select code from orders
+        join promo_codes on promo_codes.id = orders.promo_code_id`,
+      ),
+    ).toEqual([{ code: 'SALE' }])
   })
 
   test('charges the courier when a promo code takes the sum below it', async () => {

@@ -43,6 +43,7 @@ export interface OrderWithItems {
 export interface OrderCharges {
   userId: string | undefined
   promoCode: AppliedPromoCode | null
+  promoCodeId: string | null
   deliveryPrice: number
 }
 
