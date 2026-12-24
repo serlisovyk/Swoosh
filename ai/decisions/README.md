@@ -51,3 +51,4 @@ without being asked; the author confirms it.
 - [What belongs in `@swoosh/ui`, its icons and its colors](2026-12-24-ui-package.md)
 - [The shop speaks English only](2026-12-24-english-shop.md)
 - [The rating of a product is counted, not stored](2026-12-24-rating-counted.md)
+- [Photos of reviews lie in a private bucket](2026-12-24-private-review-photos.md)

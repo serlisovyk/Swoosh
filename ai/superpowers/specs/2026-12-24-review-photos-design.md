@@ -14,8 +14,9 @@ or already has a review of it.
 
 - JPEG, PNG or WebP, up to 5 MiB, checked as in [upload](2026-12-23-uploads-design.md).
 - A review has from 0 to 5 photos.
-- An account has at most 10 sent files that no review uses. A file that was never used is removed
-  after a day by the daily cleanup, so a place is free again within two days.
+- An account has at most 10 files that no review uses: asked for, whether sent or not, and those
+  removed from a review. The daily cleanup frees a removed one, and after a day one that was never
+  used, so a place is free again within two days.
 - A file belongs to the account that created it. Only that account can finish it and put it into a
   review. `createUpload` and `finishUpload` stay the administrator's and do not take these files,
   and products and articles do not take them either.
@@ -60,6 +61,15 @@ The file as it was sent, with the place of the shot in it, is never given to any
 included. It is removed as soon as the sizes are made, or the picture is found broken. The sizes
 have no data of the shot.
 
+A `PUT` repeated after the file was finished, while the link still works, leaves an object under
+`uploads/`, which only the lifecycle rule of the bucket removes. The storage of development has no
+such rule.
+
+While the storage is down the photo stays `PENDING`, as a
+[photo of a product](2026-12-23-product-photos-design.md) does. One that is still `PENDING` after
+the last try is removed by its author and sent again; its original stays in the private bucket until
+then.
+
 ## Checking
 
 - `publishReview` is refused with `CONFLICT` while a photo of the review is `PENDING`: nobody has
@@ -70,9 +80,10 @@ have no data of the shot.
 
 ## Removal
 
-Deleting a review removes its photos from the storage. No operation removes an account or a product:
-the deletion of an account (MY-926) removes the photos of its reviews itself, and products are only
-withdrawn from sale.
+Deleting a review removes its photos from the storage; an original whose sizes were not made yet
+goes with the next daily cleanup. No operation removes an account or a product: the deletion of an
+account (MY-926) removes the photos of its reviews itself, and products are only withdrawn from
+sale.
 
 ## Errors
 

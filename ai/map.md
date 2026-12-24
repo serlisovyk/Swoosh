@@ -29,7 +29,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/images`        | Sizes of a picture in WebP, on sharp                    |
 | `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
-| `.../common/storage`       | Files in S3: signed uploads, copy, read, write, remove  |
+| `.../common/storage`       | Files in S3: signed links, copy, read, write, remove    |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each                               |
 | `.../modules/auth`         | Accounts, sessions, their links by email, access guard  |
@@ -45,7 +45,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/photos`       | Sizes and files of the photos of products and articles  |
 | `.../modules/products`     | Products: colors, sizes, stock, photos, rating; catalog |
 | `.../modules/promo-codes`  | Promo codes and what one takes off a cart               |
-| `.../modules/reviews`      | Reviews of products and their check by the staff        |
+| `.../modules/reviews`      | Reviews of products, their photos and their check       |
 | `.../modules/system`       | Version and state of the database                       |
 | `.../modules/uploads`      | Upload of pictures and the files that nothing uses      |
 | `.../modules/users`        | Users, their roles, passwords, profiles and addresses   |

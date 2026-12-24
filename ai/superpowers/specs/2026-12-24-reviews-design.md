@@ -1,6 +1,7 @@
 # Reviews of products
 
-MY-859. What a client of `/graphql` gets.
+MY-859. What a client of `/graphql` gets. A review may have
+[photos](2026-12-24-review-photos-design.md), which add to what is said here.
 
 ## Operations
 

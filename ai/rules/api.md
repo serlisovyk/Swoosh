@@ -103,6 +103,8 @@ A request goes one way: resolver or controller, service, repository.
 - A record keeps the id of a file, never its address. The service that saves it takes the file with
   `UploadsService.markUsed` inside the same transaction, and gives it back with `markUnused`: a file
   that is not taken is removed after a day.
+- A file that a user sends is private: `createUpload` takes its owner, `markUsed` gives it to that
+  owner only, and it is read by a signed link, never by a public address.
 
 ## Limits and captcha
 
