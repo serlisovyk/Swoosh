@@ -1,6 +1,7 @@
 import { sql, type SQL } from 'drizzle-orm'
 import { products } from './products.tables'
-import { findMainPhoto, toProductRating } from './products.utils'
+import { findReadyPhotos, toProductRating } from './products.utils'
+import { CARD_PHOTOS_MAX } from './catalog.constants'
 import { CATEGORY_MISSING_MESSAGE } from './products.constants'
 import type { CatalogProduct, CatalogProductParts } from './catalog.types'
 import type { ProductRow } from './products.types'
@@ -29,7 +30,9 @@ export function toCatalogProducts(
 
     const colorsOfProduct = colorsByProductId.get(row.id) ?? []
 
-    const photo = findMainPhoto(photos, row.id)
+    const readyPhotos = findReadyPhotos(photos, row.id)
+
+    const cardPhotos = readyPhotos.slice(0, CARD_PHOTOS_MAX)
 
     const isInStock = idsInStock.includes(row.id)
 
@@ -39,7 +42,7 @@ export function toCatalogProducts(
       ...row,
       category,
       colors: colorsOfProduct,
-      photo,
+      photos: cardPhotos,
       isInStock,
       rating,
     }

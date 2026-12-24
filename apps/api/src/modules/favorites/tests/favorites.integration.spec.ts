@@ -37,7 +37,7 @@ const CARD = `
   id name slug price oldPrice discountPercent isHit isNew isInStock
   category { name slug }
   colors { name hex }
-  photo { alt sizes { url width height } }
+  photos { alt sizes { url width height } }
 `
 
 const FAVORITES = `query ($input: FavoritesInput!) {

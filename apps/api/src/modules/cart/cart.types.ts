@@ -8,7 +8,7 @@ import {
   PickType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { CatalogProduct, ProductSize } from '@/modules/products'
+import { CatalogPhoto, CatalogProduct, ProductSize } from '@/modules/products'
 import { AppliedPromoCode } from '@/modules/promo-codes'
 import type { cartItems } from './cart.tables'
 import { CART_ITEM_STATE } from './cart.constants'
@@ -26,13 +26,7 @@ registerEnumType(CART_ITEM_STATE, { name: 'CartItemState' })
 
 @ObjectType()
 export class CartItem extends IntersectionType(
-  PickType(CatalogProduct, [
-    'name',
-    'slug',
-    'price',
-    'oldPrice',
-    'photo',
-  ] as const),
+  PickType(CatalogProduct, ['name', 'slug', 'price', 'oldPrice'] as const),
   PickType(ProductSize, ['size'] as const),
 ) {
   @Field(() => ID)
@@ -40,6 +34,9 @@ export class CartItem extends IntersectionType(
 
   @Field()
   color!: string
+
+  @Field(() => CatalogPhoto, { nullable: true })
+  photo!: CatalogPhoto | null
 
   @Field(() => Int)
   quantity!: number

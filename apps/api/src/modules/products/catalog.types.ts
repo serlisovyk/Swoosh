@@ -48,8 +48,8 @@ export class CatalogProduct extends PickType(Product, [
   @Field(() => [CatalogColor])
   colors!: CatalogColor[]
 
-  @Field(() => CatalogPhoto, { nullable: true })
-  photo!: CatalogPhoto | null
+  @Field(() => [CatalogPhoto])
+  photos!: CatalogPhoto[]
 
   @Field()
   isInStock!: boolean

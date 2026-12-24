@@ -201,7 +201,7 @@ type CatalogProduct {
   isNew: Boolean!
   name: String!
   oldPrice: Int
-  photo: CatalogPhoto
+  photos: [CatalogPhoto!]!
   price: Int!
   rating: ProductRating!
   slug: String!

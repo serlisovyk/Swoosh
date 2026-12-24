@@ -7,6 +7,8 @@ export const FILTER_OPTIONS_MAX = 100
 
 export const SEARCH_SIMILARITY = 0.3
 
+export const CARD_PHOTOS_MAX = 5
+
 export const PRODUCT_SORT = {
   NEWEST: 'NEWEST',
   OLDEST: 'OLDEST',

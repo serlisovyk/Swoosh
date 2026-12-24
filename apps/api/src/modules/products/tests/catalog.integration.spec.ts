@@ -9,6 +9,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { CARD_PHOTOS_MAX } from '@/modules/products/catalog.constants'
 import { createTestApp, sendQuery } from '@/tests/utils/app.utils'
 import { resetDatabase } from '@/tests/utils/database.utils'
 import { UNKNOWN_ID } from '@/tests/utils/products.constants'
@@ -34,7 +35,7 @@ const PRODUCT_CARD = `{
       id name slug price oldPrice discountPercent isHit isNew isInStock
       category { name slug }
       colors { name hex }
-      photo { alt sizes { url width height } }
+      photos { alt sizes { url width height } }
     }
   }
 }`
@@ -164,7 +165,7 @@ describe('catalog', () => {
                 { name: 'Black', hex: '#000000' },
                 { name: 'White', hex: '#ffffff' },
               ],
-              photo: null,
+              photos: [],
             },
           ],
         },
@@ -196,12 +197,13 @@ describe('catalog', () => {
     })
   })
 
-  test('gives the first ready photo of each product', async () => {
+  test('gives the ready photos of each product in their order', async () => {
     const first = await create('first')
     const second = await create('second')
 
-    await addPhoto(first, 2, 'Later', 'READY')
+    await addPhoto(first, 2, 'From behind', 'READY')
     await addPhoto(first, 0, 'Not made yet', 'PENDING')
+    await addPhoto(first, 3, 'From above', 'READY')
 
     const photoId = await addPhoto(first, 1, 'From the side', 'READY')
 
@@ -211,23 +213,43 @@ describe('catalog', () => {
       data: {
         products: {
           items: [
-            { slug: 'second', photo: null },
+            { slug: 'second', photos: [] },
             {
               slug: 'first',
-              photo: {
-                alt: 'From the side',
-                sizes: [
-                  {
-                    url: expect.stringContaining(`${photoId}-360.webp`),
-                    width: 360,
-                    height: 180,
-                  },
-                ],
-              },
+              photos: [
+                {
+                  alt: 'From the side',
+                  sizes: [
+                    {
+                      url: expect.stringContaining(`${photoId}-360.webp`),
+                      width: 360,
+                      height: 180,
+                    },
+                  ],
+                },
+                { alt: 'From behind' },
+                { alt: 'From above' },
+              ],
             },
           ],
         },
       },
+    })
+  })
+
+  test('gives at most as many photos as a card holds', async () => {
+    const id = await create('first')
+
+    const alts = ['One', 'Two', 'Three', 'Four', 'Five', 'Six']
+
+    for (const [position, alt] of alts.entries()) {
+      await addPhoto(id, position, alt, 'READY')
+    }
+
+    const shown = alts.slice(0, CARD_PHOTOS_MAX).map((alt) => ({ alt }))
+
+    expect(await sendQuery(app, PRODUCT_CARD)).toMatchObject({
+      data: { products: { items: [{ photos: shown }] } },
     })
   })
 
