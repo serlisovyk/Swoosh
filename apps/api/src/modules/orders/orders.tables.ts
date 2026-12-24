@@ -1,0 +1,92 @@
+import {
+  bigint,
+  index,
+  integer,
+  numeric,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core'
+import { DELIVERY_METHOD } from '@/modules/delivery/delivery.constants'
+import { products, productSizes } from '@/modules/products/products.tables'
+import { users } from '@/modules/users/users.tables'
+import {
+  FIRST_ORDER_NUMBER,
+  ORDER_STATUS,
+  PAYMENT_METHOD,
+} from './orders.constants'
+
+export const orderStatus = pgEnum('order_status', ORDER_STATUS)
+
+export const paymentMethod = pgEnum('payment_method', PAYMENT_METHOD)
+
+export const deliveryMethod = pgEnum('delivery_method', DELIVERY_METHOD)
+
+export const orders = pgTable(
+  'orders',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    number: integer()
+      .notNull()
+      .generatedAlwaysAsIdentity({ startWith: FIRST_ORDER_NUMBER }),
+    requestId: uuid('request_id').notNull().unique(),
+    accessToken: text('access_token').notNull().unique(),
+    userId: uuid('user_id').references(() => users.id, {
+      onDelete: 'set null',
+    }),
+    status: orderStatus().notNull().default(ORDER_STATUS.PROCESSING),
+    paymentMethod: paymentMethod('payment_method').notNull(),
+    deliveryMethod: deliveryMethod('delivery_method').notNull(),
+    firstName: text('first_name').notNull(),
+    lastName: text('last_name').notNull(),
+    email: text().notNull(),
+    phone: text().notNull(),
+    comment: text(),
+    shopName: text('shop_name'),
+    shopAddress: text('shop_address'),
+    company: text(),
+    region: text(),
+    city: text(),
+    street: text(),
+    house: text(),
+    postalCode: text('postal_code'),
+    promoCode: text('promo_code'),
+    promoDiscount: bigint('promo_discount', { mode: 'number' }).notNull(),
+    deliveryPrice: integer('delivery_price').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index('orders_user_id_index').on(table.userId)],
+)
+
+export const orderItems = pgTable(
+  'order_items',
+  {
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    position: integer().notNull(),
+    productId: uuid('product_id')
+      .notNull()
+      .references(() => products.id),
+    sizeId: uuid('size_id').references(() => productSizes.id, {
+      onDelete: 'set null',
+    }),
+    name: text().notNull(),
+    slug: text().notNull(),
+    color: text().notNull(),
+    size: numeric({ precision: 3, scale: 1, mode: 'number' }).notNull(),
+    price: integer().notNull(),
+    oldPrice: integer('old_price'),
+    quantity: integer().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.orderId, table.position] }),
+    index('order_items_product_id_index').on(table.productId),
+    index('order_items_size_id_index').on(table.sizeId),
+  ],
+)
