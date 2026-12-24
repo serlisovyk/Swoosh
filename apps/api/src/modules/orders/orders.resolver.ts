@@ -14,10 +14,15 @@ import {
   AdminOrdersInput,
   MyOrdersInput,
   OrderInput,
+  OrderRequestInput,
   OrderStatusInput,
   OrderTokenInput,
 } from './orders.input'
-import { CREATE_ORDER_LIMIT, ORDER_BY_TOKEN_LIMIT } from './orders.constants'
+import {
+  CREATE_ORDER_LIMIT,
+  ORDER_BY_REQUEST_LIMIT,
+  ORDER_BY_TOKEN_LIMIT,
+} from './orders.constants'
 import {
   AdminOrder,
   Order,
@@ -81,6 +86,13 @@ export class OrdersResolver {
   @Query(() => OrderDetails)
   orderByToken(@Args('input') input: OrderTokenInput): Promise<OrderDetails> {
     return this.orderHistoryService.findByToken(input)
+  }
+
+  @Public()
+  @Throttle({ default: ORDER_BY_REQUEST_LIMIT })
+  @Query(() => Order)
+  orderByRequest(@Args('input') input: OrderRequestInput): Promise<Order> {
+    return this.orderHistoryService.findByRequest(input)
   }
 
   @Public()

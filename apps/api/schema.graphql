@@ -530,6 +530,10 @@ type OrderItem {
   sum: Float!
 }
 
+input OrderRequestInput {
+  requestId: ID!
+}
+
 type OrderShop {
   address: String!
   name: String!
@@ -789,6 +793,7 @@ type Query {
   myOrders(input: MyOrdersInput!): OrdersPage!
   myReview(productId: ID!): MyReview!
   newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
+  orderByRequest(input: OrderRequestInput!): Order!
   orderByToken(input: OrderTokenInput!): OrderDetails!
   product(slug: String!): Product!
   productFilters: ProductFilters!

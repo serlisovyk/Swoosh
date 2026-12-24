@@ -6,6 +6,7 @@ import { OrdersRepository } from './orders.repository'
 import type {
   AdminOrdersInput,
   MyOrdersInput,
+  OrderRequestInput,
   OrderTokenInput,
 } from './orders.input'
 import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
@@ -48,6 +49,16 @@ export class OrderHistoryService {
     const rows = await this.ordersRepository.findByToken(token)
 
     return this.loadFirstDetails(rows)
+  }
+
+  async findByRequest({ requestId }: OrderRequestInput): Promise<Order> {
+    const rows = await this.ordersRepository.findByRequest(requestId)
+
+    const [order] = await this.loadItems(rows)
+
+    if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
+
+    return toOrder(order)
   }
 
   async findPage(input: AdminOrdersInput): Promise<Page<OrderDetails>> {

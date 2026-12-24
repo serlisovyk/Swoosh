@@ -126,6 +126,11 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
 }
 
 @InputType()
+export class OrderRequestInput extends PickType(OrderInput, [
+  'requestId',
+] as const) {}
+
+@InputType()
 export class MyOrdersInput extends PaginationInput {}
 
 @InputType()
