@@ -1,0 +1,65 @@
+import { randomUUID } from 'node:crypto'
+import type { INestApplication } from '@nestjs/common'
+import { DatabaseService } from '@/common/database'
+import { askAs, registerCustomer } from './account.utils'
+import { findId } from './products.utils'
+import { CREATE_REVIEW, REVIEW } from './reviews.constants'
+
+export async function insertOrder(
+  app: INestApplication,
+  email: string,
+  productId: string,
+  status = 'COMPLETED',
+): Promise<void> {
+  const { db } = app.get(DatabaseService)
+
+  await db.$client.query(
+    `with placed as (
+       insert into orders (request_id, access_token, user_id, status,
+         payment_method, delivery_method, first_name, last_name, email, phone,
+         promo_discount, delivery_price)
+       select $1, $2, id, $3, 'CASH', 'PICKUP', 'Иван', 'Петров', email,
+         '12025550123', 0, 0
+       from users where email = $4
+       returning id
+     )
+     insert into order_items (order_id, position, product_id, name, slug, color,
+       size, price, quantity)
+     select id, 0, $5, 'Air Max', 'air-max', 'White', 42, 100, 1 from placed`,
+    [randomUUID(), randomUUID(), status, email, productId],
+  )
+}
+
+export async function registerBuyer(
+  app: INestApplication,
+  email: string,
+  name: string | null = null,
+): Promise<string> {
+  const cookie = await registerCustomer(app, email, 'secret123')
+
+  await app
+    .get(DatabaseService)
+    .db.$client.query('update users set name = $1 where email = $2', [
+      name,
+      email,
+    ])
+
+  return cookie
+}
+
+export async function createReview(
+  app: INestApplication,
+  cookie: string,
+  productId: string,
+  changes: object = {},
+): Promise<string> {
+  const input = { ...REVIEW, productId, ...changes }
+
+  await askAs(app, cookie, CREATE_REVIEW, { input })
+
+  return findId(
+    app,
+    'select id from reviews where product_id = $1 order by created_at desc limit 1',
+    productId,
+  )
+}

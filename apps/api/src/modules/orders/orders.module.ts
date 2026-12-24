@@ -25,5 +25,6 @@ import { OrdersRepository } from './orders.repository'
     OrderStatusService,
     OrdersRepository,
   ],
+  exports: [OrdersService],
 })
 export class OrdersModule {}

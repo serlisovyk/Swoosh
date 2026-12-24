@@ -20,6 +20,7 @@ import { NewsletterModule } from '@/modules/newsletter'
 import { OrdersModule } from '@/modules/orders'
 import { ProductsModule } from '@/modules/products'
 import { PromoCodesModule } from '@/modules/promo-codes'
+import { ReviewsModule } from '@/modules/reviews'
 import { SystemModule } from '@/modules/system'
 import { UploadsModule } from '@/modules/uploads'
 import { UsersModule } from '@/modules/users'
@@ -50,6 +51,7 @@ import { UsersModule } from '@/modules/users'
     NewsletterModule,
     PromoCodesModule,
     OrdersModule,
+    ReviewsModule,
   ],
 })
 export class AppModule {}

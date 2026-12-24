@@ -1,3 +1,5 @@
+import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+
 export const REVIEW_STATUS = {
   PENDING: 'PENDING',
   PUBLISHED: 'PUBLISHED',
@@ -5,3 +7,15 @@ export const REVIEW_STATUS = {
 } as const
 
 export const REVIEW_AUTHOR_INDEX = 'reviews_user_id_product_id_unique'
+
+export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
+  [REVIEW_AUTHOR_INDEX, { productId: FIELD_ERROR_CODE.TAKEN }],
+])
+
+export const REVIEW_NOT_FOUND_MESSAGE = 'Review not found'
+
+export const REVIEWED_PRODUCT_NOT_FOUND_MESSAGE = 'Product not found'
+
+export const NOT_RECEIVED_MESSAGE = 'The product was not received'
+
+export const REVIEW_NOT_INSERTED_MESSAGE = 'No review was inserted'

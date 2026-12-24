@@ -19,6 +19,7 @@ import { orderItems, orders } from './orders.tables'
 import {
   ORDER_NOT_INSERTED_MESSAGE,
   ORDER_NUMBER_SEARCH_PATTERN,
+  ORDER_STATUS,
 } from './orders.constants'
 import type {
   NewOrderRow,
@@ -105,6 +106,26 @@ export class OrdersRepository {
       .from(orderItems)
       .where(inArray(orderItems.orderId, orderIds))
       .orderBy(asc(orderItems.orderId), asc(orderItems.position))
+  }
+
+  async hasCompletedOrderWithProduct(
+    user: User,
+    productId: string,
+  ): Promise<boolean> {
+    const isCompletedWithProduct = and(
+      isOwnedBy(user),
+      eq(orders.status, ORDER_STATUS.COMPLETED),
+      eq(orderItems.productId, productId),
+    )
+
+    const found = await this.databaseService.db
+      .select({ id: orders.id })
+      .from(orders)
+      .innerJoin(orderItems, eq(orderItems.orderId, orders.id))
+      .where(isCompletedWithProduct)
+      .limit(1)
+
+    return found.length > 0
   }
 
   async findByRequestId(

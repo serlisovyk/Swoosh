@@ -7,7 +7,7 @@ import { AuthService } from '@/modules/auth'
 import { CART_ITEM_STATE, CartService, type Visitor } from '@/modules/cart'
 import { toDeliveryPrice, type PickupShop } from '@/modules/delivery'
 import { ProductsService } from '@/modules/products'
-import { UsersService } from '@/modules/users'
+import { UsersService, type User } from '@/modules/users'
 import { OrdersRepository } from './orders.repository'
 import type { OrderInput } from './orders.input'
 import {
@@ -33,6 +33,13 @@ export class OrdersService {
     private readonly emailService: EmailService,
     private readonly databaseService: DatabaseService,
   ) {}
+
+  hasCompletedOrderWithProduct(
+    user: User,
+    productId: string,
+  ): Promise<boolean> {
+    return this.ordersRepository.hasCompletedOrderWithProduct(user, productId)
+  }
 
   async create(visitor: Visitor, input: OrderInput): Promise<Order> {
     const shop = checkOrderInput(input, Boolean(visitor.userId))

@@ -238,6 +238,12 @@ type ContactRequestsPage {
   total: Int!
 }
 
+input CreateReviewInput {
+  productId: ID!
+  rating: Int!
+  text: String!
+}
+
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
@@ -324,12 +330,14 @@ type Mutation {
   createOrder(input: OrderInput!): Order!
   createProduct(input: ProductInput!): Product!
   createPromoCode(input: PromoCodeInput!): PromoCode!
+  createReview(input: CreateReviewInput!): OwnReview!
   createUpload(input: UploadInput!): Upload!
   deleteArticle(id: ID!): Boolean!
   deleteCategory(id: ID!): Boolean!
   deleteContactRequest(id: ID!): Boolean!
   deleteIndividualOrder(id: ID!): Boolean!
   deleteNewsletterSubscription(id: ID!): Boolean!
+  deleteReview(id: ID!): Boolean!
   finishUpload(id: ID!): UploadedFile!
   login(input: LoginInput!): User!
   logout: Boolean!
@@ -348,12 +356,18 @@ type Mutation {
   updateProduct(id: ID!, input: UpdateProductInput!): Product!
   updateProfile(input: ProfileInput!): User!
   updatePromoCode(id: ID!, input: PromoCodeInput!): PromoCode!
+  updateReview(id: ID!, input: ReviewInput!): OwnReview!
   withdrawArticle(id: ID!): Article!
 }
 
 input MyOrdersInput {
   page: Int! = 1
   pageSize: Int! = 20
+}
+
+type MyReview {
+  canReview: Boolean!
+  review: OwnReview
 }
 
 input NewUserInput {
@@ -502,6 +516,14 @@ input OrderTokenInput {
 type OrdersPage {
   items: [Order!]!
   total: Int!
+}
+
+type OwnReview {
+  createdAt: DateTime!
+  id: ID!
+  rating: Int!
+  status: ReviewStatus!
+  text: String!
 }
 
 enum PaymentMethod {
@@ -690,6 +712,7 @@ type Query {
   myAddress: Address
   myOrder(id: ID!): OrderDetails!
   myOrders(input: MyOrdersInput!): OrdersPage!
+  myReview(productId: ID!): MyReview!
   newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
   orderByToken(input: OrderTokenInput!): OrderDetails!
   product(slug: String!): Product!
@@ -707,6 +730,17 @@ input RequestPasswordResetInput {
 input ResetPasswordInput {
   password: String!
   token: String!
+}
+
+input ReviewInput {
+  rating: Int!
+  text: String!
+}
+
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
 }
 
 input StockChangeInput {
