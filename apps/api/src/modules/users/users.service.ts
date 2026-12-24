@@ -16,6 +16,7 @@ import type {
   ProfileInput,
   UsersInput,
 } from './users.input'
+import { isOnlyAdmin } from './users.utils'
 import { LAST_ADMIN_MESSAGE, USER_ROLE } from './users.constants'
 import type {
   Address,
@@ -125,8 +126,8 @@ export class UsersService {
 
       if (!user) throw new NotFoundException()
 
-      const isLastAdmin = adminIds.length === 1 && adminIds.includes(user.id)
-      const isLastAdminDemoted = isLastAdmin && role !== USER_ROLE.ADMIN
+      const isLastAdminDemoted =
+        isOnlyAdmin(adminIds, user.id) && role !== USER_ROLE.ADMIN
 
       if (isLastAdminDemoted) throw new ConflictException(LAST_ADMIN_MESSAGE)
 
