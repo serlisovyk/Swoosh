@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common'
 import { and, desc, eq, ilike } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
+import { toContainsPattern } from '@/shared/utils'
 import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
-import { toContainsPattern } from './users.utils'
 import { USER_ROLE } from './users.constants'
 import type {
   Address,
