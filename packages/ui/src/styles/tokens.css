@@ -17,7 +17,7 @@
   --color-backdrop: rgb(0 0 0 / 90%);
   --color-backdrop-light: rgb(0 0 0 / 70%);
 
-  --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
+  --font-family: 'IBM Plex Sans', sans-serif;
   --font-size-tiny: 9px;
   --font-size-extra-small: 11px;
   --font-size-small: 13px;

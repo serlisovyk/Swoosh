@@ -13,9 +13,8 @@ dollars, and the project is a portfolio that anyone should be able to read.
   design still decides the look; its Russian texts, and those quoted in tasks, are translated, not
   copied.
 - Dates and prices are formatted for `en-US`: `December 24, 2026`, `$1,299`.
-- `@swoosh/ui` holds no Cyrillic fonts, and the storefront does not preload them. A person may still
-  type in any alphabet: `next/font` loads the Cyrillic letters when a page has them, the admin panel
-  shows them in the font of the system.
+- `@swoosh/ui` holds no Cyrillic fonts. A person may still type in any alphabet: both apps show such
+  letters in the font of the system.
 - Tasks, reports and the chat with the author stay in Russian.
 
 Rejected:

@@ -1,13 +1,8 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans } from 'next/font/google'
 import { SHOP_NAME } from '@swoosh/shared'
+import '@swoosh/ui/fonts.css'
 import '@swoosh/ui/tokens.css'
 import './globals.css'
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  variable: '--font-ibm-plex-sans',
-})
 
 export const metadata: Metadata = {
   title: SHOP_NAME,
@@ -16,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={ibmPlexSans.variable}>
+    <html lang="en">
       <body>{children}</body>
     </html>
   )

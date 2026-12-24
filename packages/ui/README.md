@@ -25,9 +25,7 @@ The package has no build: Next and Vite compile its source together with the app
 ## Font
 
 The components use IBM Plex Sans. Its files lie in `src/fonts`: Latin, weights 400, 500 and 700,
-taken from Fontsource 5.3.1. An app either imports `@swoosh/ui/fonts.css`, or loads the font itself
-and puts the family into `--font-ibm-plex-sans` on `<html>`, as the storefront does with
-`next/font`.
+taken from Fontsource 5.3.1. Both apps load it with `@swoosh/ui/fonts.css`.
 
 ## Commands
 
