@@ -1,5 +1,10 @@
 import { Button, Link, Text } from 'react-email'
-import { formatDate, formatPrice, SHOP_NAME } from '@swoosh/shared'
+import {
+  formatDate,
+  formatPrice,
+  PAYMENT_WAIT_HOURS,
+  SHOP_NAME,
+} from '@swoosh/shared'
 import { ORDER_ACCOUNT_SENTENCES } from '../../email.constants'
 import type { OrderTemplateProps } from '../../email.types'
 import { BUTTON_STYLE, LayoutTemplate } from '../layout'
@@ -53,7 +58,8 @@ export function OrderTemplate({
       <Text>Payment method: {payment}</Text>
       {isPaymentDue && (
         <Text>
-          Your order is waiting for the payment: you can pay on its page.
+          Your order is waiting for the payment: pay on its page within{' '}
+          {PAYMENT_WAIT_HOURS} hours, or it will be canceled.
         </Text>
       )}
       {account && <Text>{ORDER_ACCOUNT_SENTENCES[account]}</Text>}

@@ -79,7 +79,7 @@ describe('OrderTemplate', () => {
     const text = await renderOrder({ isPaymentDue: true })
 
     expect(text).toContain(
-      'Your order is waiting for the payment: you can pay on its page.',
+      'Your order is waiting for the payment: pay on its page within 2 hours, or it will be canceled.',
     )
   })
 

@@ -149,17 +149,16 @@ export class EmailService {
   }
 
   async sendOrderStatus(
-    { to, token, number, status }: OrderStatusRecipient,
+    { to, token, ...details }: OrderStatusRecipient,
     transaction?: Transaction,
   ): Promise<void> {
     const content = createElement(OrderStatusTemplate, {
-      number,
-      status,
+      ...details,
       shopUrl: this.shopUrl,
       orderUrl: `${this.shopUrl}${ORDER_PATH}?token=${token}`,
     })
 
-    const subject = `Order #${number}: ${status}`
+    const subject = `Order #${details.number}: ${details.status}`
 
     await this.send({ to, subject, content }, transaction)
   }

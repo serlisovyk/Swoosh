@@ -89,6 +89,7 @@ export interface OrderRecipient extends OrderDetails {
 export interface OrderStatusDetails {
   number: number
   status: string
+  isPaymentOverdue: boolean
 }
 
 export interface OrderStatusRecipient extends OrderStatusDetails {

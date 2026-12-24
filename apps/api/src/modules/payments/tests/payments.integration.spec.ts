@@ -188,6 +188,14 @@ describe('online payment', () => {
     )
   }
 
+  async function findLetterTexts(): Promise<string[]> {
+    const { rows } = await database.db.$client.query<{ text: string }>(
+      "select data->>'text' as text from pgboss.job where name = 'send-email'",
+    )
+
+    return rows.map((row) => row.text.replaceAll(/\s+/g, ' '))
+  }
+
   async function forgetLetters(): Promise<void> {
     await query("delete from pgboss.job where name = 'send-email'")
   }
@@ -1104,6 +1112,11 @@ describe('online payment', () => {
       expect(await findSubjects()).toEqual([
         { subject: `Order #${placed.number}: canceled` },
       ])
+      expect(await findLetterTexts()).toEqual([
+        expect.stringContaining(
+          'We did not receive the payment within 2 hours.',
+        ),
+      ])
     })
 
     test('is cancelled after its abandoned page is expired', async () => {
@@ -1165,6 +1178,18 @@ describe('online payment', () => {
       await checkPayments()
 
       expect(await findStatuses()).toEqual(statuses('CANCELLED'))
+    })
+
+    test('gets no reason in the letter when the staff cancels it', async () => {
+      const placed = await order()
+      await forgetLetters()
+
+      await cancel(placed.id)
+
+      const [letter] = await findLetterTexts()
+
+      expect(letter).toContain(`Your order #${placed.number} is now canceled.`)
+      expect(letter).not.toContain('We did not receive the payment')
     })
 
     test('does not stop the others when it can not be cancelled', async () => {

@@ -12,6 +12,7 @@ import {
   ORDER_NOT_FOUND_MESSAGE,
   ORDER_STATUS,
   ORDER_STATUS_LABELS,
+  PAYMENT_STATUS,
 } from './orders.constants'
 import type { OrderRow, OrderStatus } from './orders.types'
 
@@ -90,14 +91,23 @@ export class OrderStatusService {
   }
 
   private async sendLetter(
-    { email, accessToken, number, status }: OrderRow,
+    order: OrderRow,
     transaction: Transaction,
   ): Promise<void> {
+    const { email, accessToken, number, status } = order
+    const { paymentStatus, statusChangedBy } = order
+
+    const isPaymentOverdue =
+      status === ORDER_STATUS.CANCELLED &&
+      paymentStatus === PAYMENT_STATUS.UNPAID &&
+      !statusChangedBy
+
     const letter = {
       to: email,
       token: accessToken,
       number,
       status: ORDER_STATUS_LABELS[status],
+      isPaymentOverdue,
     }
 
     await this.emailService.sendOrderStatus(letter, transaction)
