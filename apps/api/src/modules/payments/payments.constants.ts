@@ -12,6 +12,8 @@ export const PAYMENT_SESSION_STATUS = {
 
 export const PAYMENT_CURRENCY = 'usd'
 
+export const PAYMENT_PAGE_LOCALE = 'en'
+
 export const CARD_METHOD = 'card'
 
 export const SESSION_LIFETIME_MS = 3_600_000

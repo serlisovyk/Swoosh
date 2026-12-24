@@ -271,6 +271,7 @@ describe('online payment', () => {
         mode: 'payment',
         allowed_payment_method_types: ['card'],
         adaptive_pricing: { enabled: false },
+        locale: 'en',
         client_reference_id: placed.id,
         customer_email: PICKUP_ORDER.email,
         line_items: [
