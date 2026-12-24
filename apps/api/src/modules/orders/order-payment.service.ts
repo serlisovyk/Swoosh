@@ -28,6 +28,10 @@ export class OrderPaymentService {
     return order.id
   }
 
+  findUnpaidIds(createdBefore: Date, limit: number): Promise<string[]> {
+    return this.ordersRepository.findUnpaidIds(createdBefore, limit)
+  }
+
   lock(id: string, transaction: Transaction): Promise<OrderRow | undefined> {
     return this.ordersRepository.lockById(id, transaction)
   }
@@ -64,7 +68,7 @@ export class OrderPaymentService {
 
   async cancel(
     id: string,
-    authorId: string,
+    authorId: string | null,
     transaction: Transaction,
   ): Promise<void> {
     await this.orderStatusService.cancel(id, authorId, transaction)

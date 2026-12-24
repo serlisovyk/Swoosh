@@ -1,13 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common'
+import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { OrderPaymentService } from '@/modules/orders'
 import { PaymentsService } from './payments.service'
 import { StripeService } from './stripe.service'
 import { PaymentsRepository } from './payments.repository'
+import { isPayable } from './payments.utils'
 import {
   CHECK_AFTER_MS,
   CHECK_LIMIT,
   CHECK_PAYMENTS_CRON,
   CHECK_PAYMENTS_JOB,
+  PAYMENT_WAIT_MS,
+  UNCANCELLED_ORDER_MESSAGE,
   UNCHECKED_PAYMENT_MESSAGE,
 } from './payments.constants'
 
@@ -19,6 +24,8 @@ export class PaymentChecksService {
     private readonly paymentsRepository: PaymentsRepository,
     private readonly paymentsService: PaymentsService,
     private readonly stripeService: StripeService,
+    private readonly orderPaymentService: OrderPaymentService,
+    private readonly databaseService: DatabaseService,
     jobsService: JobsService,
   ) {
     jobsService.register({
@@ -32,6 +39,7 @@ export class PaymentChecksService {
     if (!this.stripeService.isSetUp) return
 
     await this.checkOpenPayments()
+    await this.cancelOverdueOrders()
   }
 
   private async checkOpenPayments(): Promise<void> {
@@ -51,5 +59,34 @@ export class PaymentChecksService {
           this.logger.warn(UNCHECKED_PAYMENT_MESSAGE, { orderId }, error)
         })
     }
+  }
+
+  private async cancelOverdueOrders(): Promise<void> {
+    const createdBefore = new Date(Date.now() - PAYMENT_WAIT_MS)
+
+    const orderIds = await this.orderPaymentService.findUnpaidIds(
+      createdBefore,
+      CHECK_LIMIT,
+    )
+
+    for (const orderId of orderIds) {
+      await this.cancelIfUnpaid(orderId).catch((error: unknown) => {
+        this.logger.error(UNCANCELLED_ORDER_MESSAGE, { orderId }, error)
+      })
+    }
+  }
+
+  private cancelIfUnpaid(orderId: string): Promise<void> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const order = await this.orderPaymentService.lock(orderId, transaction)
+
+      if (!order || !isPayable(order)) return
+
+      const open = await this.paymentsRepository.findOpen(orderId, transaction)
+
+      if (open) return
+
+      await this.orderPaymentService.cancel(orderId, null, transaction)
+    })
   }
 }

@@ -7,6 +7,7 @@ import {
   ilike,
   inArray,
   isNull,
+  lte,
   notInArray,
   or,
   sql,
@@ -21,6 +22,7 @@ import {
   ORDER_NOT_INSERTED_MESSAGE,
   ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS,
+  PAYMENT_STATUS,
 } from './orders.constants'
 import type {
   NewOrderRow,
@@ -84,6 +86,23 @@ export class OrdersRepository {
       .for('no key update')
 
     return order
+  }
+
+  async findUnpaidIds(createdBefore: Date, limit: number): Promise<string[]> {
+    const isUnpaidInTime = and(
+      eq(orders.status, ORDER_STATUS.PROCESSING),
+      eq(orders.paymentStatus, PAYMENT_STATUS.UNPAID),
+      lte(orders.createdAt, createdBefore),
+    )
+
+    const found = await this.databaseService.db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(isUnpaidInTime)
+      .orderBy(asc(orders.createdAt), asc(orders.id))
+      .limit(limit)
+
+    return found.map(({ id }) => id)
   }
 
   async savePaymentStatus(

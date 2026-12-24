@@ -12,12 +12,17 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { OrderPaymentService } from '@/modules/orders'
 import { StripeRequestError, StripeService } from '@/modules/payments'
 import { askAs, registerCustomer } from '@/tests/utils/account.utils'
 import { createTestApp } from '@/tests/utils/app.utils'
 import { acceptCaptcha } from '@/tests/utils/captcha.utils'
 import { addToCart, findSizeId, refusal } from '@/tests/utils/cart.utils'
-import { resetDatabase, startWhileLocked } from '@/tests/utils/database.utils'
+import {
+  resetDatabase,
+  startWhileLocked,
+  waitForLockWaits,
+} from '@/tests/utils/database.utils'
 import { createJobsApp, waitForAllJobs } from '@/tests/utils/jobs.utils'
 import {
   CHANGE_ORDER_STATUS,
@@ -48,6 +53,10 @@ const STOCK = 5
 
 function stateOf(status: string, paymentStatus: string): object {
   return { data: { orderByToken: { status, paymentStatus } } }
+}
+
+function statuses(...names: string[]): object[] {
+  return names.map((status) => ({ status, status_changed_by: null }))
 }
 
 const COMPLETED = 'checkout.session.completed'
@@ -218,6 +227,24 @@ describe('online payment', () => {
 
   function endPages(): Promise<void> {
     return query("update payments set expires_at = now() - interval '1 min'")
+  }
+
+  function findStatuses(): Promise<unknown[]> {
+    return selectRows(
+      app,
+      'select status, status_changed_by from orders order by number',
+    )
+  }
+
+  async function abandon(placed: Placed): Promise<FakeSession> {
+    const session = await openSession(placed)
+
+    await age('3 hours')
+    await makePaymentsOld()
+    await endPages()
+    await forgetLetters()
+
+    return session
   }
 
   describe('payOrder', () => {
@@ -1047,6 +1074,8 @@ describe('online payment', () => {
 
     test('does nothing without the keys of Stripe', async () => {
       await openSession(await order())
+      await order()
+      await age('2 hours')
       await makePaymentsOld()
       jest
         .spyOn(app.get(StripeService), 'isSetUp', 'get')
@@ -1057,6 +1086,159 @@ describe('online payment', () => {
 
       expect(retrieve).not.toHaveBeenCalled()
       expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+      expect(await findStatuses()).toEqual(statuses('PROCESSING', 'PROCESSING'))
+    })
+  })
+
+  describe('an order that was not paid in 2 hours', () => {
+    test('is cancelled, its pair goes back and the buyer is told', async () => {
+      const placed = await order()
+      await age('2 hours')
+      await forgetLetters()
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(statuses('CANCELLED'))
+      expect(await findStock()).toEqual([{ stock: STOCK }])
+      expect(await findSubjects()).toEqual([
+        { subject: `Order #${placed.number}: canceled` },
+      ])
+    })
+
+    test('is cancelled after its abandoned page is expired', async () => {
+      const session = await abandon(await order())
+
+      await checkPayments()
+
+      expect(session.status).toBe('expired')
+      expect(await findStatuses()).toEqual(statuses('CANCELLED'))
+    })
+
+    test('waits while its page is good', async () => {
+      const session = await openSession(await order())
+      await age('2 hours')
+      await makePaymentsOld()
+
+      await checkPayments()
+
+      expect(session.status).toBe('open')
+      expect(await findStatuses()).toEqual(statuses('PROCESSING'))
+      expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    })
+
+    test('is not yet cancelled a minute before', async () => {
+      await order()
+      await age('119 minutes')
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(statuses('PROCESSING'))
+    })
+
+    test('is paid, not cancelled, when the money was not told about', async () => {
+      const placed = await order()
+      const session = await abandon(placed)
+      Object.assign(session, toPaidSession(session))
+
+      await checkPayments()
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+    })
+
+    test('stays while Stripe does not answer about it', async () => {
+      await abandon(await order())
+      jest
+        .spyOn(app.get(StripeService), 'retrieveSession')
+        .mockRejectedValue(new StripeRequestError('down', undefined))
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(statuses('PROCESSING'))
+      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+    })
+
+    test('is cancelled when Stripe no longer knows its page', async () => {
+      await abandon(await order())
+      forgetSessions()
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(statuses('CANCELLED'))
+    })
+
+    test('does not stop the others when it can not be cancelled', async () => {
+      await order()
+      await order()
+      await age('2 hours')
+      jest
+        .spyOn(app.get(OrderPaymentService), 'cancel')
+        .mockRejectedValueOnce(new Error('the database is down'))
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(
+        expect.arrayContaining(statuses('PROCESSING', 'CANCELLED')),
+      )
+    })
+
+    test('is never cancelled when it is paid on receipt', async () => {
+      await order({ paymentMethod: 'CASH' })
+      await age('3 days')
+
+      await checkPayments()
+
+      expect(await findStatuses()).toEqual(statuses('PROCESSING'))
+    })
+
+    test('keeps a page that was made while it was being cancelled', async () => {
+      await order()
+      await age('2 hours')
+
+      await startWhileLocked(
+        database,
+        `${LOCK_ORDERS};
+        insert into payments (order_id, amount, expires_at)
+        select id, ${FULL_PRICE}, now() + interval '1 hour' from orders`,
+        checkPayments,
+      )
+
+      expect(await findStatuses()).toEqual(statuses('PROCESSING'))
+    })
+
+    test('returns a payment that comes right after the cancellation', async () => {
+      const placed = await order()
+      const session = await abandon(placed)
+
+      await startWhileLocked(database, LOCK_ORDERS, checkPayments, async () => {
+        await waitForLockWaits(database.db, 1)
+        await notify(app, COMPLETED, toPaidSession(session))
+      })
+      await refunded()
+
+      expect(await findState(placed)).toEqual(stateOf('CANCELLED', 'REFUNDED'))
+      expect(await findStock()).toEqual([{ stock: STOCK }])
+      expect(stripe.created).toMatchObject([{ amount: FULL_PRICE }])
+    })
+
+    test('keeps a payment that comes right before the cancellation', async () => {
+      const placed = await order()
+      const session = await abandon(placed)
+
+      await startWhileLocked(
+        database,
+        LOCK_ORDERS,
+        async () => {
+          await notify(app, COMPLETED, toPaidSession(session))
+        },
+        async () => {
+          await waitForLockWaits(database.db, 1)
+          await checkPayments()
+        },
+      )
+
+      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+      expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+      expect(stripe.created).toHaveLength(0)
     })
   })
 })

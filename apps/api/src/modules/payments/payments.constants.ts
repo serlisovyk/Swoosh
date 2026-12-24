@@ -58,6 +58,8 @@ export const PAYMENT_NOT_INSERTED_MESSAGE = 'No payment was inserted'
 
 export const NO_SESSION_URL_MESSAGE = 'Stripe gave a session without a page'
 
+export const UNCANCELLED_ORDER_MESSAGE = 'An unpaid order was not cancelled'
+
 export const UNCHECKED_PAYMENT_MESSAGE = 'A payment was not checked'
 
 export const MISSING_SESSION_MESSAGE =
