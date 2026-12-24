@@ -9,9 +9,11 @@
   --color-white-faded: rgb(255 255 255 / 80%);
 
   --font-family: var(--font-ibm-plex-sans, 'IBM Plex Sans'), sans-serif;
+  --font-size-tiny: 9px;
   --font-size-small: 13px;
   --font-size-medium: 16px;
   --font-weight-medium: 500;
+  --font-weight-bold: 700;
   --line-height-small: 16px;
   --line-height-medium: 19px;
 

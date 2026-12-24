@@ -1,0 +1,50 @@
+.iconButton {
+  composes: focusRing colorTransition from '../../styles/interaction.module.css';
+
+  --icon-button-size: 70px;
+  --counter-size: 16px;
+  --counter-offset: -3px;
+  --counter-padding: 0 3px;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  padding: 0;
+  border: 0;
+  color: var(--color-dark-black);
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--color-white);
+    background-color: var(--color-dark-black);
+  }
+}
+
+.counter {
+  position: absolute;
+  z-index: 1;
+  top: var(--counter-offset);
+  right: var(--counter-offset);
+  box-sizing: border-box;
+  min-width: var(--counter-size);
+  height: var(--counter-size);
+  padding: var(--counter-padding);
+  border-radius: var(--counter-size);
+  font-family: var(--font-family);
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--counter-size);
+  color: var(--color-white);
+  text-align: center;
+  background-color: var(--color-light-orange);
+}
