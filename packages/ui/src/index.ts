@@ -22,4 +22,5 @@ export {
   Slider,
   Breadcrumbs,
   Pagination,
+  Accordion,
 } from './components'

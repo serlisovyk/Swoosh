@@ -1,0 +1,88 @@
+.accordion {
+  --accordion-gap: 8px;
+  --accordion-title-padding: 8px 0;
+  --accordion-title-line-height: 27px;
+  --accordion-content-padding: 0 0 8px 12px;
+  --accordion-chevron-size: 16px;
+
+  font-family: var(--font-family);
+}
+
+.summary {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--accordion-gap);
+  padding: var(--accordion-title-padding);
+  line-height: var(--accordion-title-line-height);
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.chevron {
+  display: flex;
+  flex: none;
+
+  & svg {
+    width: var(--accordion-chevron-size);
+    height: var(--accordion-chevron-size);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate var(--transition-duration);
+    }
+  }
+}
+
+.section {
+  &[open] > .summary svg {
+    rotate: 180deg;
+  }
+}
+
+.content {
+  padding: var(--accordion-content-padding);
+}
+
+.plain {
+  --accordion-title-font-size: 15px;
+
+  & .summary {
+    justify-content: space-between;
+    font-size: var(--accordion-title-font-size);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+.centered {
+  --accordion-content-padding: 4px 0 12px;
+  --accordion-line-color: color-mix(in srgb, currentcolor 12%, transparent);
+  --accordion-title-color: color-mix(in srgb, currentcolor 55%, transparent);
+  --accordion-title-font-size: 14px;
+
+  text-align: center;
+
+  & .section {
+    border-bottom: var(--border-width) solid var(--accordion-line-color);
+  }
+
+  & .summary {
+    justify-content: center;
+    font-size: var(--accordion-title-font-size);
+    font-weight: var(--font-weight-bold);
+    color: var(--accordion-title-color);
+    text-transform: uppercase;
+  }
+}
+
+.dark {
+  color: var(--color-white);
+  background-color: var(--color-light-black);
+
+  & a {
+    color: inherit;
+  }
+}

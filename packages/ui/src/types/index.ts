@@ -47,3 +47,8 @@ export type {
   PaginationSlotProps,
   PaginationStepProps,
 } from './pagination.types'
+export type {
+  AccordionItem,
+  AccordionProps,
+  AccordionVariant,
+} from './accordion.types'
