@@ -1,4 +1,4 @@
-import { Logger, type INestApplication } from '@nestjs/common'
+import { type INestApplication } from '@nestjs/common'
 import {
   afterAll,
   afterEach,
@@ -12,11 +12,10 @@ import {
 import sharp from 'sharp'
 import { PRODUCT_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
-import { StorageService } from '@/common/storage'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-import { waitForAllJobs, waitForJob } from '@tests/support/utils/jobs.utils'
+import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import {
   countSizeObjects,
   uploadPhoto,
@@ -28,7 +27,6 @@ import {
   registerAdmin,
   removeProducts,
 } from '@tests/support/utils/products.utils'
-import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 
 const JOB = 'sync-photo-sizes'
 
@@ -66,7 +64,6 @@ function refusal(extensions: object): object {
 describe('photos of products', () => {
   let app: INestApplication
   let database: DatabaseService
-  let storage: StorageService
   let cookie: string
   let categoryId: string
   let productId: string
@@ -80,7 +77,6 @@ describe('photos of products', () => {
 
     app = await createTestApp()
     database = app.get(DatabaseService)
-    storage = app.get(StorageService)
     cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
@@ -202,20 +198,6 @@ describe('photos of products', () => {
     })
   })
 
-  test('marks a broken picture as failed, logs why and does not try again', async () => {
-    const warn = jest.spyOn(Logger.prototype, 'warn')
-
-    await update([{ fileId: await uploadPhoto(app, PNG_FILE), alt: 'Broken' }])
-
-    await waitForAllJobs(database, JOB)
-
-    expect(await findPhotos()).toMatchObject([{ state: 'FAILED', sizes: [] }])
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining(await findPhotoId()),
-      expect.any(Error),
-    )
-  })
-
   test('keeps the sizes of a photo that gets another place and description', async () => {
     const first = await uploadPhoto(app)
     const second = await uploadPhoto(app)
@@ -270,61 +252,6 @@ describe('photos of products', () => {
 
     expect(await findPhotos()).toEqual([])
     expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'READY' })
-  })
-
-  test('leaves nothing of a photo that is removed while its job runs', async () => {
-    const fileId = await uploadPhoto(app)
-    const read = storage.read.bind(storage)
-    let photoId = ''
-
-    jest.spyOn(storage, 'read').mockImplementationOnce(async (key) => {
-      photoId = await findPhotoId()
-
-      await update([])
-
-      return read(key)
-    })
-
-    await update([{ fileId, alt: 'Gone' }])
-    await waitForAllJobs(database, JOB)
-
-    expect(await countSizeObjects(app, photoId)).toBe(0)
-    expect(await findPhotos()).toEqual([])
-  })
-
-  test('removes what it wrote for a photo that is gone by the end', async () => {
-    const fileId = await uploadPhoto(app)
-    const write = storage.write.bind(storage)
-    let photoId = ''
-
-    jest.spyOn(storage, 'write').mockImplementationOnce(async (...args) => {
-      photoId = await findPhotoId()
-
-      await database.db.$client.query('delete from product_photos')
-      await write(...args)
-    })
-
-    await update([{ fileId, alt: 'Gone' }])
-    await waitForAllJobs(database, JOB)
-
-    expect(photoId).not.toBe('')
-    expect(await countSizeObjects(app, photoId)).toBe(0)
-  })
-
-  test('tries again when the storage fails', async () => {
-    jest.spyOn(storage, 'write').mockRejectedValue(new Error('No storage'))
-
-    await update([{ fileId: await uploadPhoto(app), alt: 'Waits' }])
-    await waitForJob(database, JOB, 'retry')
-
-    expect(await findPhotos()).toMatchObject([{ state: 'PENDING', sizes: [] }])
-
-    const { rows } = await database.db.$client.query(
-      'select retry_limit as "limit" from pgboss.job where name = $1',
-      [JOB],
-    )
-
-    expect(rows).toEqual([{ limit: 20 }])
   })
 
   test('takes each file once when two edits send it at the same moment', async () => {

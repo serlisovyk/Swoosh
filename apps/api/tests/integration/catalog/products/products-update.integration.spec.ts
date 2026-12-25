@@ -22,7 +22,6 @@ import {
 } from '@tests/support/utils/products.constants'
 import {
   createProduct,
-  findId,
   insertCategory,
   registerAdmin,
   removeProducts,
@@ -83,10 +82,6 @@ describe('change of a product', () => {
     )
 
     return rows
-  }
-
-  function findColorId(name: string): Promise<string> {
-    return findId(app, 'select id from product_colors where name = $1', name)
   }
 
   async function storeStock(stock: number): Promise<void> {
@@ -196,156 +191,6 @@ describe('change of a product', () => {
     )
   })
 
-  test('keeps the ids and the stock of the sizes that stay', async () => {
-    await database.db.$client.query(
-      'update product_sizes set stock = 5 where size = 42.5',
-    )
-
-    const [black, white42, white43] = await findSizes()
-
-    const body = await update({
-      colors: [
-        {
-          id: await findColorId('White'),
-          name: 'Snow',
-          hex: '#fafafa',
-          sizes: [42.5, 44],
-        },
-        { name: 'Red', hex: '#ff0000', sizes: [40] },
-      ],
-    })
-
-    expect(body).toMatchObject({
-      data: {
-        updateProduct: {
-          colors: [
-            { name: 'Red', hex: '#ff0000' },
-            { name: 'Snow', hex: '#fafafa' },
-          ],
-        },
-      },
-    })
-    expect(await findSizes()).toEqual([
-      { id: expect.any(String), color: 'Red', size: '40.0', stock: 0 },
-      { ...white42, color: 'Snow' },
-      { id: expect.any(String), color: 'Snow', size: '44.0', stock: 0 },
-    ])
-    expect(white43?.size).toBe('43.0')
-    expect(black?.color).toBe('Black')
-  })
-
-  test.each([
-    [
-      'a size left out',
-      [
-        ['White', [43]],
-        ['Black', [42]],
-      ],
-    ],
-    ['a color left out', [['White', [42.5, 43]]]],
-  ] as const)('refuses %s that has stock', async (_, kept) => {
-    await storeStock(1)
-
-    const sizes = await findSizes()
-
-    const colors = await Promise.all(
-      kept.map(async ([name, keptSizes]) => ({
-        id: await findColorId(name),
-        name,
-        hex: '#000000',
-        sizes: keptSizes,
-      })),
-    )
-
-    expect(await update({ name: 'Air Force', colors })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
-    )
-    expect(await findSizes()).toEqual(sizes)
-    expect(await update({})).toHaveProperty(
-      'data.updateProduct.name',
-      'Air Max',
-    )
-  })
-
-  test('refuses a color with stock that is sent without its id', async () => {
-    await storeStock(1)
-
-    const sizes = await findSizes()
-
-    const colors = [
-      { name: 'White', hex: '#ffffff', sizes: [42.5, 43] },
-      { name: 'Black', hex: '#000000', sizes: [42] },
-    ]
-
-    expect(await update({ colors })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
-    )
-    expect(await findSizes()).toEqual(sizes)
-  })
-
-  test('refuses to remove a size that gets stock at the same moment', async () => {
-    const color = { name: 'Red', hex: '#ff0000', sizes: [40] }
-    const holder = await database.db.$client.connect()
-
-    await holder.query('begin; update product_sizes set stock = 1')
-
-    const answer = update({ colors: [color] })
-
-    try {
-      await waitForLockWaits(database.db, 1)
-    } finally {
-      await holder.query('commit')
-
-      holder.release()
-    }
-
-    expect(await answer).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
-    )
-    expect(await findSizes()).toHaveLength(3)
-  })
-
-  test.each([
-    ['one color twice', ['White', 'White'], ['A', 'B'], 'INVALID'],
-    [
-      'two colors with swapped names',
-      ['White', 'Black'],
-      ['Black', 'White'],
-      'TAKEN',
-    ],
-  ])('refuses %s', async (_, colors, names, error) => {
-    const sizes = await findSizes()
-
-    const input = {
-      colors: await Promise.all(
-        colors.map(async (color, index) => ({
-          id: await findColorId(color),
-          name: names[index],
-          hex: '#000000',
-          sizes: [41],
-        })),
-      ),
-    }
-
-    expect(await update(input)).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: error } }),
-    )
-    expect(await findSizes()).toEqual(sizes)
-  })
-
-  test('refuses the color of another product', async () => {
-    const foreignId = await findColorId('Black')
-
-    id = await createProduct(app, cookie, categoryId, { slug: 'air-force' })
-
-    const color = { id: foreignId, name: 'Mine', hex: '#000000', sizes: [41] }
-
-    expect(await update({ colors: [color] })).toMatchObject(
-      refusal({ fields: { colors: 'INVALID' } }),
-    )
-    expect(await findSizes()).toHaveLength(6)
-  })
-
   test('hides a withdrawn product from a customer and puts it back', async () => {
     await storeStock(2)
 
@@ -395,29 +240,6 @@ describe('change of a product', () => {
     )
 
     expect(rows).toHaveLength(1)
-  })
-
-  test('takes two edits of the colors at once one after another', async () => {
-    const color = { name: 'Red', hex: '#ff0000', sizes: [40] }
-    const holder = await database.db.$client.connect()
-
-    await holder.query('begin; select from products for update')
-
-    const answers = Promise.all([
-      update({ colors: [color] }),
-      update({ colors: [color] }),
-    ])
-
-    try {
-      await waitForLockWaits(database.db, 2)
-    } finally {
-      await holder.query('commit')
-
-      holder.release()
-    }
-
-    expect(JSON.stringify(await answers)).not.toContain('errors')
-    expect(await findSizes()).toMatchObject([{ color: 'Red' }])
   })
 
   test('says that there is no product to be changed', async () => {

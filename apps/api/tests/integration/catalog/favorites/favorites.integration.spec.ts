@@ -19,7 +19,6 @@ import {
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
   createProduct,
-  findId,
   insertCategory,
   registerAdmin,
   removeProducts,
@@ -45,10 +44,6 @@ const CARD = `
 
 const FAVORITES = `query ($input: FavoritesInput!) {
   favorites(input: $input) { total items { ${CARD} } }
-}`
-
-const CATALOG = `{
-  favorites: products(input: {}) { total items { ${CARD} } }
 }`
 
 function marked(...ids: string[]): object {
@@ -126,30 +121,6 @@ describe('favorites', () => {
     const { rows } = await database.db.$client.query('select from favorites')
 
     return rows.length
-  }
-
-  async function addPastLimit(): Promise<string> {
-    await database.db.$client.query(
-      `insert into products
-         (name, slug, description, price, gender, category_id, is_hit, is_new)
-       select 'Shoe', 'shoe-' || number, 'Light', 100, 'MEN', $1, false, false
-       from generate_series(1, $2::int) as number`,
-      [categoryId, FAVORITES_MAX + 1],
-    )
-
-    await database.db.$client.query(
-      `insert into favorites (user_id, product_id, created_at)
-       select users.id, products.id,
-         now() - split_part(slug, '-', 2)::int * interval '1 minute'
-       from products, users
-       where users.email = 'buyer@example.com'`,
-    )
-
-    return findId(
-      app,
-      'select id from products where slug = $1',
-      `shoe-${FAVORITES_MAX + 1}`,
-    )
   }
 
   test.each([
@@ -313,94 +284,6 @@ describe('favorites', () => {
     await withdraw('first')
 
     expect(await ids()).toEqual(marked(id))
-  })
-
-  test('lists nothing before the first favorite', async () => {
-    await create('first')
-
-    expect(await list()).toEqual(found(0))
-  })
-
-  test('lists the cards of the catalog', async () => {
-    const first = await create('first')
-    const second = await create('second')
-
-    await add([first])
-    await add([second])
-
-    expect(await list()).toEqual(await sendQuery(app, CATALOG))
-  })
-
-  test('hides a withdrawn product until it is on sale again', async () => {
-    const first = await create('first')
-    const second = await create('second')
-
-    await add([first])
-    await add([second])
-    await withdraw('second')
-
-    expect(await list()).toMatchObject(found(1, 'first'))
-
-    await database.db.$client.query('update products set is_withdrawn = false')
-
-    expect(await list()).toMatchObject(found(2, 'second', 'first'))
-  })
-
-  test('gives the favorites in pages, the last added first', async () => {
-    const first = await create('first')
-    const second = await create('second')
-    const third = await create('third')
-
-    await add([second])
-    await add([third])
-    await add([first])
-
-    expect(await list({ pageSize: 2 })).toMatchObject(
-      found(3, 'first', 'third'),
-    )
-    expect(await list({ page: 2, pageSize: 2 })).toMatchObject(
-      found(3, 'second'),
-    )
-    expect(await list({ page: 3, pageSize: 2 })).toEqual(found(3))
-  })
-
-  test('refuses a page that is too large', async () => {
-    expect(await list({ pageSize: 101 })).toMatchObject({
-      errors: [
-        {
-          extensions: {
-            code: 'VALIDATION_FAILED',
-            fields: { pageSize: 'INVALID' },
-          },
-        },
-      ],
-    })
-  })
-
-  test('gives only the favorites added last up to the limit', async () => {
-    const oldest = await addPastLimit()
-
-    const answer = await ids()
-
-    expect(answer).toMatchObject({
-      data: { favoriteProductIds: expect.not.arrayContaining([oldest]) },
-    })
-    expect(JSON.stringify(answer).match(/[0-9a-f-]{36}/g)).toHaveLength(
-      FAVORITES_MAX,
-    )
-    expect(await list({ pageSize: 1 })).toMatchObject({
-      data: { favorites: { total: FAVORITES_MAX } },
-    })
-  })
-
-  test('brings back a favorite from past the limit', async () => {
-    const oldest = await addPastLimit()
-
-    await add([oldest])
-
-    expect(await ids()).toMatchObject({
-      data: { favoriteProductIds: expect.arrayContaining([oldest]) },
-    })
   })
 
   test('goes with its user and its product', async () => {

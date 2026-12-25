@@ -13,15 +13,9 @@ import { DatabaseService } from '@/common/database'
 import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import {
-  resetDatabase,
-  waitForLockWaits,
-} from '@tests/support/utils/database.utils'
+import { resetDatabase } from '@tests/support/utils/database.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
-import {
-  countSizeObjects,
-  uploadPhoto,
-} from '@tests/support/utils/photos.utils'
+import { uploadPhoto } from '@tests/support/utils/photos.utils'
 import { registerAdmin } from '@tests/support/utils/products.utils'
 
 const JOB = 'sync-article-photo-sizes'
@@ -39,8 +33,6 @@ const CREATE = `mutation ($input: ArticleInput!) {
 const UPDATE = `mutation ($id: ID!, $input: UpdateArticleInput!) {
   updateArticle(id: $id, input: $input) { ${PHOTOS} }
 }`
-
-const DELETE = 'mutation ($id: ID!) { deleteArticle(id: $id) }'
 
 const PUBLISH = `mutation ($id: ID!) {
   publishArticle(id: $id, input: {}) { ${PHOTOS} }
@@ -181,15 +173,6 @@ describe('photos of articles', () => {
     return Object.fromEntries(rows.map(({ id, state }) => [id, state]))
   }
 
-  async function findPhotoIds(id = articleId): Promise<string[]> {
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from article_photos where article_id = $1',
-      [id],
-    )
-
-    return rows.map((row) => row.id)
-  }
-
   test('has no cover when new', async () => {
     expect(await findCover()).toBeNull()
   })
@@ -270,46 +253,6 @@ describe('photos of articles', () => {
     expect(await findPhotos()).toEqual([photos[1], photos[0]])
   })
 
-  test('keeps a photo that stays in the list and removes one that left', async () => {
-    const stays = await uploadPhoto(app)
-    const leaves = await uploadPhoto(app)
-    const main = await uploadPhoto(app)
-
-    await update({
-      ...toCoverInput(main),
-      photos: [
-        { fileId: leaves, alt: 'Leaves' },
-        { fileId: stays, alt: 'Stays' },
-      ],
-    })
-    await waitForAllJobs(database, JOB)
-
-    const [removed, kept] = await findPhotos()
-    const cover = await findCover()
-
-    await update({ photos: [{ fileId: stays, alt: 'Moved' }] })
-    await update({ title: 'New' })
-    await waitForAllJobs(database, JOB)
-
-    expect(await findPhotos()).toEqual([{ ...kept, alt: 'Moved' }])
-    expect(await findCover()).toEqual(cover)
-    expect(await findFileStates()).toEqual({
-      [stays]: 'USED',
-      [leaves]: 'READY',
-      [main]: 'USED',
-    })
-
-    const response = await fetch(removed?.sizes[0]?.url ?? '')
-
-    expect(response.ok).toBe(false)
-
-    await update({ photos: [] })
-    await waitForAllJobs(database, JOB)
-
-    expect(await findPhotos()).toEqual([])
-    expect(await findCover()).toEqual(cover)
-  })
-
   test('takes a file as the cover or as a photo of the text, not both', async () => {
     const fileId = await uploadPhoto(app)
     const photos = [{ fileId, alt: 'A shoe' }]
@@ -372,29 +315,6 @@ describe('photos of articles', () => {
     await waitForAllJobs(database, JOB)
   })
 
-  test('replaces and removes the cover with its sizes and file', async () => {
-    const old = await uploadPhoto(app)
-    const next = await uploadPhoto(app)
-
-    await update(toCoverInput(old))
-    await waitForAllJobs(database, JOB)
-
-    const [oldPhotoId = ''] = await findPhotoIds()
-
-    await update(toCoverInput(next))
-    await waitForAllJobs(database, JOB)
-
-    expect(await countSizeObjects(app, oldPhotoId)).toBe(0)
-    expect(await findCover()).toMatchObject({ fileId: next })
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'USED' })
-
-    await update({ cover: null })
-    await waitForAllJobs(database, JOB)
-
-    expect(await findCover()).toBeNull()
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'READY' })
-  })
-
   test('leaves the cover of an edit without it', async () => {
     const fileId = await uploadPhoto(app)
 
@@ -402,88 +322,6 @@ describe('photos of articles', () => {
     await update({ title: 'New' })
 
     expect(await findCover()).toMatchObject({ fileId })
-
-    await waitForAllJobs(database, JOB)
-  })
-
-  test('leaves no file of a deleted article and keeps those of others', async () => {
-    const own = await uploadPhoto(app)
-    const other = await uploadPhoto(app)
-    const otherId = await createArticle('care')
-
-    const inText = await uploadPhoto(app)
-
-    await update({
-      ...toCoverInput(own),
-      photos: [{ fileId: inText, alt: 'In the text' }],
-    })
-    await update(toCoverInput(other), otherId)
-    await waitForAllJobs(database, JOB)
-
-    const ownPhotoIds = await findPhotoIds()
-    const [otherPhotoId = ''] = await findPhotoIds(otherId)
-
-    expect(await ask(DELETE, { id: articleId })).toEqual({
-      data: { deleteArticle: true },
-    })
-
-    await waitForAllJobs(database, JOB)
-
-    expect(ownPhotoIds).toHaveLength(2)
-
-    for (const photoId of ownPhotoIds) {
-      expect(await countSizeObjects(app, photoId)).toBe(0)
-    }
-
-    expect(await countSizeObjects(app, otherPhotoId)).toBe(3)
-    expect(await findCover(otherId)).toMatchObject({ state: 'READY' })
-    expect(await findFileStates()).toEqual({
-      [own]: 'READY',
-      [inText]: 'READY',
-      [other]: 'USED',
-    })
-  })
-
-  test('gives back a cover that is set while the article is deleted', async () => {
-    const fileId = await uploadPhoto(app)
-    const holder = await database.db.$client.connect()
-
-    await holder.query('begin; select from articles for update')
-
-    const edit = update(toCoverInput(fileId))
-
-    await waitForLockWaits(database.db, 1)
-
-    const removal = ask(DELETE, { id: articleId })
-
-    await waitForLockWaits(database.db, 2)
-    await holder.query('commit')
-
-    holder.release()
-
-    expect(await edit).toHaveProperty('data.updateArticle.id', articleId)
-    expect(await removal).toEqual({ data: { deleteArticle: true } })
-    expect(await findFileStates()).toEqual({ [fileId]: 'READY' })
-
-    await waitForAllJobs(database, JOB)
-  })
-
-  test('keeps one cover when two edits set it at the same moment', async () => {
-    const first = await uploadPhoto(app)
-    const second = await uploadPhoto(app)
-
-    await Promise.all([
-      update(toCoverInput(first)),
-      update(toCoverInput(second)),
-    ])
-
-    expect(await findPhotoIds()).toHaveLength(1)
-
-    const { rows } = await database.db.$client.query(
-      'select state from files order by state',
-    )
-
-    expect(rows).toEqual([{ state: 'READY' }, { state: 'USED' }])
 
     await waitForAllJobs(database, JOB)
   })

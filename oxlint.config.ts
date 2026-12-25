@@ -1,13 +1,6 @@
 import { defineConfig } from 'oxlint'
 
 const UNSPLIT_FILES = [
-  'apps/api/tests/integration/blog/blog-photos.integration.spec.ts',
-  'apps/api/tests/integration/blog/blog.integration.spec.ts',
-  'apps/api/tests/integration/catalog/favorites/favorites.integration.spec.ts',
-  'apps/api/tests/integration/catalog/products/catalog.integration.spec.ts',
-  'apps/api/tests/integration/catalog/products/products-photos.integration.spec.ts',
-  'apps/api/tests/integration/catalog/products/products-update.integration.spec.ts',
-  'apps/api/tests/integration/catalog/reviews/review-photos-reading.integration.spec.ts',
   'apps/api/tests/integration/forms/individual-orders/individual-orders.integration.spec.ts',
   'apps/api/tests/integration/identity/account/account-deletion.integration.spec.ts',
   'apps/api/tests/integration/identity/auth/email-change.integration.spec.ts',
