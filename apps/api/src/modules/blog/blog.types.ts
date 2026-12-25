@@ -1,5 +1,5 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import { Photo } from '@/modules/platform/photos'
 import type {
   ARTICLE_PREVIEW_COLUMNS,
@@ -76,4 +76,7 @@ export class Article extends ArticlePreview {
 }
 
 @ObjectType()
-export class ArticlesPage extends createPageType(ArticlePreview) {}
+export class ArticlesPage extends PageModel {
+  @Field(() => [ArticlePreview])
+  items!: ArticlePreview[]
+}

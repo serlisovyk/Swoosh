@@ -6,7 +6,7 @@ import {
   PickType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import { Category } from '@/modules/catalog/categories'
 import { PRODUCT_GENDER } from '../products.constants'
 import {
@@ -62,7 +62,10 @@ export class CatalogProduct extends PickType(Product, [
 }
 
 @ObjectType()
-export class CatalogPage extends createPageType(CatalogProduct) {}
+export class CatalogPage extends PageModel {
+  @Field(() => [CatalogProduct])
+  items!: CatalogProduct[]
+}
 
 @ObjectType()
 export class ProductFilters {

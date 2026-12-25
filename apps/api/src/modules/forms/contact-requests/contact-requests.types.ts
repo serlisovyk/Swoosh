@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 
 @ObjectType()
 export class ContactRequest {
@@ -20,4 +20,7 @@ export class ContactRequest {
 }
 
 @ObjectType()
-export class ContactRequestsPage extends createPageType(ContactRequest) {}
+export class ContactRequestsPage extends PageModel {
+  @Field(() => [ContactRequest])
+  items!: ContactRequest[]
+}

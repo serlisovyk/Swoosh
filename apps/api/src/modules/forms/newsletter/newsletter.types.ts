@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 
 @ObjectType()
 export class NewsletterSubscription {
@@ -14,6 +14,7 @@ export class NewsletterSubscription {
 }
 
 @ObjectType()
-export class NewsletterSubscriptionsPage extends createPageType(
-  NewsletterSubscription,
-) {}
+export class NewsletterSubscriptionsPage extends PageModel {
+  @Field(() => [NewsletterSubscription])
+  items!: NewsletterSubscription[]
+}

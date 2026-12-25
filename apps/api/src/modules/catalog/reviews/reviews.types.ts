@@ -1,5 +1,5 @@
 import { Field, ID, Int, ObjectType, registerEnumType } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import {
   PHOTO_STATE,
   PhotoSize,
@@ -75,7 +75,10 @@ export class Review {
 }
 
 @ObjectType()
-export class ReviewsPage extends createPageType(Review) {}
+export class ReviewsPage extends PageModel {
+  @Field(() => [Review])
+  items!: Review[]
+}
 
 @ObjectType()
 export class OwnReview {
@@ -138,4 +141,7 @@ export class AdminReview extends OwnReview {
 }
 
 @ObjectType()
-export class AdminReviewsPage extends createPageType(AdminReview) {}
+export class AdminReviewsPage extends PageModel {
+  @Field(() => [AdminReview])
+  items!: AdminReview[]
+}

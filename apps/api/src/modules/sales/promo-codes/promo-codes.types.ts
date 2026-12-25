@@ -6,7 +6,7 @@ import {
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import type { promoCodes } from './promo-codes.tables'
 import { PROMO_CODE_PROBLEM } from './promo-codes.constants'
 
@@ -50,7 +50,10 @@ export class PromoCode {
 }
 
 @ObjectType()
-export class PromoCodesPage extends createPageType(PromoCode) {}
+export class PromoCodesPage extends PageModel {
+  @Field(() => [PromoCode])
+  items!: PromoCode[]
+}
 
 @ObjectType()
 export class AppliedPromoCode {

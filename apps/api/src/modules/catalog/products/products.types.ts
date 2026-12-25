@@ -6,7 +6,7 @@ import {
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import { Category } from '@/modules/catalog/categories'
 import { Photo } from '@/modules/platform/photos'
 import type {
@@ -153,7 +153,10 @@ export class Product {
 }
 
 @ObjectType()
-export class ProductsPage extends createPageType(Product) {}
+export class ProductsPage extends PageModel {
+  @Field(() => [Product])
+  items!: Product[]
+}
 
 export type SizeRow = typeof productSizes.$inferSelect
 

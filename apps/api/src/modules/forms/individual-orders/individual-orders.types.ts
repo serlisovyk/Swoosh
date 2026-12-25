@@ -1,5 +1,5 @@
 import { Field, ID, ObjectType, registerEnumType } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
 
 export type IndividualOrderStatus =
@@ -32,4 +32,7 @@ export class IndividualOrder {
 }
 
 @ObjectType()
-export class IndividualOrdersPage extends createPageType(IndividualOrder) {}
+export class IndividualOrdersPage extends PageModel {
+  @Field(() => [IndividualOrder])
+  items!: IndividualOrder[]
+}

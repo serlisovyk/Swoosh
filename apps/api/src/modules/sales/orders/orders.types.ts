@@ -8,7 +8,7 @@ import {
   PickType,
   registerEnumType,
 } from '@nestjs/graphql'
-import { createPageType } from '@/common/pagination'
+import { PageModel } from '@/common/pagination'
 import { Address, User } from '@/modules/identity/users'
 import { CartItem } from '@/modules/sales/cart'
 import {
@@ -134,7 +134,10 @@ export class Order {
 }
 
 @ObjectType()
-export class OrdersPage extends createPageType(Order) {}
+export class OrdersPage extends PageModel {
+  @Field(() => [Order])
+  items!: Order[]
+}
 
 @ObjectType()
 export class OrderDetailsItem extends OrderItem {
@@ -167,7 +170,10 @@ export class OrderDetails extends OmitType(Order, ['items'] as const) {
 }
 
 @ObjectType()
-export class OrderDetailsPage extends createPageType(OrderDetails) {}
+export class OrderDetailsPage extends PageModel {
+  @Field(() => [OrderDetails])
+  items!: OrderDetails[]
+}
 
 @ObjectType()
 export class OrderStatusAuthor extends PickType(User, [
