@@ -18,8 +18,6 @@ import {
   KEY_IN_USE_CODE,
   MIN_SESSION_LIFETIME_MS,
   MISSING_RESOURCE_CODE,
-  MISSING_SESSION_MESSAGE,
-  NO_SESSION_URL_MESSAGE,
   NOT_PAYABLE_MESSAGE,
   SESSION_LIFETIME_MS,
   STRIPE_PAYMENT_STATUS,
@@ -110,7 +108,9 @@ export class PaymentsService {
 
     if (!isMissing) throw error
 
-    this.logger.warn(MISSING_SESSION_MESSAGE, { orderId })
+    this.logger.warn('Stripe no longer knows the page of a payment', {
+      orderId,
+    })
   }
 
   private reserve(orderId: string): Promise<ReservedPayment> {
@@ -155,7 +155,7 @@ export class PaymentsService {
 
     const { url } = session
 
-    if (!url) throw new Error(NO_SESSION_URL_MESSAGE)
+    if (!url) throw new Error('Stripe gave a session without a page')
 
     const isSaved = await this.paymentsRepository.saveSession(id, {
       sessionId: session.id,

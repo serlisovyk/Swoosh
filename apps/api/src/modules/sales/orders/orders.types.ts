@@ -12,6 +12,11 @@ export type NewOrderItemRow = typeof orderItems.$inferInsert
 
 export type OrderLine = Omit<NewOrderItemRow, 'orderId'>
 
+export type OrderStatusChange = Pick<
+  NewOrderRow,
+  'status' | 'statusChangedAt' | 'statusChangedBy'
+>
+
 export interface OrderWithItems {
   order: OrderRow
   items: OrderItemRow[]
@@ -30,11 +35,6 @@ export interface OrderSums {
   discount: number
   total: number
 }
-
-export type OrderStatusChange = Pick<
-  NewOrderRow,
-  'status' | 'statusChangedAt' | 'statusChangedBy'
->
 
 export interface StatusGuard {
   sources: OrderStatus[]

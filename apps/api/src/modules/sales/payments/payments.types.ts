@@ -14,11 +14,6 @@ export type SavedSession = Pick<NewPaymentRow, 'sessionId' | 'url'>
 
 export type PaymentOutcome = Pick<NewPaymentRow, 'status' | 'paymentIntentId'>
 
-export interface ReservedPayment {
-  payment: PaymentRow
-  order: OrderRow
-}
-
 export type CheckoutSession = Pick<
   Stripe.Checkout.Session,
   | 'id'
@@ -31,3 +26,8 @@ export type CheckoutSession = Pick<
 >
 
 export type RefundAttempt = Pick<Stripe.Refund, 'amount' | 'status'>
+
+export interface ReservedPayment {
+  payment: PaymentRow
+  order: OrderRow
+}

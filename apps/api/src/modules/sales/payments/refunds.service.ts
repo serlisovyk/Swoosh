@@ -17,8 +17,6 @@ import { PaymentsRepository } from './payments.repository'
 import { RefundJobData } from './payments.input'
 import { isRefundable, toPromisedSum, toRefundStatus } from './payments.utils'
 import {
-  FAILED_REJECTED_REFUND_MESSAGE,
-  NOT_REFUNDABLE_MESSAGE,
   PAYMENT_SESSION_STATUS,
   REFUND_JOB,
   STRIPE_REFUND_STATUS,
@@ -60,7 +58,7 @@ export class RefundsService {
       )
 
       if (!payment || !isRefundable(order)) {
-        throw new ConflictException(NOT_REFUNDABLE_MESSAGE)
+        throw new ConflictException('The order has no payment to return')
       }
 
       await this.startRefund(order, authorId, transaction)
@@ -151,7 +149,10 @@ export class RefundsService {
     refunds: RefundAttempt[],
   ): void {
     if (refunds.some(({ status }) => status === STRIPE_REFUND_STATUS.FAILED)) {
-      this.logger.error(FAILED_REJECTED_REFUND_MESSAGE, { orderId })
+      this.logger.error(
+        'The return of rejected money failed: use the dashboard of Stripe',
+        { orderId },
+      )
     }
   }
 }

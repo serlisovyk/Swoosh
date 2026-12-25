@@ -7,10 +7,7 @@ import { PromoCodesRepository } from './promo-codes.repository'
 import type { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
 import type { AppliedPromoCode, PromoCode } from './promo-codes.models'
 import { toAppliedPromoCode } from './promo-codes.utils'
-import {
-  FIELDS_BY_CONSTRAINT,
-  PROMO_CODE_NOT_FOUND_MESSAGE,
-} from './promo-codes.constants'
+import { FIELDS_BY_CONSTRAINT } from './promo-codes.constants'
 
 @Injectable()
 export class PromoCodesService {
@@ -78,7 +75,7 @@ export class PromoCodesService {
       .update(id, input)
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
-    if (!promoCode) throw new NotFoundException(PROMO_CODE_NOT_FOUND_MESSAGE)
+    if (!promoCode) throw new NotFoundException('Promo code not found')
 
     return promoCode
   }

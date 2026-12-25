@@ -2,6 +2,16 @@ import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.enums'
 import { minutes } from '@/shared/utils'
 import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from './orders.enums'
 
+export const ORDER_NOT_FOUND_MESSAGE = 'Order not found'
+
+export const MIN_ONLINE_PAYMENT = 50
+
+export const FIRST_ORDER_NUMBER = 10_001
+
+export const ORDER_TOKEN_MAX_LENGTH = 64
+
+export const ORDER_NUMBER_SEARCH_PATTERN = /^\d{1,9}$/
+
 export const ORDER_STATUS_TRANSITIONS = {
   [ORDER_STATUS.PROCESSING]: [ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED],
   [ORDER_STATUS.COMPLETED]: [],
@@ -13,8 +23,6 @@ export const ORDER_STATUS_LABELS = {
   [ORDER_STATUS.COMPLETED]: 'completed',
   [ORDER_STATUS.CANCELLED]: 'canceled',
 }
-
-export const MIN_ONLINE_PAYMENT = 50
 
 export const PAYMENT_STATUSES_BARRING = {
   [ORDER_STATUS.PROCESSING]: [],
@@ -38,16 +46,6 @@ export const PAYMENT_LABELS = {
   [PAYMENT_METHOD.CASH]: 'Cash',
 }
 
-export const FIRST_ORDER_NUMBER = 10_001
-
 export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
 
 export const ORDER_BY_REQUEST_LIMIT = { limit: 30, ttl: minutes(1) }
-
-export const ORDER_TOKEN_MAX_LENGTH = 64
-
-export const ORDER_NUMBER_SEARCH_PATTERN = /^\d{1,9}$/
-
-export const ORDER_NOT_FOUND_MESSAGE = 'Order not found'
-
-export const ORDERED_SIZE_MISSING_MESSAGE = 'An ordered size is not locked'

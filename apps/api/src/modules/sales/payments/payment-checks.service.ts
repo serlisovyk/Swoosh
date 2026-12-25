@@ -11,8 +11,6 @@ import {
   CHECK_PAYMENTS_CRON,
   CHECK_PAYMENTS_JOB,
   PAYMENT_WAIT_MS,
-  UNCANCELLED_ORDER_MESSAGE,
-  UNCHECKED_PAYMENT_MESSAGE,
 } from './payments.constants'
 import { StripeService } from './stripe'
 
@@ -56,7 +54,7 @@ export class PaymentChecksService {
         .catch((error: unknown) => {
           const { orderId } = payment
 
-          this.logger.warn(UNCHECKED_PAYMENT_MESSAGE, { orderId }, error)
+          this.logger.warn('A payment was not checked', { orderId }, error)
         })
     }
   }
@@ -71,7 +69,11 @@ export class PaymentChecksService {
 
     for (const orderId of orderIds) {
       await this.cancelIfUnpaid(orderId).catch((error: unknown) => {
-        this.logger.error(UNCANCELLED_ORDER_MESSAGE, { orderId }, error)
+        this.logger.error(
+          'An unpaid order was not cancelled',
+          { orderId },
+          error,
+        )
       })
     }
   }

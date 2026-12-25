@@ -13,8 +13,6 @@ import { toPaymentIntentId } from './payments.utils'
 import {
   PAYMENT_CURRENCY,
   PAYMENT_SESSION_STATUS,
-  REJECTED_PAYMENT_MESSAGE,
-  UNKNOWN_SESSION_MESSAGE,
   STRIPE_EVENT,
   STRIPE_PAYMENT_STATUS,
 } from './payments.constants'
@@ -62,7 +60,7 @@ export class PaymentEventsService {
     const found = await this.paymentsRepository.findBySessionId(session.id)
 
     if (!found) {
-      this.logger.warn(UNKNOWN_SESSION_MESSAGE)
+      this.logger.warn('A payment came for an unknown session')
 
       return
     }
@@ -119,7 +117,9 @@ export class PaymentEventsService {
     )
 
     if (!isAwaited) {
-      this.logger.error(REJECTED_PAYMENT_MESSAGE, { orderId: order.id })
+      this.logger.error('A payment that the order does not take is returned', {
+        orderId: order.id,
+      })
 
       return this.refundsService.queue(payment.id, transaction)
     }

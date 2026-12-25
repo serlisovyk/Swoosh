@@ -25,7 +25,6 @@ import { toCartOwner, toFullPriceSum, toMaxQuantity } from './cart.utils'
 import {
   ABANDONED_CARTS_CRON,
   ABANDONED_CARTS_JOB,
-  CART_FULL_MESSAGE,
   CART_ITEM_NOT_FOUND_MESSAGE,
   CART_LIFETIME_SECONDS,
 } from './cart.constants'
@@ -69,7 +68,7 @@ export class CartService {
         const saved = items.find((item) => item.sizeId === sizeId)
         const isFull = !saved && items.length >= CART_ITEMS_MAX
 
-        if (isFull) throw new ConflictException(CART_FULL_MESSAGE)
+        if (isFull) throw new ConflictException('The cart is full')
 
         const total = (saved?.quantity ?? 0) + quantity
 

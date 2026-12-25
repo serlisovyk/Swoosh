@@ -15,10 +15,7 @@ import {
   type PaymentMethod,
   type PaymentStatus,
 } from './orders.enums'
-import {
-  MIN_ONLINE_PAYMENT,
-  ORDERED_SIZE_MISSING_MESSAGE,
-} from './orders.constants'
+import { MIN_ONLINE_PAYMENT } from './orders.constants'
 import type { NewOrderRow, OrderCharges, OrderLine } from './orders.types'
 
 export function checkOrderInput(
@@ -58,7 +55,7 @@ export function toOrderLines({
 
     const productId = productIdBySizeId.get(sizeId)
 
-    if (!productId) throw new Error(ORDERED_SIZE_MISSING_MESSAGE)
+    if (!productId) throw new Error('An ordered size is not locked')
 
     return {
       position,
