@@ -21,8 +21,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   an identifier, such as a key, a path or the name of a job, stay constants.
 - **No comments in code**: TypeScript, TSX, CSS, tests and configuration files. Names and small
   functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
-  record. The one exception is the version after a pinned action in a GitHub workflow, which update
-  tools read.
+  record. The exceptions are the version after a pinned action in a GitHub workflow, which update
+  tools read, and the date and reason of an entry of `audit.ignore`.
 - Blank lines separate the steps of a function: read, compute, write; in a test: arrange, act,
   expect. A value that is taken apart and a value computed from it are two steps:
 

@@ -13,6 +13,8 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
 | `.github/workflows/ci.yml` | `pnpm verify` and the database tests, on every push     |
+| `.../workflows/audit.yml`  | Vulnerable packages: every push and weekly              |
+| `.../workflows/codeql.yml` | CodeQL on `main`: every push there and weekly           |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/api/schema.graphql`  | The GraphQL schema, written by `pnpm schema:write`      |

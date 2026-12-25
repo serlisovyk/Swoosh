@@ -34,6 +34,7 @@ still planned.
 | Build             | SWC for the API and the shared code                  | in place |
 | Task runner       | Turborepo                                            | in place |
 | CI                | GitHub Actions                                       | in place |
+| Security checks   | `pnpm audit` and CodeQL, in GitHub Actions           | in place |
 | Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place |
 | Background jobs   | pg-boss on the same PostgreSQL                       | in place |
 | Emails            | Resend; templates with React Email                   | in place |
@@ -100,3 +101,17 @@ the only place that describes the tracker.
 Turborepo takes the result of an unchanged package from its cache. A task that adds a tool adds its
 command to `verify`; one that reads an environment variable at build time declares it in
 `turbo.json`.
+
+## Security checks
+
+They run on GitHub, on every push of a branch or weekly, and need the network, so they are not part
+of `pnpm verify`.
+
+- `.github/workflows/audit.yml` fails on a high or critical vulnerability in what goes to production
+  (`pnpm audit --prod --audit-level high`). The rest, development tools included, leaves the job
+  green: the list is in the log of its step.
+- `.github/workflows/codeql.yml` reads the TypeScript of `main`; alerts are on the Security tab.
+- A finding that can not be fixed yet is put off, the check stays on. A package: its id in
+  `audit.ignore` of `pnpm-workspace.yaml`, with the date and the reason in a comment above it. A
+  CodeQL alert: dismissed on the Security tab with a reason and a comment.
+- What was put off is looked at again when a milestone ends: an entry whose fix is out is removed.
