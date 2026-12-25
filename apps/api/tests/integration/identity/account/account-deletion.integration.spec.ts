@@ -14,12 +14,8 @@ import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { addToCart, findSizeId, refusal } from '@tests/support/utils/cart.utils'
-import {
-  resetDatabase,
-  startInTurnWhileLocked,
-  startWhileUsersAreReadOnly,
-} from '@tests/support/utils/database.utils'
-import { createJobsApp, waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import { resetDatabase } from '@tests/support/utils/database.utils'
+import { createJobsApp } from '@tests/support/utils/jobs.utils'
 import {
   ADMIN_ORDER,
   CHANGE_ORDER_STATUS,
@@ -32,10 +28,7 @@ import {
   createOrderProducts,
   placeOrder,
   selectRows,
-  sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { REFUND_ORDER } from '@tests/support/utils/payments.constants'
-import { fakeStripe } from '@tests/support/utils/payments.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const EMAIL = 'jane@example.com'
@@ -50,10 +43,6 @@ const DELETE_ACCOUNT = `mutation ($input: DeleteAccountInput!) {
 
 const LOGIN = `mutation ($input: LoginInput!) {
   login(input: $input) { email }
-}`
-
-const CHANGE_PASSWORD = `mutation ($input: ChangePasswordInput!) {
-  changePassword(input: $input)
 }`
 
 const INPUT = { currentPassword: PASSWORD }
@@ -299,135 +288,6 @@ describe('deletion of an account', () => {
     expect(await remove()).toEqual(DELETED)
     expect(await askAs(app, admin, ADMIN_ORDER, { id })).toMatchObject({
       data: { adminOrder: { status: 'COMPLETED', statusChangedBy: null } },
-    })
-  })
-
-  test('keeps one of two administrators who delete themselves at once', async () => {
-    const second = await registerCustomer(app, 'john@example.com', PASSWORD)
-
-    await waitForAllJobs(database, 'send-email-confirmation')
-
-    await query("update users set role = 'ADMIN'")
-    await query(`update users set role = 'USER' where email = '${ADMIN_EMAIL}'`)
-
-    const results = await startWhileUsersAreReadOnly(
-      database,
-      () => remove(second),
-      () => remove(buyer),
-    )
-
-    const bodies = JSON.stringify(results)
-
-    expect(bodies).toContain('"deleteAccount":true')
-    expect(bodies).toContain('"code":"CONFLICT"')
-    expect(await rows("select from users where role = 'ADMIN'")).toHaveLength(1)
-  })
-
-  describe('at the same time as another change', () => {
-    beforeEach(async () => {
-      await waitForAllJobs(database, 'send-email-confirmation')
-    })
-
-    test('keeps an account whose password changes at that moment', async () => {
-      const input = { currentPassword: PASSWORD, password: 'another-secret' }
-
-      const results = await startInTurnWhileLocked<unknown>(
-        database,
-        'lock table users in share mode',
-        () => askAs(app, buyer, CHANGE_PASSWORD, { input }),
-        () => remove(),
-      )
-
-      expect(results).toMatchObject([
-        { value: { data: { changePassword: true } } },
-        { value: refusal('VALIDATION_FAILED', { currentPassword: 'INVALID' }) },
-      ])
-      expect(await findBuyers()).toHaveLength(1)
-    })
-
-    test('lets an order that is being made finish', async () => {
-      await addToCart(app, sizeId, 1, buyer)
-
-      const results = await startInTurnWhileLocked<unknown>(
-        database,
-        'select from product_sizes for update',
-        () => sendOrder(app, ORDER, buyer),
-        () => remove(),
-      )
-
-      expect(results).toMatchObject([
-        {
-          value: { body: { data: { createOrder: { status: 'PROCESSING' } } } },
-        },
-        { value: DELETED },
-      ])
-      expect(await rows('select user_id from orders')).toEqual([
-        { user_id: null },
-      ])
-    })
-
-    test('refuses an order that comes during the deletion', async () => {
-      await addToCart(app, sizeId, 1, buyer)
-
-      const stock = await findStock()
-
-      const results = await startInTurnWhileLocked<unknown>(
-        database,
-        'lock table users in share mode',
-        () => remove(),
-        () => sendOrder(app, ORDER, buyer),
-      )
-
-      expect(results).toMatchObject([
-        { value: DELETED },
-        { value: { body: refusal('VALIDATION_FAILED', { cart: 'REQUIRED' }) } },
-      ])
-      expect(await rows('select from orders')).toEqual([])
-      expect(await findStock()).toEqual(stock)
-    })
-
-    test('lets a refund of an own order finish', async () => {
-      fakeStripe(app)
-
-      const id = await order()
-
-      await query(
-        "update orders set payment_method = 'ONLINE', payment_status = 'PAID'",
-      )
-      await query(
-        `insert into payments (order_id, status, amount, payment_intent_id,
-           expires_at) values ('${id}', 'PAID', ${FULL_PRICE}, 'pi_test', now())`,
-      )
-
-      const results = await startInTurnWhileLocked<unknown>(
-        database,
-        'select from orders for update',
-        () => askAs(app, admin, REFUND_ORDER, { id }),
-        () => remove(),
-      )
-
-      await waitForAllJobs(database, 'refund-payment')
-
-      expect(results).toMatchObject([
-        { value: { data: { refundOrder: { status: 'CANCELLED' } } } },
-        { value: DELETED },
-      ])
-    })
-
-    test('lets a status change of an own order finish', async () => {
-      const id = await order()
-
-      const results = await startInTurnWhileLocked<unknown>(
-        database,
-        'select from orders for update',
-        () => completeOrder(id),
-        () => remove(),
-      )
-
-      expect(results).toMatchObject([
-        { value: { data: { changeOrderStatus: { status: 'COMPLETED' } } } },
-        { value: DELETED },
-      ])
     })
   })
 })

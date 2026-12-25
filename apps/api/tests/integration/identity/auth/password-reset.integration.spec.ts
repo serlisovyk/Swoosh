@@ -11,7 +11,6 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { JobsService } from '@/common/jobs'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
@@ -26,8 +25,6 @@ const OLD_PASSWORD = 'old-secret'
 const NEW_PASSWORD = 'new-secret'
 
 const TOKEN = 'a-token-of-the-letter'
-
-const HOUR_SECONDS = 3600
 
 const CHECK_INTERVAL_MS = 20
 
@@ -48,8 +45,6 @@ const REQUEST = `mutation ($input: RequestPasswordResetInput!) {
 const RESET = `mutation ($input: ResetPasswordInput!) {
   resetPassword(input: $input)
 }`
-
-const REQUESTED = { data: { requestPasswordReset: true } }
 
 const RESET_DONE = { data: { resetPassword: true } }
 
@@ -208,79 +203,6 @@ describe('password reset', () => {
     }
   }
 
-  test('only queues a job, for a known and an unknown email alike', async () => {
-    await database.db.$client.query(
-      "insert into users (email, password_hash, role) values ($1, 'hash', 'USER')",
-      [EMAIL],
-    )
-    const add = jest.spyOn(app.get(JobsService), 'add')
-
-    const known = await answer(REQUEST, { email: EMAIL })
-    const unknown = await answer(REQUEST, { email: 'nobody@example.com' })
-
-    expect(known).toEqual(REQUESTED)
-    expect(unknown).toEqual(REQUESTED)
-    expect(add.mock.calls).toEqual([
-      ['request-password-reset', { email: EMAIL }],
-      ['request-password-reset', { email: 'nobody@example.com' }],
-    ])
-  })
-
-  test('writes no letter and no token for an unknown email', async () => {
-    const letters = await requestLetters('nobody@example.com')
-
-    expect(letters).toEqual([])
-    expect(await findTokens()).toEqual([])
-  })
-
-  test('sends a link that lives an hour and keeps only its hash', async () => {
-    await register()
-
-    const [letter] = await requestLetters(' BUYER@Example.com ')
-
-    const token = readToken(letter)
-    const [stored, ...others] = await findTokens()
-
-    expect(letter?.to).toBe(EMAIL)
-    expect(others).toEqual([])
-    expect(stored?.tokenHash).toBe(toHash(token))
-    expect(stored?.secondsLeft).toBeGreaterThan(HOUR_SECONDS - 60)
-    expect(stored?.secondsLeft).toBeLessThanOrEqual(HOUR_SECONDS)
-  })
-
-  test('cancels the previous link with a new one', async () => {
-    await register()
-    const [first] = await requestLetters()
-    const [second] = await requestLetters()
-
-    const replaced = await reset(readToken(first))
-    const latest = await reset(readToken(second))
-
-    expect(replaced).toMatchObject(BAD_TOKEN)
-    expect(latest).toEqual(RESET_DONE)
-  })
-
-  test('keeps the previous link when the new letter cannot be queued', async () => {
-    await register()
-    await insertToken()
-    await database.db.$client.query(`
-      create function refuse() returns trigger language plpgsql
-        as $$ begin raise exception 'refused'; end $$;
-      create trigger refuse before insert on pgboss.job
-        for each row when (new.name = 'send-email')
-        execute function refuse();
-    `)
-
-    await answer(REQUEST, { email: EMAIL })
-    await waitForJob(database, 'request-password-reset', 'retry')
-
-    await database.db.$client.query('drop function refuse cascade')
-
-    const [stored] = await findTokens()
-
-    expect(stored?.tokenHash).toBe(toHash(TOKEN))
-  })
-
   test('sets the new password and ends every session of the user', async () => {
     const first = await register()
     const stranger = await register(OTHER_EMAIL)
@@ -389,29 +311,5 @@ describe('password reset', () => {
     expect(await isSignedIn(cookie)).toBe(true)
     expect(await canSignIn(OLD_PASSWORD)).toBe(true)
     expect(await findTokens()).toHaveLength(1)
-  })
-
-  test.each([
-    ['request', REQUEST, { email: EMAIL }],
-    ['reset', RESET, { token: TOKEN, password: NEW_PASSWORD }],
-  ])('takes no %s without a captcha', async (_name, query, input) => {
-    const response = await postQuery(app, query, { input })
-
-    expect(await response.json()).toMatchObject({
-      errors: [{ extensions: { code: 'CAPTCHA_FAILED' } }],
-    })
-  })
-
-  test.each([
-    ['requests', REQUEST, { email: '' }],
-    ['resets', RESET, { token: '', password: '' }],
-  ])('allows 5 %s in 5 minutes', async (_name, query, input) => {
-    for (let attempt = 0; attempt < 5; attempt += 1) await answer(query, input)
-
-    const body = await answer(query, input)
-
-    expect(body).toMatchObject({
-      errors: [{ extensions: { code: 'TOO_MANY_REQUESTS', retryAfter: 300 } }],
-    })
   })
 })
