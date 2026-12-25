@@ -25,3 +25,5 @@ apps/web/src/shared/graphql/generated.ts
 .claude/worktrees/
 
 .superpowers/
+
+apps/api/.demo-photos/
