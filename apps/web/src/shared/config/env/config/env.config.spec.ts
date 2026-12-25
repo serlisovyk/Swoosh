@@ -1,0 +1,86 @@
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
+import { readPublicEnv, readServerEnv } from './env.config'
+
+function setEnv(values: Record<string, string>) {
+  jest.replaceProperty(process, 'env', {
+    ...process.env,
+    NEXT_PUBLIC_API_URL: 'http://localhost:4100',
+    API_URL: 'http://api:4100',
+    WEB_SERVER_SECRET: 'test-secret',
+    ...values,
+  })
+}
+
+afterEach(() => void jest.restoreAllMocks())
+
+describe('readPublicEnv', () => {
+  test('gives the origin of the address for the browser', () => {
+    setEnv({ NEXT_PUBLIC_API_URL: 'https://api.example.com/graphql/' })
+
+    const env = readPublicEnv()
+
+    expect(env).toEqual({ apiUrl: 'https://api.example.com' })
+  })
+
+  test('works in a browser without URL.parse', () => {
+    jest.spyOn(URL, 'parse').mockImplementation(() => {
+      throw new TypeError('URL.parse is not a function')
+    })
+    setEnv({})
+
+    const env = readPublicEnv()
+
+    expect(env).toEqual({ apiUrl: 'http://localhost:4100' })
+  })
+
+  test('names the variable that is missing', () => {
+    setEnv({ NEXT_PUBLIC_API_URL: '' })
+
+    expect(() => readPublicEnv()).toThrow(
+      'Environment variable NEXT_PUBLIC_API_URL is not set',
+    )
+  })
+
+  test.each(['localhost:4100', 'ftp://example.com', 'not an address'])(
+    'refuses %s without printing it',
+    (value) => {
+      setEnv({ NEXT_PUBLIC_API_URL: value })
+
+      expect(() => readPublicEnv()).toThrow(
+        /^Environment variable NEXT_PUBLIC_API_URL is not an http or https address$/,
+      )
+    },
+  )
+})
+
+describe('readServerEnv', () => {
+  test('gives the address for the server and the secret', () => {
+    setEnv({})
+
+    const env = readServerEnv()
+
+    expect(env).toEqual({
+      apiUrl: 'http://api:4100',
+      webServerSecret: 'test-secret',
+    })
+  })
+
+  test.each(['API_URL', 'WEB_SERVER_SECRET'])(
+    'names %s when it is missing',
+    (name) => {
+      setEnv({ [name]: '' })
+
+      expect(() => readServerEnv()).toThrow(
+        `Environment variable ${name} is not set`,
+      )
+    },
+  )
+
+  test('refuses a secret that no header can carry, without printing it', () => {
+    setEnv({ WEB_SERVER_SECRET: 'first\nsecond' })
+
+    expect(() => readServerEnv()).toThrow(
+      /^Environment variable WEB_SERVER_SECRET has a character that a header cannot carry$/,
+    )
+  })
+})

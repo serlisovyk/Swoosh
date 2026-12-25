@@ -18,6 +18,7 @@
     "build": {
       "dependsOn": ["^build", "codegen"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["API_URL", "NEXT_PUBLIC_API_URL", "WEB_SERVER_SECRET"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "build-storybook": {
@@ -27,7 +28,8 @@
       "dependsOn": ["^typecheck"]
     },
     "@swoosh/web#typecheck": {
-      "dependsOn": ["^typecheck", "build"]
+      "dependsOn": ["^typecheck", "build"],
+      "passThroughEnv": ["API_URL", "NEXT_PUBLIC_API_URL", "WEB_SERVER_SECRET"]
     },
     "test": {
       "dependsOn": ["^build", "codegen"]
