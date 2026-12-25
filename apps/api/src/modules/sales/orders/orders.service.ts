@@ -14,6 +14,7 @@ import {
 import { toDeliveryPrice, type PickupShop } from '@/modules/sales/delivery'
 import { OrdersRepository } from './orders.repository'
 import type { OrderInput } from './orders.input'
+import type { Order } from './orders.models'
 import {
   checkOrderInput,
   toNewAccount,
@@ -24,7 +25,6 @@ import {
   toOrderRow,
   toOrderSums,
 } from './orders.utils'
-import type { Order } from './orders.types'
 
 @Injectable()
 export class OrdersService {

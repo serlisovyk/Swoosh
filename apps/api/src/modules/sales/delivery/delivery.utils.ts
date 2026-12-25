@@ -1,10 +1,10 @@
+import type { PickupShop } from './delivery.models'
+import { DELIVERY_METHOD, type DeliveryMethod } from './delivery.enums'
 import {
   COURIER_PRICE,
-  DELIVERY_METHOD,
   FREE_COURIER_FROM,
   PICKUP_SHOPS,
 } from './delivery.constants'
-import type { DeliveryMethod, PickupShop } from './delivery.types'
 
 export function toDeliveryPrice(
   method: DeliveryMethod,

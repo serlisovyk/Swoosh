@@ -19,6 +19,7 @@ import {
 import { createToken, hashToken, seconds } from '@/shared/utils'
 import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
+import type { Cart } from './cart.models'
 import {
   joinItems,
   toCart,
@@ -34,13 +35,7 @@ import {
   CART_ITEM_NOT_FOUND_MESSAGE,
   CART_LIFETIME_SECONDS,
 } from './cart.constants'
-import type {
-  Cart,
-  CartAnswer,
-  OpenedCart,
-  TakenCart,
-  Visitor,
-} from './cart.types'
+import type { CartAnswer, OpenedCart, TakenCart, Visitor } from './cart.types'
 
 @Injectable()
 export class CartService {

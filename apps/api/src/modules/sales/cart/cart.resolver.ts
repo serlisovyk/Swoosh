@@ -9,8 +9,9 @@ import { ApplyPromoCodeInput } from '@/modules/sales/promo-codes'
 import type { GraphqlContext } from '@/shared/types'
 import { CartService } from './cart.service'
 import { CartItemInput, CartItemQuantityInput } from './cart.input'
+import { Cart } from './cart.models'
 import { toVisitor, writeCartCookie } from './cart.utils'
-import { Cart, type CartAnswer, type Visitor } from './cart.types'
+import type { CartAnswer, Visitor } from './cart.types'
 
 @Resolver()
 export class CartResolver {

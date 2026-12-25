@@ -23,10 +23,11 @@ import type { User } from '@/modules/identity/users'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
 import {
-  ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS,
   PAYMENT_STATUS,
-} from './orders.constants'
+  type PaymentStatus,
+} from './orders.enums'
+import { ORDER_NUMBER_SEARCH_PATTERN } from './orders.constants'
 import type {
   NewOrderRow,
   OrderFilter,
@@ -35,7 +36,6 @@ import type {
   OrderRow,
   OrderStatusChange,
   OrderWithItems,
-  PaymentStatus,
   StatusGuard,
 } from './orders.types'
 

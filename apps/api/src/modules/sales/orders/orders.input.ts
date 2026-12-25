@@ -34,10 +34,11 @@ import { DELIVERY_METHOD, type DeliveryMethod } from '@/modules/sales/delivery'
 import { trimText } from '@/shared/utils'
 import {
   ORDER_STATUS,
-  ORDER_TOKEN_MAX_LENGTH,
   PAYMENT_METHOD,
-} from './orders.constants'
-import type { OrderStatus, PaymentMethod } from './orders.types'
+  type OrderStatus,
+  type PaymentMethod,
+} from './orders.enums'
+import { ORDER_TOKEN_MAX_LENGTH } from './orders.constants'
 
 @InputType()
 export class OrderAddressInput {

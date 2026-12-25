@@ -15,14 +15,10 @@ import {
   productSizes,
 } from '@/modules/catalog/products/products.tables'
 import { users } from '@/modules/identity/users/users.tables'
-import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.constants'
+import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.enums'
 import { promoCodes } from '@/modules/sales/promo-codes/promo-codes.tables'
-import {
-  FIRST_ORDER_NUMBER,
-  ORDER_STATUS,
-  PAYMENT_METHOD,
-  PAYMENT_STATUS,
-} from './orders.constants'
+import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from './orders.enums'
+import { FIRST_ORDER_NUMBER } from './orders.constants'
 
 export const orderStatus = pgEnum('order_status', ORDER_STATUS)
 

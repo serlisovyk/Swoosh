@@ -1,11 +1,6 @@
-import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.constants'
+import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.enums'
 import { minutes } from '@/shared/utils'
-
-export const ORDER_STATUS = {
-  PROCESSING: 'PROCESSING',
-  COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED',
-} as const
+import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from './orders.enums'
 
 export const ORDER_STATUS_TRANSITIONS = {
   [ORDER_STATUS.PROCESSING]: [ORDER_STATUS.COMPLETED, ORDER_STATUS.CANCELLED],
@@ -18,20 +13,6 @@ export const ORDER_STATUS_LABELS = {
   [ORDER_STATUS.COMPLETED]: 'completed',
   [ORDER_STATUS.CANCELLED]: 'canceled',
 }
-
-export const PAYMENT_METHOD = {
-  ONLINE: 'ONLINE',
-  CARD_ON_RECEIPT: 'CARD_ON_RECEIPT',
-  CASH: 'CASH',
-} as const
-
-export const PAYMENT_STATUS = {
-  UNPAID: 'UNPAID',
-  PAID: 'PAID',
-  REFUNDING: 'REFUNDING',
-  REFUNDED: 'REFUNDED',
-  REFUND_FAILED: 'REFUND_FAILED',
-} as const
 
 export const MIN_ONLINE_PAYMENT = 50
 

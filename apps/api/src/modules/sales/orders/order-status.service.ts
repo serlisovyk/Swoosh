@@ -8,13 +8,12 @@ import { PromoCodesService } from '@/modules/sales/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
 import { toStatusGuard } from './orders.utils'
+import { ORDER_STATUS, PAYMENT_STATUS, type OrderStatus } from './orders.enums'
 import {
   ORDER_NOT_FOUND_MESSAGE,
-  ORDER_STATUS,
   ORDER_STATUS_LABELS,
-  PAYMENT_STATUS,
 } from './orders.constants'
-import type { OrderRow, OrderStatus } from './orders.types'
+import type { OrderRow } from './orders.types'
 
 @Injectable()
 export class OrderStatusService {

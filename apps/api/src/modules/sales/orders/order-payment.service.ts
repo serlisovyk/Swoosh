@@ -9,8 +9,9 @@ import type { User } from '@/modules/identity/users'
 import { OrderStatusService } from './order-status.service'
 import { OrdersRepository } from './orders.repository'
 import { toOrderSums } from './orders.utils'
-import { ORDER_NOT_FOUND_MESSAGE, PAYMENT_STATUS } from './orders.constants'
-import type { OrderProof, OrderRow, PaymentStatus } from './orders.types'
+import { PAYMENT_STATUS, type PaymentStatus } from './orders.enums'
+import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
+import type { OrderProof, OrderRow } from './orders.types'
 
 @Injectable()
 export class OrderPaymentService {

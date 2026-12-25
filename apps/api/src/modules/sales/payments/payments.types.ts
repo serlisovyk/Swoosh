@@ -1,4 +1,3 @@
-import { Field, ObjectType } from '@nestjs/graphql'
 import type Stripe from 'stripe'
 import type { OrderRow } from '@/modules/sales/orders'
 import type { payments } from './payments.tables'
@@ -44,9 +43,3 @@ export type CheckoutSession = Pick<
 >
 
 export type RefundAttempt = Pick<Stripe.Refund, 'amount' | 'status'>
-
-@ObjectType()
-export class PaymentLink {
-  @Field()
-  url!: string
-}

@@ -7,6 +7,7 @@ import { OrderPaymentService } from '@/modules/sales/orders'
 import { PaymentEventsService } from './payment-events.service'
 import { PaymentsRepository } from './payments.repository'
 import type { PayOrderInput } from './payments.input'
+import type { PaymentLink } from './payments.models'
 import {
   checkOrderProof,
   isOverdue,
@@ -24,7 +25,7 @@ import {
   STRIPE_PAYMENT_STATUS,
   STRIPE_SESSION_STATUS,
 } from './payments.constants'
-import type { PaymentLink, PaymentRow, ReservedPayment } from './payments.types'
+import type { PaymentRow, ReservedPayment } from './payments.types'
 import { StripeService, StripeRequestError } from './stripe'
 
 @Injectable()

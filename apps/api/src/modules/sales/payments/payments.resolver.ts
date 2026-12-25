@@ -7,8 +7,8 @@ import { AdminOrder, OrderHistoryService } from '@/modules/sales/orders'
 import { PaymentsService } from './payments.service'
 import { RefundsService } from './refunds.service'
 import { PayOrderInput } from './payments.input'
+import { PaymentLink } from './payments.models'
 import { PAY_ORDER_LIMIT } from './payments.constants'
-import { PaymentLink } from './payments.types'
 
 @Resolver()
 export class PaymentsResolver {

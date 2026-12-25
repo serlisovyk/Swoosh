@@ -5,19 +5,10 @@ import type { SizeWithProduct } from '@/modules/catalog/products'
 import type { AppliedPromoCode } from '@/modules/sales/promo-codes'
 import { hashToken, readCookie, writeCookie } from '@/shared/utils'
 import { carts } from './cart.tables'
-import {
-  CART_COOKIE_NAME,
-  CART_ITEM_STATE,
-  CART_LIFETIME_SECONDS,
-} from './cart.constants'
-import type {
-  Cart,
-  CartItem,
-  CartItemRow,
-  CartItemState,
-  CartOwner,
-  Visitor,
-} from './cart.types'
+import type { Cart, CartItem } from './cart.models'
+import { CART_ITEM_STATE, type CartItemState } from './cart.enums'
+import { CART_COOKIE_NAME, CART_LIFETIME_SECONDS } from './cart.constants'
+import type { CartItemRow, CartOwner, Visitor } from './cart.types'
 
 export function toVisitor(
   userId: string | undefined,

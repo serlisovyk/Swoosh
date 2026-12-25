@@ -14,30 +14,31 @@ import {
 } from '@/modules/sales/delivery'
 import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
+import type { Order, OrderDetails } from './orders.models'
+import {
+  ORDER_STATUS,
+  PAYMENT_METHOD,
+  PAYMENT_STATUS,
+  type OrderStatus,
+  type PaymentMethod,
+  type PaymentStatus,
+} from './orders.enums'
 import {
   DELIVERY_LABELS,
   MIN_ONLINE_PAYMENT,
-  ORDER_STATUS,
   ORDER_STATUS_TRANSITIONS,
   ORDERED_SIZE_MISSING_MESSAGE,
   PAYMENT_LABELS,
-  PAYMENT_METHOD,
-  PAYMENT_STATUS,
   PAYMENT_STATUSES_BARRING,
 } from './orders.constants'
 import type {
   NewOrderRow,
-  Order,
   OrderCharges,
-  OrderDetails,
   OrderItemRow,
   OrderLine,
   OrderRow,
-  OrderStatus,
   OrderSums,
   OrderWithItems,
-  PaymentMethod,
-  PaymentStatus,
   StatusGuard,
 } from './orders.types'
 

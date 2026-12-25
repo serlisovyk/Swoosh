@@ -5,12 +5,12 @@ import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { PromoCodesRepository } from './promo-codes.repository'
 import type { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
+import type { AppliedPromoCode, PromoCode } from './promo-codes.models'
 import { toAppliedPromoCode } from './promo-codes.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   PROMO_CODE_NOT_FOUND_MESSAGE,
 } from './promo-codes.constants'
-import type { AppliedPromoCode, PromoCode } from './promo-codes.types'
 
 @Injectable()
 export class PromoCodesService {

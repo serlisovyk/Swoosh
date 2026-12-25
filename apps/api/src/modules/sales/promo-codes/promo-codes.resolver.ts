@@ -4,7 +4,7 @@ import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { PromoCodesService } from './promo-codes.service'
 import { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
-import { PromoCode, PromoCodesPage } from './promo-codes.types'
+import { PromoCode, PromoCodesPage } from './promo-codes.models'
 
 @Resolver()
 export class PromoCodesResolver {

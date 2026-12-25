@@ -20,16 +20,16 @@ import {
   OrderTokenInput,
 } from './orders.input'
 import {
-  ORDER_BY_REQUEST_LIMIT,
-  ORDER_BY_TOKEN_LIMIT,
-} from './orders.constants'
-import {
   AdminOrder,
   Order,
   OrderDetails,
   OrderDetailsPage,
   OrdersPage,
-} from './orders.types'
+} from './orders.models'
+import {
+  ORDER_BY_REQUEST_LIMIT,
+  ORDER_BY_TOKEN_LIMIT,
+} from './orders.constants'
 
 @Resolver()
 export class OrdersResolver {

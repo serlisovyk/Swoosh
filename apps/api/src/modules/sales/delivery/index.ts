@@ -1,5 +1,4 @@
 export { DeliveryModule } from './delivery.module'
 export { findPickupShop, toDeliveryPrice } from './delivery.utils'
-export { DELIVERY_METHOD } from './delivery.constants'
-export { PickupShop } from './delivery.types'
-export type { DeliveryMethod } from './delivery.types'
+export { DELIVERY_METHOD, type DeliveryMethod } from './delivery.enums'
+export { PickupShop } from './delivery.models'

@@ -1,9 +1,6 @@
-import { PROMO_CODE_PROBLEM } from './promo-codes.constants'
-import type {
-  AppliedPromoCode,
-  PromoCodeProblem,
-  PromoCodeRow,
-} from './promo-codes.types'
+import type { AppliedPromoCode } from './promo-codes.models'
+import { PROMO_CODE_PROBLEM, type PromoCodeProblem } from './promo-codes.enums'
+import type { PromoCodeRow } from './promo-codes.types'
 
 export function normalizePromoCode(value: unknown): unknown {
   if (typeof value !== 'string') return value

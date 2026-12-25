@@ -9,16 +9,15 @@ import type {
   OrderRequestInput,
   OrderTokenInput,
 } from './orders.input'
-import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
-import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
 import type {
   AdminOrder,
   Order,
   OrderDetails,
-  OrderRow,
   OrderStatusAuthor,
-  OrderWithItems,
-} from './orders.types'
+} from './orders.models'
+import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
+import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
+import type { OrderRow, OrderWithItems } from './orders.types'
 
 @Injectable()
 export class OrderHistoryService {
