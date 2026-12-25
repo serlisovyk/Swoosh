@@ -15,11 +15,7 @@ import type { JobDefinition } from '@/common/jobs/jobs.types'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 20000
-
 const JOB_DURATION_MS = 500
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 class Letter {
   @IsString()

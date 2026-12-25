@@ -16,10 +16,6 @@ import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createJobsApp } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 30000
-
-jest.setTimeout(JOB_TIMEOUT_MS)
-
 const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
 
 const CREATE = `mutation ($input: IndividualOrderInput!) {

@@ -32,10 +32,6 @@ import { putFile } from '@tests/support/utils/storage.utils'
 
 const JOB = 'sync-test-photo-sizes'
 
-const JOB_TIMEOUT_MS = 30_000
-
-jest.setTimeout(JOB_TIMEOUT_MS)
-
 describe('private photos', () => {
   const photos = new Map<string, StoredPhoto>()
   const madeSizes = new Map<string, StoredPhotoSize[]>()

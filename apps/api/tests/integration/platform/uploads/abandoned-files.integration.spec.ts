@@ -22,16 +22,12 @@ import { waitForJob } from '@tests/support/utils/jobs.utils'
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
 
-const JOB_TIMEOUT_MS = 20000
-
 const JOB = 'remove-abandoned-files'
 
 interface StoredFile {
   id: string
   key: string
 }
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('abandoned files', () => {
   let app: INestApplication

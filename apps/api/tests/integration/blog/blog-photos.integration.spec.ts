@@ -24,8 +24,6 @@ import {
 } from '@tests/support/utils/photos.utils'
 import { registerAdmin } from '@tests/support/utils/products.utils'
 
-const JOB_TIMEOUT_MS = 30_000
-
 const JOB = 'sync-article-photo-sizes'
 
 const PHOTO = 'fileId alt state sizes { url width height }'
@@ -90,8 +88,6 @@ function toCoverInput(fileId: string, alt = 'A shoe'): object {
 function refusal(extensions: object): object {
   return { data: null, errors: [{ extensions }] }
 }
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('photos of articles', () => {
   let app: INestApplication

@@ -42,8 +42,6 @@ import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const JOB = 'sync-review-photo-sizes'
 
-const JOB_TIMEOUT_MS = 30_000
-
 const BUYER = 'buyer@example.com'
 
 const SIZES = 'sizes { url width height }'
@@ -102,8 +100,6 @@ async function findStatuses(urls: string[]): Promise<number[]> {
 
   return answers.map(({ status }) => status)
 }
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('photos in the lists of reviews', () => {
   let app: INestApplication

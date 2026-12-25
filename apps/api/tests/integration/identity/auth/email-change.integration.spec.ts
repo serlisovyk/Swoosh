@@ -32,10 +32,6 @@ import {
 } from '@tests/support/utils/orders.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const JOB_TIMEOUT_MS = 30000
-
-jest.setTimeout(JOB_TIMEOUT_MS)
-
 const EMAIL = 'buyer@example.com'
 
 const NEW_EMAIL = 'jane@example.com'

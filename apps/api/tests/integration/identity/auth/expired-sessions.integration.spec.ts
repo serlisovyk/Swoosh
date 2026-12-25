@@ -1,22 +1,11 @@
 import type { INestApplication } from '@nestjs/common'
-import {
-  afterAll,
-  beforeAll,
-  describe,
-  expect,
-  jest,
-  test,
-} from '@jest/globals'
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 20000
-
 const JOB = 'remove-expired-sessions'
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('expired sessions', () => {
   let app: INestApplication

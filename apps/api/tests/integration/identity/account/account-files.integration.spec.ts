@@ -48,8 +48,6 @@ import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const JOB = 'sync-review-photo-sizes'
 
-const JOB_TIMEOUT_MS = 30_000
-
 const BUYER = 'buyer@example.com'
 
 const OTHER = 'other@example.com'
@@ -71,8 +69,6 @@ interface CreateUploadAnswer {
 function isCreateUploadAnswer(value: unknown): value is CreateUploadAnswer {
   return typeof value === 'object' && value !== null && 'data' in value
 }
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('files of a deleted account', () => {
   let app: INestApplication

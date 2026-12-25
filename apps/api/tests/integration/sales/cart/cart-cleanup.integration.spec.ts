@@ -1,23 +1,12 @@
 import type { INestApplication } from '@nestjs/common'
-import {
-  afterAll,
-  beforeAll,
-  describe,
-  expect,
-  jest,
-  test,
-} from '@jest/globals'
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { waitForJob } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 20000
-
 const JOB = 'remove-abandoned-carts'
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('abandoned carts', () => {
   let app: INestApplication

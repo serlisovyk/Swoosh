@@ -14,10 +14,6 @@ import { JobsService } from '@/common/jobs'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { waitForJob } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 20000
-
-jest.setTimeout(JOB_TIMEOUT_MS)
-
 const RECIPIENT = {
   to: 'jane@example.com',
   name: 'Jane',

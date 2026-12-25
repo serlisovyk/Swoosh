@@ -17,10 +17,6 @@ import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
 
-const JOB_TIMEOUT_MS = 30000
-
-jest.setTimeout(JOB_TIMEOUT_MS)
-
 const EMAIL = 'buyer@example.com'
 
 const OTHER_EMAIL = 'other@example.com'

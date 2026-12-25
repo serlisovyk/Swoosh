@@ -30,8 +30,6 @@ import {
 } from '@tests/support/utils/products.utils'
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 
-const JOB_TIMEOUT_MS = 30_000
-
 const JOB = 'sync-photo-sizes'
 
 const PHOTOS = 'photos { fileId alt state sizes { url width height } }'
@@ -64,8 +62,6 @@ function isProductAnswer(value: unknown): value is ProductAnswer {
 function refusal(extensions: object): object {
   return { data: null, errors: [{ extensions }] }
 }
-
-jest.setTimeout(JOB_TIMEOUT_MS)
 
 describe('photos of products', () => {
   let app: INestApplication
