@@ -9,7 +9,7 @@ import styles from './checkbox.module.css'
 export function Checkbox({
   label,
   error,
-  size = CONTROL_SIZE.medium,
+  size = CONTROL_SIZE.MEDIUM,
   className,
   ...inputProps
 }: CheckboxProps) {

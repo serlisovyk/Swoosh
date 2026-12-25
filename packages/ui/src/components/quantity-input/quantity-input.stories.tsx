@@ -12,7 +12,7 @@ const meta = preview.meta({
 export const Medium = meta.story({ args: { defaultValue: 2 } })
 
 export const Small = meta.story({
-  args: { defaultValue: 2, size: CONTROL_SIZE.small },
+  args: { defaultValue: 2, size: CONTROL_SIZE.SMALL },
 })
 
 export const AtMaximum = meta.story({ args: { defaultValue: 5, max: 5 } })

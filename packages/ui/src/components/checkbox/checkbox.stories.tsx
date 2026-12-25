@@ -20,13 +20,13 @@ export const Empty = meta.story()
 export const Checked = meta.story({ args: { defaultChecked: true } })
 
 export const Consent = meta.story({
-  args: { label: consent, size: CONTROL_SIZE.small, required: true },
+  args: { label: consent, size: CONTROL_SIZE.SMALL, required: true },
 })
 
 export const Wrong = meta.story({
   args: {
     label: consent,
-    size: CONTROL_SIZE.small,
+    size: CONTROL_SIZE.SMALL,
     required: true,
     error: 'You have to accept the privacy policy',
   },

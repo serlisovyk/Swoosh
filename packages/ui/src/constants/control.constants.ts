@@ -1,1 +1,1 @@
-export const CONTROL_SIZE = { medium: 'medium', small: 'small' } as const
+export const CONTROL_SIZE = { MEDIUM: 'medium', SMALL: 'small' } as const

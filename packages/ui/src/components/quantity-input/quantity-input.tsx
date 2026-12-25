@@ -16,7 +16,7 @@ export function QuantityInput({
   defaultValue,
   min = 1,
   max,
-  size = CONTROL_SIZE.medium,
+  size = CONTROL_SIZE.MEDIUM,
   error,
   disabled = false,
   className,
