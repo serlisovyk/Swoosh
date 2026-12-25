@@ -14,4 +14,5 @@ export {
   Skeleton,
   Spinner,
   Textarea,
+  Checkbox,
 } from './components'

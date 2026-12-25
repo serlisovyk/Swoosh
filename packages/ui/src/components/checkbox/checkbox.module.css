@@ -1,0 +1,75 @@
+.checkbox {
+  --checkbox-size: 22px;
+  --checkbox-gap: 10px;
+  --checkbox-error-gap: 5px;
+  --checkbox-medium-text-size: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--checkbox-error-gap);
+  min-width: 0;
+  font-family: var(--font-family);
+
+  &:has(input:disabled) {
+    --checkbox-opacity: var(--opacity-disabled);
+    --checkbox-cursor: not-allowed;
+  }
+}
+
+.medium {
+  --checkbox-text-size: var(--checkbox-medium-text-size);
+  --checkbox-line-height: var(--line-height-medium);
+}
+
+.small {
+  --checkbox-text-size: var(--font-size-small);
+  --checkbox-line-height: var(--line-height-small);
+}
+
+.row {
+  display: flex;
+  gap: var(--checkbox-gap);
+  align-items: center;
+}
+
+.box {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  border: var(--border-width) solid var(--color-silver);
+  background: var(--color-white) center no-repeat;
+  opacity: var(--checkbox-opacity, 1);
+  cursor: var(--checkbox-cursor, pointer);
+
+  &:checked {
+    border-color: var(--color-dark-black);
+    background-color: var(--color-dark-black);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='10' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M2 5l3 3 6-6'/%3E%3C/svg%3E");
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-red);
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+  }
+}
+
+.label {
+  min-width: 0;
+  font-size: var(--checkbox-text-size);
+  line-height: var(--checkbox-line-height);
+  color: var(--color-dark-grey);
+  overflow-wrap: anywhere;
+  opacity: var(--checkbox-opacity, 1);
+  cursor: var(--checkbox-cursor, pointer);
+
+  & a {
+    color: inherit;
+  }
+}
