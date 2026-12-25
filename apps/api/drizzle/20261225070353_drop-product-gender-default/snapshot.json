@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c031ac2f-8cd3-4296-9cc3-ce2e0e062d85",
+  "prevIds": [
+    "b1896e31-1ca2-4147-b438-414627c4d5f5"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "gender"
+      ],
+      "writes": [
+        "s|colprop|public.products.gender.default"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.gender",
+        "n|enum|public.product_gender"
+      ],
+      "sqlHash": "34944c16c28e0e07"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"products\",\"gender\"]",
+      "set": {
+        "default": null
+      }
+    }
+  ]
+}

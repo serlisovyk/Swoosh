@@ -41,6 +41,7 @@ export class CatalogProduct extends PickType(Product, [
   'slug',
   'price',
   'oldPrice',
+  'gender',
   'isHit',
   'isNew',
   'category',

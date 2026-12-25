@@ -1,0 +1,123 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b1896e31-1ca2-4147-b438-414627c4d5f5",
+  "prevIds": [
+    "d8133171-7b07-45df-a4b3-87965e20e3cb",
+    "dfeb9fbe-29af-4113-969d-cd79479fdb23"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "product_gender"
+      ],
+      "writes": [
+        "s|enum|public.product_gender",
+        "n|enum|public.product_gender",
+        "e|enum|public.product_gender",
+        "n|type|public.product_gender"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "gender"
+      ],
+      "writes": [
+        "s|col|public.products.gender",
+        "n|col|public.products.gender",
+        "e|col|public.products.gender"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|enum|public.product_gender"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "products",
+        "products_gender_index"
+      ],
+      "writes": [
+        "s|idx|public.products_gender_index",
+        "n|idx|public.products_gender_index",
+        "e|idx|public.products_gender_index",
+        "n|rel|public.products_gender_index"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.gender"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "product_gender",
+        "values": [
+          "MEN",
+          "WOMEN",
+          "KIDS",
+          "UNISEX"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "products",
+        "name": "gender",
+        "type": "product_gender",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'UNISEX'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "products",
+        "name": "products_gender_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "gender",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

@@ -211,6 +211,7 @@ type CatalogProduct {
   category: Category!
   colors: [CatalogColor!]!
   discountPercent: Int!
+  gender: ProductGender!
   id: ID!
   isHit: Boolean!
   isInStock: Boolean!
@@ -653,6 +654,7 @@ type Product {
   colors: [ProductColor!]!
   description: String!
   discountPercent: Int!
+  gender: ProductGender!
   id: ID!
   isHit: Boolean!
   isNew: Boolean!
@@ -682,10 +684,18 @@ type ProductFilters {
   sizes: [Float!]!
 }
 
+enum ProductGender {
+  KIDS
+  MEN
+  UNISEX
+  WOMEN
+}
+
 input ProductInput {
   categoryId: ID!
   colors: [ColorInput!]!
   description: String!
+  gender: ProductGender!
   isHit: Boolean!
   isNew: Boolean!
   material: String
@@ -946,6 +956,7 @@ input UpdateProductInput {
   categoryId: ID
   colors: [ColorInput!]
   description: String
+  gender: ProductGender
   isHit: Boolean
   isNew: Boolean
   isWithdrawn: Boolean

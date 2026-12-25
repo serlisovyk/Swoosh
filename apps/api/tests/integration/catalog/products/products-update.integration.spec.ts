@@ -115,6 +115,12 @@ describe('change of a product', () => {
     expect(await findSizes()).toEqual(sizes)
   })
 
+  test('changes the gender', async () => {
+    const body = await update({ gender: 'WOMEN' })
+
+    expect(body).toHaveProperty('data.updateProduct.gender', 'WOMEN')
+  })
+
   test('changes nothing for an empty input', async () => {
     expect(await update({})).toHaveProperty(
       'data.updateProduct.name',
@@ -154,6 +160,7 @@ describe('change of a product', () => {
 
   test.each([
     ['name', 'REQUIRED'],
+    ['gender', 'REQUIRED'],
     ['price', 'INVALID'],
     ['categoryId', 'INVALID'],
     ['isHit', 'INVALID'],

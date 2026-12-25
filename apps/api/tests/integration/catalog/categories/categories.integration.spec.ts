@@ -296,8 +296,8 @@ describe('categories', () => {
 
     await database.db.$client.query(
       `insert into products
-         (name, slug, description, price, category_id, is_hit, is_new, is_withdrawn)
-       values ('Air Max', 'air-max', 'Shoes', 100, $1, false, false, $2)`,
+         (name, slug, description, price, gender, category_id, is_hit, is_new, is_withdrawn)
+       values ('Air Max', 'air-max', 'Shoes', 100, 'MEN', $1, false, false, $2)`,
       [id, isWithdrawn],
     )
 

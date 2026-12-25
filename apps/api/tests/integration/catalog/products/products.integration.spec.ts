@@ -103,6 +103,37 @@ describe('products', () => {
     expect(await create()).toEqual({ data: { createProduct: SAVED_AIR_MAX } })
   })
 
+  test.each(['WOMEN', 'KIDS', 'UNISEX'])(
+    'takes the gender %s',
+    async (gender) => {
+      expect(await create({ gender })).toHaveProperty(
+        'data.createProduct.gender',
+        gender,
+      )
+    },
+  )
+
+  test.each([
+    ['no gender', undefined],
+    ['an unknown gender', 'BOYS'],
+  ])('refuses a product with %s', async (_, gender) => {
+    expect(await create({ gender })).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+    })
+    expect(await countProducts()).toBe(0)
+  })
+
+  test('the database refuses a product without a gender', async () => {
+    await expect(
+      database.db.$client.query(
+        `insert into products
+           (name, slug, description, price, category_id, is_hit, is_new)
+         values ('Air Max', 'air-max', 'Shoes', 100, $1, false, false)`,
+        [categoryId],
+      ),
+    ).rejects.toMatchObject({ column: 'gender' })
+  })
+
   test('takes a product without an old price and a material', async () => {
     const body = await create({ oldPrice: undefined, material: undefined })
 

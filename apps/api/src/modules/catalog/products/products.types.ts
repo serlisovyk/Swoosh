@@ -1,4 +1,11 @@
-import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql'
+import {
+  Field,
+  Float,
+  ID,
+  Int,
+  ObjectType,
+  registerEnumType,
+} from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import { Category } from '@/modules/catalog/categories'
 import { Photo } from '@/modules/platform/photos'
@@ -9,6 +16,11 @@ import type {
   productSizes,
 } from './products.tables'
 import type { ColorInput } from './products.input'
+import { PRODUCT_GENDER } from './products.constants'
+
+export type ProductGender = (typeof PRODUCT_GENDER)[keyof typeof PRODUCT_GENDER]
+
+registerEnumType(PRODUCT_GENDER, { name: 'ProductGender' })
 
 export interface ReturnedStock {
   sizeId: string | null
@@ -108,6 +120,9 @@ export class Product {
 
   @Field(() => String, { nullable: true })
   material!: string | null
+
+  @Field(() => PRODUCT_GENDER)
+  gender!: ProductGender
 
   @Field(() => Category)
   category!: Category

@@ -130,8 +130,9 @@ describe('favorites', () => {
 
   async function addPastLimit(): Promise<string> {
     await database.db.$client.query(
-      `insert into products (name, slug, description, price, category_id, is_hit, is_new)
-       select 'Shoe', 'shoe-' || number, 'Light', 100, $1, false, false
+      `insert into products
+         (name, slug, description, price, gender, category_id, is_hit, is_new)
+       select 'Shoe', 'shoe-' || number, 'Light', 100, 'MEN', $1, false, false
        from generate_series(1, $2::int) as number`,
       [categoryId, FAVORITES_MAX + 1],
     )

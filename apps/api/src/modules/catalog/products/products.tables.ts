@@ -7,6 +7,7 @@ import {
   integer,
   jsonb,
   numeric,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -21,12 +22,15 @@ import { files } from '@/modules/platform/uploads/uploads.tables'
 import {
   COLOR_NAME_INDEX,
   PRODUCT_CATEGORY_KEY,
+  PRODUCT_GENDER,
   PRODUCT_OLD_PRICE_CHECK,
   PRODUCT_PRICE_CHECK,
   PRODUCT_SLUG_INDEX,
   SIZE_INDEX,
   STOCK_CHECK,
 } from './products.constants'
+
+export const productGender = pgEnum('product_gender', PRODUCT_GENDER)
 
 export const products = pgTable(
   'products',
@@ -38,6 +42,7 @@ export const products = pgTable(
     price: integer().notNull(),
     oldPrice: integer('old_price'),
     material: text(),
+    gender: productGender().notNull(),
     categoryId: uuid('category_id').notNull(),
     isHit: boolean('is_hit').notNull(),
     isNew: boolean('is_new').notNull(),
@@ -49,6 +54,7 @@ export const products = pgTable(
   (table) => [
     uniqueIndex(PRODUCT_SLUG_INDEX).on(table.slug),
     index('products_category_id_index').on(table.categoryId),
+    index('products_gender_index').on(table.gender),
     index('products_created_at_index').on(table.createdAt, table.id),
     index('products_price_index').on(table.price, table.id),
     foreignKey({

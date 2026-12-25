@@ -14,6 +14,7 @@ import {
   ArrayMinSize,
   ArrayUnique,
   IsBoolean,
+  IsEnum,
   IsInt,
   IsNotEmpty,
   IsNumber,
@@ -43,6 +44,8 @@ import {
 import { PaginationInput } from '@/common/pagination'
 import { PhotoInput } from '@/modules/platform/photos'
 import { trimText } from '@/shared/utils'
+import { PRODUCT_GENDER } from './products.constants'
+import type { ProductGender } from './products.types'
 
 @InputType()
 export class ColorInput {
@@ -110,6 +113,11 @@ export class ProductInput {
   @IsNotEmpty()
   @MaxLength(NAME_MAX_LENGTH)
   material?: string | null
+
+  @Field(() => PRODUCT_GENDER)
+  @IsNotEmpty()
+  @IsEnum(PRODUCT_GENDER)
+  gender!: ProductGender
 
   @Field(() => ID)
   @IsUUID()

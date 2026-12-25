@@ -1,5 +1,5 @@
 export const PRODUCT_FIELDS = `
-  id name slug description price oldPrice discountPercent material
+  id name slug description price oldPrice discountPercent material gender
   isHit isNew isWithdrawn
   category { name slug }
   colors { id name hex sizes { id size stock } }
@@ -24,6 +24,7 @@ export const AIR_MAX = {
   price: 899_000,
   oldPrice: 1_199_000,
   material: 'Leather',
+  gender: 'MEN',
   isHit: true,
   isNew: false,
   colors: [

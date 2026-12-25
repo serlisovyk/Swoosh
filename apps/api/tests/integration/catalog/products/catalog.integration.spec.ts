@@ -32,7 +32,7 @@ const PRODUCTS = `query ($input: ProductsInput!) {
 const PRODUCT_CARD = `{
   products(input: {}) {
     items {
-      id name slug price oldPrice discountPercent isHit isNew isInStock
+      id name slug price oldPrice discountPercent gender isHit isNew isInStock
       category { name slug }
       colors { name hex }
       photos { alt sizes { url width height } }
@@ -157,6 +157,7 @@ describe('catalog', () => {
               price: 899_000,
               oldPrice: 1_199_000,
               discountPercent: 25,
+              gender: 'MEN',
               isHit: true,
               isNew: false,
               isInStock: false,
