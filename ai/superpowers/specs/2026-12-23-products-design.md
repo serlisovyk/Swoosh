@@ -13,9 +13,10 @@ MY-849. What a client of `/graphql` gets.
 | `changeStock(input)`       | admin  | the changed `ProductSize`s |
 
 A `Product` has `id`, `name`, `slug`, `description`, `price`, `oldPrice`, `discountPercent`,
-`material`, `category`, `colors`, `photos` ([photos](2026-12-23-product-photos-design.md)), `isHit`,
-`isNew` and `isWithdrawn`. A color has `id`, `name`, `hex` and `sizes`; a size has `id`, `size` and
-`stock`. The id of a size names one pair of a color and a size: a cart and an order point to it.
+`material`, `gender`, `country`, `releaseYear`, `category`, `colors`, `photos`
+([photos](2026-12-23-product-photos-design.md)), `isHit`, `isNew` and `isWithdrawn`. A color has
+`id`, `name`, `hex` and `sizes`; a size has `id`, `size` and `stock`. The id of a size names one
+pair of a color and a size: a cart and an order point to it.
 
 Every size is listed, one with `stock: 0` too: it is shown as sold out. Colors are ordered by name,
 sizes by number.
@@ -29,6 +30,9 @@ sizes by number.
   `null`: an equal one makes no discount and is refused like a smaller one.
 - `discountPercent`: the share of `oldPrice` that was taken off, rounded and kept from 1 to 99; 0
   without `oldPrice`. It is not stored.
+- `gender`: `MEN`, `WOMEN`, `KIDS` or `UNISEX`, a unisex pair being one for adults of both.
+- `country`: where the pair is made; trimmed, not empty, at most 100 characters, or `null`.
+- `releaseYear`: a whole number from 1900 to 2100, or `null`.
 - `categoryId`: the id of a category.
 - `colors`: from 1 to 20. A color has a trimmed `name` of at most 100 characters, different within
   the product in any case of letters, a `hex` like `#1a2b3c`, and from 1 to 30 different `sizes`.
@@ -36,8 +40,9 @@ sizes by number.
   `numeric(3,1)` and compared as a number: `42` and `42.0` are one size.
 - `isHit`, `isNew`: required. `isWithdrawn`: only in `updateProduct`.
 
-`createProduct` needs every field but `oldPrice` and `material`. `updateProduct` changes only the
-fields that were sent; `null` empties `oldPrice` and `material` and is refused elsewhere.
+`createProduct` needs every field but `oldPrice`, `material`, `country` and `releaseYear`.
+`updateProduct` changes only the fields that were sent; `null` empties those four and is refused
+elsewhere.
 
 ## Colors and sizes
 

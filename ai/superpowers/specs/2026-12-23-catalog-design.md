@@ -11,11 +11,11 @@ MY-851. What anyone gets from `/graphql` about the products on sale. The product
 | `productFilters`  | the values that the filters can take    |
 | `productsByIds`   | the cards of the listed products        |
 
-An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `isHit`,
-`isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photos` and `rating`, see
-[ratings](2026-12-24-ratings-design.md). Sizes, stock and the description are in `product(slug)`. A
-withdrawn product is never shown. A sold-out one is, with `isInStock: false`: it is `true` when any
-size of the product has stock. The list gives no numbers of stock.
+An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `gender`,
+`isHit`, `isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photos` and
+`rating`, see [ratings](2026-12-24-ratings-design.md). Sizes, stock and the description are in
+`product(slug)`. A withdrawn product is never shown. A sold-out one is, with `isInStock: false`: it
+is `true` when any size of the product has stock. The list gives no numbers of stock.
 
 `photos` are the first 5 photos of the product whose sizes are ready, in their order, each with
 `alt` and `sizes`, see [photos](2026-12-23-product-photos-design.md). Without one the list is empty.
@@ -33,6 +33,9 @@ Of `products`, every field but `page` and `pageSize` narrows the list and may be
 or an empty list.
 
 - `categoryIds`: ids of categories.
+- `genders`: `MEN` finds the products of `MEN` and of `UNISEX`, `WOMEN` those of `WOMEN` and of
+  `UNISEX`, `KIDS` only those of `KIDS`. `UNISEX`, which `productFilters` never offers, finds only
+  the products of `UNISEX`.
 - `sizes`: sizes with something in stock.
 - `colors`, `materials`: names as `productFilters` gives them, in any case of letters. A name is
   compared whole.
@@ -60,12 +63,14 @@ so a product is never on two pages. No result and a page past the end give an em
 
 ## Values of the filters
 
-`categories` (as in `categories`), `sizes` (with stock, ascending), `colors` and `materials` (one
-spelling of each name in any case of letters, by name, at most 100), `minPrice` and `maxPrice`. All
-are taken from every product on sale and do not depend on the filters in use. An empty shop gives
-empty lists and `null` prices.
+`categories` (as in `categories`), `genders` (of `MEN`, `WOMEN` and `KIDS`, in this order, those
+that would find something: a `UNISEX` product gives `MEN` and `WOMEN`), `sizes` (with stock,
+ascending), `colors` and `materials` (one spelling of each name in any case of letters, by name, at
+most 100), `minPrice` and `maxPrice`. All are taken from every product on sale and do not depend on
+the filters in use. An empty shop gives empty lists and `null` prices.
 
 ## Errors
 
 A wrong value is `VALIDATION_FAILED` with the field: a list that is too long, a `categoryIds` item
-that is not an id, a negative price. An unknown `sort` is refused by the schema, `BAD_REQUEST`.
+that is not an id, a negative price. An unknown `sort` or gender is refused by the schema,
+`BAD_REQUEST`.
