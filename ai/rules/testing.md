@@ -54,6 +54,8 @@ tested on a real one, never on a stub.
   in `afterAll`.
 - No test calls an address on the internet. A registration checks the captcha, so `acceptCaptcha`
   comes before it, and again after `jest.restoreAllMocks`, which takes the stand-in away.
+- `jest.setup.ts` of the API makes `fetch` refuse every address but `127.0.0.1` and `localhost`, and
+  names the address that lacks a stand-in.
 - What several tests share lies in `tests/support/`: helpers in `utils/`, the GraphQL API that
   stands in for the app in `probe/`.
 - `jest.setup.ts` of the API loads `@nestjs/common` and `@nestjs/core` first: without that Jest
