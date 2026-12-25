@@ -20,7 +20,9 @@ import type {
   ReviewsInput,
   ReviewUploadInput,
 } from './reviews.input'
+import type { AdminReview, MyReview, OwnReview, Review } from './reviews.models'
 import { toAdminReviews, toOwnReviews, toReviews } from './reviews.utils'
+import type { ReviewStatus } from './reviews.enums'
 import {
   FIELDS_BY_CONSTRAINT,
   NOT_RECEIVED_MESSAGE,
@@ -28,14 +30,7 @@ import {
   REVIEW_NOT_FOUND_MESSAGE,
   REVIEWED_PRODUCT_NOT_FOUND_MESSAGE,
 } from './reviews.constants'
-import type {
-  AdminReview,
-  MyReview,
-  OwnReview,
-  Review,
-  ReviewRow,
-  ReviewStatus,
-} from './reviews.types'
+import type { ReviewRow } from './reviews.types'
 import { ReviewPhotosService } from './photos'
 
 @Injectable()

@@ -17,11 +17,8 @@ import type { StoredPhotoSize } from '@/modules/platform/photos'
 import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
-import {
-  REVIEW_AUTHOR_INDEX,
-  REVIEW_SORT,
-  REVIEW_STATUS,
-} from './reviews.constants'
+import { REVIEW_SORT, REVIEW_STATUS } from './reviews.enums'
+import { REVIEW_AUTHOR_INDEX } from './reviews.constants'
 
 export const reviewStatus = pgEnum('review_status', REVIEW_STATUS)
 

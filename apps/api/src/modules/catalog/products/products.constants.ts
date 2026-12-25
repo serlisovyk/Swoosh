@@ -1,12 +1,5 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 
-export const PRODUCT_GENDER = {
-  MEN: 'MEN',
-  WOMEN: 'WOMEN',
-  KIDS: 'KIDS',
-  UNISEX: 'UNISEX',
-} as const
-
 export const PRODUCT_SLUG_INDEX = 'products_slug_unique'
 
 export const PRODUCT_PRICE_CHECK = 'products_price_check'

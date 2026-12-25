@@ -8,7 +8,7 @@ import {
   CategorySlugArgs,
   UpdateCategoryInput,
 } from './categories.input'
-import { Category } from './categories.types'
+import { Category } from './categories.models'
 
 @Resolver()
 export class CategoriesResolver {

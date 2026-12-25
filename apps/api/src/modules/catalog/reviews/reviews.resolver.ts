@@ -14,7 +14,6 @@ import {
   ReviewUploadInput,
   ReviewVersionInput,
 } from './reviews.input'
-import { REVIEW_STATUS } from './reviews.constants'
 import {
   AdminReview,
   AdminReviewsPage,
@@ -22,7 +21,8 @@ import {
   OwnReview,
   Review,
   ReviewsPage,
-} from './reviews.types'
+} from './reviews.models'
+import { REVIEW_STATUS } from './reviews.enums'
 
 @Resolver()
 export class ReviewsResolver {

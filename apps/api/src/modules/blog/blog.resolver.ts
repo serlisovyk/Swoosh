@@ -16,7 +16,7 @@ import {
   ArticlePreview,
   ArticlesPage,
   ArticleTopicCount,
-} from './blog.types'
+} from './blog.models'
 
 @Resolver()
 export class BlogResolver {

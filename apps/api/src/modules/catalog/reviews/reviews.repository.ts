@@ -8,14 +8,12 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import { PHOTO_STATE } from '@/modules/platform/photos'
 import { ORDER_BY_SORT, reviewPhotos, reviews } from './reviews.tables'
-import { REVIEW_STATUS } from './reviews.constants'
-import type {
-  NewReviewRow,
-  ReviewChanges,
-  ReviewRow,
-  ReviewSort,
-  ReviewStatus,
-} from './reviews.types'
+import {
+  REVIEW_STATUS,
+  type ReviewSort,
+  type ReviewStatus,
+} from './reviews.enums'
+import type { NewReviewRow, ReviewChanges, ReviewRow } from './reviews.types'
 
 @Injectable()
 export class ReviewsRepository {

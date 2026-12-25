@@ -1,6 +1,6 @@
 export { CatalogResolver } from './catalog.resolver'
 export { CatalogService } from './catalog.service'
 export { CatalogRepository } from './catalog.repository'
-export { CatalogPage, CatalogPhoto, CatalogProduct } from './catalog.types'
+export { CatalogPage, CatalogPhoto, CatalogProduct } from './catalog.models'
 export { CARD_PHOTOS_MAX } from './catalog.constants'
 export { toOfferedGenders } from './catalog.utils'

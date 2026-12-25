@@ -19,8 +19,12 @@ import {
 import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
 import { UploadInput } from '@/modules/platform/uploads'
-import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
-import type { ReviewSort, ReviewStatus } from './reviews.types'
+import {
+  REVIEW_SORT,
+  REVIEW_STATUS,
+  type ReviewSort,
+  type ReviewStatus,
+} from './reviews.enums'
 
 @InputType()
 export class ReviewInput {

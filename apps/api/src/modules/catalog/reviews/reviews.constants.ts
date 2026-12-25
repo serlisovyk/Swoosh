@@ -1,17 +1,5 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 
-export const REVIEW_STATUS = {
-  PENDING: 'PENDING',
-  PUBLISHED: 'PUBLISHED',
-  REJECTED: 'REJECTED',
-} as const
-
-export const REVIEW_SORT = {
-  NEWEST: 'NEWEST',
-  HIGHEST_RATING: 'HIGHEST_RATING',
-  LOWEST_RATING: 'LOWEST_RATING',
-} as const
-
 export const WHITESPACE_PATTERN = /\s+/
 
 export const PHOTO_SIZES_JOB = 'sync-review-photo-sizes'

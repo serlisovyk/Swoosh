@@ -2,12 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesRepository } from './categories.repository'
 import type { CategoryInput, UpdateCategoryInput } from './categories.input'
+import type { Category } from './categories.models'
 import { rethrowAsCategoryInUse } from './categories.utils'
 import {
   CATEGORY_NOT_FOUND_MESSAGE,
   FIELDS_BY_CONSTRAINT,
 } from './categories.constants'
-import type { Category } from './categories.types'
 
 @Injectable()
 export class CategoriesService {

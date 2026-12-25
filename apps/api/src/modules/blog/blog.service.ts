@@ -8,18 +8,13 @@ import type {
   ArticlesInput,
   UpdateArticleInput,
 } from './blog.input'
+import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
 import { toArticle, toArticlePreviews, toTopicCounts } from './blog.utils'
 import {
   ARTICLE_NOT_FOUND_MESSAGE,
   FIELDS_BY_CONSTRAINT,
 } from './blog.constants'
-import type {
-  Article,
-  ArticlePreview,
-  ArticlePreviewRow,
-  ArticleRow,
-  ArticleTopicCount,
-} from './blog.types'
+import type { ArticlePreviewRow, ArticleRow } from './blog.types'
 import { ArticlePhotosService } from './photos'
 
 @Injectable()

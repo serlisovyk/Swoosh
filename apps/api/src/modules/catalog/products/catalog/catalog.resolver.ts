@@ -11,7 +11,7 @@ import type { Page } from '@/common/pagination'
 import { toDiscountPercent } from '../products.utils'
 import { CatalogService } from './catalog.service'
 import { ProductsByIdsInput, ProductsInput } from './catalog.input'
-import { CatalogPage, CatalogProduct, ProductFilters } from './catalog.types'
+import { CatalogPage, CatalogProduct, ProductFilters } from './catalog.models'
 
 @Resolver(() => CatalogProduct)
 export class CatalogResolver {

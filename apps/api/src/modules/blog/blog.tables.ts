@@ -14,10 +14,10 @@ import type { StoredPhotoSize } from '@/modules/platform/photos'
 import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
+import { ARTICLE_TOPIC } from './blog.enums'
 import {
   ARTICLE_PUBLISHED_AT_INDEX,
   ARTICLE_SLUG_INDEX,
-  ARTICLE_TOPIC,
   ARTICLE_TOPIC_INDEX,
 } from './blog.constants'
 

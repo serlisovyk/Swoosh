@@ -19,8 +19,8 @@ import {
   StockInput,
   UpdateProductInput,
 } from './products.input'
+import { Product, ProductSize, ProductsPage } from './products.models'
 import { toDiscountPercent } from './products.utils'
-import { Product, ProductSize, ProductsPage } from './products.types'
 
 @Resolver(() => Product)
 export class ProductsResolver {

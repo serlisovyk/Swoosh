@@ -8,13 +8,9 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ARTICLE_PREVIEW_COLUMNS, articles } from './blog.tables'
-import type {
-  ArticlePreviewRow,
-  ArticleRow,
-  ArticleTopic,
-  ArticleTopicCount,
-  NewArticleRow,
-} from './blog.types'
+import type { ArticleTopicCount } from './blog.models'
+import type { ArticleTopic } from './blog.enums'
+import type { ArticlePreviewRow, ArticleRow, NewArticleRow } from './blog.types'
 
 @Injectable()
 export class BlogRepository {

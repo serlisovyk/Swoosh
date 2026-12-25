@@ -1,7 +1,7 @@
 import { asc, desc } from 'drizzle-orm'
 import { products } from '../products.tables'
-import { PRODUCT_GENDER } from '../products.constants'
-import type { ProductGender } from '../products.types'
+import { PRODUCT_GENDER, type ProductGender } from '../products.enums'
+import { PRODUCT_SORT } from './catalog.enums'
 
 export const FILTER_VALUES_MAX = 50
 
@@ -23,14 +23,6 @@ export const GENDERS_BY_FILTER: Record<ProductGender, ProductGender[]> = {
   [PRODUCT_GENDER.KIDS]: [PRODUCT_GENDER.KIDS],
   [PRODUCT_GENDER.UNISEX]: [PRODUCT_GENDER.UNISEX],
 }
-
-export const PRODUCT_SORT = {
-  NEWEST: 'NEWEST',
-  OLDEST: 'OLDEST',
-  PRICE_ASC: 'PRICE_ASC',
-  PRICE_DESC: 'PRICE_DESC',
-  RATING_DESC: 'RATING_DESC',
-} as const
 
 const NEWEST_FIRST = [desc(products.createdAt), desc(products.id)]
 

@@ -30,8 +30,8 @@ import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
-import { ARTICLE_TOPIC, NOT_BLANK_PATTERN } from './blog.constants'
-import type { ArticleTopic } from './blog.types'
+import { ARTICLE_TOPIC, type ArticleTopic } from './blog.enums'
+import { NOT_BLANK_PATTERN } from './blog.constants'
 
 @InputType()
 export class ArticleInput {

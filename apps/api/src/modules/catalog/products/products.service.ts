@@ -15,6 +15,7 @@ import type {
   StockInput,
   UpdateProductInput,
 } from './products.input'
+import type { Product, ProductSize } from './products.models'
 import {
   findLeftOutSizeIds,
   toChangedSizes,
@@ -28,10 +29,8 @@ import {
 } from './products.constants'
 import type {
   LockedSizes,
-  Product,
   ProductName,
   ProductRow,
-  ProductSize,
   ReturnedStock,
   SizeWithProduct,
   TakenStock,

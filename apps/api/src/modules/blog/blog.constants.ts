@@ -1,12 +1,5 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 
-export const ARTICLE_TOPIC = {
-  NEWS: 'NEWS',
-  ARTICLES: 'ARTICLES',
-  TIPS: 'TIPS',
-  REVIEWS: 'REVIEWS',
-} as const
-
 export const ARTICLE_SLUG_INDEX = 'articles_slug_unique'
 
 export const ARTICLE_PUBLISHED_AT_INDEX = 'articles_published_at_index'

@@ -1,5 +1,5 @@
 export { CategoriesModule } from './categories.module'
 export { CategoriesService } from './categories.service'
-export { Category } from './categories.types'
+export { Category } from './categories.models'
 export { rethrowAsCategoryInUse } from './categories.utils'
 export { CategoryInput } from './categories.input'

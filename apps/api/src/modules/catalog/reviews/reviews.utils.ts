@@ -1,11 +1,9 @@
 import type { User } from '@/modules/identity/users'
+import type { AdminReview, Review, ReviewedProduct } from './reviews.models'
 import { WHITESPACE_PATTERN } from './reviews.constants'
 import type {
-  AdminReview,
   PhotoOfReview,
   PublicPhotoOfReview,
-  Review,
-  ReviewedProduct,
   ReviewRow,
   ReviewWithPhotos,
 } from './reviews.types'

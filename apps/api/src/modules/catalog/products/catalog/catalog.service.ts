@@ -10,8 +10,8 @@ import type { ProductRow } from '../products.types'
 import { ProductPhotosService } from '../photos'
 import { CatalogRepository } from './catalog.repository'
 import type { ProductsInput } from './catalog.input'
+import type { CatalogProduct, ProductFilters } from './catalog.models'
 import { toCatalogProducts, toOfferedGenders } from './catalog.utils'
-import type { CatalogProduct, ProductFilters } from './catalog.types'
 
 @Injectable()
 export class CatalogService {

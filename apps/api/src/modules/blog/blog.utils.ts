@@ -1,10 +1,8 @@
-import { ARTICLE_TOPIC } from './blog.constants'
+import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
+import { ARTICLE_TOPIC } from './blog.enums'
 import type {
-  Article,
-  ArticlePreview,
   ArticlePreviewRow,
   ArticleRow,
-  ArticleTopicCount,
   PhotoOfArticle,
 } from './blog.types'
 

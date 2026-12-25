@@ -11,7 +11,7 @@ import {
 import { DatabaseService, type Transaction } from '@/common/database'
 import { PHOTO_STATE, type StoredPhotoSize } from '@/modules/platform/photos'
 import { reviewPhotos, reviews } from '../reviews.tables'
-import { REVIEW_STATUS } from '../reviews.constants'
+import { REVIEW_STATUS } from '../reviews.enums'
 import type { NewReviewPhotoRow, ReviewPhotoRow } from '../reviews.types'
 
 @Injectable()

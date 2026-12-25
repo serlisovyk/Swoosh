@@ -46,8 +46,7 @@ import {
 import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
-import { PRODUCT_GENDER } from './products.constants'
-import type { ProductGender } from './products.types'
+import { PRODUCT_GENDER, type ProductGender } from './products.enums'
 
 @InputType()
 export class ColorInput {

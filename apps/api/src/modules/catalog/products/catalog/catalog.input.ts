@@ -15,10 +15,9 @@ import {
 import { FAVORITES_MAX, NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
-import { PRODUCT_GENDER } from '../products.constants'
-import type { ProductGender } from '../products.types'
-import { FILTER_VALUES_MAX, PRODUCT_SORT } from './catalog.constants'
-import type { ProductSort } from './catalog.types'
+import { PRODUCT_GENDER, type ProductGender } from '../products.enums'
+import { PRODUCT_SORT, type ProductSort } from './catalog.enums'
+import { FILTER_VALUES_MAX } from './catalog.constants'
 
 @InputType()
 export class ProductsByIdsInput extends PaginationInput {

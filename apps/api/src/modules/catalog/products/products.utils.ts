@@ -8,6 +8,7 @@ import { ValidationException } from '@/common/validation'
 import type { Category } from '@/modules/catalog/categories'
 import { PHOTO_STATE } from '@/modules/platform/photos'
 import type { StockChangeInput } from './products.input'
+import type { Product, ProductRating, RatingCount } from './products.models'
 import {
   CATEGORY_MISSING_MESSAGE,
   MAX_DISCOUNT_PERCENT,
@@ -18,14 +19,11 @@ import type {
   ColorSizeRow,
   ColorToSave,
   PhotoOfProduct,
-  Product,
-  ProductRating,
   ProductRow,
   ProductSizeRows,
   SizeRow,
   SizeWithProduct,
   ReturnedStock,
-  RatingCount,
   RatingCountOfProduct,
 } from './products.types'
 

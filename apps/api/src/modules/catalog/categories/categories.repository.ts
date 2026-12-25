@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common'
 import { asc, eq, inArray, sql } from 'drizzle-orm'
 import { DatabaseService, requireInsertedRow } from '@/common/database'
 import { categories } from './categories.tables'
+import type { Category } from './categories.models'
 import { CATEGORIES_LIMIT } from './categories.constants'
-import type { Category, NewCategoryRow } from './categories.types'
+import type { NewCategoryRow } from './categories.types'
 
 @Injectable()
 export class CategoriesRepository {

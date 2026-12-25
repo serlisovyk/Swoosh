@@ -19,10 +19,10 @@ import type { StoredPhotoSize } from '@/modules/platform/photos'
 import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
+import { PRODUCT_GENDER } from './products.enums'
 import {
   COLOR_NAME_INDEX,
   PRODUCT_CATEGORY_KEY,
-  PRODUCT_GENDER,
   PRODUCT_OLD_PRICE_CHECK,
   PRODUCT_PRICE_CHECK,
   PRODUCT_SLUG_INDEX,

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { and, avg, count, eq, inArray } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
-import { REVIEW_STATUS } from '@/modules/catalog/reviews/reviews.constants'
+import { REVIEW_STATUS } from '@/modules/catalog/reviews/reviews.enums'
 import { reviews } from '@/modules/catalog/reviews/reviews.tables'
 import type { RatingCountOfProduct } from './products.types'
 
