@@ -1,0 +1,10 @@
+.error {
+  --field-error-text-size: 15px;
+  --field-error-line-height: 18px;
+
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--field-error-text-size);
+  line-height: var(--field-error-line-height);
+  color: var(--color-dark-red);
+}

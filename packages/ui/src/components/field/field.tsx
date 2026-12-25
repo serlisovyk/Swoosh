@@ -1,4 +1,6 @@
-import { getErrorId, joinClassNames } from '@ui/utils'
+import { FieldError } from '@ui/components/field-error'
+import { RequiredMark } from '@ui/components/required-mark'
+import { joinClassNames } from '@ui/utils'
 import type { FieldProps } from '@ui/types'
 import styles from './field.module.css'
 
@@ -15,18 +17,10 @@ export function Field({
     <div className={joinClassNames(styles.field, styles[variant], className)}>
       <label htmlFor={inputId} className={styles.label}>
         {label}
-        {isRequired && (
-          <span className={styles.mark} aria-hidden="true">
-            {' *'}
-          </span>
-        )}
+        {isRequired && <RequiredMark />}
       </label>
       {children}
-      {error && (
-        <p id={getErrorId(inputId)} className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
+      {error && <FieldError inputId={inputId}>{error}</FieldError>}
     </div>
   )
 }

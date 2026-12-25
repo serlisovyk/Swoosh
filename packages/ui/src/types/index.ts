@@ -10,7 +10,12 @@ export type {
   IconButtonLinkProps,
 } from './icon-button.types'
 export type { BadgeProps } from './badge.types'
-export type { ControlAria, FieldProps, FieldVariant } from './field.types'
+export type {
+  ControlAria,
+  FieldErrorProps,
+  FieldProps,
+  FieldVariant,
+} from './field.types'
 export type {
   InputProps,
   PasswordInputProps,

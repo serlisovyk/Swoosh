@@ -15,6 +15,11 @@ export interface FieldProps extends FieldLook {
   children: ReactNode
 }
 
+export interface FieldErrorProps {
+  inputId: string
+  children: ReactNode
+}
+
 export type ControlAria = Pick<
   ComponentPropsWithRef<'input'>,
   'aria-invalid' | 'aria-describedby'
