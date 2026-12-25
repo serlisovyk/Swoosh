@@ -20,4 +20,5 @@ export {
   Rating,
   RatingInput,
   Slider,
+  Breadcrumbs,
 } from './components'

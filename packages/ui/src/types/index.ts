@@ -40,3 +40,4 @@ export type {
 } from './quantity-input.types'
 export type { RatingInputProps, RatingProps } from './rating.types'
 export type { SliderArrowProps, SliderProps } from './slider.types'
+export type { BreadcrumbLink, BreadcrumbsProps } from './breadcrumbs.types'
