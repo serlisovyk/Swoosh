@@ -1,7 +1,6 @@
 import type { Stripe } from 'stripe'
 import { PAYMENT_WAIT_HOURS } from '@swoosh/shared'
 import { minutes, hours, seconds } from '@/shared/utils'
-import type { Listed } from './payments.types'
 
 export const PAYMENT_SESSION_STATUS = {
   OPEN: 'OPEN',
@@ -73,8 +72,7 @@ export const FAILED_REJECTED_REFUND_MESSAGE =
 export const REJECTED_PAYMENT_MESSAGE =
   'A payment that the order does not take is returned'
 
-export const CHECKOUT_MODE =
-  'payment' satisfies Listed<Stripe.Checkout.SessionCreateParams.Mode>
+export const CHECKOUT_MODE = 'payment'
 
 export const STRIPE_EVENT = {
   SESSION_COMPLETED: 'checkout.session.completed',
@@ -84,15 +82,17 @@ export const STRIPE_EVENT = {
   REFUND_FAILED: 'refund.failed',
 } as const satisfies Record<string, Stripe.Event.Type>
 
-export const STRIPE_PAYMENT_STATUS = { PAID: 'paid' } as const satisfies Record<
-  string,
-  Listed<Stripe.Checkout.Session.PaymentStatus>
->
+export const STRIPE_PAYMENT_STATUS = { PAID: 'paid' } as const
 
-export const STRIPE_SESSION_STATUS = { OPEN: 'open' } as const satisfies Record<
-  string,
-  Listed<Stripe.Checkout.Session.Status>
->
+export const STRIPE_SESSION_STATUS = { OPEN: 'open' } as const
+
+export const STRIPE_OPERATIONS = {
+  CREATE_SESSION: 'a new session',
+  SHOW_SESSION: 'to show a session',
+  EXPIRE_SESSION: 'to expire a session',
+  LIST_REFUNDS: 'to list refunds',
+  CREATE_REFUND: 'a refund',
+} as const
 
 export const STRIPE_REFUND_STATUS = {
   SUCCEEDED: 'succeeded',

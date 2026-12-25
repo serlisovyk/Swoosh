@@ -10,6 +10,7 @@ import {
   INVALID_SIGNATURE_MESSAGE,
   NOT_SET_UP_MESSAGE,
   REFUND_LIST_LIMIT,
+  STRIPE_OPERATIONS,
   STRIPE_OPTIONS,
 } from '../payments.constants'
 import type { CheckoutSession, RefundAttempt } from '../payments.types'
@@ -36,25 +37,25 @@ export class StripeService {
     request: Stripe.Checkout.SessionCreateParams,
     idempotencyKey: string,
   ): Promise<CheckoutSession> {
-    return this.call('a new session', (client) =>
+    return this.call(STRIPE_OPERATIONS.CREATE_SESSION, (client) =>
       client.checkout.sessions.create(request, { idempotencyKey }),
     )
   }
 
   retrieveSession(id: string): Promise<CheckoutSession> {
-    return this.call('to show a session', (client) =>
+    return this.call(STRIPE_OPERATIONS.SHOW_SESSION, (client) =>
       client.checkout.sessions.retrieve(id),
     )
   }
 
   async expireSession(id: string): Promise<void> {
-    await this.call('to expire a session', (client) =>
+    await this.call(STRIPE_OPERATIONS.EXPIRE_SESSION, (client) =>
       client.checkout.sessions.expire(id),
     )
   }
 
   async listRefunds(paymentIntentId: string): Promise<RefundAttempt[]> {
-    const { data } = await this.call('to list refunds', (client) =>
+    const { data } = await this.call(STRIPE_OPERATIONS.LIST_REFUNDS, (client) =>
       client.refunds.list({
         payment_intent: paymentIntentId,
         limit: REFUND_LIST_LIMIT,
@@ -65,7 +66,7 @@ export class StripeService {
   }
 
   createRefund(paymentIntentId: string): Promise<RefundAttempt> {
-    return this.call('a refund', (client) =>
+    return this.call(STRIPE_OPERATIONS.CREATE_REFUND, (client) =>
       client.refunds.create({ payment_intent: paymentIntentId }),
     )
   }
