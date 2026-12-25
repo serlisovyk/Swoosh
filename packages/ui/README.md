@@ -29,6 +29,18 @@ other prop to the real input. A form that shows its own errors sets `noValidate`
 speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a value set
 through `ref` or `value` is left as it is.
 
+`Checkbox`, `RadioGroup`, `QuantityInput` and `RatingInput` put a native field into a form under
+their look; `Rating` only shows a number of stars. The `content` of a `RadioGroup` option is shown
+while the option is chosen; its fields stay in the form all the time.
+
+`required` of `Checkbox` is the native one. On `RadioGroup` and `RatingInput` it sets
+`aria-required` and the mark, and the form checks the choice itself. A form with a native `required`
+field in the `content` of an option sets `noValidate`: a hidden field would block it without a
+message.
+
+With `value`, `QuantityInput` shows that number only, so a parent that answers later than the next
+press sets it at once itself and saves afterwards.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
