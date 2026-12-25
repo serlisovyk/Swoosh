@@ -1,0 +1,48 @@
+import { useEffect, useRef, useState } from 'react'
+import { getSliderPosition, readSliderStops } from '@ui/utils'
+
+export function useSlider(slideCount: number) {
+  const listRef = useRef<HTMLUListElement>(null)
+  const [stopCount, setStopCount] = useState(0)
+  const [position, setPosition] = useState(0)
+
+  function measure() {
+    const list = listRef.current
+
+    if (!list) return
+
+    const stops = readSliderStops(list)
+
+    setStopCount(stops.length)
+    setPosition(getSliderPosition(stops, list.scrollLeft))
+  }
+
+  useEffect(() => {
+    const list = listRef.current
+
+    if (!list) return
+
+    const observer = new ResizeObserver(measure)
+
+    for (const element of [list, ...list.children]) {
+      observer.observe(element)
+    }
+
+    return () => observer.disconnect()
+  }, [slideCount])
+
+  function step(by: 1 | -1) {
+    const list = listRef.current
+
+    if (!list) return
+
+    const stops = readSliderStops(list)
+    const left = stops[getSliderPosition(stops, list.scrollLeft) + by]
+
+    if (left === undefined) return
+
+    list.scrollTo({ left })
+  }
+
+  return { listRef, stopCount, position, measure, step }
+}

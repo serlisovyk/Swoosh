@@ -1,1 +1,1 @@
-export { getSliderPosition, getSliderStops } from './slider.utils'
+export { getSliderPosition, readSliderStops } from './slider.utils'

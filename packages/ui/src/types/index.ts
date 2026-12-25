@@ -39,3 +39,4 @@ export type {
   QuantityOptions,
 } from './quantity-input.types'
 export type { RatingInputProps, RatingProps } from './rating.types'
+export type { SliderArrowProps, SliderProps } from './slider.types'

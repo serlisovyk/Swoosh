@@ -19,4 +19,5 @@ export {
   QuantityInput,
   Rating,
   RatingInput,
+  Slider,
 } from './components'

@@ -23,3 +23,15 @@ export function getSliderPosition(stops: number[], scrollLeft: number): number {
 
   return distances.indexOf(Math.min(...distances))
 }
+
+export function readSliderStops(list: Element): number[] {
+  const lefts = Array.from(
+    list.children,
+    (slide) => slide.getBoundingClientRect().left,
+  )
+  const firstLeft = lefts[0] ?? 0
+
+  const slideStarts = lefts.map((left) => left - firstLeft)
+
+  return getSliderStops(slideStarts, list.scrollWidth - list.clientWidth)
+}
