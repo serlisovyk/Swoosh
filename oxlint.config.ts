@@ -1,9 +1,5 @@
 import { defineConfig } from 'oxlint'
 
-const UNSPLIT_FILES = [
-  'apps/api/tests/integration/platform/uploads/uploads.integration.spec.ts',
-]
-
 export default defineConfig({
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'promise'],
   jsPlugins: ['./oxlint.plugin.ts'],
@@ -100,6 +96,5 @@ export default defineConfig({
       files: ['**/*.spec.{ts,tsx}', 'apps/api/tests/**/*.{ts,tsx}'],
       rules: { 'max-lines': ['error', { max: 400 }] },
     },
-    { files: UNSPLIT_FILES, rules: { 'max-lines': 'off' } },
   ],
 })
