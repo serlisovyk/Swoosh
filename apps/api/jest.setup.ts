@@ -2,6 +2,22 @@ import '@nestjs/common'
 import '@nestjs/core'
 import 'reflect-metadata'
 
+const LOCAL_HOSTS = ['127.0.0.1', 'localhost']
+
+const realFetch = globalThis.fetch
+
+globalThis.fetch = async (input, init) => {
+  const url = input instanceof Request ? input.url : String(input)
+
+  if (LOCAL_HOSTS.includes(new URL(url).hostname)) return realFetch(input, init)
+
+  const message = `No stand-in for ${url}: tests call no address on the internet`
+
+  console.error(message)
+
+  throw new Error(message)
+}
+
 delete process.env.RESEND_API_KEY
 
 Object.assign(process.env, {
