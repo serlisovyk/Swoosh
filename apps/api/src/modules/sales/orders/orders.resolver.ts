@@ -4,6 +4,7 @@ import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { toVisitor } from '@/modules/sales/cart'
 import type { GraphqlContext } from '@/shared/types'
@@ -19,7 +20,6 @@ import {
   OrderTokenInput,
 } from './orders.input'
 import {
-  CREATE_ORDER_LIMIT,
   ORDER_BY_REQUEST_LIMIT,
   ORDER_BY_TOKEN_LIMIT,
 } from './orders.constants'
@@ -98,7 +98,7 @@ export class OrdersResolver {
   @Public()
   @OptionalUser()
   @Captcha()
-  @Throttle({ default: CREATE_ORDER_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Order)
   createOrder(
     @CurrentUser() user: User | undefined,

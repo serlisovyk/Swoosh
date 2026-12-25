@@ -3,12 +3,12 @@ import { Args, Context, Mutation, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { CurrentUser } from '@/common/access'
 import { getEnv, type AppEnv } from '@/common/config'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { clearSessionCookie } from '@/modules/identity/auth'
 import type { User } from '@/modules/identity/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AccountService } from './account.service'
 import { DeleteAccountInput } from './account.input'
-import { DELETE_ACCOUNT_LIMIT } from './account.constants'
 
 @Resolver()
 export class AccountResolver {
@@ -21,7 +21,7 @@ export class AccountResolver {
     this.isCookieSecure = getEnv(configService, 'app.isProduction')
   }
 
-  @Throttle({ default: DELETE_ACCOUNT_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async deleteAccount(
     @CurrentUser() user: User,

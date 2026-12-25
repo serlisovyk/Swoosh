@@ -4,6 +4,10 @@ import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
 import { getEnv, type AppEnv } from '@/common/config'
+import {
+  FIVE_PER_FIVE_MINUTES_LIMIT,
+  FIVE_PER_MINUTE_LIMIT,
+} from '@/common/throttler'
 import { NewUserInput, User } from '@/modules/identity/users'
 import type { GraphqlContext } from '@/shared/types'
 import { AuthService } from './auth.service'
@@ -24,14 +28,6 @@ import {
   readSessionToken,
   setSessionCookie,
 } from './auth.utils'
-import {
-  CHANGE_PASSWORD_LIMIT,
-  EMAIL_CHANGE_LIMIT,
-  EMAIL_CONFIRMATION_LIMIT,
-  LOGIN_LIMIT,
-  PASSWORD_RESET_LIMIT,
-  REGISTER_LIMIT,
-} from './auth.constants'
 
 @Resolver()
 export class AuthResolver {
@@ -49,7 +45,7 @@ export class AuthResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: REGISTER_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => User)
   async register(
     @Args('input') input: NewUserInput,
@@ -64,7 +60,7 @@ export class AuthResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: LOGIN_LIMIT })
+  @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
   @Mutation(() => User)
   async login(
     @Args('input') input: LoginInput,
@@ -89,7 +85,7 @@ export class AuthResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: PASSWORD_RESET_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async requestPasswordReset(
     @Args('input') { email }: RequestPasswordResetInput,
@@ -101,7 +97,7 @@ export class AuthResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: PASSWORD_RESET_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async resetPassword(
     @Args('input') input: ResetPasswordInput,
@@ -111,7 +107,7 @@ export class AuthResolver {
     return true
   }
 
-  @Throttle({ default: EMAIL_CONFIRMATION_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async confirmEmail(
     @CurrentUser() user: User,
@@ -122,7 +118,7 @@ export class AuthResolver {
     return true
   }
 
-  @Throttle({ default: EMAIL_CONFIRMATION_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async requestEmailConfirmation(@CurrentUser() user: User): Promise<boolean> {
     await this.emailConfirmationService.requestLink(user.id)
@@ -130,7 +126,7 @@ export class AuthResolver {
     return true
   }
 
-  @Throttle({ default: CHANGE_PASSWORD_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async changePassword(
     @CurrentUser() user: User,
@@ -144,7 +140,7 @@ export class AuthResolver {
     return true
   }
 
-  @Throttle({ default: EMAIL_CHANGE_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async requestEmailChange(
     @CurrentUser() user: User,
@@ -155,7 +151,7 @@ export class AuthResolver {
     return true
   }
 
-  @Throttle({ default: EMAIL_CHANGE_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async confirmEmailChange(
     @CurrentUser() user: User,

@@ -3,13 +3,13 @@ import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { getEnv, type AppEnv } from '@/common/config'
+import { FIVE_PER_MINUTE_LIMIT } from '@/common/throttler'
 import { User } from '@/modules/identity/users'
 import { ApplyPromoCodeInput } from '@/modules/sales/promo-codes'
 import type { GraphqlContext } from '@/shared/types'
 import { CartService } from './cart.service'
 import { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { toVisitor, writeCartCookie } from './cart.utils'
-import { PROMO_CODE_LIMIT } from './cart.constants'
 import { Cart, type CartAnswer, type Visitor } from './cart.types'
 
 @Resolver()
@@ -88,7 +88,7 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Throttle({ default: PROMO_CODE_LIMIT })
+  @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
   @Mutation(() => Cart)
   applyPromoCode(
     @CurrentUser() user: User | undefined,

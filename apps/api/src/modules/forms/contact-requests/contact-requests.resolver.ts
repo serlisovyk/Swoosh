@@ -4,13 +4,13 @@ import { Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { ContactRequestsService } from './contact-requests.service'
 import {
   ContactRequestInput,
   ContactRequestsInput,
 } from './contact-requests.input'
-import { CREATE_CONTACT_REQUEST_LIMIT } from './contact-requests.constants'
 import { ContactRequest, ContactRequestsPage } from './contact-requests.types'
 
 @Resolver()
@@ -21,7 +21,7 @@ export class ContactRequestsResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: CREATE_CONTACT_REQUEST_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async createContactRequest(
     @Args('input') input: ContactRequestInput,

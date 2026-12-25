@@ -59,8 +59,6 @@ export const PAYMENT_LABELS = {
 
 export const FIRST_ORDER_NUMBER = 10_001
 
-export const CREATE_ORDER_LIMIT = { limit: 5, ttl: minutes(5) }
-
 export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
 
 export const ORDER_BY_REQUEST_LIMIT = { limit: 30, ttl: minutes(1) }

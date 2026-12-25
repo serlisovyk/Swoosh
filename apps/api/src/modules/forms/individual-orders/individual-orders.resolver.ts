@@ -4,6 +4,7 @@ import { Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { IndividualOrdersService } from './individual-orders.service'
 import {
@@ -11,7 +12,6 @@ import {
   IndividualOrderStatusInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
-import { CREATE_INDIVIDUAL_ORDER_LIMIT } from './individual-orders.constants'
 import {
   IndividualOrder,
   IndividualOrdersPage,
@@ -25,7 +25,7 @@ export class IndividualOrdersResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: CREATE_INDIVIDUAL_ORDER_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async createIndividualOrder(
     @Args('input') input: IndividualOrderInput,

@@ -1,5 +1,3 @@
-import { minutes } from '@nestjs/throttler'
-
 export const CART_COOKIE_NAME = 'swoosh_cart'
 
 export const CART_LIFETIME_SECONDS = 30 * 24 * 60 * 60
@@ -18,5 +16,3 @@ export const CART_ITEM_STATE = {
 export const CART_ITEM_NOT_FOUND_MESSAGE = 'The size is not in the cart'
 
 export const CART_FULL_MESSAGE = 'The cart is full'
-
-export const PROMO_CODE_LIMIT = { limit: 5, ttl: minutes(1) }

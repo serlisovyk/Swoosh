@@ -4,13 +4,13 @@ import { Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { NewsletterService } from './newsletter.service'
 import {
   NewsletterSubscriptionInput,
   NewsletterSubscriptionsInput,
 } from './newsletter.input'
-import { SUBSCRIBE_LIMIT } from './newsletter.constants'
 import {
   NewsletterSubscription,
   NewsletterSubscriptionsPage,
@@ -22,7 +22,7 @@ export class NewsletterResolver {
 
   @Public()
   @Captcha()
-  @Throttle({ default: SUBSCRIBE_LIMIT })
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async subscribeToNewsletter(
     @Args('input') input: NewsletterSubscriptionInput,
