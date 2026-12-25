@@ -4,3 +4,8 @@ import type { FieldLook } from './field.types'
 export interface InputProps extends FieldLook, ComponentPropsWithRef<'input'> {
   action?: ReactNode
 }
+
+export interface PasswordInputProps extends Omit<
+  InputProps,
+  'type' | 'action'
+> {}
