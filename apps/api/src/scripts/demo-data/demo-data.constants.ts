@@ -54,3 +54,5 @@ export const PHOTO_FOLDER = '.demo-photos'
 export const DOWNLOADS_AT_ONCE = 5
 
 export const DOWNLOAD_TIMEOUT = seconds(30)
+
+export const DEMO_PICKUP_SHOP = 'central'

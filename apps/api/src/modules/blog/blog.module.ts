@@ -14,5 +14,6 @@ import { ArticlePhotosService, ArticlePhotosRepository } from './photos'
     BlogRepository,
     ArticlePhotosRepository,
   ],
+  exports: [BlogService],
 })
 export class BlogModule {}

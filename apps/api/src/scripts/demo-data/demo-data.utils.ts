@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {
   CENTS_PER_DOLLAR,
   COLORS,
@@ -11,7 +12,7 @@ import {
   WELL_STOCKED_SIZE,
 } from './demo-data.constants'
 import type { PhotoSeed, ProductSeed } from './demo-data.types'
-import { PRODUCT_PHOTOS } from './data'
+import { CATEGORIES, PRODUCT_PHOTOS } from './data'
 
 export function toSlug(name: string): string {
   return name
@@ -82,4 +83,26 @@ export function toArticleText(paragraphs: string[], fileIds: string[]): string {
     .replace(PICTURE_ADDRESS_PATTERN, (_match, index) => {
       return `(${fileIds[Number(index)] ?? ''})`
     })
+}
+
+export function toAlt(picture: string): string {
+  const found = CATEGORIES.flatMap(({ products }) =>
+    products.flatMap((product) => toPhotos(product)),
+  ).find((photo) => photo.picture === picture)
+
+  if (!found) throw new Error(`No product has the photo ${picture}`)
+
+  return found.alt
+}
+
+export function toRequestId(parts: string[]): string {
+  const hex = createHash('sha256').update(parts.join(':')).digest('hex')
+
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    `4${hex.slice(13, 16)}`,
+    `8${hex.slice(17, 20)}`,
+    hex.slice(20, 32),
+  ].join('-')
 }

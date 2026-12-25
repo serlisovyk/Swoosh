@@ -52,7 +52,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
-| `apps/api/src/scripts`     | Commands run by hand, such as the first administrator   |
+| `apps/api/src/scripts`     | Commands run by hand: first administrator, demo data    |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |

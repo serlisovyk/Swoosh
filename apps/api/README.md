@@ -213,6 +213,19 @@ administrator exists, it changes nothing.
 once the real catalog is entered in the admin panel. Its photos are downloaded, not kept in git:
 [where they come from](src/scripts/demo-data/data/ATTRIBUTION.md).
 
+After `pnpm build` in the root, with the database and the storage up and the migrations applied, run
+here with the password of the demo accounts in the environment. In a POSIX shell:
+
+```bash
+DEMO_PASSWORD=<password> pnpm demo:create
+```
+
+In PowerShell set `$env:DEMO_PASSWORD` first. The password has from 6 to 128 characters and is for
+`demo-admin@example.com` and `demo-customer@example.com`; once both exist, it is not needed. The
+command reads `.env`, runs only against a local database and storage, and a next run creates only
+what is missing. It can be stopped and run again, but a record that was left without its photos
+stays so: delete it in the admin panel first.
+
 ## Logs
 
 Every answer has a number in `X-Request-Id`, and every line of that request carries it as

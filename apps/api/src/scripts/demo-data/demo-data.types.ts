@@ -1,5 +1,6 @@
 import type { ArticleInput } from '@/modules/blog'
-import type { ProductInput } from '@/modules/catalog/products'
+import type { Product, ProductInput } from '@/modules/catalog/products'
+import type { User } from '@/modules/identity/users'
 import type { COLORS, VIEW_TEXTS } from './demo-data.constants'
 
 export type ProductShape = 'low' | 'high' | 'runner'
@@ -75,4 +76,48 @@ export interface ProductReviewsSeed {
 export interface PendingReviewSeed extends ReviewSeed {
   product: string
   reviewer: number
+}
+
+export interface DemoData {
+  categories: CategorySeed[]
+  articles: ArticleSeed[]
+  admin: PersonSeed
+  customer: PersonSeed
+  reviewers: PersonSeed[]
+  reviews: ProductReviewsSeed[]
+  pendingReviews: PendingReviewSeed[]
+  customerCompletedProducts: string[]
+  customerOpenProducts: string[]
+  promoCode: PromoCodeSeed
+  photoFolder: string
+}
+
+export interface PromoCodeSeed {
+  code: string
+  percent: number
+  isActive: boolean
+}
+
+export interface DemoAccounts {
+  adminId: string
+  customer: User
+  reviewers: User[]
+}
+
+export interface AccountReview extends ReviewSeed {
+  product: string
+  isPublished: boolean
+}
+
+export interface OrderRequest {
+  user: User
+  person: PersonSeed
+  products: Product[]
+  authorId: string
+  isCompleted: boolean
+}
+
+export interface AddedJob {
+  name: string
+  data: object
 }

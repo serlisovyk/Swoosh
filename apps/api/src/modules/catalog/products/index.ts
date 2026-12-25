@@ -7,7 +7,7 @@ export {
   CatalogProduct,
 } from './catalog'
 export { SIZE_NOT_FOUND_MESSAGE } from './products.constants'
-export { ProductSize } from './products.types'
+export { Product, ProductSize } from './products.types'
 export type { SizeWithProduct, ProductGender } from './products.types'
 export {
   toChangedSizes,
