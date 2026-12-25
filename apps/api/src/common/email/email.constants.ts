@@ -1,4 +1,5 @@
 import { SHOP_NAME } from '@swoosh/shared'
+import { toSeconds, hours } from '@/shared/utils'
 
 export const WELCOME_SUBJECT = `Welcome to ${SHOP_NAME}`
 
@@ -29,7 +30,10 @@ export const EMAIL_CHANGE_PATH = '/confirm-email-change'
 
 export const EMAIL_JOB = 'send-email'
 
-export const EMAIL_RETRY = { retryLimit: 20, retryDelayMax: 3600 }
+export const EMAIL_RETRY = {
+  retryLimit: 20,
+  retryDelayMax: toSeconds(hours(1)),
+}
 
 export const EMAIL_FILES_DIRECTORY = '.emails'
 

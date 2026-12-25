@@ -1,12 +1,14 @@
-export const UPLOAD_LINK_LIFETIME_SECONDS = 5 * 60
+import { toSeconds, hours, minutes, seconds } from '@/shared/utils'
 
-export const DOWNLOAD_LINK_LIFETIME_SECONDS = 60 * 60
+export const UPLOAD_LINK_LIFETIME_SECONDS = toSeconds(minutes(5))
+
+export const DOWNLOAD_LINK_LIFETIME_SECONDS = toSeconds(hours(1))
 
 export const SIGNED_UPLOAD_HEADERS = new Set(['content-type', 'content-length'])
 
-export const STORAGE_CONNECT_TIMEOUT_MS = 5000
+export const STORAGE_CONNECT_TIMEOUT_MS = seconds(5)
 
-export const STORAGE_REQUEST_TIMEOUT_MS = 10_000
+export const STORAGE_REQUEST_TIMEOUT_MS = seconds(10)
 
 export const MISSING_OBJECT_ERROR = 'NoSuchKey'
 

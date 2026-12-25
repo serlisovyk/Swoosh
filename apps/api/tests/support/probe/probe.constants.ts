@@ -1,4 +1,4 @@
-import { minutes } from '@nestjs/throttler'
+import { minutes } from '@/shared/utils'
 
 export const PROBE_SIZE = { SMALL: 'small', LARGE: 'large' } as const
 

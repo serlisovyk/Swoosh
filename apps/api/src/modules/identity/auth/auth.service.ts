@@ -9,7 +9,7 @@ import {
   type NewUserInput,
   type User,
 } from '@/modules/identity/users'
-import { createToken, hashToken } from '@/shared/utils'
+import { createToken, hashToken, seconds } from '@/shared/utils'
 import { EmailConfirmationService } from './email-confirmation.service'
 import { AuthRepository } from './auth.repository'
 import type { ChangePasswordInput, LoginInput } from './auth.input'
@@ -158,7 +158,7 @@ export class AuthService {
     transaction?: Transaction,
   ): Promise<SignIn> {
     const token = createToken()
-    const expiresAt = new Date(Date.now() + SESSION_LIFETIME_SECONDS * 1000)
+    const expiresAt = new Date(Date.now() + seconds(SESSION_LIFETIME_SECONDS))
 
     await this.authRepository.insertSession(
       { tokenHash: hashToken(token), userId: user.id, expiresAt },

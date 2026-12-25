@@ -16,7 +16,7 @@ import {
   PromoCodesService,
   type ApplyPromoCodeInput,
 } from '@/modules/sales/promo-codes'
-import { createToken, hashToken } from '@/shared/utils'
+import { createToken, hashToken, seconds } from '@/shared/utils'
 import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
 import {
@@ -280,7 +280,7 @@ export class CartService {
   }
 
   private removeAbandoned(): Promise<void> {
-    const updatedBefore = new Date(Date.now() - CART_LIFETIME_SECONDS * 1000)
+    const updatedBefore = new Date(Date.now() - seconds(CART_LIFETIME_SECONDS))
 
     return this.cartRepository.deleteAbandoned(updatedBefore)
   }

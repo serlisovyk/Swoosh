@@ -1,6 +1,8 @@
+import { toSeconds, days } from '@/shared/utils'
+
 export const CART_COOKIE_NAME = 'swoosh_cart'
 
-export const CART_LIFETIME_SECONDS = 30 * 24 * 60 * 60
+export const CART_LIFETIME_SECONDS = toSeconds(days(30))
 
 export const ABANDONED_CARTS_JOB = 'remove-abandoned-carts'
 

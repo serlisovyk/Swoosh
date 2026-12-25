@@ -1,4 +1,4 @@
-import { minutes } from '@nestjs/throttler'
+import { minutes } from '@/shared/utils'
 
 export const GENERAL_LIMIT = { limit: 60, ttl: minutes(1) }
 

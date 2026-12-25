@@ -1,3 +1,5 @@
+import { days } from '@/shared/utils'
+
 export const IMAGE_TYPE = {
   JPEG: 'image/jpeg',
   PNG: 'image/png',
@@ -29,7 +31,7 @@ export const ABANDONED_FILES_JOB = 'remove-abandoned-files'
 
 export const ABANDONED_FILES_CRON = '0 3 * * *'
 
-export const ABANDONED_AFTER_MS = 24 * 60 * 60 * 1000
+export const ABANDONED_AFTER_MS = days(1)
 
 export const ABANDONED_FILES_LIMIT = 1000
 

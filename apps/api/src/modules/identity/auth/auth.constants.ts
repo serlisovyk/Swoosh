@@ -1,8 +1,9 @@
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { toSeconds, days, hours } from '@/shared/utils'
 
 export const SESSION_COOKIE_NAME = 'swoosh_session'
 
-export const SESSION_LIFETIME_SECONDS = 30 * 24 * 60 * 60
+export const SESSION_LIFETIME_SECONDS = toSeconds(days(30))
 
 export const EXPIRED_SESSIONS_JOB = 'remove-expired-sessions'
 
@@ -26,10 +27,10 @@ export const TOKEN_MAX_LENGTH = 64
 
 export const PASSWORD_RESET_JOB = 'request-password-reset'
 
-export const PASSWORD_RESET_LIFETIME_SECONDS = 60 * 60
+export const PASSWORD_RESET_LIFETIME_SECONDS = toSeconds(hours(1))
 
 export const EMAIL_CONFIRMATION_JOB = 'send-email-confirmation'
 
-export const EMAIL_CONFIRMATION_LIFETIME_SECONDS = 3 * 24 * 60 * 60
+export const EMAIL_CONFIRMATION_LIFETIME_SECONDS = toSeconds(days(3))
 
-export const EMAIL_CHANGE_LIFETIME_SECONDS = 3 * 24 * 60 * 60
+export const EMAIL_CHANGE_LIFETIME_SECONDS = toSeconds(days(3))

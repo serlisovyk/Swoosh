@@ -4,7 +4,7 @@ import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { ValidationException } from '@/common/validation'
 import { UsersService, type User } from '@/modules/identity/users'
-import { createToken, hashToken } from '@/shared/utils'
+import { createToken, hashToken, seconds } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import type {
   ConfirmEmailChangeInput,
@@ -47,7 +47,7 @@ export class EmailChangeService {
 
     const token = createToken()
     const expiresAt = new Date(
-      Date.now() + EMAIL_CHANGE_LIFETIME_SECONDS * 1000,
+      Date.now() + seconds(EMAIL_CHANGE_LIFETIME_SECONDS),
     )
 
     await this.databaseService.db.transaction(async (transaction) => {

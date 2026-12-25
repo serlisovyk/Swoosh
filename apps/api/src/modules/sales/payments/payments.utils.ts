@@ -8,6 +8,7 @@ import {
   type OrderRow,
   type PaymentStatus,
 } from '@/modules/sales/orders'
+import { toSeconds } from '@/shared/utils'
 import type { PayOrderInput } from './payments.input'
 import {
   CANCEL_PATH,
@@ -89,7 +90,7 @@ export function toSessionRequest(
     locale: PAYMENT_PAGE_LOCALE,
     client_reference_id: order.id,
     customer_email: order.email,
-    expires_at: Math.floor(payment.expiresAt.getTime() / 1000),
+    expires_at: toSeconds(payment.expiresAt.getTime()),
     line_items: [{ quantity: 1, price_data: price }],
     success_url: `${shopUrl}${SUCCESS_PATH}`,
     cancel_url: `${shopUrl}${CANCEL_PATH}`,

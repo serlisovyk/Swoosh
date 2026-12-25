@@ -1,5 +1,5 @@
-import { minutes } from '@nestjs/throttler'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.constants'
+import { minutes } from '@/shared/utils'
 
 export const ORDER_STATUS = {
   PROCESSING: 'PROCESSING',

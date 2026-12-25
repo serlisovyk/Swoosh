@@ -1,6 +1,8 @@
+import { toSeconds, minutes } from '@/shared/utils'
+
 export const JOB_QUEUE_OPTIONS = {
   retryLimit: 2,
-  retryDelay: 60,
+  retryDelay: toSeconds(minutes(1)),
   retryBackoff: true,
 }
 

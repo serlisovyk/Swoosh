@@ -1,6 +1,6 @@
-import { minutes } from '@nestjs/throttler'
 import type { Stripe } from 'stripe'
 import { PAYMENT_WAIT_HOURS } from '@swoosh/shared'
+import { minutes, hours, seconds } from '@/shared/utils'
 import type { Listed } from './payments.types'
 
 export const PAYMENT_SESSION_STATUS = {
@@ -16,17 +16,17 @@ export const PAYMENT_PAGE_LOCALE = 'en'
 
 export const CARD_METHOD = 'card'
 
-export const SESSION_LIFETIME_MS = 3_600_000
+export const SESSION_LIFETIME_MS = hours(1)
 
-export const MIN_SESSION_LIFETIME_MS = 1_860_000
+export const MIN_SESSION_LIFETIME_MS = minutes(31)
 
-export const PAYMENT_WAIT_MS = PAYMENT_WAIT_HOURS * 3_600_000
+export const PAYMENT_WAIT_MS = hours(PAYMENT_WAIT_HOURS)
 
 export const CHECK_PAYMENTS_JOB = 'check-payments'
 
 export const CHECK_PAYMENTS_CRON = '*/5 * * * *'
 
-export const CHECK_AFTER_MS = 300_000
+export const CHECK_AFTER_MS = minutes(5)
 
 export const CHECK_LIMIT = 20
 
@@ -36,7 +36,7 @@ export const CANCEL_PATH = '/payment/cancelled'
 
 export const PAY_ORDER_LIMIT = { limit: 10, ttl: minutes(1) }
 
-export const STRIPE_OPTIONS = { maxNetworkRetries: 2, timeout: 10_000 }
+export const STRIPE_OPTIONS = { maxNetworkRetries: 2, timeout: seconds(10) }
 
 export const SIGNATURE_HEADER = 'stripe-signature'
 

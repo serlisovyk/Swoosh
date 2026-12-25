@@ -5,7 +5,7 @@ import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/identity/users'
-import { createToken, hashToken } from '@/shared/utils'
+import { createToken, hashToken, seconds } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import { EmailConfirmationJobData, type ConfirmEmailInput } from './auth.input'
 import {
@@ -63,7 +63,7 @@ export class EmailConfirmationService {
 
     const token = createToken()
     const expiresAt = new Date(
-      Date.now() + EMAIL_CONFIRMATION_LIFETIME_SECONDS * 1000,
+      Date.now() + seconds(EMAIL_CONFIRMATION_LIFETIME_SECONDS),
     )
 
     await this.databaseService.db.transaction(async (transaction) => {
