@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
 import type { INestApplication } from '@nestjs/common'
 import {
@@ -11,77 +10,40 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { LOGIN } from '@tests/support/utils/account.constants'
+import { postLogin, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
+import {
+  acceptCaptcha,
+  sendWithCaptcha,
+} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
-
-const EMAIL = 'buyer@example.com'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import {
+  BAD_TOKEN,
+  EMAIL,
+  NEW_PASSWORD,
+  OLD_PASSWORD,
+  RESET,
+  RESET_DONE,
+  TOKEN,
+} from '@tests/support/utils/password-reset.constants'
+import { requestResetLetters } from '@tests/support/utils/password-reset.utils'
+import type { StoredToken } from '@tests/support/utils/tokens.types'
+import {
+  findStoredTokens,
+  insertToken as insertStoredToken,
+  readLinkToken,
+} from '@tests/support/utils/tokens.utils'
 
 const OTHER_EMAIL = 'other@example.com'
 
-const OLD_PASSWORD = 'old-secret'
-
-const NEW_PASSWORD = 'new-secret'
-
-const TOKEN = 'a-token-of-the-letter'
-
 const CHECK_INTERVAL_MS = 20
 
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
-const REGISTER = `mutation ($input: NewUserInput!) {
-  register(input: $input) { email }
-}`
-
-const LOGIN = `mutation ($input: LoginInput!) {
-  login(input: $input) { email }
-}`
-
-const REQUEST = `mutation ($input: RequestPasswordResetInput!) {
-  requestPasswordReset(input: $input)
-}`
-
-const RESET = `mutation ($input: ResetPasswordInput!) {
-  resetPassword(input: $input)
-}`
-
-const RESET_DONE = { data: { resetPassword: true } }
-
-const BAD_TOKEN = {
-  data: null,
-  errors: [
-    {
-      extensions: {
-        code: 'VALIDATION_FAILED',
-        fields: { token: 'INVALID' },
-      },
-    },
-  ],
-}
-
-interface Letter {
-  to: string
-  text: string
-}
-
-interface StoredToken {
-  tokenHash: string
-  secondsLeft: number
-}
-
-function toHash(token: string): string {
-  return createHash('sha256').update(token).digest('hex')
-}
-
-function readToken(letter: Letter | undefined): string {
-  const [, token] =
-    /localhost:3100\/reset-password\?token=([\w-]+)/.exec(letter?.text ?? '') ??
-    []
-
-  if (!token) throw new Error('The letter has no link')
-
-  return token
+function readToken(letter: QueuedLetter | undefined): string {
+  return readLinkToken(letter, 'reset-password')
 }
 
 describe('password reset', () => {
@@ -112,7 +74,7 @@ describe('password reset', () => {
     await app.close()
   })
 
-  async function ask(
+  function ask(
     query: string,
     variables?: object,
     cookie = '',
@@ -122,20 +84,12 @@ describe('password reset', () => {
     return postQuery(app, query, variables, headers)
   }
 
-  async function answer(query: string, input: object): Promise<unknown> {
-    const response = await ask(query, { input })
-
-    return response.json()
+  function answer(query: string, input: object): Promise<unknown> {
+    return sendWithCaptcha(app, query, { input })
   }
 
-  async function register(email = EMAIL): Promise<string> {
-    const response = await ask(REGISTER, {
-      input: { email, password: OLD_PASSWORD },
-    })
-
-    const [cookie = ''] = (response.headers.get('set-cookie') ?? '').split(';')
-
-    return cookie
+  function register(email = EMAIL): Promise<string> {
+    return registerCustomer(app, email, OLD_PASSWORD)
   }
 
   async function isSignedIn(cookie: string): Promise<boolean> {
@@ -147,48 +101,34 @@ describe('password reset', () => {
   }
 
   async function canSignIn(password: string): Promise<boolean> {
-    const body = await answer(LOGIN, { email: EMAIL, password })
+    const response = await postLogin(app, EMAIL, password)
 
-    return JSON.stringify(body).includes('"login":{')
+    const body = await response.text()
+
+    return body.includes('"login":{')
   }
 
   function reset(token = TOKEN, password = NEW_PASSWORD): Promise<unknown> {
     return answer(RESET, { token, password })
   }
 
-  async function insertToken(lifetime = '1 hour'): Promise<void> {
-    await database.db.$client.query(
-      `insert into one_time_tokens (user_id, purpose, token_hash, expires_at)
-      select id, 'PASSWORD_RESET', $1, now() + $2::interval
-      from users where email = $3`,
-      [toHash(TOKEN), lifetime, EMAIL],
-    )
+  function insertToken(lifetime = '1 hour'): Promise<void> {
+    return insertStoredToken(database, {
+      email: EMAIL,
+      purpose: 'PASSWORD_RESET',
+      token: TOKEN,
+      lifetime,
+    })
   }
 
   async function findTokens(): Promise<StoredToken[]> {
-    const { rows } = await database.db.$client.query<StoredToken>(
-      `select token_hash as "tokenHash",
-        extract(epoch from expires_at - now())::float as "secondsLeft"
-      from one_time_tokens where purpose = 'PASSWORD_RESET'`,
-    )
+    const tokens = await findStoredTokens(database)
 
-    return rows
+    return tokens.filter(({ purpose }) => purpose === 'PASSWORD_RESET')
   }
 
-  async function requestLetters(email = EMAIL): Promise<Letter[]> {
-    await database.db.$client.query('delete from pgboss.job')
-
-    await answer(REQUEST, { email })
-
-    await waitForJob(database, 'request-password-reset', 'completed')
-
-    const { rows } = await database.db.$client.query<Letter>(
-      `select data->>'to' as "to", data->>'text' as text
-      from pgboss.job
-      where name = 'send-email' and data->>'subject' like 'Password reset%'`,
-    )
-
-    return rows
+  function requestLetters(email = EMAIL): Promise<QueuedLetter[]> {
+    return requestResetLetters(app, email)
   }
 
   async function waitForDelayedInsert(): Promise<void> {

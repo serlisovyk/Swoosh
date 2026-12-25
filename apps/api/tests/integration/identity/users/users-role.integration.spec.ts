@@ -14,6 +14,7 @@ import {
   type UserRole,
 } from '@/modules/identity/users'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
@@ -26,10 +27,6 @@ const PASSWORD = 'secret123'
 const CHANGE_ROLE = `mutation ($input: ChangeUserRoleInput!) {
   changeUserRole(input: $input) { email role }
 }`
-
-function refusal(code: string): object {
-  return { data: null, errors: [{ extensions: { code } }] }
-}
 
 describe('change of a role', () => {
   let app: INestApplication

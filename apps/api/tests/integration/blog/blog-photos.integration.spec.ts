@@ -12,6 +12,7 @@ import { ARTICLE_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { sendQuery } from '@tests/support/utils/app.utils'
 import {
   ARTICLE_PHOTOS_JOB,
@@ -26,7 +27,6 @@ import {
   findArticlePhotos,
   toCoverInput,
 } from '@tests/support/utils/article-photos.utils'
-import { refusal } from '@tests/support/utils/cart.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import type { DescribedPhotoAnswer } from '@tests/support/utils/photo-answers.types'

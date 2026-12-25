@@ -10,30 +10,18 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import { setRole } from '@tests/support/utils/products.utils'
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
-
-const CREATE = `mutation ($input: UploadInput!) {
-  createUpload(input: $input) { id url }
-}`
-
-const FINISH = `mutation ($id: ID!) {
-  finishUpload(id: $id) { id url }
-}`
-
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-interface CreateUploadAnswer {
-  data: { createUpload: Upload }
-}
-
-function isCreateUploadAnswer(value: unknown): value is CreateUploadAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
+import {
+  createUploadAs,
+  finishUploadAs,
+} from '@tests/support/utils/uploads.utils'
 
 describe('uploads', () => {
   let app: INestApplication
@@ -62,26 +50,16 @@ describe('uploads', () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
+  function changeRole(role: string): Promise<void> {
+    return setRole(app, role)
   }
 
-  async function createUpload(
-    contentType: string,
-    size: number,
-  ): Promise<Upload> {
-    const answer = await askAs(app, cookie, CREATE, {
-      input: { contentType, size },
-    })
-
-    if (!isCreateUploadAnswer(answer))
-      throw new Error('No upload in the answer')
-
-    return answer.data.createUpload
+  function createUpload(contentType: string, size: number): Promise<Upload> {
+    return createUploadAs(app, cookie, contentType, size)
   }
 
   function finish(id: string): Promise<unknown> {
-    return askAs(app, cookie, FINISH, { id })
+    return finishUploadAs(app, cookie, id)
   }
 
   function take(id: string): Promise<void> {

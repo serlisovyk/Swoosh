@@ -11,8 +11,9 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { findSizeId, findStock, refusal } from '@tests/support/utils/cart.utils'
+import { findSizeId, findStock } from '@tests/support/utils/cart.utils'
 import { startWhileLocked } from '@tests/support/utils/database.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {

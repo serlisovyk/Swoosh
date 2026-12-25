@@ -10,20 +10,36 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { addToCart, findSizeId, refusal } from '@tests/support/utils/cart.utils'
 import {
-  resetDatabase,
+  ADMIN_EMAIL,
+  DELETED,
+  EMAIL,
+  INPUT,
+  ORDER,
+  PASSWORD,
+} from '@tests/support/utils/account-deletion.constants'
+import {
+  emptyShopOfBuyers,
+  findBuyers,
+  findStock,
+} from '@tests/support/utils/account-deletion.utils'
+import {
+  CHANGE_PASSWORD,
+  DELETE_ACCOUNT,
+} from '@tests/support/utils/account.constants'
+import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
+import {
   startInTurnWhileLocked,
   startWhileUsersAreReadOnly,
 } from '@tests/support/utils/database.utils'
-import { createJobsApp, waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
+import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import {
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
-  PICKUP_ORDER,
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
@@ -35,26 +51,6 @@ import { REFUND_ORDER } from '@tests/support/utils/payments.constants'
 import { fakeStripe } from '@tests/support/utils/payments.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const EMAIL = 'jane@example.com'
-
-const ADMIN_EMAIL = 'admin@example.com'
-
-const PASSWORD = 'secret123'
-
-const DELETE_ACCOUNT = `mutation ($input: DeleteAccountInput!) {
-  deleteAccount(input: $input)
-}`
-
-const CHANGE_PASSWORD = `mutation ($input: ChangePasswordInput!) {
-  changePassword(input: $input)
-}`
-
-const INPUT = { currentPassword: PASSWORD }
-
-const ORDER = { ...PICKUP_ORDER, expectedTotal: FULL_PRICE }
-
-const DELETED = { data: { deleteAccount: true } }
-
 describe('deletion of an account', () => {
   let app: INestApplication
   let database: DatabaseService
@@ -63,13 +59,7 @@ describe('deletion of an account', () => {
   let sizeId: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await createOrderProducts(app)
@@ -80,12 +70,7 @@ describe('deletion of an account', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from pgboss.job')
-    await query(`delete from users where email <> '${ADMIN_EMAIL}'`)
-    await query('update product_sizes set stock = 5')
-    await query("update users set role = 'ADMIN'")
+    await emptyShopOfBuyers(app)
 
     buyer = await registerCustomer(app, EMAIL, PASSWORD)
   })
@@ -110,16 +95,8 @@ describe('deletion of an account', () => {
     return askAs(app, as, DELETE_ACCOUNT, { input })
   }
 
-  function findBuyers(): Promise<unknown[]> {
-    return rows(`select from users where email = '${EMAIL}'`)
-  }
-
   function order(): Promise<string> {
     return placeOrder(app, sizeId, ORDER, buyer)
-  }
-
-  function findStock(): Promise<unknown[]> {
-    return rows('select id, stock from product_sizes order by id')
   }
 
   function completeOrder(id: string, as = admin): Promise<unknown> {
@@ -168,7 +145,7 @@ describe('deletion of an account', () => {
         { value: { data: { changePassword: true } } },
         { value: refusal('VALIDATION_FAILED', { currentPassword: 'INVALID' }) },
       ])
-      expect(await findBuyers()).toHaveLength(1)
+      expect(await findBuyers(app)).toHaveLength(1)
     })
 
     test('lets an order that is being made finish', async () => {
@@ -195,7 +172,7 @@ describe('deletion of an account', () => {
     test('refuses an order that comes during the deletion', async () => {
       await addToCart(app, sizeId, 1, buyer)
 
-      const stock = await findStock()
+      const stock = await findStock(app)
 
       const results = await startInTurnWhileLocked<unknown>(
         database,
@@ -209,7 +186,7 @@ describe('deletion of an account', () => {
         { value: { body: refusal('VALIDATION_FAILED', { cart: 'REQUIRED' }) } },
       ])
       expect(await rows('select from orders')).toEqual([])
-      expect(await findStock()).toEqual(stock)
+      expect(await findStock(app)).toEqual(stock)
     })
 
     test('lets a refund of an own order finish', async () => {

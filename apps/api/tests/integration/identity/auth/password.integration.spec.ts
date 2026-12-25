@@ -9,6 +9,7 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { UsersService } from '@/modules/identity/users'
+import { CHANGE_PASSWORD } from '@tests/support/utils/account.constants'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
@@ -17,10 +18,6 @@ import { resetDatabase } from '@tests/support/utils/database.utils'
 const EMAIL = 'buyer@example.com'
 
 const INPUT = { currentPassword: 'secret123', password: 'another-secret' }
-
-const CHANGE_PASSWORD = `mutation ($input: ChangePasswordInput!) {
-  changePassword(input: $input)
-}`
 
 const CHANGED = { data: { changePassword: true } }
 

@@ -11,6 +11,7 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import {
   ARTICLE_FIELDS,
@@ -19,7 +20,6 @@ import {
   SIZES_ARTICLE,
 } from '@tests/support/utils/articles.constants'
 import { createArticle } from '@tests/support/utils/articles.utils'
-import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 

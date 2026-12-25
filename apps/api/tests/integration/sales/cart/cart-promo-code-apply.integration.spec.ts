@@ -10,9 +10,10 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { addToCart, findSizeId, refusal } from '@tests/support/utils/cart.utils'
+import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
   FULL_PRICE,

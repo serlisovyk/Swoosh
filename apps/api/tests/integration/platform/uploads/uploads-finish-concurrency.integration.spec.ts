@@ -10,36 +10,24 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
-import { type Upload } from '@/modules/platform/uploads'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import type { Upload } from '@/modules/platform/uploads'
+import { registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import { setRole } from '@tests/support/utils/products.utils'
 import {
   HTML_FILE,
   PNG_FILE,
 } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
-
-const CREATE = `mutation ($input: UploadInput!) {
-  createUpload(input: $input) { id url }
-}`
-
-const FINISH = `mutation ($id: ID!) {
-  finishUpload(id: $id) { id url }
-}`
-
-interface CreateUploadAnswer {
-  data: { createUpload: Upload }
-}
-
-function isCreateUploadAnswer(value: unknown): value is CreateUploadAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
+import {
+  createUploadAs,
+  fetchPublicFile,
+  findUploadKey,
+  finishUploadAs,
+} from '@tests/support/utils/uploads.utils'
 
 describe('uploads', () => {
   let app: INestApplication
@@ -68,38 +56,24 @@ describe('uploads', () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
+  function changeRole(role: string): Promise<void> {
+    return setRole(app, role)
   }
 
-  async function createUpload(
-    contentType: string,
-    size: number,
-  ): Promise<Upload> {
-    const answer = await askAs(app, cookie, CREATE, {
-      input: { contentType, size },
-    })
-
-    if (!isCreateUploadAnswer(answer))
-      throw new Error('No upload in the answer')
-
-    return answer.data.createUpload
+  function createUpload(contentType: string, size: number): Promise<Upload> {
+    return createUploadAs(app, cookie, contentType, size)
   }
 
   function finish(id: string): Promise<unknown> {
-    return askAs(app, cookie, FINISH, { id })
+    return finishUploadAs(app, cookie, id)
   }
 
-  async function findKey(): Promise<string> {
-    const { rows } = await database.db.$client.query<{ key: string }>(
-      'select key from files',
-    )
-
-    return rows[0]?.key ?? ''
+  function findKey(): Promise<string> {
+    return findUploadKey(app)
   }
 
   function findPublic(key: string): Promise<Response> {
-    return fetch(app.get(StorageService).toPublicUrl(`files/${key}`))
+    return fetchPublicFile(app, key)
   }
 
   test('keeps the checked file when the link is used again', async () => {
@@ -184,7 +158,7 @@ describe('uploads', () => {
       return isCopied
     })
 
-    expect(await finish(id)).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+    expect(await finish(id)).toMatchObject(refusal('NOT_FOUND'))
 
     jest.restoreAllMocks()
   })
@@ -203,7 +177,7 @@ describe('uploads', () => {
       return copy(...args)
     })
 
-    expect(await finish(id)).toMatchObject(refusal({ code: 'CONFLICT' }))
+    expect(await finish(id)).toMatchObject(refusal('CONFLICT'))
     expect((await findPublic(await findKey())).ok).toBe(false)
     expect(await finish(id)).toHaveProperty('data.finishUpload.url')
 

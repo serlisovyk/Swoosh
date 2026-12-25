@@ -10,18 +10,34 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import {
+  ADMIN_EMAIL,
+  DELETED,
+  EMAIL,
+  INPUT,
+  ORDER,
+  PASSWORD,
+} from '@tests/support/utils/account-deletion.constants'
+import {
+  emptyShopOfBuyers,
+  findBuyers,
+  findStock,
+} from '@tests/support/utils/account-deletion.utils'
+import { DELETE_ACCOUNT } from '@tests/support/utils/account.constants'
+import {
+  askAs,
+  postLogin,
+  registerCustomer,
+} from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
+import { postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { addToCart, findSizeId, refusal } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADMIN_ORDER,
   CHANGE_ORDER_STATUS,
-  FULL_PRICE,
   MY_ORDERS,
-  PICKUP_ORDER,
 } from '@tests/support/utils/orders.constants'
 import {
   confirmEmail,
@@ -30,28 +46,6 @@ import {
   selectRows,
 } from '@tests/support/utils/orders.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const EMAIL = 'jane@example.com'
-
-const ADMIN_EMAIL = 'admin@example.com'
-
-const PASSWORD = 'secret123'
-
-const DELETE_ACCOUNT = `mutation ($input: DeleteAccountInput!) {
-  deleteAccount(input: $input)
-}`
-
-const LOGIN = `mutation ($input: LoginInput!) {
-  login(input: $input) { email }
-}`
-
-const INPUT = { currentPassword: PASSWORD }
-
-const ORDER = { ...PICKUP_ORDER, expectedTotal: FULL_PRICE }
-
-const DELETED = { data: { deleteAccount: true } }
-
-const UNAUTHORIZED = { errors: [{ extensions: { code: 'UNAUTHORIZED' } }] }
 
 const LAST_ADMIN = {
   errors: [
@@ -62,6 +56,10 @@ const LAST_ADMIN = {
   ],
 }
 
+const UNAUTHORIZED = {
+  errors: [{ extensions: { code: 'UNAUTHORIZED' } }],
+}
+
 describe('deletion of an account', () => {
   let app: INestApplication
   let database: DatabaseService
@@ -70,13 +68,7 @@ describe('deletion of an account', () => {
   let sizeId: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await createOrderProducts(app)
@@ -87,12 +79,7 @@ describe('deletion of an account', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from pgboss.job')
-    await query(`delete from users where email <> '${ADMIN_EMAIL}'`)
-    await query('update product_sizes set stock = 5')
-    await query("update users set role = 'ADMIN'")
+    await emptyShopOfBuyers(app)
 
     buyer = await registerCustomer(app, EMAIL, PASSWORD)
   })
@@ -122,16 +109,9 @@ describe('deletion of an account', () => {
   }
 
   async function logIn(): Promise<unknown> {
-    const input = { email: EMAIL, password: PASSWORD }
-    const headers = { 'cf-turnstile-token': 'a-token' }
-
-    const response = await postQuery(app, LOGIN, { input }, headers)
+    const response = await postLogin(app, EMAIL, PASSWORD)
 
     return response.json()
-  }
-
-  function findBuyers(): Promise<unknown[]> {
-    return rows(`select from users where email = '${EMAIL}'`)
   }
 
   function order(): Promise<string> {
@@ -143,10 +123,6 @@ describe('deletion of an account', () => {
       `select to_jsonb(orders) - 'user_id' as "order", to_jsonb(order_items)
          as line from orders join order_items on order_id = id`,
     )
-  }
-
-  function findStock(): Promise<unknown[]> {
-    return rows('select id, stock from product_sizes order by id')
   }
 
   function completeOrder(id: string, as = admin): Promise<unknown> {
@@ -166,7 +142,7 @@ describe('deletion of an account', () => {
     expect(response.headers.get('set-cookie')).toContain(
       'swoosh_session=; Max-Age=0',
     )
-    expect(await findBuyers()).toEqual([])
+    expect(await findBuyers(app)).toEqual([])
   })
 
   test('ends the sessions of every device', async () => {
@@ -214,12 +190,12 @@ describe('deletion of an account', () => {
     const id = await order()
 
     const orders = await findOrders()
-    const stock = await findStock()
+    const stock = await findStock(app)
 
     await remove()
 
     expect(await findOrders()).toEqual(orders)
-    expect(await findStock()).toEqual(stock)
+    expect(await findStock(app)).toEqual(stock)
     expect(await rows('select user_id from orders')).toEqual([
       { user_id: null },
     ])

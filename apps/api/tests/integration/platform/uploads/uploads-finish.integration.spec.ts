@@ -11,11 +11,14 @@ import {
 import { IMAGE_MAX_BYTES } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
-import { type Upload } from '@/modules/platform/uploads'
+import type { Upload } from '@/modules/platform/uploads'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import { setRole } from '@tests/support/utils/products.utils'
 import {
   HTML_FILE,
   JPEG_FILE,
@@ -23,34 +26,19 @@ import {
   WEBP_FILE,
 } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
-
-const CREATE = `mutation ($input: UploadInput!) {
-  createUpload(input: $input) { id url }
-}`
-
-const FINISH = `mutation ($id: ID!) {
-  finishUpload(id: $id) { id url }
-}`
-
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-interface CreateUploadAnswer {
-  data: { createUpload: Upload }
-}
-
-function isCreateUploadAnswer(value: unknown): value is CreateUploadAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
+import {
+  CREATE_UPLOAD,
+  FINISH_UPLOAD,
+} from '@tests/support/utils/uploads.constants'
+import {
+  createUploadAs,
+  fetchPublicFile,
+  findUploadKey,
+  finishUploadAs,
+} from '@tests/support/utils/uploads.utils'
 
 function invalid(field: string): object {
-  return refusal({
-    code: 'VALIDATION_FAILED',
-    fields: { [field]: 'INVALID' },
-  })
+  return refusal('VALIDATION_FAILED', { [field]: 'INVALID' })
 }
 
 describe('uploads', () => {
@@ -80,34 +68,20 @@ describe('uploads', () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
+  function changeRole(role: string): Promise<void> {
+    return setRole(app, role)
   }
 
-  async function createUpload(
-    contentType: string,
-    size: number,
-  ): Promise<Upload> {
-    const answer = await askAs(app, cookie, CREATE, {
-      input: { contentType, size },
-    })
-
-    if (!isCreateUploadAnswer(answer))
-      throw new Error('No upload in the answer')
-
-    return answer.data.createUpload
+  function createUpload(contentType: string, size: number): Promise<Upload> {
+    return createUploadAs(app, cookie, contentType, size)
   }
 
   function finish(id: string): Promise<unknown> {
-    return askAs(app, cookie, FINISH, { id })
+    return finishUploadAs(app, cookie, id)
   }
 
-  async function findKey(): Promise<string> {
-    const { rows } = await database.db.$client.query<{ key: string }>(
-      'select key from files',
-    )
-
-    return rows[0]?.key ?? ''
+  function findKey(): Promise<string> {
+    return findUploadKey(app)
   }
 
   function findUpload(key: string): Promise<object | undefined> {
@@ -115,7 +89,7 @@ describe('uploads', () => {
   }
 
   function findPublic(key: string): Promise<Response> {
-    return fetch(app.get(StorageService).toPublicUrl(`files/${key}`))
+    return fetchPublicFile(app, key)
   }
 
   async function countFiles(): Promise<number | null> {
@@ -190,17 +164,13 @@ describe('uploads', () => {
   test('says that nothing was uploaded', async () => {
     const { id } = await createUpload('image/png', PNG_FILE.length)
 
-    expect(await finish(id)).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+    expect(await finish(id)).toMatchObject(refusal('NOT_FOUND'))
     expect(await countFiles()).toBe(1)
   })
 
   test('says that there is no upload with an id', async () => {
-    expect(await finish(UNKNOWN_ID)).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
-    )
-    expect(await finish('picture')).toMatchObject(
-      refusal({ code: 'BAD_REQUEST' }),
-    )
+    expect(await finish(UNKNOWN_ID)).toMatchObject(refusal('NOT_FOUND'))
+    expect(await finish('picture')).toMatchObject(refusal('BAD_REQUEST'))
   })
 
   test.each([
@@ -213,7 +183,7 @@ describe('uploads', () => {
       'size',
     ],
   ])('gives no link for %s', async (_, input, field) => {
-    expect(await askAs(app, cookie, CREATE, { input })).toMatchObject(
+    expect(await askAs(app, cookie, CREATE_UPLOAD, { input })).toMatchObject(
       invalid(field),
     )
     expect(await countFiles()).toBe(0)
@@ -229,12 +199,12 @@ describe('uploads', () => {
     const headers = role ? { cookie } : undefined
 
     for (const [mutation, variables] of [
-      [CREATE, { input: { contentType: 'image/png', size: 1 } }],
-      [FINISH, { id: UNKNOWN_ID }],
+      [CREATE_UPLOAD, { input: { contentType: 'image/png', size: 1 } }],
+      [FINISH_UPLOAD, { id: UNKNOWN_ID }],
     ] as const) {
       const response = await postQuery(app, mutation, variables, headers)
 
-      expect(await response.json()).toMatchObject(refusal({ code }))
+      expect(await response.json()).toMatchObject(refusal(code))
     }
 
     expect(await countFiles()).toBe(0)

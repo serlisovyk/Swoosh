@@ -83,3 +83,12 @@ export async function resetDatabase({ db }: DatabaseService): Promise<void> {
 
   await migrate(db, { migrationsFolder: 'drizzle' })
 }
+
+export async function queryRows<T extends object>(
+  { db }: DatabaseService,
+  text: string,
+): Promise<T[]> {
+  const { rows } = await db.$client.query<T>(text)
+
+  return rows
+}

@@ -9,20 +9,16 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { LOGIN } from '@tests/support/utils/account.constants'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 
 const INPUT = { email: 'buyer@example.com', password: 'secret123' }
 
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
 const REGISTER = `mutation ($input: NewUserInput!) {
   register(input: $input) { email role }
-}`
-
-const LOGIN = `mutation ($input: LoginInput!) {
-  login(input: $input) { email }
 }`
 
 const REFUSED_SIGN_IN = {

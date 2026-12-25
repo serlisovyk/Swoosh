@@ -10,29 +10,22 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
+import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import {
+  acceptCaptcha,
+  sendWithCaptcha,
+} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
-const CREATE = `mutation ($input: IndividualOrderInput!) {
-  createIndividualOrder(input: $input)
-}`
-
-const ORDER = {
-  name: 'Jane',
-  phone: '12025550123',
-  email: 'jane@example.com',
-  message: 'Looking for Air Max 90, size 42',
-}
+import { CREATE, ORDER } from '@tests/support/utils/individual-orders.constants'
+import { readIndividualOrders } from '@tests/support/utils/individual-orders.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import {
+  createJobsApp,
+  readQueuedLetters,
+} from '@tests/support/utils/jobs.utils'
 
 const TAKEN_IN = { data: { createIndividualOrder: true } }
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 describe('individual orders', () => {
   let app: INestApplication
@@ -65,34 +58,20 @@ describe('individual orders', () => {
     await app.close()
   })
 
-  async function ask(
-    query: string,
-    variables?: object,
-    headers: Record<string, string> = {},
-  ): Promise<unknown> {
-    const response = await postQuery(app, query, variables, headers)
-
-    return response.json()
+  function ask(query: string, variables: object): Promise<unknown> {
+    return sendQuery(app, query, variables)
   }
 
   function send(input: object = ORDER): Promise<unknown> {
-    return ask(CREATE, { input }, CAPTCHA_HEADERS)
+    return sendWithCaptcha(app, CREATE, { input })
   }
 
-  async function readOrders(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<object>(
-      'select name, phone, email, message, status from individual_orders',
-    )
-
-    return rows
+  function readOrders(): Promise<unknown[]> {
+    return readIndividualOrders(database)
   }
 
-  async function readLetters(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<{ data: object }>(
-      "select data from pgboss.job where name = 'send-email'",
-    )
-
-    return rows.map(({ data }) => data)
+  function readLetters(): Promise<QueuedLetter[]> {
+    return readQueuedLetters(database)
   }
 
   describe('from a guest', () => {
@@ -149,7 +128,7 @@ describe('individual orders', () => {
     ])('refuses %j at its field', async (changes, fields) => {
       const body = await send({ ...ORDER, ...changes })
 
-      expect(body).toMatchObject(refusal({ code: 'VALIDATION_FAILED', fields }))
+      expect(body).toMatchObject(refusal('VALIDATION_FAILED', fields))
       expect(await readOrders()).toEqual([])
       expect(await readLetters()).toEqual([])
     })
@@ -157,7 +136,7 @@ describe('individual orders', () => {
     test('refuses a request without the captcha', async () => {
       const body = await ask(CREATE, { input: ORDER })
 
-      expect(body).toMatchObject(refusal({ code: 'CAPTCHA_FAILED' }))
+      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
       expect(await readOrders()).toEqual([])
     })
 
@@ -167,7 +146,7 @@ describe('individual orders', () => {
       }
 
       expect(await send()).toMatchObject(
-        refusal({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
+        refusalWith({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
       )
       expect(await readOrders()).toHaveLength(5)
     })
@@ -182,7 +161,7 @@ describe('individual orders', () => {
         throw new Error('the letter was not queued')
       })
 
-      expect(await send()).toMatchObject(refusal({ code: 'INTERNAL' }))
+      expect(await send()).toMatchObject(refusal('INTERNAL'))
       expect(await readOrders()).toEqual([])
       expect(await readLetters()).toEqual([])
     })

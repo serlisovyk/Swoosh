@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
 import {
   afterAll,
@@ -11,12 +10,37 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import {
+  askAs,
+  postLogin,
+  readSessionCookie,
+  registerAndDropLetter,
+  registerCustomer,
+} from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { findSizeId, refusal } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp, waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import { findSizeId } from '@tests/support/utils/cart.utils'
+import { queryRows } from '@tests/support/utils/database.utils'
+import {
+  BAD_TOKEN,
+  CONFIRM,
+  CONFIRMED,
+  EMAIL,
+  INPUT,
+  ME,
+  NEW_EMAIL,
+  OTHER_EMAIL,
+  PASSWORD,
+  THIRD_EMAIL,
+  UNAUTHORIZED,
+} from '@tests/support/utils/email-change.constants'
+import { requestAndReadEmailChange } from '@tests/support/utils/email-change.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import {
+  readQueuedLetters,
+  waitForAllJobs,
+} from '@tests/support/utils/jobs.utils'
 import {
   FULL_PRICE,
   MY_ORDERS,
@@ -27,71 +51,15 @@ import {
   placeOrder,
 } from '@tests/support/utils/orders.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const EMAIL = 'buyer@example.com'
-
-const NEW_EMAIL = 'jane@example.com'
-
-const OTHER_EMAIL = 'stranger@example.com'
-
-const PASSWORD = 'old-secret'
-
-const THIRD_EMAIL = 'john@example.com'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
-const INPUT = { email: NEW_EMAIL, currentPassword: PASSWORD }
-
-const REQUEST = `mutation ($input: RequestEmailChangeInput!) {
-  requestEmailChange(input: $input)
-}`
-
-const CONFIRM = `mutation ($input: ConfirmEmailChangeInput!) {
-  confirmEmailChange(input: $input)
-}`
-
-const LOGIN = `mutation ($input: LoginInput!) {
-  login(input: $input) { email }
-}`
-
-const ME = '{ me { email emailConfirmedAt } }'
-
-const CONFIRMED = { data: { confirmEmailChange: true } }
-
-const TOKEN = 'a-token-of-the-letter'
-
-const BAD_TOKEN = refusal('VALIDATION_FAILED', { token: 'INVALID' })
+import type { StoredToken } from '@tests/support/utils/tokens.types'
+import {
+  findStoredTokens,
+  insertToken as insertStoredToken,
+} from '@tests/support/utils/tokens.utils'
 
 const TAKEN = refusal('VALIDATION_FAILED', { email: 'TAKEN' })
 
-const UNAUTHORIZED = refusal('UNAUTHORIZED')
-
-interface Letter {
-  to: string
-  subject: string
-  text: string
-}
-
-interface StoredToken {
-  tokenHash: string
-  newEmail: string
-  secondsLeft: number
-}
-
-function readToken(letter: Letter | undefined): string {
-  const [, token] =
-    /localhost:3100\/confirm-email-change\?token=([\w-]+)/.exec(
-      letter?.text ?? '',
-    ) ?? []
-
-  if (!token) throw new Error('The letter has no link')
-
-  return token
-}
-
-function toHash(token: string): string {
-  return createHash('sha256').update(token).digest('hex')
-}
+const TOKEN = 'a-token-of-the-letter'
 
 describe('change of the email', () => {
   let app: INestApplication
@@ -100,13 +68,7 @@ describe('change of the email', () => {
   let sizeId: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -135,54 +97,29 @@ describe('change of the email', () => {
     await app.close()
   })
 
-  async function query<T extends object>(text: string): Promise<T[]> {
-    const { rows } = await database.db.$client.query<T>(text)
-
-    return rows
+  function query<T extends object>(text: string): Promise<T[]> {
+    return queryRows<T>(database, text)
   }
 
-  async function signUp(email: string): Promise<string> {
-    const session = await registerCustomer(app, email, PASSWORD)
-
-    await waitForAllJobs(database, 'send-email-confirmation')
-
-    await query('delete from pgboss.job')
-    await query('delete from one_time_tokens')
-
-    return session
+  function signUp(email: string): Promise<string> {
+    return registerAndDropLetter(app, email, PASSWORD)
   }
 
-  function request(input: object = INPUT, as = cookie): Promise<unknown> {
-    return askAs(app, as, REQUEST, { input })
+  function findLetters(): Promise<QueuedLetter[]> {
+    return readQueuedLetters(database)
   }
 
-  function findLetters(): Promise<Letter[]> {
-    return query<Letter>(
-      `select data->>'to' as "to", data->>'subject' as subject,
-        data->>'text' as text
-      from pgboss.job where name = 'send-email'`,
-    )
+  async function findTokens(): Promise<StoredToken[]> {
+    const tokens = await findStoredTokens(database)
+
+    return tokens.filter(({ purpose }) => purpose === 'EMAIL_CHANGE')
   }
 
-  function findTokens(): Promise<StoredToken[]> {
-    return query<StoredToken>(
-      `select token_hash as "tokenHash", new_email as "newEmail",
-        extract(epoch from expires_at - now())::float as "secondsLeft"
-      from one_time_tokens where purpose = 'EMAIL_CHANGE'`,
-    )
-  }
-
-  async function requestAndReadToken(
+  function requestAndReadToken(
     input: object = INPUT,
     as = cookie,
   ): Promise<string> {
-    await request(input, as)
-
-    const [letter] = await findLetters()
-
-    await query('delete from pgboss.job')
-
-    return readToken(letter)
+    return requestAndReadEmailChange(app, as, input)
   }
 
   function confirm(token: string, as = cookie): Promise<unknown> {
@@ -194,25 +131,17 @@ describe('change of the email', () => {
   }
 
   async function logIn(email: string, password = PASSWORD): Promise<string> {
-    const input = { email, password }
-
-    const response = await postQuery(app, LOGIN, { input }, CAPTCHA_HEADERS)
-
-    const [session = ''] = (response.headers.get('set-cookie') ?? '').split(';')
-
-    return session
+    return readSessionCookie(await postLogin(app, email, password))
   }
 
-  async function insertToken(
-    purpose: string,
-    lifetime = '1 hour',
-  ): Promise<void> {
-    await database.db.$client.query(
-      `insert into one_time_tokens
-        (user_id, purpose, token_hash, new_email, expires_at)
-      select id, $1, $2, $3, now() + $4::interval from users where email = $5`,
-      [purpose, toHash(TOKEN), NEW_EMAIL, lifetime, EMAIL],
-    )
+  function insertToken(purpose: string, lifetime = '1 hour'): Promise<void> {
+    return insertStoredToken(database, {
+      email: EMAIL,
+      purpose,
+      token: TOKEN,
+      lifetime,
+      newEmail: NEW_EMAIL,
+    })
   }
 
   describe('the confirmation', () => {

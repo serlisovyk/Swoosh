@@ -16,13 +16,11 @@ import {
   toFileKey,
   toUploadKey,
 } from '@/modules/platform/uploads'
+import { DELETED } from '@tests/support/utils/account-deletion.constants'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import {
-  resetDatabase,
-  startInTurnWhileLocked,
-} from '@tests/support/utils/database.utils'
+import { startInTurnWhileLocked } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import { countSizeObjects } from '@tests/support/utils/photos.utils'
 import {
@@ -57,8 +55,6 @@ const DELETE_ACCOUNT = `mutation {
   deleteAccount(input: { currentPassword: "secret123" })
 }`
 
-const DELETED = { data: { deleteAccount: true } }
-
 interface StoredFile {
   key: string
 }
@@ -80,13 +76,7 @@ describe('files of a deleted account', () => {
   let productId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await registerAdmin(app)

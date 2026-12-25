@@ -4,7 +4,7 @@ import { createApp } from '@/app.factory'
 import type { DatabaseService } from '@/common/database'
 import { JobsService, type JobDefinition } from '@/common/jobs'
 import { JOB_CHECK_INTERVAL_MS, JOB_CHECK_LIMIT } from './jobs.constants'
-import type { StoredJob } from './jobs.types'
+import type { QueuedLetter, StoredJob } from './jobs.types'
 
 export async function createJobsApp(
   ...jobs: JobDefinition[]
@@ -52,4 +52,14 @@ export async function waitForAllJobs(
   }
 
   throw new Error('The jobs did not complete')
+}
+
+export async function readQueuedLetters({
+  db,
+}: DatabaseService): Promise<QueuedLetter[]> {
+  const { rows } = await db.$client.query<{ data: QueuedLetter }>(
+    "select data from pgboss.job where name = 'send-email'",
+  )
+
+  return rows.map(({ data }) => data)
 }

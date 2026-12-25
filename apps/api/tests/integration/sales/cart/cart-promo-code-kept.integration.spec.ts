@@ -11,18 +11,14 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   CLEAR_CART,
   REMOVE_CART_ITEM,
 } from '@tests/support/utils/cart.constants'
-import {
-  addToCart,
-  askCart,
-  findSizeId,
-  refusal,
-} from '@tests/support/utils/cart.utils'
+import { addToCart, askCart, findSizeId } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
   FULL_PRICE,

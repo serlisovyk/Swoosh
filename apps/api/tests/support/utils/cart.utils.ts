@@ -5,12 +5,6 @@ import { createProduct, insertCategory, registerAdmin } from './products.utils'
 import { ADD_TO_CART, CART } from './cart.constants'
 import type { CartReply } from './cart.types'
 
-export function refusal(code: string, fields?: object): object {
-  const extensions = fields ? { code, fields } : { code }
-
-  return { data: null, errors: [{ extensions }] }
-}
-
 export async function askCart(
   app: INestApplication,
   query: string,

@@ -10,13 +10,21 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { askAs } from '@tests/support/utils/account.utils'
+import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
+import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import {
+  acceptCaptcha,
+  sendWithCaptcha,
+} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
+import { readIdByName, signInAs } from '@tests/support/utils/forms.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import {
+  createJobsApp,
+  readQueuedLetters,
+} from '@tests/support/utils/jobs.utils'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 
 const CREATE = `mutation ($input: ContactRequestInput!) {
   createContactRequest(input: $input)
@@ -41,13 +49,7 @@ const LIST_IDS = `query {
 
 const DELETE = 'mutation ($id: ID!) { deleteContactRequest(id: $id) }'
 
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
 const TAKEN_IN = { data: { createContactRequest: true } }
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 function page(total: number, ...names: string[]): object {
   return {
@@ -88,18 +90,12 @@ describe('contact requests', () => {
     await app.close()
   })
 
-  async function ask(
-    query: string,
-    variables?: object,
-    headers: Record<string, string> = {},
-  ): Promise<unknown> {
-    const response = await postQuery(app, query, variables, headers)
-
-    return response.json()
+  function ask(query: string, variables: object): Promise<unknown> {
+    return sendQuery(app, query, variables)
   }
 
   function send(input: object = QUESTION): Promise<unknown> {
-    return ask(CREATE, { input }, CAPTCHA_HEADERS)
+    return sendWithCaptcha(app, CREATE, { input })
   }
 
   async function readRequests(): Promise<unknown[]> {
@@ -110,20 +106,12 @@ describe('contact requests', () => {
     return rows
   }
 
-  async function readLetters(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<{ data: object }>(
-      "select data from pgboss.job where name = 'send-email'",
-    )
-
-    return rows.map(({ data }) => data)
+  function readLetters(): Promise<QueuedLetter[]> {
+    return readQueuedLetters(database)
   }
 
-  async function signIn(role: string): Promise<string> {
-    const cookie = await registerCustomer(app, 'staff@example.com', 'secret123')
-
-    await database.db.$client.query('update users set role = $1', [role])
-
-    return cookie
+  function signIn(role: string): Promise<string> {
+    return signInAs(app, role)
   }
 
   function list(cookie: string, input: object = {}): Promise<unknown> {
@@ -139,17 +127,8 @@ describe('contact requests', () => {
     }
   }
 
-  async function readId(name: string): Promise<string> {
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from contact_requests where name = $1',
-      [name],
-    )
-
-    const [request] = rows
-
-    if (!request) throw new Error('The request is not there')
-
-    return request.id
+  function readId(name: string): Promise<string> {
+    return readIdByName(database, 'contact_requests', name)
   }
 
   describe('from a guest', () => {
@@ -203,7 +182,7 @@ describe('contact requests', () => {
     ])('refuses %j at its field', async (changes, fields) => {
       const body = await send({ ...QUESTION, ...changes })
 
-      expect(body).toMatchObject(refusal({ code: 'VALIDATION_FAILED', fields }))
+      expect(body).toMatchObject(refusal('VALIDATION_FAILED', fields))
       expect(await readRequests()).toEqual([])
       expect(await readLetters()).toEqual([])
     })
@@ -211,7 +190,7 @@ describe('contact requests', () => {
     test('refuses a request without the captcha', async () => {
       const body = await ask(CREATE, { input: QUESTION })
 
-      expect(body).toMatchObject(refusal({ code: 'CAPTCHA_FAILED' }))
+      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
       expect(await readRequests()).toEqual([])
     })
 
@@ -221,7 +200,7 @@ describe('contact requests', () => {
       }
 
       expect(await send()).toMatchObject(
-        refusal({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
+        refusalWith({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
       )
       expect(await readRequests()).toHaveLength(5)
     })
@@ -236,7 +215,7 @@ describe('contact requests', () => {
         throw new Error('the letter was not queued')
       })
 
-      expect(await send()).toMatchObject(refusal({ code: 'INTERNAL' }))
+      expect(await send()).toMatchObject(refusal('INTERNAL'))
       expect(await readRequests()).toEqual([])
       expect(await readLetters()).toEqual([])
     })
@@ -271,7 +250,7 @@ describe('contact requests', () => {
         data: { deleteContactRequest: true },
       })
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code: 'NOT_FOUND' }),
+        refusal('NOT_FOUND'),
       )
       expect(await list(cookie)).toMatchObject(page(1, 'second'))
     })
@@ -319,10 +298,7 @@ describe('contact requests', () => {
 
     test('refuses a page that is too large', async () => {
       expect(await list(cookie, { pageSize: 101 })).toMatchObject(
-        refusal({
-          code: 'VALIDATION_FAILED',
-          fields: { pageSize: 'INVALID' },
-        }),
+        refusal('VALIDATION_FAILED', { pageSize: 'INVALID' }),
       )
     })
 
@@ -333,7 +309,7 @@ describe('contact requests', () => {
       await insertRequests('first')
 
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readRequests()).toHaveLength(1)
     })
@@ -352,16 +328,14 @@ describe('contact requests', () => {
     })
 
     test('shows nothing', async () => {
-      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(
-        refusal({ code }),
-      )
+      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(refusal(code))
     })
 
     test('deletes nothing', async () => {
       const id = await readId('first')
 
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readRequests()).toHaveLength(1)
     })

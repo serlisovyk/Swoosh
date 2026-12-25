@@ -10,11 +10,15 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
+import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import {
+  acceptCaptcha,
+  sendWithCaptcha,
+} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import { setRole } from '@tests/support/utils/products.utils'
 
 const SUBSCRIBE = `mutation ($input: NewsletterSubscriptionInput!) {
   subscribeToNewsletter(input: $input)
@@ -33,15 +37,9 @@ const LIST_IDS = `query {
 
 const DELETE = 'mutation ($id: ID!) { deleteNewsletterSubscription(id: $id) }'
 
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
 const EMAIL = 'reader@example.com'
 
 const TAKEN_IN = { data: { subscribeToNewsletter: true } }
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 function page(total: number, ...emails: string[]): object {
   return {
@@ -88,18 +86,12 @@ describe('newsletter', () => {
     await app.close()
   })
 
-  async function ask(
-    query: string,
-    variables?: object,
-    headers: Record<string, string> = {},
-  ): Promise<unknown> {
-    const response = await postQuery(app, query, variables, headers)
-
-    return response.json()
+  function ask(query: string, variables: object): Promise<unknown> {
+    return sendQuery(app, query, variables)
   }
 
   function subscribe(email: string): Promise<unknown> {
-    return ask(SUBSCRIBE, { input: { email } }, CAPTCHA_HEADERS)
+    return sendWithCaptcha(app, SUBSCRIBE, { input: { email } })
   }
 
   async function readSubscriptions(): Promise<object[]> {
@@ -110,8 +102,8 @@ describe('newsletter', () => {
     return rows
   }
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
+  function changeRole(role: string): Promise<void> {
+    return setRole(app, role)
   }
 
   async function insertSubscriptions(...emails: string[]): Promise<void> {
@@ -173,7 +165,7 @@ describe('newsletter', () => {
       ['"a b"@example.com', 'INVALID'],
     ])('refuses the address %j', async (email, code) => {
       expect(await subscribe(email)).toMatchObject(
-        refusal({ code: 'VALIDATION_FAILED', fields: { email: code } }),
+        refusal('VALIDATION_FAILED', { email: code }),
       )
       expect(await readSubscriptions()).toEqual([])
     })
@@ -181,7 +173,7 @@ describe('newsletter', () => {
     test('refuses a call without the captcha', async () => {
       const body = await ask(SUBSCRIBE, { input: { email: EMAIL } })
 
-      expect(body).toMatchObject(refusal({ code: 'CAPTCHA_FAILED' }))
+      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
       expect(await readSubscriptions()).toEqual([])
     })
 
@@ -191,7 +183,7 @@ describe('newsletter', () => {
       }
 
       expect(await subscribe(EMAIL)).toMatchObject(
-        refusal({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
+        refusalWith({ code: 'TOO_MANY_REQUESTS', retryAfter: 300 }),
       )
     })
   })
@@ -264,7 +256,7 @@ describe('newsletter', () => {
         data: { deleteNewsletterSubscription: true },
       })
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code: 'NOT_FOUND' }),
+        refusal('NOT_FOUND'),
       )
       expect(await list()).toMatchObject(page(1, 'second@example.com'))
     })
@@ -276,7 +268,7 @@ describe('newsletter', () => {
       await insertSubscriptions(EMAIL)
 
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readSubscriptions()).toHaveLength(1)
     })
@@ -298,14 +290,14 @@ describe('newsletter', () => {
     })
 
     test('shows nothing', async () => {
-      expect(await askAs(app, sent, LIST_IDS)).toMatchObject(refusal({ code }))
+      expect(await askAs(app, sent, LIST_IDS)).toMatchObject(refusal(code))
     })
 
     test('deletes nothing', async () => {
       const id = await readId(EMAIL)
 
       expect(await askAs(app, sent, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readSubscriptions()).toHaveLength(1)
     })

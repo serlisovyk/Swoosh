@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { Logger, type INestApplication } from '@nestjs/common'
 import {
   afterEach,
@@ -15,62 +14,35 @@ import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import {
+  BAD_TOKEN,
+  CONFIRM,
+  CONFIRMED,
+  EMAIL,
+  ME,
+  PASSWORD,
+  REQUEST,
+  TOKEN,
+} from '@tests/support/utils/email-confirmation.constants'
+import {
+  readConfirmationDate,
+  findConfirmationLetters,
+} from '@tests/support/utils/email-confirmation.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
-
-const EMAIL = 'buyer@example.com'
-
-const PASSWORD = 'old-secret'
-
-const TOKEN = 'a-token-of-the-letter'
+import type { StoredToken } from '@tests/support/utils/tokens.types'
+import {
+  findStoredTokens,
+  readLinkToken,
+  toHash,
+} from '@tests/support/utils/tokens.utils'
 
 const LIFETIME_SECONDS = 3 * 24 * 60 * 60
 
-const CONFIRM = `mutation ($input: ConfirmEmailInput!) {
-  confirmEmail(input: $input)
-}`
-
-const ME = '{ me { email emailConfirmedAt } }'
-
-const REQUEST = 'mutation { requestEmailConfirmation }'
-
 const REQUESTED = { data: { requestEmailConfirmation: true } }
 
-const CONFIRMED = { data: { confirmEmail: true } }
-
-const BAD_TOKEN = {
-  data: null,
-  errors: [
-    {
-      extensions: {
-        code: 'VALIDATION_FAILED',
-        fields: { token: 'INVALID' },
-      },
-    },
-  ],
-}
-
-interface Letter {
-  to: string
-  text: string
-}
-
-interface StoredToken {
-  tokenHash: string
-  secondsLeft: number
-}
-
-function readToken(letter: Letter | undefined): string {
-  const [, token] =
-    /localhost:3100\/confirm-email\?token=([\w-]+)/.exec(letter?.text ?? '') ??
-    []
-
-  if (!token) throw new Error('The letter has no link')
-
-  return token
-}
-
-function toHash(token: string): string {
-  return createHash('sha256').update(token).digest('hex')
+function readToken(letter: QueuedLetter | undefined): string {
+  return readLinkToken(letter, 'confirm-email')
 }
 
 describe('email confirmation', () => {
@@ -110,37 +82,19 @@ describe('email confirmation', () => {
     return askAs(app, cookie, CONFIRM, { input: { token } })
   }
 
-  async function findConfirmationDate(): Promise<Date | null | undefined> {
-    const { rows } = await database.db.$client.query<{ date: Date | null }>(
-      'select email_confirmed_at as date from users where email = $1',
-      [EMAIL],
-    )
-
-    return rows[0]?.date
+  function findConfirmationDate(): Promise<Date | null | undefined> {
+    return readConfirmationDate(database)
   }
 
-  async function findTokens(): Promise<StoredToken[]> {
-    const { rows } = await database.db.$client.query<StoredToken>(
-      `select token_hash as "tokenHash",
-        extract(epoch from expires_at - now())::float as "secondsLeft"
-      from one_time_tokens`,
-    )
-
-    return rows
+  function findTokens(): Promise<StoredToken[]> {
+    return findStoredTokens(database)
   }
 
-  async function findLetters(): Promise<Letter[]> {
-    await waitForJob(database, 'send-email-confirmation', 'completed')
-
-    const { rows } = await database.db.$client.query<Letter>(
-      `select data->>'to' as "to", data->>'text' as text
-      from pgboss.job where name = 'send-email'`,
-    )
-
-    return rows
+  function findLetters(): Promise<QueuedLetter[]> {
+    return findConfirmationLetters(database)
   }
 
-  async function registerAndReadLetter(): Promise<[string, Letter?]> {
+  async function registerAndReadLetter(): Promise<[string, QueuedLetter?]> {
     const cookie = await register()
 
     const [letter] = await findLetters()

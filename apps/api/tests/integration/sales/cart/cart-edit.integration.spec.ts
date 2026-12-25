@@ -10,6 +10,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import {
   CHANGE_CART_ITEM,
@@ -24,7 +25,6 @@ import {
   createCartProduct,
   findSizeId,
   readCart,
-  refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'

@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto'
-import { type INestApplication } from '@nestjs/common'
+import type { INestApplication } from '@nestjs/common'
 import {
   afterEach,
   beforeAll,
@@ -10,69 +9,43 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import {
+  askAs,
+  registerAndDropLetter,
+  registerCustomer,
+} from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { refusal } from '@tests/support/utils/cart.utils'
 import {
   resetDatabase,
   startWhileUsersAreReadOnly,
 } from '@tests/support/utils/database.utils'
 import {
-  createJobsApp,
-  waitForAllJobs,
-  waitForJob,
-} from '@tests/support/utils/jobs.utils'
-
-const EMAIL = 'buyer@example.com'
+  BAD_TOKEN,
+  CONFIRM,
+  CONFIRMED,
+  EMAIL,
+  ME,
+  PASSWORD,
+  TOKEN,
+} from '@tests/support/utils/email-confirmation.constants'
+import {
+  readConfirmationDate,
+  findConfirmationLetters,
+} from '@tests/support/utils/email-confirmation.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { RESET } from '@tests/support/utils/password-reset.constants'
+import {
+  insertToken as insertStoredToken,
+  readLinkToken,
+} from '@tests/support/utils/tokens.utils'
 
 const OTHER_EMAIL = 'stranger@example.com'
 
-const PASSWORD = 'old-secret'
-
-const TOKEN = 'a-token-of-the-letter'
-
-const CONFIRM = `mutation ($input: ConfirmEmailInput!) {
-  confirmEmail(input: $input)
-}`
-
-const RESET = `mutation ($input: ResetPasswordInput!) {
-  resetPassword(input: $input)
-}`
-
-const ME = '{ me { email emailConfirmedAt } }'
-
-const CONFIRMED = { data: { confirmEmail: true } }
-
-const BAD_TOKEN = {
-  data: null,
-  errors: [
-    {
-      extensions: {
-        code: 'VALIDATION_FAILED',
-        fields: { token: 'INVALID' },
-      },
-    },
-  ],
-}
-
-interface Letter {
-  to: string
-  text: string
-}
-
-function readToken(letter: Letter | undefined): string {
-  const [, token] =
-    /localhost:3100\/confirm-email\?token=([\w-]+)/.exec(letter?.text ?? '') ??
-    []
-
-  if (!token) throw new Error('The letter has no link')
-
-  return token
-}
-
-function toHash(token: string): string {
-  return createHash('sha256').update(token).digest('hex')
+function readToken(letter: QueuedLetter | undefined): string {
+  return readLinkToken(letter, 'confirm-email')
 }
 
 describe('email confirmation', () => {
@@ -108,50 +81,32 @@ describe('email confirmation', () => {
     return registerCustomer(app, EMAIL, PASSWORD)
   }
 
-  async function signUp(email = EMAIL): Promise<string> {
-    const cookie = await registerCustomer(app, email, PASSWORD)
-
-    await waitForAllJobs(database, 'send-email-confirmation')
-
-    await database.db.$client.query('delete from pgboss.job')
-    await database.db.$client.query('delete from one_time_tokens')
-
-    return cookie
+  function signUp(email = EMAIL): Promise<string> {
+    return registerAndDropLetter(app, email, PASSWORD)
   }
 
   function confirm(cookie: string, token = TOKEN): Promise<unknown> {
     return askAs(app, cookie, CONFIRM, { input: { token } })
   }
 
-  async function insertToken(
+  function insertToken(
     lifetime = '1 hour',
     purpose = 'EMAIL_CONFIRMATION',
   ): Promise<void> {
-    await database.db.$client.query(
-      `insert into one_time_tokens (user_id, purpose, token_hash, expires_at)
-      select id, $4, $1, now() + $2::interval from users where email = $3`,
-      [toHash(TOKEN), lifetime, EMAIL, purpose],
-    )
+    return insertStoredToken(database, {
+      email: EMAIL,
+      purpose,
+      token: TOKEN,
+      lifetime,
+    })
   }
 
-  async function findConfirmationDate(): Promise<Date | null | undefined> {
-    const { rows } = await database.db.$client.query<{ date: Date | null }>(
-      'select email_confirmed_at as date from users where email = $1',
-      [EMAIL],
-    )
-
-    return rows[0]?.date
+  function findConfirmationDate(): Promise<Date | null | undefined> {
+    return readConfirmationDate(database)
   }
 
-  async function findLetters(): Promise<Letter[]> {
-    await waitForJob(database, 'send-email-confirmation', 'completed')
-
-    const { rows } = await database.db.$client.query<Letter>(
-      `select data->>'to' as "to", data->>'text' as text
-      from pgboss.job where name = 'send-email'`,
-    )
-
-    return rows
+  function findLetters(): Promise<QueuedLetter[]> {
+    return findConfirmationLetters(database)
   }
 
   test('shows a new user an unconfirmed email', async () => {

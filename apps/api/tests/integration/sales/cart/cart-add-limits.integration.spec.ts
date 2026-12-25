@@ -11,6 +11,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { ADD_TO_CART } from '@tests/support/utils/cart.constants'
 import {
@@ -21,7 +22,6 @@ import {
   findCarts,
   findSizeId,
   readCart,
-  refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
 import {

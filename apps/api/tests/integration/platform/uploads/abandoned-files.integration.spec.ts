@@ -13,11 +13,8 @@ import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { StorageService } from '@/common/storage'
 import { UploadsService } from '@/modules/platform/uploads'
-import { createTestApp } from '@tests/support/utils/app.utils'
-import {
-  resetDatabase,
-  waitForLockWaits,
-} from '@tests/support/utils/database.utils'
+import { waitForLockWaits } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForJob } from '@tests/support/utils/jobs.utils'
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
@@ -36,13 +33,7 @@ describe('abandoned files', () => {
   let uploads: UploadsService
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
     storage = app.get(StorageService)
     uploads = app.get(UploadsService)

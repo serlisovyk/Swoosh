@@ -10,92 +10,57 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { refusal } from '@tests/support/utils/cart.utils'
 import {
-  resetDatabase,
+  CHANGE_PASSWORD,
+  DELETE_ACCOUNT,
+  LOGIN,
+} from '@tests/support/utils/account.constants'
+import {
+  askAs,
+  postLogin,
+  readSessionCookie,
+  registerAndDropLetter,
+} from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
+import { postQuery } from '@tests/support/utils/app.utils'
+import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import {
   startInTurnWhileLocked,
   startWhileUsersAreReadOnly,
+  queryRows,
 } from '@tests/support/utils/database.utils'
-import { createJobsApp, waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import {
+  BAD_TOKEN,
+  CONFIRM,
+  CONFIRMED,
+  EMAIL,
+  INPUT,
+  ME,
+  NEW_EMAIL,
+  OTHER_EMAIL,
+  PASSWORD,
+  REQUEST,
+  UNAUTHORIZED,
+} from '@tests/support/utils/email-change.constants'
+import { requestAndReadEmailChange } from '@tests/support/utils/email-change.utils'
+import { REQUEST as REQUEST_CONFIRMATION } from '@tests/support/utils/email-confirmation.constants'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
+import type { QueuedLetter } from '@tests/support/utils/jobs.types'
+import {
+  readQueuedLetters,
+  waitForAllJobs,
+} from '@tests/support/utils/jobs.utils'
+import { REQUEST as REQUEST_RESET } from '@tests/support/utils/password-reset.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const EMAIL = 'buyer@example.com'
-
-const NEW_EMAIL = 'jane@example.com'
-
-const OTHER_EMAIL = 'stranger@example.com'
-
-const PASSWORD = 'old-secret'
-
-const NEW_PASSWORD = 'another-secret'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
-const INPUT = { email: NEW_EMAIL, currentPassword: PASSWORD }
-
-const REQUEST = `mutation ($input: RequestEmailChangeInput!) {
-  requestEmailChange(input: $input)
-}`
-
-const CONFIRM = `mutation ($input: ConfirmEmailChangeInput!) {
-  confirmEmailChange(input: $input)
-}`
-
-const LOGIN = `mutation ($input: LoginInput!) {
-  login(input: $input) { email }
-}`
-
-const ME = '{ me { email emailConfirmedAt } }'
-
-const REQUEST_RESET = `mutation ($input: RequestPasswordResetInput!) {
-  requestPasswordReset(input: $input)
-}`
-
-const REQUEST_CONFIRMATION = 'mutation { requestEmailConfirmation }'
-
-const CHANGE_PASSWORD = `mutation ($input: ChangePasswordInput!) {
-  changePassword(input: $input)
-}`
-
-const DELETE_ACCOUNT = `mutation ($input: DeleteAccountInput!) {
-  deleteAccount(input: $input)
-}`
-
-const CONFIRMED = { data: { confirmEmailChange: true } }
-
-const BAD_TOKEN = refusal('VALIDATION_FAILED', { token: 'INVALID' })
-
-const UNAUTHORIZED = refusal('UNAUTHORIZED')
+import type { StoredToken } from '@tests/support/utils/tokens.types'
+import { findStoredTokens } from '@tests/support/utils/tokens.utils'
 
 const WRONG_PASSWORD = refusal('VALIDATION_FAILED', {
   currentPassword: 'INVALID',
 })
 
-interface Letter {
-  to: string
-  subject: string
-  text: string
-}
-
-interface StoredToken {
-  tokenHash: string
-  newEmail: string
-  secondsLeft: number
-}
-
-function readToken(letter: Letter | undefined): string {
-  const [, token] =
-    /localhost:3100\/confirm-email-change\?token=([\w-]+)/.exec(
-      letter?.text ?? '',
-    ) ?? []
-
-  if (!token) throw new Error('The letter has no link')
-
-  return token
-}
+const NEW_PASSWORD = 'another-secret'
 
 describe('change of the email', () => {
   let app: INestApplication
@@ -103,13 +68,7 @@ describe('change of the email', () => {
   let cookie: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
   })
 
@@ -117,11 +76,8 @@ describe('change of the email', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
     await query('delete from pgboss.job')
     await query('delete from users')
-    await query('update product_sizes set stock = 5')
 
     cookie = await signUp(EMAIL)
   })
@@ -134,54 +90,33 @@ describe('change of the email', () => {
     await app.close()
   })
 
-  async function query<T extends object>(text: string): Promise<T[]> {
-    const { rows } = await database.db.$client.query<T>(text)
-
-    return rows
+  function query<T extends object>(text: string): Promise<T[]> {
+    return queryRows<T>(database, text)
   }
 
-  async function signUp(email: string): Promise<string> {
-    const session = await registerCustomer(app, email, PASSWORD)
-
-    await waitForAllJobs(database, 'send-email-confirmation')
-
-    await query('delete from pgboss.job')
-    await query('delete from one_time_tokens')
-
-    return session
+  function signUp(email: string): Promise<string> {
+    return registerAndDropLetter(app, email, PASSWORD)
   }
 
   function request(input: object = INPUT, as = cookie): Promise<unknown> {
     return askAs(app, as, REQUEST, { input })
   }
 
-  function findLetters(): Promise<Letter[]> {
-    return query<Letter>(
-      `select data->>'to' as "to", data->>'subject' as subject,
-        data->>'text' as text
-      from pgboss.job where name = 'send-email'`,
-    )
+  function findLetters(): Promise<QueuedLetter[]> {
+    return readQueuedLetters(database)
   }
 
-  function findTokens(): Promise<StoredToken[]> {
-    return query<StoredToken>(
-      `select token_hash as "tokenHash", new_email as "newEmail",
-        extract(epoch from expires_at - now())::float as "secondsLeft"
-      from one_time_tokens where purpose = 'EMAIL_CHANGE'`,
-    )
+  async function findTokens(): Promise<StoredToken[]> {
+    const tokens = await findStoredTokens(database)
+
+    return tokens.filter(({ purpose }) => purpose === 'EMAIL_CHANGE')
   }
 
-  async function requestAndReadToken(
+  function requestAndReadToken(
     input: object = INPUT,
     as = cookie,
   ): Promise<string> {
-    await request(input, as)
-
-    const [letter] = await findLetters()
-
-    await query('delete from pgboss.job')
-
-    return readToken(letter)
+    return requestAndReadEmailChange(app, as, input)
   }
 
   function confirm(token: string, as = cookie): Promise<unknown> {
@@ -193,13 +128,7 @@ describe('change of the email', () => {
   }
 
   async function logIn(email: string, password = PASSWORD): Promise<string> {
-    const input = { email, password }
-
-    const response = await postQuery(app, LOGIN, { input }, CAPTCHA_HEADERS)
-
-    const [session = ''] = (response.headers.get('set-cookie') ?? '').split(';')
-
-    return session
+    return readSessionCookie(await postLogin(app, email, password))
   }
 
   describe('the request', () => {

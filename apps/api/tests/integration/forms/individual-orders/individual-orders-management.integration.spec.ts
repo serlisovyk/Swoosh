@@ -9,24 +9,19 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { askAs } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
+import { createTestApp } from '@tests/support/utils/app.utils'
+import {
+  acceptCaptcha,
+  sendWithCaptcha,
+} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import { readIdByName, signInAs } from '@tests/support/utils/forms.utils'
+import { CREATE, ORDER } from '@tests/support/utils/individual-orders.constants'
+import { readIndividualOrders } from '@tests/support/utils/individual-orders.utils'
 import { createJobsApp } from '@tests/support/utils/jobs.utils'
-
-const CAPTCHA_HEADERS = { 'cf-turnstile-token': 'a-token' }
-
-const CREATE = `mutation ($input: IndividualOrderInput!) {
-  createIndividualOrder(input: $input)
-}`
-
-const ORDER = {
-  name: 'Jane',
-  phone: '12025550123',
-  email: 'jane@example.com',
-  message: 'Looking for Air Max 90, size 42',
-}
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 
 const LIST = `query ($input: IndividualOrdersInput!) {
   individualOrders(input: $input) {
@@ -44,12 +39,6 @@ const CHANGE_STATUS = `mutation ($id: ID!, $input: IndividualOrderStatusInput!) 
 }`
 
 const DELETE = 'mutation ($id: ID!) { deleteIndividualOrder(id: $id) }'
-
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 function page(total: number, ...names: string[]): object {
   return {
@@ -90,34 +79,16 @@ describe('individual orders', () => {
     await app.close()
   })
 
-  async function ask(
-    query: string,
-    variables?: object,
-    headers: Record<string, string> = {},
-  ): Promise<unknown> {
-    const response = await postQuery(app, query, variables, headers)
-
-    return response.json()
-  }
-
   function send(input: object = ORDER): Promise<unknown> {
-    return ask(CREATE, { input }, CAPTCHA_HEADERS)
+    return sendWithCaptcha(app, CREATE, { input })
   }
 
-  async function readOrders(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<object>(
-      'select name, phone, email, message, status from individual_orders',
-    )
-
-    return rows
+  function readOrders(): Promise<unknown[]> {
+    return readIndividualOrders(database)
   }
 
-  async function signIn(role: string): Promise<string> {
-    const cookie = await registerCustomer(app, 'staff@example.com', 'secret123')
-
-    await database.db.$client.query('update users set role = $1', [role])
-
-    return cookie
+  function signIn(role: string): Promise<string> {
+    return signInAs(app, role)
   }
 
   function list(cookie: string, input: object = {}): Promise<unknown> {
@@ -140,17 +111,8 @@ describe('individual orders', () => {
     )
   }
 
-  async function readId(name: string): Promise<string> {
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from individual_orders where name = $1',
-      [name],
-    )
-
-    const [order] = rows
-
-    if (!order) throw new Error('The request is not there')
-
-    return order.id
+  function readId(name: string): Promise<string> {
+    return readIdByName(database, 'individual_orders', name)
   }
 
   function changeStatus(
@@ -222,7 +184,7 @@ describe('individual orders', () => {
         data: { deleteIndividualOrder: true },
       })
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code: 'NOT_FOUND' }),
+        refusal('NOT_FOUND'),
       )
       expect(await list(cookie)).toMatchObject(page(1, 'second'))
     })
@@ -295,10 +257,10 @@ describe('individual orders', () => {
       await insertOrders('first')
 
       expect(await changeStatus(cookie, id, 'SPAM')).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readOrders()).toMatchObject([{ status: 'NEW' }])
     })
@@ -316,10 +278,7 @@ describe('individual orders', () => {
 
     test('refuses a page that is too large', async () => {
       expect(await list(cookie, { pageSize: 101 })).toMatchObject(
-        refusal({
-          code: 'VALIDATION_FAILED',
-          fields: { pageSize: 'INVALID' },
-        }),
+        refusal('VALIDATION_FAILED', { pageSize: 'INVALID' }),
       )
     })
   })
@@ -337,16 +296,14 @@ describe('individual orders', () => {
     })
 
     test('shows nothing', async () => {
-      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(
-        refusal({ code }),
-      )
+      expect(await askAs(app, cookie, LIST_IDS)).toMatchObject(refusal(code))
     })
 
     test('changes no status', async () => {
       const id = await readId('first')
 
       expect(await changeStatus(cookie, id, 'SPAM')).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readOrders()).toMatchObject([{ status: 'NEW' }])
     })
@@ -355,7 +312,7 @@ describe('individual orders', () => {
       const id = await readId('first')
 
       expect(await askAs(app, cookie, DELETE, { id })).toMatchObject(
-        refusal({ code }),
+        refusal(code),
       )
       expect(await readOrders()).toHaveLength(1)
     })

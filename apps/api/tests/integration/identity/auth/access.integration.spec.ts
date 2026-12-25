@@ -13,7 +13,10 @@ import { AppModule } from '@/app.module'
 import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { DatabaseService } from '@/common/database'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
+import { readSessionCookie } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { postQuery } from '@tests/support/utils/app.utils'
+import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 
@@ -22,10 +25,6 @@ const REGISTER = `mutation {
     email
   }
 }`
-
-function refusal(code: string): object {
-  return { data: null, errors: [{ extensions: { code } }] }
-}
 
 @Resolver()
 class RestrictedResolver {
@@ -107,7 +106,7 @@ describe('access to operations', () => {
   })
 
   async function ask(query: string, cookie = ''): Promise<unknown> {
-    const headers = { 'cf-turnstile-token': 'a-token', cookie }
+    const headers = { ...CAPTCHA_HEADERS, cookie }
 
     const response = await postQuery(app, query, undefined, headers)
 
@@ -115,13 +114,9 @@ describe('access to operations', () => {
   }
 
   async function signIn(): Promise<string> {
-    const headers = { 'cf-turnstile-token': 'a-token' }
+    const response = await postQuery(app, REGISTER, undefined, CAPTCHA_HEADERS)
 
-    const response = await postQuery(app, REGISTER, undefined, headers)
-
-    const [cookie = ''] = (response.headers.get('set-cookie') ?? '').split(';')
-
-    return cookie
+    return readSessionCookie(response)
   }
 
   async function changeRole(role: string): Promise<void> {

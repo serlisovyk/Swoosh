@@ -11,8 +11,8 @@ import {
 import { REVIEW_TEXT_MAX_LENGTH } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import { refusal } from '@tests/support/utils/cart.utils'
 import {
   resetDatabase,
   startWhileLocked,

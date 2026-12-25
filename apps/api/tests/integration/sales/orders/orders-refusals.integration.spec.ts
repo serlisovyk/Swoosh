@@ -10,12 +10,12 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   addToCart,
   findSizeId,
-  refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'

@@ -11,13 +11,13 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
+import { refusal } from '@tests/support/utils/answers.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import type { CartReply } from '@tests/support/utils/cart.types'
 import {
   addToCart,
   findSizeId,
   findStock,
-  refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
 import {
