@@ -8,4 +8,8 @@
   gap: var(--content-gap);
   place-content: center;
   text-align: center;
+
+  & output {
+    justify-self: center;
+  }
 }

@@ -1,7 +1,10 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
-import { ButtonLink, Heading } from '@swoosh/ui'
+import { ButtonLink, Heading, Spinner } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
+import { BrowserCategories } from '../browser-categories'
+import { ServerCategories } from '../server-categories'
 import styles from './home-screen.module.css'
 
 export function HomeScreen() {
@@ -16,6 +19,12 @@ export function HomeScreen() {
       >
         Go to the home page
       </ButtonLink>
+      <Heading level={2}>Read on the server</Heading>
+      <Suspense fallback={<Spinner />}>
+        <ServerCategories />
+      </Suspense>
+      <Heading level={2}>Read in the browser</Heading>
+      <BrowserCategories />
     </div>
   )
 }

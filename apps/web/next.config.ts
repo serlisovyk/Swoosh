@@ -9,6 +9,8 @@ readServerEnv()
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  cacheComponents: true,
+  partialPrefetching: true,
   turbopack: { root: REPOSITORY_ROOT },
   agentRules: false,
   experimental: { agentUpgrade: false },
