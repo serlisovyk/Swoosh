@@ -11,6 +11,7 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import {
   resetDatabase,
   waitForLockWaits,
@@ -33,10 +34,6 @@ interface StoredSize {
   color: string
   size: string
   stock: number
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
 }
 
 describe('change of a product', () => {
@@ -152,10 +149,7 @@ describe('change of a product', () => {
     ['both', { price: 500, oldPrice: 400 }],
   ])('refuses %s', async (_, input) => {
     expect(await update(input)).toMatchObject(
-      refusal({
-        code: 'VALIDATION_FAILED',
-        fields: { oldPrice: 'INVALID' },
-      }),
+      refusal('VALIDATION_FAILED', { oldPrice: 'INVALID' }),
     )
     expect(await update({})).toMatchObject({
       data: { updateProduct: { price: 899_000, oldPrice: 1_199_000 } },
@@ -172,7 +166,7 @@ describe('change of a product', () => {
     ['colors', 'REQUIRED'],
   ])('refuses null as the new %s', async (field, error) => {
     expect(await update({ [field]: null })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { [field]: error } }),
+      refusal('VALIDATION_FAILED', { [field]: error }),
     )
   })
 
@@ -187,7 +181,7 @@ describe('change of a product', () => {
     await createProduct(app, cookie, categoryId, { slug: 'air-force' })
 
     expect(await update(input)).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields }),
+      refusal('VALIDATION_FAILED', fields),
     )
   })
 
@@ -201,7 +195,7 @@ describe('change of a product', () => {
       true,
     )
     expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
+      refusal('NOT_FOUND'),
     )
     expect(await findSizes()).toEqual(sizes)
 
@@ -245,15 +239,11 @@ describe('change of a product', () => {
   test('says that there is no product to be changed', async () => {
     id = UNKNOWN_ID
 
-    expect(await update({ name: 'A' })).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
-    )
+    expect(await update({ name: 'A' })).toMatchObject(refusal('NOT_FOUND'))
 
     id = 'air-max'
 
-    expect(await update({ name: 'A' })).toMatchObject(
-      refusal({ code: 'BAD_REQUEST' }),
-    )
+    expect(await update({ name: 'A' })).toMatchObject(refusal('BAD_REQUEST'))
   })
 
   test.each([
@@ -265,7 +255,7 @@ describe('change of a product', () => {
 
     const body = await update({ isWithdrawn: true }, role ? cookie : '')
 
-    expect(body).toMatchObject(refusal({ code }))
+    expect(body).toMatchObject(refusal(code))
     expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toHaveProperty(
       'data.product.isWithdrawn',
       false,

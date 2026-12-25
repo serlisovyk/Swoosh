@@ -97,3 +97,24 @@ export async function sendReviewPhoto(
 
   return id
 }
+
+export async function findReviewVersion(
+  app: INestApplication,
+): Promise<number> {
+  const { rows } = await app
+    .get(DatabaseService)
+    .db.$client.query<{ version: number }>('select version from reviews')
+
+  return rows[0]?.version ?? 0
+}
+
+export async function moderateReview(
+  app: INestApplication,
+  cookie: string,
+  query: string,
+  id: string,
+): Promise<unknown> {
+  const input = { version: await findReviewVersion(app) }
+
+  return askAs(app, cookie, query, { id, input })
+}

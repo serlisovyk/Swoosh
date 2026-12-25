@@ -11,6 +11,7 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import {
   resetDatabase,
   waitForLockWaits,
@@ -39,10 +40,6 @@ const COLORS = [
   { name: 'White', hex: '#ffffff', sizes: WHITE_SIZES },
   { name: 'Black', hex: '#000000', sizes: [45] },
 ]
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 describe('change of a stock', () => {
   let app: INestApplication
@@ -144,10 +141,7 @@ describe('change of a stock', () => {
     ])
 
     expect(await change(amount)).toMatchObject(
-      refusal({
-        code: 'VALIDATION_FAILED',
-        fields: { 'changes.0.change': 'INVALID' },
-      }),
+      refusal('VALIDATION_FAILED', { 'changes.0.change': 'INVALID' }),
     )
     expect(await findStock()).toBe(stock)
   })
@@ -198,12 +192,9 @@ describe('change of a stock', () => {
     ]
 
     expect(await changeAll(changes)).toMatchObject(
-      refusal({
-        code: 'VALIDATION_FAILED',
-        fields: {
-          'changes.1.sizeId': 'INVALID',
-          'changes.3.change': 'INVALID',
-        },
+      refusal('VALIDATION_FAILED', {
+        'changes.1.sizeId': 'INVALID',
+        'changes.3.change': 'INVALID',
       }),
     )
     expect(await findStocks()).toEqual([...WHITE_SIZES.map(() => 0), 5])
@@ -220,9 +211,9 @@ describe('change of a stock', () => {
     ]
 
     expect(answers).toMatchObject([
-      refusal({ fields: { changes: 'TOO_SHORT' } }),
-      refusal({ fields: { changes: 'TOO_LONG' } }),
-      refusal({ fields: { changes: 'INVALID' } }),
+      refusal('VALIDATION_FAILED', { changes: 'TOO_SHORT' }),
+      refusal('VALIDATION_FAILED', { changes: 'TOO_LONG' }),
+      refusal('VALIDATION_FAILED', { changes: 'INVALID' }),
     ])
     expect(await findStock()).toBe(0)
   })
@@ -301,7 +292,7 @@ describe('change of a stock', () => {
   ])('does not let %s change a stock', async (_, role, code) => {
     if (role) await setRole(app, role)
 
-    expect(await change(1, role ? cookie : '')).toMatchObject(refusal({ code }))
+    expect(await change(1, role ? cookie : '')).toMatchObject(refusal(code))
     expect(await findStock()).toBe(0)
   })
 })

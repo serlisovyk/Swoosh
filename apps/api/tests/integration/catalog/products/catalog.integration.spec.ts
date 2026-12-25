@@ -11,8 +11,11 @@ import {
 import { DatabaseService } from '@/common/database'
 import { CARD_PHOTOS_MAX } from '@/modules/catalog/products/catalog'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { CATALOG_SLUGS } from '@tests/support/utils/catalog.constants'
+import { foundProducts } from '@tests/support/utils/catalog.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
+  countQueries,
   createProduct,
   insertCategory,
   registerAdmin,
@@ -20,13 +23,6 @@ import {
   setRole,
 } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const PRODUCTS = `query ($input: ProductsInput!) {
-  products(input: $input) {
-    total
-    items { slug }
-  }
-}`
 
 const PRODUCT_CARD = `{
   products(input: {}) {
@@ -38,17 +34,6 @@ const PRODUCT_CARD = `{
     }
   }
 }`
-
-function found(...slugs: string[]): object {
-  return {
-    data: {
-      products: {
-        total: slugs.length,
-        items: slugs.map((slug) => ({ slug })),
-      },
-    },
-  }
-}
 
 describe('catalog', () => {
   let app: INestApplication
@@ -81,7 +66,7 @@ describe('catalog', () => {
   })
 
   function list(input: object = {}): Promise<unknown> {
-    return sendQuery(app, PRODUCTS, { input })
+    return sendQuery(app, CATALOG_SLUGS, { input })
   }
 
   async function create(slug: string, changes: object = {}): Promise<string> {
@@ -116,20 +101,8 @@ describe('catalog', () => {
     return rows[0]?.id ?? ''
   }
 
-  async function countQueries(): Promise<number> {
-    const query = jest.spyOn(database.db.$client, 'query')
-
-    await sendQuery(app, PRODUCT_CARD)
-
-    const count = query.mock.calls.length
-
-    query.mockRestore()
-
-    return count
-  }
-
   test('gives an empty list of an empty shop', async () => {
-    expect(await list()).toEqual(found())
+    expect(await list()).toEqual(foundProducts())
   })
 
   test('gives anyone the card of a product, also without stock', async () => {
@@ -249,7 +222,7 @@ describe('catalog', () => {
 
     await change('is_withdrawn = true', 'first')
 
-    expect(await list()).toEqual(found('second'))
+    expect(await list()).toEqual(foundProducts('second'))
   })
 
   test.each([
@@ -263,7 +236,7 @@ describe('catalog', () => {
     await create('second', { price: 100, oldPrice: null })
     await create('third', { price: 200, oldPrice: null })
 
-    expect(await list({ sort })).toEqual(found(...slugs))
+    expect(await list({ sort })).toEqual(foundProducts(...slugs))
   })
 
   test.each([
@@ -305,13 +278,17 @@ describe('catalog', () => {
   test('takes as many queries for 20 products as for one', async () => {
     await create('first')
 
-    const countForOne = await countQueries()
+    const countForOne = await countQueries(app, () =>
+      sendQuery(app, PRODUCT_CARD),
+    )
 
     for (let number = 0; number < 19; number += 1) {
       await create(`shoe-${number}`)
     }
 
     expect(countForOne).toBeGreaterThan(0)
-    expect(await countQueries()).toBe(countForOne)
+    expect(await countQueries(app, () => sendQuery(app, PRODUCT_CARD))).toBe(
+      countForOne,
+    )
   })
 })

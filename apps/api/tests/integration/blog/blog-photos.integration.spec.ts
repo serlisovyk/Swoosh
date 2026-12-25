@@ -12,74 +12,44 @@ import { ARTICLE_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
+import {
+  ARTICLE_PHOTOS_JOB,
+  ARTICLE_PREVIEW_PHOTOS,
+  ARTICLE_PHOTOS,
+  UPDATE_ARTICLE_PHOTOS,
+  ADMIN_ARTICLE_PHOTOS,
+} from '@tests/support/utils/article-photos.constants'
+import type { ArticleWithPhotos } from '@tests/support/utils/article-photos.types'
+import {
+  createPlainArticle,
+  findArticlePhotos,
+  toCoverInput,
+} from '@tests/support/utils/article-photos.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import type { DescribedPhotoAnswer } from '@tests/support/utils/photo-answers.types'
+import { findFileStates } from '@tests/support/utils/photo-answers.utils'
 import { uploadPhoto } from '@tests/support/utils/photos.utils'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { registerAdmin } from '@tests/support/utils/products.utils'
 
-const JOB = 'sync-article-photo-sizes'
-
-const PHOTO = 'fileId alt state sizes { url width height }'
-
-const PREVIEW = `id cover { ${PHOTO} }`
-
-const PHOTOS = `${PREVIEW} photos { ${PHOTO} }`
-
-const CREATE = `mutation ($input: ArticleInput!) {
-  createArticle(input: $input) { ${PHOTOS} }
-}`
-
-const UPDATE = `mutation ($id: ID!, $input: UpdateArticleInput!) {
-  updateArticle(id: $id, input: $input) { ${PHOTOS} }
-}`
-
 const PUBLISH = `mutation ($id: ID!) {
-  publishArticle(id: $id, input: {}) { ${PHOTOS} }
-}`
-
-const ADMIN_ARTICLE = `query ($id: ID!) {
-  adminArticle(id: $id) { ${PHOTOS} }
+  publishArticle(id: $id, input: {}) { ${ARTICLE_PHOTOS} }
 }`
 
 const ADMIN_ARTICLES = `query {
-  adminArticles(input: {}) { items { ${PREVIEW} } }
+  adminArticles(input: {}) { items { ${ARTICLE_PREVIEW_PHOTOS} } }
 }`
 
 const ARTICLES = `query {
-  articles(input: {}) { items { ${PREVIEW} } total }
+  articles(input: {}) { items { ${ARTICLE_PREVIEW_PHOTOS} } total }
 }`
 
 const ARTICLE = `query ($slug: String!) {
-  article(slug: $slug) { ${PHOTOS} }
+  article(slug: $slug) { ${ARTICLE_PHOTOS} }
 }`
-
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-interface PhotoAnswer {
-  fileId: string
-  alt: string
-  state: string
-  sizes: { url: string; width: number; height: number }[]
-}
-
-interface ArticleAnswer {
-  data: {
-    adminArticle: { cover: PhotoAnswer | null; photos: PhotoAnswer[] }
-  }
-}
-
-function isArticleAnswer(value: unknown): value is ArticleAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function toCoverInput(fileId: string, alt = 'A shoe'): object {
-  return { cover: { fileId, alt } }
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 describe('photos of articles', () => {
   let app: INestApplication
@@ -88,13 +58,7 @@ describe('photos of articles', () => {
   let articleId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
     cookie = await registerAdmin(app)
 
@@ -106,7 +70,7 @@ describe('photos of articles', () => {
     await database.db.$client.query('delete from files')
     await database.db.$client.query('delete from pgboss.job')
 
-    articleId = await createArticle('sizes')
+    articleId = await createPlainArticle(app, cookie, 'sizes')
   })
 
   afterAll(async () => {
@@ -119,58 +83,26 @@ describe('photos of articles', () => {
     return askAs(app, cookie, query, variables)
   }
 
-  async function createArticle(slug: string): Promise<string> {
-    const input = {
-      title: 'Title',
-      slug,
-      summary: 'Summary',
-      topic: 'NEWS',
-      text: 'Text',
-    }
-
-    await ask(CREATE, { input })
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from articles where slug = $1',
-      [slug],
-    )
-
-    return rows[0]?.id ?? ''
-  }
-
   function update(input: object, id = articleId): Promise<unknown> {
-    return ask(UPDATE, { id, input })
+    return ask(UPDATE_ARTICLE_PHOTOS, { id, input })
   }
 
-  async function findArticle(
+  function findArticle(id = articleId): Promise<ArticleWithPhotos> {
+    return findArticlePhotos(app, cookie, id)
+  }
+
+  async function findCover(
     id = articleId,
-  ): Promise<ArticleAnswer['data']['adminArticle']> {
-    const answer = await ask(ADMIN_ARTICLE, { id })
-
-    if (!isArticleAnswer(answer)) throw new Error('No article in the answer')
-
-    return answer.data.adminArticle
-  }
-
-  async function findCover(id = articleId): Promise<PhotoAnswer | null> {
+  ): Promise<DescribedPhotoAnswer | null> {
     const { cover } = await findArticle(id)
 
     return cover
   }
 
-  async function findPhotos(): Promise<PhotoAnswer[]> {
+  async function findPhotos(): Promise<DescribedPhotoAnswer[]> {
     const { photos } = await findArticle()
 
     return photos
-  }
-
-  async function findFileStates(): Promise<unknown> {
-    const { rows } = await database.db.$client.query<{
-      id: string
-      state: string
-    }>('select id, state from files')
-
-    return Object.fromEntries(rows.map(({ id, state }) => [id, state]))
   }
 
   test('has no cover when new', async () => {
@@ -189,9 +121,9 @@ describe('photos of articles', () => {
         },
       },
     })
-    expect(await findFileStates()).toEqual({ [fileId]: 'USED' })
+    expect(await findFileStates(app)).toEqual({ [fileId]: 'USED' })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
     await ask(PUBLISH, { id: articleId })
 
     const ready = await findCover()
@@ -231,7 +163,7 @@ describe('photos of articles', () => {
         { fileId: second, alt: 'From above' },
       ],
     })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
     await ask(PUBLISH, { id: articleId })
 
     const photos = await findPhotos()
@@ -257,10 +189,7 @@ describe('photos of articles', () => {
     const fileId = await uploadPhoto(app)
     const photos = [{ fileId, alt: 'A shoe' }]
 
-    const isTaken = refusal({
-      code: 'VALIDATION_FAILED',
-      fields: { cover: 'TAKEN' },
-    })
+    const isTaken = refusal('VALIDATION_FAILED', { cover: 'TAKEN' })
 
     expect(await update({ ...toCoverInput(fileId), photos })).toMatchObject(
       isTaken,
@@ -269,13 +198,13 @@ describe('photos of articles', () => {
     await update(toCoverInput(fileId))
 
     expect(await update({ photos })).toMatchObject(isTaken)
-    expect(await findFileStates()).toEqual({ [fileId]: 'USED' })
+    expect(await findFileStates(app)).toEqual({ [fileId]: 'USED' })
 
     await update({ cover: null, photos })
 
     expect(await update(toCoverInput(fileId))).toMatchObject(isTaken)
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 
   test('swaps the cover and a photo of the text and keeps their sizes', async () => {
@@ -286,7 +215,7 @@ describe('photos of articles', () => {
       ...toCoverInput(first, 'First'),
       photos: [{ fileId: second, alt: 'Second' }],
     })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     const { cover, photos } = await findArticle()
 
@@ -309,10 +238,10 @@ describe('photos of articles', () => {
       data: { articles: { items: [], total: 0 } },
     })
     expect(await sendQuery(app, ARTICLE, { slug: 'sizes' })).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
+      refusal('NOT_FOUND'),
     )
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 
   test('leaves the cover of an edit without it', async () => {
@@ -323,27 +252,29 @@ describe('photos of articles', () => {
 
     expect(await findCover()).toMatchObject({ fileId })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 
   test('changes nothing when the file of the cover cannot be taken', async () => {
     const taken = await uploadPhoto(app)
-    const otherId = await createArticle('care')
+    const otherId = await createPlainArticle(app, cookie, 'care')
 
     await update(toCoverInput(taken), otherId)
 
     for (const fileId of [taken, UNKNOWN_ID]) {
       const answer = await update({ title: 'New', ...toCoverInput(fileId) })
 
-      expect(answer).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+      expect(answer).toMatchObject(refusal('NOT_FOUND'))
     }
 
     expect(await findCover()).toBeNull()
     expect(
-      await ask(ADMIN_ARTICLE.replace(PHOTOS, 'title'), { id: articleId }),
+      await ask(ADMIN_ARTICLE_PHOTOS.replace(ARTICLE_PHOTOS, 'title'), {
+        id: articleId,
+      }),
     ).toEqual({ data: { adminArticle: { title: 'Title' } } })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 
   const photo = { fileId: UNKNOWN_ID, alt: 'A shoe' }
@@ -362,10 +293,7 @@ describe('photos of articles', () => {
     ['an empty description', [{ ...photo, alt: ' ' }], 'photos.0.alt'],
   ])('refuses photos of the text with %s', async (_, photos, field) => {
     expect(await update({ photos })).toMatchObject(
-      refusal({
-        code: 'VALIDATION_FAILED',
-        fields: { [field]: expect.any(String) },
-      }),
+      refusal('VALIDATION_FAILED', { [field]: expect.any(String) }),
     )
   })
 
@@ -379,10 +307,7 @@ describe('photos of articles', () => {
     ['a wrong id', { fileId: 'a-file', alt: 'A shoe' }, 'cover.fileId'],
   ])('refuses a cover with %s', async (_, value, field) => {
     expect(await update({ cover: value })).toMatchObject(
-      refusal({
-        code: 'VALIDATION_FAILED',
-        fields: { [field]: expect.any(String) },
-      }),
+      refusal('VALIDATION_FAILED', { [field]: expect.any(String) }),
     )
   })
 })

@@ -13,17 +13,23 @@ import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
 import { ReviewsRepository } from '@/modules/catalog/reviews'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { createCameraPicture } from '@tests/support/utils/image.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import type { PhotoAnswer } from '@tests/support/utils/photo-answers.types'
 import {
   createProduct,
   insertCategory,
   registerAdmin,
   removeProducts,
 } from '@tests/support/utils/products.utils'
+import { REVIEW_PHOTOS_JOB } from '@tests/support/utils/review-photos.constants'
+import {
+  findPublicPhotos,
+  findMyPhotos,
+  findStaffPhotos,
+} from '@tests/support/utils/review-photos.utils'
 import {
   PUBLISH_REVIEW,
   REJECT_REVIEW,
@@ -31,6 +37,7 @@ import {
   UPDATE_REVIEW,
 } from '@tests/support/utils/reviews.constants'
 import {
+  moderateReview,
   createReview,
   insertOrder,
   registerBuyer,
@@ -39,55 +46,7 @@ import {
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const JOB = 'sync-review-photo-sizes'
-
 const BUYER = 'buyer@example.com'
-
-const SIZES = 'sizes { url width height }'
-
-const OWN_PHOTOS = `photos { fileId state ${SIZES} }`
-
-const PUBLIC = `query ($input: ReviewsInput!) {
-  reviews(input: $input) { items { photos { ${SIZES} } } }
-}`
-
-const MINE = `query ($productId: ID!) {
-  myReview(productId: $productId) { review { ${OWN_PHOTOS} } }
-}`
-
-const STAFF = `query ($input: AdminReviewsInput!) {
-  adminReviews(input: $input) { items { ${OWN_PHOTOS} } }
-}`
-
-interface Size {
-  url: string
-  width: number
-  height: number
-}
-
-interface PhotoAnswer {
-  fileId: string
-  state: string
-  sizes: Size[]
-}
-
-interface Answers {
-  data: {
-    reviews: { items: { photos: PhotoAnswer[] }[] }
-    myReview: { review: { photos: PhotoAnswer[] } }
-    adminReviews: { items: { photos: PhotoAnswer[] }[] }
-  }
-}
-
-function isAnswer(value: unknown): value is Answers {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function toData(answer: unknown): Answers['data'] {
-  if (!isAnswer(answer)) throw new Error('No data in the answer')
-
-  return answer.data
-}
 
 async function findStatuses(urls: string[]): Promise<number[]> {
   const answers = await Promise.all(urls.map((url) => fetch(url)))
@@ -104,13 +63,7 @@ describe('photos in the lists of reviews', () => {
   let productId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await registerAdmin(app)
@@ -148,7 +101,7 @@ describe('photos in the lists of reviews', () => {
   }
 
   function done(): Promise<void> {
-    return waitForAllJobs(database, JOB)
+    return waitForAllJobs(database, REVIEW_PHOTOS_JOB)
   }
 
   function write(...photoIds: string[]): Promise<string> {
@@ -163,36 +116,20 @@ describe('photos in the lists of reviews', () => {
     return reviewId
   }
 
-  async function findVersion(): Promise<number> {
-    const { rows } = await database.db.$client.query<{ version: number }>(
-      'select version from reviews',
-    )
-
-    return rows[0]?.version ?? 0
+  function moderate(query: string, id: string): Promise<unknown> {
+    return moderateReview(app, admin, query, id)
   }
 
-  async function moderate(query: string, id: string): Promise<unknown> {
-    const input = { version: await findVersion() }
-
-    return askAs(app, admin, query, { id, input })
+  function findPublic(): Promise<PhotoAnswer[][]> {
+    return findPublicPhotos(app, productId)
   }
 
-  async function findPublic(): Promise<PhotoAnswer[][]> {
-    const answer = await sendQuery(app, PUBLIC, { input: { productId } })
-
-    return toData(answer).reviews.items.map(({ photos }) => photos)
+  function findMine(): Promise<PhotoAnswer[]> {
+    return findMyPhotos(app, buyer, productId)
   }
 
-  async function findMine(): Promise<PhotoAnswer[]> {
-    const answer = await askAs(app, buyer, MINE, { productId })
-
-    return toData(answer).myReview.review.photos
-  }
-
-  async function findForStaff(cookie: string): Promise<PhotoAnswer[]> {
-    const answer = await askAs(app, cookie, STAFF, { input: {} })
-
-    return toData(answer).adminReviews.items.flatMap(({ photos }) => photos)
+  function findForStaff(cookie: string): Promise<PhotoAnswer[]> {
+    return findStaffPhotos(app, cookie)
   }
 
   test('gives anyone the photos of a published review, without the data of the shot', async () => {

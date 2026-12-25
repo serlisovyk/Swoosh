@@ -9,40 +9,18 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import {
+  UPDATE_ARTICLE,
+  PUBLISH_ARTICLE,
+  WITHDRAW_ARTICLE,
+  SIZES_ARTICLE,
+} from '@tests/support/utils/articles.constants'
+import { createArticle } from '@tests/support/utils/articles.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-
-const ARTICLE_FIELDS = 'id title slug summary topic text publishedAt'
-
-const CREATE = `mutation ($input: ArticleInput!) {
-  createArticle(input: $input) { ${ARTICLE_FIELDS} }
-}`
-
-const UPDATE = `mutation ($id: ID!, $input: UpdateArticleInput!) {
-  updateArticle(id: $id, input: $input) { ${ARTICLE_FIELDS} }
-}`
-
-const SIZES = {
-  title: 'How to choose a size',
-  slug: 'sizes',
-  summary: 'A short guide to sizes',
-  topic: 'TIPS',
-  text: '  # Sizes\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
-}
-
-const PUBLISH = `mutation ($id: ID!, $input: PublishArticleInput!) {
-  publishArticle(id: $id, input: $input) { publishedAt }
-}`
-
-const WITHDRAW = `mutation ($id: ID!) {
-  withdrawArticle(id: $id) { publishedAt }
-}`
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
+import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 
 describe('publishing of an article', () => {
   let app: INestApplication
@@ -55,46 +33,33 @@ describe('publishing of an article', () => {
 
     await resetDatabase(database)
 
-    acceptCaptcha()
-
-    cookie = await registerCustomer(app, 'author@example.com', 'secret123')
+    cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
   })
 
   beforeEach(async () => {
     await database.db.$client.query('delete from articles')
-    await changeRole('ADMIN')
+    await setRole(app, 'ADMIN')
   })
 
   afterAll(async () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
-  }
-
   function ask(query: string, variables?: object): Promise<unknown> {
     return askAs(app, cookie, query, variables)
   }
 
-  async function create(input: typeof SIZES): Promise<string> {
-    await ask(CREATE, { input })
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from articles where slug = $1',
-      [input.slug],
-    )
-
-    return rows[0]?.id ?? ''
+  function create(input: typeof SIZES_ARTICLE): Promise<string> {
+    return createArticle(app, cookie, input)
   }
 
   test('publishes now, moves the date and withdraws', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
     const before = Date.now()
 
-    await ask(PUBLISH, { id, input: {} })
+    await ask(PUBLISH_ARTICLE, { id, input: {} })
 
     const { rows } = await database.db.$client.query<{ published_at: Date }>(
       'select published_at from articles',
@@ -104,42 +69,41 @@ describe('publishing of an article', () => {
     expect(publishedAt).toBeGreaterThanOrEqual(before)
     expect(publishedAt).toBeLessThanOrEqual(Date.now())
     expect(
-      await ask(PUBLISH, {
+      await ask(PUBLISH_ARTICLE, {
         id,
         input: { publishedAt: '2099-01-01T12:00:00+03:00' },
       }),
     ).toEqual({
       data: { publishArticle: { publishedAt: '2099-01-01T09:00:00.000Z' } },
     })
-    expect(await ask(WITHDRAW, { id })).toEqual({
+    expect(await ask(WITHDRAW_ARTICLE, { id })).toEqual({
       data: { withdrawArticle: { publishedAt: null } },
     })
   })
 
   test('keeps the date of a published article that changes', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
     const input = { publishedAt: '2020-05-01T00:00:00.000Z' }
 
-    await ask(PUBLISH, { id, input })
+    await ask(PUBLISH_ARTICLE, { id, input })
 
-    expect(await ask(UPDATE, { id, input: { title: 'New' } })).toHaveProperty(
-      'data.updateArticle.publishedAt',
-      input.publishedAt,
-    )
-    expect(await ask(PUBLISH, { id, input: {} })).toEqual({
+    expect(
+      await ask(UPDATE_ARTICLE, { id, input: { title: 'New' } }),
+    ).toHaveProperty('data.updateArticle.publishedAt', input.publishedAt)
+    expect(await ask(PUBLISH_ARTICLE, { id, input: {} })).toEqual({
       data: { publishArticle: input },
     })
   })
 
   test('publishes a scheduled article now', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
     const input = { publishedAt: '2099-01-01T00:00:00.000Z' }
 
-    await ask(PUBLISH, { id, input })
+    await ask(PUBLISH_ARTICLE, { id, input })
 
     const before = Date.now()
 
-    await ask(PUBLISH, { id, input: {} })
+    await ask(PUBLISH_ARTICLE, { id, input: {} })
 
     const { rows } = await database.db.$client.query<{ published_at: Date }>(
       'select published_at from articles',
@@ -151,11 +115,11 @@ describe('publishing of an article', () => {
   })
 
   test('refuses a date that is not one', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
     const input = { publishedAt: 'tomorrow' }
 
-    expect(await ask(PUBLISH, { id, input })).toMatchObject({
+    expect(await ask(PUBLISH_ARTICLE, { id, input })).toMatchObject({
       errors: [{ extensions: { code: 'BAD_REQUEST' } }],
     })
   })
@@ -163,14 +127,11 @@ describe('publishing of an article', () => {
   test.each(['-000001-01-01T00:00:00Z', '2101-01-01T00:00:00Z'])(
     'refuses the date %s',
     async (publishedAt) => {
-      const id = await create(SIZES)
+      const id = await create(SIZES_ARTICLE)
 
-      expect(await ask(PUBLISH, { id, input: { publishedAt } })).toMatchObject(
-        refusal({
-          code: 'VALIDATION_FAILED',
-          fields: { publishedAt: 'INVALID' },
-        }),
-      )
+      expect(
+        await ask(PUBLISH_ARTICLE, { id, input: { publishedAt } }),
+      ).toMatchObject(refusal('VALIDATION_FAILED', { publishedAt: 'INVALID' }))
     },
   )
 })

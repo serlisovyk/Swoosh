@@ -14,6 +14,13 @@ import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
+  ADD_FAVORITES,
+  FAVORITE_IDS,
+  FAVORITES,
+  FAVORITE_CARD,
+} from '@tests/support/utils/favorites.constants'
+import { foundFavorites } from '@tests/support/utils/favorites.utils'
+import {
   createProduct,
   findId,
   insertCategory,
@@ -22,32 +29,9 @@ import {
 } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const ADD = `mutation ($input: AddFavoritesInput!) {
-  addFavorites(input: $input)
-}`
-
-const IDS = '{ favoriteProductIds }'
-
-const CARD = `
-  id name slug price oldPrice discountPercent isHit isNew isInStock
-  category { name slug }
-  colors { name hex }
-  photos { alt sizes { url width height } }
-`
-
-const FAVORITES = `query ($input: FavoritesInput!) {
-  favorites(input: $input) { total items { ${CARD} } }
-}`
-
 const CATALOG = `{
-  favorites: products(input: {}) { total items { ${CARD} } }
+  favorites: products(input: {}) { total items { ${FAVORITE_CARD} } }
 }`
-
-function found(total: number, ...slugs: string[]): object {
-  return {
-    data: { favorites: { total, items: slugs.map((slug) => ({ slug })) } },
-  }
-}
 
 describe('list of favorites', () => {
   let app: INestApplication
@@ -86,11 +70,11 @@ describe('list of favorites', () => {
   }
 
   function add(productIds: string[], cookie = buyer): Promise<unknown> {
-    return askAs(app, cookie, ADD, { input: { productIds } })
+    return askAs(app, cookie, ADD_FAVORITES, { input: { productIds } })
   }
 
   function ids(cookie = buyer): Promise<unknown> {
-    return askAs(app, cookie, IDS)
+    return askAs(app, cookie, FAVORITE_IDS)
   }
 
   function list(input: object = {}, cookie = buyer): Promise<unknown> {
@@ -131,7 +115,7 @@ describe('list of favorites', () => {
   test('lists nothing before the first favorite', async () => {
     await create('first')
 
-    expect(await list()).toEqual(found(0))
+    expect(await list()).toEqual(foundFavorites(0))
   })
 
   test('lists the cards of the catalog', async () => {
@@ -152,11 +136,11 @@ describe('list of favorites', () => {
     await add([second])
     await withdraw('second')
 
-    expect(await list()).toMatchObject(found(1, 'first'))
+    expect(await list()).toMatchObject(foundFavorites(1, 'first'))
 
     await database.db.$client.query('update products set is_withdrawn = false')
 
-    expect(await list()).toMatchObject(found(2, 'second', 'first'))
+    expect(await list()).toMatchObject(foundFavorites(2, 'second', 'first'))
   })
 
   test('gives the favorites in pages, the last added first', async () => {
@@ -169,12 +153,12 @@ describe('list of favorites', () => {
     await add([first])
 
     expect(await list({ pageSize: 2 })).toMatchObject(
-      found(3, 'first', 'third'),
+      foundFavorites(3, 'first', 'third'),
     )
     expect(await list({ page: 2, pageSize: 2 })).toMatchObject(
-      found(3, 'second'),
+      foundFavorites(3, 'second'),
     )
-    expect(await list({ page: 3, pageSize: 2 })).toEqual(found(3))
+    expect(await list({ page: 3, pageSize: 2 })).toEqual(foundFavorites(3))
   })
 
   test('refuses a page that is too large', async () => {

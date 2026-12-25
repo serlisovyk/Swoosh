@@ -11,6 +11,7 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
   AIR_MAX,
@@ -26,12 +27,8 @@ import {
   setRole,
 } from '@tests/support/utils/products.utils'
 
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
-
 function refusedFields(fields: object): object {
-  return refusal({ code: 'VALIDATION_FAILED', fields })
+  return refusal('VALIDATION_FAILED', fields)
 }
 
 const SAVED_AIR_MAX = {
@@ -186,7 +183,7 @@ describe('products', () => {
 
   test('says that there is no product with a slug', async () => {
     expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
+      refusal('NOT_FOUND'),
     )
   })
 
@@ -313,7 +310,7 @@ describe('products', () => {
 
     const body = await create({}, role ? cookie : '')
 
-    expect(body).toMatchObject(refusal({ code }))
+    expect(body).toMatchObject(refusal(code))
     expect(await countProducts()).toBe(0)
   })
 

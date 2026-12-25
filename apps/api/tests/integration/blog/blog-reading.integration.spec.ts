@@ -10,32 +10,18 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import {
+  ARTICLE_FIELDS,
+  PUBLISH_ARTICLE,
+  ADMIN_ARTICLES,
+  SIZES_ARTICLE,
+} from '@tests/support/utils/articles.constants'
+import { createArticle } from '@tests/support/utils/articles.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-
-const ARTICLE_FIELDS = 'id title slug summary topic text publishedAt'
-
-const CREATE = `mutation ($input: ArticleInput!) {
-  createArticle(input: $input) { ${ARTICLE_FIELDS} }
-}`
-
-const ADMIN_ARTICLES = `query ($input: ArticlesInput!) {
-  adminArticles(input: $input) { items { slug publishedAt } total }
-}`
-
-const SIZES = {
-  title: 'How to choose a size',
-  slug: 'sizes',
-  summary: 'A short guide to sizes',
-  topic: 'TIPS',
-  text: '  # Sizes\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
-}
-
-const PUBLISH = `mutation ($id: ID!, $input: PublishArticleInput!) {
-  publishArticle(id: $id, input: $input) { publishedAt }
-}`
+import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 
 const ARTICLES = `query ($input: ArticlesInput!) {
   articles(input: $input) { items { slug publishedAt } total }
@@ -50,10 +36,6 @@ const TOPICS = '{ articleTopics { topic count } }'
 const MOMENT = '2030-01-01T12:00:00.000Z'
 
 const PAST = '2020-01-01T00:00:00.000Z'
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 function setClock(moment: number): void {
   jest.useFakeTimers({
@@ -84,16 +66,14 @@ describe('reading of the blog', () => {
 
     await resetDatabase(database)
 
-    acceptCaptcha()
-
-    cookie = await registerCustomer(app, 'author@example.com', 'secret123')
+    cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
   })
 
   beforeEach(async () => {
     await database.db.$client.query('delete from articles')
-    await changeRole('ADMIN')
+    await setRole(app, 'ADMIN')
   })
 
   afterEach(() => {
@@ -104,23 +84,12 @@ describe('reading of the blog', () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
-  }
-
   function ask(query: string, variables?: object): Promise<unknown> {
     return askAs(app, cookie, query, variables)
   }
 
-  async function create(input: typeof SIZES): Promise<string> {
-    await ask(CREATE, { input })
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from articles where slug = $1',
-      [input.slug],
-    )
-
-    return rows[0]?.id ?? ''
+  function create(input: typeof SIZES_ARTICLE): Promise<string> {
+    return createArticle(app, cookie, input)
   }
 
   function findAll(input: object = {}): Promise<unknown> {
@@ -148,15 +117,19 @@ describe('reading of the blog', () => {
   }
 
   test('shows a published article to a guest', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
     const input = { publishedAt: '2020-05-01T00:00:00.000Z' }
 
-    await ask(PUBLISH, { id, input })
+    await ask(PUBLISH_ARTICLE, { id, input })
 
     expect(await findBySlug('sizes')).toEqual({
       data: {
-        article: { id, ...SIZES, publishedAt: '2020-05-01T00:00:00.000Z' },
+        article: {
+          id,
+          ...SIZES_ARTICLE,
+          publishedAt: '2020-05-01T00:00:00.000Z',
+        },
       },
     })
     expect(await findPublished()).toEqual({
@@ -175,7 +148,7 @@ describe('reading of the blog', () => {
   ])('answers %s like one that does not exist', async (_, publishedAt) => {
     await insert('sizes', publishedAt)
 
-    const missing = refusal({ code: 'NOT_FOUND' })
+    const missing = refusal('NOT_FOUND')
 
     expect(await findBySlug('unknown')).toMatchObject(missing)
     expect(await findBySlug('sizes')).toEqual(await findBySlug('unknown'))
@@ -190,9 +163,7 @@ describe('reading of the blog', () => {
 
     setClock(Date.parse(MOMENT) - 1)
 
-    expect(await findBySlug('sizes')).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
-    )
+    expect(await findBySlug('sizes')).toMatchObject(refusal('NOT_FOUND'))
     expect(await findPublished()).toHaveProperty('data.articles.total', 0)
 
     jest.setSystemTime(Date.parse(MOMENT))
@@ -284,8 +255,6 @@ describe('reading of the blog', () => {
     ['of a wrong format', 'Air Max'],
     ['that is too long', 'a'.repeat(101)],
   ])('refuses a slug %s', async (_, slug) => {
-    expect(await findBySlug(slug)).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED' }),
-    )
+    expect(await findBySlug(slug)).toMatchObject(refusal('VALIDATION_FAILED'))
   })
 })

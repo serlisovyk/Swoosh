@@ -11,9 +11,9 @@ import {
 import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
 import { refusal } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import { countSizeObjects } from '@tests/support/utils/photos.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
@@ -23,6 +23,7 @@ import {
   registerAdmin,
   removeProducts,
 } from '@tests/support/utils/products.utils'
+import { REVIEW_PHOTOS_JOB } from '@tests/support/utils/review-photos.constants'
 import {
   CREATE_REVIEW,
   CREATE_REVIEW_UPLOAD,
@@ -31,6 +32,7 @@ import {
   REVIEW,
   UPDATE_REVIEW,
 } from '@tests/support/utils/reviews.constants'
+import type { CreateReviewUploadAnswer } from '@tests/support/utils/reviews.types'
 import {
   createReview,
   insertOrder,
@@ -40,8 +42,6 @@ import {
 import { PNG_FILE } from '@tests/support/utils/sample-files.constants'
 import { putFile } from '@tests/support/utils/storage.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const JOB = 'sync-review-photo-sizes'
 
 const BUYER = 'buyer@example.com'
 
@@ -53,11 +53,9 @@ interface StoredPhoto {
   position: number
 }
 
-interface CreateUploadAnswer {
-  data: { createReviewUpload: { id: string; url: string } }
-}
-
-function isCreateUploadAnswer(value: unknown): value is CreateUploadAnswer {
+function isCreateUploadAnswer(
+  value: unknown,
+): value is CreateReviewUploadAnswer {
   return typeof value === 'object' && value !== null && 'data' in value
 }
 
@@ -72,13 +70,7 @@ describe('photos of a review', () => {
   let productId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await registerAdmin(app)
@@ -167,7 +159,7 @@ describe('photos of a review', () => {
   }
 
   function done(): Promise<void> {
-    return waitForAllJobs(database, JOB)
+    return waitForAllJobs(database, REVIEW_PHOTOS_JOB)
   }
 
   async function countObjects(photos: StoredPhoto[]): Promise<number> {

@@ -13,6 +13,7 @@ import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
+import { ADD_FAVORITES } from '@tests/support/utils/favorites.constants'
 import {
   createProduct,
   insertCategory,
@@ -43,10 +44,6 @@ const PRODUCT = `{ product(slug: "air-max") { ${RATING} } }`
 const FAVORITES = `{ favorites(input: {}) { items { ${RATING} } } }`
 
 const ADMIN_PRODUCTS = `{ adminProducts(input: {}) { items { ${RATING} } } }`
-
-const ADD_FAVORITE = `mutation ($input: AddFavoritesInput!) {
-  addFavorites(input: $input)
-}`
 
 function toSlugRatings(list: string): string {
   return `{ ${list}(input: {}) { items { slug rating { average } } } }`
@@ -207,7 +204,7 @@ describe('rating of a product', () => {
 
   test('gives the same in the favorites and to the administrator', async () => {
     await insertReviews(app, productId, [3])
-    await askAs(app, cookie, ADD_FAVORITE, {
+    await askAs(app, cookie, ADD_FAVORITES, {
       input: { productIds: [productId] },
     })
 

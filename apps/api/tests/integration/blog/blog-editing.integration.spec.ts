@@ -9,54 +9,29 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
+import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import {
+  ARTICLE_FIELDS,
+  CREATE_ARTICLE,
+  UPDATE_ARTICLE,
+  DELETE_ARTICLE,
+  PUBLISH_ARTICLE,
+  WITHDRAW_ARTICLE,
+  ADMIN_ARTICLES,
+  SIZES_ARTICLE,
+} from '@tests/support/utils/articles.constants'
+import { createArticle } from '@tests/support/utils/articles.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-
-const ARTICLE_FIELDS = 'id title slug summary topic text publishedAt'
-
-const CREATE = `mutation ($input: ArticleInput!) {
-  createArticle(input: $input) { ${ARTICLE_FIELDS} }
-}`
-
-const UPDATE = `mutation ($id: ID!, $input: UpdateArticleInput!) {
-  updateArticle(id: $id, input: $input) { ${ARTICLE_FIELDS} }
-}`
-
-const DELETE = 'mutation ($id: ID!) { deleteArticle(id: $id) }'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 
 const ADMIN_ARTICLE = `query ($id: ID!) {
   adminArticle(id: $id) { ${ARTICLE_FIELDS} }
 }`
 
-const ADMIN_ARTICLES = `query ($input: ArticlesInput!) {
-  adminArticles(input: $input) { items { slug publishedAt } total }
-}`
-
-const SIZES = {
-  title: 'How to choose a size',
-  slug: 'sizes',
-  summary: 'A short guide to sizes',
-  topic: 'TIPS',
-  text: '  # Sizes\n\n<script>alert(1)</script> [x](javascript:alert(1))\n',
-}
-
-const CARE = { ...SIZES, title: 'Care', slug: 'care' }
-
-const PUBLISH = `mutation ($id: ID!, $input: PublishArticleInput!) {
-  publishArticle(id: $id, input: $input) { publishedAt }
-}`
-
-const WITHDRAW = `mutation ($id: ID!) {
-  withdrawArticle(id: $id) { publishedAt }
-}`
-
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
+const CARE = { ...SIZES_ARTICLE, title: 'Care', slug: 'care' }
 
 describe('editing of the blog', () => {
   let app: INestApplication
@@ -69,39 +44,26 @@ describe('editing of the blog', () => {
 
     await resetDatabase(database)
 
-    acceptCaptcha()
-
-    cookie = await registerCustomer(app, 'author@example.com', 'secret123')
+    cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
   })
 
   beforeEach(async () => {
     await database.db.$client.query('delete from articles')
-    await changeRole('ADMIN')
+    await setRole(app, 'ADMIN')
   })
 
   afterAll(async () => {
     await app.close()
   })
 
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
-  }
-
   function ask(query: string, variables?: object): Promise<unknown> {
     return askAs(app, cookie, query, variables)
   }
 
-  async function create(input: typeof SIZES): Promise<string> {
-    await ask(CREATE, { input })
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from articles where slug = $1',
-      [input.slug],
-    )
-
-    return rows[0]?.id ?? ''
+  function create(input: typeof SIZES_ARTICLE): Promise<string> {
+    return createArticle(app, cookie, input)
   }
 
   function findAll(input: object = {}): Promise<unknown> {
@@ -109,13 +71,17 @@ describe('editing of the blog', () => {
   }
 
   test('creates a draft and keeps the text as it was written', async () => {
-    const draft = { id: expect.any(String), ...SIZES, publishedAt: null }
+    const draft = {
+      id: expect.any(String),
+      ...SIZES_ARTICLE,
+      publishedAt: null,
+    }
 
-    expect(await ask(CREATE, { input: SIZES })).toEqual({
+    expect(await ask(CREATE_ARTICLE, { input: SIZES_ARTICLE })).toEqual({
       data: { createArticle: draft },
     })
 
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
     expect(await ask(ADMIN_ARTICLE, { id })).toEqual({
       data: { adminArticle: draft },
@@ -123,11 +89,11 @@ describe('editing of the blog', () => {
   })
 
   test('moves an article to another topic', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
     const input = { topic: 'REVIEWS' }
 
-    expect(await ask(UPDATE, { id, input })).toHaveProperty(
+    expect(await ask(UPDATE_ARTICLE, { id, input })).toHaveProperty(
       'data.updateArticle.topic',
       'REVIEWS',
     )
@@ -141,32 +107,36 @@ describe('editing of the blog', () => {
     ['no topic', undefined],
     ['an unknown topic', 'SALES'],
   ])('refuses a new article with %s', async (_, topic) => {
-    expect(await ask(CREATE, { input: { ...SIZES, topic } })).toMatchObject({
+    expect(
+      await ask(CREATE_ARTICLE, { input: { ...SIZES_ARTICLE, topic } }),
+    ).toMatchObject({
       errors: [{ extensions: { code: 'BAD_REQUEST' } }],
     })
     expect(await findAll()).toHaveProperty('data.adminArticles.total', 0)
   })
 
   test('changes only what was sent and deletes', async () => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
     await create(CARE)
 
-    expect(await ask(UPDATE, { id, input: { title: ' New ' } })).toEqual({
+    expect(
+      await ask(UPDATE_ARTICLE, { id, input: { title: ' New ' } }),
+    ).toEqual({
       data: {
         updateArticle: {
           id,
-          ...SIZES,
+          ...SIZES_ARTICLE,
           title: 'New',
           publishedAt: null,
         },
       },
     })
-    expect(await ask(UPDATE, { id, input: {} })).toHaveProperty(
+    expect(await ask(UPDATE_ARTICLE, { id, input: {} })).toHaveProperty(
       'data.updateArticle.title',
       'New',
     )
-    expect(await ask(DELETE, { id })).toEqual({
+    expect(await ask(DELETE_ARTICLE, { id })).toEqual({
       data: { deleteArticle: true },
     })
     expect(await findAll()).toEqual({
@@ -180,14 +150,14 @@ describe('editing of the blog', () => {
   })
 
   test('lists all articles in pages, the newest created first', async () => {
-    const older = await create(SIZES)
+    const older = await create(SIZES_ARTICLE)
     const newer = await create(CARE)
 
     const later = { publishedAt: '2099-01-01T00:00:00.000Z' }
     const earlier = { publishedAt: '2020-01-01T00:00:00.000Z' }
 
-    await ask(PUBLISH, { id: older, input: later })
-    await ask(PUBLISH, { id: newer, input: earlier })
+    await ask(PUBLISH_ARTICLE, { id: older, input: later })
+    await ask(PUBLISH_ARTICLE, { id: newer, input: earlier })
 
     expect(await findAll({ page: 1, pageSize: 1 })).toEqual({
       data: {
@@ -206,7 +176,7 @@ describe('editing of the blog', () => {
   test('takes the longest text with letters of two bytes', async () => {
     const text = 'É\n'.repeat(15_000)
 
-    const id = await create({ ...SIZES, text })
+    const id = await create({ ...SIZES_ARTICLE, text })
 
     expect(await ask(ADMIN_ARTICLE, { id })).toHaveProperty(
       'data.adminArticle.text',
@@ -215,23 +185,20 @@ describe('editing of the blog', () => {
   })
 
   test('refuses a taken slug, also between two requests at once', async () => {
-    const taken = refusal({
-      code: 'VALIDATION_FAILED',
-      fields: { slug: 'TAKEN' },
-    })
+    const taken = refusal('VALIDATION_FAILED', { slug: 'TAKEN' })
 
     const answers = await Promise.all([
-      ask(CREATE, { input: SIZES }),
-      ask(CREATE, { input: { ...CARE, slug: 'sizes' } }),
+      ask(CREATE_ARTICLE, { input: SIZES_ARTICLE }),
+      ask(CREATE_ARTICLE, { input: { ...CARE, slug: 'sizes' } }),
     ])
 
     expect(JSON.stringify(answers)).toContain('"fields":{"slug":"TAKEN"}')
 
     const id = await create(CARE)
 
-    expect(await ask(UPDATE, { id, input: { slug: 'sizes' } })).toMatchObject(
-      taken,
-    )
+    expect(
+      await ask(UPDATE_ARTICLE, { id, input: { slug: 'sizes' } }),
+    ).toMatchObject(taken)
     expect(await findAll()).toHaveProperty('data.adminArticles.total', 2)
   })
 
@@ -245,43 +212,42 @@ describe('editing of the blog', () => {
     ['a blank text', { text: ' \n ' }, { text: 'INVALID' }],
     ['a long text', { text: 'é'.repeat(30_001) }, { text: 'TOO_LONG' }],
   ])('refuses %s', async (_, change, fields) => {
-    const refused = refusal({ code: 'VALIDATION_FAILED', fields })
+    const refused = refusal('VALIDATION_FAILED', fields)
 
-    expect(await ask(CREATE, { input: { ...SIZES, ...change } })).toMatchObject(
-      refused,
-    )
+    expect(
+      await ask(CREATE_ARTICLE, { input: { ...SIZES_ARTICLE, ...change } }),
+    ).toMatchObject(refused)
 
     const id = await create(CARE)
 
-    expect(await ask(UPDATE, { id, input: change })).toMatchObject(refused)
+    expect(await ask(UPDATE_ARTICLE, { id, input: change })).toMatchObject(
+      refused,
+    )
   })
 
   test.each(['title', 'slug', 'summary', 'topic', 'text'])(
     'refuses null as the new %s',
     async (field) => {
-      const id = await create(SIZES)
+      const id = await create(SIZES_ARTICLE)
 
-      expect(await ask(UPDATE, { id, input: { [field]: null } })).toMatchObject(
-        refusal({
-          code: 'VALIDATION_FAILED',
-          fields: { [field]: 'REQUIRED' },
-        }),
-      )
+      expect(
+        await ask(UPDATE_ARTICLE, { id, input: { [field]: null } }),
+      ).toMatchObject(refusal('VALIDATION_FAILED', { [field]: 'REQUIRED' }))
     },
   )
 
   test.each([
     ['read', ADMIN_ARTICLE, {}],
-    ['changed', UPDATE, { input: {} }],
-    ['deleted', DELETE, {}],
-    ['published', PUBLISH, { input: {} }],
-    ['withdrawn', WITHDRAW, {}],
+    ['changed', UPDATE_ARTICLE, { input: {} }],
+    ['deleted', DELETE_ARTICLE, {}],
+    ['published', PUBLISH_ARTICLE, { input: {} }],
+    ['withdrawn', WITHDRAW_ARTICLE, {}],
   ])('says that there is no article to be %s', async (_, query, variables) => {
     expect(await ask(query, { id: UNKNOWN_ID, ...variables })).toMatchObject(
-      refusal({ code: 'NOT_FOUND' }),
+      refusal('NOT_FOUND'),
     )
     expect(await ask(query, { id: 'sizes', ...variables })).toMatchObject(
-      refusal({ code: 'BAD_REQUEST' }),
+      refusal('BAD_REQUEST'),
     )
   })
 
@@ -290,27 +256,27 @@ describe('editing of the blog', () => {
     ['a user', 'USER', 'FORBIDDEN'],
     ['a manager', 'MANAGER', 'FORBIDDEN'],
   ])('keeps %s away from writing and drafts', async (_, role, code) => {
-    const id = await create(SIZES)
+    const id = await create(SIZES_ARTICLE)
 
-    if (role) await changeRole(role)
+    if (role) await setRole(app, role)
 
     const headers = role ? { cookie } : undefined
 
     for (const [query, variables] of [
-      [CREATE, { input: CARE }],
-      [UPDATE, { id, input: { title: 'x' } }],
-      [DELETE, { id }],
-      [PUBLISH, { id, input: {} }],
-      [WITHDRAW, { id }],
+      [CREATE_ARTICLE, { input: CARE }],
+      [UPDATE_ARTICLE, { id, input: { title: 'x' } }],
+      [DELETE_ARTICLE, { id }],
+      [PUBLISH_ARTICLE, { id, input: {} }],
+      [WITHDRAW_ARTICLE, { id }],
       [ADMIN_ARTICLE, { id }],
       [ADMIN_ARTICLES, { input: {} }],
     ] as const) {
       const response = await postQuery(app, query, variables, headers)
 
-      expect(await response.json()).toMatchObject(refusal({ code }))
+      expect(await response.json()).toMatchObject(refusal(code))
     }
 
-    await changeRole('ADMIN')
+    await setRole(app, 'ADMIN')
 
     expect(await findAll()).toMatchObject({
       data: { adminArticles: { items: [{ publishedAt: null }], total: 1 } },

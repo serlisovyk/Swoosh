@@ -9,19 +9,16 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { askAs } from '@tests/support/utils/account.utils'
 import {
   createTestApp,
   postQuery,
   sendQuery,
 } from '@tests/support/utils/app.utils'
-import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
-
-const REGISTER = `mutation {
-  register(input: { email: "buyer@example.com", password: "secret123" }) {
-    id
-  }
-}`
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 
 const CREATE = `mutation ($input: CategoryInput!) {
   createCategory(input: $input) { id name slug position }
@@ -37,12 +34,6 @@ const SNEAKERS = { name: 'Café sneakers', slug: 'sneakers', position: 1 }
 
 const BOOTS = { name: 'Boots', slug: 'boots', position: 2 }
 
-const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
-
 describe('categories', () => {
   let app: INestApplication
   let database: DatabaseService
@@ -54,41 +45,23 @@ describe('categories', () => {
 
     await resetDatabase(database)
 
-    cookie = await register()
+    cookie = await registerAdmin(app)
+
+    jest.restoreAllMocks()
   })
 
   beforeEach(async () => {
     await database.db.$client.query('delete from products')
     await database.db.$client.query('delete from categories')
-    await changeRole('ADMIN')
+    await setRole(app, 'ADMIN')
   })
 
   afterAll(async () => {
     await app.close()
   })
 
-  async function register(): Promise<string> {
-    acceptCaptcha()
-
-    const headers = { 'cf-turnstile-token': 'a-token' }
-
-    const response = await postQuery(app, REGISTER, undefined, headers)
-
-    jest.restoreAllMocks()
-
-    const [pair = ''] = (response.headers.get('set-cookie') ?? '').split(';')
-
-    return pair
-  }
-
-  async function changeRole(role: string): Promise<void> {
-    await database.db.$client.query('update users set role = $1', [role])
-  }
-
-  async function ask(query: string, variables?: object): Promise<unknown> {
-    const response = await postQuery(app, query, variables, { cookie })
-
-    return response.json()
+  function ask(query: string, variables?: object): Promise<unknown> {
+    return askAs(app, cookie, query, variables)
   }
 
   async function create(input: typeof SNEAKERS): Promise<string> {
@@ -174,7 +147,7 @@ describe('categories', () => {
   test('says that there is no category with a slug', async () => {
     expect(
       await sendQuery(app, '{ category(slug: "boots") { id } }'),
-    ).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+    ).toMatchObject(refusal('NOT_FOUND'))
   })
 
   test.each([
@@ -187,7 +160,7 @@ describe('categories', () => {
       { slug },
     )
 
-    expect(response).toMatchObject(refusal({ code: 'VALIDATION_FAILED' }))
+    expect(response).toMatchObject(refusal('VALIDATION_FAILED'))
   })
 
   test('lets an administrator create, change and delete', async () => {
@@ -226,10 +199,7 @@ describe('categories', () => {
   ])('refuses a taken %s', async (field, input) => {
     await create(SNEAKERS)
 
-    const taken = refusal({
-      code: 'VALIDATION_FAILED',
-      fields: { [field]: 'TAKEN' },
-    })
+    const taken = refusal('VALIDATION_FAILED', { [field]: 'TAKEN' })
 
     expect(await ask(CREATE, { input })).toMatchObject(taken)
 
@@ -265,7 +235,7 @@ describe('categories', () => {
     ['a negative position', { position: -1 }, { position: 'INVALID' }],
     ['a large position', { position: 1001 }, { position: 'INVALID' }],
   ])('refuses %s', async (_, change, fields) => {
-    const refused = refusal({ code: 'VALIDATION_FAILED', fields })
+    const refused = refusal('VALIDATION_FAILED', fields)
 
     expect(
       await ask(CREATE, { input: { ...SNEAKERS, ...change } }),
@@ -284,7 +254,7 @@ describe('categories', () => {
     const id = await create(SNEAKERS)
 
     expect(await ask(UPDATE, { id, input: { [field]: null } })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { [field]: error } }),
+      refusal('VALIDATION_FAILED', { [field]: error }),
     )
   })
 
@@ -301,9 +271,7 @@ describe('categories', () => {
       [id, isWithdrawn],
     )
 
-    expect(await ask(DELETE, { id })).toMatchObject(
-      refusal({ code: 'CONFLICT' }),
-    )
+    expect(await ask(DELETE, { id })).toMatchObject(refusal('CONFLICT'))
     expect(await findAll()).toEqual({ data: { categories: [SNEAKERS] } })
   })
 
@@ -315,10 +283,10 @@ describe('categories', () => {
     async (_, mutation, variables) => {
       expect(
         await ask(mutation, { id: UNKNOWN_ID, ...variables }),
-      ).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+      ).toMatchObject(refusal('NOT_FOUND'))
       expect(
         await ask(mutation, { id: 'sneakers', ...variables }),
-      ).toMatchObject(refusal({ code: 'BAD_REQUEST' }))
+      ).toMatchObject(refusal('BAD_REQUEST'))
     },
   )
 
@@ -329,7 +297,7 @@ describe('categories', () => {
   ])('does not let %s change categories', async (_, role, code) => {
     const id = await create(SNEAKERS)
 
-    if (role) await changeRole(role)
+    if (role) await setRole(app, role)
 
     const headers = role ? { cookie } : undefined
 
@@ -340,7 +308,7 @@ describe('categories', () => {
     ] as const) {
       const response = await postQuery(app, mutation, variables, headers)
 
-      expect(await response.json()).toMatchObject(refusal({ code }))
+      expect(await response.json()).toMatchObject(refusal(code))
     }
 
     expect(await findAll()).toEqual({ data: { categories: [SNEAKERS] } })

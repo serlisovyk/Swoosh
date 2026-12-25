@@ -10,60 +10,27 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import {
-  resetDatabase,
-  waitForLockWaits,
-} from '@tests/support/utils/database.utils'
+  ARTICLE_PHOTOS_JOB,
+  UPDATE_ARTICLE_PHOTOS,
+} from '@tests/support/utils/article-photos.constants'
+import type { ArticleWithPhotos } from '@tests/support/utils/article-photos.types'
+import {
+  createPlainArticle,
+  findArticlePhotos,
+  toCoverInput,
+} from '@tests/support/utils/article-photos.utils'
+import { DELETE_ARTICLE } from '@tests/support/utils/articles.constants'
+import { waitForLockWaits } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import type { DescribedPhotoAnswer } from '@tests/support/utils/photo-answers.types'
+import { findFileStates } from '@tests/support/utils/photo-answers.utils'
 import {
   countSizeObjects,
   uploadPhoto,
 } from '@tests/support/utils/photos.utils'
 import { registerAdmin } from '@tests/support/utils/products.utils'
-
-const JOB = 'sync-article-photo-sizes'
-
-const PHOTO = 'fileId alt state sizes { url width height }'
-
-const PREVIEW = `id cover { ${PHOTO} }`
-
-const PHOTOS = `${PREVIEW} photos { ${PHOTO} }`
-
-const CREATE = `mutation ($input: ArticleInput!) {
-  createArticle(input: $input) { ${PHOTOS} }
-}`
-
-const UPDATE = `mutation ($id: ID!, $input: UpdateArticleInput!) {
-  updateArticle(id: $id, input: $input) { ${PHOTOS} }
-}`
-
-const DELETE = 'mutation ($id: ID!) { deleteArticle(id: $id) }'
-
-const ADMIN_ARTICLE = `query ($id: ID!) {
-  adminArticle(id: $id) { ${PHOTOS} }
-}`
-
-interface PhotoAnswer {
-  fileId: string
-  alt: string
-  state: string
-  sizes: { url: string; width: number; height: number }[]
-}
-
-interface ArticleAnswer {
-  data: {
-    adminArticle: { cover: PhotoAnswer | null; photos: PhotoAnswer[] }
-  }
-}
-
-function isArticleAnswer(value: unknown): value is ArticleAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function toCoverInput(fileId: string, alt = 'A shoe'): object {
-  return { cover: { fileId, alt } }
-}
 
 describe('removal of photos of articles', () => {
   let app: INestApplication
@@ -72,13 +39,7 @@ describe('removal of photos of articles', () => {
   let articleId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
     cookie = await registerAdmin(app)
 
@@ -90,7 +51,7 @@ describe('removal of photos of articles', () => {
     await database.db.$client.query('delete from files')
     await database.db.$client.query('delete from pgboss.job')
 
-    articleId = await createArticle('sizes')
+    articleId = await createPlainArticle(app, cookie, 'sizes')
   })
 
   afterAll(async () => {
@@ -103,58 +64,26 @@ describe('removal of photos of articles', () => {
     return askAs(app, cookie, query, variables)
   }
 
-  async function createArticle(slug: string): Promise<string> {
-    const input = {
-      title: 'Title',
-      slug,
-      summary: 'Summary',
-      topic: 'NEWS',
-      text: 'Text',
-    }
-
-    await ask(CREATE, { input })
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from articles where slug = $1',
-      [slug],
-    )
-
-    return rows[0]?.id ?? ''
-  }
-
   function update(input: object, id = articleId): Promise<unknown> {
-    return ask(UPDATE, { id, input })
+    return ask(UPDATE_ARTICLE_PHOTOS, { id, input })
   }
 
-  async function findArticle(
+  function findArticle(id = articleId): Promise<ArticleWithPhotos> {
+    return findArticlePhotos(app, cookie, id)
+  }
+
+  async function findCover(
     id = articleId,
-  ): Promise<ArticleAnswer['data']['adminArticle']> {
-    const answer = await ask(ADMIN_ARTICLE, { id })
-
-    if (!isArticleAnswer(answer)) throw new Error('No article in the answer')
-
-    return answer.data.adminArticle
-  }
-
-  async function findCover(id = articleId): Promise<PhotoAnswer | null> {
+  ): Promise<DescribedPhotoAnswer | null> {
     const { cover } = await findArticle(id)
 
     return cover
   }
 
-  async function findPhotos(): Promise<PhotoAnswer[]> {
+  async function findPhotos(): Promise<DescribedPhotoAnswer[]> {
     const { photos } = await findArticle()
 
     return photos
-  }
-
-  async function findFileStates(): Promise<unknown> {
-    const { rows } = await database.db.$client.query<{
-      id: string
-      state: string
-    }>('select id, state from files')
-
-    return Object.fromEntries(rows.map(({ id, state }) => [id, state]))
   }
 
   async function findPhotoIds(id = articleId): Promise<string[]> {
@@ -178,18 +107,18 @@ describe('removal of photos of articles', () => {
         { fileId: stays, alt: 'Stays' },
       ],
     })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     const [removed, kept] = await findPhotos()
     const cover = await findCover()
 
     await update({ photos: [{ fileId: stays, alt: 'Moved' }] })
     await update({ title: 'New' })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     expect(await findPhotos()).toEqual([{ ...kept, alt: 'Moved' }])
     expect(await findCover()).toEqual(cover)
-    expect(await findFileStates()).toEqual({
+    expect(await findFileStates(app)).toEqual({
       [stays]: 'USED',
       [leaves]: 'READY',
       [main]: 'USED',
@@ -200,7 +129,7 @@ describe('removal of photos of articles', () => {
     expect(response.ok).toBe(false)
 
     await update({ photos: [] })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     expect(await findPhotos()).toEqual([])
     expect(await findCover()).toEqual(cover)
@@ -211,28 +140,34 @@ describe('removal of photos of articles', () => {
     const next = await uploadPhoto(app)
 
     await update(toCoverInput(old))
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     const [oldPhotoId = ''] = await findPhotoIds()
 
     await update(toCoverInput(next))
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     expect(await countSizeObjects(app, oldPhotoId)).toBe(0)
     expect(await findCover()).toMatchObject({ fileId: next })
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'USED' })
+    expect(await findFileStates(app)).toEqual({
+      [old]: 'READY',
+      [next]: 'USED',
+    })
 
     await update({ cover: null })
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     expect(await findCover()).toBeNull()
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'READY' })
+    expect(await findFileStates(app)).toEqual({
+      [old]: 'READY',
+      [next]: 'READY',
+    })
   })
 
   test('leaves no file of a deleted article and keeps those of others', async () => {
     const own = await uploadPhoto(app)
     const other = await uploadPhoto(app)
-    const otherId = await createArticle('care')
+    const otherId = await createPlainArticle(app, cookie, 'care')
 
     const inText = await uploadPhoto(app)
 
@@ -241,16 +176,16 @@ describe('removal of photos of articles', () => {
       photos: [{ fileId: inText, alt: 'In the text' }],
     })
     await update(toCoverInput(other), otherId)
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     const ownPhotoIds = await findPhotoIds()
     const [otherPhotoId = ''] = await findPhotoIds(otherId)
 
-    expect(await ask(DELETE, { id: articleId })).toEqual({
+    expect(await ask(DELETE_ARTICLE, { id: articleId })).toEqual({
       data: { deleteArticle: true },
     })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
 
     expect(ownPhotoIds).toHaveLength(2)
 
@@ -260,7 +195,7 @@ describe('removal of photos of articles', () => {
 
     expect(await countSizeObjects(app, otherPhotoId)).toBe(3)
     expect(await findCover(otherId)).toMatchObject({ state: 'READY' })
-    expect(await findFileStates()).toEqual({
+    expect(await findFileStates(app)).toEqual({
       [own]: 'READY',
       [inText]: 'READY',
       [other]: 'USED',
@@ -277,7 +212,7 @@ describe('removal of photos of articles', () => {
 
     await waitForLockWaits(database.db, 1)
 
-    const removal = ask(DELETE, { id: articleId })
+    const removal = ask(DELETE_ARTICLE, { id: articleId })
 
     await waitForLockWaits(database.db, 2)
     await holder.query('commit')
@@ -286,9 +221,9 @@ describe('removal of photos of articles', () => {
 
     expect(await edit).toHaveProperty('data.updateArticle.id', articleId)
     expect(await removal).toEqual({ data: { deleteArticle: true } })
-    expect(await findFileStates()).toEqual({ [fileId]: 'READY' })
+    expect(await findFileStates(app)).toEqual({ [fileId]: 'READY' })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 
   test('keeps one cover when two edits set it at the same moment', async () => {
@@ -308,6 +243,6 @@ describe('removal of photos of articles', () => {
 
     expect(rows).toEqual([{ state: 'READY' }, { state: 'USED' }])
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, ARTICLE_PHOTOS_JOB)
   })
 })

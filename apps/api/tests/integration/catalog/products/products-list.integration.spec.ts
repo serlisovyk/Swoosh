@@ -14,6 +14,7 @@ import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
+  countQueries,
   createProduct,
   insertCategory,
   registerAdmin,
@@ -76,18 +77,6 @@ describe('list of products for the administrator', () => {
     }
   }
 
-  async function countQueries(): Promise<number> {
-    const query = jest.spyOn(database.db.$client, 'query')
-
-    await list()
-
-    const count = query.mock.calls.length
-
-    query.mockRestore()
-
-    return count
-  }
-
   test('gives an empty list of an empty shop', async () => {
     expect(await list()).toEqual({
       data: { adminProducts: { total: 0, items: [] } },
@@ -137,7 +126,7 @@ describe('list of products for the administrator', () => {
   test('takes as many queries for 20 products as for one', async () => {
     await create('first')
 
-    const countForOne = await countQueries()
+    const countForOne = await countQueries(app, () => list())
 
     const otherId = await insertCategory(app, 'Boots', 'boots')
     const slugs = Array.from({ length: 19 }, (_, number) => `shoe-${number}`)
@@ -151,7 +140,7 @@ describe('list of products for the administrator', () => {
 
     expect(await list()).toHaveProperty('data.adminProducts.items.length', 20)
     expect(countForOne).toBeGreaterThan(0)
-    expect(await countQueries()).toBe(countForOne)
+    expect(await countQueries(app, () => list())).toBe(countForOne)
   })
 
   test.each([

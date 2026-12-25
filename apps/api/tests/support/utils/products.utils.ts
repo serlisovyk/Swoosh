@@ -1,4 +1,5 @@
 import type { INestApplication } from '@nestjs/common'
+import { jest } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from './account.utils'
 import { acceptCaptcha } from './captcha.utils'
@@ -68,4 +69,19 @@ export async function removeProducts(app: INestApplication): Promise<void> {
 
   await db.$client.query('delete from products')
   await db.$client.query('delete from categories')
+}
+
+export async function countQueries(
+  app: INestApplication,
+  ask: () => Promise<unknown>,
+): Promise<number> {
+  const query = jest.spyOn(app.get(DatabaseService).db.$client, 'query')
+
+  await ask()
+
+  const count = query.mock.calls.length
+
+  query.mockRestore()
+
+  return count
 }

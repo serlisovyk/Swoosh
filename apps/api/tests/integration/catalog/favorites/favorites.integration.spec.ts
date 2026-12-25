@@ -16,6 +16,12 @@ import {
   resetDatabase,
   waitForLockWaits,
 } from '@tests/support/utils/database.utils'
+import {
+  ADD_FAVORITES,
+  FAVORITE_IDS,
+  FAVORITES,
+} from '@tests/support/utils/favorites.constants'
+import { foundFavorites } from '@tests/support/utils/favorites.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
   createProduct,
@@ -25,35 +31,12 @@ import {
 } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const ADD = `mutation ($input: AddFavoritesInput!) {
-  addFavorites(input: $input)
-}`
-
 const REMOVE = `mutation ($id: ID!) {
   removeFavorite(id: $id)
 }`
 
-const IDS = '{ favoriteProductIds }'
-
-const CARD = `
-  id name slug price oldPrice discountPercent isHit isNew isInStock
-  category { name slug }
-  colors { name hex }
-  photos { alt sizes { url width height } }
-`
-
-const FAVORITES = `query ($input: FavoritesInput!) {
-  favorites(input: $input) { total items { ${CARD} } }
-}`
-
 function marked(...ids: string[]): object {
   return { data: { favoriteProductIds: ids } }
-}
-
-function found(total: number, ...slugs: string[]): object {
-  return {
-    data: { favorites: { total, items: slugs.map((slug) => ({ slug })) } },
-  }
 }
 
 describe('favorites', () => {
@@ -95,7 +78,7 @@ describe('favorites', () => {
   }
 
   function add(productIds: string[], cookie = buyer): Promise<unknown> {
-    return askAs(app, cookie, ADD, { input: { productIds } })
+    return askAs(app, cookie, ADD_FAVORITES, { input: { productIds } })
   }
 
   function remove(id: string, cookie = buyer): Promise<unknown> {
@@ -103,7 +86,7 @@ describe('favorites', () => {
   }
 
   function ids(cookie = buyer): Promise<unknown> {
-    return askAs(app, cookie, IDS)
+    return askAs(app, cookie, FAVORITE_IDS)
   }
 
   function list(input: object = {}, cookie = buyer): Promise<unknown> {
@@ -124,9 +107,9 @@ describe('favorites', () => {
   }
 
   test.each([
-    [ADD, { input: { productIds: [UNKNOWN_ID] } }],
+    [ADD_FAVORITES, { input: { productIds: [UNKNOWN_ID] } }],
     [REMOVE, { id: UNKNOWN_ID }],
-    [IDS, {}],
+    [FAVORITE_IDS, {}],
     [FAVORITES, { input: {} }],
   ])('refuses a guest: %s', async (query, variables) => {
     expect(await sendQuery(app, query, variables)).toMatchObject({
@@ -273,8 +256,8 @@ describe('favorites', () => {
 
     expect(await ids()).toEqual(marked(first))
     expect(await ids(stranger)).toEqual(marked(second))
-    expect(await list()).toMatchObject(found(1, 'first'))
-    expect(await list({}, stranger)).toMatchObject(found(1, 'second'))
+    expect(await list()).toMatchObject(foundFavorites(1, 'first'))
+    expect(await list({}, stranger)).toMatchObject(foundFavorites(1, 'second'))
   })
 
   test('still names a withdrawn product', async () => {

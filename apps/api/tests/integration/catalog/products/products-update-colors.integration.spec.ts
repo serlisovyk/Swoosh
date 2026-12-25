@@ -11,6 +11,7 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
 import {
   resetDatabase,
   waitForLockWaits,
@@ -30,10 +31,6 @@ interface StoredSize {
   color: string
   size: string
   stock: number
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
 }
 
 describe('change of the colors and sizes of a product', () => {
@@ -153,7 +150,7 @@ describe('change of the colors and sizes of a product', () => {
     )
 
     expect(await update({ name: 'Air Force', colors })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
+      refusal('VALIDATION_FAILED', { colors: 'INVALID' }),
     )
     expect(await findSizes()).toEqual(sizes)
     expect(await update({})).toHaveProperty(
@@ -173,7 +170,7 @@ describe('change of the colors and sizes of a product', () => {
     ]
 
     expect(await update({ colors })).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
+      refusal('VALIDATION_FAILED', { colors: 'INVALID' }),
     )
     expect(await findSizes()).toEqual(sizes)
   })
@@ -195,7 +192,7 @@ describe('change of the colors and sizes of a product', () => {
     }
 
     expect(await answer).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: 'INVALID' } }),
+      refusal('VALIDATION_FAILED', { colors: 'INVALID' }),
     )
     expect(await findSizes()).toHaveLength(3)
   })
@@ -223,7 +220,7 @@ describe('change of the colors and sizes of a product', () => {
     }
 
     expect(await update(input)).toMatchObject(
-      refusal({ code: 'VALIDATION_FAILED', fields: { colors: error } }),
+      refusal('VALIDATION_FAILED', { colors: error }),
     )
     expect(await findSizes()).toEqual(sizes)
   })
@@ -236,7 +233,7 @@ describe('change of the colors and sizes of a product', () => {
     const color = { id: foreignId, name: 'Mine', hex: '#000000', sizes: [41] }
 
     expect(await update({ colors: [color] })).toMatchObject(
-      refusal({ fields: { colors: 'INVALID' } }),
+      refusal('VALIDATION_FAILED', { colors: 'INVALID' }),
     )
     expect(await findSizes()).toHaveLength(6)
   })

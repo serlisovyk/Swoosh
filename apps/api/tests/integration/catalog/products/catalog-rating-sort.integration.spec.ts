@@ -10,8 +10,10 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { CATALOG_SLUGS } from '@tests/support/utils/catalog.constants'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
+  countQueries,
   createProduct,
   insertCategory,
   registerAdmin,
@@ -19,13 +21,6 @@ import {
 } from '@tests/support/utils/products.utils'
 import { insertReviews } from '@tests/support/utils/ratings.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const PRODUCTS = `query ($input: ProductsInput!) {
-  products(input: $input) {
-    total
-    items { slug }
-  }
-}`
 
 function found(slugs: string[], total = slugs.length): object {
   return {
@@ -65,7 +60,7 @@ describe('catalog by rating', () => {
   function list(input: object = {}): Promise<unknown> {
     const sorted = { sort: 'RATING_DESC', ...input }
 
-    return sendQuery(app, PRODUCTS, { input: sorted })
+    return sendQuery(app, CATALOG_SLUGS, { input: sorted })
   }
 
   async function create(
@@ -174,25 +169,13 @@ describe('catalog by rating', () => {
   test('takes as many queries for 20 products as for one', async () => {
     await create('first', [5])
 
-    const countForOne = await countQueries()
+    const countForOne = await countQueries(app, () => list())
 
     for (let number = 0; number < 19; number += 1) {
       await create(`shoe-${number}`, [4])
     }
 
     expect(countForOne).toBeGreaterThan(0)
-    expect(await countQueries()).toBe(countForOne)
+    expect(await countQueries(app, () => list())).toBe(countForOne)
   })
-
-  async function countQueries(): Promise<number> {
-    const query = jest.spyOn(database.db.$client, 'query')
-
-    await list()
-
-    const count = query.mock.calls.length
-
-    query.mockRestore()
-
-    return count
-  }
 })

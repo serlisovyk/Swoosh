@@ -10,6 +10,8 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { CATALOG_SLUGS } from '@tests/support/utils/catalog.constants'
+import { foundProducts } from '@tests/support/utils/catalog.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
@@ -20,24 +22,6 @@ import {
   setRole,
 } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const PRODUCTS = `query ($input: ProductsInput!) {
-  products(input: $input) {
-    total
-    items { slug }
-  }
-}`
-
-function found(...slugs: string[]): object {
-  return {
-    data: {
-      products: {
-        total: slugs.length,
-        items: slugs.map((slug) => ({ slug })),
-      },
-    },
-  }
-}
 
 describe('filtering of the catalog', () => {
   let app: INestApplication
@@ -70,7 +54,7 @@ describe('filtering of the catalog', () => {
   })
 
   function list(input: object = {}): Promise<unknown> {
-    return sendQuery(app, PRODUCTS, { input })
+    return sendQuery(app, CATALOG_SLUGS, { input })
   }
 
   async function create(slug: string, changes: object = {}): Promise<string> {
@@ -131,7 +115,7 @@ describe('filtering of the catalog', () => {
       colors: [{ name: 'Red', hex: '#ff0000', sizes: [44] }],
     })
 
-    expect(await list(input)).toEqual(found(...slugs))
+    expect(await list(input)).toEqual(foundProducts(...slugs))
   })
 
   test.each([
@@ -153,7 +137,7 @@ describe('filtering of the catalog', () => {
     await create('kids', { gender: 'KIDS' })
     await create('unisex', { gender: 'UNISEX' })
 
-    expect(await list({ genders })).toEqual(found(...slugs))
+    expect(await list({ genders })).toEqual(foundProducts(...slugs))
   })
 
   test('refuses an unknown gender in the filter', async () => {
@@ -171,7 +155,7 @@ describe('filtering of the catalog', () => {
     await create('sock', { categoryId: socksId })
 
     expect(await list({ categoryIds: [categoryId, bootsId] })).toEqual(
-      found('boot', 'sneaker'),
+      foundProducts('boot', 'sneaker'),
     )
   })
 
@@ -183,9 +167,11 @@ describe('filtering of the catalog', () => {
     await fillStock('first', 'White', 42.5)
     await fillStock('first', 'Black', 42)
 
-    expect(await list({ sizes: [42, 42.5, 43] })).toEqual(found('first'))
-    expect(await list({ sizes: [44, 42.5] })).toEqual(found('first'))
-    expect(await list({ sizes: [44] })).toEqual(found())
+    expect(await list({ sizes: [42, 42.5, 43] })).toEqual(
+      foundProducts('first'),
+    )
+    expect(await list({ sizes: [44, 42.5] })).toEqual(foundProducts('first'))
+    expect(await list({ sizes: [44] })).toEqual(foundProducts())
   })
 
   test('wants the color and the size of one pair in stock', async () => {
@@ -196,9 +182,11 @@ describe('filtering of the catalog', () => {
     await fillStock('second', 'Black', 42)
 
     expect(await list({ colors: ['black'], sizes: [42, 43] })).toEqual(
-      found('second'),
+      foundProducts('second'),
     )
-    expect(await list({ colors: ['black'], sizes: [43] })).toEqual(found())
+    expect(await list({ colors: ['black'], sizes: [43] })).toEqual(
+      foundProducts(),
+    )
   })
 
   test('counts the filtered products on every page', async () => {

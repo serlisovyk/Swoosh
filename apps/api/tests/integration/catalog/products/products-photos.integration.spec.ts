@@ -1,4 +1,4 @@
-import { type INestApplication } from '@nestjs/common'
+import type { INestApplication } from '@nestjs/common'
 import {
   afterAll,
   afterEach,
@@ -13,13 +13,24 @@ import sharp from 'sharp'
 import { PRODUCT_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { refusal } from '@tests/support/utils/cart.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
+import type { DescribedPhotoAnswer } from '@tests/support/utils/photo-answers.types'
+import { findFileStates } from '@tests/support/utils/photo-answers.utils'
 import {
   countSizeObjects,
   uploadPhoto,
 } from '@tests/support/utils/photos.utils'
+import {
+  PRODUCT_PHOTOS_JOB,
+  PRODUCT_PHOTOS,
+  UPDATE_PRODUCT_PHOTOS,
+} from '@tests/support/utils/product-photos.constants'
+import {
+  findProductPhotos,
+  findProductPhotoId,
+} from '@tests/support/utils/product-photos.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
   createProduct,
@@ -28,38 +39,9 @@ import {
   removeProducts,
 } from '@tests/support/utils/products.utils'
 
-const JOB = 'sync-photo-sizes'
-
-const PHOTOS = 'photos { fileId alt state sizes { url width height } }'
-
-const UPDATE = `mutation ($id: ID!, $input: UpdateProductInput!) {
-  updateProduct(id: $id, input: $input) { ${PHOTOS} }
-}`
-
-const PRODUCT = `query { product(slug: "air-max") { ${PHOTOS} } }`
-
 const ADMIN_PRODUCTS = `query {
-  adminProducts(input: {}) { items { ${PHOTOS} } }
+  adminProducts(input: {}) { items { ${PRODUCT_PHOTOS} } }
 }`
-
-interface PhotoAnswer {
-  fileId: string
-  alt: string
-  state: string
-  sizes: { url: string; width: number; height: number }[]
-}
-
-interface ProductAnswer {
-  data: { product: { photos: PhotoAnswer[] } }
-}
-
-function isProductAnswer(value: unknown): value is ProductAnswer {
-  return typeof value === 'object' && value !== null && 'data' in value
-}
-
-function refusal(extensions: object): object {
-  return { data: null, errors: [{ extensions }] }
-}
 
 describe('photos of products', () => {
   let app: INestApplication
@@ -69,13 +51,7 @@ describe('photos of products', () => {
   let productId: string
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
     cookie = await registerAdmin(app)
 
@@ -103,38 +79,17 @@ describe('photos of products', () => {
   })
 
   function update(photos: unknown, id = productId): Promise<unknown> {
-    return askAs(app, cookie, UPDATE, { id, input: { photos } })
+    return askAs(app, cookie, UPDATE_PRODUCT_PHOTOS, { id, input: { photos } })
   }
 
-  async function findPhotos(): Promise<PhotoAnswer[]> {
-    const answer = await askAs(app, cookie, PRODUCT)
-
-    if (!isProductAnswer(answer)) throw new Error('No product in the answer')
-
-    return answer.data.product.photos
-  }
-
-  async function findFileStates(): Promise<unknown> {
-    const { rows } = await database.db.$client.query<{
-      id: string
-      state: string
-    }>('select id, state from files')
-
-    return Object.fromEntries(rows.map(({ id, state }) => [id, state]))
-  }
-
-  async function findPhotoId(): Promise<string> {
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from product_photos',
-    )
-
-    return rows[0]?.id ?? ''
+  function findPhotos(): Promise<DescribedPhotoAnswer[]> {
+    return findProductPhotos(app, cookie)
   }
 
   async function countJobs(): Promise<number | null> {
     const { rowCount } = await database.db.$client.query(
       'select from pgboss.job where name = $1',
-      [JOB],
+      [PRODUCT_PHOTOS_JOB],
     )
 
     return rowCount
@@ -164,18 +119,18 @@ describe('photos of products', () => {
         },
       },
     })
-    expect(await findFileStates()).toEqual({
+    expect(await findFileStates(app)).toEqual({
       [first]: 'USED',
       [second]: 'USED',
     })
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
   })
 
   test('gives the addresses, widths and heights of ready sizes', async () => {
     await update([{ fileId: await uploadPhoto(app), alt: 'From the side' }])
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
 
     const [photo] = await findPhotos()
 
@@ -206,7 +161,7 @@ describe('photos of products', () => {
       { fileId: first, alt: 'First' },
       { fileId: second, alt: 'Second' },
     ])
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
 
     const [one, two] = await findPhotos()
     const jobs = await countJobs()
@@ -224,11 +179,14 @@ describe('photos of products', () => {
     const fileId = await uploadPhoto(app)
 
     await update([{ fileId, alt: 'Stays' }])
-    await askAs(app, cookie, UPDATE, { id: productId, input: { isHit: false } })
+    await askAs(app, cookie, UPDATE_PRODUCT_PHOTOS, {
+      id: productId,
+      input: { isHit: false },
+    })
 
     expect(await findPhotos()).toMatchObject([{ fileId, alt: 'Stays' }])
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
   })
 
   test('removes the sizes of a replaced photo and gives its file back', async () => {
@@ -236,22 +194,28 @@ describe('photos of products', () => {
     const next = await uploadPhoto(app)
 
     await update([{ fileId: old, alt: 'Old' }])
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
 
-    const oldPhotoId = await findPhotoId()
+    const oldPhotoId = await findProductPhotoId(app)
 
     await update([{ fileId: next, alt: 'New' }])
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
 
     expect(await countSizeObjects(app, oldPhotoId)).toBe(0)
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'USED' })
+    expect(await findFileStates(app)).toEqual({
+      [old]: 'READY',
+      [next]: 'USED',
+    })
     expect(await findPhotos()).toMatchObject([{ fileId: next }])
 
     await update([])
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
 
     expect(await findPhotos()).toEqual([])
-    expect(await findFileStates()).toEqual({ [old]: 'READY', [next]: 'READY' })
+    expect(await findFileStates(app)).toEqual({
+      [old]: 'READY',
+      [next]: 'READY',
+    })
   })
 
   test('takes each file once when two edits send it at the same moment', async () => {
@@ -266,7 +230,7 @@ describe('photos of products', () => {
     ])
     expect(await countJobs()).toBe(1)
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
   })
 
   test('changes nothing when a file cannot be taken', async () => {
@@ -284,14 +248,17 @@ describe('photos of products', () => {
         { fileId, alt: 'Not free' },
       ])
 
-      expect(answer).toMatchObject(refusal({ code: 'NOT_FOUND' }))
+      expect(answer).toMatchObject(refusal('NOT_FOUND'))
     }
 
     expect(await findPhotos()).toEqual([])
-    expect(await findFileStates()).toEqual({ [taken]: 'USED', [free]: 'READY' })
+    expect(await findFileStates(app)).toEqual({
+      [taken]: 'USED',
+      [free]: 'READY',
+    })
     expect(await countJobs()).toBe(1)
 
-    await waitForAllJobs(database, JOB)
+    await waitForAllJobs(database, PRODUCT_PHOTOS_JOB)
   })
 
   const photo = { fileId: UNKNOWN_ID, alt: 'A shoe' }
