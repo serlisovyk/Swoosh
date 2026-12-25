@@ -9,3 +9,8 @@ export interface PasswordInputProps extends Omit<
   InputProps,
   'type' | 'action'
 > {}
+
+export interface PhoneInputProps extends Omit<
+  InputProps,
+  'type' | 'maxLength'
+> {}

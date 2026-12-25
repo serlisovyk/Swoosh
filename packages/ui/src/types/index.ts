@@ -3,7 +3,11 @@ export type * from './icon.types'
 export type * from './icon-button.types'
 export type * from './badge.types'
 export type { ControlAria, FieldProps, FieldVariant } from './field.types'
-export type { InputProps, PasswordInputProps } from './input.types'
+export type {
+  InputProps,
+  PasswordInputProps,
+  PhoneInputProps,
+} from './input.types'
 export type { TextareaProps } from './textarea.types'
 export type { DialogProps } from './dialog.types'
 export type { DrawerProps } from './drawer.types'
