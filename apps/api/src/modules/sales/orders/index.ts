@@ -10,4 +10,4 @@ export {
   PAYMENT_STATUS,
 } from './orders.constants'
 export { AdminOrder } from './orders.types'
-export type { OrderProof, OrderRow, PaymentStatus } from './orders.types'
+export type { OrderRow, PaymentStatus } from './orders.types'

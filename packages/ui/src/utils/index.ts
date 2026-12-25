@@ -1,6 +1,6 @@
-export * from './class-names'
+export { joinClassNames } from './class-names'
 export { getControlAria, getControlPlaceholder, getErrorId } from './field'
 export { preventDefault } from './events'
-export * from './icon-names'
+export { getIconNames } from './icon-names'
 export { cleanPhoneInput, removePhoneSeparators } from './phone'
 export { saveScrollbarWidth } from './scrollbar'

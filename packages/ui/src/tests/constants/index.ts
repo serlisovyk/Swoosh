@@ -1,1 +1,1 @@
-export * from './accessibility.constants'
+export { JSDOM_RULES } from './accessibility.constants'

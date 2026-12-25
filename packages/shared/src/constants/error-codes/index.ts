@@ -1,1 +1,1 @@
-export * from './error-codes.constants'
+export { ERROR_CODE, FIELD_ERROR_CODE } from './error-codes.constants'

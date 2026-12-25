@@ -8,4 +8,4 @@ export {
 } from './catalog'
 export { SIZE_NOT_FOUND_MESSAGE } from './products.constants'
 export { ProductSize } from './products.types'
-export type { LockedSizes, SizeWithProduct } from './products.types'
+export type { SizeWithProduct } from './products.types'

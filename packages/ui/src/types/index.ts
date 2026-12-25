@@ -1,7 +1,15 @@
-export type * from './button.types'
-export type * from './icon.types'
-export type * from './icon-button.types'
-export type * from './badge.types'
+export type {
+  ButtonProps,
+  ButtonLinkProps,
+  ButtonContentProps,
+} from './button.types'
+export type { IconName, IconProps } from './icon.types'
+export type {
+  IconButtonProps,
+  IconButtonContentProps,
+  IconButtonLinkProps,
+} from './icon-button.types'
+export type { BadgeProps } from './badge.types'
 export type { ControlAria, FieldProps, FieldVariant } from './field.types'
 export type {
   InputProps,
