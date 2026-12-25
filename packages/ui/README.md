@@ -22,6 +22,13 @@ the cross, by Esc or, in a browser with `closedby`, by the backdrop. Their conte
 while they are closed. jsdom has no `showModal`: the tests of the package add it with
 `installDialogStubs`.
 
+`Input`, `Textarea`, `PasswordInput` and `PhoneInput` show their `label`, a mark when they are
+`required` and their `error` under them. `variant="line"` puts the label inside the field, from
+where it rises; it is not made for date types. `className` goes to the root of the field, every
+other prop to the real input. A form that shows its own errors sets `noValidate`, or the browser
+speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a value set
+through `ref` or `value` is left as it is.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
