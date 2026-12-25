@@ -7,12 +7,12 @@ import type { TextFieldOptions } from './validation.types'
 
 export function TextField(
   maxLength: number,
-  { isOptional = false }: TextFieldOptions = {},
+  { isOptional = false, description }: TextFieldOptions = {},
 ): PropertyDecorator {
   const optional = isOptional ? [IsOptional()] : []
 
   return applyDecorators(
-    Field(() => String, { nullable: isOptional }),
+    Field(() => String, { nullable: isOptional, description }),
     Transform(({ value }) => trimText(value)),
     ...optional,
     IsNotEmpty(),

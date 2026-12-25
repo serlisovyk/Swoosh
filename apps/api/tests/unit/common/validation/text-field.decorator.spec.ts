@@ -1,5 +1,15 @@
 import type { Type } from '@nestjs/common'
+import { NestFactory } from '@nestjs/core'
+import {
+  Args,
+  GraphQLSchemaBuilderModule,
+  GraphQLSchemaFactory,
+  InputType,
+  Query,
+  Resolver,
+} from '@nestjs/graphql'
 import { describe, expect, test } from '@jest/globals'
+import { printSchema } from 'graphql'
 import { createValidationPipe, TextField } from '@/common/validation'
 
 class NoteInput {
@@ -10,6 +20,33 @@ class NoteInput {
 class OptionalNoteInput {
   @TextField(5, { isOptional: true })
   note?: string | null
+}
+
+@InputType()
+class DescribedNoteInput {
+  @TextField(5, { description: 'What to remember' })
+  note!: string
+}
+
+@Resolver()
+class NoteResolver {
+  @Query(() => Boolean)
+  isNoted(@Args('input') _input: DescribedNoteInput): boolean {
+    return true
+  }
+}
+
+async function printNoteSchema(): Promise<string> {
+  const app = await NestFactory.createApplicationContext(
+    GraphQLSchemaBuilderModule,
+    { logger: false },
+  )
+
+  const schema = await app.get(GraphQLSchemaFactory).create([NoteResolver])
+
+  await app.close()
+
+  return printSchema(schema)
 }
 
 function transform(input: object, metatype: Type<unknown>): Promise<unknown> {
@@ -44,5 +81,11 @@ describe('TextField', () => {
     await expect(
       transform({ note: ' ' }, OptionalNoteInput),
     ).rejects.toMatchObject({ fields: { note: 'REQUIRED' } })
+  })
+
+  test('describes the field in the schema', async () => {
+    await expect(printNoteSchema()).resolves.toContain(
+      '"""What to remember"""\n  note: String!',
+    )
   })
 })
