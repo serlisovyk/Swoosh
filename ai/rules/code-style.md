@@ -17,7 +17,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   returned: use a guard.
 - A long condition, a calculation or an awaited value gets a named `const` before the `return`.
 - A limit, a repeated value and a regular expression are named constants, not literals in the middle
-  of the code. A text used once may stay in place.
+  of the code. A text of an error or a log used once is written in place; a subject of a letter and
+  an identifier, such as a key, a path or the name of a job, stay constants.
 - **No comments in code**: TypeScript, TSX, CSS, tests and configuration files. Names and small
   functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
   record. The one exception is the version after a pinned action in a GitHub workflow, which update
@@ -56,6 +57,11 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   `button.module.css`. Components and hooks have none: `button.tsx`, `use-cart.ts`.
 - One file, one responsibility. Types live in `*.types.ts`, constants in `*.constants.ts`, helpers
   in `*.utils.ts`, not at the top of a component or a class.
+- A file of constants goes: texts, then numbers, limits and patterns, then objects and collections,
+  with a blank line between constants. A value built from another one follows it. A file of types
+  goes: short derived types, then interfaces.
+- A file has at most 300 lines in `apps/api/src` and 400 in a test; the linter checks it. The longer
+  ones that are not split yet are listed in `oxlint.config.ts`; a file leaves the list when split.
 - Classes, components and types are PascalCase, functions and variables camelCase, constants
   UPPER_SNAKE_CASE.
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose
@@ -72,9 +78,10 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 ## Imports and exports
 
 - Named exports only, except where a tool requires a default one: a Next page, a config file.
+- What an `index.ts` passes on is named, never `export *`; the linter checks it.
 - A package is imported by its name and only through its declared entries.
-- An `index.ts` exports only what is used from outside its folder. Code outside the folder imports
-  from that index, not from a file inside it.
+- An `index.ts` exports only what is used from outside its folder, the public entry of `packages/ui`
+  every component. Code outside the folder imports from that index, not from a file inside it.
 - An import names no extension and no `index`: `./products`. SWC completes the path when it builds
   the API and `packages/shared`.
 - In `apps/api` another folder of `common`, `modules` or `shared` is reached through the alias:
@@ -82,9 +89,12 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   package as source, so their `tsconfig.json` names the same alias, and `@/` there is the folder of
   the app. Inside its own folder a file is reached by a relative path; a module and the folders in
   it count as one.
-- A test of `apps/api` reaches the code through `@/`, a file that no index exports included, and
-  what lies in `tests/support` through `@tests/`. Helpers reach each other by a relative path inside
-  their folder.
+- A test of `apps/api` reaches the code through `@/` and the same indexes, and what lies in
+  `tests/support` through `@tests/`. Helpers reach each other by a relative path inside their
+  folder.
+- A file is reached past an index where the index can not be used: `*.tables.ts` and the constants
+  that tables import, which `drizzle-kit` can not load through one; an import that the index would
+  turn into a cycle; a file in a folder without an index.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.

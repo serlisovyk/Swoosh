@@ -19,16 +19,16 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/src/common`      | What Nest creates and features share                    |
 | `.../common/access`        | `@Public()`, `@OptionalUser()`, `@CurrentUser()`        |
 | `.../common/config`        | Environment variables, checked at start                 |
-| `.../common/database`      | The Drizzle client and its pool                         |
+| `.../common/database`      | The Drizzle client, its pool, the inserted row          |
 | `.../common/errors`        | The one format of an error                              |
-| `.../common/validation`    | The check of every input                                |
-| `.../common/throttler`     | The limit of calls from one address                     |
+| `.../common/validation`    | The check of every input and `@TextField()`             |
+| `.../common/throttler`     | Limits of calls from one address, the usual ones        |
 | `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/images`        | Sizes of a picture in WebP, on sharp                    |
-| `.../common/pagination`    | Numbered pages of a list: input, answer, offset         |
+| `.../common/pagination`    | Numbered pages: `PaginationInput`, `PageModel`, offset  |
 | `.../common/storage`       | Files in S3: signed links, copy, read, write, remove    |
 | `.../common/logger`        | The logger and the number of a request                  |
 | `apps/api/src/modules`     | Features, one folder each, most of them in groups       |

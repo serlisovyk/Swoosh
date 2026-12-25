@@ -19,6 +19,8 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
   types.
 - Types of `src/shared` lie in `src/shared/types/`. A module of `common` or `modules` keeps its
   types in its own folder.
+- `@ObjectType()` classes lie in `*.models.ts`; a value set of GraphQL, with its type and
+  `registerEnumType`, in `*.enums.ts`.
 - One folder of `common` is one topic. Code that only uses a topic does not live in it: the check of
   input is `common/validation`, not a part of `common/errors`.
 - The test for `common` and `shared`: does creating it need the container? Yes means `common`, no
@@ -49,8 +51,9 @@ A request goes one way: resolver or controller, service, repository.
   front ends: after a change of a resolver or of a GraphQL class write it with `pnpm schema:write`
   and commit it. `pnpm test` fails while it is out of date.
 - Every list has a bounded page size: nothing else limits the depth or the cost of a query. A list
-  with numbered pages takes them from `common/pagination`; its search and order are its own, and the
-  order ends with a unique column.
+  with numbered pages takes them from `common/pagination`: its input extends `PaginationInput`, its
+  page extends `PageModel` and declares `items`. Its search and order are its own, and the order
+  ends with a unique column.
 - What a client gets on an error: `ai/superpowers/specs/2026-12-22-graphql-errors-design.md`.
 
 ## Input and errors
@@ -59,6 +62,8 @@ A request goes one way: resolver or controller, service, repository.
   nothing silently: an unknown field is an error.
 - Every property of an input class has a validator, `@IsOptional()` included: without one the pipe
   refuses the property as unknown.
+- A text field that is trimmed, not empty and limited takes `@TextField(maxLength)` of
+  `common/validation`, with `isOptional` when it may be left out.
 - Limits that the front ends also show (lengths, the phone format) come from `@swoosh/shared`.
 - An operation takes the id of a record with `@IdArg()` of `common/graphql`, which refuses a wrong
   one.
@@ -98,7 +103,8 @@ A request goes one way: resolver or controller, service, repository.
 - A letter is a method of `EmailService`, such as `sendWelcome`: callers give data, never JSX. Its
   subject is in `email.constants.ts`, its types in `email.types.ts`.
 - Its folder `templates/<name>/` holds only `<name>.template.tsx`, `<name>.styles.ts` and
-  `index.tsx`; `templates/layout/` is shared by all.
+  `index.tsx`; `templates/layout/` is shared by all. A blank line separates the groups of a
+  template's markup.
 - The job of a letter is the exception to «ids, not copies»: it holds the rendered letter, so that
   every try sends the same one.
 
@@ -116,10 +122,16 @@ A request goes one way: resolver or controller, service, repository.
   server of the storefront passes it with its secret, so what must be limited for it too gets a
   limit of its own, with other numbers than the general one.
 - An operation that checks a secret or sends a message has a stricter one, set on its resolver
-  method with `@Throttle({ default: { limit, ttl } })`: a login 5 calls a minute, a registration 5
-  calls in 5 minutes.
+  method with `@Throttle({ default: { limit, ttl } })`. The two usual ones are in
+  `common/throttler`: `FIVE_PER_MINUTE_LIMIT`, as for a login, and `FIVE_PER_FIVE_MINUTES_LIMIT`, as
+  for a registration.
 - An operation that anyone may call and a bot gains from, such as a login, a registration, a
   password reset or a public form, is marked with `@Captcha()`.
+
+## Durations
+
+- A duration is written with `seconds`, `minutes`, `hours` and `days` of `shared/utils`, which give
+  milliseconds. Where seconds are wanted, `toSeconds` turns them: `toSeconds(days(30))`.
 
 ## Configuration
 
@@ -145,6 +157,8 @@ A request goes one way: resolver or controller, service, repository.
   `pnpm db:generate` writes the migration; the placeholder comment of a `--custom` one is removed.
 - Drizzle queries are written only in repositories, through `DatabaseService`, and always with
   `await`: without it a query does not run.
+- The row that an insert returns is taken with `requireInsertedRow(rows, 'order')` of
+  `common/database`.
 - No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
   index. Writes that belong together share one transaction.
 - A list reads each relation with one query by the ids of its page, another module's by its service,

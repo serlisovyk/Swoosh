@@ -46,9 +46,7 @@ of `test:integration`; the lint rule has no spec.
 Each new function: its test first, seen failing, in the same commit.
 
 1. `refactor`: name every export. Remove from `index.ts` what nothing outside uses: `LockedSizes`,
-   `OrderProof`, and what only tests use (`SITEVERIFY_URL`, `EmailConfig`, `getGraphqlConfig`,
-   `JobDefinition`, `StripeService`, `StripeRequestError`, `CheckoutSession`, `RefundAttempt`);
-   their tests import the file. `packages/ui` keeps every component in its public entry.
+   `OrderProof`. `packages/ui` keeps every component in its public entry.
 2. `build`: `swoosh/no-export-all` in `oxlint.plugin.ts`; `max-lines` in `oxlint.config.ts`, 300 for
    `apps/api/src`, 400 for tests, and the 19 exceptions.
 3. `refactor`: `rethrowAsFieldErrors`, `findNulFields`, `toFieldErrors` in `validation.utils.ts`;
@@ -56,7 +54,7 @@ Each new function: its test first, seen failing, in the same commit.
 4. `refactor`: `TextField(maxLength, { isOptional })` in `common/validation`, used by the 20 fields.
    One `AddressField({ isOptional })` in `identity/users`; `AddressLineField` goes. Not covered:
    email of a new user and promo code (other normalizing), search fields (may be empty).
-5. `refactor`: `toInserted(rows)` in `common/database`, used by the 9 repositories.
+5. `refactor`: `requireInsertedRow(rows, entity)` in `common/database`, used by the 9 repositories.
 6. `refactor`: `PageModel` with `total` in `common/pagination/pagination.models.ts`; each page
    extends it and declares `items`.
 7. `refactor`: `FIVE_PER_MINUTE_LIMIT` and `FIVE_PER_FIVE_MINUTES_LIMIT` in `common/throttler`.
@@ -68,9 +66,11 @@ Each new function: its test first, seen failing, in the same commit.
 10. `feat`: descriptions of `page`, `pageSize`, `total` and of the `id` of `IdArg`;
     `schema.graphql`.
 11. `test`: `--testTimeout=30000` in `test:integration`; the 17 `jest.setTimeout` go.
-12. `docs`: `ai/rules` (code style: groups of constants and types, `*.models.ts`, `*.enums.ts`,
-    one-off texts, named exports, file length; api: text fields, inserted rows, pages, limits,
-    durations; testing) and `ai/map.md`.
+12. `refactor`: tests of the API import through the indexes; an index gets what they need. By file
+    stay the tables, what an index would turn into a cycle and folders without one.
+13. `docs`: `ai/rules` (code style: groups of constants and types, `*.models.ts`, `*.enums.ts`,
+    one-off texts, named exports, imports of tests, file length; api: text fields, inserted rows,
+    pages, limits, durations; testing) and `ai/map.md`.
 
 ## Border with the next tasks
 
