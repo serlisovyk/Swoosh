@@ -13,33 +13,33 @@ export class FavoritesResolver {
 
   @Query(() => CatalogPage)
   favorites(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @Args('input') input: FavoritesInput,
   ): Promise<Page<CatalogProduct>> {
-    return this.favoritesService.findPage(user.id, input)
+    return this.favoritesService.findPage(userId, input)
   }
 
   @Query(() => [ID])
-  favoriteProductIds(@CurrentUser() user: User): Promise<string[]> {
-    return this.favoritesService.findProductIds(user.id)
+  favoriteProductIds(@CurrentUser() { id: userId }: User): Promise<string[]> {
+    return this.favoritesService.findProductIds(userId)
   }
 
   @Mutation(() => Boolean)
   async addFavorites(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @Args('input') input: AddFavoritesInput,
   ): Promise<boolean> {
-    await this.favoritesService.add(user.id, input)
+    await this.favoritesService.add(userId, input)
 
     return true
   }
 
   @Mutation(() => Boolean)
   async removeFavorite(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @IdArg() id: string,
   ): Promise<boolean> {
-    await this.favoritesService.remove(user.id, id)
+    await this.favoritesService.remove(userId, id)
 
     return true
   }

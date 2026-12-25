@@ -83,11 +83,13 @@ export class ReviewsService {
     user: User,
     { productId, ...input }: ReviewUploadInput,
   ): Promise<Upload> {
-    const review = await this.reviewsRepository.findByAuthor(user.id, productId)
+    const { id: userId } = user
+
+    const review = await this.reviewsRepository.findByAuthor(userId, productId)
 
     if (!review) await this.requireRightToReview(user, productId)
 
-    return this.uploadsService.createUpload(input, user.id)
+    return this.uploadsService.createUpload(input, userId)
   }
 
   async finishUpload(userId: string, id: string): Promise<void> {
@@ -98,15 +100,11 @@ export class ReviewsService {
     user: User,
     { productId, rating, text, photoIds }: CreateReviewInput,
   ): Promise<OwnReview> {
+    const { id: userId, name: authorName } = user
+
     await this.requireRightToReview(user, productId)
 
-    const row = {
-      userId: user.id,
-      productId,
-      rating,
-      text,
-      authorName: user.name,
-    }
+    const row = { userId, productId, rating, text, authorName }
 
     const created = await this.databaseService.db
       .transaction(async (transaction) => {
@@ -114,7 +112,7 @@ export class ReviewsService {
 
         await this.reviewPhotosService.save(
           review.id,
-          user.id,
+          userId,
           photoIds ?? [],
           transaction,
         )
@@ -131,13 +129,15 @@ export class ReviewsService {
     id: string,
     { rating, text, photoIds }: ReviewInput,
   ): Promise<OwnReview> {
-    const changes = { rating, text, authorName: user.name }
+    const { id: userId, name: authorName } = user
+
+    const changes = { rating, text, authorName }
 
     const updated = await this.databaseService.db.transaction(
       async (transaction) => {
         const review = await this.reviewsRepository.updateOwn(
           id,
-          user.id,
+          userId,
           changes,
           transaction,
         )
@@ -145,12 +145,7 @@ export class ReviewsService {
         if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
 
         if (photoIds) {
-          await this.reviewPhotosService.save(
-            id,
-            user.id,
-            photoIds,
-            transaction,
-          )
+          await this.reviewPhotosService.save(id, userId, photoIds, transaction)
         }
 
         return review

@@ -52,10 +52,10 @@ export class ReviewsResolver {
 
   @Mutation(() => Boolean)
   async finishReviewUpload(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @IdArg() id: string,
   ): Promise<boolean> {
-    await this.reviewsService.finishUpload(user.id, id)
+    await this.reviewsService.finishUpload(userId, id)
 
     return true
   }
@@ -79,10 +79,10 @@ export class ReviewsResolver {
 
   @Mutation(() => Boolean)
   async deleteReview(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @IdArg() id: string,
   ): Promise<boolean> {
-    await this.reviewsService.delete(user.id, id)
+    await this.reviewsService.delete(userId, id)
 
     return true
   }
