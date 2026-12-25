@@ -60,8 +60,7 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - A file of constants goes: texts, then numbers, limits and patterns, then objects and collections,
   with a blank line between constants. A value built from another one follows it. A file of types
   goes: short derived types, then interfaces.
-- A file has at most 300 lines in `apps/api/src` and 400 in a test; the linter checks it. The longer
-  ones that are not split yet are listed in `oxlint.config.ts`; a file leaves the list when split.
+- A file has at most 300 lines in `apps/api/src` and 400 in a test; the linter checks it.
 - Classes, components and types are PascalCase, functions and variables camelCase, constants
   UPPER_SNAKE_CASE.
 - In a shared folder files are grouped by role first: `constants/`, `types/`, `utils/`, never loose

@@ -58,5 +58,8 @@ tested on a real one, never on a stub.
   names the address that lacks a stand-in.
 - What several tests share lies in `tests/support/`: helpers in `utils/`, the GraphQL API that
   stands in for the app in `probe/`.
+- A long file is divided by topic, and each part is named by its topic: `payments-pay`,
+  `payments-refund`. What two parts prepare the same way becomes a helper; the set-up of the data
+  stays in the file, where the reader of a test sees it.
 - `jest.setup.ts` of the API loads `@nestjs/common` and `@nestjs/core` first: without that Jest
   cannot load a CommonJS package that requires them, such as `@nestjs/throttler`.
