@@ -1,5 +1,7 @@
 import type { PhotoState } from './photos.enums'
 
+export type ExchangedPhoto<Listed> = Omit<Listed, 'fileId'> & ListedPhoto
+
 export interface StoredPhotoSize {
   targetWidth: number
   width: number

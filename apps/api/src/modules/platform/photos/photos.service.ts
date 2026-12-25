@@ -11,8 +11,8 @@ import { toPhotoKey } from './photos.utils'
 import { PHOTO_STATE } from './photos.enums'
 import { PHOTO_CONTENT_TYPE, PHOTO_SIZES_RETRY } from './photos.constants'
 import type {
+  ExchangedPhoto,
   FilePhoto,
-  ListedPhoto,
   PhotoRecords,
   SavedPhoto,
   StoredPhotoSize,
@@ -47,7 +47,7 @@ export class PhotosService {
     photos: T[],
     transaction: Transaction,
     ownerId?: string,
-  ): Promise<(Omit<T, 'fileId'> & ListedPhoto)[]> {
+  ): Promise<ExchangedPhoto<T>[]> {
     const savedIds = new Map(saved.map(({ id, fileId }) => [fileId, id]))
 
     const listed = photos.map(({ fileId, ...photo }, position) => ({
