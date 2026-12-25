@@ -14,11 +14,15 @@
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js"
   },
   "dependencies": {
+    "@apollo/client": "^4.3.12",
+    "@apollo/client-integration-nextjs": "^0.14.5",
     "@swoosh/shared": "workspace:*",
     "@swoosh/ui": "workspace:*",
+    "graphql": "catalog:",
     "next": "^16.5.3",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "rxjs": "catalog:"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^8.0.0",
@@ -35,7 +39,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "babel-plugin-react-compiler": "catalog:",
-    "graphql": "catalog:",
     "identity-obj-proxy": "catalog:",
     "jest": "catalog:",
     "jest-environment-jsdom": "catalog:",

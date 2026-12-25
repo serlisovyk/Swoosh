@@ -3,6 +3,7 @@ import type { Config } from 'jest'
 const jestConfig: Config = {
   roots: ['<rootDir>/src'],
   testEnvironment: 'jsdom',
+  setupFiles: ['<rootDir>/jest.setup.ts'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
     '\\.css$': 'identity-obj-proxy',

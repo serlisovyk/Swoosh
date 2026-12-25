@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { SHOP_NAME } from '@swoosh/shared'
 import '@swoosh/ui/fonts.css'
 import '@swoosh/ui/tokens.css'
+import { ApolloProvider } from '@/shared/apollo'
 import { PageShell } from '@/shared/layout'
 import './globals.css'
 
@@ -14,7 +15,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en">
       <body>
-        <PageShell>{children}</PageShell>
+        <ApolloProvider>
+          <PageShell>{children}</PageShell>
+        </ApolloProvider>
       </body>
     </html>
   )
