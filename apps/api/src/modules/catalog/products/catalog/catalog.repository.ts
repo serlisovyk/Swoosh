@@ -210,8 +210,17 @@ export class CatalogRepository {
   }
 
   private toFilter(input: ProductsInput): SQL | undefined {
-    const { categoryIds, genders, materials, minPrice, maxPrice } = input
-    const { isHit, isNew, hasDiscount, search } = input
+    const {
+      categoryIds,
+      genders,
+      materials,
+      minPrice,
+      maxPrice,
+      isHit,
+      isNew,
+      hasDiscount,
+      search,
+    } = input
 
     const conditions = [eq(products.isWithdrawn, false)]
 
