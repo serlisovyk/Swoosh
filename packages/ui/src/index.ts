@@ -23,4 +23,5 @@ export {
   Breadcrumbs,
   Pagination,
   Accordion,
+  Tabs,
 } from './components'

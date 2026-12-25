@@ -52,3 +52,4 @@ export type {
   AccordionProps,
   AccordionVariant,
 } from './accordion.types'
+export type { TabItem, TabsProps, TabsVariant } from './tabs.types'
