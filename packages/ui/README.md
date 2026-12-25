@@ -52,6 +52,11 @@ and the dashes appear after it, when not all slides fit. The CSS of the caller s
 arrows to its right. `hasDashes` shows the position and `hasArrows={false}` hides the arrows. A
 mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
 
+One `<Toaster />` stands in the layout of an app; `toast.success(text)` and `toast.error(text)` show
+a message in it, from event handlers and effects. It moves into an open `<dialog>` by itself:
+everything outside a modal dialog is inert. jsdom has no `showPopover`: a test that renders it adds
+it with `installPopoverStubs`.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
