@@ -3,20 +3,42 @@ input AddFavoritesInput {
 }
 
 type Address {
+  """The city; null when not given"""
   city: String
+
+  """The name of the company; null when not given"""
   company: String
+
+  """The number of the house; null when not given"""
   house: String
+
+  """The postal code; null when not given"""
   postalCode: String
+
+  """The region; null when not given"""
   region: String
+
+  """The street; null when not given"""
   street: String
 }
 
 input AddressInput {
+  """The city, up to 100 characters"""
   city: String
+
+  """The name of the company, up to 100 characters"""
   company: String
+
+  """The number of the house, up to 100 characters"""
   house: String
+
+  """The postal code, up to 100 characters"""
   postalCode: String
+
+  """The region, up to 100 characters"""
   region: String
+
+  """The street, up to 100 characters"""
   street: String
 }
 
@@ -125,9 +147,18 @@ input ArticleInput {
 }
 
 type ArticlePhoto {
+  """The text that stands for the picture"""
   alt: String!
+
+  """The UUID of the uploaded file"""
   fileId: ID!
+
+  """
+  WebP copies up to 360, 768 and 1920 pixels wide, never enlarged; a photo without copies yet has none
+  """
   sizes: [PhotoSize!]!
+
+  """Whether the copies are made"""
   state: PhotoState!
 }
 
@@ -221,7 +252,12 @@ type CatalogPage {
 }
 
 type CatalogPhoto {
+  """The text that stands for the picture"""
   alt: String!
+
+  """
+  WebP copies up to 360, 768 and 1920 pixels wide, never enlarged; a photo without copies yet has none
+  """
   sizes: [PhotoSize!]!
 }
 
@@ -256,12 +292,18 @@ input CategoryInput {
 }
 
 input ChangePasswordInput {
+  """The password the account has now"""
   currentPassword: String!
+
+  """The password to sign in with, 6 to 128 characters"""
   password: String!
 }
 
 input ChangeUserRoleInput {
+  """The role to give"""
   role: UserRole!
+
+  """The UUID of the user whose role changes"""
   userId: ID!
 }
 
@@ -273,24 +315,40 @@ input ColorInput {
 }
 
 input ConfirmEmailChangeInput {
+  """The secret token from the link in the letter"""
   token: String!
 }
 
 input ConfirmEmailInput {
+  """The secret token from the link in the letter"""
   token: String!
 }
 
 type ContactRequest {
+  """When the message was sent"""
   createdAt: DateTime!
+
+  """The email address to answer to"""
   email: String!
+
+  """The UUID of the message"""
   id: ID!
+
+  """The text of the message"""
   message: String!
+
+  """The name of the sender"""
   name: String!
 }
 
 input ContactRequestInput {
+  """The email address to answer to, up to 254 characters"""
   email: String!
+
+  """The message, up to 1000 characters"""
   message: String!
+
+  """The name of the sender, up to 100 characters"""
   name: String!
 }
 
@@ -303,6 +361,7 @@ input ContactRequestsInput {
 }
 
 type ContactRequestsPage {
+  """The messages of this page, the newest first"""
   items: [ContactRequest!]!
 
   """How many items all pages hold"""
@@ -322,6 +381,7 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 input DeleteAccountInput {
+  """The password the account has now"""
   currentPassword: String!
 }
 
@@ -345,22 +405,43 @@ input FavoritesInput {
 }
 
 type IndividualOrder {
+  """When the request was sent"""
   createdAt: DateTime!
+
+  """The email address to answer to"""
   email: String!
+
+  """The UUID of the request"""
   id: ID!
+
+  """The text of the sender; null when none was written"""
   message: String
+
+  """The name of the sender"""
   name: String!
+
+  """The phone number, digits only"""
   phone: String!
+
+  """Where the work on the request stands"""
   status: IndividualOrderStatus!
 }
 
 input IndividualOrderInput {
+  """The email address to answer to, up to 254 characters"""
   email: String!
+
+  """What the sender wants to say, up to 1000 characters"""
   message: String
+
+  """The name of the sender, up to 100 characters"""
   name: String!
+
+  """The phone number: 1 to 20 digits and nothing else"""
   phone: String!
 }
 
+"""Where the work on a request for an individual order stands"""
 enum IndividualOrderStatus {
   ARCHIVED
   COMPLETED
@@ -371,6 +452,7 @@ enum IndividualOrderStatus {
 }
 
 input IndividualOrderStatusInput {
+  """The status to set"""
   status: IndividualOrderStatus!
 }
 
@@ -380,10 +462,13 @@ input IndividualOrdersInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """Only requests with this status; all without it"""
   status: IndividualOrderStatus
 }
 
 type IndividualOrdersPage {
+  """The requests of this page, the newest first"""
   items: [IndividualOrder!]!
 
   """How many items all pages hold"""
@@ -391,7 +476,10 @@ type IndividualOrdersPage {
 }
 
 input LoginInput {
+  """An email address, kept in lower case"""
   email: String!
+
+  """The password to sign in with, 6 to 128 characters"""
   password: String!
 }
 
@@ -400,9 +488,13 @@ type Mutation {
   addToCart(input: CartItemQuantityInput!): Cart!
   applyPromoCode(input: ApplyPromoCodeInput!): Cart!
   changeCartItem(input: CartItemQuantityInput!): Cart!
+
+  """Sets the status of a request; for managers and administrators"""
   changeIndividualOrderStatus(
     """The UUID of the record"""
     id: ID!
+
+    """The new status"""
     input: IndividualOrderStatusInput!
   ): IndividualOrder!
   changeOrderStatus(
@@ -410,23 +502,77 @@ type Mutation {
     id: ID!
     input: OrderStatusInput!
   ): AdminOrder!
-  changePassword(input: ChangePasswordInput!): Boolean!
+
+  """
+  Changes the password of the signed-in user and ends the other sessions of the account
+  """
+  changePassword(
+    """The current password and the new one"""
+    input: ChangePasswordInput!
+  ): Boolean!
   changeStock(input: StockInput!): [ProductSize!]!
-  changeUserRole(input: ChangeUserRoleInput!): User!
+
+  """
+  Gives a user a role; for administrators. The last administrator keeps the role
+  """
+  changeUserRole(
+    """The user and the role"""
+    input: ChangeUserRoleInput!
+  ): User!
   clearCart: Cart!
-  confirmEmail(input: ConfirmEmailInput!): Boolean!
-  confirmEmailChange(input: ConfirmEmailChangeInput!): Boolean!
+
+  """Confirms the email of the signed-in user with the token of the link"""
+  confirmEmail(
+    """The token of the link"""
+    input: ConfirmEmailInput!
+  ): Boolean!
+
+  """
+  Moves the signed-in user to the new email with the token of the link, ends the other sessions and writes to the old email
+  """
+  confirmEmailChange(
+    """The token of the link"""
+    input: ConfirmEmailChangeInput!
+  ): Boolean!
   createArticle(input: ArticleInput!): Article!
   createCategory(input: CategoryInput!): Category!
-  createContactRequest(input: ContactRequestInput!): Boolean!
-  createIndividualOrder(input: IndividualOrderInput!): Boolean!
+
+  """
+  Saves a message of the contact form and sends it to the manager by email; for anyone, with a captcha
+  """
+  createContactRequest(
+    """The message and the sender"""
+    input: ContactRequestInput!
+  ): Boolean!
+
+  """
+  Saves a request for an individual order and sends it to the manager by email; for anyone, with a captcha
+  """
+  createIndividualOrder(
+    """The request and the sender"""
+    input: IndividualOrderInput!
+  ): Boolean!
   createOrder(input: OrderInput!): Order!
   createProduct(input: ProductInput!): Product!
   createPromoCode(input: PromoCodeInput!): PromoCode!
   createReview(input: CreateReviewInput!): OwnReview!
   createReviewUpload(input: ReviewUploadInput!): Upload!
-  createUpload(input: UploadInput!): Upload!
-  deleteAccount(input: DeleteAccountInput!): Boolean!
+
+  """
+  Gives a link to send a picture to; for administrators. A file that nothing uses is removed after a day
+  """
+  createUpload(
+    """The type and the size of the file"""
+    input: UploadInput!
+  ): Upload!
+
+  """
+  Deletes the account of the signed-in user with its reviews, favorites, cart and address; orders stay. The last administrator keeps the account
+  """
+  deleteAccount(
+    """The current password"""
+    input: DeleteAccountInput!
+  ): Boolean!
   deleteArticle(
     """The UUID of the record"""
     id: ID!
@@ -435,14 +581,20 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Deletes a message of the contact form; for managers and administrators"""
   deleteContactRequest(
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Deletes a request; for managers and administrators"""
   deleteIndividualOrder(
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Removes a subscription; for administrators"""
   deleteNewsletterSubscription(
     """The UUID of the record"""
     id: ID!
@@ -455,11 +607,24 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """
+  Checks the sent file against its type and size and makes it usable; for administrators
+  """
   finishUpload(
     """The UUID of the record"""
     id: ID!
   ): UploadedFile!
-  login(input: LoginInput!): User!
+
+  """
+  Signs in and sets the session cookie, which lives 30 days; for anyone, with a captcha
+  """
+  login(
+    """The email and the password of the account"""
+    input: LoginInput!
+  ): User!
+
+  """Ends the session and removes its cookie; true also without a session"""
   logout: Boolean!
   payOrder(input: PayOrderInput!): PaymentLink!
   publishArticle(
@@ -476,7 +641,14 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): AdminOrder!
-  register(input: NewUserInput!): User!
+
+  """
+  Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; for anyone, with a captcha
+  """
+  register(
+    """The new account"""
+    input: NewUserInput!
+  ): User!
   rejectReview(
     """The UUID of the record"""
     id: ID!
@@ -488,12 +660,51 @@ type Mutation {
     id: ID!
   ): Boolean!
   removePromoCode: Cart!
-  requestEmailChange(input: RequestEmailChangeInput!): Boolean!
+
+  """
+  Sends a link to the new email, valid for 3 days; the email of the signed-in user changes only when it is confirmed
+  """
+  requestEmailChange(
+    """The new email and the current password"""
+    input: RequestEmailChangeInput!
+  ): Boolean!
+
+  """
+  Sends the signed-in user a link to confirm the email, valid for 3 days; nothing is sent once it is confirmed
+  """
   requestEmailConfirmation: Boolean!
-  requestPasswordReset(input: RequestPasswordResetInput!): Boolean!
-  resetPassword(input: ResetPasswordInput!): Boolean!
-  subscribeToNewsletter(input: NewsletterSubscriptionInput!): Boolean!
-  updateAddress(input: AddressInput!): Address!
+
+  """
+  Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone, with a captcha
+  """
+  requestPasswordReset(
+    """The email of the account"""
+    input: RequestPasswordResetInput!
+  ): Boolean!
+
+  """
+  Sets a new password with the token of the link and ends every session of the account; for anyone, with a captcha
+  """
+  resetPassword(
+    """The token and the new password"""
+    input: ResetPasswordInput!
+  ): Boolean!
+
+  """
+  Keeps an email for the newsletter, once however often it is sent; for anyone, with a captcha
+  """
+  subscribeToNewsletter(
+    """The email to subscribe"""
+    input: NewsletterSubscriptionInput!
+  ): Boolean!
+
+  """
+  Saves the address of the signed-in user: a field left out stays, null clears it
+  """
+  updateAddress(
+    """The fields of the address to change"""
+    input: AddressInput!
+  ): Address!
   updateArticle(
     """The UUID of the record"""
     id: ID!
@@ -509,7 +720,14 @@ type Mutation {
     id: ID!
     input: UpdateProductInput!
   ): Product!
-  updateProfile(input: ProfileInput!): User!
+
+  """
+  Changes the name and the phone of the signed-in user: a field left out stays, null clears it
+  """
+  updateProfile(
+    """The name and the phone"""
+    input: ProfileInput!
+  ): User!
   updatePromoCode(
     """The UUID of the record"""
     id: ID!
@@ -540,19 +758,32 @@ type MyReview {
 }
 
 input NewUserInput {
+  """An email address, kept in lower case"""
   email: String!
+
+  """The name, up to 100 characters, without web addresses"""
   name: String
+
+  """The password to sign in with, 6 to 128 characters"""
   password: String!
+
+  """The phone number: 1 to 20 digits and nothing else"""
   phone: String
 }
 
 type NewsletterSubscription {
+  """When the address was first left"""
   createdAt: DateTime!
+
+  """The subscribed email address, in lower case"""
   email: String!
+
+  """The UUID of the subscription"""
   id: ID!
 }
 
 input NewsletterSubscriptionInput {
+  """An email address, kept in lower case"""
   email: String!
 }
 
@@ -565,6 +796,7 @@ input NewsletterSubscriptionsInput {
 }
 
 type NewsletterSubscriptionsPage {
+  """The subscriptions of this page, the newest first"""
   items: [NewsletterSubscription!]!
 
   """How many items all pages hold"""
@@ -645,6 +877,8 @@ input OrderInput {
   address: OrderAddressInput
   comment: String
   deliveryMethod: DeliveryMethod!
+
+  """An email address, kept in lower case"""
   email: String!
   expectedTotal: Float!
   firstName: String!
@@ -683,7 +917,10 @@ enum OrderStatus {
 }
 
 type OrderStatusAuthor {
+  """The email address, in lower case"""
   email: String!
+
+  """The name; null when none was given"""
   name: String
 }
 
@@ -742,19 +979,35 @@ enum PaymentStatus {
 }
 
 input PhotoInput {
+  """The text that stands for the picture, up to 200 characters"""
   alt: String!
+
+  """The UUID of an uploaded file whose upload was finished"""
   fileId: ID!
 }
 
 type PhotoSize {
+  """The height of the copy in pixels"""
   height: Int!
+
+  """
+  The address of the copy; for a photo of a review a signed link, valid for one hour
+  """
   url: String!
+
+  """The width of the copy in pixels"""
   width: Int!
 }
 
+"""Whether the copies of a photo are made"""
 enum PhotoState {
+  """The file could not be processed as a picture"""
   FAILED
+
+  """The copies are not made yet"""
   PENDING
+
+  """The copies are made"""
   READY
 }
 
@@ -827,9 +1080,18 @@ input ProductInput {
 }
 
 type ProductPhoto {
+  """The text that stands for the picture"""
   alt: String!
+
+  """The UUID of the uploaded file"""
   fileId: ID!
+
+  """
+  WebP copies up to 360, 768 and 1920 pixels wide, never enlarged; a photo without copies yet has none
+  """
   sizes: [PhotoSize!]!
+
+  """Whether the copies are made"""
   state: PhotoState!
 }
 
@@ -891,7 +1153,10 @@ type ProductsPage {
 }
 
 input ProfileInput {
+  """The name, up to 100 characters, without web addresses"""
   name: String
+
+  """The phone number: 1 to 20 digits and nothing else"""
   phone: String
 }
 
@@ -963,12 +1228,30 @@ type Query {
   cart: Cart!
   categories: [Category!]!
   category(slug: String!): Category!
-  contactRequests(input: ContactRequestsInput!): ContactRequestsPage!
+
+  """
+  The messages of the contact form, the newest first; for managers and administrators
+  """
+  contactRequests(
+    """Which page"""
+    input: ContactRequestsInput!
+  ): ContactRequestsPage!
   delivery: Delivery!
   favoriteProductIds: [ID!]!
   favorites(input: FavoritesInput!): CatalogPage!
-  individualOrders(input: IndividualOrdersInput!): IndividualOrdersPage!
+
+  """
+  The requests for individual orders, the newest first; for managers and administrators
+  """
+  individualOrders(
+    """Which status and which page"""
+    input: IndividualOrdersInput!
+  ): IndividualOrdersPage!
+
+  """The signed-in user"""
   me: User!
+
+  """The saved address of the signed-in user; null when none was saved"""
   myAddress: Address
   myOrder(
     """The UUID of the record"""
@@ -976,7 +1259,12 @@ type Query {
   ): OrderDetails!
   myOrders(input: MyOrdersInput!): OrdersPage!
   myReview(productId: ID!): MyReview!
-  newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
+
+  """The subscribed addresses, the newest first; for administrators"""
+  newsletterSubscriptions(
+    """Which page"""
+    input: NewsletterSubscriptionsInput!
+  ): NewsletterSubscriptionsPage!
   orderByRequest(input: OrderRequestInput!): Order!
   orderByToken(input: OrderTokenInput!): OrderDetails!
   product(slug: String!): Product!
@@ -985,8 +1273,15 @@ type Query {
   productsByIds(input: ProductsByIdsInput!): CatalogPage!
   promoCodes(input: PromoCodesInput!): PromoCodesPage!
   reviews(input: ReviewsInput!): ReviewsPage!
+
+  """The version of the API and the state of the database; for anyone"""
   system: SystemInfo!
-  users(input: UsersInput!): UsersPage!
+
+  """The accounts, the newest first; for administrators"""
+  users(
+    """Which accounts and which page"""
+    input: UsersInput!
+  ): UsersPage!
 }
 
 type RatingCount {
@@ -995,16 +1290,23 @@ type RatingCount {
 }
 
 input RequestEmailChangeInput {
+  """The password the account has now"""
   currentPassword: String!
+
+  """An email address, kept in lower case"""
   email: String!
 }
 
 input RequestPasswordResetInput {
+  """An email address, kept in lower case"""
   email: String!
 }
 
 input ResetPasswordInput {
+  """The password to sign in with, 6 to 128 characters"""
   password: String!
+
+  """The secret token from the link in the letter"""
   token: String!
 }
 
@@ -1040,8 +1342,11 @@ enum ReviewStatus {
 }
 
 input ReviewUploadInput {
+  """The type of the file: image/jpeg, image/png or image/webp"""
   contentType: String!
   productId: ID!
+
+  """The exact size of the file in bytes, up to 5 MiB"""
   size: Int!
 }
 
@@ -1082,7 +1387,10 @@ input StockInput {
 }
 
 type SystemInfo {
+  """Whether the database answered within 2 seconds"""
   isDatabaseAvailable: Boolean!
+
+  """The version of the API"""
   version: String!
 }
 
@@ -1121,33 +1429,65 @@ input UpdateProductInput {
 }
 
 type Upload {
+  """The UUID of the file, to finish the upload with"""
   id: ID!
+
+  """
+  A signed link to PUT the file to, with its type and size; valid for 5 minutes
+  """
   url: String!
 }
 
 input UploadInput {
+  """The type of the file: image/jpeg, image/png or image/webp"""
   contentType: String!
+
+  """The exact size of the file in bytes, up to 5 MiB"""
   size: Int!
 }
 
 type UploadedFile {
+  """The UUID of the file"""
   id: ID!
+
+  """The public address of the file"""
   url: String!
 }
 
 type User {
+  """When the account was created"""
   createdAt: DateTime!
+
+  """The email address, in lower case"""
   email: String!
+
+  """When the current email was confirmed; null until then"""
   emailConfirmedAt: DateTime
+
+  """The UUID of the user"""
   id: ID!
+
+  """The name; null when none was given"""
   name: String
+
+  """The phone number, digits only; null when none was given"""
   phone: String
+
+  """What the user may do"""
   role: UserRole!
 }
 
+"""What a user may do"""
 enum UserRole {
+  """
+  All that a manager does, and refunds, the catalog, promo codes, the blog, subscriptions, users and their roles
+  """
   ADMIN
+
+  """Also runs orders, requests from the forms and reviews"""
   MANAGER
+
+  """A customer with an own account"""
   USER
 }
 
@@ -1157,10 +1497,13 @@ input UsersInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """A part of an email, in any case; all users without it"""
   search: String
 }
 
 type UsersPage {
+  """The users of this page, the newest first"""
   items: [User!]!
 
   """How many items all pages hold"""

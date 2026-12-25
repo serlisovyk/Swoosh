@@ -23,9 +23,13 @@ export class NewsletterResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Keeps an email for the newsletter, once however often it is sent; for anyone, with a captcha',
+  })
   async subscribeToNewsletter(
-    @Args('input') input: NewsletterSubscriptionInput,
+    @Args('input', { description: 'The email to subscribe' })
+    input: NewsletterSubscriptionInput,
   ): Promise<boolean> {
     await this.newsletterService.subscribe(input)
 
@@ -33,15 +37,21 @@ export class NewsletterResolver {
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Query(() => NewsletterSubscriptionsPage)
+  @Query(() => NewsletterSubscriptionsPage, {
+    description:
+      'The subscribed addresses, the newest first; for administrators',
+  })
   newsletterSubscriptions(
-    @Args('input') input: NewsletterSubscriptionsInput,
+    @Args('input', { description: 'Which page' })
+    input: NewsletterSubscriptionsInput,
   ): Promise<Page<NewsletterSubscription>> {
     return this.newsletterService.findPage(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'Removes a subscription; for administrators',
+  })
   async deleteNewsletterSubscription(@IdArg() id: string): Promise<boolean> {
     await this.newsletterService.delete(id)
 

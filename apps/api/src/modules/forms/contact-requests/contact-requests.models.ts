@@ -3,24 +3,26 @@ import { PageModel } from '@/common/pagination'
 
 @ObjectType()
 export class ContactRequest {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the message' })
   id!: string
 
-  @Field()
+  @Field({ description: 'The name of the sender' })
   name!: string
 
-  @Field()
+  @Field({ description: 'The email address to answer to' })
   email!: string
 
-  @Field()
+  @Field({ description: 'The text of the message' })
   message!: string
 
-  @Field()
+  @Field({ description: 'When the message was sent' })
   createdAt!: Date
 }
 
 @ObjectType()
 export class ContactRequestsPage extends PageModel {
-  @Field(() => [ContactRequest])
+  @Field(() => [ContactRequest], {
+    description: 'The messages of this page, the newest first',
+  })
   items!: ContactRequest[]
 }

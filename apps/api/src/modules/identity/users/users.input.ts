@@ -28,7 +28,9 @@ import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
 
 @InputType()
 export class NewUserInput {
-  @Field()
+  @Field({
+    description: 'An email address, kept in lower case',
+  })
   @Transform(({ value }) => normalizeEmail(value))
   @IsNotEmpty()
   @IsEmail()
@@ -36,17 +38,25 @@ export class NewUserInput {
   @MaxLength(EMAIL_MAX_LENGTH)
   email!: string
 
-  @Field()
+  @Field({
+    description: 'The password to sign in with, 6 to 128 characters',
+  })
   @IsNotEmpty()
   @MinLength(PASSWORD_MIN_LENGTH)
   @MaxLength(PASSWORD_MAX_LENGTH)
   password!: string
 
-  @TextField(NAME_MAX_LENGTH, { isOptional: true })
+  @TextField(NAME_MAX_LENGTH, {
+    isOptional: true,
+    description: 'The name, up to 100 characters, without web addresses',
+  })
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   name?: string | null
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description: 'The phone number: 1 to 20 digits and nothing else',
+  })
   @IsOptional()
   @Matches(PHONE_PATTERN)
   phone?: string | null
@@ -60,28 +70,49 @@ export class ProfileInput extends PickType(NewUserInput, [
 
 @InputType()
 export class AddressInput {
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The name of the company, up to 100 characters',
+  })
   company?: string | null
 
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The region, up to 100 characters',
+  })
   region?: string | null
 
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The city, up to 100 characters',
+  })
   city?: string | null
 
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The street, up to 100 characters',
+  })
   street?: string | null
 
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The number of the house, up to 100 characters',
+  })
   house?: string | null
 
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The postal code, up to 100 characters',
+  })
   postalCode?: string | null
 }
 
 @InputType()
 export class UsersInput extends PaginationInput {
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description: 'A part of an email, in any case; all users without it',
+  })
   @Transform(({ value }) => trimText(value))
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)
@@ -90,11 +121,11 @@ export class UsersInput extends PaginationInput {
 
 @InputType()
 export class ChangeUserRoleInput {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the user whose role changes' })
   @IsUUID()
   userId!: string
 
-  @Field(() => USER_ROLE)
+  @Field(() => USER_ROLE, { description: 'The role to give' })
   @IsEnum(USER_ROLE)
   role!: UserRole
 }

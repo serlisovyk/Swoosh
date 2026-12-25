@@ -14,7 +14,7 @@ export class LoginInput extends PickType(NewUserInput, [
 export class ChangePasswordInput extends PickType(NewUserInput, [
   'password',
 ] as const) {
-  @Field()
+  @Field({ description: 'The password the account has now' })
   @IsNotEmpty()
   @MaxLength(PASSWORD_MAX_LENGTH)
   currentPassword!: string
@@ -35,7 +35,7 @@ export class RequestPasswordResetInput extends PickType(NewUserInput, [
 export class ResetPasswordInput extends PickType(NewUserInput, [
   'password',
 ] as const) {
-  @Field()
+  @Field({ description: 'The secret token from the link in the letter' })
   @IsNotEmpty()
   @MaxLength(TOKEN_MAX_LENGTH)
   token!: string

@@ -7,30 +7,37 @@ import {
 
 @ObjectType()
 export class IndividualOrder {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the request' })
   id!: string
 
-  @Field()
+  @Field({ description: 'The name of the sender' })
   name!: string
 
-  @Field()
+  @Field({ description: 'The phone number, digits only' })
   phone!: string
 
-  @Field()
+  @Field({ description: 'The email address to answer to' })
   email!: string
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description: 'The text of the sender; null when none was written',
+  })
   message!: string | null
 
-  @Field(() => INDIVIDUAL_ORDER_STATUS)
+  @Field(() => INDIVIDUAL_ORDER_STATUS, {
+    description: 'Where the work on the request stands',
+  })
   status!: IndividualOrderStatus
 
-  @Field()
+  @Field({ description: 'When the request was sent' })
   createdAt!: Date
 }
 
 @ObjectType()
 export class IndividualOrdersPage extends PageModel {
-  @Field(() => [IndividualOrder])
+  @Field(() => [IndividualOrder], {
+    description: 'The requests of this page, the newest first',
+  })
   items!: IndividualOrder[]
 }

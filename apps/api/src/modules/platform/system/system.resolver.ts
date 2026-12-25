@@ -8,7 +8,10 @@ export class SystemResolver {
   constructor(private readonly systemService: SystemService) {}
 
   @Public()
-  @Query(() => SystemInfo)
+  @Query(() => SystemInfo, {
+    description:
+      'The version of the API and the state of the database; for anyone',
+  })
   system(): Promise<SystemInfo> {
     return this.systemService.getSystemInfo()
   }

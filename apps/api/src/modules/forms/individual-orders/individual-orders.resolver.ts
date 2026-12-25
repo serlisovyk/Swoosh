@@ -26,9 +26,13 @@ export class IndividualOrdersResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Saves a request for an individual order and sends it to the manager by email; for anyone, with a captcha',
+  })
   async createIndividualOrder(
-    @Args('input') input: IndividualOrderInput,
+    @Args('input', { description: 'The request and the sender' })
+    input: IndividualOrderInput,
   ): Promise<boolean> {
     await this.individualOrdersService.create(input)
 
@@ -36,24 +40,34 @@ export class IndividualOrdersResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Query(() => IndividualOrdersPage)
+  @Query(() => IndividualOrdersPage, {
+    description:
+      'The requests for individual orders, the newest first; for managers and administrators',
+  })
   individualOrders(
-    @Args('input') input: IndividualOrdersInput,
+    @Args('input', { description: 'Which status and which page' })
+    input: IndividualOrdersInput,
   ): Promise<Page<IndividualOrder>> {
     return this.individualOrdersService.findPage(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => IndividualOrder)
+  @Mutation(() => IndividualOrder, {
+    description:
+      'Sets the status of a request; for managers and administrators',
+  })
   changeIndividualOrderStatus(
     @IdArg() id: string,
-    @Args('input') input: IndividualOrderStatusInput,
+    @Args('input', { description: 'The new status' })
+    input: IndividualOrderStatusInput,
   ): Promise<IndividualOrder> {
     return this.individualOrdersService.changeStatus(id, input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'Deletes a request; for managers and administrators',
+  })
   async deleteIndividualOrder(@IdArg() id: string): Promise<boolean> {
     await this.individualOrdersService.delete(id)
 

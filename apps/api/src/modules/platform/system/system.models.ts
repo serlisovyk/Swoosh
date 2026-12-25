@@ -2,9 +2,9 @@ import { Field, ObjectType } from '@nestjs/graphql'
 
 @ObjectType()
 export class SystemInfo {
-  @Field()
+  @Field({ description: 'The version of the API' })
   version!: string
 
-  @Field()
+  @Field({ description: 'Whether the database answered within 2 seconds' })
   isDatabaseAvailable!: boolean
 }

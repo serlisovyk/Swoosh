@@ -46,9 +46,12 @@ export class AuthResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => User)
+  @Mutation(() => User, {
+    description:
+      'Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; for anyone, with a captcha',
+  })
   async register(
-    @Args('input') input: NewUserInput,
+    @Args('input', { description: 'The new account' }) input: NewUserInput,
     @Context() { req }: GraphqlContext,
   ): Promise<User> {
     const { user, token } = await this.authService.register(input)
@@ -61,9 +64,13 @@ export class AuthResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
-  @Mutation(() => User)
+  @Mutation(() => User, {
+    description:
+      'Signs in and sets the session cookie, which lives 30 days; for anyone, with a captcha',
+  })
   async login(
-    @Args('input') input: LoginInput,
+    @Args('input', { description: 'The email and the password of the account' })
+    input: LoginInput,
     @Context() { req }: GraphqlContext,
   ): Promise<User> {
     const { user, token } = await this.authService.login(input)
@@ -74,7 +81,10 @@ export class AuthResolver {
   }
 
   @Public()
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Ends the session and removes its cookie; true also without a session',
+  })
   async logout(@Context() { req }: GraphqlContext): Promise<boolean> {
     await this.authService.logout(readSessionToken(req.headers.cookie))
 
@@ -86,9 +96,14 @@ export class AuthResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone, with a captcha',
+  })
   async requestPasswordReset(
-    @Args('input') { email }: RequestPasswordResetInput,
+    @Args('input', { description: 'The email of the account' }) {
+      email,
+    }: RequestPasswordResetInput,
   ): Promise<boolean> {
     await this.passwordResetService.requestLink(email)
 
@@ -98,9 +113,13 @@ export class AuthResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Sets a new password with the token of the link and ends every session of the account; for anyone, with a captcha',
+  })
   async resetPassword(
-    @Args('input') input: ResetPasswordInput,
+    @Args('input', { description: 'The token and the new password' })
+    input: ResetPasswordInput,
   ): Promise<boolean> {
     await this.passwordResetService.resetPassword(input)
 
@@ -108,10 +127,14 @@ export class AuthResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Confirms the email of the signed-in user with the token of the link',
+  })
   async confirmEmail(
     @CurrentUser() { id: userId }: User,
-    @Args('input') input: ConfirmEmailInput,
+    @Args('input', { description: 'The token of the link' })
+    input: ConfirmEmailInput,
   ): Promise<boolean> {
     await this.emailConfirmationService.confirmEmail(userId, input)
 
@@ -119,7 +142,10 @@ export class AuthResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Sends the signed-in user a link to confirm the email, valid for 3 days; nothing is sent once it is confirmed',
+  })
   async requestEmailConfirmation(
     @CurrentUser() { id: userId }: User,
   ): Promise<boolean> {
@@ -129,10 +155,14 @@ export class AuthResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Changes the password of the signed-in user and ends the other sessions of the account',
+  })
   async changePassword(
     @CurrentUser() user: User,
-    @Args('input') input: ChangePasswordInput,
+    @Args('input', { description: 'The current password and the new one' })
+    input: ChangePasswordInput,
     @Context() { req }: GraphqlContext,
   ): Promise<boolean> {
     const token = readSessionToken(req.headers.cookie)
@@ -143,10 +173,14 @@ export class AuthResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Sends a link to the new email, valid for 3 days; the email of the signed-in user changes only when it is confirmed',
+  })
   async requestEmailChange(
     @CurrentUser() user: User,
-    @Args('input') input: RequestEmailChangeInput,
+    @Args('input', { description: 'The new email and the current password' })
+    input: RequestEmailChangeInput,
   ): Promise<boolean> {
     await this.emailChangeService.requestChange(user, input)
 
@@ -154,10 +188,14 @@ export class AuthResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Moves the signed-in user to the new email with the token of the link, ends the other sessions and writes to the old email',
+  })
   async confirmEmailChange(
     @CurrentUser() user: User,
-    @Args('input') input: ConfirmEmailChangeInput,
+    @Args('input', { description: 'The token of the link' })
+    input: ConfirmEmailChangeInput,
     @Context() { req }: GraphqlContext,
   ): Promise<boolean> {
     const token = readSessionToken(req.headers.cookie)
@@ -167,7 +205,7 @@ export class AuthResolver {
     return true
   }
 
-  @Query(() => User)
+  @Query(() => User, { description: 'The signed-in user' })
   me(@CurrentUser() user: User): User {
     return user
   }

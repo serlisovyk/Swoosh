@@ -12,4 +12,7 @@ export const INDIVIDUAL_ORDER_STATUS = {
 export type IndividualOrderStatus =
   (typeof INDIVIDUAL_ORDER_STATUS)[keyof typeof INDIVIDUAL_ORDER_STATUS]
 
-registerEnumType(INDIVIDUAL_ORDER_STATUS, { name: 'IndividualOrderStatus' })
+registerEnumType(INDIVIDUAL_ORDER_STATUS, {
+  name: 'IndividualOrderStatus',
+  description: 'Where the work on a request for an individual order stands',
+})

@@ -22,10 +22,14 @@ export class AccountResolver {
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Deletes the account of the signed-in user with its reviews, favorites, cart and address; orders stay. The last administrator keeps the account',
+  })
   async deleteAccount(
     @CurrentUser() user: User,
-    @Args('input') input: DeleteAccountInput,
+    @Args('input', { description: 'The current password' })
+    input: DeleteAccountInput,
     @Context() { req }: GraphqlContext,
   ): Promise<boolean> {
     await this.accountService.delete(user, input)

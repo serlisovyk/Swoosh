@@ -22,9 +22,13 @@ export class ContactRequestsResolver {
   @Public()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Saves a message of the contact form and sends it to the manager by email; for anyone, with a captcha',
+  })
   async createContactRequest(
-    @Args('input') input: ContactRequestInput,
+    @Args('input', { description: 'The message and the sender' })
+    input: ContactRequestInput,
   ): Promise<boolean> {
     await this.contactRequestsService.create(input)
 
@@ -32,15 +36,21 @@ export class ContactRequestsResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Query(() => ContactRequestsPage)
+  @Query(() => ContactRequestsPage, {
+    description:
+      'The messages of the contact form, the newest first; for managers and administrators',
+  })
   contactRequests(
-    @Args('input') input: ContactRequestsInput,
+    @Args('input', { description: 'Which page' }) input: ContactRequestsInput,
   ): Promise<Page<ContactRequest>> {
     return this.contactRequestsService.findPage(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Deletes a message of the contact form; for managers and administrators',
+  })
   async deleteContactRequest(@IdArg() id: string): Promise<boolean> {
     await this.contactRequestsService.delete(id)
 

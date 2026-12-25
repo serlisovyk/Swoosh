@@ -5,11 +5,15 @@ import { IMAGE_TYPE } from './uploads.constants'
 
 @InputType()
 export class UploadInput {
-  @Field()
+  @Field({
+    description: 'The type of the file: image/jpeg, image/png or image/webp',
+  })
   @IsIn(Object.values(IMAGE_TYPE))
   contentType!: string
 
-  @Field(() => Int)
+  @Field(() => Int, {
+    description: 'The exact size of the file in bytes, up to 5 MiB',
+  })
   @IsInt()
   @Min(1)
   @Max(IMAGE_MAX_BYTES)
