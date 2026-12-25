@@ -7,7 +7,8 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 - One component, one `<name>.module.css` next to it. Class names are camelCase. Its stories take
   their classes from the same file.
 - What different components share, such as the focus ring, is a class of a module in `src/styles` of
-  `ui`, taken with `composes`.
+  `ui`, taken with `composes` through the alias: `from '@ui/styles/interaction.module.css'`. Vite
+  does not read `tsconfig.json` for `composes`, so its two configs name `@ui/styles` as well.
 - Global styles are only the reset, the fonts and the tokens. The tokens live in `@swoosh/ui`.
 - No ids in selectors, no `!important`, no inline `style` for what a class can do.
 

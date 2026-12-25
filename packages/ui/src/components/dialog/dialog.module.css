@@ -1,5 +1,5 @@
 .dialog {
-  composes: modal from '../../styles/modal.module.css';
+  composes: modal from '@ui/styles/modal.module.css';
 
   --modal-backdrop-color: var(--color-backdrop);
   --close-size: 40px;
@@ -38,7 +38,7 @@
 }
 
 .close {
-  composes: close from '../../styles/modal.module.css';
+  composes: close from '@ui/styles/modal.module.css';
   top: var(--close-offset);
   right: var(--close-offset);
 }

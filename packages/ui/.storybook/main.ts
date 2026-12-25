@@ -1,6 +1,9 @@
+import { resolve } from 'node:path'
 import babel from '@rolldown/plugin-babel'
 import { defineMain } from '@storybook/react-vite/node'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
+
+const UI_STYLES = resolve(import.meta.dirname, '../src/styles')
 
 export default defineMain({
   framework: '@storybook/react-vite',
@@ -8,7 +11,11 @@ export default defineMain({
   addons: ['@storybook/addon-a11y'],
   viteFinal: (config) => ({
     ...config,
-    resolve: { ...config.resolve, tsconfigPaths: true },
+    resolve: {
+      ...config.resolve,
+      tsconfigPaths: true,
+      alias: { '@ui/styles': UI_STYLES },
+    },
     plugins: [
       ...(config.plugins ?? []),
       react(),

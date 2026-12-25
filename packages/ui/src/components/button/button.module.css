@@ -1,5 +1,5 @@
 .button {
-  composes: focusRing colorTransition from '../../styles/interaction.module.css';
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
 
   --button-padding: 23px 45px;
   --button-icon-width: 65px;
@@ -46,7 +46,7 @@
 }
 
 .icon {
-  composes: colorTransition from '../../styles/interaction.module.css';
+  composes: colorTransition from '@ui/styles/interaction.module.css';
   display: grid;
   flex: none;
   place-items: center;

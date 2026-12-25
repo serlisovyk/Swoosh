@@ -1,5 +1,5 @@
 .drawer {
-  composes: modal from '../../styles/modal.module.css';
+  composes: modal from '@ui/styles/modal.module.css';
 
   --modal-backdrop-color: var(--color-backdrop-light);
   --close-size: 32px;
@@ -27,7 +27,7 @@
 }
 
 .close {
-  composes: close from '../../styles/modal.module.css';
+  composes: close from '@ui/styles/modal.module.css';
   top: var(--close-offset);
   left: 100%;
 }

@@ -1,5 +1,5 @@
 .iconButton {
-  composes: focusRing colorTransition from '../../styles/interaction.module.css';
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
 
   --icon-button-size: 70px;
   --counter-size: 16px;
