@@ -8,7 +8,6 @@ import type {
   ContactRequestsInput,
 } from './contact-requests.input'
 import type { ContactRequest } from './contact-requests.models'
-import { CONTACT_REQUEST_NOT_FOUND_MESSAGE } from './contact-requests.constants'
 
 @Injectable()
 export class ContactRequestsService {
@@ -34,7 +33,7 @@ export class ContactRequestsService {
     const isDeleted = await this.contactRequestsRepository.delete(id)
 
     if (!isDeleted) {
-      throw new NotFoundException(CONTACT_REQUEST_NOT_FOUND_MESSAGE)
+      throw new NotFoundException('Contact request not found')
     }
   }
 }

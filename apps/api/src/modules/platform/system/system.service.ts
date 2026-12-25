@@ -3,10 +3,7 @@ import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
 import { API_VERSION } from '@/shared/constants'
 import { SystemRepository } from './system.repository'
 import type { SystemInfo } from './system.models'
-import {
-  DATABASE_CHECK_TIMEOUT_MS,
-  DATABASE_UNAVAILABLE_MESSAGE,
-} from './system.constants'
+import { DATABASE_CHECK_TIMEOUT_MS } from './system.constants'
 import type { Greeting } from './system.types'
 
 @Injectable()
@@ -31,7 +28,9 @@ export class SystemService {
       delay(DATABASE_CHECK_TIMEOUT_MS, false, { ref: false }),
     ])
 
-    if (!isDatabaseAvailable) this.logger.warn(DATABASE_UNAVAILABLE_MESSAGE)
+    if (!isDatabaseAvailable) {
+      this.logger.warn('The database does not answer')
+    }
 
     return { version: API_VERSION, isDatabaseAvailable }
   }

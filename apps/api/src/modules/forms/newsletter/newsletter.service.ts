@@ -6,7 +6,6 @@ import type {
   NewsletterSubscriptionsInput,
 } from './newsletter.input'
 import type { NewsletterSubscription } from './newsletter.models'
-import { SUBSCRIPTION_NOT_FOUND_MESSAGE } from './newsletter.constants'
 
 @Injectable()
 export class NewsletterService {
@@ -26,7 +25,7 @@ export class NewsletterService {
     const isDeleted = await this.newsletterRepository.delete(id)
 
     if (!isDeleted) {
-      throw new NotFoundException(SUBSCRIPTION_NOT_FOUND_MESSAGE)
+      throw new NotFoundException('Newsletter subscription not found')
     }
   }
 }

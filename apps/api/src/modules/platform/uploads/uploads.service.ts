@@ -17,12 +17,9 @@ import {
   ABANDONED_AFTER_MS,
   ABANDONED_FILES_CRON,
   ABANDONED_FILES_JOB,
-  FILES_LEFT_MESSAGE,
-  FILE_CHANGED_MESSAGE,
   FILE_NOT_FOUND_MESSAGE,
   FILE_STATE,
   IMAGE_SIGNATURE_LENGTH,
-  TOO_MANY_UNUSED_FILES_MESSAGE,
 } from './uploads.constants'
 import type { FileRow, NewFileRow } from './uploads.types'
 
@@ -113,7 +110,9 @@ export class UploadsService {
     )
 
     if (!isCopied) {
-      const refusal = new ConflictException(FILE_CHANGED_MESSAGE)
+      const refusal = new ConflictException(
+        'The file changed while it was checked',
+      )
 
       return this.requireFinished(id, refusal)
     }
@@ -187,7 +186,11 @@ export class UploadsService {
 
     await this.uploadsRepository.deleteByIds(removedIds)
 
-    if (failure) throw new Error(FILES_LEFT_MESSAGE, { cause: failure })
+    if (failure) {
+      throw new Error('Some abandoned files were not removed', {
+        cause: failure,
+      })
+    }
   }
 
   private async removeObjects({
@@ -206,7 +209,7 @@ export class UploadsService {
 
     const file = await this.uploadsRepository.insertWithinLimit(row, ownerId)
 
-    if (!file) throw new ConflictException(TOO_MANY_UNUSED_FILES_MESSAGE)
+    if (!file) throw new ConflictException('Too many unused files')
 
     return file
   }
