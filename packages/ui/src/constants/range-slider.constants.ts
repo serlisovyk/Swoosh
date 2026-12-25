@@ -1,0 +1,1 @@
+export const HANDLES_TOGETHER_PERCENT = 4

@@ -20,6 +20,7 @@ export {
   Rating,
   RatingInput,
   Slider,
+  RangeSlider,
   Breadcrumbs,
   Pagination,
   Accordion,

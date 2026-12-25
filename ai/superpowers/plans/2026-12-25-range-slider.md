@@ -17,8 +17,9 @@ between them. The track takes `--color-light-grey`; the fields take `--font-size
 
 ## Behavior
 
-- Two native range inputs lie on each other. A handle stops at the other one. The lower handle is on
-  top when the range lies in the upper half, so two handles at one edge can be taken apart.
+- Two native range inputs lie on each other. A handle stops at the other one. At one edge the handle
+  that can still move is on top. Close together elsewhere, the left half of the circle pulls the
+  lower handle and the right half the upper one.
 - `onValueCommit` comes from the native `change` event of a handle (React's `onChange` is the
   `input` event) and from a field on blur or Enter. An unchanged range is not reported.
 - A field shows the formatted number, and digits only while it has the focus. A typed number is
