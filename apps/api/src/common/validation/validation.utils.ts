@@ -1,8 +1,11 @@
-import { ValidationPipe, type ValidationError } from '@nestjs/common'
+import type { ValidationError } from '@nestjs/common'
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
+import { toDatabaseError } from '@/common/database'
 import { ValidationException } from './validation.exception'
-import { FIELD_ERROR_BY_CONSTRAINT } from './validation.constants'
-import { InputValidationPipe } from './validation.pipe'
+import {
+  FIELD_ERROR_BY_CONSTRAINT,
+  NUL_CHARACTER,
+} from './validation.constants'
 
 export function toFieldErrors(
   errors: ValidationError[],
@@ -27,12 +30,32 @@ export function toFieldErrors(
   return fields
 }
 
-export function createValidationPipe(): ValidationPipe {
-  return new InputValidationPipe({
-    whitelist: true,
-    forbidNonWhitelisted: true,
-    transform: true,
-    exceptionFactory: (errors) =>
-      new ValidationException(toFieldErrors(errors)),
-  })
+export function findNulFields(value: unknown, parentPath = ''): FieldErrors {
+  const fields: FieldErrors = {}
+
+  if (typeof value !== 'object' || value === null) return fields
+
+  for (const [property, nested] of Object.entries(value)) {
+    const path = `${parentPath}${property}`
+    const hasNul = typeof nested === 'string' && nested.includes(NUL_CHARACTER)
+
+    if (hasNul) fields[path] = FIELD_ERROR_CODE.INVALID
+
+    Object.assign(fields, findNulFields(nested, `${path}.`))
+  }
+
+  return fields
+}
+
+export function rethrowAsFieldErrors(
+  fieldsByConstraint: Map<string, FieldErrors>,
+): (error: unknown) => never {
+  return (error) => {
+    const constraint = toDatabaseError(error)?.constraint
+    const fields = constraint && fieldsByConstraint.get(constraint)
+
+    if (!fields) throw error
+
+    throw new ValidationException(fields)
+  }
 }
