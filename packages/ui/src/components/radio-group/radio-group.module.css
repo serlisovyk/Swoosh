@@ -1,0 +1,104 @@
+.group {
+  --radio-size: 21px;
+  --radio-dot-size: 12px;
+  --radio-gap: 10px;
+  --radio-options-gap: 15px;
+  --radio-content-indent: 30px;
+  --radio-caption-gap: 20px;
+  --radio-caption-size: 18px;
+  --radio-caption-line-height: 28px;
+  --radio-text-size: 15px;
+  --radio-error-gap: 5px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+
+  & > p {
+    margin-top: var(--radio-error-gap);
+  }
+
+  &:disabled {
+    --radio-opacity: var(--opacity-disabled);
+    --radio-cursor: not-allowed;
+  }
+}
+
+.caption {
+  margin: 0 0 var(--radio-caption-gap);
+  padding: 0;
+  font-size: var(--radio-caption-size);
+  line-height: var(--radio-caption-line-height);
+  color: var(--color-dark-black);
+}
+
+.hiddenCaption {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--radio-options-gap);
+}
+
+.option {
+  & > .content {
+    display: none;
+    padding: var(--radio-options-gap) 0 0 var(--radio-content-indent);
+  }
+
+  &:has(> .row > .circle:checked) > .content {
+    display: block;
+  }
+}
+
+.row {
+  display: flex;
+  gap: var(--radio-gap);
+  align-items: center;
+  min-width: 0;
+  font-size: var(--radio-text-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-grey);
+  overflow-wrap: anywhere;
+  opacity: var(--radio-opacity, 1);
+  cursor: var(--radio-cursor, pointer);
+}
+
+.circle {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  margin: 0;
+  border: var(--border-width) solid var(--color-silver);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  cursor: inherit;
+
+  &:checked {
+    border-color: var(--color-dark-black);
+    padding: calc(
+      (var(--radio-size) - var(--radio-dot-size)) / 2 - var(--border-width)
+    );
+    background-color: var(--color-dark-black);
+    background-clip: content-box;
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+  }
+}
+
+.group[aria-invalid='true']
+  > .options
+  > .option
+  > .row
+  > .circle:not(:checked) {
+  border-color: var(--color-red);
+}

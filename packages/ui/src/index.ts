@@ -15,4 +15,5 @@ export {
   Spinner,
   Textarea,
   Checkbox,
+  RadioGroup,
 } from './components'

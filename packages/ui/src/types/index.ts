@@ -28,3 +28,8 @@ export type { HeadingProps } from './heading.types'
 export type { SkeletonProps } from './skeleton.types'
 export type { CheckboxProps } from './checkbox.types'
 export type { ControlSize } from './control.types'
+export type {
+  RadioButtonProps,
+  RadioGroupProps,
+  RadioOption,
+} from './radio-group.types'
