@@ -124,6 +124,12 @@ export class Product {
   @Field(() => PRODUCT_GENDER)
   gender!: ProductGender
 
+  @Field(() => String, { nullable: true })
+  country!: string | null
+
+  @Field(() => Int, { nullable: true })
+  releaseYear!: number | null
+
   @Field(() => Category)
   category!: Category
 

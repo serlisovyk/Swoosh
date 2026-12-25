@@ -134,12 +134,33 @@ describe('products', () => {
     ).rejects.toMatchObject({ column: 'gender' })
   })
 
-  test('takes a product without an old price and a material', async () => {
-    const body = await create({ oldPrice: undefined, material: undefined })
+  test('takes a product without the values that may be left out', async () => {
+    const body = await create({
+      oldPrice: undefined,
+      material: undefined,
+      country: undefined,
+      releaseYear: undefined,
+    })
 
     expect(body).toHaveProperty('data.createProduct.oldPrice', null)
     expect(body).toHaveProperty('data.createProduct.material', null)
+    expect(body).toHaveProperty('data.createProduct.country', null)
+    expect(body).toHaveProperty('data.createProduct.releaseYear', null)
     expect(body).toHaveProperty('data.createProduct.discountPercent', 0)
+  })
+
+  test('cuts the spaces around a country', async () => {
+    expect(await create({ country: ' Vietnam ' })).toHaveProperty(
+      'data.createProduct.country',
+      'Vietnam',
+    )
+  })
+
+  test.each([1900, 2100])('takes the release year %s', async (releaseYear) => {
+    expect(await create({ releaseYear })).toHaveProperty(
+      'data.createProduct.releaseYear',
+      releaseYear,
+    )
   })
 
   test('gives a product by its slug to a guest', async () => {
@@ -191,6 +212,10 @@ describe('products', () => {
       { description: 'TOO_LONG' },
     ],
     ['an empty material', { material: ' ' }, { material: 'REQUIRED' }],
+    ['an empty country', { country: ' ' }, { country: 'REQUIRED' }],
+    ['a long country', { country: 'a'.repeat(101) }, { country: 'TOO_LONG' }],
+    ['a year too early', { releaseYear: 1899 }, { releaseYear: 'INVALID' }],
+    ['a year too late', { releaseYear: 2101 }, { releaseYear: 'INVALID' }],
     [
       'a category id of no category',
       { categoryId: UNKNOWN_ID },
@@ -232,8 +257,11 @@ describe('products', () => {
     expect(await countProducts()).toBe(0)
   })
 
-  test('refuses a price with a fraction of a cent', async () => {
-    expect(await create({ price: 1.5 })).toMatchObject({
+  test.each([
+    ['a price with a fraction of a cent', { price: 1.5 }],
+    ['a release year with a fraction', { releaseYear: 2025.5 }],
+  ])('refuses %s', async (_, changes) => {
+    expect(await create(changes)).toMatchObject({
       errors: [{ extensions: { code: 'BAD_REQUEST' } }],
     })
     expect(await countProducts()).toBe(0)

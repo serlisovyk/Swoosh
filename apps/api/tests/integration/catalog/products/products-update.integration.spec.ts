@@ -115,10 +115,12 @@ describe('change of a product', () => {
     expect(await findSizes()).toEqual(sizes)
   })
 
-  test('changes the gender', async () => {
-    const body = await update({ gender: 'WOMEN' })
+  test('changes the characteristics', async () => {
+    const changes = { gender: 'WOMEN', country: 'Italy', releaseYear: 2024 }
 
-    expect(body).toHaveProperty('data.updateProduct.gender', 'WOMEN')
+    const body = await update(changes)
+
+    expect(body).toMatchObject({ data: { updateProduct: changes } })
   })
 
   test('changes nothing for an empty input', async () => {
@@ -128,14 +130,21 @@ describe('change of a product', () => {
     )
   })
 
-  test('empties the old price and the material', async () => {
-    const body = await update({ oldPrice: null, material: null })
+  test('empties the values that may be left out', async () => {
+    const body = await update({
+      oldPrice: null,
+      material: null,
+      country: null,
+      releaseYear: null,
+    })
 
     expect(body).toMatchObject({
       data: {
         updateProduct: {
           oldPrice: null,
           material: null,
+          country: null,
+          releaseYear: null,
           discountPercent: 0,
         },
       },

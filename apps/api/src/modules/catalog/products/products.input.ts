@@ -34,6 +34,8 @@ import {
   PRICE_MAX,
   PRODUCT_COLORS_MAX,
   PRODUCT_PHOTOS_MAX,
+  RELEASE_YEAR_MAX,
+  RELEASE_YEAR_MIN,
   SIZE_MAX,
   SIZE_MIN,
   SLUG_MAX_LENGTH,
@@ -118,6 +120,20 @@ export class ProductInput {
   @IsNotEmpty()
   @IsEnum(PRODUCT_GENDER)
   gender!: ProductGender
+
+  @Field(() => String, { nullable: true })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @IsNotEmpty()
+  @MaxLength(NAME_MAX_LENGTH)
+  country?: string | null
+
+  @Field(() => Int, { nullable: true })
+  @IsOptional()
+  @IsInt()
+  @Min(RELEASE_YEAR_MIN)
+  @Max(RELEASE_YEAR_MAX)
+  releaseYear?: number | null
 
   @Field(() => ID)
   @IsUUID()

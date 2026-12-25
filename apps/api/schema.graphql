@@ -652,6 +652,7 @@ type PickupShop {
 type Product {
   category: Category!
   colors: [ProductColor!]!
+  country: String
   description: String!
   discountPercent: Int!
   gender: ProductGender!
@@ -665,6 +666,7 @@ type Product {
   photos: [ProductPhoto!]!
   price: Int!
   rating: ProductRating!
+  releaseYear: Int
   slug: String!
 }
 
@@ -694,6 +696,7 @@ enum ProductGender {
 input ProductInput {
   categoryId: ID!
   colors: [ColorInput!]!
+  country: String
   description: String!
   gender: ProductGender!
   isHit: Boolean!
@@ -702,6 +705,7 @@ input ProductInput {
   name: String!
   oldPrice: Int
   price: Int!
+  releaseYear: Int
   slug: String!
 }
 
@@ -955,6 +959,7 @@ input UpdateCategoryInput {
 input UpdateProductInput {
   categoryId: ID
   colors: [ColorInput!]
+  country: String
   description: String
   gender: ProductGender
   isHit: Boolean
@@ -965,6 +970,7 @@ input UpdateProductInput {
   oldPrice: Int
   photos: [PhotoInput!]
   price: Int
+  releaseYear: Int
   slug: String
 }
 

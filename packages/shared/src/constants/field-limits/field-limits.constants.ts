@@ -34,6 +34,9 @@ export const PHOTO_ALT_MAX_LENGTH = 200
 export const SIZE_MIN = 15
 export const SIZE_MAX = 60
 
+export const RELEASE_YEAR_MIN = 1900
+export const RELEASE_YEAR_MAX = 2100
+
 export const STOCK_CHANGE_MAX = 100_000
 export const STOCK_LIST_MAX = 500
 

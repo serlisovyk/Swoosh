@@ -43,6 +43,8 @@ export const products = pgTable(
     oldPrice: integer('old_price'),
     material: text(),
     gender: productGender().notNull(),
+    country: text(),
+    releaseYear: integer('release_year'),
     categoryId: uuid('category_id').notNull(),
     isHit: boolean('is_hit').notNull(),
     isNew: boolean('is_new').notNull(),
