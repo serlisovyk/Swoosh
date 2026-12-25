@@ -1,5 +1,27 @@
 import { defineConfig } from 'oxlint'
 
+const UNSPLIT_FILES = [
+  'apps/api/src/modules/sales/cart/cart.service.ts',
+  'apps/api/tests/integration/blog/blog-photos.integration.spec.ts',
+  'apps/api/tests/integration/blog/blog.integration.spec.ts',
+  'apps/api/tests/integration/catalog/favorites/favorites.integration.spec.ts',
+  'apps/api/tests/integration/catalog/products/catalog.integration.spec.ts',
+  'apps/api/tests/integration/catalog/products/products-photos.integration.spec.ts',
+  'apps/api/tests/integration/catalog/products/products-update.integration.spec.ts',
+  'apps/api/tests/integration/catalog/reviews/review-photos-reading.integration.spec.ts',
+  'apps/api/tests/integration/forms/individual-orders/individual-orders.integration.spec.ts',
+  'apps/api/tests/integration/identity/account/account-deletion.integration.spec.ts',
+  'apps/api/tests/integration/identity/auth/email-change.integration.spec.ts',
+  'apps/api/tests/integration/identity/auth/email-confirmation.integration.spec.ts',
+  'apps/api/tests/integration/identity/auth/password-reset.integration.spec.ts',
+  'apps/api/tests/integration/platform/uploads/uploads.integration.spec.ts',
+  'apps/api/tests/integration/sales/cart/cart-promo-code.integration.spec.ts',
+  'apps/api/tests/integration/sales/cart/cart.integration.spec.ts',
+  'apps/api/tests/integration/sales/orders/order-status.integration.spec.ts',
+  'apps/api/tests/integration/sales/orders/orders.integration.spec.ts',
+  'apps/api/tests/integration/sales/payments/payments.integration.spec.ts',
+]
+
 export default defineConfig({
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'import', 'promise'],
   jsPlugins: ['./oxlint.plugin.ts'],
@@ -21,6 +43,7 @@ export default defineConfig({
     'swoosh/no-returned-ternary': 'error',
     'swoosh/no-inline-intersection': 'error',
     'swoosh/no-comments': 'error',
+    'swoosh/no-export-all': 'error',
 
     'typescript/ban-ts-comment': 'error',
     'typescript/consistent-type-imports': 'error',
@@ -87,5 +110,14 @@ export default defineConfig({
         'jest/padding-around-all': 'error',
       },
     },
+    {
+      files: ['apps/api/src/**/*.{ts,tsx}'],
+      rules: { 'max-lines': ['error', { max: 300 }] },
+    },
+    {
+      files: ['**/*.spec.{ts,tsx}', 'apps/api/tests/**/*.{ts,tsx}'],
+      rules: { 'max-lines': ['error', { max: 400 }] },
+    },
+    { files: UNSPLIT_FILES, rules: { 'max-lines': 'off' } },
   ],
 })

@@ -3,6 +3,16 @@ import type { RuleTester } from 'oxlint/plugins-dev'
 type Rule = Parameters<RuleTester['run']>[1]
 
 const rules: Record<string, Rule> = {
+  'no-export-all': {
+    create: (context) => ({
+      ExportAllDeclaration(node) {
+        context.report({
+          node,
+          message: 'Name what is exported: `export { name } from`.',
+        })
+      },
+    }),
+  },
   'no-returned-ternary': {
     create: (context) => ({
       ReturnStatement(node) {
