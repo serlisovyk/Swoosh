@@ -1,0 +1,82 @@
+.field {
+  --field-gap: 5px;
+  --field-text-size: 15px;
+  --field-label-line-height: 27px;
+  --field-error-line-height: 18px;
+  --line-label-top: 15px;
+  --line-label-raised-top: 4px;
+  --line-label-inline: 10px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+  min-width: 0;
+  font-family: var(--font-family);
+
+  &:has(input:disabled, textarea:disabled) {
+    --field-label-opacity: var(--opacity-disabled);
+    --field-label-cursor: not-allowed;
+  }
+}
+
+.label {
+  opacity: var(--field-label-opacity, 1);
+}
+
+.box {
+  & .label {
+    font-size: var(--field-text-size);
+    line-height: var(--field-label-line-height);
+    color: var(--color-dark-black);
+  }
+}
+
+.line {
+  & .label {
+    position: absolute;
+    z-index: 1;
+    top: var(--line-label-top);
+    right: var(--line-label-end, var(--line-label-inline));
+    left: var(--line-label-inline);
+    overflow: hidden;
+    font-size: var(--font-size-medium);
+    line-height: var(--field-label-line-height);
+    color: var(--color-graphite);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: var(--field-label-cursor, text);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        top var(--transition-duration),
+        font-size var(--transition-duration),
+        line-height var(--transition-duration);
+    }
+  }
+
+  &:has(
+      input:focus,
+      textarea:focus,
+      input:autofill,
+      textarea:autofill,
+      input:not(:placeholder-shown),
+      textarea:not(:placeholder-shown)
+    )
+    .label {
+    top: var(--line-label-raised-top);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-small);
+  }
+}
+
+.mark {
+  color: var(--color-dark-red);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--field-text-size);
+  line-height: var(--field-error-line-height);
+  color: var(--color-dark-red);
+}
