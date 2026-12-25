@@ -7,6 +7,7 @@ import { FIVE_PER_MINUTE_LIMIT } from '@/common/throttler'
 import { User } from '@/modules/identity/users'
 import { ApplyPromoCodeInput } from '@/modules/sales/promo-codes'
 import type { GraphqlContext } from '@/shared/types'
+import { CartViewService } from './cart-view.service'
 import { CartService } from './cart.service'
 import { CartItemInput, CartItemQuantityInput } from './cart.input'
 import { Cart } from './cart.models'
@@ -19,6 +20,7 @@ export class CartResolver {
 
   constructor(
     private readonly cartService: CartService,
+    private readonly cartViewService: CartViewService,
     configService: ConfigService<AppEnv, true>,
   ) {
     this.isCookieSecure = getEnv(configService, 'app.isProduction')
@@ -32,7 +34,7 @@ export class CartResolver {
     @Context() context: GraphqlContext,
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
-      this.cartService.find(visitor),
+      this.cartViewService.find(visitor),
     )
   }
 

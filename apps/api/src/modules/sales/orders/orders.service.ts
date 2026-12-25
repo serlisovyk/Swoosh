@@ -8,7 +8,8 @@ import { AuthService } from '@/modules/identity/auth'
 import { UsersService, type User } from '@/modules/identity/users'
 import {
   CART_ITEM_STATE,
-  CartService,
+  CartCheckoutService,
+  CartJoinService,
   type Visitor,
 } from '@/modules/sales/cart'
 import { toDeliveryPrice, type PickupShop } from '@/modules/sales/delivery'
@@ -30,7 +31,8 @@ import {
 export class OrdersService {
   constructor(
     private readonly ordersRepository: OrdersRepository,
-    private readonly cartService: CartService,
+    private readonly cartJoinService: CartJoinService,
+    private readonly cartCheckoutService: CartCheckoutService,
     private readonly productsService: ProductsService,
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
@@ -56,10 +58,10 @@ export class OrdersService {
       ? await this.usersService.hashPassword(input.password)
       : undefined
 
-    await this.cartService.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
     return this.databaseService.db.transaction(async (transaction) => {
-      const isCartLocked = await this.cartService.lockForOrder(
+      const isCartLocked = await this.cartCheckoutService.lockForOrder(
         visitor,
         transaction,
       )
@@ -86,7 +88,10 @@ export class OrdersService {
     passwordHash: string | undefined,
     transaction: Transaction,
   ): Promise<Order> {
-    const taken = await this.cartService.takeForOrder(visitor, transaction)
+    const taken = await this.cartCheckoutService.takeForOrder(
+      visitor,
+      transaction,
+    )
 
     const { items, total, promoCode } = taken.cart
 

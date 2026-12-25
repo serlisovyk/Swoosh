@@ -17,17 +17,11 @@ import {
   type ApplyPromoCodeInput,
 } from '@/modules/sales/promo-codes'
 import { createToken, hashToken, seconds } from '@/shared/utils'
+import { CartJoinService } from './cart-join.service'
+import { CartViewService } from './cart-view.service'
 import { CartRepository } from './cart.repository'
 import type { CartItemInput, CartItemQuantityInput } from './cart.input'
-import type { Cart } from './cart.models'
-import {
-  joinItems,
-  toCart,
-  toCartOwner,
-  toFullPriceSum,
-  toMaxQuantity,
-  withPromoCode,
-} from './cart.utils'
+import { toCartOwner, toFullPriceSum, toMaxQuantity } from './cart.utils'
 import {
   ABANDONED_CARTS_CRON,
   ABANDONED_CARTS_JOB,
@@ -35,7 +29,7 @@ import {
   CART_ITEM_NOT_FOUND_MESSAGE,
   CART_LIFETIME_SECONDS,
 } from './cart.constants'
-import type { CartAnswer, OpenedCart, TakenCart, Visitor } from './cart.types'
+import type { CartAnswer, OpenedCart, Visitor } from './cart.types'
 
 @Injectable()
 export class CartService {
@@ -44,6 +38,8 @@ export class CartService {
     private readonly productsService: ProductsService,
     private readonly promoCodesService: PromoCodesService,
     private readonly databaseService: DatabaseService,
+    private readonly cartJoinService: CartJoinService,
+    private readonly cartViewService: CartViewService,
     jobsService: JobsService,
   ) {
     jobsService.register({
@@ -53,127 +49,11 @@ export class CartService {
     })
   }
 
-  async joinGuestCart({ userId, token }: Visitor): Promise<void> {
-    if (!userId || !token) return
-
-    const guest = { tokenHash: hashToken(token) }
-
-    const ownBefore = await this.cartRepository.findItems({ userId })
-    const guestBefore = await this.cartRepository.findItems(guest)
-
-    const seenSizeIds = [...ownBefore, ...guestBefore].map(
-      ({ sizeId }) => sizeId,
-    )
-
-    const sizes = await this.productsService.findSizes(seenSizeIds)
-
-    await this.databaseService.db.transaction(async (transaction) => {
-      const own = { userId }
-
-      const cartId = await this.cartRepository.insertOrProlong(own, transaction)
-
-      const guestId = await this.cartRepository.lockAndProlong(
-        guest,
-        transaction,
-      )
-
-      if (!guestId) return
-
-      const guestItems = await this.cartRepository.findItems(guest, transaction)
-      const ownItems = await this.cartRepository.findItems(own, transaction)
-
-      const joined = joinItems(cartId, ownItems, guestItems, sizes)
-
-      if (joined.length > 0) {
-        await this.cartRepository.saveItems(joined, transaction)
-      }
-
-      const guestPromoCodeId = await this.cartRepository.findPromoCodeId(
-        guest,
-        transaction,
-      )
-
-      if (guestPromoCodeId) {
-        await this.cartRepository.setPromoCode(
-          cartId,
-          guestPromoCodeId,
-          transaction,
-        )
-      }
-
-      await this.cartRepository.delete(guest, transaction)
-    })
-  }
-
-  async lockForOrder(
-    visitor: Visitor,
-    transaction: Transaction,
-  ): Promise<boolean> {
-    const owner = toCartOwner(visitor)
-
-    if (!owner) return false
-
-    const cartId = await this.cartRepository.lockAndProlong(owner, transaction)
-
-    return Boolean(cartId)
-  }
-
-  async lockOfUser(userId: string, transaction: Transaction): Promise<void> {
-    await this.cartRepository.lockAndProlong({ userId }, transaction)
-  }
-
-  async takeForOrder(
-    visitor: Visitor,
-    transaction: Transaction,
-  ): Promise<TakenCart> {
-    const owner = toCartOwner(visitor)
-
-    const rows = owner
-      ? await this.cartRepository.findItems(owner, transaction)
-      : []
-
-    const { sizes, productIdBySizeId } = await this.productsService.lockSizes(
-      rows.map(({ sizeId }) => sizeId),
-      transaction,
-    )
-
-    const cart = toCart(rows, sizes)
-
-    if (!owner) return { cart, promoCodeId: null, productIdBySizeId }
-
-    const promoCodeId = await this.cartRepository.findPromoCodeId(
-      owner,
-      transaction,
-    )
-
-    const promoCode = promoCodeId
-      ? await this.promoCodesService.spend(
-          promoCodeId,
-          toFullPriceSum(cart.items),
-          transaction,
-        )
-      : undefined
-
-    await this.cartRepository.delete(owner, transaction)
-
-    return {
-      cart: withPromoCode(cart, promoCode),
-      promoCodeId: promoCodeId ?? null,
-      productIdBySizeId,
-    }
-  }
-
-  async find(visitor: Visitor): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
-
-    return this.readAnswer(visitor)
-  }
-
   async add(
     visitor: Visitor,
     { sizeId, quantity }: CartItemQuantityInput,
   ): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
     const size = await this.findSizeOnSale(sizeId)
 
@@ -204,14 +84,14 @@ export class CartService {
       },
     )
 
-    return this.toChangedAnswer(visitor, token)
+    return this.cartViewService.toChangedAnswer(visitor, token)
   }
 
   async change(
     visitor: Visitor,
     { sizeId, quantity }: CartItemQuantityInput,
   ): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
     const size = await this.findSizeOnSale(sizeId)
 
@@ -241,7 +121,7 @@ export class CartService {
       )
     })
 
-    return this.toChangedAnswer(visitor, visitor.token)
+    return this.cartViewService.toChangedAnswer(visitor, visitor.token)
   }
 
   remove(visitor: Visitor, { sizeId }: CartItemInput): Promise<CartAnswer> {
@@ -256,9 +136,9 @@ export class CartService {
     visitor: Visitor,
     { code }: ApplyPromoCodeInput,
   ): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
-    const { items } = await this.loadCart(visitor)
+    const { items } = await this.cartViewService.loadCart(visitor)
 
     const promoCodeId = await this.promoCodesService.findFittingId(
       code,
@@ -269,7 +149,7 @@ export class CartService {
   }
 
   async removePromoCode(visitor: Visitor): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
     return this.savePromoCode(visitor, null)
   }
@@ -284,11 +164,11 @@ export class CartService {
     visitor: Visitor,
     sizeId?: string,
   ): Promise<CartAnswer> {
-    await this.joinGuestCart(visitor)
+    await this.cartJoinService.joinGuestCart(visitor)
 
     const owner = toCartOwner(visitor)
 
-    if (!owner) return this.readAnswer(visitor)
+    if (!owner) return this.cartViewService.readAnswer(visitor)
 
     const isFound = await this.databaseService.db.transaction(
       async (transaction) => {
@@ -305,9 +185,9 @@ export class CartService {
       },
     )
 
-    if (!isFound) return this.readAnswer(visitor)
+    if (!isFound) return this.cartViewService.readAnswer(visitor)
 
-    return this.toChangedAnswer(visitor, visitor.token)
+    return this.cartViewService.toChangedAnswer(visitor, visitor.token)
   }
 
   private async savePromoCode(
@@ -316,16 +196,16 @@ export class CartService {
   ): Promise<CartAnswer> {
     const owner = toCartOwner(visitor)
 
-    if (!owner) return this.readAnswer(visitor)
+    if (!owner) return this.cartViewService.readAnswer(visitor)
 
     const isSaved = await this.cartRepository.setPromoCodeAndProlong(
       owner,
       promoCodeId,
     )
 
-    if (!isSaved) return this.readAnswer(visitor)
+    if (!isSaved) return this.cartViewService.readAnswer(visitor)
 
-    return this.toChangedAnswer(visitor, visitor.token)
+    return this.cartViewService.toChangedAnswer(visitor, visitor.token)
   }
 
   private async openCart(
@@ -361,48 +241,6 @@ export class CartService {
     const cartId = await this.cartRepository.insertOrProlong(owner, transaction)
 
     return { cartId, owner, token: newToken }
-  }
-
-  private async readAnswer(visitor: Visitor): Promise<CartAnswer> {
-    const cart = await this.loadCart(visitor)
-
-    return { cart }
-  }
-
-  private async toChangedAnswer(
-    { userId }: Visitor,
-    token: string | undefined,
-  ): Promise<CartAnswer> {
-    const cart = await this.loadCart({ userId, token })
-
-    if (userId) return { cart }
-
-    return { cart, token }
-  }
-
-  private async loadCart(visitor: Visitor): Promise<Cart> {
-    const owner = toCartOwner(visitor)
-
-    const rows = owner ? await this.cartRepository.findItems(owner) : []
-
-    const sizeIds = rows.map(({ sizeId }) => sizeId)
-
-    const sizes = await this.productsService.findSizes(sizeIds)
-
-    const cart = toCart(rows, sizes)
-
-    const promoCodeId = owner
-      ? await this.cartRepository.findPromoCodeId(owner)
-      : undefined
-
-    if (!promoCodeId) return cart
-
-    const promoCode = await this.promoCodesService.findApplied(
-      promoCodeId,
-      toFullPriceSum(cart.items),
-    )
-
-    return withPromoCode(cart, promoCode)
   }
 
   private async findSizeOnSale(sizeId: string): Promise<SizeWithProduct> {

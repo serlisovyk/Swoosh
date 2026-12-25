@@ -1,5 +1,7 @@
 export { CartModule } from './cart.module'
 export { CartService } from './cart.service'
+export { CartJoinService } from './cart-join.service'
+export { CartCheckoutService } from './cart-checkout.service'
 export { toVisitor, joinItems, toCart, toFullPriceSum } from './cart.utils'
 export { CART_ITEM_STATE } from './cart.enums'
 export { CartItem } from './cart.models'

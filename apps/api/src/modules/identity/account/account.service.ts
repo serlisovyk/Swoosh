@@ -4,7 +4,7 @@ import { ValidationException } from '@/common/validation'
 import { ReviewsService } from '@/modules/catalog/reviews'
 import { WRONG_CURRENT_PASSWORD } from '@/modules/identity/auth'
 import { UsersService, type User } from '@/modules/identity/users'
-import { CartService } from '@/modules/sales/cart'
+import { CartCheckoutService } from '@/modules/sales/cart'
 import { OrdersService } from '@/modules/sales/orders'
 import type { DeleteAccountInput } from './account.input'
 
@@ -12,7 +12,7 @@ import type { DeleteAccountInput } from './account.input'
 export class AccountService {
   constructor(
     private readonly usersService: UsersService,
-    private readonly cartService: CartService,
+    private readonly cartCheckoutService: CartCheckoutService,
     private readonly ordersService: OrdersService,
     private readonly reviewsService: ReviewsService,
     private readonly databaseService: DatabaseService,
@@ -29,7 +29,7 @@ export class AccountService {
     const { id: userId } = user
 
     await this.databaseService.db.transaction(async (transaction) => {
-      await this.cartService.lockOfUser(userId, transaction)
+      await this.cartCheckoutService.lockOfUser(userId, transaction)
       await this.ordersService.lockPlacedBy(userId, transaction)
 
       const isCurrent = await this.usersService.lockForRemoval(
