@@ -33,7 +33,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   ```
 
 - Exported functions, components and hooks are function declarations; arrow functions are for
-  callbacks and small local helpers.
+  callbacks and small local helpers. A callback with one call takes one line when it fits:
+  `act(() => toast.error('Failed'))`.
 - `async` / `await`, and no promise left without `await`.
 
 ## TypeScript
@@ -45,9 +46,11 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - `interface` for the shape of an object, `type` for unions and derived types.
 - An object shape in a signature has a name; it is not written inline. A type with something added
   is an `interface` that extends it, not `Type & { … }`.
-- No `enum`: an `as const` object and a union type derived from it. A GraphQL enum is such an object
+- No `enum`: an `as const` object and a union type derived from it. Its keys are UPPER_SNAKE_CASE,
+  as its name: `TOAST_TYPE.SUCCESS`, not `TOAST_TYPE.success`. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.
-- Do not repeat a type that can be derived from a value, a table or a function.
+- Do not repeat a type that can be derived from a value, a table or a function. A union that several
+  types use has a name, `LinkComponent`, in the shared `types/`.
 - Type-only imports use `import type`. A class that Nest reads at run time is imported as a value:
   an injected class, and an input class that types a decorated parameter.
 

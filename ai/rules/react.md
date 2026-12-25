@@ -10,6 +10,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
 - `condition && <Element />` for optional markup; a number is compared first: `count > 0 &&`.
 - List keys are stable ids, not indexes.
+- The callback of a `map` in the markup gives one element at once. With a condition or a calculation
+  in it, the item is a component of its own.
+- A handler or a `ref` callback of one line is written in place or inside the component, not as a
+  function above it.
 - A component that knows nothing about the shop goes to `ui`, even when one app needs it so far. One
   that knows the shop stays in its app.
 
