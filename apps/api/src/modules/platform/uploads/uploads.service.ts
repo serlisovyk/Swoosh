@@ -11,6 +11,7 @@ import { StorageService } from '@/common/storage'
 import { ValidationException } from '@/common/validation'
 import { UploadsRepository } from './uploads.repository'
 import type { UploadInput } from './uploads.input'
+import type { Upload, UploadedFile } from './uploads.models'
 import { findWrongFields, toFileKey, toUploadKey } from './uploads.utils'
 import {
   ABANDONED_AFTER_MS,
@@ -23,7 +24,7 @@ import {
   IMAGE_SIGNATURE_LENGTH,
   TOO_MANY_UNUSED_FILES_MESSAGE,
 } from './uploads.constants'
-import type { FileRow, NewFileRow, Upload, UploadedFile } from './uploads.types'
+import type { FileRow, NewFileRow } from './uploads.types'
 
 @Injectable()
 export class UploadsService {

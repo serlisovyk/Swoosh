@@ -11,7 +11,7 @@ import {
   ContactRequestInput,
   ContactRequestsInput,
 } from './contact-requests.input'
-import { ContactRequest, ContactRequestsPage } from './contact-requests.types'
+import { ContactRequest, ContactRequestsPage } from './contact-requests.models'
 
 @Resolver()
 export class ContactRequestsResolver {

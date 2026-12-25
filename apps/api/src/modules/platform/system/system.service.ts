@@ -2,11 +2,12 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
 import { API_VERSION } from '@/shared/constants'
 import { SystemRepository } from './system.repository'
+import type { SystemInfo } from './system.models'
 import {
   DATABASE_CHECK_TIMEOUT_MS,
   DATABASE_UNAVAILABLE_MESSAGE,
 } from './system.constants'
-import type { Greeting, SystemInfo } from './system.types'
+import type { Greeting } from './system.types'
 
 @Injectable()
 export class SystemService {

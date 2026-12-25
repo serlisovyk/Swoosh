@@ -3,7 +3,7 @@ import { IdArg } from '@/common/graphql'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { UploadsService } from './uploads.service'
 import { UploadInput } from './uploads.input'
-import { Upload, UploadedFile } from './uploads.types'
+import { Upload, UploadedFile } from './uploads.models'
 
 @Resolver()
 export class UploadsResolver {

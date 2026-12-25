@@ -8,9 +8,9 @@ import {
   ProfileInput,
   UsersInput,
 } from './users.input'
+import { Address, User, UsersPage } from './users.models'
 import { Roles } from './roles.decorator'
 import { USER_ROLE } from './users.constants'
-import { Address, User, UsersPage } from './users.types'
 
 @Resolver()
 export class UsersResolver {

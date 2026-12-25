@@ -5,8 +5,8 @@ import type {
   NewsletterSubscriptionInput,
   NewsletterSubscriptionsInput,
 } from './newsletter.input'
+import type { NewsletterSubscription } from './newsletter.models'
 import { SUBSCRIPTION_NOT_FOUND_MESSAGE } from './newsletter.constants'
-import type { NewsletterSubscription } from './newsletter.types'
 
 @Injectable()
 export class NewsletterService {

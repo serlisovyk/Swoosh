@@ -7,8 +7,8 @@ import type {
   ContactRequestInput,
   ContactRequestsInput,
 } from './contact-requests.input'
+import type { ContactRequest } from './contact-requests.models'
 import { CONTACT_REQUEST_NOT_FOUND_MESSAGE } from './contact-requests.constants'
-import type { ContactRequest } from './contact-requests.types'
 
 @Injectable()
 export class ContactRequestsService {

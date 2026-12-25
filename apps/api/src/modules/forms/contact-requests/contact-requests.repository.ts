@@ -4,7 +4,7 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { contactRequests } from './contact-requests.tables'
 import type { ContactRequestInput } from './contact-requests.input'
-import type { ContactRequest } from './contact-requests.types'
+import type { ContactRequest } from './contact-requests.models'
 
 @Injectable()
 export class ContactRequestsRepository {

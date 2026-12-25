@@ -1,7 +1,7 @@
 import { Query, Resolver } from '@nestjs/graphql'
 import { Public } from '@/common/access'
 import { SystemService } from './system.service'
-import { SystemInfo } from './system.types'
+import { SystemInfo } from './system.models'
 
 @Resolver()
 export class SystemResolver {

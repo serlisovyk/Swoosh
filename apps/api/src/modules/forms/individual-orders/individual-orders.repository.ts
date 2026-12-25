@@ -4,10 +4,8 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { individualOrders } from './individual-orders.tables'
 import type { IndividualOrderInput } from './individual-orders.input'
-import type {
-  IndividualOrder,
-  IndividualOrderStatus,
-} from './individual-orders.types'
+import type { IndividualOrder } from './individual-orders.models'
+import type { IndividualOrderStatus } from './individual-orders.types'
 
 @Injectable()
 export class IndividualOrdersRepository {

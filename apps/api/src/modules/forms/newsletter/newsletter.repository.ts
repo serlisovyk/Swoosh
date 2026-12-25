@@ -4,7 +4,7 @@ import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { newsletterSubscriptions } from './newsletter.tables'
 import type { NewsletterSubscriptionInput } from './newsletter.input'
-import type { NewsletterSubscription } from './newsletter.types'
+import type { NewsletterSubscription } from './newsletter.models'
 
 @Injectable()
 export class NewsletterRepository {

@@ -8,8 +8,8 @@ import type {
   IndividualOrderStatusInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
+import type { IndividualOrder } from './individual-orders.models'
 import { INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE } from './individual-orders.constants'
-import type { IndividualOrder } from './individual-orders.types'
 
 @Injectable()
 export class IndividualOrdersService {

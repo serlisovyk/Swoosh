@@ -5,12 +5,11 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { toContainsPattern } from '@/shared/utils'
 import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
+import type { Address, User } from './users.models'
 import { USER_ROLE } from './users.constants'
 import type {
-  Address,
   NewAddressRow,
   NewUserRow,
-  User,
   UserWithPasswordHash,
 } from './users.types'
 

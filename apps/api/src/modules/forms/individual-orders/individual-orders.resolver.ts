@@ -15,7 +15,7 @@ import {
 import {
   IndividualOrder,
   IndividualOrdersPage,
-} from './individual-orders.types'
+} from './individual-orders.models'
 
 @Resolver()
 export class IndividualOrdersResolver {

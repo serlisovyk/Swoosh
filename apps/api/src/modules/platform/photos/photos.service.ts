@@ -6,6 +6,7 @@ import { JobsService } from '@/common/jobs'
 import { StorageService } from '@/common/storage'
 import { UploadsService } from '@/modules/platform/uploads'
 import { PhotoSizesJobData } from './photos.input'
+import type { PhotoSize } from './photos.models'
 import { toPhotoKey } from './photos.utils'
 import {
   PHOTO_CONTENT_TYPE,
@@ -16,7 +17,6 @@ import type {
   FilePhoto,
   ListedPhoto,
   PhotoRecords,
-  PhotoSize,
   SavedPhoto,
   StoredPhotoSize,
 } from './photos.types'

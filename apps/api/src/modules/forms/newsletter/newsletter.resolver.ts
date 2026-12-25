@@ -14,7 +14,7 @@ import {
 import {
   NewsletterSubscription,
   NewsletterSubscriptionsPage,
-} from './newsletter.types'
+} from './newsletter.models'
 
 @Resolver()
 export class NewsletterResolver {

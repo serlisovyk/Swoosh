@@ -1,6 +1,6 @@
 export { UploadsModule } from './uploads.module'
 export { UploadsService } from './uploads.service'
 export { UploadInput } from './uploads.input'
-export { Upload } from './uploads.types'
+export { Upload } from './uploads.models'
 export { IMAGE_TYPE } from './uploads.constants'
 export { detectImageType, toFileKey, toUploadKey } from './uploads.utils'
