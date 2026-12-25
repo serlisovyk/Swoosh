@@ -9,3 +9,9 @@ export { getSliderPosition, readSliderStops } from './slider'
 export { getNearbyPages, getPageSlots } from './pagination'
 export { getTabIndexForKey } from './tabs'
 export { dismissToast, getToasts, subscribeToasts, toast } from './toast'
+export {
+  areSameRanges,
+  fitRange,
+  getRangePosition,
+  setRangeSide,
+} from './range'

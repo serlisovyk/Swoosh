@@ -59,3 +59,4 @@ export type {
   ToastMessage,
   ToastType,
 } from './toast.types'
+export type { RangeSide, RangeValue } from './range-slider.types'
