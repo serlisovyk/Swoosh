@@ -11,9 +11,11 @@ export function PasswordResetTemplate({
       <Text>
         Someone asked for a new password for your {SHOP_NAME} account.
       </Text>
+
       <Button href={resetUrl} style={BUTTON_STYLE}>
         Set a new password
       </Button>
+
       <Text>
         The link is valid for 1 hour after the request and works once.
       </Text>

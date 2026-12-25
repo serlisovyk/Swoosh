@@ -23,28 +23,22 @@ import {
   toWholeNumber,
 } from './env.utils'
 import {
-  DATABASE_URL_MESSAGE,
-  EMAIL_ADDRESS_MESSAGE,
   LOG_LEVELS,
-  LOG_LEVEL_MESSAGE,
   MAX_PORT,
   MIN_PORT,
   NODE_ENV,
-  NODE_ENV_MESSAGE,
   PORT_MESSAGE,
   EMPTY_MESSAGE,
-  STRIPE_SECRET_KEY_MESSAGE,
   STRIPE_SECRET_KEY_PATTERN,
-  STRIPE_WEBHOOK_SECRET_MESSAGE,
   STRIPE_WEBHOOK_SECRET_PATTERN,
-  TRUST_PROXY_MESSAGE,
-  SAME_BUCKET_MESSAGE,
   URL_MESSAGE,
 } from './config.constants'
 import type { LogThreshold, NodeEnv } from './config.types'
 
 export class EnvSchema {
-  @IsIn(Object.values(NODE_ENV), { message: NODE_ENV_MESSAGE })
+  @IsIn(Object.values(NODE_ENV), {
+    message: `must be one of: ${Object.values(NODE_ENV).join(', ')}`,
+  })
   NODE_ENV!: NodeEnv
 
   @Transform(({ value }) => toWholeNumber(value))
@@ -62,14 +56,14 @@ export class EnvSchema {
   ADMIN_URL!: string
 
   @Transform(({ value }) => toDatabaseUrl(value))
-  @IsString({ message: DATABASE_URL_MESSAGE })
+  @IsString({ message: 'must be a postgres or postgresql address' })
   DATABASE_URL!: string
 
-  @IsIn(LOG_LEVELS, { message: LOG_LEVEL_MESSAGE })
+  @IsIn(LOG_LEVELS, { message: `must be one of: ${LOG_LEVELS.join(', ')}` })
   LOG_LEVEL!: LogThreshold
 
   @Transform(({ value }) => toWholeNumber(value))
-  @IsInt({ message: TRUST_PROXY_MESSAGE })
+  @IsInt({ message: 'must be a whole number of proxies' })
   TRUST_PROXY: number = 0
 
   @IsNotEmpty({ message: EMPTY_MESSAGE })
@@ -79,7 +73,7 @@ export class EnvSchema {
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   WEB_SERVER_SECRET?: string
 
-  @IsEmail({}, { message: EMAIL_ADDRESS_MESSAGE })
+  @IsEmail({}, { message: 'must be an email address' })
   MANAGER_EMAIL!: string
 
   @ValidateIf(isResendNeeded)
@@ -104,7 +98,7 @@ export class EnvSchema {
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   @ValidateBy(
     { name: 'isAnotherBucket', validator: { validate: isAnotherBucket } },
-    { message: SAME_BUCKET_MESSAGE },
+    { message: 'must be another bucket than S3_BUCKET' },
   )
   S3_PRIVATE_BUCKET!: string
 
@@ -119,12 +113,14 @@ export class EnvSchema {
   S3_PUBLIC_URL!: string
 
   @ValidateIf(isStripeNeeded)
-  @Matches(STRIPE_SECRET_KEY_PATTERN, { message: STRIPE_SECRET_KEY_MESSAGE })
+  @Matches(STRIPE_SECRET_KEY_PATTERN, {
+    message: 'must be a secret or restricted key of the test mode of Stripe',
+  })
   STRIPE_SECRET_KEY?: string
 
   @ValidateIf(isStripeNeeded)
   @Matches(STRIPE_WEBHOOK_SECRET_PATTERN, {
-    message: STRIPE_WEBHOOK_SECRET_MESSAGE,
+    message: 'must be the signing secret of a webhook, whsec_...',
   })
   STRIPE_WEBHOOK_SECRET?: string
 }

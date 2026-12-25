@@ -2,8 +2,6 @@ import { HttpStatus } from '@nestjs/common'
 import { ApolloServerErrorCode } from '@apollo/server/errors'
 import { ERROR_CODE, type ErrorCode } from '@swoosh/shared'
 
-export const INTERNAL_MESSAGE = 'Internal server error'
-
 export const SUGGESTION_PATTERN = / Did you mean [^?]*\?$/
 
 export const STATUS_TO_ERROR_CODE: Partial<Record<number, ErrorCode>> = {

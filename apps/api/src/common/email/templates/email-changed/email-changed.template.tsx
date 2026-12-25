@@ -12,6 +12,7 @@ export function EmailChangedTemplate({ shopUrl }: EmailChangedTemplateProps) {
         If this was not you, write to us at once through the contact form of the
         store.
       </Text>
+
       <Link href={shopUrl}>Go to the store</Link>
     </LayoutTemplate>
   )

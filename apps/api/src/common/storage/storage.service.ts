@@ -10,6 +10,7 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { getEnv, type AppEnv } from '@/common/config'
 import {
+  CHECKSUM_MODE,
   DOWNLOAD_LINK_LIFETIME_SECONDS,
   MISSING_OBJECT_ERROR,
   SIGNED_UPLOAD_HEADERS,
@@ -46,8 +47,8 @@ export class StorageService implements OnApplicationShutdown {
       region,
       credentials: { accessKeyId, secretAccessKey },
       forcePathStyle: endpoint !== undefined,
-      requestChecksumCalculation: 'WHEN_REQUIRED',
-      responseChecksumValidation: 'WHEN_REQUIRED',
+      requestChecksumCalculation: CHECKSUM_MODE,
+      responseChecksumValidation: CHECKSUM_MODE,
       requestHandler: {
         connectionTimeout: STORAGE_CONNECT_TIMEOUT_MS,
         requestTimeout: STORAGE_REQUEST_TIMEOUT_MS,

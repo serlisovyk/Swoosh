@@ -16,12 +16,15 @@ export function WelcomeTemplate({
       <Text>
         Thank you for signing up. We are glad to have you at {SHOP_NAME}.
       </Text>
+
       <Button href={confirmationUrl} style={BUTTON_STYLE}>
         Confirm email
       </Button>
+
       <Text>The button works after you sign in.</Text>
       <Text>The link is valid for 3 days and works once.</Text>
       <Text>If you did not sign up, do not click the button.</Text>
+
       <Link href={shopUrl}>Go to the store</Link>
     </LayoutTemplate>
   )

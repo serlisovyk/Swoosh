@@ -10,8 +10,10 @@ export function ContactRequestTemplate({
   return (
     <LayoutTemplate>
       <Text>New request from the contact form.</Text>
+
       <Text>Name: {name}</Text>
       <Text>Email: {email}</Text>
+
       <Text>Message:</Text>
       <pre style={MESSAGE_STYLE}>{message}</pre>
     </LayoutTemplate>

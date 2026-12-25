@@ -5,7 +5,8 @@ import {
   MIN_CLIENT_ERROR_STATUS,
   MIN_SERVER_ERROR_STATUS,
 } from '@/shared/constants'
-import { CIRCULAR_CAUSE, UUID_PATTERN } from './logger.constants'
+import { REQUEST_LEVEL, UUID_PATTERN } from './logger.constants'
+import type { RequestLevel } from './logger.types'
 
 export function toLogLevels(threshold: LogThreshold): LogLevel[] {
   if (threshold === 'silent') return []
@@ -25,18 +26,18 @@ export function toLoggedPath(url: string): string {
   return path
 }
 
-export function toRequestLevel(statusCode: number): 'log' | 'warn' | 'error' {
-  if (statusCode >= MIN_SERVER_ERROR_STATUS) return 'error'
+export function toRequestLevel(statusCode: number): RequestLevel {
+  if (statusCode >= MIN_SERVER_ERROR_STATUS) return REQUEST_LEVEL.ERROR
 
-  if (statusCode >= MIN_CLIENT_ERROR_STATUS) return 'warn'
+  if (statusCode >= MIN_CLIENT_ERROR_STATUS) return REQUEST_LEVEL.WARN
 
-  return 'log'
+  return REQUEST_LEVEL.LOG
 }
 
 export function toLoggedError(value: unknown, seen = new Set()): unknown {
   if (!(value instanceof Error)) return value
 
-  if (seen.has(value)) return CIRCULAR_CAUSE
+  if (seen.has(value)) return '[Circular]'
 
   seen.add(value)
 

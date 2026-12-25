@@ -24,6 +24,7 @@ export function OrderPaymentTemplate({
           take a few days to show it.
         </Text>
       )}
+
       <Button href={orderUrl} style={BUTTON_STYLE}>
         View order
       </Button>

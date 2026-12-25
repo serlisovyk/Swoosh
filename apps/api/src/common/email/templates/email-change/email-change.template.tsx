@@ -11,9 +11,11 @@ export function EmailChangeTemplate({
       <Text>
         Someone asked to use this address for their {SHOP_NAME} account.
       </Text>
+
       <Button href={confirmationUrl} style={BUTTON_STYLE}>
         Confirm new email
       </Button>
+
       <Text>The button works after you sign in to that account.</Text>
       <Text>The link is valid for 3 days and works once.</Text>
       <Text>If this was not you, do nothing: no account changes.</Text>

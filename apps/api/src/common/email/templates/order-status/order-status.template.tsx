@@ -20,6 +20,7 @@ export function OrderStatusTemplate({
           We did not receive the payment within {PAYMENT_WAIT_HOURS} hours.
         </Text>
       )}
+
       <Button href={orderUrl} style={BUTTON_STYLE}>
         View order
       </Button>

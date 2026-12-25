@@ -52,6 +52,11 @@ const siblingGroups = ROLES.map((role) => ({
   elementNamePattern: [`./**/*.${role}`],
 }))
 
+const templateGroup = {
+  groupName: 'sibling-templates',
+  elementNamePattern: ['./templates/*'],
+}
+
 const toNames = (groups: { groupName: string }[]) =>
   groups.map(({ groupName }) => groupName)
 
@@ -71,6 +76,7 @@ export default defineConfig({
       ...aliasGroups,
       ...parentGroups,
       ...siblingGroups,
+      templateGroup,
     ],
     groups: [
       ...PACKAGE_GROUPS,
@@ -78,7 +84,9 @@ export default defineConfig({
       ...toNames(aliasGroups),
       ...toNames(parentGroups),
       'parent',
-      ...toNames(siblingGroups),
+      ...toNames(siblingGroups.slice(0, ROLES.indexOf('input'))),
+      templateGroup.groupName,
+      ...toNames(siblingGroups.slice(ROLES.indexOf('input'))),
       ['sibling', 'index'],
       'style',
       'unknown',

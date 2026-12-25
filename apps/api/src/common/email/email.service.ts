@@ -7,6 +7,15 @@ import { SHOP_NAME } from '@swoosh/shared'
 import { getEnv, type AppEnv } from '@/common/config'
 import type { Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { ContactRequestTemplate } from './templates/contact-request'
+import { EmailChangeTemplate } from './templates/email-change'
+import { EmailChangedTemplate } from './templates/email-changed'
+import { IndividualOrderTemplate } from './templates/individual-order'
+import { OrderTemplate } from './templates/order'
+import { OrderPaymentTemplate } from './templates/order-payment'
+import { OrderStatusTemplate } from './templates/order-status'
+import { PasswordResetTemplate } from './templates/password-reset'
+import { WelcomeTemplate } from './templates/welcome'
 import { EmailJobData } from './email.input'
 import { saveEmailToFile } from './email.utils'
 import {
@@ -37,15 +46,6 @@ import type {
   ResendSender,
   WelcomeRecipient,
 } from './email.types'
-import { ContactRequestTemplate } from './templates/contact-request'
-import { EmailChangeTemplate } from './templates/email-change'
-import { EmailChangedTemplate } from './templates/email-changed'
-import { IndividualOrderTemplate } from './templates/individual-order'
-import { OrderTemplate } from './templates/order'
-import { OrderPaymentTemplate } from './templates/order-payment'
-import { OrderStatusTemplate } from './templates/order-status'
-import { PasswordResetTemplate } from './templates/password-reset'
-import { WelcomeTemplate } from './templates/welcome'
 
 @Injectable()
 export class EmailService {

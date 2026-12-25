@@ -7,7 +7,6 @@ import { RateLimitException } from '@/common/throttler'
 import { ValidationException } from '@/common/validation'
 import { MIN_SERVER_ERROR_STATUS } from '@/shared/constants'
 import {
-  INTERNAL_MESSAGE,
   REQUEST_ERROR_CODES,
   STATUS_TO_ERROR_CODE,
   SUGGESTION_PATTERN,
@@ -75,7 +74,7 @@ export function formatError(
   }
 
   return {
-    message: INTERNAL_MESSAGE,
+    message: 'Internal server error',
     locations,
     path,
     extensions: { code: ERROR_CODE.INTERNAL },

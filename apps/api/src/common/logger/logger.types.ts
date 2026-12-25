@@ -1,4 +1,7 @@
 import type { LogThreshold } from '@/common/config'
+import type { REQUEST_LEVEL } from './logger.constants'
+
+export type RequestLevel = (typeof REQUEST_LEVEL)[keyof typeof REQUEST_LEVEL]
 
 export interface LoggerOptions {
   level: LogThreshold
