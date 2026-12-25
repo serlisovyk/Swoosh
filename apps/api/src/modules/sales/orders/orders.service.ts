@@ -19,13 +19,11 @@ import type { Order } from './orders.models'
 import {
   checkOrderInput,
   toNewAccount,
-  toOrder,
-  toOrderAccount,
-  toOrderLetter,
   toOrderLines,
   toOrderRow,
-  toOrderSums,
-} from './orders.utils'
+} from './order-input.utils'
+import { toOrderAccount, toOrderLetter } from './order-letter.utils'
+import { toOrder, toOrderSums } from './orders.utils'
 
 @Injectable()
 export class OrdersService {

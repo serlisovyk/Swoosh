@@ -1,0 +1,43 @@
+import {
+  ORDER_ACCOUNT,
+  type OrderAccount,
+  type OrderRecipient,
+} from '@/common/email'
+import { toOrder } from './orders.utils'
+import { PAYMENT_STATUS } from './orders.enums'
+import { DELIVERY_LABELS, PAYMENT_LABELS } from './orders.constants'
+import type { OrderWithItems } from './orders.types'
+
+export function toOrderAccount(userId: string | undefined): OrderAccount {
+  if (userId) return ORDER_ACCOUNT.CREATED
+
+  return ORDER_ACCOUNT.TAKEN
+}
+
+export function toOrderLetter(
+  saved: OrderWithItems,
+  account: OrderAccount | undefined,
+): OrderRecipient {
+  const { email, accessToken } = saved.order
+
+  const order = toOrder(saved)
+
+  return {
+    to: email,
+    token: accessToken,
+    number: order.number,
+    createdAt: order.createdAt.toISOString(),
+    items: order.items,
+    subtotal: order.subtotal,
+    discount: order.discount,
+    promoCode: order.promoCode,
+    promoDiscount: order.promoDiscount,
+    deliveryPrice: order.deliveryPrice,
+    total: order.total,
+    delivery: DELIVERY_LABELS[order.deliveryMethod],
+    payment: PAYMENT_LABELS[order.paymentMethod],
+    shop: order.shop,
+    isPaymentDue: order.paymentStatus === PAYMENT_STATUS.UNPAID,
+    account,
+  }
+}

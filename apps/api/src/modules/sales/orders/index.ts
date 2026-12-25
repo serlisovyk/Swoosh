@@ -15,6 +15,7 @@ export {
 } from './orders.enums'
 export { AdminOrder } from './orders.models'
 export type { OrderRow } from './orders.types'
-export { findStatusSources, toPaymentStatus } from './orders.utils'
+export { findStatusSources } from './orders.utils'
+export { toPaymentStatus } from './order-input.utils'
 export { OrderStatusService } from './order-status.service'
 export { OrderInput } from './orders.input'
