@@ -41,6 +41,12 @@ message.
 With `value`, `QuantityInput` shows that number only, so a parent that answers later than the next
 press sets it at once itself and saves afterwards.
 
+`Slider` makes every child a slide of a list that scrolls and snaps without JavaScript; the arrows
+and the dashes appear after it, when not all slides fit. The CSS of the caller sets
+`--slider-slide-width` (`100%`) and `--slider-gap` (`0px`) on its `className`. `heading` gets the
+arrows to its right. `hasDashes` shows the position and `hasArrows={false}` hides the arrows. A
+mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.
