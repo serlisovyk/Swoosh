@@ -1,5 +1,9 @@
 import { describe, expect, test } from '@jest/globals'
-import { getControlAria, getErrorId } from './field.utils'
+import {
+  getControlAria,
+  getControlPlaceholder,
+  getErrorId,
+} from './field.utils'
 
 describe('getErrorId', () => {
   test('is made from the id of the control', () => {
@@ -47,5 +51,23 @@ describe('getControlAria', () => {
       'aria-invalid': undefined,
       'aria-describedby': undefined,
     })
+  })
+})
+
+describe('getControlPlaceholder', () => {
+  test.each([undefined, ''])(
+    'is a space in the line look without one, given %p',
+    (placeholder) => {
+      expect(getControlPlaceholder('line', placeholder)).toBe(' ')
+    },
+  )
+
+  test('keeps the placeholder of the caller', () => {
+    expect(getControlPlaceholder('line', 'Jane Doe')).toBe('Jane Doe')
+    expect(getControlPlaceholder('box', 'Jane Doe')).toBe('Jane Doe')
+  })
+
+  test('adds none to the box look', () => {
+    expect(getControlPlaceholder('box', undefined)).toBeUndefined()
   })
 })

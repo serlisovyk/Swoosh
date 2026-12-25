@@ -1,0 +1,49 @@
+.text {
+  --control-line-height: 27px;
+
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-medium);
+  line-height: var(--control-line-height);
+  color: var(--color-light-black);
+  background-color: transparent;
+
+  &::placeholder {
+    color: var(--color-grey);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  &[aria-invalid='true'] {
+    color: var(--color-dark-red);
+  }
+}
+
+.box {
+  composes: focusRing from './interaction.module.css';
+  border: var(--border-width) solid var(--color-silver);
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-red);
+  }
+}
+
+.line {
+  composes: focusRing from './interaction.module.css';
+  border-bottom: var(--border-width) solid var(--color-dark-black);
+
+  &:not(:focus)::placeholder {
+    color: transparent;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-red);
+  }
+}

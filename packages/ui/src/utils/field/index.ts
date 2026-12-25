@@ -1,1 +1,5 @@
-export { getControlAria, getErrorId } from './field.utils'
+export {
+  getControlAria,
+  getControlPlaceholder,
+  getErrorId,
+} from './field.utils'

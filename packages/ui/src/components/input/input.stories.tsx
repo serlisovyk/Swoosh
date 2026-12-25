@@ -1,0 +1,76 @@
+import preview from '@ui/storybook/preview'
+import { Input } from './input'
+
+const meta = preview.meta({
+  title: 'Input',
+  component: Input,
+  args: { label: 'Email', placeholder: 'Enter your email' },
+})
+
+export const Box = meta.story()
+
+export const BoxRequired = meta.story({ args: { required: true } })
+
+export const BoxFilled = meta.story({
+  args: { defaultValue: 'jane@example.com' },
+})
+
+export const BoxFocused = meta.story({
+  play: ({ canvas }) => {
+    canvas.getByRole('textbox').focus()
+  },
+})
+
+export const BoxWrong = meta.story({
+  args: {
+    required: true,
+    defaultValue: 'jane@',
+    error: 'Enter a correct email',
+  },
+})
+
+export const BoxDisabled = meta.story({
+  args: { disabled: true, defaultValue: 'jane@example.com' },
+})
+
+export const Line = meta.story({
+  args: { variant: 'line', label: 'Your name', placeholder: '' },
+})
+
+export const LineWithPlaceholder = meta.story({
+  args: { variant: 'line', label: 'Your name', placeholder: 'Jane Doe' },
+})
+
+export const LineRequired = meta.story({
+  args: { variant: 'line', label: 'Your name', required: true },
+})
+
+export const LineFilled = meta.story({
+  args: { variant: 'line', label: 'Your name', defaultValue: 'Jane Doe' },
+})
+
+export const LineFocused = meta.story({
+  args: { variant: 'line', label: 'Your name', placeholder: '' },
+  play: ({ canvas }) => {
+    canvas.getByRole('textbox').focus()
+  },
+})
+
+export const LineWrong = meta.story({
+  args: {
+    variant: 'line',
+    label: 'Your Email',
+    placeholder: '',
+    defaultValue: 'jane@',
+    error: 'Enter a correct email',
+  },
+})
+
+export const LineDisabled = meta.story({
+  args: {
+    variant: 'line',
+    label: 'Your name',
+    defaultValue: 'Jane Doe',
+    disabled: true,
+  },
+})

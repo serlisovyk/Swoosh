@@ -1,5 +1,5 @@
 export * from './class-names'
-export { getControlAria, getErrorId } from './field'
+export { getControlAria, getControlPlaceholder, getErrorId } from './field'
 export { preventDefault } from './events'
 export * from './icon-names'
 export { saveScrollbarWidth } from './scrollbar'

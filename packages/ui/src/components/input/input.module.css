@@ -1,0 +1,44 @@
+.control {
+  --input-action-offset: 10px;
+
+  position: relative;
+}
+
+.box {
+  composes: text box from '@ui/styles/control.module.css';
+
+  --input-height: 60px;
+  --input-padding: 10px 20px;
+
+  height: var(--input-height);
+  padding: var(--input-padding);
+}
+
+.line {
+  composes: text line from '@ui/styles/control.module.css';
+
+  --input-line-height: 57px;
+  --input-line-padding: 22px 10px 7px;
+
+  height: var(--input-line-height);
+  padding: var(--input-line-padding);
+}
+
+.fieldWithAction {
+  --input-action-space: 60px;
+  --line-label-end: var(--input-action-space);
+}
+
+.withAction {
+  padding-right: var(--input-action-space);
+}
+
+.action {
+  position: absolute;
+  top: 0;
+  right: var(--input-action-offset);
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
