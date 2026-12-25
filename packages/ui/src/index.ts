@@ -16,4 +16,5 @@ export {
   Textarea,
   Checkbox,
   RadioGroup,
+  QuantityInput,
 } from './components'

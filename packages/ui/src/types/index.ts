@@ -33,3 +33,8 @@ export type {
   RadioGroupProps,
   RadioOption,
 } from './radio-group.types'
+export type {
+  QuantityButtonProps,
+  QuantityInputProps,
+  QuantityOptions,
+} from './quantity-input.types'

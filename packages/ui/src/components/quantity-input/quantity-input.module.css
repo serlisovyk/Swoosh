@@ -1,0 +1,87 @@
+.quantity {
+  --quantity-error-gap: 5px;
+  --quantity-medium-width: 111px;
+  --quantity-medium-height: 50px;
+  --quantity-medium-button-width: 35px;
+  --quantity-small-width: 90px;
+  --quantity-small-height: 41px;
+  --quantity-small-button-width: 25px;
+  --quantity-text-size: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--quantity-error-gap);
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+
+  &:has(input:disabled) {
+    --quantity-opacity: var(--opacity-disabled);
+    --quantity-cursor: not-allowed;
+  }
+}
+
+.medium {
+  --quantity-width: var(--quantity-medium-width);
+  --quantity-height: var(--quantity-medium-height);
+  --quantity-button-width: var(--quantity-medium-button-width);
+}
+
+.small {
+  --quantity-width: var(--quantity-small-width);
+  --quantity-height: var(--quantity-small-height);
+  --quantity-button-width: var(--quantity-small-button-width);
+}
+
+.control {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--quantity-width);
+  height: var(--quantity-height);
+  border: var(--border-width) solid var(--color-frost);
+  background: var(--color-white);
+  opacity: var(--quantity-opacity, 1);
+
+  &:has(input[aria-invalid='true']) {
+    border-color: var(--color-red);
+  }
+}
+
+.button {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--quantity-button-width);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-grey);
+  cursor: var(--quantity-cursor, pointer);
+
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-disabled);
+    cursor: default;
+  }
+}
+
+.input {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  flex: 1;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-inline: var(--border-width) solid var(--color-frost);
+  background: none;
+  font-family: inherit;
+  font-size: var(--quantity-text-size);
+  text-align: center;
+  color: var(--color-graphite);
+  cursor: var(--quantity-cursor, text);
+}
