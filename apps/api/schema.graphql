@@ -47,14 +47,20 @@ type AdminOrder {
 }
 
 input AdminOrdersInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   search: String
   status: OrderStatus
 }
 
 input AdminProductsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
@@ -73,13 +79,18 @@ type AdminReview {
 }
 
 input AdminReviewsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   status: ReviewStatus
 }
 
 type AdminReviewsPage {
   items: [AdminReview!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -143,13 +154,18 @@ type ArticleTopicCount {
 }
 
 input ArticlesInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   topic: ArticleTopic
 }
 
 type ArticlesPage {
   items: [ArticlePreview!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -199,6 +215,8 @@ type CatalogColor {
 
 type CatalogPage {
   items: [CatalogProduct!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -277,12 +295,17 @@ input ContactRequestInput {
 }
 
 input ContactRequestsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
 type ContactRequestsPage {
   items: [ContactRequest!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -314,7 +337,10 @@ enum DeliveryMethod {
 }
 
 input FavoritesInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
@@ -349,13 +375,18 @@ input IndividualOrderStatusInput {
 }
 
 input IndividualOrdersInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   status: IndividualOrderStatus
 }
 
 type IndividualOrdersPage {
   items: [IndividualOrder!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -369,8 +400,16 @@ type Mutation {
   addToCart(input: CartItemQuantityInput!): Cart!
   applyPromoCode(input: ApplyPromoCodeInput!): Cart!
   changeCartItem(input: CartItemQuantityInput!): Cart!
-  changeIndividualOrderStatus(id: ID!, input: IndividualOrderStatusInput!): IndividualOrder!
-  changeOrderStatus(id: ID!, input: OrderStatusInput!): AdminOrder!
+  changeIndividualOrderStatus(
+    """The UUID of the record"""
+    id: ID!
+    input: IndividualOrderStatusInput!
+  ): IndividualOrder!
+  changeOrderStatus(
+    """The UUID of the record"""
+    id: ID!
+    input: OrderStatusInput!
+  ): AdminOrder!
   changePassword(input: ChangePasswordInput!): Boolean!
   changeStock(input: StockInput!): [ProductSize!]!
   changeUserRole(input: ChangeUserRoleInput!): User!
@@ -388,24 +427,66 @@ type Mutation {
   createReviewUpload(input: ReviewUploadInput!): Upload!
   createUpload(input: UploadInput!): Upload!
   deleteAccount(input: DeleteAccountInput!): Boolean!
-  deleteArticle(id: ID!): Boolean!
-  deleteCategory(id: ID!): Boolean!
-  deleteContactRequest(id: ID!): Boolean!
-  deleteIndividualOrder(id: ID!): Boolean!
-  deleteNewsletterSubscription(id: ID!): Boolean!
-  deleteReview(id: ID!): Boolean!
-  finishReviewUpload(id: ID!): Boolean!
-  finishUpload(id: ID!): UploadedFile!
+  deleteArticle(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  deleteCategory(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  deleteContactRequest(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  deleteIndividualOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  deleteNewsletterSubscription(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  deleteReview(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  finishReviewUpload(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
+  finishUpload(
+    """The UUID of the record"""
+    id: ID!
+  ): UploadedFile!
   login(input: LoginInput!): User!
   logout: Boolean!
   payOrder(input: PayOrderInput!): PaymentLink!
-  publishArticle(id: ID!, input: PublishArticleInput!): Article!
-  publishReview(id: ID!, input: ReviewVersionInput!): AdminReview!
-  refundOrder(id: ID!): AdminOrder!
+  publishArticle(
+    """The UUID of the record"""
+    id: ID!
+    input: PublishArticleInput!
+  ): Article!
+  publishReview(
+    """The UUID of the record"""
+    id: ID!
+    input: ReviewVersionInput!
+  ): AdminReview!
+  refundOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): AdminOrder!
   register(input: NewUserInput!): User!
-  rejectReview(id: ID!, input: ReviewVersionInput!): AdminReview!
+  rejectReview(
+    """The UUID of the record"""
+    id: ID!
+    input: ReviewVersionInput!
+  ): AdminReview!
   removeCartItem(input: CartItemInput!): Cart!
-  removeFavorite(id: ID!): Boolean!
+  removeFavorite(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
   removePromoCode: Cart!
   requestEmailChange(input: RequestEmailChangeInput!): Boolean!
   requestEmailConfirmation: Boolean!
@@ -413,17 +494,43 @@ type Mutation {
   resetPassword(input: ResetPasswordInput!): Boolean!
   subscribeToNewsletter(input: NewsletterSubscriptionInput!): Boolean!
   updateAddress(input: AddressInput!): Address!
-  updateArticle(id: ID!, input: UpdateArticleInput!): Article!
-  updateCategory(id: ID!, input: UpdateCategoryInput!): Category!
-  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  updateArticle(
+    """The UUID of the record"""
+    id: ID!
+    input: UpdateArticleInput!
+  ): Article!
+  updateCategory(
+    """The UUID of the record"""
+    id: ID!
+    input: UpdateCategoryInput!
+  ): Category!
+  updateProduct(
+    """The UUID of the record"""
+    id: ID!
+    input: UpdateProductInput!
+  ): Product!
   updateProfile(input: ProfileInput!): User!
-  updatePromoCode(id: ID!, input: PromoCodeInput!): PromoCode!
-  updateReview(id: ID!, input: ReviewInput!): OwnReview!
-  withdrawArticle(id: ID!): Article!
+  updatePromoCode(
+    """The UUID of the record"""
+    id: ID!
+    input: PromoCodeInput!
+  ): PromoCode!
+  updateReview(
+    """The UUID of the record"""
+    id: ID!
+    input: ReviewInput!
+  ): OwnReview!
+  withdrawArticle(
+    """The UUID of the record"""
+    id: ID!
+  ): Article!
 }
 
 input MyOrdersInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
@@ -450,12 +557,17 @@ input NewsletterSubscriptionInput {
 }
 
 input NewsletterSubscriptionsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
 type NewsletterSubscriptionsPage {
   items: [NewsletterSubscription!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -524,6 +636,8 @@ type OrderDetailsItem {
 
 type OrderDetailsPage {
   items: [OrderDetails!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -583,6 +697,8 @@ input OrderTokenInput {
 
 type OrdersPage {
   items: [Order!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -738,7 +854,10 @@ enum ProductSort {
 }
 
 input ProductsByIdsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   productIds: [ID!]!
 }
@@ -753,7 +872,11 @@ input ProductsInput {
   materials: [String!]
   maxPrice: Int
   minPrice: Int
+
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   search: String
   sizes: [Float!]
@@ -762,6 +885,8 @@ input ProductsInput {
 
 type ProductsPage {
   items: [Product!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -801,12 +926,17 @@ enum PromoCodeProblem {
 }
 
 input PromoCodesInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
 }
 
 type PromoCodesPage {
   items: [PromoCode!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -815,9 +945,15 @@ input PublishArticleInput {
 }
 
 type Query {
-  adminArticle(id: ID!): Article!
+  adminArticle(
+    """The UUID of the record"""
+    id: ID!
+  ): Article!
   adminArticles(input: ArticlesInput!): ArticlesPage!
-  adminOrder(id: ID!): AdminOrder!
+  adminOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): AdminOrder!
   adminOrders(input: AdminOrdersInput!): OrderDetailsPage!
   adminProducts(input: AdminProductsInput!): ProductsPage!
   adminReviews(input: AdminReviewsInput!): AdminReviewsPage!
@@ -834,7 +970,10 @@ type Query {
   individualOrders(input: IndividualOrdersInput!): IndividualOrdersPage!
   me: User!
   myAddress: Address
-  myOrder(id: ID!): OrderDetails!
+  myOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): OrderDetails!
   myOrders(input: MyOrdersInput!): OrdersPage!
   myReview(productId: ID!): MyReview!
   newsletterSubscriptions(input: NewsletterSubscriptionsInput!): NewsletterSubscriptionsPage!
@@ -917,7 +1056,10 @@ type ReviewedProduct {
 }
 
 input ReviewsInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   productId: ID!
   sort: ReviewSort! = NEWEST
@@ -925,6 +1067,8 @@ input ReviewsInput {
 
 type ReviewsPage {
   items: [Review!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
 
@@ -1008,12 +1152,17 @@ enum UserRole {
 }
 
 input UsersInput {
+  """The number of the page, from 1"""
   page: Int! = 1
+
+  """How many items a page holds"""
   pageSize: Int! = 20
   search: String
 }
 
 type UsersPage {
   items: [User!]!
+
+  """How many items all pages hold"""
   total: Int!
 }
