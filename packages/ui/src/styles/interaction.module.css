@@ -1,9 +1,8 @@
-.focusRing {
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-dark-black);
-    outline-offset: var(--focus-ring-width);
-    box-shadow: 0 0 0 var(--focus-ring-width) var(--color-white);
-  }
+.focusRing:focus-visible,
+.focusWithinRing:focus-within {
+  outline: var(--focus-ring-width) solid var(--color-dark-black);
+  outline-offset: var(--focus-ring-width);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-white);
 }
 
 .colorTransition {

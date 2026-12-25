@@ -35,13 +35,16 @@
   }
 }
 
-.line {
-  composes: focusRing from './interaction.module.css';
-  border-bottom: var(--border-width) solid var(--color-dark-black);
-
+.quietPlaceholder {
   &:not(:focus)::placeholder {
     color: transparent;
   }
+}
+
+.line {
+  composes: focusRing from './interaction.module.css';
+  composes: quietPlaceholder;
+  border-bottom: var(--border-width) solid var(--color-dark-black);
 
   &[aria-invalid='true'] {
     border-color: var(--color-red);

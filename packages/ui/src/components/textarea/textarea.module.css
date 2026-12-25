@@ -1,0 +1,48 @@
+.box {
+  composes: text box from '@ui/styles/control.module.css';
+
+  --textarea-height: 101px;
+  --textarea-padding: 15px 20px;
+
+  display: block;
+  height: var(--textarea-height);
+  padding: var(--textarea-padding);
+  resize: vertical;
+}
+
+.lineArea {
+  composes: focusWithinRing from '@ui/styles/interaction.module.css';
+  --textarea-label-space: 22px;
+
+  padding-top: var(--textarea-label-space);
+  border-bottom: var(--border-width) solid var(--color-dark-black);
+
+  &:has([aria-invalid='true']) {
+    border-color: var(--color-red);
+  }
+
+  &:has(textarea:disabled) {
+    border-color: color-mix(
+      in srgb,
+      var(--color-dark-black) calc(var(--opacity-disabled) * 100%),
+      transparent
+    );
+  }
+}
+
+.line {
+  composes: text quietPlaceholder from '@ui/styles/control.module.css';
+
+  --textarea-line-height: 34px;
+  --textarea-line-padding: 0 10px 7px;
+
+  display: block;
+  height: var(--textarea-line-height);
+  min-height: var(--textarea-line-height);
+  padding: var(--textarea-line-padding);
+  resize: vertical;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
