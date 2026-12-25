@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { and, asc, eq, isNull, lte, sql } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import { cartItems, carts } from './cart.tables'
 import { toOwnerCondition } from './cart.utils'
-import { CART_NOT_INSERTED_MESSAGE } from './cart.constants'
 import type { CartItemRow, CartOwner, NewCartItemRow } from './cart.types'
 
 @Injectable()
@@ -81,7 +84,7 @@ export class CartRepository {
     owner: CartOwner,
     transaction: Transaction,
   ): Promise<string> {
-    const [cart] = await transaction
+    const rows = await transaction
       .insert(carts)
       .values(owner)
       .onConflictDoUpdate({
@@ -90,9 +93,9 @@ export class CartRepository {
       })
       .returning({ id: carts.id })
 
-    if (!cart) throw new Error(CART_NOT_INSERTED_MESSAGE)
+    const { id } = requireInsertedRow(rows, 'cart')
 
-    return cart.id
+    return id
   }
 
   async saveItems(

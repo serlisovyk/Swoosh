@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { and, asc, eq, isNull, lte, type SQL } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
-import { payments } from './payments.tables'
 import {
-  PAYMENT_NOT_INSERTED_MESSAGE,
-  PAYMENT_SESSION_STATUS,
-} from './payments.constants'
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
+import { payments } from './payments.tables'
+import { PAYMENT_SESSION_STATUS } from './payments.constants'
 import type {
   NewPaymentRow,
   PaymentOutcome,
@@ -68,11 +69,9 @@ export class PaymentsRepository {
     row: NewPaymentRow,
     transaction: Transaction,
   ): Promise<PaymentRow> {
-    const [payment] = await transaction.insert(payments).values(row).returning()
+    const rows = await transaction.insert(payments).values(row).returning()
 
-    if (!payment) throw new Error(PAYMENT_NOT_INSERTED_MESSAGE)
-
-    return payment
+    return requireInsertedRow(rows, 'payment')
   }
 
   async saveSession(id: string, session: SavedSession): Promise<boolean> {

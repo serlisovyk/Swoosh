@@ -1,11 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { asc, eq, inArray, sql } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, requireInsertedRow } from '@/common/database'
 import { categories } from './categories.tables'
-import {
-  CATEGORIES_LIMIT,
-  CATEGORY_NOT_INSERTED_MESSAGE,
-} from './categories.constants'
+import { CATEGORIES_LIMIT } from './categories.constants'
 import type { Category, NewCategoryRow } from './categories.types'
 
 @Injectable()
@@ -37,14 +34,12 @@ export class CategoriesRepository {
   }
 
   async insert(row: NewCategoryRow): Promise<Category> {
-    const [category] = await this.databaseService.db
+    const rows = await this.databaseService.db
       .insert(categories)
       .values(row)
       .returning()
 
-    if (!category) throw new Error(CATEGORY_NOT_INSERTED_MESSAGE)
-
-    return category
+    return requireInsertedRow(rows, 'category')
   }
 
   async update(

@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, gt, sql } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { promoCodes } from './promo-codes.tables'
-import { PROMO_CODE_NOT_INSERTED_MESSAGE } from './promo-codes.constants'
 import type { NewPromoCodeRow, PromoCodeRow } from './promo-codes.types'
 
 @Injectable()
@@ -70,14 +73,12 @@ export class PromoCodesRepository {
   }
 
   async insert(row: NewPromoCodeRow): Promise<PromoCodeRow> {
-    const [promoCode] = await this.databaseService.db
+    const rows = await this.databaseService.db
       .insert(promoCodes)
       .values(row)
       .returning()
 
-    if (!promoCode) throw new Error(PROMO_CODE_NOT_INSERTED_MESSAGE)
-
-    return promoCode
+    return requireInsertedRow(rows, 'promo code')
   }
 
   async update(

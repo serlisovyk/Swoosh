@@ -8,3 +8,9 @@ export function toDatabaseError(error: unknown): DatabaseError | undefined {
 
   return
 }
+
+export function requireInsertedRow<Row>([row]: Row[], entity: string): Row {
+  if (!row) throw new Error(`No ${entity} was inserted`)
+
+  return row
+}

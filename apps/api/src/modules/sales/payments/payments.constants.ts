@@ -56,8 +56,6 @@ export const NOT_SET_UP_MESSAGE = 'Online payment is not set up'
 
 export const INVALID_SIGNATURE_MESSAGE = 'Invalid signature'
 
-export const PAYMENT_NOT_INSERTED_MESSAGE = 'No payment was inserted'
-
 export const NO_SESSION_URL_MESSAGE = 'Stripe gave a session without a page'
 
 export const UNCANCELLED_ORDER_MESSAGE = 'An unpaid order was not cancelled'

@@ -21,6 +21,4 @@ export const NOT_BLANK_PATTERN = /\S/
 
 export const ARTICLE_NOT_FOUND_MESSAGE = 'Article not found'
 
-export const ARTICLE_NOT_INSERTED_MESSAGE = 'No article was inserted'
-
 export const ARTICLE_PHOTO_SIZES_JOB = 'sync-article-photo-sizes'

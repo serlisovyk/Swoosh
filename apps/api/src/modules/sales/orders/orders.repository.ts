@@ -13,13 +13,16 @@ import {
   sql,
   type SQL,
 } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
 import {
-  ORDER_NOT_INSERTED_MESSAGE,
   ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS,
   PAYMENT_STATUS,
@@ -224,9 +227,9 @@ export class OrdersRepository {
     lines: OrderLine[],
     transaction: Transaction,
   ): Promise<OrderWithItems> {
-    const [order] = await transaction.insert(orders).values(row).returning()
+    const rows = await transaction.insert(orders).values(row).returning()
 
-    if (!order) throw new Error(ORDER_NOT_INSERTED_MESSAGE)
+    const order = requireInsertedRow(rows, 'order')
 
     const items = await transaction
       .insert(orderItems)

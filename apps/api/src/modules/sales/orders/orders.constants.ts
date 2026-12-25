@@ -71,6 +71,4 @@ export const ORDER_NUMBER_SEARCH_PATTERN = /^\d{1,9}$/
 
 export const ORDER_NOT_FOUND_MESSAGE = 'Order not found'
 
-export const ORDER_NOT_INSERTED_MESSAGE = 'No order was inserted'
-
 export const ORDERED_SIZE_MISSING_MESSAGE = 'An ordered size is not locked'

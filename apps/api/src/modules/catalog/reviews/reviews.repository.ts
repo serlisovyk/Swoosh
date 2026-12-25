@@ -1,10 +1,14 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, notExists, sql, type SQL } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { PHOTO_STATE } from '@/modules/platform/photos'
 import { ORDER_BY_SORT, reviewPhotos, reviews } from './reviews.tables'
-import { REVIEW_NOT_INSERTED_MESSAGE, REVIEW_STATUS } from './reviews.constants'
+import { REVIEW_STATUS } from './reviews.constants'
 import type {
   NewReviewRow,
   ReviewChanges,
@@ -65,11 +69,9 @@ export class ReviewsRepository {
     row: NewReviewRow,
     transaction: Transaction,
   ): Promise<ReviewRow> {
-    const [review] = await transaction.insert(reviews).values(row).returning()
+    const rows = await transaction.insert(reviews).values(row).returning()
 
-    if (!review) throw new Error(REVIEW_NOT_INSERTED_MESSAGE)
-
-    return review
+    return requireInsertedRow(rows, 'review')
   }
 
   async updateOwn(

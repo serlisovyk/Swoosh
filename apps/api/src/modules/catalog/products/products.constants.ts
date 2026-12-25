@@ -32,8 +32,6 @@ export const PRODUCT_NOT_FOUND_MESSAGE = 'Product not found'
 
 export const SIZE_NOT_FOUND_MESSAGE = 'Size not found'
 
-export const PRODUCT_NOT_INSERTED_MESSAGE = 'No product was inserted'
-
 export const CATEGORY_MISSING_MESSAGE = 'A product has no category'
 
 export const MIN_DISCOUNT_PERCENT = 1

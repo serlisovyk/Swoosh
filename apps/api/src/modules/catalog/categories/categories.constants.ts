@@ -16,5 +16,3 @@ export const FOREIGN_KEY_VIOLATION = '23503'
 export const CATEGORY_IN_USE_MESSAGE = 'The category has products'
 
 export const CATEGORY_NOT_FOUND_MESSAGE = 'Category not found'
-
-export const CATEGORY_NOT_INSERTED_MESSAGE = 'No category was inserted'

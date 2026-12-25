@@ -1,9 +1,12 @@
 import { Injectable } from '@nestjs/common'
 import { and, asc, desc, eq, inArray, notInArray, sql } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { productColors, products, productSizes } from './products.tables'
-import { PRODUCT_NOT_INSERTED_MESSAGE } from './products.constants'
 import type {
   ColorSizeRow,
   ColorToSave,
@@ -98,14 +101,14 @@ export class ProductsRepository {
   }
 
   async insert(row: NewProductRow, transaction: Transaction): Promise<string> {
-    const [product] = await transaction
+    const rows = await transaction
       .insert(products)
       .values(row)
       .returning({ id: products.id })
 
-    if (!product) throw new Error(PRODUCT_NOT_INSERTED_MESSAGE)
+    const { id } = requireInsertedRow(rows, 'product')
 
-    return product.id
+    return id
   }
 
   async update(

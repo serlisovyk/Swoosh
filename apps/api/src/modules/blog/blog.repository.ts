@@ -1,10 +1,13 @@
 import { Injectable } from '@nestjs/common'
 import { and, count, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ARTICLE_PREVIEW_COLUMNS, articles } from './blog.tables'
-import { ARTICLE_NOT_INSERTED_MESSAGE } from './blog.constants'
 import type {
   ArticlePreviewRow,
   ArticleRow,
@@ -63,14 +66,12 @@ export class BlogRepository {
   }
 
   async insert(row: NewArticleRow): Promise<ArticleRow> {
-    const [article] = await this.databaseService.db
+    const rows = await this.databaseService.db
       .insert(articles)
       .values(row)
       .returning()
 
-    if (!article) throw new Error(ARTICLE_NOT_INSERTED_MESSAGE)
-
-    return article
+    return requireInsertedRow(rows, 'article')
   }
 
   async update(

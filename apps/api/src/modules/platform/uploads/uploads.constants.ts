@@ -40,5 +40,3 @@ export const TOO_MANY_UNUSED_FILES_MESSAGE = 'Too many unused files'
 export const FILE_NOT_FOUND_MESSAGE = 'File not found'
 
 export const FILE_CHANGED_MESSAGE = 'The file changed while it was checked'
-
-export const FILE_NOT_INSERTED_MESSAGE = 'No file was inserted'

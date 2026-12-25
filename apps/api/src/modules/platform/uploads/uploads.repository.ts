@@ -1,10 +1,13 @@
 import { Injectable } from '@nestjs/common'
 import { and, eq, inArray, lte, ne, or, sql } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import { files } from './uploads.tables'
 import {
   ABANDONED_FILES_LIMIT,
-  FILE_NOT_INSERTED_MESSAGE,
   FILE_STATE,
   OWNER_UNUSED_FILES_MAX,
 } from './uploads.constants'
@@ -17,11 +20,9 @@ export class UploadsRepository {
   async insert(row: NewFileRow, transaction?: Transaction): Promise<FileRow> {
     const executor = transaction ?? this.databaseService.db
 
-    const [file] = await executor.insert(files).values(row).returning()
+    const rows = await executor.insert(files).values(row).returning()
 
-    if (!file) throw new Error(FILE_NOT_INSERTED_MESSAGE)
-
-    return file
+    return requireInsertedRow(rows, 'file')
   }
 
   insertWithinLimit(

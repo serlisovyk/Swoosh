@@ -23,5 +23,3 @@ export const PROMO_CODE_PROBLEM = {
 export const PROMO_CODE_PERCENT_MAX = 100
 
 export const PROMO_CODE_NOT_FOUND_MESSAGE = 'Promo code not found'
-
-export const PROMO_CODE_NOT_INSERTED_MESSAGE = 'No promo code was inserted'
