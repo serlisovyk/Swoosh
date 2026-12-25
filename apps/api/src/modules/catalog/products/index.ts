@@ -15,3 +15,4 @@ export {
   toProductRating,
   toReturnedSizes,
 } from './products.utils'
+export { ProductInput } from './products.input'
