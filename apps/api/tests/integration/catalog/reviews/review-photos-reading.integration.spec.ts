@@ -15,6 +15,7 @@ import { ReviewsRepository } from '@/modules/catalog/reviews'
 import { ReviewPhotosRepository } from '@/modules/catalog/reviews/photos'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { refusal } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createCameraPicture } from '@tests/support/utils/image.utils'
@@ -128,6 +129,7 @@ describe('photos in the lists of reviews', () => {
     )
 
     jest.restoreAllMocks()
+    acceptCaptcha()
   })
 
   beforeEach(async () => {

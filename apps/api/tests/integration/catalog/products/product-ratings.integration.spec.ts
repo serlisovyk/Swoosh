@@ -11,6 +11,7 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
   createProduct,
@@ -85,6 +86,7 @@ describe('rating of a product', () => {
     cookie = await registerAdmin(app)
 
     jest.restoreAllMocks()
+    acceptCaptcha()
   })
 
   beforeEach(async () => {

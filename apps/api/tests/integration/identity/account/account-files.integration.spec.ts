@@ -18,6 +18,7 @@ import {
 } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   resetDatabase,
   startInTurnWhileLocked,
@@ -94,6 +95,7 @@ describe('files of a deleted account', () => {
   })
 
   beforeEach(async () => {
+    acceptCaptcha()
     acceptEveryCall()
 
     await query('delete from orders')
