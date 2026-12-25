@@ -12,7 +12,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
-| `.github/workflows/ci.yml` | The checks of `pnpm verify` on every push               |
+| `.github/workflows/ci.yml` | `pnpm verify` and the database tests, on every push     |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
 | `apps/api`                 | `@swoosh/api`: the Nest API, port 4100                  |
 | `apps/api/schema.graphql`  | The GraphQL schema, written by `pnpm schema:write`      |
