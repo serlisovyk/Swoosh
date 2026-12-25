@@ -207,6 +207,12 @@ In PowerShell set `$env:ADMIN_EMAIL` and `$env:ADMIN_PASSWORD` first. The passwo
 characters and is stored only as an argon2 hash. The command also reads `.env`. When an
 administrator exists, it changes nothing.
 
+## Demo data
+
+`src/scripts/demo-data` is temporary: it fills the local shop while the site is built and is deleted
+once the real catalog is entered in the admin panel. Its photos are downloaded, not kept in git:
+[where they come from](src/scripts/demo-data/data/ATTRIBUTION.md).
+
 ## Logs
 
 Every answer has a number in `X-Request-Id`, and every line of that request carries it as

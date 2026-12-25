@@ -1,75 +1,87 @@
 # Demo data
 
-MY-934. What `pnpm demo:create` in `apps/api` puts into a development database.
+Status: approved by the author, 2026-12-25 · MY-934
+
+What `pnpm demo:create` in `apps/api` puts into a development database.
+
+The script is temporary. It fills the local shop while the site is being built. Later the author
+enters the real catalog in the admin panel and the script is deleted, so it is kept as simple as
+possible and easy to remove.
+
+## Decided by the author
+
+- The pictures are photos of real sneakers from Amazon Berkeley Objects. The repository holds only
+  their list; the command downloads them.
+- The photos then live in the storage of the shop like any other picture, put there through the
+  usual services.
+- One `DEMO_PASSWORD` for the administrator and the customer.
+- `demo-admin@example.com` is created even when there is another administrator.
+- A local database and storage only, with no way around the refusal.
 
 ## What it creates
 
-| What       | How much | What is in it                                                        |
-| ---------- | -------- | -------------------------------------------------------------------- |
-| Categories | 5        | Lifestyle, Running, Basketball, Skateboarding, Training              |
-| Products   | 48       | invented names and their slugs, prices in cents of $39 to $219       |
-| Photos     | ~170     | 3 to 5 for a product, one product with 10, one with 1, one with none |
-| Articles   | 18       | 4 published in every topic, 1 draft, 1 scheduled; all with a cover   |
-| Reviews    | ~45      | published on ~16 products, 1 to 7 on each; some with photos          |
-| Pending    | 2        | reviews that wait for a check                                        |
-| Orders     | ~9       | what gives the reviews their right, and 2 of the demo customer       |
-| Promo code | 1        | `DEMO10`, 10 percent                                                 |
-| Accounts   | 9        | administrator, customer, 7 reviewers, all at `example.com`           |
+| What       | How much | What is in it                                                      |
+| ---------- | -------- | ------------------------------------------------------------------ |
+| Categories | 5        | Lifestyle, Running, High-Tops, Skateboarding, Training             |
+| Products   | 41       | invented names and their slugs, prices in cents of $39 to $219     |
+| Photos     | 179      | up to 10 for a product, each with a text of what is seen           |
+| Articles   | 18       | 4 published in every topic, 1 draft, 1 scheduled; all with a cover |
+| Reviews    | ~45      | published on ~14 products, 1 to 7 on each; some with photos        |
+| Pending    | 2        | reviews that wait for a check                                      |
+| Orders     | ~9       | what gives the reviews their right, and 2 of the demo customer     |
+| Promo code | 1        | `DEMO10`, 10 percent                                               |
+| Accounts   | 9        | administrator, customer, 7 reviewers, all at `example.com`         |
 
 - Products: all four genders; several materials, countries and release years, each also missing
-  somewhere; about 12 with a discount, 8 new, 8 hits, 3 sold out, 2 withdrawn; one with 8 colors.
-  The catalog shows 46: four pages of 12. Most products have no rating.
+  somewhere; some with a discount, new, hits, sold out or withdrawn. The catalog shows 39: four
+  pages of 12. Most products have no rating.
+- What the storefront has to show: six products with 3 colors, one of them with ten photos, one with
+  a color that is sold out; a product with one photo and one without any. A color of a product has
+  one size fewer than the color before it, and its own stock.
 - One article has a table, a code block and pictures in its text.
 - `demo-admin@example.com` has the role `ADMIN`. `demo-customer@example.com` has one completed
   order, with a product that they have not reviewed yet, and one order in work.
 
 ## Pictures
 
-Every picture has a name, such as `low-brick` or `cover-1`: 24 of shoes (3 silhouettes in 8 color
-ways) and 6 of covers. The command takes `apps/api/demo-pictures/<name>.webp` when that file is
-there and otherwise draws the picture: SVG shapes turned into PNG by `sharp`, flat illustrations
-with side marks that copy no brand. The other views of a product, mirrored, close and as a pair, are
-made from the same picture. So a real picture replaces a drawn one by adding a file. It reaches a
-database that is filled after that: a finished record keeps its photos.
+Source: [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), CC
+BY 4.0, credited in `data/ATTRIBUTION.md`. Only shoes of Amazon's own brands were chosen, each photo
+looked at for a logo, a brand word and a size label. Names, descriptions and alternative texts are
+our own and follow what the photo shows.
 
-Nothing is downloaded. They go the way of the administrator's pictures: upload link, `PUT`, check,
-then the sizes in WebP.
+`data/photos.data.ts` lists the paths of the photos of each product, about 51 MB in all. A picture
+is named by the product and its number, such as `harbor-low-1`, color after color: photos in the API
+are not bound to a color, so their texts name it. Article covers, pictures in the articles and
+photos of reviews use the same photos.
+
+The command downloads the files over https into `apps/api/.demo-photos`, which git ignores, before
+the first write into the database: without a network nothing changes. A few files go at once, each
+with a time limit. A file is written under a temporary name and renamed, so a half file never counts
+as a downloaded one. A failure names the file and stops the command; the next run downloads only
+what is missing. The files then go the way of the administrator's pictures: upload link, `PUT`,
+check, then the sizes in WebP.
+
+The photos are not in git: they would make every clone heavy for a script that will be deleted, and
+the list is enough to get them again. The price: if the set disappears or moves, the command fails.
 
 ## Passwords
 
 `DEMO_PASSWORD` in the environment of the command, 6 to 128 characters: the password of the
 administrator and the customer. It is needed only while one of the two does not exist. The reviewers
-get random passwords that nobody sees. An existing account is never changed.
+get random passwords that nobody sees.
 
 ## A second run
 
-It changes nothing after a complete run, and finishes a run that stopped. A record is looked up by
-its own key before anything is written:
+A record whose unique key already exists is skipped and never changed: the slug of a category,
+product or article, the email of an account, the code of the promo code. After a complete run the
+next one changes nothing.
 
-| Record     | Ours when the key and these match | Unfinished when                  |
-| ---------- | --------------------------------- | -------------------------------- |
-| category   | slug or name                      | never: one request               |
-| product    | slug, name and description        | it has no photo, or see below    |
-| article    | slug, title and summary           | it has no cover, or see below    |
-| account    | email                             | never                            |
-| order      | a fixed `requestId`               | still in work, if to be complete |
-| review     | a reviewer account and a product  | still pending, if to be public   |
-| promo code | code                              | never                            |
+A review is looked up by its account and product. A missing one is made together with its order,
+whose `requestId` is fixed, so a run that stopped makes no second order.
 
-- A product or an article whose slug is taken by a record that does not match belongs to the author:
-  it is left as it is, no review or order is made for it, and the log names it.
-- A demo record is also unfinished when a photo that the command wrote, known by its description, is
-  not `READY`. One request puts a new picture in its place; other photos stay. A review of a
-  reviewer with such a photo gets a new one the same way.
-- The product without photos gets its stock while every size is at 0.
-- What the author made by hand is never changed or deleted. A category of theirs with such a slug or
-  name is used as it is; an account or a promo code with such a key stays.
-- An edit of the photos, price or stock of a finished demo record stays. After a changed name,
-  title, description or summary the record counts as the author's. A deleted article is made again,
-  and so is a record whose slug was changed. A demo product whose photos the author removed all of
-  gets them back.
-- A cart of the demo customer that holds something is not touched: the customer then gets no new
-  order, and the log says so.
+The price of this rule: the script does not tell its records from the author's, and a record that a
+stopped run left without photos stays so. Delete it in the admin panel, or empty the database, and
+run the command again.
 
 ## Where it refuses
 
@@ -86,5 +98,5 @@ tunnel that brings a remote database to `localhost`.
 
 ## What leaves the computer
 
-Nothing. The command has no mail sender, no job queue and no Stripe client: letters are not even
-rendered, whatever `.env` holds, and orders are paid in cash.
+Only the requests for the photos. The command has no mail sender, no job queue and no Stripe client:
+letters are not even rendered, whatever `.env` holds, and orders are paid in cash.
