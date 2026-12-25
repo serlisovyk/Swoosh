@@ -21,6 +21,9 @@ they cover. The `tsconfig.json` of the API adds the decorator options and the al
   types in its own folder.
 - `@ObjectType()` classes lie in `*.models.ts`; a value set of GraphQL, with its type and
   `registerEnumType`, in `*.enums.ts`.
+- A service or a file of helpers that outgrows the limit of lines is split by what its parts do, and
+  a part is named after that: `cart-join.service.ts`, `order-letter.utils.ts`. The module exports
+  only the services that other modules call.
 - One folder of `common` is one topic. Code that only uses a topic does not live in it: the check of
   input is `common/validation`, not a part of `common/errors`.
 - The test for `common` and `shared`: does creating it need the container? Yes means `common`, no
@@ -40,6 +43,9 @@ A request goes one way: resolver or controller, service, repository.
   `reviews` already depends on `products`.
 - A module reaches another one only through the service exported from its `index.ts`. Two modules
   never depend on each other: pick one direction.
+- A method that needs only the id of the user takes `userId`, not the whole `User`; a resolver gives
+  it with `@CurrentUser() { id: userId }: User`. A method that needs more of the user takes the id
+  out once, at its start.
 
 ## GraphQL
 
@@ -47,6 +53,10 @@ A request goes one way: resolver or controller, service, repository.
   cannot send GraphQL, such as a payment service, and is agreed with the author first.
 - The schema is built from classes. Every field names its type in the decorator when TypeScript
   cannot say it: a number, a list, an enum, a nullable value.
+- Every field, argument, query, mutation and value set has a `description`, and so does a value
+  whose name does not explain it. It says what the name and the type do not: the unit, such as whole
+  cents, what null means, who may call the operation, what it refuses. One thing is described with
+  the same words everywhere.
 - The schema is built in memory at start. Its copy `apps/api/schema.graphql` is kept in git for the
   front ends: after a change of a resolver or of a GraphQL class write it with `pnpm schema:write`
   and commit it. `pnpm test` fails while it is out of date.
@@ -63,7 +73,7 @@ A request goes one way: resolver or controller, service, repository.
 - Every property of an input class has a validator, `@IsOptional()` included: without one the pipe
   refuses the property as unknown.
 - A text field that is trimmed, not empty and limited takes `@TextField(maxLength)` of
-  `common/validation`, with `isOptional` when it may be left out.
+  `common/validation`, with `isOptional` when it may be left out. Its `description` goes there too.
 - Limits that the front ends also show (lengths, the phone format) come from `@swoosh/shared`.
 - An operation takes the id of a record with `@IdArg()` of `common/graphql`, which refuses a wrong
   one.

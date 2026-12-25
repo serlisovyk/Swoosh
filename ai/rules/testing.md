@@ -52,6 +52,8 @@ tested on a real one, never on a stub.
   empties the database and applies the migrations.
 - `createTestApp` starts the whole app and `sendQuery` sends a GraphQL request to it. Close the app
   in `afterAll`.
+- No test calls an address on the internet. A registration checks the captcha, so `acceptCaptcha`
+  comes before it, and again after `jest.restoreAllMocks`, which takes the stand-in away.
 - What several tests share lies in `tests/support/`: helpers in `utils/`, the GraphQL API that
   stands in for the app in `probe/`.
 - `jest.setup.ts` of the API loads `@nestjs/common` and `@nestjs/core` first: without that Jest
