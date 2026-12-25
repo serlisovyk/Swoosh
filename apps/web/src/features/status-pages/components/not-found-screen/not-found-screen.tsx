@@ -1,11 +1,18 @@
 import Link from 'next/link'
-import { ButtonLink, Heading } from '@swoosh/ui'
+import { SHOP_NAME } from '@swoosh/shared'
+import { Breadcrumbs, ButtonLink, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import styles from './not-found-screen.module.css'
 
 export function NotFoundScreen() {
   return (
     <div className={styles.screen}>
+      <Breadcrumbs
+        as={Link}
+        links={[{ label: SHOP_NAME, href: ROUTES.HOME }]}
+        current="Page not found"
+        className={styles.breadcrumbs}
+      />
       <div className={styles.content}>
         <Heading level={1} isUppercase className={styles.heading}>
           <span className={styles.lead}>Error</span>{' '}

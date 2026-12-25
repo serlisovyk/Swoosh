@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { NotFoundScreen } from './not-found-screen'
 
 describe('NotFoundScreen', () => {
@@ -9,6 +9,17 @@ describe('NotFoundScreen', () => {
     const heading = screen.getByRole('heading', { level: 1 })
 
     expect(heading.textContent).toBe('Error Page not found')
+  })
+
+  test('leads from the shop to this page in its breadcrumbs', () => {
+    render(<NotFoundScreen />)
+
+    const breadcrumbs = screen.getByRole('navigation', { name: 'Breadcrumbs' })
+    const link = within(breadcrumbs).getByRole('link', { name: 'Swoosh Store' })
+    const current = within(breadcrumbs).getByText('Page not found')
+
+    expect(link.getAttribute('href')).toBe('/')
+    expect(current.getAttribute('aria-current')).toBe('page')
   })
 
   test.each([
