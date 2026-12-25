@@ -3,10 +3,8 @@ export { UsersService } from './users.service'
 export { NewUserInput } from './users.input'
 export { AddressField } from './address-field.decorator'
 export { Roles } from './roles.decorator'
-export {
-  NAME_WITHOUT_LINK_PATTERN,
-  USER_ROLE,
-  ROLES_KEY,
-} from './users.constants'
+export { NAME_WITHOUT_LINK_PATTERN, ROLES_KEY } from './users.constants'
+export { USER_ROLE } from './users.enums'
 export { Address, User } from './users.models'
-export type { NewAccount, UserRole } from './users.types'
+export type { NewAccount } from './users.types'
+export type { UserRole } from './users.enums'

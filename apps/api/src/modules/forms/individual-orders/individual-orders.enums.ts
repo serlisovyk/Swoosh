@@ -1,5 +1,13 @@
 import { registerEnumType } from '@nestjs/graphql'
-import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
+
+export const INDIVIDUAL_ORDER_STATUS = {
+  NEW: 'NEW',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CONTACTED: 'CONTACTED',
+  COMPLETED: 'COMPLETED',
+  SPAM: 'SPAM',
+  ARCHIVED: 'ARCHIVED',
+} as const
 
 export type IndividualOrderStatus =
   (typeof INDIVIDUAL_ORDER_STATUS)[keyof typeof INDIVIDUAL_ORDER_STATUS]

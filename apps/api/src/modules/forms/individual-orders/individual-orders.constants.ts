@@ -1,10 +1,1 @@
-export const INDIVIDUAL_ORDER_STATUS = {
-  NEW: 'NEW',
-  IN_PROGRESS: 'IN_PROGRESS',
-  CONTACTED: 'CONTACTED',
-  COMPLETED: 'COMPLETED',
-  SPAM: 'SPAM',
-  ARCHIVED: 'ARCHIVED',
-} as const
-
 export const INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE = 'Individual order not found'

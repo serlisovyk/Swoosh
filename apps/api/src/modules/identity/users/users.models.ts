@@ -1,7 +1,6 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
-import { USER_ROLE } from './users.constants'
-import type { UserRole } from './users.types'
+import { USER_ROLE, type UserRole } from './users.enums'
 
 @ObjectType()
 export class User {

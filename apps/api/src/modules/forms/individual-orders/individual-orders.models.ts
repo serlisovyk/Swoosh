@@ -1,7 +1,9 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
-import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
-import type { IndividualOrderStatus } from './individual-orders.types'
+import {
+  INDIVIDUAL_ORDER_STATUS,
+  type IndividualOrderStatus,
+} from './individual-orders.enums'
 
 @ObjectType()
 export class IndividualOrder {

@@ -14,7 +14,7 @@ import {
 import { products } from '@/modules/catalog/products/products.tables'
 import { users } from '@/modules/identity/users/users.tables'
 import type { StoredPhotoSize } from '@/modules/platform/photos'
-import { PHOTO_STATE } from '@/modules/platform/photos/photos.constants'
+import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
 import {

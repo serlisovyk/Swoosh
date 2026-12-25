@@ -23,8 +23,8 @@ import { TextField } from '@/common/validation'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
-import { NAME_WITHOUT_LINK_PATTERN, USER_ROLE } from './users.constants'
-import type { UserRole } from './users.types'
+import { USER_ROLE, type UserRole } from './users.enums'
+import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
 
 @InputType()
 export class NewUserInput {

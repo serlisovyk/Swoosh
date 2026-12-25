@@ -6,7 +6,7 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core'
-import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
+import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.enums'
 
 export const individualOrderStatus = pgEnum(
   'individual_order_status',

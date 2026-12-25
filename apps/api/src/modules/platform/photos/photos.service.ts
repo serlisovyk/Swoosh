@@ -8,11 +8,8 @@ import { UploadsService } from '@/modules/platform/uploads'
 import { PhotoSizesJobData } from './photos.input'
 import type { PhotoSize } from './photos.models'
 import { toPhotoKey } from './photos.utils'
-import {
-  PHOTO_CONTENT_TYPE,
-  PHOTO_SIZES_RETRY,
-  PHOTO_STATE,
-} from './photos.constants'
+import { PHOTO_STATE } from './photos.enums'
+import { PHOTO_CONTENT_TYPE, PHOTO_SIZES_RETRY } from './photos.constants'
 import type {
   FilePhoto,
   ListedPhoto,

@@ -1,6 +1,5 @@
 import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
-import { PHOTO_STATE } from './photos.constants'
-import type { PhotoState } from './photos.types'
+import { PHOTO_STATE, type PhotoState } from './photos.enums'
 
 @ObjectType()
 export class PhotoSize {

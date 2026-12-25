@@ -1,11 +1,5 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 
-export const USER_ROLE = {
-  USER: 'USER',
-  MANAGER: 'MANAGER',
-  ADMIN: 'ADMIN',
-} as const
-
 export const USER_FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   ['users_email_key', { email: FIELD_ERROR_CODE.TAKEN }],
 ])

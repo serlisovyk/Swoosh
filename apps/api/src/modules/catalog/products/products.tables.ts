@@ -16,7 +16,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { categories } from '@/modules/catalog/categories/categories.tables'
 import type { StoredPhotoSize } from '@/modules/platform/photos'
-import { PHOTO_STATE } from '@/modules/platform/photos/photos.constants'
+import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
 import {

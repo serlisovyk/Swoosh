@@ -1,5 +1,5 @@
 import { pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
-import { USER_ROLE } from './users.constants'
+import { USER_ROLE } from './users.enums'
 
 export const userRole = pgEnum('user_role', USER_ROLE)
 

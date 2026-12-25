@@ -19,13 +19,13 @@ import type {
 } from './users.input'
 import type { Address, User } from './users.models'
 import { isOnlyAdmin } from './users.utils'
+import { USER_ROLE, type UserRole } from './users.enums'
 import {
   LAST_ADMIN_ACCOUNT_MESSAGE,
   LAST_ADMIN_MESSAGE,
   USER_FIELDS_BY_CONSTRAINT,
-  USER_ROLE,
 } from './users.constants'
-import type { NewAccount, UserRole, UserWithPasswordHash } from './users.types'
+import type { NewAccount, UserWithPasswordHash } from './users.types'
 
 @Injectable()
 export class UsersService {
