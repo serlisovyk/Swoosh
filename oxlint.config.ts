@@ -7,11 +7,9 @@ const UNSPLIT_FILES = [
   'apps/api/tests/integration/identity/auth/email-confirmation.integration.spec.ts',
   'apps/api/tests/integration/identity/auth/password-reset.integration.spec.ts',
   'apps/api/tests/integration/platform/uploads/uploads.integration.spec.ts',
-  'apps/api/tests/integration/sales/cart/cart-promo-code.integration.spec.ts',
-  'apps/api/tests/integration/sales/cart/cart.integration.spec.ts',
-  'apps/api/tests/integration/sales/orders/order-status.integration.spec.ts',
-  'apps/api/tests/integration/sales/orders/orders.integration.spec.ts',
-  'apps/api/tests/integration/sales/payments/payments.integration.spec.ts',
+  'apps/api/tests/integration/sales/payments/payments-cancel-unpaid.integration.spec.ts',
+  'apps/api/tests/integration/sales/payments/payments-notification.integration.spec.ts',
+  'apps/api/tests/integration/sales/payments/payments-pay.integration.spec.ts',
 ]
 
 export default defineConfig({
