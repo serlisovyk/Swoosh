@@ -680,6 +680,7 @@ type ProductColor {
 type ProductFilters {
   categories: [Category!]!
   colors: [String!]!
+  genders: [ProductGender!]!
   materials: [String!]!
   maxPrice: Int
   minPrice: Int
@@ -745,6 +746,7 @@ input ProductsByIdsInput {
 input ProductsInput {
   categoryIds: [ID!]
   colors: [String!]
+  genders: [ProductGender!]
   hasDiscount: Boolean
   isHit: Boolean
   isNew: Boolean

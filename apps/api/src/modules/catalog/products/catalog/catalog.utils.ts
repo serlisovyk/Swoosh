@@ -2,8 +2,12 @@ import { sql, type SQL } from 'drizzle-orm'
 import { products } from '../products.tables'
 import { findReadyPhotos, toProductRating } from '../products.utils'
 import { CATEGORY_MISSING_MESSAGE } from '../products.constants'
-import type { ProductRow } from '../products.types'
-import { CARD_PHOTOS_MAX } from './catalog.constants'
+import type { ProductGender, ProductRow } from '../products.types'
+import {
+  CARD_PHOTOS_MAX,
+  GENDERS_BY_FILTER,
+  OFFERED_GENDERS,
+} from './catalog.constants'
 import type { CatalogProduct, CatalogProductParts } from './catalog.types'
 
 export function toCatalogProducts(
@@ -47,6 +51,12 @@ export function toCatalogProducts(
       rating,
     }
   })
+}
+
+export function toOfferedGenders(onSale: ProductGender[]): ProductGender[] {
+  return OFFERED_GENDERS.filter((offered) =>
+    GENDERS_BY_FILTER[offered].some((gender) => onSale.includes(gender)),
+  )
 }
 
 export function toNameSimilarity(search: string): SQL {

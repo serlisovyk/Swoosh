@@ -15,6 +15,8 @@ import {
 import { FAVORITES_MAX, NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
+import { PRODUCT_GENDER } from '../products.constants'
+import type { ProductGender } from '../products.types'
 import { FILTER_VALUES_MAX, PRODUCT_SORT } from './catalog.constants'
 import type { ProductSort } from './catalog.types'
 
@@ -33,6 +35,12 @@ export class ProductsInput extends PaginationInput {
   @ArrayMaxSize(FILTER_VALUES_MAX)
   @IsUUID(undefined, { each: true })
   categoryIds?: string[] | null
+
+  @Field(() => [PRODUCT_GENDER], { nullable: true })
+  @IsOptional()
+  @ArrayMaxSize(FILTER_VALUES_MAX)
+  @IsEnum(PRODUCT_GENDER, { each: true })
+  genders?: ProductGender[] | null
 
   @Field(() => [Float], { nullable: true })
   @IsOptional()

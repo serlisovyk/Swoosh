@@ -22,7 +22,7 @@ import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 const FILTERS = `{
   productFilters {
     categories { slug }
-    sizes colors materials minPrice maxPrice
+    genders sizes colors materials minPrice maxPrice
   }
 }`
 
@@ -60,6 +60,7 @@ describe('values of the catalog filters', () => {
       data: {
         productFilters: {
           categories: [],
+          genders: [],
           sizes: [],
           colors: [],
           materials: [],
@@ -96,6 +97,7 @@ describe('values of the catalog filters', () => {
     })
     await createProduct(app, cookie, socksId, {
       slug: 'withdrawn',
+      gender: 'KIDS',
       price: 900,
       oldPrice: null,
       material: 'Suede',
@@ -113,6 +115,7 @@ describe('values of the catalog filters', () => {
       data: {
         productFilters: {
           categories: [{ slug: 'boots' }, { slug: 'sneakers' }],
+          genders: ['MEN'],
           sizes: [38.5, 39, 42, 42.5, 43],
           colors: ['Azure', expect.stringMatching(/^black$/i), 'White'],
           materials: [expect.stringMatching(/^leather$/i)],
@@ -122,4 +125,32 @@ describe('values of the catalog filters', () => {
       },
     })
   })
+
+  test.each([
+    [['UNISEX'], ['MEN', 'WOMEN']],
+    [['KIDS'], ['KIDS']],
+    [
+      ['KIDS', 'WOMEN'],
+      ['WOMEN', 'KIDS'],
+    ],
+    [
+      ['UNISEX', 'KIDS', 'MEN'],
+      ['MEN', 'WOMEN', 'KIDS'],
+    ],
+  ])(
+    'offers for the products of %j the genders %j',
+    async (stored, genders) => {
+      for (const gender of stored) {
+        await createProduct(app, cookie, categoryId, {
+          slug: gender.toLowerCase(),
+          gender,
+        })
+      }
+
+      expect(await sendQuery(app, FILTERS)).toHaveProperty(
+        'data.productFilters.genders',
+        genders,
+      )
+    },
+  )
 })

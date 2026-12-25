@@ -326,6 +326,7 @@ describe('catalog', () => {
     [
       {
         categoryIds: [],
+        genders: [],
         sizes: [],
         colors: [],
         materials: [],
@@ -349,6 +350,34 @@ describe('catalog', () => {
     })
 
     expect(await list(input)).toEqual(found(...slugs))
+  })
+
+  test.each([
+    [['MEN'], ['unisex', 'men']],
+    [['WOMEN'], ['unisex', 'women']],
+    [['KIDS'], ['kids']],
+    [['UNISEX'], ['unisex']],
+    [
+      ['MEN', 'KIDS'],
+      ['unisex', 'kids', 'men'],
+    ],
+    [
+      ['MEN', 'WOMEN'],
+      ['unisex', 'women', 'men'],
+    ],
+  ])('filters by the genders %j', async (genders, slugs) => {
+    await create('men', { gender: 'MEN' })
+    await create('women', { gender: 'WOMEN' })
+    await create('kids', { gender: 'KIDS' })
+    await create('unisex', { gender: 'UNISEX' })
+
+    expect(await list({ genders })).toEqual(found(...slugs))
+  })
+
+  test('refuses an unknown gender in the filter', async () => {
+    expect(await list({ genders: ['BOYS'] })).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_REQUEST' } }],
+    })
   })
 
   test('filters by any of the categories', async () => {
@@ -426,6 +455,7 @@ describe('catalog', () => {
     [{ page: 0 }, { page: 'INVALID' }],
     [{ categoryIds: ['sneakers'] }, { categoryIds: 'INVALID' }],
     [{ categoryIds: Array(51).fill(UNKNOWN_ID) }, { categoryIds: 'TOO_LONG' }],
+    [{ genders: Array(51).fill('MEN') }, { genders: 'TOO_LONG' }],
     [{ sizes: Array(51).fill(42) }, { sizes: 'TOO_LONG' }],
     [{ colors: Array(51).fill('Red') }, { colors: 'TOO_LONG' }],
     [{ materials: Array(51).fill('Suede') }, { materials: 'TOO_LONG' }],

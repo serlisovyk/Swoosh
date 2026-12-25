@@ -21,11 +21,12 @@ import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ProductRatingsRepository } from '../product-ratings.repository'
 import { productColors, products, productSizes } from '../products.tables'
-import type { ProductRow } from '../products.types'
+import type { ProductGender, ProductRow } from '../products.types'
 import type { ProductsInput } from './catalog.input'
 import { toNameSimilarity } from './catalog.utils'
 import {
   FILTER_OPTIONS_MAX,
+  GENDERS_BY_FILTER,
   ORDER_BY_SORT,
   PRODUCT_SORT,
   SEARCH_SIMILARITY,
@@ -96,6 +97,15 @@ export class CatalogRepository {
       .where(eq(products.isWithdrawn, false))
 
     return rows.map(({ categoryId }) => categoryId)
+  }
+
+  async findGenders(): Promise<ProductGender[]> {
+    const rows = await this.databaseService.db
+      .selectDistinct({ gender: products.gender })
+      .from(products)
+      .where(eq(products.isWithdrawn, false))
+
+    return rows.map(({ gender }) => gender)
   }
 
   async findSizesInStock(): Promise<number[]> {
@@ -199,13 +209,19 @@ export class CatalogRepository {
   }
 
   private toFilter(input: ProductsInput): SQL | undefined {
-    const { categoryIds, materials, minPrice, maxPrice } = input
+    const { categoryIds, genders, materials, minPrice, maxPrice } = input
     const { isHit, isNew, hasDiscount, search } = input
 
     const conditions = [eq(products.isWithdrawn, false)]
 
     if (categoryIds?.length) {
       conditions.push(inArray(products.categoryId, categoryIds))
+    }
+
+    if (genders?.length) {
+      const matching = genders.flatMap((gender) => GENDERS_BY_FILTER[gender])
+
+      conditions.push(inArray(products.gender, matching))
     }
 
     if (materials?.length) {

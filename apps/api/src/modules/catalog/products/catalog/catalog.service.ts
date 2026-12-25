@@ -10,7 +10,7 @@ import type { ProductRow } from '../products.types'
 import { ProductPhotosService } from '../photos'
 import { CatalogRepository } from './catalog.repository'
 import type { ProductsInput } from './catalog.input'
-import { toCatalogProducts } from './catalog.utils'
+import { toCatalogProducts, toOfferedGenders } from './catalog.utils'
 import type { CatalogProduct, ProductFilters } from './catalog.types'
 
 @Injectable()
@@ -57,21 +57,31 @@ export class CatalogService {
   }
 
   async findFilters(): Promise<ProductFilters> {
-    const [allCategories, categoryIds, sizes, colors, materials, priceRange] =
-      await Promise.all([
-        this.categoriesService.findAll(),
-        this.catalogRepository.findCategoryIds(),
-        this.catalogRepository.findSizesInStock(),
-        this.catalogRepository.findColorNames(),
-        this.catalogRepository.findMaterials(),
-        this.catalogRepository.findPriceRange(),
-      ])
+    const [
+      allCategories,
+      categoryIds,
+      storedGenders,
+      sizes,
+      colors,
+      materials,
+      priceRange,
+    ] = await Promise.all([
+      this.categoriesService.findAll(),
+      this.catalogRepository.findCategoryIds(),
+      this.catalogRepository.findGenders(),
+      this.catalogRepository.findSizesInStock(),
+      this.catalogRepository.findColorNames(),
+      this.catalogRepository.findMaterials(),
+      this.catalogRepository.findPriceRange(),
+    ])
 
     const categories = allCategories.filter(({ id }) =>
       categoryIds.includes(id),
     )
 
-    return { categories, sizes, colors, materials, ...priceRange }
+    const genders = toOfferedGenders(storedGenders)
+
+    return { categories, genders, sizes, colors, materials, ...priceRange }
   }
 
   private async loadCards(rows: ProductRow[]): Promise<CatalogProduct[]> {

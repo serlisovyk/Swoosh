@@ -8,12 +8,14 @@ import {
 } from '@nestjs/graphql'
 import { createPageType } from '@/common/pagination'
 import { Category } from '@/modules/catalog/categories'
+import { PRODUCT_GENDER } from '../products.constants'
 import {
   Product,
   ProductColor,
   ProductPhoto,
   ProductRating,
   type PhotoOfProduct,
+  type ProductGender,
   type RatingCountOfProduct,
 } from '../products.types'
 import { PRODUCT_SORT } from './catalog.constants'
@@ -66,6 +68,9 @@ export class CatalogPage extends createPageType(CatalogProduct) {}
 export class ProductFilters {
   @Field(() => [Category])
   categories!: Category[]
+
+  @Field(() => [PRODUCT_GENDER])
+  genders!: ProductGender[]
 
   @Field(() => [Float])
   sizes!: number[]
