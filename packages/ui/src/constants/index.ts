@@ -11,3 +11,4 @@ export {
   PAGE_EDGE_RUN,
   PAGE_GAP,
 } from './pagination.constants'
+export { MAX_TOASTS, SUCCESS_DURATION, TOAST_TYPE } from './toast.constants'
