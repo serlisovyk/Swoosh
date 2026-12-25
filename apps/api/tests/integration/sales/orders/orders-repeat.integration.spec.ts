@@ -11,22 +11,20 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import type { CartReply } from '@tests/support/utils/cart.types'
 import {
   addToCart,
-  askCart,
   findSizeId,
+  findStock,
   refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
 import {
-  resetDatabase,
   startWhileLocked,
   waitForLockWaits,
 } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   FULL_PRICE,
   PICKUP_ORDER,
@@ -35,10 +33,11 @@ import {
 import {
   createOrderProducts,
   insertPromoCode,
+  removeSalesData,
   selectRows,
   sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { APPLY_PROMO_CODE } from '@tests/support/utils/promo-codes.constants'
+import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const REQUEST_ID = '11111111-1111-4111-8111-111111111111'
@@ -67,13 +66,7 @@ describe('orders at the same moment', () => {
   let other: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -87,10 +80,7 @@ describe('orders at the same moment', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from promo_codes')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query('update product_sizes set stock = 5')
   })
 
@@ -118,10 +108,6 @@ describe('orders at the same moment', () => {
     return cookie
   }
 
-  async function applyCode(cookie: string): Promise<void> {
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
-  }
-
   function order(cookie: string, total: number, changes: object = {}) {
     const input = { ...PICKUP_ORDER, expectedTotal: total, ...changes }
 
@@ -134,13 +120,6 @@ describe('orders at the same moment', () => {
     return rows.length
   }
 
-  async function readStock(sizeId: string): Promise<unknown[]> {
-    return selectRows(
-      app,
-      `select stock from product_sizes where id = '${sizeId}'`,
-    )
-  }
-
   test.each([
     ['a guest', async () => ''],
     ['a user', () => registerCustomer(app, 'john@example.com', 'secret123')],
@@ -151,7 +130,7 @@ describe('orders at the same moment', () => {
     const added = await addToCart(app, full, 1, session)
     const cookie = session || added.cookie
 
-    await applyCode(cookie)
+    await applyCode(app, 'sale', cookie)
 
     const total = FULL_PRICE - Math.round(FULL_PRICE / 10)
 
@@ -160,7 +139,7 @@ describe('orders at the same moment', () => {
 
     expect(second.body).toEqual(first.body)
     expect(await countOrders()).toBe(1)
-    expect(await readStock(full)).toEqual([{ stock: 4 }])
+    expect(await findStock(app, full)).toEqual([{ stock: 4 }])
     expect(await selectRows(app, 'select uses from promo_codes')).toEqual([
       { uses: 1 },
     ])
@@ -175,7 +154,7 @@ describe('orders at the same moment', () => {
 
     expect(second.body).toEqual(first.body)
     expect(await selectRows(app, 'select id from carts')).toHaveLength(1)
-    expect(await readStock(other)).toEqual([{ stock: 5 }])
+    expect(await findStock(app, other)).toEqual([{ stock: 5 }])
   })
 
   test.each([
@@ -195,7 +174,7 @@ describe('orders at the same moment', () => {
     expect(first).toMatchObject({ data: { createOrder: {} } })
     expect(second).toEqual(first)
     expect(await countOrders()).toBe(1)
-    expect(await readStock(full)).toEqual([{ stock: 4 }])
+    expect(await findStock(app, full)).toEqual([{ stock: 4 }])
   })
 
   test('gives the last pair to one of two buyers', async () => {
@@ -215,7 +194,7 @@ describe('orders at the same moment', () => {
       refusal('VALIDATION_FAILED', { cart: 'UNAVAILABLE' }),
     )
     expect(await countOrders()).toBe(1)
-    expect(await readStock(full)).toEqual([{ stock: 0 }])
+    expect(await findStock(app, full)).toEqual([{ stock: 0 }])
   })
 
   test('takes the same sizes from two carts without a deadlock', async () => {
@@ -234,9 +213,9 @@ describe('orders at the same moment', () => {
       expect(body).toMatchObject({ data: { createOrder: {} } })
     }
 
-    expect(await readStock(full)).toEqual([{ stock: 3 }])
-    expect(await readStock(reduced)).toEqual([{ stock: 3 }])
-    expect(await readStock(other)).toEqual([{ stock: 3 }])
+    expect(await findStock(app, full)).toEqual([{ stock: 3 }])
+    expect(await findStock(app, reduced)).toEqual([{ stock: 3 }])
+    expect(await findStock(app, other)).toEqual([{ stock: 3 }])
   })
 
   test('gives the last use of a promo code to one of two orders', async () => {
@@ -246,8 +225,8 @@ describe('orders at the same moment', () => {
     const second = await createCart(other)
     const total = FULL_PRICE - Math.round(FULL_PRICE / 10)
 
-    await applyCode(first)
-    await applyCode(second)
+    await applyCode(app, 'sale', first)
+    await applyCode(app, 'sale', second)
 
     const results = await startWhileLocked(
       database,
@@ -295,7 +274,7 @@ describe('orders at the same moment', () => {
 
     const cookie = await createCart(full)
 
-    await applyCode(cookie)
+    await applyCode(app, 'sale', cookie)
 
     const pool = database.db.$client
     const held = await Promise.all(

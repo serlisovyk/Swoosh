@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
 import {
   afterAll,
@@ -12,40 +11,35 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   addToCart,
-  askCart,
   findSizeId,
+  findStock,
   refusal,
 } from '@tests/support/utils/cart.utils'
-import {
-  resetDatabase,
-  startWhileLocked,
-} from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { startWhileLocked } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
+  LOCK_ORDERS,
   PICKUP_ORDER,
+  STOCK,
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
   findToken,
   insertPromoCode,
+  placeCartOrder,
   placeOrder,
+  removeSalesData,
   selectRows,
-  sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { APPLY_PROMO_CODE } from '@tests/support/utils/promo-codes.constants'
+import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const STOCK = 5
-
 const DISCOUNTED_PRICE = FULL_PRICE - Math.round(FULL_PRICE / 10)
-
-const LOCK_ORDERS = 'select from orders for update'
 
 function changed(status: string): object {
   return { data: { changeOrderStatus: { status } } }
@@ -58,13 +52,7 @@ describe('changeOrderStatus', () => {
   let size: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await createOrderProducts(app)
@@ -76,11 +64,7 @@ describe('changeOrderStatus', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from promo_codes')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query(`update product_sizes set stock = ${STOCK}`)
   })
 
@@ -107,24 +91,11 @@ describe('changeOrderStatus', () => {
 
     const { cookie } = await addToCart(app, size, 1)
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'SALE' } }, cookie)
+    await applyCode(app, 'SALE', cookie)
 
     const input = { ...PICKUP_ORDER, expectedTotal: DISCOUNTED_PRICE }
 
-    return placeCart(input, cookie)
-  }
-
-  async function placeCart(input: object, cookie: string): Promise<string> {
-    const requestId = randomUUID()
-
-    await sendOrder(app, { ...input, requestId }, cookie)
-
-    const { rows } = await database.db.$client.query<{ id: string }>(
-      'select id from orders where request_id = $1',
-      [requestId],
-    )
-
-    return rows[0]?.id ?? ''
+    return placeCartOrder(app, input, cookie)
   }
 
   function change(
@@ -143,13 +114,6 @@ describe('changeOrderStatus', () => {
     )
 
     return rows[0]?.status ?? ''
-  }
-
-  async function findStock(): Promise<unknown> {
-    return selectRows(
-      app,
-      `select stock from product_sizes where id = '${size}'`,
-    )
   }
 
   function findUses(): Promise<unknown[]> {
@@ -227,7 +191,7 @@ describe('changeOrderStatus', () => {
 
     expect(body).toMatchObject(refusal('INTERNAL'))
     expect(await findStatus()).toBe('PROCESSING')
-    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
     expect(await findUses()).toEqual([{ uses: 1 }])
   })
 
@@ -238,7 +202,7 @@ describe('changeOrderStatus', () => {
 
     await change(id, 'CANCELLED')
 
-    expect(await findStock()).toEqual([{ stock: STOCK }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK }])
     expect(await findUses()).toEqual([{ uses: 0 }])
   })
 
@@ -247,7 +211,7 @@ describe('changeOrderStatus', () => {
 
     await change(id, 'COMPLETED')
 
-    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
     expect(await findUses()).toEqual([{ uses: 1 }])
   })
 
@@ -265,7 +229,7 @@ describe('changeOrderStatus', () => {
     await query(`update order_items set size_id = null`)
 
     expect(await change(id, 'CANCELLED')).toMatchObject(changed('CANCELLED'))
-    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
   })
 
   test('returns each quantity to its size and nothing to a removed one', async () => {
@@ -275,7 +239,7 @@ describe('changeOrderStatus', () => {
     await addToCart(app, second, 2, cookie)
     await addToCart(app, removed, 2, cookie)
     const input = { ...PICKUP_ORDER, expectedTotal: 7 * FULL_PRICE }
-    const id = await placeCart(input, cookie)
+    const id = await placeCartOrder(app, input, cookie)
     await query(
       `update order_items set size_id = null where size_id = '${removed}'`,
     )
@@ -302,7 +266,7 @@ describe('changeOrderStatus', () => {
 
     expect(results).toContain('"status":"CANCELLED"')
     expect(results).toContain('"fields":{"status":"INVALID"}')
-    expect(await findStock()).toEqual([{ stock: STOCK }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK }])
     expect(await findUses()).toEqual([{ uses: 1 }])
   })
 
@@ -319,6 +283,6 @@ describe('changeOrderStatus', () => {
     const isCancelled = (await findStatus()) === 'CANCELLED'
     const stock = isCancelled ? STOCK : STOCK - 1
 
-    expect(await findStock()).toEqual([{ stock }])
+    expect(await findStock(app, size)).toEqual([{ stock }])
   })
 })

@@ -24,3 +24,14 @@ export interface NotificationChanges {
   timestamp?: number
   signature?: string
 }
+
+export interface PlacedOrder {
+  id: string
+  number: number
+  token: string
+  requestId: string
+}
+
+export interface PaidOrder extends PlacedOrder {
+  session: FakeSession
+}

@@ -11,19 +11,16 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import { postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   addToCart,
-  askCart,
   findSizeId,
+  findStock,
   refusal,
 } from '@tests/support/utils/cart.utils'
-import {
-  resetDatabase,
-  startWhileUsersAreReadOnly,
-} from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { startWhileUsersAreReadOnly } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADDRESS,
   COURIER_ORDER,
@@ -34,10 +31,11 @@ import {
 import {
   createOrderProducts,
   insertPromoCode,
+  removeSalesData,
   selectRows,
   sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { APPLY_PROMO_CODE } from '@tests/support/utils/promo-codes.constants'
+import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const PASSWORD = 'secret123'
@@ -70,13 +68,7 @@ describe('an account opened with an order', () => {
   let other: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -89,11 +81,7 @@ describe('an account opened with an order', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from pgboss.job')
-    await query('delete from promo_codes')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query('update product_sizes set stock = 5')
   })
 
@@ -249,7 +237,7 @@ describe('an account opened with an order', () => {
 
     const { cookie } = await addToCart(app, full, 1)
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
     await query(`alter table pgboss.job add constraint no_letters
       check (name <> 'send-email') not valid`)
 
@@ -268,12 +256,7 @@ describe('an account opened with an order', () => {
     expect(await selectRows(app, 'select uses from promo_codes')).toEqual([
       { uses: 0 },
     ])
-    expect(
-      await selectRows(
-        app,
-        `select stock from product_sizes where id = '${full}'`,
-      ),
-    ).toEqual([{ stock: 5 }])
+    expect(await findStock(app, full)).toEqual([{ stock: 5 }])
   })
 
   test('queues no letter when the order can not be saved', async () => {

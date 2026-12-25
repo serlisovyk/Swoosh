@@ -11,25 +11,22 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { findSizeId, refusal } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { findSizeId, findStock, refusal } from '@tests/support/utils/cart.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
   PICKUP_ORDER,
+  STOCK,
   UNKNOWN_ORDER_ID,
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
   placeOrder,
-  selectRows,
+  removeSalesData,
 } from '@tests/support/utils/orders.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const STOCK = 5
 
 function changed(status: string): object {
   return { data: { changeOrderStatus: { status } } }
@@ -44,13 +41,7 @@ describe('changeOrderStatus', () => {
   let size: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     admin = await createOrderProducts(app)
@@ -62,11 +53,7 @@ describe('changeOrderStatus', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from promo_codes')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query(`update product_sizes set stock = ${STOCK}`)
   })
 
@@ -106,13 +93,6 @@ describe('changeOrderStatus', () => {
     return rows[0]?.status ?? ''
   }
 
-  async function findStock(): Promise<unknown> {
-    return selectRows(
-      app,
-      `select stock from product_sizes where id = '${size}'`,
-    )
-  }
-
   test.each(['COMPLETED', 'CANCELLED'])(
     'moves a processed order to %s and says who did it',
     async (status) => {
@@ -142,12 +122,12 @@ describe('changeOrderStatus', () => {
   ])('refuses to move a %s order to %s', async (from, to) => {
     const id = await order()
     await change(id, from)
-    const stock = await findStock()
+    const stock = await findStock(app, size)
 
     const body = await change(id, to)
 
     expect(body).toMatchObject(REFUSED)
-    expect(await findStock()).toEqual(stock)
+    expect(await findStock(app, size)).toEqual(stock)
     expect(await findStatus()).toBe(from)
   })
 
@@ -169,7 +149,7 @@ describe('changeOrderStatus', () => {
 
     expect(body).toMatchObject(REFUSED)
     expect(await findStatus()).toBe('PROCESSING')
-    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
   })
 
   test.each([
@@ -222,6 +202,6 @@ describe('changeOrderStatus', () => {
       : ''
 
     expect(await change(id, 'CANCELLED', cookie)).toMatchObject(refusal(code))
-    expect(await findStock()).toEqual([{ stock: STOCK - 1 }])
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
   })
 })

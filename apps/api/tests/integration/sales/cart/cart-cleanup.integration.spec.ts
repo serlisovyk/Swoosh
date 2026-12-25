@@ -2,8 +2,7 @@ import type { INestApplication } from '@nestjs/common'
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
-import { createTestApp } from '@tests/support/utils/app.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForJob } from '@tests/support/utils/jobs.utils'
 
 const JOB = 'remove-abandoned-carts'
@@ -13,13 +12,7 @@ describe('abandoned carts', () => {
   let database: DatabaseService
 
   beforeAll(async () => {
-    const emptyApp = await createTestApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
   })
 

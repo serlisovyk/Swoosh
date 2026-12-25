@@ -13,11 +13,10 @@ import {
 import { DatabaseService } from '@/common/database'
 import { ORDER_BY_REQUEST_LIMIT } from '@/modules/sales/orders'
 import { registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   FULL_PRICE,
   ORDER_BY_REQUEST,
@@ -37,13 +36,7 @@ describe('order of a request id', () => {
   let sizeId: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)

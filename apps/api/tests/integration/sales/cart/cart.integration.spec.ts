@@ -16,8 +16,11 @@ import { CART, EMPTY_CART } from '@tests/support/utils/cart.constants'
 import {
   addToCart,
   askCart,
+  cartOf,
   createCartProduct,
+  findCarts,
   findSizeId,
+  readCart,
 } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
@@ -27,10 +30,6 @@ const MONTH_SECONDS = 2_592_000
 const COOKIE_PATTERN = new RegExp(
   `^swoosh_cart=[\\w-]{43}; Max-Age=${MONTH_SECONDS}; Path=/; HttpOnly; SameSite=Lax$`,
 )
-
-function cartOf(...items: object[]): object {
-  return { items }
-}
 
 describe('cart', () => {
   let app: INestApplication
@@ -78,26 +77,12 @@ describe('cart', () => {
     await database.db.$client.query(text, values)
   }
 
-  async function findCarts(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<object>(
-      'select user_id as "userId", token_hash as "tokenHash" from carts',
-    )
-
-    return rows
-  }
-
-  async function read(cookie: string): Promise<unknown> {
-    const { body } = await askCart(app, CART, undefined, cookie)
-
-    return body
-  }
-
   test('reads an empty cart without a cookie and without storing', async () => {
     const reply = await askCart(app, CART)
 
     expect(reply.body).toEqual({ data: { cart: EMPTY_CART } })
     expect(reply.setCookie).toBe('')
-    expect(await findCarts()).toEqual([])
+    expect(await findCarts(app)).toEqual([])
   })
 
   test('adds a line and answers with the whole cart', async () => {
@@ -158,7 +143,7 @@ describe('cart', () => {
     const tokenHash = createHash('sha256').update(token).digest('hex')
 
     expect(setCookie).toMatch(COOKIE_PATTERN)
-    expect(await findCarts()).toEqual([{ userId: null, tokenHash }])
+    expect(await findCarts(app)).toEqual([{ userId: null, tokenHash }])
   })
 
   test('keeps the cart of the cookie and renews the cookie on a change', async () => {
@@ -170,7 +155,7 @@ describe('cart', () => {
     expect(second.body).toMatchObject({
       data: { addToCart: cartOf({ quantity: 5 }) },
     })
-    expect(await findCarts()).toHaveLength(1)
+    expect(await findCarts(app)).toHaveLength(1)
     expect((await askCart(app, CART, undefined, first.cookie)).setCookie).toBe(
       '',
     )
@@ -182,7 +167,7 @@ describe('cart', () => {
     await addToCart(app, white, 1, cookie)
     await addToCart(app, black, 1, cookie)
 
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: {
         cart: cartOf(
           { sizeId: black, quantity: 2 },
@@ -198,7 +183,7 @@ describe('cart', () => {
     const { cookie } = await addToCart(app, white, 1, stale)
 
     expect(cookie).not.toBe(stale)
-    expect(await read(stale)).toEqual({ data: { cart: EMPTY_CART } })
+    expect(await readCart(app, stale)).toEqual({ data: { cart: EMPTY_CART } })
   })
 
   test('does not show the cart to another guest', async () => {
@@ -206,10 +191,10 @@ describe('cart', () => {
 
     const other = await addToCart(app, black, 1)
 
-    expect(await read(other.cookie)).toMatchObject({
+    expect(await readCart(app, other.cookie)).toMatchObject({
       data: { cart: cartOf({ sizeId: black }) },
     })
-    expect(await read('')).toEqual({ data: { cart: EMPTY_CART } })
+    expect(await readCart(app, '')).toEqual({ data: { cart: EMPTY_CART } })
   })
 
   test('shows a changed price at once', async () => {
@@ -217,7 +202,7 @@ describe('cart', () => {
 
     await query('update products set price = 500000, old_price = null')
 
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: {
         cart: {
           items: [{ price: 500_000, oldPrice: null, sum: 1_000_000 }],
@@ -238,7 +223,7 @@ describe('cart', () => {
 
     await query(change)
 
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: {
         cart: {
           items: [{ quantity: 3, maxQuantity, state }],
@@ -254,7 +239,7 @@ describe('cart', () => {
     await addToCart(app, white, 1, cookie)
     await query('delete from product_sizes where id = $1', [otherWhite])
 
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: { cart: cartOf({ sizeId: white }) },
     })
 

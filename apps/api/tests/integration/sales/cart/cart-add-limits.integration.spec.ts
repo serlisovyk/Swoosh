@@ -12,12 +12,15 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { createTestApp } from '@tests/support/utils/app.utils'
-import { ADD_TO_CART, CART } from '@tests/support/utils/cart.constants'
+import { ADD_TO_CART } from '@tests/support/utils/cart.constants'
 import {
   addToCart,
   askCart,
+  cartOf,
   createCartProduct,
+  findCarts,
   findSizeId,
+  readCart,
   refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
@@ -27,10 +30,6 @@ import {
 } from '@tests/support/utils/database.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-function cartOf(...items: object[]): object {
-  return { items }
-}
 
 describe('cart', () => {
   let app: INestApplication
@@ -76,20 +75,6 @@ describe('cart', () => {
     await database.db.$client.query(text, values)
   }
 
-  async function findCarts(): Promise<unknown[]> {
-    const { rows } = await database.db.$client.query<object>(
-      'select user_id as "userId", token_hash as "tokenHash" from carts',
-    )
-
-    return rows
-  }
-
-  async function read(cookie: string): Promise<unknown> {
-    const { body } = await askCart(app, CART, undefined, cookie)
-
-    return body
-  }
-
   test.each([0, -1, 11])('refuses to add %d pairs', async (quantity) => {
     await setStock(app, white, 100)
 
@@ -98,7 +83,7 @@ describe('cart', () => {
     expect(reply.body).toMatchObject(
       refusal('VALIDATION_FAILED', { quantity: 'INVALID' }),
     )
-    expect(await findCarts()).toEqual([])
+    expect(await findCarts(app)).toEqual([])
   })
 
   test.each([
@@ -114,7 +99,7 @@ describe('cart', () => {
       refusal('VALIDATION_FAILED', { quantity: 'INVALID' }),
     )
     expect(reply.setCookie).toBe('')
-    expect(await findCarts()).toEqual([])
+    expect(await findCarts(app)).toEqual([])
   })
 
   test.each([
@@ -129,7 +114,7 @@ describe('cart', () => {
     expect(reply.body).toMatchObject(
       refusal('VALIDATION_FAILED', { quantity: 'INVALID' }),
     )
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: { cart: cartOf({ quantity: max }) },
     })
   })
@@ -138,7 +123,7 @@ describe('cart', () => {
     const reply = await addToCart(app, UNKNOWN_ID, 1)
 
     expect(reply.body).toMatchObject(refusal('NOT_FOUND'))
-    expect(await findCarts()).toEqual([])
+    expect(await findCarts(app)).toEqual([])
   })
 
   test('refuses a size of a withdrawn product', async () => {
@@ -212,7 +197,7 @@ describe('cart', () => {
     const added = replies.filter(({ setCookie }) => setCookie)
 
     expect(added).toHaveLength(1)
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: { cart: cartOf({ quantity: 2 }) },
     })
   })

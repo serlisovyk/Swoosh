@@ -9,9 +9,17 @@ export const CREATE_ORDER = `mutation ($input: OrderInput!) {
   createOrder(input: $input) { ${ORDER_FIELDS} }
 }`
 
+export const LOCK_ORDERS = 'select from orders for update'
+
 export const REDUCED_PRICE = 9000
 export const REDUCED_OLD_PRICE = 12_000
 export const FULL_PRICE = 10_001
+
+export const STOCK = 5
+
+export const SUBTOTAL = 2 * REDUCED_OLD_PRICE + FULL_PRICE
+export const DISCOUNT = 2 * (REDUCED_OLD_PRICE - REDUCED_PRICE)
+export const ITEMS_TOTAL = SUBTOTAL - DISCOUNT
 
 export const PICKUP_ORDER = {
   firstName: 'Jane',

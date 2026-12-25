@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { type INestApplication } from '@nestjs/common'
+import type { INestApplication } from '@nestjs/common'
 import {
   afterAll,
   afterEach,
@@ -12,55 +12,40 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { StripeRequestError, StripeService } from '@/modules/sales/payments'
-import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
+import { registerCustomer } from '@tests/support/utils/account.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { addToCart, findSizeId, refusal } from '@tests/support/utils/cart.utils'
+import { findSizeId, refusal } from '@tests/support/utils/cart.utils'
+import { startWhileLocked } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
-  resetDatabase,
-  startWhileLocked,
-} from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
-import { FULL_PRICE, PICKUP_ORDER } from '@tests/support/utils/orders.constants'
+  FULL_PRICE,
+  LOCK_ORDERS,
+  PICKUP_ORDER,
+  STOCK,
+} from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
-  findToken,
-  selectRows,
-  sendOrder,
+  removeSalesData,
 } from '@tests/support/utils/orders.utils'
-import {
-  PAY_ORDER,
-  PAYMENT_STATUS_OF,
-} from '@tests/support/utils/payments.constants'
 import type {
-  FakeSession,
   FakeStripe,
+  PlacedOrder,
 } from '@tests/support/utils/payments.types'
-import { fakeStripe, toPaidSession } from '@tests/support/utils/payments.utils'
+import {
+  ageOrders,
+  endPages,
+  fakeStripe,
+  findPayments,
+  findPaymentState,
+  openSession,
+  paymentStateOf,
+  payOrder,
+  placeOnlineOrder,
+  toPaidSession,
+} from '@tests/support/utils/payments.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
-const STOCK = 5
-
-function stateOf(status: string, paymentStatus: string): object {
-  return { data: { orderByToken: { status, paymentStatus } } }
-}
-
-const LOCK_ORDERS = 'select from orders for update'
-
-const ONLINE_ORDER = {
-  ...PICKUP_ORDER,
-  paymentMethod: 'ONLINE',
-  expectedTotal: FULL_PRICE,
-}
-
 const CONFLICT = refusal('CONFLICT')
-
-interface Placed {
-  id: string
-  number: number
-  token: string
-  requestId: string
-}
 
 describe('online payment', () => {
   let app: INestApplication
@@ -69,13 +54,7 @@ describe('online payment', () => {
   let size: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -88,10 +67,7 @@ describe('online payment', () => {
     acceptEveryCall()
     stripe = fakeStripe(app)
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query(`update product_sizes set stock = ${STOCK}`)
   })
 
@@ -107,72 +83,26 @@ describe('online payment', () => {
     await database.db.$client.query(text)
   }
 
-  async function order(input: object = {}, cookie = ''): Promise<Placed> {
-    const cart = await addToCart(app, size, 1, cookie)
-    const requestId = randomUUID()
-
-    await sendOrder(
-      app,
-      { ...ONLINE_ORDER, ...input, requestId },
-      cookie || cart.cookie,
-    )
-
-    const { rows } = await database.db.$client.query<{
-      id: string
-      number: number
-    }>('select id, number from orders where request_id = $1', [requestId])
-
-    const [row] = rows
-
-    if (!row) throw new Error('No order was made')
-
-    return { ...row, requestId, token: await findToken(app, row.id) }
-  }
-
-  function pay(input: object, cookie = ''): Promise<unknown> {
-    return askAs(app, cookie, PAY_ORDER, { input })
-  }
-
-  async function openSession(placed: Placed): Promise<FakeSession> {
-    await pay({ token: placed.token })
-
-    const session = stripe.sessions.at(-1)
-
-    if (!session) throw new Error('No session was made')
-
-    return session
-  }
-
-  function age(interval: string): Promise<void> {
-    return query(
-      `update orders set created_at = now() - interval '${interval}'`,
-    )
-  }
-
-  function findState({ token }: Placed): Promise<unknown> {
-    return askAs(app, '', PAYMENT_STATUS_OF, { input: { token } })
-  }
-
-  function findPayments(): Promise<unknown[]> {
-    return selectRows(app, 'select status from payments order by created_at')
+  function order(input: object = {}, cookie = ''): Promise<PlacedOrder> {
+    return placeOnlineOrder(app, size, input, cookie)
   }
 
   describe('payOrder', () => {
     test('answers the page of a session for the link of the letter', async () => {
       const placed = await order()
 
-      const reply = await pay({ token: placed.token })
+      const reply = await payOrder(app, { token: placed.token })
 
       expect(reply).toEqual({
         data: { payOrder: { url: 'https://checkout.stripe.test/1' } },
       })
-      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+      expect(await findPayments(app)).toEqual([{ status: 'OPEN' }])
     })
 
     test('asks Stripe for cards, the total and the number of the order', async () => {
       const placed = await order()
 
-      await pay({ token: placed.token })
+      await payOrder(app, { token: placed.token })
 
       const [request] = stripe.requests
       const lifetime = (request?.expires_at ?? 0) - Date.now() / 1000
@@ -204,7 +134,7 @@ describe('online payment', () => {
     test('lets the form that made the order pay it', async () => {
       const { requestId } = await order()
 
-      expect(await pay({ requestId })).toMatchObject({
+      expect(await payOrder(app, { requestId })).toMatchObject({
         data: { payOrder: { url: expect.any(String) } },
       })
     })
@@ -214,11 +144,13 @@ describe('online payment', () => {
       const other = await registerCustomer(app, 'x@example.com', 'secret123')
       const { id } = await order({}, owner)
 
-      expect(await pay({ orderId: id }, other)).toMatchObject(
+      expect(await payOrder(app, { orderId: id }, other)).toMatchObject(
         refusal('NOT_FOUND'),
       )
-      expect(await pay({ orderId: id })).toMatchObject(refusal('NOT_FOUND'))
-      expect(await pay({ orderId: id }, owner)).toMatchObject({
+      expect(await payOrder(app, { orderId: id })).toMatchObject(
+        refusal('NOT_FOUND'),
+      )
+      expect(await payOrder(app, { orderId: id }, owner)).toMatchObject({
         data: { payOrder: { url: expect.any(String) } },
       })
     })
@@ -228,7 +160,7 @@ describe('online payment', () => {
       async (name) => {
         await order()
 
-        expect(await pay({ [name]: randomUUID() })).toMatchObject(
+        expect(await payOrder(app, { [name]: randomUUID() })).toMatchObject(
           refusal('NOT_FOUND'),
         )
       },
@@ -238,7 +170,7 @@ describe('online payment', () => {
       ['no proof', {}],
       ['two proofs', { token: 'a-token', requestId: randomUUID() }],
     ])('refuses %s', async (_name, input) => {
-      expect(await pay(input)).toMatchObject({
+      expect(await payOrder(app, input)).toMatchObject({
         errors: [{ extensions: { code: 'VALIDATION_FAILED' } }],
       })
     })
@@ -252,15 +184,15 @@ describe('online payment', () => {
       const { token } = await order()
       await query(`update orders set ${change}`)
 
-      expect(await pay({ token })).toMatchObject(CONFLICT)
+      expect(await payOrder(app, { token })).toMatchObject(CONFLICT)
       expect(stripe.sessions).toHaveLength(0)
     })
 
     test('answers the same page to a second call', async () => {
       const { token } = await order()
 
-      const first = await pay({ token })
-      const second = await pay({ token })
+      const first = await payOrder(app, { token })
+      const second = await payOrder(app, { token })
 
       expect(second).toEqual(first)
       expect(stripe.sessions).toHaveLength(1)
@@ -272,15 +204,15 @@ describe('online payment', () => {
       const results = await startWhileLocked(
         database,
         LOCK_ORDERS,
-        () => pay({ token }),
-        () => pay({ token }),
+        () => payOrder(app, { token }),
+        () => payOrder(app, { token }),
       )
 
       const [first, second] = results
 
       expect(first).toEqual(second)
       expect(JSON.stringify(first)).toContain('https://checkout.stripe.test/1')
-      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+      expect(await findPayments(app)).toEqual([{ status: 'OPEN' }])
     })
 
     test('closes the attempt that Stripe refused and makes another', async () => {
@@ -289,9 +221,9 @@ describe('online payment', () => {
         .spyOn(app.get(StripeService), 'createSession')
         .mockRejectedValueOnce(new StripeRequestError('a refusal', undefined))
 
-      expect(await pay({ token })).toMatchObject(refusal('INTERNAL'))
-      expect(await findPayments()).toEqual([{ status: 'EXPIRED' }])
-      expect(await pay({ token })).toMatchObject({
+      expect(await payOrder(app, { token })).toMatchObject(refusal('INTERNAL'))
+      expect(await findPayments(app)).toEqual([{ status: 'EXPIRED' }])
+      expect(await payOrder(app, { token })).toMatchObject({
         data: { payOrder: { url: expect.any(String) } },
       })
     })
@@ -304,23 +236,23 @@ describe('online payment', () => {
           new StripeRequestError('in use', 'idempotency_key_in_use'),
         )
 
-      await pay({ token })
+      await payOrder(app, { token })
 
-      expect(await findPayments()).toEqual([{ status: 'OPEN' }])
+      expect(await findPayments(app)).toEqual([{ status: 'OPEN' }])
     })
 
     test('makes a new page when the hour of the last one is over', async () => {
       const placed = await order()
-      const session = await openSession(placed)
-      await query("update payments set expires_at = now() - interval '1 min'")
+      const session = await openSession(app, stripe, placed)
+      await endPages(app)
 
-      const reply = await pay({ token: placed.token })
+      const reply = await payOrder(app, { token: placed.token })
 
       expect(reply).toMatchObject({
         data: { payOrder: { url: 'https://checkout.stripe.test/2' } },
       })
       expect(session.status).toBe('expired')
-      expect(await findPayments()).toEqual([
+      expect(await findPayments(app)).toEqual([
         { status: 'EXPIRED' },
         { status: 'OPEN' },
       ])
@@ -328,19 +260,23 @@ describe('online payment', () => {
 
     test('takes the money of an old page instead of making a new one', async () => {
       const placed = await order()
-      const session = await openSession(placed)
+      const session = await openSession(app, stripe, placed)
       Object.assign(session, toPaidSession(session))
-      await query("update payments set expires_at = now() - interval '1 min'")
+      await endPages(app)
 
-      expect(await pay({ token: placed.token })).toMatchObject(CONFLICT)
+      expect(await payOrder(app, { token: placed.token })).toMatchObject(
+        CONFLICT,
+      )
       expect(stripe.sessions).toHaveLength(1)
-      expect(await findState(placed)).toEqual(stateOf('PROCESSING', 'PAID'))
+      expect(await findPaymentState(app, placed)).toEqual(
+        paymentStateOf('PROCESSING', 'PAID'),
+      )
     })
 
     test('keeps the new page when a slow call finds the old one over', async () => {
       const placed = await order()
-      await openSession(placed)
-      await query("update payments set expires_at = now() - interval '1 min'")
+      await openSession(app, stripe, placed)
+      await endPages(app)
 
       const { db } = database
       const transaction = db.transaction.bind(db)
@@ -356,14 +292,14 @@ describe('online payment', () => {
         return result
       })
 
-      const slow = pay({ token: placed.token })
+      const slow = payOrder(app, { token: placed.token })
       await reached.promise
-      const fast = await pay({ token: placed.token })
+      const fast = await payOrder(app, { token: placed.token })
       released.resolve()
 
       expect(await slow).toEqual(fast)
       expect(stripe.sessions.at(-1)?.status).toBe('open')
-      expect(await findPayments()).toEqual([
+      expect(await findPayments(app)).toEqual([
         { status: 'EXPIRED' },
         { status: 'OPEN' },
       ])
@@ -371,21 +307,21 @@ describe('online payment', () => {
 
     test('makes no new page for an order that waited too long', async () => {
       const { token } = await order()
-      await age('2 hours')
+      await ageOrders(app, '2 hours')
 
-      const reply = await pay({ token })
+      const reply = await payOrder(app, { token })
 
       expect(reply).toMatchObject(CONFLICT)
       expect(stripe.sessions).toHaveLength(0)
-      expect(await findPayments()).toEqual([])
+      expect(await findPayments(app)).toEqual([])
     })
 
     test('still answers a good page of an order that waited too long', async () => {
       const { token } = await order()
-      const first = await pay({ token })
-      await age('2 hours')
+      const first = await payOrder(app, { token })
+      await ageOrders(app, '2 hours')
 
-      const second = await pay({ token })
+      const second = await payOrder(app, { token })
 
       expect(second).toEqual(first)
     })
@@ -394,9 +330,10 @@ describe('online payment', () => {
       jest.restoreAllMocks()
       const requestId = randomUUID()
 
-      for (let call = 0; call < 10; call += 1) await pay({ requestId })
+      for (let call = 0; call < 10; call += 1)
+        await payOrder(app, { requestId })
 
-      expect(await pay({ requestId })).toMatchObject(
+      expect(await payOrder(app, { requestId })).toMatchObject(
         refusal('TOO_MANY_REQUESTS'),
       )
     })
@@ -408,12 +345,12 @@ describe('online payment', () => {
         .mockRejectedValueOnce(
           new StripeRequestError('in use', 'idempotency_key_in_use'),
         )
-      await pay({ token })
+      await payOrder(app, { token })
       await query("update payments set expires_at = now() + interval '10 min'")
 
-      await pay({ token })
+      await payOrder(app, { token })
 
-      expect(await findPayments()).toEqual([
+      expect(await findPayments(app)).toEqual([
         { status: 'EXPIRED' },
         { status: 'OPEN' },
       ])

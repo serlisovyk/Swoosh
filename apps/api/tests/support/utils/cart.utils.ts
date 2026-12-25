@@ -2,7 +2,7 @@ import type { INestApplication } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { postQuery } from './app.utils'
 import { createProduct, insertCategory, registerAdmin } from './products.utils'
-import { ADD_TO_CART } from './cart.constants'
+import { ADD_TO_CART, CART } from './cart.constants'
 import type { CartReply } from './cart.types'
 
 export function refusal(code: string, fields?: object): object {
@@ -73,4 +73,40 @@ export async function setStock(
       stock,
       sizeId,
     ])
+}
+
+export async function readCart(
+  app: INestApplication,
+  cookie: string,
+): Promise<unknown> {
+  const { body } = await askCart(app, CART, undefined, cookie)
+
+  return body
+}
+
+export function cartOf(...items: object[]): object {
+  return { items }
+}
+
+export async function findCarts(app: INestApplication): Promise<unknown[]> {
+  const { rows } = await app
+    .get(DatabaseService)
+    .db.$client.query<object>(
+      'select user_id as "userId", token_hash as "tokenHash" from carts',
+    )
+
+  return rows
+}
+
+export async function findStock(
+  app: INestApplication,
+  sizeId: string,
+): Promise<unknown[]> {
+  const { rows } = await app
+    .get(DatabaseService)
+    .db.$client.query<object>('select stock from product_sizes where id = $1', [
+      sizeId,
+    ])
+
+  return rows
 }

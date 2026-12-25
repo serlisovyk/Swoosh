@@ -11,26 +11,31 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import { postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { addToCart, askCart, findSizeId } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADDRESS,
   COURIER_ORDER,
+  DISCOUNT,
   FULL_PRICE,
+  ITEMS_TOTAL,
   PICKUP_ORDER,
   REDUCED_OLD_PRICE,
   REDUCED_PRICE,
+  SUBTOTAL,
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
+  fillOrderCart,
+  findOrderStock,
   insertPromoCode,
+  removeSalesData,
   selectRows,
   sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { APPLY_PROMO_CODE } from '@tests/support/utils/promo-codes.constants'
+import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const REDUCED_LINE = {
@@ -71,13 +76,7 @@ describe('createOrder', () => {
   let full: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -90,11 +89,7 @@ describe('createOrder', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from promo_codes')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query('update product_sizes set stock = 5')
     await query(`update products set price = ${REDUCED_PRICE},
       name = 'Air Max', is_withdrawn = false where slug = 'air-max'`)
@@ -108,29 +103,13 @@ describe('createOrder', () => {
     await app.close()
   })
 
+  function fillCart(cookie = ''): Promise<string> {
+    return fillOrderCart(app, reduced, full, cookie)
+  }
+
   function query(text: string): Promise<unknown> {
     return database.db.$client.query(text)
   }
-
-  async function fillCart(cookie = ''): Promise<string> {
-    const first = await addToCart(app, reduced, 2, cookie)
-
-    await addToCart(app, full, 1, first.cookie || cookie)
-
-    return first.cookie || cookie
-  }
-
-  async function readStock(): Promise<unknown[]> {
-    return selectRows(
-      app,
-      `select stock from product_sizes
-       where id in ('${reduced}', '${full}') order by stock`,
-    )
-  }
-
-  const SUBTOTAL = 2 * REDUCED_OLD_PRICE + FULL_PRICE
-  const DISCOUNT = 2 * (REDUCED_OLD_PRICE - REDUCED_PRICE)
-  const ITEMS_TOTAL = SUBTOTAL - DISCOUNT
 
   test('orders the cart of a guest for pickup', async () => {
     const cookie = await fillCart()
@@ -159,7 +138,10 @@ describe('createOrder', () => {
       }),
     )
     expect(reply.setCookie).toBe('')
-    expect(await readStock()).toEqual([{ stock: 3 }, { stock: 4 }])
+    expect(await findOrderStock(app, reduced, full)).toEqual([
+      { stock: 3 },
+      { stock: 4 },
+    ])
     expect(await selectRows(app, 'select id from carts')).toEqual([])
     expect(await selectRows(app, 'select user_id from orders')).toEqual([
       { user_id: null },
@@ -244,7 +226,7 @@ describe('createOrder', () => {
 
     const cookie = await fillCart()
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
 
     const promoDiscount = Math.round(FULL_PRICE / 2)
     const total = ITEMS_TOTAL - promoDiscount + 0
@@ -275,7 +257,7 @@ describe('createOrder', () => {
 
     const { cookie } = await addToCart(app, full, 2)
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
 
     const reply = await sendOrder(
       app,
@@ -293,7 +275,7 @@ describe('createOrder', () => {
 
     const { cookie } = await addToCart(app, full, 1)
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
 
     const reply = await sendOrder(
       app,
@@ -311,7 +293,7 @@ describe('createOrder', () => {
 
     const { cookie } = await addToCart(app, full, 1)
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
     await query('update promo_codes set is_active = false')
 
     const reply = await sendOrder(

@@ -10,33 +10,34 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
+import { postQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import {
   addToCart,
-  askCart,
   findSizeId,
   refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADDRESS,
   COURIER_ORDER,
   CREATE_ORDER,
   FULL_PRICE,
+  ITEMS_TOTAL,
   PICKUP_ORDER,
-  REDUCED_OLD_PRICE,
   REDUCED_PRICE,
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
+  fillOrderCart,
+  findOrderStock,
   insertPromoCode,
+  removeSalesData,
   selectRows,
   sendOrder,
 } from '@tests/support/utils/orders.utils'
-import { APPLY_PROMO_CODE } from '@tests/support/utils/promo-codes.constants'
+import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 function invalid(fields: object): object {
@@ -50,13 +51,7 @@ describe('createOrder', () => {
   let full: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -69,11 +64,7 @@ describe('createOrder', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from promo_codes')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query('update product_sizes set stock = 5')
     await query(`update products set price = ${REDUCED_PRICE},
       name = 'Air Max', is_withdrawn = false where slug = 'air-max'`)
@@ -87,29 +78,13 @@ describe('createOrder', () => {
     await app.close()
   })
 
+  function fillCart(cookie = ''): Promise<string> {
+    return fillOrderCart(app, reduced, full, cookie)
+  }
+
   function query(text: string): Promise<unknown> {
     return database.db.$client.query(text)
   }
-
-  async function fillCart(cookie = ''): Promise<string> {
-    const first = await addToCart(app, reduced, 2, cookie)
-
-    await addToCart(app, full, 1, first.cookie || cookie)
-
-    return first.cookie || cookie
-  }
-
-  async function readStock(): Promise<unknown[]> {
-    return selectRows(
-      app,
-      `select stock from product_sizes
-       where id in ('${reduced}', '${full}') order by stock`,
-    )
-  }
-
-  const SUBTOTAL = 2 * REDUCED_OLD_PRICE + FULL_PRICE
-  const DISCOUNT = 2 * (REDUCED_OLD_PRICE - REDUCED_PRICE)
-  const ITEMS_TOTAL = SUBTOTAL - DISCOUNT
 
   test.each([
     ['a changed price', `update products set price = 8000`],
@@ -119,7 +94,7 @@ describe('createOrder', () => {
 
     const cookie = await fillCart()
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
 
     const total = ITEMS_TOTAL - Math.round(FULL_PRICE / 10)
 
@@ -180,7 +155,7 @@ describe('createOrder', () => {
 
     const cookie = await fillCart()
 
-    await askCart(app, APPLY_PROMO_CODE, { input: { code: 'sale' } }, cookie)
+    await applyCode(app, 'sale', cookie)
     await change()
 
     const reply = await sendOrder(
@@ -200,7 +175,10 @@ describe('createOrder', () => {
   async function expectNothingDone(): Promise<void> {
     expect(await selectRows(app, 'select id from orders')).toEqual([])
     expect(await selectRows(app, 'select id from carts')).toHaveLength(1)
-    expect(await readStock()).toEqual([{ stock: 5 }, { stock: 5 }])
+    expect(await findOrderStock(app, reduced, full)).toEqual([
+      { stock: 5 },
+      { stock: 5 },
+    ])
     expect(await selectRows(app, 'select uses from promo_codes')).toEqual([
       { uses: 0 },
     ])

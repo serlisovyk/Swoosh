@@ -38,19 +38,49 @@ export async function createOrderProducts(
   return admin
 }
 
-export async function placeOrder(
+export async function removeSalesData(app: INestApplication): Promise<void> {
+  const { $client } = app.get(DatabaseService).db
+
+  await $client.query('delete from orders')
+  await $client.query('delete from carts')
+  await $client.query('delete from promo_codes')
+  await $client.query('delete from pgboss.job')
+  await $client.query("delete from users where email <> 'admin@example.com'")
+}
+
+export async function fillOrderCart(
   app: INestApplication,
-  sizeId: string,
-  input: object,
+  reducedSizeId: string,
+  fullSizeId: string,
   cookie = '',
 ): Promise<string> {
-  const cart = await addToCart(app, sizeId, 1, cookie)
+  const first = await addToCart(app, reducedSizeId, 2, cookie)
 
-  const owner = cookie || cart.cookie
+  await addToCart(app, fullSizeId, 1, first.cookie || cookie)
 
+  return first.cookie || cookie
+}
+
+export function findOrderStock(
+  app: INestApplication,
+  reducedSizeId: string,
+  fullSizeId: string,
+): Promise<unknown[]> {
+  return selectRows(
+    app,
+    `select stock from product_sizes
+     where id in ('${reducedSizeId}', '${fullSizeId}') order by stock`,
+  )
+}
+
+export async function placeCartOrder(
+  app: INestApplication,
+  input: object,
+  cookie: string,
+): Promise<string> {
   const requestId = randomUUID()
 
-  const { body } = await sendOrder(app, { ...input, requestId }, owner)
+  const { body } = await sendOrder(app, { ...input, requestId }, cookie)
 
   const { rows } = await app
     .get(DatabaseService)
@@ -64,6 +94,17 @@ export async function placeOrder(
   if (!order) throw new Error(JSON.stringify(body))
 
   return order.id
+}
+
+export async function placeOrder(
+  app: INestApplication,
+  sizeId: string,
+  input: object,
+  cookie = '',
+): Promise<string> {
+  const cart = await addToCart(app, sizeId, 1, cookie)
+
+  return placeCartOrder(app, input, cookie || cart.cookie)
 }
 
 export async function confirmEmail(

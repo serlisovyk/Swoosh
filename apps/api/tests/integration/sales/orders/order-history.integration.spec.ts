@@ -11,11 +11,9 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { findSizeId, refusal } from '@tests/support/utils/cart.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
-import { createJobsApp } from '@tests/support/utils/jobs.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADDRESS,
   COURIER_ORDER,
@@ -31,6 +29,7 @@ import {
   createOrderProducts,
   findToken,
   placeOrder,
+  removeSalesData,
 } from '@tests/support/utils/orders.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
@@ -59,13 +58,7 @@ describe('order history', () => {
   let size: string
 
   beforeAll(async () => {
-    const emptyApp = await createJobsApp()
-
-    await resetDatabase(emptyApp.get(DatabaseService))
-
-    await emptyApp.close()
-
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
 
     await createOrderProducts(app)
@@ -77,10 +70,7 @@ describe('order history', () => {
     acceptCaptcha()
     acceptEveryCall()
 
-    await query('delete from orders')
-    await query('delete from carts')
-    await query('delete from pgboss.job')
-    await query("delete from users where email <> 'admin@example.com'")
+    await removeSalesData(app)
     await query('update product_sizes set stock = 50')
     await query(`update products set price = ${REDUCED_PRICE},
       slug = 'air-max', is_withdrawn = false where name = 'Air Max'`)

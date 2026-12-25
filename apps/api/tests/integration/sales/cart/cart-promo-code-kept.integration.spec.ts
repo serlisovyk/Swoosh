@@ -17,7 +17,6 @@ import {
   CLEAR_CART,
   REMOVE_CART_ITEM,
 } from '@tests/support/utils/cart.constants'
-import type { CartReply } from '@tests/support/utils/cart.types'
 import {
   addToCart,
   askCart,
@@ -26,28 +25,24 @@ import {
 } from '@tests/support/utils/cart.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
-  createProduct,
-  insertCategory,
-  registerAdmin,
-} from '@tests/support/utils/products.utils'
+  FULL_PRICE,
+  REDUCED_PRICE,
+} from '@tests/support/utils/orders.constants'
+import { createOrderProducts } from '@tests/support/utils/orders.utils'
 import {
   APPLY_PROMO_CODE,
-  PRICED_CART,
   REMOVE_PROMO_CODE,
 } from '@tests/support/utils/promo-codes.constants'
+import {
+  appliedTo,
+  applyCode,
+  cartWith,
+  changeCode,
+  fillPricedCart,
+  insertCode,
+  readPricedCart,
+} from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const FULL_PRICE = 10_001
-const PRICE = 9000
-const OLD_PRICE = 12_000
-
-function appliedTo(code: string, discount: number, problem?: string): object {
-  return { code, discount, problem: problem ?? null }
-}
-
-function cartWith(operation: string, cart: object): object {
-  return { data: { [operation]: cart } }
-}
 
 describe('the promo code of a cart', () => {
   let app: INestApplication
@@ -61,23 +56,7 @@ describe('the promo code of a cart', () => {
 
     await resetDatabase(database)
 
-    const admin = await registerAdmin(app)
-    const categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
-
-    await createProduct(app, admin, categoryId, {
-      price: PRICE,
-      oldPrice: OLD_PRICE,
-    })
-
-    await createProduct(app, admin, categoryId, {
-      name: 'Forum',
-      slug: 'forum',
-      price: FULL_PRICE,
-      oldPrice: null,
-      colors: [{ name: 'Green', hex: '#00ff00', sizes: [40, 41, 42] }],
-    })
-
-    jest.restoreAllMocks()
+    await createOrderProducts(app)
 
     reduced = await findSizeId(app, 'White', 42.5)
     full = await findSizeId(app, 'Green', 40)
@@ -108,72 +87,43 @@ describe('the promo code of a cart', () => {
     await database.db.$client.query(text, values)
   }
 
-  async function insertCode(code: string, changes = ''): Promise<void> {
-    await query(
-      'insert into promo_codes (code, percent, is_active) values ($1, 10, true)',
-      [code],
-    )
-
-    if (changes) await changeCode(code, changes)
-  }
-
-  async function changeCode(code: string, changes: string): Promise<void> {
-    await query(`update promo_codes set ${changes} where code = $1`, [code])
-  }
-
-  function apply(code: string, cookie: string): Promise<CartReply> {
-    return askCart(app, APPLY_PROMO_CODE, { input: { code } }, cookie)
-  }
-
-  async function read(cookie: string): Promise<unknown> {
-    const { body } = await askCart(app, PRICED_CART, undefined, cookie)
-
-    return body
-  }
-
-  async function fillCart(cookie = ''): Promise<string> {
-    const reply = await addToCart(app, reduced, 1, cookie)
-
-    const kept = reply.cookie || cookie
-
-    await addToCart(app, full, 1, kept)
-
-    return kept
+  function fillCart(cookie = ''): Promise<string> {
+    return fillPricedCart(app, reduced, full, cookie)
   }
 
   test('keeps a code that stops to fit and counts it again', async () => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const cookie = await fillCart()
 
-    await apply('SAVE', cookie)
-    await changeCode('SAVE', 'is_active = false')
+    await applyCode(app, 'SAVE', cookie)
+    await changeCode(app, 'SAVE', 'is_active = false')
 
-    expect(await read(cookie)).toMatchObject(
+    expect(await readPricedCart(app, cookie)).toMatchObject(
       cartWith('cart', {
-        total: PRICE + FULL_PRICE,
+        total: REDUCED_PRICE + FULL_PRICE,
         promoCode: appliedTo('SAVE', 0, 'SWITCHED_OFF'),
       }),
     )
 
-    await changeCode('SAVE', 'is_active = true')
+    await changeCode(app, 'SAVE', 'is_active = true')
 
-    expect(await read(cookie)).toMatchObject(
+    expect(await readPricedCart(app, cookie)).toMatchObject(
       cartWith('cart', { promoCode: appliedTo('SAVE', 1000) }),
     )
   })
 
   test('keeps a code while the lines change', async () => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const cookie = await fillCart()
 
-    await apply('SAVE', cookie)
+    await applyCode(app, 'SAVE', cookie)
     await askCart(app, REMOVE_CART_ITEM, { input: { sizeId: full } }, cookie)
 
-    expect(await read(cookie)).toMatchObject(
+    expect(await readPricedCart(app, cookie)).toMatchObject(
       cartWith('cart', {
-        total: PRICE,
+        total: REDUCED_PRICE,
         promoCode: appliedTo('SAVE', 0, 'NO_FULL_PRICE_ITEMS'),
       }),
     )
@@ -181,23 +131,23 @@ describe('the promo code of a cart', () => {
     await askCart(app, CLEAR_CART, undefined, cookie)
     await addToCart(app, full, 1, cookie)
 
-    expect(await read(cookie)).toMatchObject(
+    expect(await readPricedCart(app, cookie)).toMatchObject(
       cartWith('cart', { promoCode: appliedTo('SAVE', 1000) }),
     )
   })
 
   test('takes the code out', async () => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const cookie = await fillCart()
 
-    await apply('SAVE', cookie)
+    await applyCode(app, 'SAVE', cookie)
 
     const reply = await askCart(app, REMOVE_PROMO_CODE, undefined, cookie)
 
     expect(reply.body).toMatchObject(
       cartWith('removePromoCode', {
-        total: PRICE + FULL_PRICE,
+        total: REDUCED_PRICE + FULL_PRICE,
         promoCode: null,
       }),
     )
@@ -213,22 +163,22 @@ describe('the promo code of a cart', () => {
   })
 
   test('works the same for a signed-in buyer', async () => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const session = await registerCustomer(app, 'buyer@example.com', 'secret1')
 
     await fillCart(session)
 
-    const applied = await apply('save', session)
+    const applied = await applyCode(app, 'save', session)
 
     expect(applied.body).toMatchObject(
       cartWith('applyPromoCode', { promoCode: appliedTo('SAVE', 1000) }),
     )
-    expect(await read(session)).toMatchObject(
+    expect(await readPricedCart(app, session)).toMatchObject(
       cartWith('cart', { promoCode: appliedTo('SAVE', 1000) }),
     )
 
-    const refused = await apply('OTHER', session)
+    const refused = await applyCode(app, 'OTHER', session)
 
     expect(refused.body).toMatchObject(
       refusal('VALIDATION_FAILED', { code: 'INVALID' }),
@@ -242,12 +192,12 @@ describe('the promo code of a cart', () => {
   })
 
   test('brings the cart of the guest along when a buyer applies', async () => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const session = await registerCustomer(app, 'buyer@example.com', 'secret1')
     const guest = await fillCart()
 
-    const reply = await apply('SAVE', `${session}; ${guest}`)
+    const reply = await applyCode(app, 'SAVE', `${session}; ${guest}`)
 
     expect(reply.body).toMatchObject(
       cartWith('applyPromoCode', {
@@ -279,7 +229,7 @@ describe('the promo code of a cart', () => {
     ['applying', APPLY_PROMO_CODE, { input: { code: 'SAVE' } }],
     ['removing', REMOVE_PROMO_CODE, undefined],
   ])('prolongs the cart by %s', async (_, operation, variables) => {
-    await insertCode('SAVE')
+    await insertCode(app, 'SAVE')
 
     const cookie = await fillCart()
 
@@ -298,20 +248,20 @@ describe('the promo code of a cart', () => {
     ['replaces the code of the buyer', 'GUEST', 'OWN', 'GUEST'],
     ['keeps the code of the buyer without another', '', 'OWN', 'OWN'],
   ])('%s on a join', async (_, guestCode, ownCode, kept) => {
-    await insertCode('OWN')
-    await insertCode('GUEST')
+    await insertCode(app, 'OWN')
+    await insertCode(app, 'GUEST')
 
     const session = await registerCustomer(app, 'buyer@example.com', 'secret1')
 
     await fillCart(session)
 
-    if (ownCode) await apply(ownCode, session)
+    if (ownCode) await applyCode(app, ownCode, session)
 
     const guest = await fillCart()
 
-    if (guestCode) await apply(guestCode, guest)
+    if (guestCode) await applyCode(app, guestCode, guest)
 
-    expect(await read(`${session}; ${guest}`)).toMatchObject(
+    expect(await readPricedCart(app, `${session}; ${guest}`)).toMatchObject(
       cartWith('cart', { promoCode: appliedTo(kept, 2000) }),
     )
   })

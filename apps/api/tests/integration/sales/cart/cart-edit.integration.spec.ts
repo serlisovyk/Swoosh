@@ -12,7 +12,6 @@ import {
 import { DatabaseService } from '@/common/database'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import {
-  CART,
   CHANGE_CART_ITEM,
   CLEAR_CART,
   EMPTY_CART,
@@ -24,6 +23,7 @@ import {
   askCart,
   createCartProduct,
   findSizeId,
+  readCart,
   refusal,
   setStock,
 } from '@tests/support/utils/cart.utils'
@@ -89,12 +89,6 @@ describe('changes of a cart', () => {
     return askCart(app, REMOVE_CART_ITEM, { input: { sizeId } }, cookie)
   }
 
-  async function read(cookie: string): Promise<unknown> {
-    const { body } = await askCart(app, CART, undefined, cookie)
-
-    return body
-  }
-
   async function countCarts(): Promise<number> {
     const { rowCount } = await database.db.$client.query('select from carts')
 
@@ -147,7 +141,7 @@ describe('changes of a cart', () => {
     expect(reply.body).toMatchObject(
       refusal('VALIDATION_FAILED', { quantity: 'INVALID' }),
     )
-    expect(await read(cookie)).toMatchObject({
+    expect(await readCart(app, cookie)).toMatchObject({
       data: { cart: { items: [{ quantity: 3 }, { quantity: 1 }] } },
     })
   })
@@ -210,7 +204,7 @@ describe('changes of a cart', () => {
     const reply = await askCart(app, CLEAR_CART, undefined, cookie)
 
     expect(reply.body).toEqual({ data: { clearCart: EMPTY_CART } })
-    expect(await read(cookie)).toEqual({ data: { cart: EMPTY_CART } })
+    expect(await readCart(app, cookie)).toEqual({ data: { cart: EMPTY_CART } })
   })
 
   test('stores nothing when a guest without a cart removes or clears', async () => {
@@ -230,7 +224,7 @@ describe('changes of a cart', () => {
     await remove(white, other.cookie)
     await askCart(app, CLEAR_CART, undefined, other.cookie)
 
-    expect(await read(first.cookie)).toMatchObject({
+    expect(await readCart(app, first.cookie)).toMatchObject({
       data: { cart: { items: [{ quantity: 3 }, { quantity: 1 }] } },
     })
   })
