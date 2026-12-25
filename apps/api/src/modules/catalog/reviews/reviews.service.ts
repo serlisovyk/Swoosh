@@ -25,10 +25,7 @@ import { toAdminReviews, toOwnReviews, toReviews } from './reviews.utils'
 import type { ReviewStatus } from './reviews.enums'
 import {
   FIELDS_BY_CONSTRAINT,
-  NOT_RECEIVED_MESSAGE,
-  PHOTOS_PENDING_MESSAGE,
   REVIEW_NOT_FOUND_MESSAGE,
-  REVIEWED_PRODUCT_NOT_FOUND_MESSAGE,
 } from './reviews.constants'
 import type { ReviewRow } from './reviews.types'
 import { ReviewPhotosService } from './photos'
@@ -225,7 +222,7 @@ export class ReviewsService {
       throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
     }
 
-    throw new ConflictException(PHOTOS_PENDING_MESSAGE)
+    throw new ConflictException('The photos are not processed yet')
   }
 
   private async loadOwnReview(row: ReviewRow): Promise<OwnReview> {
@@ -255,7 +252,7 @@ export class ReviewsService {
     const isOnSale = await this.isOnSale(productId)
 
     if (!isOnSale) {
-      throw new NotFoundException(REVIEWED_PRODUCT_NOT_FOUND_MESSAGE)
+      throw new NotFoundException('Product not found')
     }
 
     const isReceived = await this.ordersService.hasCompletedOrderWithProduct(
@@ -263,7 +260,9 @@ export class ReviewsService {
       productId,
     )
 
-    if (!isReceived) throw new ForbiddenException(NOT_RECEIVED_MESSAGE)
+    if (!isReceived) {
+      throw new ForbiddenException('The product was not received')
+    }
   }
 
   private async isOnSale(productId: string): Promise<boolean> {

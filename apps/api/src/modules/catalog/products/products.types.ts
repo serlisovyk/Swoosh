@@ -12,11 +12,6 @@ import type {
   RatingCount,
 } from './products.models'
 
-export interface ReturnedStock {
-  sizeId: string | null
-  quantity: number
-}
-
 export type ProductSlugRow = Pick<ProductRow, 'id' | 'slug'>
 
 export type NewProductRow = typeof products.$inferInsert
@@ -29,6 +24,13 @@ export type NewPhotoRow = typeof productPhotos.$inferInsert
 
 export type PhotoRow = typeof productPhotos.$inferSelect
 
+export type SizeRow = typeof productSizes.$inferSelect
+
+export interface ReturnedStock {
+  sizeId: string | null
+  quantity: number
+}
+
 export interface ColorToSave extends ColorInput {
   id: string
 }
@@ -36,8 +38,6 @@ export interface ColorToSave extends ColorInput {
 export interface RatingCountOfProduct extends RatingCount {
   productId: string
 }
-
-export type SizeRow = typeof productSizes.$inferSelect
 
 export interface ColorSizeRow {
   color: typeof productColors.$inferSelect
