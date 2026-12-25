@@ -21,7 +21,10 @@ ways. The storefront follows its Figma design almost one to one.
   `ButtonLink`.
 - The same design colors stay in the small texts of `Badge` and of the counter. White on orange, in
   the orange `Badge` and the counter of `IconButton`, is 2.9 to 1. The text of the outlined badges
-  on white is 2.9 to 1 in orange, 3.3 in green and 4.0 in red. No other look is excepted.
+  on white is 2.9 to 1 in orange, 3.3 in green and 4.0 in red.
+- The border of an empty field, checkbox and radio and the outline of an empty star in `RatingInput`
+  keep the color of the design: about 1.45 to 1 on white, where WCAG AA asks for 3. No other look is
+  excepted.
 
 Rejected:
 
