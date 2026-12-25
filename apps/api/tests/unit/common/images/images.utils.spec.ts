@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import sharp from 'sharp'
-import { toImageSizes } from '@/common/images/images.utils'
+import { toImageSizes } from '@/common/images'
 import {
   createCameraPicture,
   createCutPicture,

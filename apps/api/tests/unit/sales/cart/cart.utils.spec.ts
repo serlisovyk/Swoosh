@@ -1,11 +1,11 @@
 import { describe, expect, test } from '@jest/globals'
 import type { SizeWithProduct } from '@/modules/catalog/products'
-import type { CartItemRow } from '@/modules/sales/cart/cart.types'
 import {
+  type CartItemRow,
   joinItems,
   toCart,
   toFullPriceSum,
-} from '@/modules/sales/cart/cart.utils'
+} from '@/modules/sales/cart'
 
 function createSize(changes: Partial<SizeWithProduct> = {}): SizeWithProduct {
   return {

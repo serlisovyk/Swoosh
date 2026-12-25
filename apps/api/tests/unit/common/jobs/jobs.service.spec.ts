@@ -1,6 +1,6 @@
 import { ConfigService } from '@nestjs/config'
 import { describe, expect, test } from '@jest/globals'
-import { JobsService } from '@/common/jobs/jobs.service'
+import { JobsService } from '@/common/jobs'
 
 const CLOSED_PORT_URL = 'postgresql://swoosh:swoosh@127.0.0.1:1/swoosh'
 

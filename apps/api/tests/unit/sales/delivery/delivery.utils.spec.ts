@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toDeliveryPrice } from '@/modules/sales/delivery/delivery.utils'
+import { toDeliveryPrice } from '@/modules/sales/delivery'
 
 describe('toDeliveryPrice', () => {
   test.each([

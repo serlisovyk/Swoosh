@@ -11,11 +11,11 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { StorageService } from '@/common/storage'
-import { UploadsService } from '@/modules/platform/uploads'
 import {
+  UploadsService,
   toFileKey,
   toUploadKey,
-} from '@/modules/platform/uploads/uploads.utils'
+} from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import {

@@ -10,7 +10,7 @@ import {
 } from '@jest/globals'
 import { ARTICLE_PHOTOS_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
-import { IMAGE_TYPE } from '@/modules/platform/uploads/uploads.constants'
+import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import {

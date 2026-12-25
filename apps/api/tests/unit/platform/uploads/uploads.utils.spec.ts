@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { detectImageType } from '@/modules/platform/uploads/uploads.utils'
+import { detectImageType } from '@/modules/platform/uploads'
 import {
   HTML_FILE,
   JPEG_FILE,

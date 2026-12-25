@@ -1,6 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { PaginationInput } from '@/common/pagination/pagination.input'
-import { toPageWindow } from '@/common/pagination/pagination.utils'
+import { PaginationInput, toPageWindow } from '@/common/pagination'
 import { createValidationPipe } from '@/common/validation'
 
 function transform(input: object): Promise<unknown> {

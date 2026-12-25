@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import { createValidationPipe, ValidationException } from '@/common/validation'
-import { NewUserInput } from '@/modules/identity/users/users.input'
+import { NewUserInput } from '@/modules/identity/users'
 
 const INPUT = { email: 'buyer@example.com', password: 'secret123' }
 

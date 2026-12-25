@@ -9,7 +9,7 @@ import {
 } from '@jest/globals'
 import type { AppEnv } from '@/common/config'
 import { DatabaseService } from '@/common/database'
-import { EmailService } from '@/common/email/email.service'
+import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { waitForJob } from '@tests/support/utils/jobs.utils'

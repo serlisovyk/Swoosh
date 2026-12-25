@@ -11,7 +11,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { ORDER_BY_REQUEST_LIMIT } from '@/modules/sales/orders/orders.constants'
+import { ORDER_BY_REQUEST_LIMIT } from '@/modules/sales/orders'
 import { registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'

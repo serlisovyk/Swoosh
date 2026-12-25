@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toShortName } from '@/modules/catalog/reviews/reviews.utils'
+import { toShortName } from '@/modules/catalog/reviews'
 
 describe('toShortName', () => {
   test.each([

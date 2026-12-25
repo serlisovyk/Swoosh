@@ -3,9 +3,11 @@ import { Logger, ServiceUnavailableException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { DATABASE_CHECK_TIMEOUT_MS } from '@/modules/platform/system/system.constants'
-import { SystemRepository } from '@/modules/platform/system/system.repository'
-import { SystemService } from '@/modules/platform/system/system.service'
+import {
+  DATABASE_CHECK_TIMEOUT_MS,
+  SystemRepository,
+  SystemService,
+} from '@/modules/platform/system'
 
 const CLOSED_PORT = 1
 const SILENT_PORT = 54399

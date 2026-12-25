@@ -10,8 +10,7 @@ import {
 } from '@jest/globals'
 import { IsString } from 'class-validator'
 import { DatabaseService } from '@/common/database'
-import { JobsService } from '@/common/jobs/jobs.service'
-import type { JobDefinition } from '@/common/jobs/jobs.types'
+import { JobsService, type JobDefinition } from '@/common/jobs'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
 

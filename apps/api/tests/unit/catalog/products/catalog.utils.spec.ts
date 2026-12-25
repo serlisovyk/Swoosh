@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
-import { toOfferedGenders } from '@/modules/catalog/products/catalog/catalog.utils'
-import type { ProductGender } from '@/modules/catalog/products/products.types'
+import type { ProductGender } from '@/modules/catalog/products'
+import { toOfferedGenders } from '@/modules/catalog/products/catalog'
 
 describe('toOfferedGenders', () => {
   test.each<[ProductGender[], ProductGender[]]>([

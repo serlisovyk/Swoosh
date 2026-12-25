@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config'
 import { beforeEach, describe, expect, test } from '@jest/globals'
 import { sql } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database/database.service'
+import { DatabaseService } from '@/common/database'
 
 const CLOSED_PORT_URL = 'postgresql://swoosh:swoosh@127.0.0.1:1/swoosh'
 

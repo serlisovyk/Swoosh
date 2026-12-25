@@ -11,8 +11,7 @@ import {
   test,
 } from '@jest/globals'
 import type { AppEnv, EmailConfig } from '@/common/config'
-import { EMAIL_FILES_DIRECTORY } from '@/common/email/email.constants'
-import { EmailService } from '@/common/email/email.service'
+import { EMAIL_FILES_DIRECTORY, EmailService } from '@/common/email'
 import { JobsService, type JobDefinition } from '@/common/jobs'
 
 const UNUSED_DATABASE_URL = 'postgresql://swoosh:swoosh@127.0.0.1:1/swoosh'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { isSameSecret } from '@/common/throttler/throttler.utils'
+import { isSameSecret } from '@/common/throttler'
 
 const SECRET = 'a-secret'
 

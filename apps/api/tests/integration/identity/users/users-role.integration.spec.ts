@@ -8,9 +8,11 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { USER_ROLE } from '@/modules/identity/users/users.constants'
-import { UsersService } from '@/modules/identity/users/users.service'
-import type { UserRole } from '@/modules/identity/users/users.types'
+import {
+  USER_ROLE,
+  UsersService,
+  type UserRole,
+} from '@/modules/identity/users'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'

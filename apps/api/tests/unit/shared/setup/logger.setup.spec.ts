@@ -11,8 +11,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { setupApp } from '@/shared/setup/app.setup'
-import { setupLogger } from '@/shared/setup/logger.setup'
+import { setupApp, setupLogger } from '@/shared/setup'
 
 const ORIGIN = 'http://localhost:3100'
 const CLIENT_ID = '3f0c1a52-9b7e-4c1d-8a43-2f5b6c7d8e9f'

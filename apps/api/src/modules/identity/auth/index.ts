@@ -1,5 +1,5 @@
 export { AuthModule } from './auth.module'
 export { AuthService } from './auth.service'
 export { ChangePasswordInput } from './auth.input'
-export { clearSessionCookie } from './auth.utils'
+export { clearSessionCookie, setSessionCookie } from './auth.utils'
 export { WRONG_CURRENT_PASSWORD } from './auth.constants'

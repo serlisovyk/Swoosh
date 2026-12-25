@@ -1,7 +1,7 @@
 import type { Type } from '@nestjs/common'
 import { describe, expect, test } from '@jest/globals'
 import { IsString } from 'class-validator'
-import { createValidationPipe } from '@/common/validation/validation.pipe'
+import { createValidationPipe } from '@/common/validation'
 
 class NoteInput {
   @IsString()

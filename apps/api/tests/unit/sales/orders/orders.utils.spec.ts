@@ -1,8 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import {
-  findStatusSources,
-  toPaymentStatus,
-} from '@/modules/sales/orders/orders.utils'
+import { findStatusSources, toPaymentStatus } from '@/modules/sales/orders'
 
 describe('findStatusSources', () => {
   test.each([

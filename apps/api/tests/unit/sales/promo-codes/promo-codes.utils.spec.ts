@@ -1,6 +1,8 @@
 import { describe, expect, test } from '@jest/globals'
-import type { PromoCodeRow } from '@/modules/sales/promo-codes/promo-codes.types'
-import { toAppliedPromoCode } from '@/modules/sales/promo-codes/promo-codes.utils'
+import {
+  type PromoCodeRow,
+  toAppliedPromoCode,
+} from '@/modules/sales/promo-codes'
 
 const NOW = new Date('2027-01-01T00:00:00Z')
 

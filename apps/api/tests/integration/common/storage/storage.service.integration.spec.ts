@@ -8,11 +8,11 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { StorageService } from '@/common/storage'
 import {
+  StorageService,
   DOWNLOAD_LINK_LIFETIME_SECONDS,
   UPLOAD_LINK_LIFETIME_SECONDS,
-} from '@/common/storage/storage.constants'
+} from '@/common/storage'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { putFile } from '@tests/support/utils/storage.utils'
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toRefundStatus } from '@/modules/sales/payments/payments.utils'
+import { toRefundStatus } from '@/modules/sales/payments'
 
 function refunds(...entries: [number, string][]) {
   return entries.map(([amount, status]) => ({ amount, status }))

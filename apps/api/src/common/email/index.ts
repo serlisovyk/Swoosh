@@ -1,4 +1,16 @@
 export { EmailModule } from './email.module'
 export { EmailService } from './email.service'
-export { ORDER_ACCOUNT, PAYMENT_LETTER } from './email.constants'
-export type { OrderAccount, OrderRecipient, PaymentLetter } from './email.types'
+export {
+  ORDER_ACCOUNT,
+  PAYMENT_LETTER,
+  EMAIL_FILES_DIRECTORY,
+} from './email.constants'
+export type {
+  OrderAccount,
+  OrderRecipient,
+  PaymentLetter,
+  ContactRequestDetails,
+  IndividualOrderDetails,
+  OrderTemplateProps,
+  WelcomeTemplateProps,
+} from './email.types'

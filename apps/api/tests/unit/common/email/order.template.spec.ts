@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { describe, expect, test } from '@jest/globals'
 import { render, toPlainText } from 'react-email'
-import type { OrderTemplateProps } from '@/common/email/email.types'
+import type { OrderTemplateProps } from '@/common/email'
 import { OrderTemplate } from '@/common/email/templates/order'
 
 const ORDER_URL = 'http://localhost:3100/order?token=a-token'

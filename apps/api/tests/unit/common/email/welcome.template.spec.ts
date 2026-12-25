@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { describe, expect, test } from '@jest/globals'
 import { render, toPlainText } from 'react-email'
-import type { WelcomeTemplateProps } from '@/common/email/email.types'
+import type { WelcomeTemplateProps } from '@/common/email'
 import { WelcomeTemplate } from '@/common/email/templates/welcome'
 
 const PROPS = {

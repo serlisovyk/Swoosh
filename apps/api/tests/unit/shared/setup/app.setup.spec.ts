@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { afterEach, describe, expect, test } from '@jest/globals'
-import { setupApp } from '@/shared/setup/app.setup'
+import { setupApp } from '@/shared/setup'
 
 const WEB_ORIGIN = 'http://localhost:3100'
 const ADMIN_ORIGIN = 'http://localhost:5200'

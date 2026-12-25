@@ -9,7 +9,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { CARD_PHOTOS_MAX } from '@/modules/catalog/products/catalog/catalog.constants'
+import { CARD_PHOTOS_MAX } from '@/modules/catalog/products/catalog'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'

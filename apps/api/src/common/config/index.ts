@@ -1,3 +1,3 @@
 export { ConfigModule } from './config.module'
-export { getConfigService, getEnv } from './config.utils'
+export { getConfigService, getEnv, validateEnv } from './config.utils'
 export type { AppEnv, EmailConfig, LogThreshold } from './config.types'

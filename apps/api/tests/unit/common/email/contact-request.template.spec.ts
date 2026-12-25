@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { describe, expect, test } from '@jest/globals'
 import { render, toPlainText } from 'react-email'
-import type { ContactRequestDetails } from '@/common/email/email.types'
+import type { ContactRequestDetails } from '@/common/email'
 import { ContactRequestTemplate } from '@/common/email/templates/contact-request'
 
 const DETAILS = {

@@ -8,8 +8,8 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { GENERAL_LIMIT } from '@/common/throttler/throttler.constants'
-import { SystemRepository } from '@/modules/platform/system/system.repository'
+import { GENERAL_LIMIT } from '@/common/throttler'
+import { SystemRepository } from '@/modules/platform/system'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
 
 let app: INestApplication

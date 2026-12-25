@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { rethrowAsCategoryInUse } from '@/modules/catalog/categories/categories.utils'
+import { rethrowAsCategoryInUse } from '@/modules/catalog/categories'
 
 describe('rethrowAsCategoryInUse', () => {
   test('passes on an error that is not about a used category', () => {

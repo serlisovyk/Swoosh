@@ -4,7 +4,7 @@ import {
   toDiscountPercent,
   toProductRating,
   toReturnedSizes,
-} from '@/modules/catalog/products/products.utils'
+} from '@/modules/catalog/products'
 
 describe('toDiscountPercent', () => {
   test.each([

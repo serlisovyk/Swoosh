@@ -18,8 +18,8 @@ import {
   PHOTO_STATE,
   PhotosService,
   type StoredPhotoSize,
+  type StoredPhoto,
 } from '@/modules/platform/photos'
-import type { StoredPhoto } from '@/modules/platform/photos/photos.types'
 import { UploadsService } from '@/modules/platform/uploads'
 import { registerCustomer } from '@tests/support/utils/account.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'

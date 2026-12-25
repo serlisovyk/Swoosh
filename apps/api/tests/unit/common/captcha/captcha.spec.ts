@@ -7,7 +7,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { SITEVERIFY_URL } from '@/common/captcha/captcha.constants'
+import { SITEVERIFY_URL } from '@/common/captcha'
 import type { ProbeApp } from '@tests/support/probe/probe-app.types'
 import { createProbeApp } from '@tests/support/probe/probe-app.utils'
 
