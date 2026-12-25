@@ -53,4 +53,9 @@ export type {
   AccordionVariant,
 } from './accordion.types'
 export type { TabItem, TabsProps, TabsVariant } from './tabs.types'
-export type { ToastMessage, ToastType } from './toast.types'
+export type {
+  ToastAnnouncerProps,
+  ToastCardProps,
+  ToastMessage,
+  ToastType,
+} from './toast.types'

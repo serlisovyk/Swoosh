@@ -19,7 +19,8 @@
     "lucide-react": "^1.96.0"
   },
   "peerDependencies": {
-    "react": "catalog:"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@babel/core": "catalog:",

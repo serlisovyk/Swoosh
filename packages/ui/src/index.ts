@@ -24,4 +24,6 @@ export {
   Pagination,
   Accordion,
   Tabs,
+  Toaster,
 } from './components'
+export { toast } from './utils'

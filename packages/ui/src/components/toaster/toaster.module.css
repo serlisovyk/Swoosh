@@ -1,0 +1,105 @@
+.toaster {
+  --toaster-width: 360px;
+  --toaster-offset: 20px;
+
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background-color: transparent;
+
+  @media (width >= 768px) {
+    inset: auto var(--toaster-offset) var(--toaster-offset) auto;
+    width: var(--toaster-width);
+  }
+}
+
+.list {
+  --toaster-gap: 10px;
+
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 768px) {
+    gap: var(--toaster-gap);
+  }
+}
+
+.card {
+  --toast-min-height: 64px;
+  --toast-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--toast-min-height);
+  border: var(--border-width) solid var(--color-grey);
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+  color: var(--color-white);
+  background-color: var(--color-light-black);
+  box-shadow: var(--toast-shadow);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity var(--transition-duration);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+.mark {
+  --toast-mark-width: 56px;
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  width: var(--toast-mark-width);
+}
+
+.success {
+  background-color: var(--color-dark-orange);
+}
+
+.error {
+  background-color: var(--color-dark-red);
+}
+
+.text {
+  --toast-text-padding: 12px 14px;
+
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--toast-text-padding);
+  overflow-wrap: anywhere;
+}
+
+.card .close {
+  --icon-button-size: 44px;
+  --toast-close-margin: 9px 4px 9px 0;
+  --toast-close-stroke-width: 1.5;
+
+  align-self: flex-start;
+  margin: var(--toast-close-margin);
+  color: var(--color-white-dimmed);
+  background-color: transparent;
+
+  & svg {
+    stroke-width: var(--toast-close-stroke-width);
+  }
+}
+
+.announcer {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
