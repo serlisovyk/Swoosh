@@ -43,7 +43,7 @@ export class EmailChangeService {
       throw new ValidationException({ email: FIELD_ERROR_CODE.TAKEN })
     }
 
-    const { id, passwordHash } = user
+    const { id: userId, passwordHash } = user
 
     const token = createToken()
     const expiresAt = new Date(
@@ -52,7 +52,7 @@ export class EmailChangeService {
 
     await this.databaseService.db.transaction(async (transaction) => {
       const isCurrent = await this.usersService.lockPasswordHash(
-        id,
+        userId,
         passwordHash,
         transaction,
       )
@@ -61,7 +61,7 @@ export class EmailChangeService {
 
       await this.authRepository.saveOneTimeToken(
         {
-          userId: id,
+          userId,
           purpose: TOKEN_PURPOSE.EMAIL_CHANGE,
           tokenHash: hashToken(token),
           newEmail,
@@ -78,7 +78,7 @@ export class EmailChangeService {
   }
 
   async confirmChange(
-    { id, email }: User,
+    { id: userId, email }: User,
     { token }: ConfirmEmailChangeInput,
     sessionToken: string | undefined,
   ): Promise<void> {
@@ -99,7 +99,7 @@ export class EmailChangeService {
         transaction,
       )
 
-      if (sessionUserId !== id) throw new UnauthorizedException()
+      if (sessionUserId !== userId) throw new UnauthorizedException()
 
       const taken = await this.authRepository.takeOneTimeToken(
         hashToken(token),
@@ -108,16 +108,16 @@ export class EmailChangeService {
         transaction,
       )
 
-      if (lockedId !== id || taken?.userId !== id || !taken.newEmail) {
+      if (lockedId !== userId || taken?.userId !== userId || !taken.newEmail) {
         throw new ValidationException({ token: FIELD_ERROR_CODE.INVALID })
       }
 
-      await this.usersService.changeEmail(id, taken.newEmail, transaction)
+      await this.usersService.changeEmail(userId, taken.newEmail, transaction)
 
-      await this.authRepository.deleteUserOneTimeTokens(id, transaction)
+      await this.authRepository.deleteUserOneTimeTokens(userId, transaction)
 
       await this.authRepository.deleteOtherSessions(
-        id,
+        userId,
         sessionHash,
         transaction,
       )

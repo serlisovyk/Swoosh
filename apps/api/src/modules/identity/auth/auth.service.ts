@@ -63,9 +63,11 @@ export class AuthService {
 
     if (!user) return
 
-    await this.emailConfirmationService.requestLink(user.id, transaction)
+    const { id: userId } = user
 
-    return user.id
+    await this.emailConfirmationService.requestLink(userId, transaction)
+
+    return userId
   }
 
   async login({ email, password }: LoginInput): Promise<SignIn> {
@@ -74,6 +76,7 @@ export class AuthService {
     if (!found) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
 
     const { passwordHash, ...user } = found
+    const { id: userId } = user
 
     return this.databaseService.db.transaction(async (transaction) => {
       const lockedId = await this.usersService.lockIdByEmail(
@@ -83,12 +86,12 @@ export class AuthService {
       )
 
       const isCurrent = await this.usersService.lockPasswordHash(
-        user.id,
+        userId,
         passwordHash,
         transaction,
       )
 
-      if (lockedId !== user.id || !isCurrent) {
+      if (lockedId !== userId || !isCurrent) {
         throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
       }
 
@@ -113,21 +116,21 @@ export class AuthService {
 
     if (!user) throw new ValidationException(WRONG_CURRENT_PASSWORD)
 
-    const { id, passwordHash } = user
+    const { id: userId, passwordHash } = user
 
     await this.databaseService.db.transaction(async (transaction) => {
       const isCurrent = await this.usersService.lockPasswordHash(
-        id,
+        userId,
         passwordHash,
         transaction,
       )
 
       if (!isCurrent) throw new ValidationException(WRONG_CURRENT_PASSWORD)
 
-      await this.usersService.setPassword(id, password, transaction)
+      await this.usersService.setPassword(userId, password, transaction)
 
       await this.authRepository.deleteOtherSessions(
-        id,
+        userId,
         hashToken(token),
         transaction,
       )

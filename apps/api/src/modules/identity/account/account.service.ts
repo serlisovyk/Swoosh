@@ -26,9 +26,11 @@ export class AccountService {
 
     if (!user) throw new ValidationException(WRONG_CURRENT_PASSWORD)
 
+    const { id: userId } = user
+
     await this.databaseService.db.transaction(async (transaction) => {
-      await this.cartService.lockOfUser(user.id, transaction)
-      await this.ordersService.lockPlacedBy(user.id, transaction)
+      await this.cartService.lockOfUser(userId, transaction)
+      await this.ordersService.lockPlacedBy(userId, transaction)
 
       const isCurrent = await this.usersService.lockForRemoval(
         user,
@@ -37,8 +39,8 @@ export class AccountService {
 
       if (!isCurrent) throw new ValidationException(WRONG_CURRENT_PASSWORD)
 
-      await this.reviewsService.discardPhotosOfAuthor(user.id, transaction)
-      await this.usersService.remove(user.id, transaction)
+      await this.reviewsService.discardPhotosOfAuthor(userId, transaction)
+      await this.usersService.remove(userId, transaction)
     })
   }
 }

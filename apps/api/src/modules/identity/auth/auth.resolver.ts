@@ -110,18 +110,20 @@ export class AuthResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
   async confirmEmail(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @Args('input') input: ConfirmEmailInput,
   ): Promise<boolean> {
-    await this.emailConfirmationService.confirmEmail(user.id, input)
+    await this.emailConfirmationService.confirmEmail(userId, input)
 
     return true
   }
 
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean)
-  async requestEmailConfirmation(@CurrentUser() user: User): Promise<boolean> {
-    await this.emailConfirmationService.requestLink(user.id)
+  async requestEmailConfirmation(
+    @CurrentUser() { id: userId }: User,
+  ): Promise<boolean> {
+    await this.emailConfirmationService.requestLink(userId)
 
     return true
   }

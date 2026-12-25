@@ -30,22 +30,22 @@ export class UsersResolver {
 
   @Mutation(() => User)
   updateProfile(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @Args('input') input: ProfileInput,
   ): Promise<User> {
-    return this.usersService.updateProfile(user.id, input)
+    return this.usersService.updateProfile(userId, input)
   }
 
   @Query(() => Address, { nullable: true })
-  myAddress(@CurrentUser() user: User): Promise<Address | undefined> {
-    return this.usersService.findAddress(user.id)
+  myAddress(@CurrentUser() { id: userId }: User): Promise<Address | undefined> {
+    return this.usersService.findAddress(userId)
   }
 
   @Mutation(() => Address)
   updateAddress(
-    @CurrentUser() user: User,
+    @CurrentUser() { id: userId }: User,
     @Args('input') input: AddressInput,
   ): Promise<Address | undefined> {
-    return this.usersService.updateAddress(user.id, input)
+    return this.usersService.updateAddress(userId, input)
   }
 }
