@@ -43,6 +43,12 @@ while the option is chosen; its fields stay in the form all the time.
 field in the `content` of an option sets `noValidate`: a hidden field would block it without a
 message.
 
+`RangeSlider` picks two whole numbers between `min` and `max`, by two handles or two fields; both
+limits lie on the `step`, and `formatValue` writes a number out. `onValueChange` follows a moving
+handle; `onValueCommit` is called once the range is chosen: on release, a key, or leaving a field,
+so a request belongs there. `value` is the chosen range: the handles keep the moves made since and
+drop them when it changes. An address can be that value with no state beside it.
+
 With `value`, `QuantityInput` shows that number only, so a parent that answers later than the next
 press sets it at once itself and saves afterwards.
 
