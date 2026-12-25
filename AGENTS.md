@@ -39,7 +39,7 @@ still planned.
 | Emails            | Resend; templates with React Email                   | in place |
 | API style         | GraphQL, Apollo, schema generated from Nest classes  | in place |
 | GraphQL types     | GraphQL Code Generator                               | in place |
-| GraphQL client    | Apollo Client                                        | MY-886   |
+| GraphQL client    | Apollo Client, and the `rxjs` that it needs          | in place |
 | Validation        | class-validator and class-transformer                | in place |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |
 | Password hashes   | argon2                                               | in place |

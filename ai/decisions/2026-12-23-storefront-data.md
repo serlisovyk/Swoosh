@@ -1,6 +1,6 @@
 # The storefront reads on the server and writes from the browser
 
-Date: 2026-12-23 · Status: accepted, not built
+Date: 2026-12-23 · Status: accepted
 
 ## Context
 
@@ -27,10 +27,14 @@ Rejected:
 
 ## Consequences
 
-- `use cache` needs `cacheComponents` in the config of Next. How it works together with Apollo is
-  checked on the first page.
+- `use cache` needs `cacheComponents` in the config of Next; a call of Apollo works inside it. The
+  cache of `fetch`, which the guide of Apollo uses, is not: it keeps an answer of GraphQL with
+  errors, which comes with status 200.
+- A thrown error leaves `use cache` without its code or message.
+- While the API is down, a page older than its lifetime shows a message, not the old data.
 - Next does not learn that a product was changed in the admin panel. The cache lives for a short
   time; if that is not enough, the API calls an address of Next that clears it.
 - A cached page may show old stock. The API checks the stock when an order is placed.
-- Pages read by Next still come from one address, with 60 calls of an operation a minute. MY-886
-  decides how the limit treats the server of the storefront.
+- Pages read by Next come from one address, so the server of the storefront sends
+  `WEB_SERVER_SECRET`, and the general limit of the API does not count it.
+- After `notFound()` in a streamed page the status stays 200.

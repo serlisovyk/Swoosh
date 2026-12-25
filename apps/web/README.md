@@ -1,8 +1,27 @@
 # @swoosh/web
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
-Modules. For now it has a placeholder home page with the shop name, a 404 page and the screens of an
-error.
+Modules. It reads the API with Apollo Client. For now it has a temporary home page that shows the
+categories, a 404 page and the screens of an error.
+
+## Environment
+
+Create `.env.local` next to `.env.example`, which describes every variable. For development:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:4100
+
+API_URL=http://localhost:4100
+
+WEB_SERVER_SECRET=<the same string as WEB_SERVER_SECRET of the API>
+```
+
+All three are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it.
+`NEXT_PUBLIC_API_URL` is written into the build. With another secret than the API has, the site
+works, but the API counts its calls in the limit of one address.
+
+No API has to run for `build`, `typecheck` and `test`. A page built without it reads its data at the
+first request.
 
 ## Commands
 

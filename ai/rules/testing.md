@@ -38,6 +38,9 @@ library.
 - Test data is in English and names nobody real: Jane Doe, `jane@example.com`. Letters outside ASCII
   appear only where they are what is tested.
 
+- What several specs of `apps/web` share lies in `src/tests/`, as in `packages/ui`: `constants/` and
+  `utils/`.
+
 ## Tests with the database
 
 For `apps/api`: what depends on PostgreSQL, such as a repository, a transaction or a constraint, is

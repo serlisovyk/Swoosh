@@ -32,6 +32,21 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - A new scalar of the schema gets its type in `codegen.ts`: without it the generator fails.
 - Only the storefront has the generator; the admin panel gets it with its first request.
 
+## Data in the storefront
+
+Why: [the decision](../decisions/2026-12-23-storefront-data.md).
+
+- Public data is read on the server: a function in `api/` of its feature with `use cache`,
+  `cacheLife` and `query` of `@/shared/apollo/server`. It takes nothing that belongs to a visitor.
+- The exported function of `api/` gives that cached function to `readOrNothing` of the same entry,
+  which catches around the cache: a failed read is not kept, and the component gets nothing and
+  shows its message. What Next throws on purpose passes through, so a missing record calls
+  `notFound()` inside the cached function.
+- Personal data is read with `useQuery` and every change goes through `useMutation`, both in the
+  browser. Their errors go through `toApiFailure` of `@/shared/apollo`.
+- A page that reads `params`, `searchParams` or cookies does it under `Suspense`. `notFound()` in a
+  streamed page answers with status 200, not 404.
+
 ## State and effects
 
 - An effect only connects to something outside React and cleans up after itself. A reaction to a
