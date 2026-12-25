@@ -21,4 +21,5 @@ export {
   RatingInput,
   Slider,
   Breadcrumbs,
+  Pagination,
 } from './components'

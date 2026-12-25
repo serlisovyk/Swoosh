@@ -5,3 +5,9 @@ export { PHONE_SEPARATORS } from './phone.constants'
 export { CONTROL_SIZE } from './control.constants'
 export { STARS } from './rating.constants'
 export { SLIDER_ROUNDING } from './slider.constants'
+export {
+  MAX_PAGE_SLOTS,
+  NEARBY_PAGES,
+  PAGE_EDGE_RUN,
+  PAGE_GAP,
+} from './pagination.constants'

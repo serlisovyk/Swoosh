@@ -1,0 +1,94 @@
+.pagination {
+  --pagination-gap: 10px;
+  --pagination-size: 56px;
+  --pagination-font-size: 14px;
+  --pagination-page-padding: 0 8px;
+  --pagination-step-padding: 13px 12px;
+  --pagination-step-height: 43px;
+
+  font-family: var(--font-family);
+  font-size: var(--pagination-font-size);
+  line-height: var(--line-height-small);
+
+  @media (width >= 768px) {
+    --pagination-step-padding: 13px 19px;
+  }
+
+  @media (width >= 1200px) {
+    --pagination-page-padding: 0 24px;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--pagination-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.wideItem {
+  display: none;
+
+  @media (width >= 768px) {
+    display: flex;
+  }
+}
+
+.page,
+.step {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.page {
+  min-width: var(--pagination-size);
+  height: var(--pagination-size);
+  padding: var(--pagination-page-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+  color: var(--color-light-black);
+
+  &:is(a):hover {
+    border-color: var(--color-dark-black);
+  }
+
+  &[aria-current='page'] {
+    border-color: var(--color-dark-black);
+    color: var(--color-white);
+    background-color: var(--color-dark-black);
+  }
+}
+
+.step {
+  gap: var(--pagination-gap);
+  min-height: var(--pagination-step-height);
+  padding: var(--pagination-step-padding);
+  color: var(--color-dark-black);
+
+  &:is(a):hover {
+    color: var(--color-grey);
+  }
+}
+
+.unavailable {
+  opacity: var(--opacity-disabled);
+}
+
+.word {
+  display: none;
+
+  @media (width >= 768px) {
+    display: inline;
+  }
+}

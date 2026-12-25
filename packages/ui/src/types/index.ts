@@ -41,3 +41,9 @@ export type {
 export type { RatingInputProps, RatingProps } from './rating.types'
 export type { SliderArrowProps, SliderProps } from './slider.types'
 export type { BreadcrumbLink, BreadcrumbsProps } from './breadcrumbs.types'
+export type {
+  PageSlot,
+  PaginationProps,
+  PaginationSlotProps,
+  PaginationStepProps,
+} from './pagination.types'
