@@ -7,8 +7,9 @@ import { Button, ButtonLink } from '@swoosh/ui'
 import '@swoosh/ui/tokens.css'
 ```
 
-`ButtonLink` and `IconButtonLink` are a plain `<a>`. The link of a router is passed in:
-`<ButtonLink as={Link} href="/">`.
+`ButtonLink`, `IconButtonLink`, `Breadcrumbs` and `Pagination` render a plain `<a>`. The link of a
+router is passed in: `<ButtonLink as={Link} href="/">`. `Pagination` takes the address of a page as
+`getHref`; on one page it shows nothing.
 
 The number of the counter of `IconButton` is hidden from screen readers, so the label of the button
 holds it: `Cart, 7 items`.
@@ -21,6 +22,10 @@ placeholder; its `className` gives it a size.
 the cross, by Esc or, in a browser with `closedby`, by the backdrop. Their content stays in the page
 while they are closed. jsdom has no `showModal`: the tests of the package add it with
 `installDialogStubs`.
+
+`Tabs` opens its first tab and keeps the content of every tab in the page. `Accordion` is made of
+`<details>`, so it works without JavaScript and several of its sections can be open. jsdom has no
+`scrollIntoView`: the tests of the package add it with `installScrollStubs`.
 
 `Input`, `Textarea`, `PasswordInput` and `PhoneInput` show their `label`, a mark when they are
 `required` and their `error` under them. `variant="line"` puts the label inside the field, from
