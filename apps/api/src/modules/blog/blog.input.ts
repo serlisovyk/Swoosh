@@ -35,24 +35,34 @@ import { NOT_BLANK_PATTERN } from './blog.constants'
 
 @InputType()
 export class ArticleInput {
-  @TextField(ARTICLE_TITLE_MAX_LENGTH)
+  @TextField(ARTICLE_TITLE_MAX_LENGTH, {
+    description: 'The title of the article',
+  })
   title!: string
 
-  @Field()
+  @Field({
+    description:
+      'The part of the address that names the article, unique: small Latin letters, digits and single hyphens',
+  })
   @IsNotEmpty()
   @Matches(SLUG_PATTERN)
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
 
-  @TextField(ARTICLE_SUMMARY_MAX_LENGTH)
+  @TextField(ARTICLE_SUMMARY_MAX_LENGTH, {
+    description: 'A short text about the article, for the lists',
+  })
   summary!: string
 
-  @Field(() => ARTICLE_TOPIC)
+  @Field(() => ARTICLE_TOPIC, { description: 'The topic of the article' })
   @IsNotEmpty()
   @IsEnum(ARTICLE_TOPIC)
   topic!: ArticleTopic
 
-  @Field()
+  @Field({
+    description:
+      'Markdown, kept as written; a picture names a photo by its fileId: ![description](fileId)',
+  })
   @IsNotEmpty()
   @Matches(NOT_BLANK_PATTERN)
   @MaxLength(ARTICLE_TEXT_MAX_LENGTH)
@@ -61,13 +71,19 @@ export class ArticleInput {
 
 @InputType({ isAbstract: true })
 class ArticleChangesInput extends ArticleInput {
-  @Field(() => PhotoInput, { nullable: true })
+  @Field(() => PhotoInput, {
+    nullable: true,
+    description: 'The main picture; null removes it, left out keeps it',
+  })
   @IsOptional()
   @ValidateNested()
   @Type(() => PhotoInput)
   cover?: PhotoInput | null
 
-  @Field(() => [PhotoInput])
+  @Field(() => [PhotoInput], {
+    description:
+      'Every picture of the text, in order; [] removes all, left out keeps them',
+  })
   @ArrayMaxSize(ARTICLE_PHOTOS_MAX)
   @ArrayUnique(({ fileId }: PhotoInput) => fileId)
   @ValidateNested({ each: true })
@@ -84,7 +100,11 @@ export type ArticlePhotosInput = Pick<UpdateArticleInput, 'cover' | 'photos'>
 
 @InputType()
 export class PublishArticleInput {
-  @Field(() => Date, { nullable: true })
+  @Field(() => Date, {
+    nullable: true,
+    description:
+      'When to publish, a later moment schedules it; null or left out publishes now and keeps the date of a published article',
+  })
   @IsOptional()
   @MinDate(DATE_MIN)
   @MaxDate(DATE_MAX)
@@ -93,7 +113,10 @@ export class PublishArticleInput {
 
 @InputType()
 export class ArticlesInput extends PaginationInput {
-  @Field(() => ARTICLE_TOPIC, { nullable: true })
+  @Field(() => ARTICLE_TOPIC, {
+    nullable: true,
+    description: 'Only articles of this topic; null or left out gives all',
+  })
   @IsOptional()
   @IsEnum(ARTICLE_TOPIC)
   topic?: ArticleTopic | null

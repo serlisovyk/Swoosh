@@ -156,22 +156,58 @@ input ApplyPromoCodeInput {
 }
 
 type Article {
+  """The main picture; null without one"""
   cover: ArticlePhoto
+
+  """The UUID of the article"""
   id: ID!
+
+  """The pictures that the text shows, the cover not among them"""
   photos: [ArticlePhoto!]!
+
+  """
+  When the article is or was published; null is a draft, a later moment is scheduled
+  """
   publishedAt: DateTime
+
+  """
+  The part of the address that names the article, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
+
+  """A short text about the article, for the lists"""
   summary: String!
+
+  """
+  Markdown, kept as written; a picture names a photo by its fileId: ![description](fileId)
+  """
   text: String!
+
+  """The title of the article"""
   title: String!
+
+  """The topic of the article"""
   topic: ArticleTopic!
 }
 
 input ArticleInput {
+  """
+  The part of the address that names the article, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
+
+  """A short text about the article, for the lists"""
   summary: String!
+
+  """
+  Markdown, kept as written; a picture names a photo by its fileId: ![description](fileId)
+  """
   text: String!
+
+  """The title of the article"""
   title: String!
+
+  """The topic of the article"""
   topic: ArticleTopic!
 }
 
@@ -192,24 +228,47 @@ type ArticlePhoto {
 }
 
 type ArticlePreview {
+  """The main picture; null without one"""
   cover: ArticlePhoto
+
+  """The UUID of the article"""
   id: ID!
+
+  """
+  When the article is or was published; null is a draft, a later moment is scheduled
+  """
   publishedAt: DateTime
+
+  """
+  The part of the address that names the article, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
+
+  """A short text about the article, for the lists"""
   summary: String!
+
+  """The title of the article"""
   title: String!
+
+  """The topic of the article"""
   topic: ArticleTopic!
 }
 
+"""The topic of an article of the blog"""
 enum ArticleTopic {
   ARTICLES
   NEWS
+
+  """Articles that review products, not the reviews of buyers"""
   REVIEWS
   TIPS
 }
 
 type ArticleTopicCount {
+  """How many published articles the topic has, 0 included"""
   count: Int!
+
+  """The topic"""
   topic: ArticleTopic!
 }
 
@@ -219,10 +278,13 @@ input ArticlesInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """Only articles of this topic; null or left out gives all"""
   topic: ArticleTopic
 }
 
 type ArticlesPage {
+  """The articles of this page"""
   items: [ArticlePreview!]!
 
   """How many items all pages hold"""
@@ -661,7 +723,12 @@ type Mutation {
     """The token of the link"""
     input: ConfirmEmailChangeInput!
   ): Boolean!
-  createArticle(input: ArticleInput!): Article!
+
+  """Creates an article as a draft; for administrators"""
+  createArticle(
+    """The new article"""
+    input: ArticleInput!
+  ): Article!
 
   """Creates a category; for administrators"""
   createCategory(
@@ -724,6 +791,8 @@ type Mutation {
     """The current password"""
     input: DeleteAccountInput!
   ): Boolean!
+
+  """Deletes an article with its photos; for administrators"""
   deleteArticle(
     """The UUID of the record"""
     id: ID!
@@ -786,9 +855,13 @@ type Mutation {
   """Ends the session and removes its cookie; true also without a session"""
   logout: Boolean!
   payOrder(input: PayOrderInput!): PaymentLink!
+
+  """Publishes an article now or at a given moment; for administrators"""
   publishArticle(
     """The UUID of the record"""
     id: ID!
+
+    """The moment of publication"""
     input: PublishArticleInput!
   ): Article!
 
@@ -878,9 +951,15 @@ type Mutation {
     """The fields of the address to change"""
     input: AddressInput!
   ): Address!
+
+  """
+  Changes the sent fields of an article, not its date of publication; for administrators
+  """
   updateArticle(
     """The UUID of the record"""
     id: ID!
+
+    """The fields to change"""
     input: UpdateArticleInput!
   ): Article!
 
@@ -923,6 +1002,8 @@ type Mutation {
     """The review as it should be"""
     input: ReviewInput!
   ): OwnReview!
+
+  """Makes an article a draft again; for administrators"""
   withdrawArticle(
     """The UUID of the record"""
     id: ID!
@@ -1593,15 +1674,26 @@ type PromoCodesPage {
 }
 
 input PublishArticleInput {
+  """
+  When to publish, a later moment schedules it; null or left out publishes now and keeps the date of a published article
+  """
   publishedAt: DateTime
 }
 
 type Query {
+  """Any article, published or not; for administrators"""
   adminArticle(
     """The UUID of the record"""
     id: ID!
   ): Article!
-  adminArticles(input: ArticlesInput!): ArticlesPage!
+
+  """
+  Every article, drafts and scheduled ones included, the newest created first; for administrators
+  """
+  adminArticles(
+    """The topic and the page"""
+    input: ArticlesInput!
+  ): ArticlesPage!
   adminOrder(
     """The UUID of the record"""
     id: ID!
@@ -1621,9 +1713,23 @@ type Query {
     """The status and the page"""
     input: AdminReviewsInput!
   ): AdminReviewsPage!
-  article(slug: String!): Article!
+
+  """A published article; a draft and a scheduled one are not found"""
+  article(
+    """
+    The part of the address that names the article, unique: small Latin letters, digits and single hyphens
+    """
+    slug: String!
+  ): Article!
+
+  """Every topic with the number of its published articles"""
   articleTopics: [ArticleTopicCount!]!
-  articles(input: ArticlesInput!): ArticlesPage!
+
+  """The published articles, the newest publication first"""
+  articles(
+    """The topic and the page"""
+    input: ArticlesInput!
+  ): ArticlesPage!
   cart: Cart!
 
   """All categories by position, then by name, at most 100"""
@@ -1897,12 +2003,31 @@ type SystemInfo {
 }
 
 input UpdateArticleInput {
+  """The main picture; null removes it, left out keeps it"""
   cover: PhotoInput
+
+  """
+  Every picture of the text, in order; [] removes all, left out keeps them
+  """
   photos: [PhotoInput!]
+
+  """
+  The part of the address that names the article, unique: small Latin letters, digits and single hyphens
+  """
   slug: String
+
+  """A short text about the article, for the lists"""
   summary: String
+
+  """
+  Markdown, kept as written; a picture names a photo by its fileId: ![description](fileId)
+  """
   text: String
+
+  """The title of the article"""
   title: String
+
+  """The topic of the article"""
   topic: ArticleTopic
 }
 

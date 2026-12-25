@@ -23,69 +23,102 @@ export class BlogResolver {
   constructor(private readonly blogService: BlogService) {}
 
   @Public()
-  @Query(() => ArticlesPage)
-  articles(@Args('input') input: ArticlesInput): Promise<Page<ArticlePreview>> {
+  @Query(() => ArticlesPage, {
+    description: 'The published articles, the newest publication first',
+  })
+  articles(
+    @Args('input', { description: 'The topic and the page' })
+    input: ArticlesInput,
+  ): Promise<Page<ArticlePreview>> {
     return this.blogService.findPublishedPage(input)
   }
 
   @Public()
-  @Query(() => Article)
+  @Query(() => Article, {
+    description:
+      'A published article; a draft and a scheduled one are not found',
+  })
   article(@Args() { slug }: ArticleSlugArgs): Promise<Article> {
     return this.blogService.findPublishedBySlug(slug)
   }
 
   @Public()
-  @Query(() => [ArticleTopicCount])
+  @Query(() => [ArticleTopicCount], {
+    description: 'Every topic with the number of its published articles',
+  })
   articleTopics(): Promise<ArticleTopicCount[]> {
     return this.blogService.countByTopic()
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Query(() => ArticlesPage)
+  @Query(() => ArticlesPage, {
+    description:
+      'Every article, drafts and scheduled ones included, the newest created first; for administrators',
+  })
   adminArticles(
-    @Args('input') input: ArticlesInput,
+    @Args('input', { description: 'The topic and the page' })
+    input: ArticlesInput,
   ): Promise<Page<ArticlePreview>> {
     return this.blogService.findPage(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Query(() => Article)
+  @Query(() => Article, {
+    description: 'Any article, published or not; for administrators',
+  })
   adminArticle(@IdArg() id: string): Promise<Article> {
     return this.blogService.findById(id)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Article)
-  createArticle(@Args('input') input: ArticleInput): Promise<Article> {
+  @Mutation(() => Article, {
+    description: 'Creates an article as a draft; for administrators',
+  })
+  createArticle(
+    @Args('input', { description: 'The new article' }) input: ArticleInput,
+  ): Promise<Article> {
     return this.blogService.create(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Article)
+  @Mutation(() => Article, {
+    description:
+      'Changes the sent fields of an article, not its date of publication; for administrators',
+  })
   updateArticle(
     @IdArg() id: string,
-    @Args('input') input: UpdateArticleInput,
+    @Args('input', { description: 'The fields to change' })
+    input: UpdateArticleInput,
   ): Promise<Article> {
     return this.blogService.update(id, input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Article)
+  @Mutation(() => Article, {
+    description:
+      'Publishes an article now or at a given moment; for administrators',
+  })
   publishArticle(
     @IdArg() id: string,
-    @Args('input') { publishedAt }: PublishArticleInput,
+    @Args('input', { description: 'The moment of publication' }) {
+      publishedAt,
+    }: PublishArticleInput,
   ): Promise<Article> {
     return this.blogService.publish(id, publishedAt)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Article)
+  @Mutation(() => Article, {
+    description: 'Makes an article a draft again; for administrators',
+  })
   withdrawArticle(@IdArg() id: string): Promise<Article> {
     return this.blogService.withdraw(id)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'Deletes an article with its photos; for administrators',
+  })
   async deleteArticle(@IdArg() id: string): Promise<boolean> {
     await this.blogService.delete(id)
 
