@@ -39,15 +39,18 @@ export class OrdersResolver {
     private readonly orderStatusService: OrderStatusService,
   ) {}
 
-  @Query(() => OrdersPage)
+  @Query(() => OrdersPage, {
+    description:
+      'The orders of the signed-in user, the newest first; with a confirmed email also the guest orders of it',
+  })
   myOrders(
     @CurrentUser() user: User,
-    @Args('input') input: MyOrdersInput,
+    @Args('input', { description: 'The page to read' }) input: MyOrdersInput,
   ): Promise<Page<Order>> {
     return this.orderHistoryService.findOwnPage(user, input)
   }
 
-  @Query(() => OrderDetails)
+  @Query(() => OrderDetails, { description: 'One order of the signed-in user' })
   myOrder(
     @CurrentUser() user: User,
     @IdArg() id: string,
@@ -56,25 +59,34 @@ export class OrdersResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Query(() => OrderDetailsPage)
+  @Query(() => OrderDetailsPage, {
+    description:
+      'All orders, the newest first; for the manager and the administrator',
+  })
   adminOrders(
-    @Args('input') input: AdminOrdersInput,
+    @Args('input', { description: 'The page to read and what to look for' })
+    input: AdminOrdersInput,
   ): Promise<Page<OrderDetails>> {
     return this.orderHistoryService.findPage(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Query(() => AdminOrder)
+  @Query(() => AdminOrder, {
+    description: 'One order of anyone; for the manager and the administrator',
+  })
   adminOrder(@IdArg() id: string): Promise<AdminOrder> {
     return this.orderHistoryService.findById(id)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => AdminOrder)
+  @Mutation(() => AdminOrder, {
+    description:
+      'Completes or cancels an order in processing; for the manager and the administrator',
+  })
   async changeOrderStatus(
     @CurrentUser() user: User,
     @IdArg() id: string,
-    @Args('input') input: OrderStatusInput,
+    @Args('input', { description: 'The new status' }) input: OrderStatusInput,
   ): Promise<AdminOrder> {
     await this.orderStatusService.change(id, input, user.id)
 
@@ -83,15 +95,27 @@ export class OrdersResolver {
 
   @Public()
   @Throttle({ default: ORDER_BY_TOKEN_LIMIT })
-  @Query(() => OrderDetails)
-  orderByToken(@Args('input') input: OrderTokenInput): Promise<OrderDetails> {
+  @Query(() => OrderDetails, {
+    description:
+      'The order of a secret link from a letter; open to anyone who has it',
+  })
+  orderByToken(
+    @Args('input', { description: 'The token of the link' })
+    input: OrderTokenInput,
+  ): Promise<OrderDetails> {
     return this.orderHistoryService.findByToken(input)
   }
 
   @Public()
   @Throttle({ default: ORDER_BY_REQUEST_LIMIT })
-  @Query(() => Order)
-  orderByRequest(@Args('input') input: OrderRequestInput): Promise<Order> {
+  @Query(() => Order, {
+    description:
+      'The order placed with a requestId, without the data of the recipient; open to anyone',
+  })
+  orderByRequest(
+    @Args('input', { description: 'The requestId of the order' })
+    input: OrderRequestInput,
+  ): Promise<Order> {
     return this.orderHistoryService.findByRequest(input)
   }
 
@@ -99,10 +123,15 @@ export class OrdersResolver {
   @OptionalUser()
   @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
-  @Mutation(() => Order)
+  @Mutation(() => Order, {
+    description: 'Places an order of the cart and empties it; open to guests',
+  })
   createOrder(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: OrderInput,
+    @Args('input', {
+      description: 'The recipient, the delivery and the payment',
+    })
+    input: OrderInput,
     @Context() { req }: GraphqlContext,
   ): Promise<Order> {
     const visitor = toVisitor(user?.id, req.headers.cookie)

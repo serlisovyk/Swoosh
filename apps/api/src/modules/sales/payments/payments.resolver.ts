@@ -19,7 +19,10 @@ export class PaymentsResolver {
   ) {}
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => AdminOrder)
+  @Mutation(() => AdminOrder, {
+    description:
+      'Returns the money of an order paid online and cancels it if still in processing; for the administrator',
+  })
   async refundOrder(
     @CurrentUser() user: User,
     @IdArg() id: string,
@@ -32,10 +35,13 @@ export class PaymentsResolver {
   @Public()
   @OptionalUser()
   @Throttle({ default: PAY_ORDER_LIMIT })
-  @Mutation(() => PaymentLink)
+  @Mutation(() => PaymentLink, {
+    description:
+      'A link to pay an unpaid online order; open to anyone who proves to know the order',
+  })
   payOrder(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: PayOrderInput,
+    @Args('input', { description: 'Which order to pay' }) input: PayOrderInput,
   ): Promise<PaymentLink> {
     return this.paymentsService.createLink(input, user)
   }

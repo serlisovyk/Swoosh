@@ -28,7 +28,10 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Query(() => Cart)
+  @Query(() => Cart, {
+    description:
+      'The cart of the signed-in user or of the guest of the cookie; reading it after a sign-in joins the two',
+  })
   cart(
     @CurrentUser() user: User | undefined,
     @Context() context: GraphqlContext,
@@ -40,10 +43,14 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, {
+    description:
+      'Adds pairs of a size to the cart; starts the cart of a guest and sets its cookie',
+  })
   addToCart(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: CartItemQuantityInput,
+    @Args('input', { description: 'The size and how many pairs to add' })
+    input: CartItemQuantityInput,
     @Context() context: GraphqlContext,
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
@@ -53,10 +60,13 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, {
+    description: 'Sets how many pairs of a size the cart holds',
+  })
   changeCartItem(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: CartItemQuantityInput,
+    @Args('input', { description: 'The size and its new number of pairs' })
+    input: CartItemQuantityInput,
     @Context() context: GraphqlContext,
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
@@ -66,10 +76,10 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, { description: 'Removes a size from the cart' })
   removeCartItem(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: CartItemInput,
+    @Args('input', { description: 'The size to remove' }) input: CartItemInput,
     @Context() context: GraphqlContext,
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
@@ -79,7 +89,9 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, {
+    description: 'Removes every line; the promo code stays',
+  })
   clearCart(
     @CurrentUser() user: User | undefined,
     @Context() context: GraphqlContext,
@@ -92,10 +104,14 @@ export class CartResolver {
   @Public()
   @OptionalUser()
   @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, {
+    description:
+      'Puts a promo code on the cart; a code that does not fit the items is refused',
+  })
   applyPromoCode(
     @CurrentUser() user: User | undefined,
-    @Args('input') input: ApplyPromoCodeInput,
+    @Args('input', { description: 'The promo code' })
+    input: ApplyPromoCodeInput,
     @Context() context: GraphqlContext,
   ): Promise<Cart> {
     return this.reply(context, user, (visitor) =>
@@ -105,7 +121,7 @@ export class CartResolver {
 
   @Public()
   @OptionalUser()
-  @Mutation(() => Cart)
+  @Mutation(() => Cart, { description: 'Takes the promo code off the cart' })
   removePromoCode(
     @CurrentUser() user: User | undefined,
     @Context() context: GraphqlContext,

@@ -26,15 +26,34 @@ import {
 
 @ObjectType()
 export class OrderItem extends PickType(CartItem, [
-  'name',
-  'slug',
   'color',
-  'size',
-  'price',
-  'oldPrice',
   'quantity',
 ] as const) {
-  @Field(() => Float)
+  @Field({ description: 'The name of the model when the order was placed' })
+  name!: string
+
+  @Field({ description: 'The slug of the product when the order was placed' })
+  slug!: string
+
+  @Field(() => Float, { description: 'The shoe size, such as 42.5' })
+  size!: number
+
+  @Field(() => Int, {
+    description:
+      'The price of a pair when the order was placed, in whole cents',
+  })
+  price!: number
+
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'The price of a pair without the sale when the order was placed, in whole cents; null when it was not on sale',
+  })
+  oldPrice!: number | null
+
+  @Field(() => Float, {
+    description: 'The price times the quantity, in whole cents',
+  })
   sum!: number
 }
 
@@ -46,91 +65,126 @@ export class OrderShop extends PickType(PickupShop, [
 
 @ObjectType()
 export class Order {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the order' })
   id!: string
 
-  @Field(() => Int)
+  @Field(() => Int, { description: 'The number shown to people' })
   number!: number
 
-  @Field()
+  @Field({ description: 'When the order was placed' })
   createdAt!: Date
 
-  @Field(() => ORDER_STATUS)
+  @Field(() => ORDER_STATUS, { description: 'How far the order is' })
   status!: OrderStatus
 
-  @Field(() => PAYMENT_METHOD)
+  @Field(() => PAYMENT_METHOD, { description: 'How the buyer chose to pay' })
   paymentMethod!: PaymentMethod
 
-  @Field(() => PAYMENT_STATUS, { nullable: true })
+  @Field(() => PAYMENT_STATUS, {
+    nullable: true,
+    description:
+      'The state of the online payment; null when nothing is paid online',
+  })
   paymentStatus!: PaymentStatus | null
 
-  @Field(() => DELIVERY_METHOD)
+  @Field(() => DELIVERY_METHOD, {
+    description: 'How the order reaches the buyer',
+  })
   deliveryMethod!: DeliveryMethod
 
-  @Field(() => OrderShop, { nullable: true })
+  @Field(() => OrderShop, {
+    nullable: true,
+    description: 'The shop to pick the order up in; null for a courier',
+  })
   shop!: OrderShop | null
 
-  @Field(() => [OrderItem])
+  @Field(() => [OrderItem], {
+    description: 'What was ordered, with the prices of that time',
+  })
   items!: OrderItem[]
 
-  @Field(() => Float)
+  @Field(() => Float, {
+    description:
+      'What the items cost without the sale and the promo code, in whole cents',
+  })
   subtotal!: number
 
-  @Field(() => Float)
+  @Field(() => Float, {
+    description: 'What the sale prices took off, in whole cents',
+  })
   discount!: number
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description: 'The promo code that took money off; null when none did',
+  })
   promoCode!: string | null
 
-  @Field(() => Float)
+  @Field(() => Float, {
+    description: 'What the promo code took off, in whole cents',
+  })
   promoDiscount!: number
 
-  @Field(() => Int)
+  @Field(() => Int, { description: 'The price of the delivery in whole cents' })
   deliveryPrice!: number
 
-  @Field(() => Float)
+  @Field(() => Float, {
+    description: 'What the buyer pays, delivery included, in whole cents',
+  })
   total!: number
 }
 
 @ObjectType()
 export class OrdersPage extends PageModel {
-  @Field(() => [Order])
+  @Field(() => [Order], { description: 'The orders of this page' })
   items!: Order[]
 }
 
 @ObjectType()
 export class OrderDetailsItem extends OrderItem {
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'The slug of the product now; null when it is no longer on sale',
+  })
   productSlug!: string | null
 }
 
 @ObjectType()
 export class OrderDetails extends OmitType(Order, ['items'] as const) {
-  @Field(() => [OrderDetailsItem])
+  @Field(() => [OrderDetailsItem], {
+    description: 'What was ordered, with the prices of that time',
+  })
   items!: OrderDetailsItem[]
 
-  @Field()
+  @Field({ description: 'The first name of the recipient' })
   firstName!: string
 
-  @Field()
+  @Field({ description: 'The last name of the recipient' })
   lastName!: string
 
-  @Field()
+  @Field({ description: 'Where the letters about the order go' })
   email!: string
 
-  @Field()
+  @Field({ description: 'The phone of the recipient' })
   phone!: string
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description: 'What the buyer wrote to the shop; null when nothing',
+  })
   comment!: string | null
 
-  @Field(() => Address, { nullable: true })
+  @Field(() => Address, {
+    nullable: true,
+    description: 'Where the courier goes; null for a pickup',
+  })
   address!: Address | null
 }
 
 @ObjectType()
 export class OrderDetailsPage extends PageModel {
-  @Field(() => [OrderDetails])
+  @Field(() => [OrderDetails], { description: 'The orders of this page' })
   items!: OrderDetails[]
 }
 
@@ -142,9 +196,16 @@ export class OrderStatusAuthor extends PickType(User, [
 
 @ObjectType()
 export class AdminOrder extends OrderDetails {
-  @Field(() => Date, { nullable: true })
+  @Field(() => Date, {
+    nullable: true,
+    description: 'When the status last changed; null while it never did',
+  })
   statusChangedAt!: Date | null
 
-  @Field(() => OrderStatusAuthor, { nullable: true })
+  @Field(() => OrderStatusAuthor, {
+    nullable: true,
+    description:
+      'Who changed the status last; null when it never changed, the shop did it by itself or the account is removed',
+  })
   statusChangedBy!: OrderStatusAuthor | null
 }

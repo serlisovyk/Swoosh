@@ -44,28 +44,77 @@ input AddressInput {
 }
 
 type AdminOrder {
+  """Where the courier goes; null for a pickup"""
   address: Address
+
+  """What the buyer wrote to the shop; null when nothing"""
   comment: String
+
+  """When the order was placed"""
   createdAt: DateTime!
+
+  """How the order reaches the buyer"""
   deliveryMethod: DeliveryMethod!
+
+  """The price of the delivery in whole cents"""
   deliveryPrice: Int!
+
+  """What the sale prices took off, in whole cents"""
   discount: Float!
+
+  """Where the letters about the order go"""
   email: String!
+
+  """The first name of the recipient"""
   firstName: String!
+
+  """The UUID of the order"""
   id: ID!
+
+  """What was ordered, with the prices of that time"""
   items: [OrderDetailsItem!]!
+
+  """The last name of the recipient"""
   lastName: String!
+
+  """The number shown to people"""
   number: Int!
+
+  """How the buyer chose to pay"""
   paymentMethod: PaymentMethod!
+
+  """The state of the online payment; null when nothing is paid online"""
   paymentStatus: PaymentStatus
+
+  """The phone of the recipient"""
   phone: String!
+
+  """The promo code that took money off; null when none did"""
   promoCode: String
+
+  """What the promo code took off, in whole cents"""
   promoDiscount: Float!
+
+  """The shop to pick the order up in; null for a courier"""
   shop: OrderShop
+
+  """How far the order is"""
   status: OrderStatus!
+
+  """When the status last changed; null while it never did"""
   statusChangedAt: DateTime
+
+  """
+  Who changed the status last; null when it never changed, the shop did it by itself or the account is removed
+  """
   statusChangedBy: OrderStatusAuthor
+
+  """
+  What the items cost without the sale and the promo code, in whole cents
+  """
   subtotal: Float!
+
+  """What the buyer pays, delivery included, in whole cents"""
   total: Float!
 }
 
@@ -75,7 +124,13 @@ input AdminOrdersInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """
+  A part of the email, the phone or the full name, or the whole number; null for all
+  """
   search: String
+
+  """Only orders of this status; null for all"""
   status: OrderStatus
 }
 
@@ -146,12 +201,20 @@ type AdminReviewsPage {
 }
 
 type AppliedPromoCode {
+  """The code of the promo code"""
   code: String!
+
+  """What the code takes off, in whole cents; 0 when it has a problem"""
   discount: Float!
+
+  """Why the code takes nothing off; null when it works"""
   problem: PromoCodeProblem
 }
 
 input ApplyPromoCodeInput {
+  """
+  The promo code; spaces around it and the case of its letters do not matter
+  """
   code: String!
 }
 
@@ -292,15 +355,35 @@ type ArticlesPage {
 }
 
 type Cart {
+  """What the sale prices take off, without the promo code, in whole cents"""
   discount: Float!
+
+  """The lines, in the order they were added"""
   items: [CartItem!]!
+
+  """
+  The promo code of the cart, also when it takes nothing off; null when there is none
+  """
   promoCode: AppliedPromoCode
+
+  """
+  What the items cost without the sale and the promo code, in whole cents
+  """
   subtotal: Float!
+
+  """
+  What the items cost after the sale and the promo code, without delivery, in whole cents
+  """
   total: Float!
 }
 
 type CartItem {
+  """The name of the color"""
   color: String!
+
+  """
+  How many pairs can be bought now: 0 when the size is sold out or withdrawn
+  """
   maxQuantity: Int!
 
   """The name of the model"""
@@ -310,37 +393,63 @@ type CartItem {
   The price before the discount, in whole cents, above price; null without a discount
   """
   oldPrice: Int
+
+  """The main photo of the product; null when it has none"""
   photo: CatalogPhoto
 
   """The price to pay for a pair, in whole cents"""
   price: Int!
+
+  """How many pairs of this size"""
   quantity: Int!
 
   """The shoe size, such as 42.5"""
   size: Float!
+
+  """The UUID of the size, which the operations of the cart take"""
   sizeId: ID!
 
   """
   The part of the address that names the product: small Latin letters, digits and single hyphens
   """
   slug: String!
+
+  """Whether the quantity can be bought now"""
   state: CartItemState!
+
+  """
+  The price times the quantity, but not more than maxQuantity, in whole cents
+  """
   sum: Int!
 }
 
 input CartItemInput {
+  """The UUID of the size"""
   sizeId: ID!
 }
 
 input CartItemQuantityInput {
+  """
+  Pairs of the size: how many to add in addToCart, the new number of them in changeCartItem
+  """
   quantity: Int!
+
+  """The UUID of the size"""
   sizeId: ID!
 }
 
+"""Whether a line of the cart can be bought"""
 enum CartItemState {
+  """The whole quantity can be bought"""
   AVAILABLE
+
+  """The stock is smaller than the quantity"""
   NOT_ENOUGH_STOCK
+
+  """No pair of the size is left"""
   OUT_OF_STOCK
+
+  """The product is withdrawn from sale"""
   WITHDRAWN
 }
 
@@ -564,13 +673,22 @@ input DeleteAccountInput {
 }
 
 type Delivery {
+  """The price of the courier in whole cents"""
   courierPrice: Int!
+
+  """The total of the cart, in whole cents, from which the courier is free"""
   freeCourierFrom: Int!
+
+  """The shops where an order can be picked up"""
   shops: [PickupShop!]!
 }
 
+"""How an order reaches the buyer"""
 enum DeliveryMethod {
+  """A courier brings it to the address"""
   COURIER
+
+  """The buyer picks it up in a shop, for free"""
   PICKUP
 }
 
@@ -667,9 +785,28 @@ type Mutation {
     """The products to add"""
     input: AddFavoritesInput!
   ): Boolean!
-  addToCart(input: CartItemQuantityInput!): Cart!
-  applyPromoCode(input: ApplyPromoCodeInput!): Cart!
-  changeCartItem(input: CartItemQuantityInput!): Cart!
+
+  """
+  Adds pairs of a size to the cart; starts the cart of a guest and sets its cookie
+  """
+  addToCart(
+    """The size and how many pairs to add"""
+    input: CartItemQuantityInput!
+  ): Cart!
+
+  """
+  Puts a promo code on the cart; a code that does not fit the items is refused
+  """
+  applyPromoCode(
+    """The promo code"""
+    input: ApplyPromoCodeInput!
+  ): Cart!
+
+  """Sets how many pairs of a size the cart holds"""
+  changeCartItem(
+    """The size and its new number of pairs"""
+    input: CartItemQuantityInput!
+  ): Cart!
 
   """Sets the status of a request; for managers and administrators"""
   changeIndividualOrderStatus(
@@ -679,9 +816,15 @@ type Mutation {
     """The new status"""
     input: IndividualOrderStatusInput!
   ): IndividualOrder!
+
+  """
+  Completes or cancels an order in processing; for the manager and the administrator
+  """
   changeOrderStatus(
     """The UUID of the record"""
     id: ID!
+
+    """The new status"""
     input: OrderStatusInput!
   ): AdminOrder!
 
@@ -708,6 +851,8 @@ type Mutation {
     """The user and the role"""
     input: ChangeUserRoleInput!
   ): User!
+
+  """Removes every line; the promo code stays"""
   clearCart: Cart!
 
   """Confirms the email of the signed-in user with the token of the link"""
@@ -751,14 +896,24 @@ type Mutation {
     """The request and the sender"""
     input: IndividualOrderInput!
   ): Boolean!
-  createOrder(input: OrderInput!): Order!
+
+  """Places an order of the cart and empties it; open to guests"""
+  createOrder(
+    """The recipient, the delivery and the payment"""
+    input: OrderInput!
+  ): Order!
 
   """Creates a product with no stock; for administrators"""
   createProduct(
     """The new product"""
     input: ProductInput!
   ): Product!
-  createPromoCode(input: PromoCodeInput!): PromoCode!
+
+  """Creates a promo code; for the administrator"""
+  createPromoCode(
+    """The values of the new code"""
+    input: PromoCodeInput!
+  ): PromoCode!
 
   """
   Writes a review of a product received in a completed order; it waits for the staff
@@ -854,7 +1009,14 @@ type Mutation {
 
   """Ends the session and removes its cookie; true also without a session"""
   logout: Boolean!
-  payOrder(input: PayOrderInput!): PaymentLink!
+
+  """
+  A link to pay an unpaid online order; open to anyone who proves to know the order
+  """
+  payOrder(
+    """Which order to pay"""
+    input: PayOrderInput!
+  ): PaymentLink!
 
   """Publishes an article now or at a given moment; for administrators"""
   publishArticle(
@@ -875,6 +1037,10 @@ type Mutation {
     """The version that was read"""
     input: ReviewVersionInput!
   ): AdminReview!
+
+  """
+  Returns the money of an order paid online and cancels it if still in processing; for the administrator
+  """
   refundOrder(
     """The UUID of the record"""
     id: ID!
@@ -896,7 +1062,12 @@ type Mutation {
     """The version that was read"""
     input: ReviewVersionInput!
   ): AdminReview!
-  removeCartItem(input: CartItemInput!): Cart!
+
+  """Removes a size from the cart"""
+  removeCartItem(
+    """The size to remove"""
+    input: CartItemInput!
+  ): Cart!
 
   """
   Takes the product with this id out of the favorites; one that is not there changes nothing
@@ -905,6 +1076,8 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Takes the promo code off the cart"""
   removePromoCode: Cart!
 
   """
@@ -988,9 +1161,13 @@ type Mutation {
     """The name and the phone"""
     input: ProfileInput!
   ): User!
+
+  """Replaces the values of a promo code; for the administrator"""
   updatePromoCode(
     """The UUID of the record"""
     id: ID!
+
+    """The new values of the code"""
     input: PromoCodeInput!
   ): PromoCode!
 
@@ -1075,83 +1252,174 @@ type NewsletterSubscriptionsPage {
 }
 
 type Order {
+  """When the order was placed"""
   createdAt: DateTime!
+
+  """How the order reaches the buyer"""
   deliveryMethod: DeliveryMethod!
+
+  """The price of the delivery in whole cents"""
   deliveryPrice: Int!
+
+  """What the sale prices took off, in whole cents"""
   discount: Float!
+
+  """The UUID of the order"""
   id: ID!
+
+  """What was ordered, with the prices of that time"""
   items: [OrderItem!]!
+
+  """The number shown to people"""
   number: Int!
+
+  """How the buyer chose to pay"""
   paymentMethod: PaymentMethod!
+
+  """The state of the online payment; null when nothing is paid online"""
   paymentStatus: PaymentStatus
+
+  """The promo code that took money off; null when none did"""
   promoCode: String
+
+  """What the promo code took off, in whole cents"""
   promoDiscount: Float!
+
+  """The shop to pick the order up in; null for a courier"""
   shop: OrderShop
+
+  """How far the order is"""
   status: OrderStatus!
+
+  """
+  What the items cost without the sale and the promo code, in whole cents
+  """
   subtotal: Float!
+
+  """What the buyer pays, delivery included, in whole cents"""
   total: Float!
 }
 
 input OrderAddressInput {
+  """The city or the town"""
   city: String!
+
+  """The company of the recipient; may be left out"""
   company: String
+
+  """The house, with the flat if there is one"""
   house: String!
+
+  """The postal code"""
   postalCode: String!
+
+  """The region or the state"""
   region: String!
+
+  """The street"""
   street: String!
 }
 
 type OrderDetails {
+  """Where the courier goes; null for a pickup"""
   address: Address
+
+  """What the buyer wrote to the shop; null when nothing"""
   comment: String
+
+  """When the order was placed"""
   createdAt: DateTime!
+
+  """How the order reaches the buyer"""
   deliveryMethod: DeliveryMethod!
+
+  """The price of the delivery in whole cents"""
   deliveryPrice: Int!
+
+  """What the sale prices took off, in whole cents"""
   discount: Float!
+
+  """Where the letters about the order go"""
   email: String!
+
+  """The first name of the recipient"""
   firstName: String!
+
+  """The UUID of the order"""
   id: ID!
+
+  """What was ordered, with the prices of that time"""
   items: [OrderDetailsItem!]!
+
+  """The last name of the recipient"""
   lastName: String!
+
+  """The number shown to people"""
   number: Int!
+
+  """How the buyer chose to pay"""
   paymentMethod: PaymentMethod!
+
+  """The state of the online payment; null when nothing is paid online"""
   paymentStatus: PaymentStatus
+
+  """The phone of the recipient"""
   phone: String!
+
+  """The promo code that took money off; null when none did"""
   promoCode: String
+
+  """What the promo code took off, in whole cents"""
   promoDiscount: Float!
+
+  """The shop to pick the order up in; null for a courier"""
   shop: OrderShop
+
+  """How far the order is"""
   status: OrderStatus!
+
+  """
+  What the items cost without the sale and the promo code, in whole cents
+  """
   subtotal: Float!
+
+  """What the buyer pays, delivery included, in whole cents"""
   total: Float!
 }
 
 type OrderDetailsItem {
+  """The name of the color"""
   color: String!
 
-  """The name of the model"""
+  """The name of the model when the order was placed"""
   name: String!
 
   """
-  The price before the discount, in whole cents, above price; null without a discount
+  The price of a pair without the sale when the order was placed, in whole cents; null when it was not on sale
   """
   oldPrice: Int
 
-  """The price to pay for a pair, in whole cents"""
+  """The price of a pair when the order was placed, in whole cents"""
   price: Int!
+
+  """The slug of the product now; null when it is no longer on sale"""
   productSlug: String
+
+  """How many pairs of this size"""
   quantity: Int!
 
   """The shoe size, such as 42.5"""
   size: Float!
 
-  """
-  The part of the address that names the product: small Latin letters, digits and single hyphens
-  """
+  """The slug of the product when the order was placed"""
   slug: String!
+
+  """The price times the quantity, in whole cents"""
   sum: Float!
 }
 
 type OrderDetailsPage {
+  """The orders of this page"""
   items: [OrderDetails!]!
 
   """How many items all pages hold"""
@@ -1159,59 +1427,101 @@ type OrderDetailsPage {
 }
 
 input OrderInput {
+  """The address for a courier; must be left out for a pickup"""
   address: OrderAddressInput
+
+  """A message to the shop; may be left out"""
   comment: String
+
+  """How the order reaches the buyer"""
   deliveryMethod: DeliveryMethod!
 
   """An email address, kept in lower case"""
   email: String!
+
+  """
+  The total the buyer saw, delivery included, in whole cents; a different one is refused
+  """
   expectedTotal: Float!
+
+  """The first name of the recipient, without links"""
   firstName: String!
+
+  """The last name of the recipient, without links"""
   lastName: String!
+
+  """
+  The password of an account to open for a guest; must be left out when signed in
+  """
   password: String
+
+  """How the buyer will pay"""
   paymentMethod: PaymentMethod!
+
+  """The phone of the recipient, digits only"""
   phone: String!
+
+  """
+  The UUID the client makes for one order; the same one gives the same order again
+  """
   requestId: ID!
+
+  """The id of the shop for a pickup; must be left out for a courier"""
   shopId: ID
 }
 
 type OrderItem {
+  """The name of the color"""
   color: String!
 
-  """The name of the model"""
+  """The name of the model when the order was placed"""
   name: String!
 
   """
-  The price before the discount, in whole cents, above price; null without a discount
+  The price of a pair without the sale when the order was placed, in whole cents; null when it was not on sale
   """
   oldPrice: Int
 
-  """The price to pay for a pair, in whole cents"""
+  """The price of a pair when the order was placed, in whole cents"""
   price: Int!
+
+  """How many pairs of this size"""
   quantity: Int!
 
   """The shoe size, such as 42.5"""
   size: Float!
 
-  """
-  The part of the address that names the product: small Latin letters, digits and single hyphens
-  """
+  """The slug of the product when the order was placed"""
   slug: String!
+
+  """The price times the quantity, in whole cents"""
   sum: Float!
 }
 
 input OrderRequestInput {
+  """
+  The UUID the client makes for one order; the same one gives the same order again
+  """
   requestId: ID!
 }
 
 type OrderShop {
+  """The street address of the shop"""
   address: String!
+
+  """The name of the shop"""
   name: String!
 }
 
+"""How far an order is"""
 enum OrderStatus {
+  """Cancelled, the pairs are back in stock"""
   CANCELLED
+
+  """The buyer got it"""
   COMPLETED
+
+  """Placed and not finished yet"""
   PROCESSING
 }
 
@@ -1224,14 +1534,17 @@ type OrderStatusAuthor {
 }
 
 input OrderStatusInput {
+  """The new status"""
   status: OrderStatus!
 }
 
 input OrderTokenInput {
+  """The secret token from the link in a letter about the order"""
   token: String!
 }
 
 type OrdersPage {
+  """The orders of this page"""
   items: [Order!]!
 
   """How many items all pages hold"""
@@ -1272,26 +1585,52 @@ type OwnReviewPhoto {
 }
 
 input PayOrderInput {
+  """
+  The UUID of an own order, for a signed-in user; give one of the three fields
+  """
   orderId: ID
+
+  """The requestId the order was placed with; give one of the three fields"""
   requestId: ID
+
+  """
+  The secret token from the link in a letter; give one of the three fields
+  """
   token: String
 }
 
 type PaymentLink {
+  """The page of Stripe where the order is paid"""
   url: String!
 }
 
+"""How the buyer pays for an order"""
 enum PaymentMethod {
+  """By card when the order is delivered or picked up"""
   CARD_ON_RECEIPT
+
+  """In cash when the order is delivered or picked up"""
   CASH
+
+  """By card on the page of Stripe"""
   ONLINE
 }
 
+"""Where the money of an order paid online is"""
 enum PaymentStatus {
+  """The money came"""
   PAID
+
+  """The money is returned"""
   REFUNDED
+
+  """The money is being returned"""
   REFUNDING
+
+  """The return did not succeed"""
   REFUND_FAILED
+
+  """No money came"""
   UNPAID
 }
 
@@ -1329,9 +1668,16 @@ enum PhotoState {
 }
 
 type PickupShop {
+  """The street address of the shop"""
   address: String!
+
+  """The id of the shop, which an order takes as shopId"""
   id: ID!
+
+  """The name of the shop"""
   name: String!
+
+  """When the shop is open, as a text to show"""
   openingHours: String!
 }
 
@@ -1629,32 +1975,84 @@ input ProfileInput {
 }
 
 type PromoCode {
+  """The whole cents taken off; null when the code takes a percent"""
   amount: Int
+
+  """What the buyer types, in upper case"""
   code: String!
+
+  """From this moment the code takes nothing; null when it does not expire"""
   expiresAt: DateTime
+
+  """The UUID of the promo code"""
   id: ID!
+
+  """False when the code is switched off"""
   isActive: Boolean!
+
+  """How many orders may spend the code; null when there is no limit"""
   maxUses: Int
+
+  """
+  The least sum of the items at full price, in whole cents; null when any sum fits
+  """
   minimumSum: Int
+
+  """
+  The percent taken off the items at full price; null when the code takes an amount
+  """
   percent: Int
+
+  """
+  How many orders have spent the code; a cancelled order gives its use back
+  """
   uses: Int!
 }
 
 input PromoCodeInput {
+  """The whole cents to take off; give either this or percent"""
   amount: Int = null
+
+  """
+  The promo code; spaces around it and the case of its letters do not matter
+  """
   code: String!
+
+  """From this moment the code takes nothing; null when it does not expire"""
   expiresAt: DateTime = null
+
+  """False switches the code off"""
   isActive: Boolean!
+
+  """How many orders may spend the code; null when there is no limit"""
   maxUses: Int = null
+
+  """
+  The least sum of the items at full price, in whole cents; null when any sum fits
+  """
   minimumSum: Int = null
+
+  """The percent to take off; give either this or amount"""
   percent: Int = null
 }
 
+"""Why a promo code takes nothing off"""
 enum PromoCodeProblem {
+  """The items at full price cost less than the code asks for"""
   BELOW_MINIMUM
+
+  """The time of the code is over"""
   EXPIRED
+
+  """
+  No item that can be bought is at full price, and a code counts full prices only
+  """
   NO_FULL_PRICE_ITEMS
+
+  """The shop switched the code off"""
   SWITCHED_OFF
+
+  """All its uses are spent"""
   USED_UP
 }
 
@@ -1667,6 +2065,7 @@ input PromoCodesInput {
 }
 
 type PromoCodesPage {
+  """The promo codes of this page"""
   items: [PromoCode!]!
 
   """How many items all pages hold"""
@@ -1694,11 +2093,18 @@ type Query {
     """The topic and the page"""
     input: ArticlesInput!
   ): ArticlesPage!
+
+  """One order of anyone; for the manager and the administrator"""
   adminOrder(
     """The UUID of the record"""
     id: ID!
   ): AdminOrder!
-  adminOrders(input: AdminOrdersInput!): OrderDetailsPage!
+
+  """All orders, the newest first; for the manager and the administrator"""
+  adminOrders(
+    """The page to read and what to look for"""
+    input: AdminOrdersInput!
+  ): OrderDetailsPage!
 
   """
   Every product, withdrawn ones included, the newest first; for administrators
@@ -1730,6 +2136,10 @@ type Query {
     """The topic and the page"""
     input: ArticlesInput!
   ): ArticlesPage!
+
+  """
+  The cart of the signed-in user or of the guest of the cookie; reading it after a sign-in joins the two
+  """
   cart: Cart!
 
   """All categories by position, then by name, at most 100"""
@@ -1750,6 +2160,8 @@ type Query {
     """Which page"""
     input: ContactRequestsInput!
   ): ContactRequestsPage!
+
+  """The ways of delivery and their prices; open to anyone"""
   delivery: Delivery!
 
   """
@@ -1778,11 +2190,20 @@ type Query {
 
   """The saved address of the signed-in user; null when none was saved"""
   myAddress: Address
+
+  """One order of the signed-in user"""
   myOrder(
     """The UUID of the record"""
     id: ID!
   ): OrderDetails!
-  myOrders(input: MyOrdersInput!): OrdersPage!
+
+  """
+  The orders of the signed-in user, the newest first; with a confirmed email also the guest orders of it
+  """
+  myOrders(
+    """The page to read"""
+    input: MyOrdersInput!
+  ): OrdersPage!
 
   """
   The review of a product by the signed-in user and whether one may be written
@@ -1797,8 +2218,20 @@ type Query {
     """Which page"""
     input: NewsletterSubscriptionsInput!
   ): NewsletterSubscriptionsPage!
-  orderByRequest(input: OrderRequestInput!): Order!
-  orderByToken(input: OrderTokenInput!): OrderDetails!
+
+  """
+  The order placed with a requestId, without the data of the recipient; open to anyone
+  """
+  orderByRequest(
+    """The requestId of the order"""
+    input: OrderRequestInput!
+  ): Order!
+
+  """The order of a secret link from a letter; open to anyone who has it"""
+  orderByToken(
+    """The token of the link"""
+    input: OrderTokenInput!
+  ): OrderDetails!
 
   """A product on sale; a withdrawn one is not found"""
   product(
@@ -1824,7 +2257,12 @@ type Query {
     """The ids and the page"""
     input: ProductsByIdsInput!
   ): CatalogPage!
-  promoCodes(input: PromoCodesInput!): PromoCodesPage!
+
+  """All promo codes, the newest first; for the administrator"""
+  promoCodes(
+    """The page to read"""
+    input: PromoCodesInput!
+  ): PromoCodesPage!
 
   """The published reviews of a product on sale"""
   reviews(

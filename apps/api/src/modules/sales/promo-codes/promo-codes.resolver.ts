@@ -11,22 +11,34 @@ export class PromoCodesResolver {
   constructor(private readonly promoCodesService: PromoCodesService) {}
 
   @Roles(USER_ROLE.ADMIN)
-  @Query(() => PromoCodesPage)
-  promoCodes(@Args('input') input: PromoCodesInput): Promise<Page<PromoCode>> {
+  @Query(() => PromoCodesPage, {
+    description: 'All promo codes, the newest first; for the administrator',
+  })
+  promoCodes(
+    @Args('input', { description: 'The page to read' }) input: PromoCodesInput,
+  ): Promise<Page<PromoCode>> {
     return this.promoCodesService.findPage(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => PromoCode)
-  createPromoCode(@Args('input') input: PromoCodeInput): Promise<PromoCode> {
+  @Mutation(() => PromoCode, {
+    description: 'Creates a promo code; for the administrator',
+  })
+  createPromoCode(
+    @Args('input', { description: 'The values of the new code' })
+    input: PromoCodeInput,
+  ): Promise<PromoCode> {
     return this.promoCodesService.create(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => PromoCode)
+  @Mutation(() => PromoCode, {
+    description: 'Replaces the values of a promo code; for the administrator',
+  })
   updatePromoCode(
     @IdArg() id: string,
-    @Args('input') input: PromoCodeInput,
+    @Args('input', { description: 'The new values of the code' })
+    input: PromoCodeInput,
   ): Promise<PromoCode> {
     return this.promoCodesService.update(id, input)
   }

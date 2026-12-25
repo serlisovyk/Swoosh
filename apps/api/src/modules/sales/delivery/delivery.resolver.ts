@@ -10,7 +10,9 @@ import {
 @Resolver()
 export class DeliveryResolver {
   @Public()
-  @Query(() => Delivery)
+  @Query(() => Delivery, {
+    description: 'The ways of delivery and their prices; open to anyone',
+  })
   delivery(): Delivery {
     return {
       shops: PICKUP_SHOPS,

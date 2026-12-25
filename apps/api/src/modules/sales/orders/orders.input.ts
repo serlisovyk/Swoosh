@@ -42,74 +42,105 @@ import { ORDER_TOKEN_MAX_LENGTH } from './orders.constants'
 
 @InputType()
 export class OrderAddressInput {
-  @AddressField({ isOptional: true })
+  @AddressField({
+    isOptional: true,
+    description: 'The company of the recipient; may be left out',
+  })
   company?: string | null
 
-  @AddressField()
+  @AddressField({ description: 'The region or the state' })
   region!: string
 
-  @AddressField()
+  @AddressField({ description: 'The city or the town' })
   city!: string
 
-  @AddressField()
+  @AddressField({ description: 'The street' })
   street!: string
 
-  @AddressField()
+  @AddressField({ description: 'The postal code' })
   postalCode!: string
 
-  @AddressField()
+  @AddressField({ description: 'The house, with the flat if there is one' })
   house!: string
 }
 
 @InputType()
 export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
-  @Field(() => ID)
+  @Field(() => ID, {
+    description:
+      'The UUID the client makes for one order; the same one gives the same order again',
+  })
   @IsUUID()
   requestId!: string
 
-  @Field(() => Float)
+  @Field(() => Float, {
+    description:
+      'The total the buyer saw, delivery included, in whole cents; a different one is refused',
+  })
   @IsInt()
   @Min(0)
   @Max(Number.MAX_SAFE_INTEGER)
   expectedTotal!: number
 
-  @TextField(NAME_PART_MAX_LENGTH)
+  @TextField(NAME_PART_MAX_LENGTH, {
+    description: 'The first name of the recipient, without links',
+  })
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   firstName!: string
 
-  @TextField(NAME_PART_MAX_LENGTH)
+  @TextField(NAME_PART_MAX_LENGTH, {
+    description: 'The last name of the recipient, without links',
+  })
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   lastName!: string
 
-  @Field()
+  @Field({
+    description: 'The phone of the recipient, digits only',
+  })
   @IsNotEmpty()
   @Matches(PHONE_PATTERN)
   phone!: string
 
-  @Field(() => DELIVERY_METHOD)
+  @Field(() => DELIVERY_METHOD, {
+    description: 'How the order reaches the buyer',
+  })
   @IsEnum(DELIVERY_METHOD)
   deliveryMethod!: DeliveryMethod
 
-  @Field(() => ID, { nullable: true })
+  @Field(() => ID, {
+    nullable: true,
+    description:
+      'The id of the shop for a pickup; must be left out for a courier',
+  })
   @IsOptional()
   @IsString()
   @MaxLength(SLUG_MAX_LENGTH)
   shopId?: string | null
 
-  @Field(() => OrderAddressInput, { nullable: true })
+  @Field(() => OrderAddressInput, {
+    nullable: true,
+    description: 'The address for a courier; must be left out for a pickup',
+  })
   @IsOptional()
   @ValidateNested()
   @Type(() => OrderAddressInput)
   address?: OrderAddressInput | null
 
-  @Field(() => PAYMENT_METHOD)
+  @Field(() => PAYMENT_METHOD, { description: 'How the buyer will pay' })
   @IsEnum(PAYMENT_METHOD)
   paymentMethod!: PaymentMethod
 
-  @TextField(MESSAGE_MAX_LENGTH, { isOptional: true })
+  @TextField(MESSAGE_MAX_LENGTH, {
+    isOptional: true,
+    description: 'A message to the shop; may be left out',
+  })
   comment?: string | null
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'The password of an account to open for a guest; must be left out when signed in',
+  })
   @IsOptional()
   @MinLength(PASSWORD_MIN_LENGTH)
   @MaxLength(PASSWORD_MAX_LENGTH)
@@ -126,7 +157,9 @@ export class MyOrdersInput extends PaginationInput {}
 
 @InputType()
 export class OrderTokenInput {
-  @Field()
+  @Field({
+    description: 'The secret token from the link in a letter about the order',
+  })
   @IsNotEmpty()
   @MaxLength(ORDER_TOKEN_MAX_LENGTH)
   token!: string
@@ -134,19 +167,26 @@ export class OrderTokenInput {
 
 @InputType()
 export class OrderStatusInput {
-  @Field(() => ORDER_STATUS)
+  @Field(() => ORDER_STATUS, { description: 'The new status' })
   @IsEnum(ORDER_STATUS)
   status!: OrderStatus
 }
 
 @InputType()
 export class AdminOrdersInput extends PaginationInput {
-  @Field(() => ORDER_STATUS, { nullable: true })
+  @Field(() => ORDER_STATUS, {
+    nullable: true,
+    description: 'Only orders of this status; null for all',
+  })
   @IsOptional()
   @IsEnum(ORDER_STATUS)
   status?: OrderStatus | null
 
-  @Field(() => String, { nullable: true })
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'A part of the email, the phone or the full name, or the whole number; null for all',
+  })
   @Transform(({ value }) => trimText(value))
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)

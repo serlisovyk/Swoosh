@@ -26,8 +26,36 @@ export type PaymentMethod = (typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD]
 
 export type PaymentStatus = (typeof PAYMENT_STATUS)[keyof typeof PAYMENT_STATUS]
 
-registerEnumType(PAYMENT_STATUS, { name: 'PaymentStatus' })
+registerEnumType(PAYMENT_STATUS, {
+  name: 'PaymentStatus',
+  description: 'Where the money of an order paid online is',
+  valuesMap: {
+    UNPAID: { description: 'No money came' },
+    PAID: { description: 'The money came' },
+    REFUNDING: { description: 'The money is being returned' },
+    REFUNDED: { description: 'The money is returned' },
+    REFUND_FAILED: { description: 'The return did not succeed' },
+  },
+})
 
-registerEnumType(ORDER_STATUS, { name: 'OrderStatus' })
+registerEnumType(ORDER_STATUS, {
+  name: 'OrderStatus',
+  description: 'How far an order is',
+  valuesMap: {
+    PROCESSING: { description: 'Placed and not finished yet' },
+    COMPLETED: { description: 'The buyer got it' },
+    CANCELLED: { description: 'Cancelled, the pairs are back in stock' },
+  },
+})
 
-registerEnumType(PAYMENT_METHOD, { name: 'PaymentMethod' })
+registerEnumType(PAYMENT_METHOD, {
+  name: 'PaymentMethod',
+  description: 'How the buyer pays for an order',
+  valuesMap: {
+    ONLINE: { description: 'By card on the page of Stripe' },
+    CARD_ON_RECEIPT: {
+      description: 'By card when the order is delivered or picked up',
+    },
+    CASH: { description: 'In cash when the order is delivered or picked up' },
+  },
+})
