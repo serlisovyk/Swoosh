@@ -27,41 +27,62 @@ export class ProductsResolver {
   constructor(private readonly productsService: ProductsService) {}
 
   @Public()
-  @Query(() => Product)
+  @Query(() => Product, {
+    description: 'A product on sale; a withdrawn one is not found',
+  })
   product(@Args() { slug }: ProductSlugArgs): Promise<Product> {
     return this.productsService.findBySlug(slug)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Query(() => ProductsPage)
+  @Query(() => ProductsPage, {
+    description:
+      'Every product, withdrawn ones included, the newest first; for administrators',
+  })
   adminProducts(
-    @Args('input') input: AdminProductsInput,
+    @Args('input', { description: 'Which page' }) input: AdminProductsInput,
   ): Promise<Page<Product>> {
     return this.productsService.findPage(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Product)
-  createProduct(@Args('input') input: ProductInput): Promise<Product> {
+  @Mutation(() => Product, {
+    description: 'Creates a product with no stock; for administrators',
+  })
+  createProduct(
+    @Args('input', { description: 'The new product' }) input: ProductInput,
+  ): Promise<Product> {
     return this.productsService.create(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Product)
+  @Mutation(() => Product, {
+    description: 'Changes the sent fields of a product; for administrators',
+  })
   updateProduct(
     @IdArg() id: string,
-    @Args('input') input: UpdateProductInput,
+    @Args('input', { description: 'The fields to change' })
+    input: UpdateProductInput,
   ): Promise<Product> {
     return this.productsService.update(id, input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => [ProductSize])
-  changeStock(@Args('input') input: StockInput): Promise<ProductSize[]> {
+  @Mutation(() => [ProductSize], {
+    description:
+      'Adds to or takes off the stock of sizes and gives them back in the order sent; for administrators',
+  })
+  changeStock(
+    @Args('input', { description: 'The changes of the stock' })
+    input: StockInput,
+  ): Promise<ProductSize[]> {
     return this.productsService.changeStock(input)
   }
 
-  @ResolveField(() => Int)
+  @ResolveField(() => Int, {
+    description:
+      'The share of oldPrice taken off, from 1 to 99; 0 without oldPrice',
+  })
   discountPercent(@Parent() { price, oldPrice }: Product): number {
     return toDiscountPercent(price, oldPrice)
   }

@@ -29,28 +29,47 @@ export class ReviewsResolver {
   constructor(private readonly reviewsService: ReviewsService) {}
 
   @Public()
-  @Query(() => ReviewsPage)
-  reviews(@Args('input') input: ReviewsInput): Promise<Page<Review>> {
+  @Query(() => ReviewsPage, {
+    description: 'The published reviews of a product on sale',
+  })
+  reviews(
+    @Args('input', { description: 'The product, the order and the page' })
+    input: ReviewsInput,
+  ): Promise<Page<Review>> {
     return this.reviewsService.findPublishedPage(input)
   }
 
-  @Query(() => MyReview)
+  @Query(() => MyReview, {
+    description:
+      'The review of a product by the signed-in user and whether one may be written',
+  })
   myReview(
     @CurrentUser() user: User,
-    @Args('productId', { type: () => ID }, ParseUUIDPipe) productId: string,
+    @Args(
+      'productId',
+      { type: () => ID, description: 'The UUID of the product' },
+      ParseUUIDPipe,
+    )
+    productId: string,
   ): Promise<MyReview> {
     return this.reviewsService.findMine(user, productId)
   }
 
-  @Mutation(() => Upload)
+  @Mutation(() => Upload, {
+    description:
+      'Gives a link to send a photo of a review to; for one who may review the product or has reviewed it',
+  })
   createReviewUpload(
     @CurrentUser() user: User,
-    @Args('input') input: ReviewUploadInput,
+    @Args('input', { description: 'The product and the file' })
+    input: ReviewUploadInput,
   ): Promise<Upload> {
     return this.reviewsService.createUpload(user, input)
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'Checks a sent photo, so that its id can go into photoIds',
+  })
   async finishReviewUpload(
     @CurrentUser() { id: userId }: User,
     @IdArg() id: string,
@@ -60,24 +79,32 @@ export class ReviewsResolver {
     return true
   }
 
-  @Mutation(() => OwnReview)
+  @Mutation(() => OwnReview, {
+    description:
+      'Writes a review of a product received in a completed order; it waits for the staff',
+  })
   createReview(
     @CurrentUser() user: User,
-    @Args('input') input: CreateReviewInput,
+    @Args('input', { description: 'The new review' }) input: CreateReviewInput,
   ): Promise<OwnReview> {
     return this.reviewsService.create(user, input)
   }
 
-  @Mutation(() => OwnReview)
+  @Mutation(() => OwnReview, {
+    description: 'Changes an own review, which waits for the staff again',
+  })
   updateReview(
     @CurrentUser() user: User,
     @IdArg() id: string,
-    @Args('input') input: ReviewInput,
+    @Args('input', { description: 'The review as it should be' })
+    input: ReviewInput,
   ): Promise<OwnReview> {
     return this.reviewsService.update(user, id, input)
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description: 'Deletes an own review with its photos',
+  })
   async deleteReview(
     @CurrentUser() { id: userId }: User,
     @IdArg() id: string,
@@ -88,27 +115,40 @@ export class ReviewsResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Query(() => AdminReviewsPage)
+  @Query(() => AdminReviewsPage, {
+    description: 'The reviews of all users; for managers and administrators',
+  })
   adminReviews(
-    @Args('input') input: AdminReviewsInput,
+    @Args('input', { description: 'The status and the page' })
+    input: AdminReviewsInput,
   ): Promise<Page<AdminReview>> {
     return this.reviewsService.findPage(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => AdminReview)
+  @Mutation(() => AdminReview, {
+    description:
+      'Accepts a review for the shop, once no photo of it is pending; for managers and administrators',
+  })
   publishReview(
     @IdArg() id: string,
-    @Args('input') { version }: ReviewVersionInput,
+    @Args('input', { description: 'The version that was read' }) {
+      version,
+    }: ReviewVersionInput,
   ): Promise<AdminReview> {
     return this.reviewsService.moderate(id, version, REVIEW_STATUS.PUBLISHED)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
-  @Mutation(() => AdminReview)
+  @Mutation(() => AdminReview, {
+    description:
+      'Keeps a review out of the shop; for managers and administrators',
+  })
   rejectReview(
     @IdArg() id: string,
-    @Args('input') { version }: ReviewVersionInput,
+    @Args('input', { description: 'The version that was read' }) {
+      version,
+    }: ReviewVersionInput,
   ): Promise<AdminReview> {
     return this.reviewsService.moderate(id, version, REVIEW_STATUS.REJECTED)
   }

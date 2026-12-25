@@ -33,45 +33,69 @@ export class CatalogProduct extends PickType(Product, [
   'isNew',
   'category',
 ] as const) {
-  @Field(() => [CatalogColor])
+  @Field(() => [CatalogColor], { description: 'The colors by name' })
   colors!: CatalogColor[]
 
-  @Field(() => [CatalogPhoto])
+  @Field(() => [CatalogPhoto], {
+    description: 'The first 5 photos that are processed, in their order',
+  })
   photos!: CatalogPhoto[]
 
-  @Field()
+  @Field({ description: 'Whether any size of any color has pairs in stock' })
   isInStock!: boolean
 
-  @Field(() => ProductRating)
+  @Field(() => ProductRating, {
+    description: 'What the published reviews rate the product',
+  })
   rating!: ProductRating
 }
 
 @ObjectType()
 export class CatalogPage extends PageModel {
-  @Field(() => [CatalogProduct])
+  @Field(() => [CatalogProduct], { description: 'The cards of this page' })
   items!: CatalogProduct[]
 }
 
 @ObjectType()
 export class ProductFilters {
-  @Field(() => [Category])
+  @Field(() => [Category], {
+    description:
+      'The categories that have a product on sale, by position, then by name',
+  })
   categories!: Category[]
 
-  @Field(() => [PRODUCT_GENDER])
+  @Field(() => [PRODUCT_GENDER], {
+    description: 'Those of MEN, WOMEN and KIDS that would find a product',
+  })
   genders!: ProductGender[]
 
-  @Field(() => [Float])
+  @Field(() => [Float], {
+    description: 'The sizes that have pairs in stock, the smallest first',
+  })
   sizes!: number[]
 
-  @Field(() => [String])
+  @Field(() => [String], {
+    description:
+      'The names of the colors on sale, one spelling of each, at most 100',
+  })
   colors!: string[]
 
-  @Field(() => [String])
+  @Field(() => [String], {
+    description: 'The materials on sale, one spelling of each, at most 100',
+  })
   materials!: string[]
 
-  @Field(() => Int, { nullable: true })
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'The lowest price on sale, in whole cents; null when nothing is on sale',
+  })
   minPrice!: number | null
 
-  @Field(() => Int, { nullable: true })
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'The highest price on sale, in whole cents; null when nothing is on sale',
+  })
   maxPrice!: number | null
 }

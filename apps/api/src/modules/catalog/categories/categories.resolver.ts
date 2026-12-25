@@ -15,34 +15,46 @@ export class CategoriesResolver {
   constructor(private readonly categoriesService: CategoriesService) {}
 
   @Public()
-  @Query(() => [Category])
+  @Query(() => [Category], {
+    description: 'All categories by position, then by name, at most 100',
+  })
   categories(): Promise<Category[]> {
     return this.categoriesService.findAll()
   }
 
   @Public()
-  @Query(() => Category)
+  @Query(() => Category, { description: 'The category with this slug' })
   category(@Args() { slug }: CategorySlugArgs): Promise<Category> {
     return this.categoriesService.findBySlug(slug)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Category)
-  createCategory(@Args('input') input: CategoryInput): Promise<Category> {
+  @Mutation(() => Category, {
+    description: 'Creates a category; for administrators',
+  })
+  createCategory(
+    @Args('input', { description: 'The new category' }) input: CategoryInput,
+  ): Promise<Category> {
     return this.categoriesService.create(input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Category)
+  @Mutation(() => Category, {
+    description: 'Changes the sent fields of a category; for administrators',
+  })
   updateCategory(
     @IdArg() id: string,
-    @Args('input') input: UpdateCategoryInput,
+    @Args('input', { description: 'The fields to change' })
+    input: UpdateCategoryInput,
   ): Promise<Category> {
     return this.categoriesService.update(id, input)
   }
 
   @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Deletes a category that has no products, withdrawn ones included; for administrators',
+  })
   async deleteCategory(@IdArg() id: string): Promise<boolean> {
     await this.categoriesService.delete(id)
 

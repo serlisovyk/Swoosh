@@ -1,4 +1,5 @@
 input AddFavoritesInput {
+  """The UUIDs of products; unknown and withdrawn ones are skipped"""
   productIds: [ID!]!
 }
 
@@ -87,16 +88,39 @@ input AdminProductsInput {
 }
 
 type AdminReview {
+  """The email of the account of the author"""
   authorEmail: String!
+
+  """
+  The full name of the author, as the account had it when the review was last written; null without a name
+  """
   authorName: String
+
+  """When the review was first written"""
   createdAt: DateTime!
+
+  """The UUID of the review"""
   id: ID!
+
+  """Every photo of the review, in the order of the author"""
   photos: [OwnReviewPhoto!]!
+
+  """The product that the review is of"""
   product: ReviewedProduct!
+
+  """The rating of the product, from 1 to 5 stars"""
   rating: Int!
+
+  """Where the review stands in the check of the staff"""
   status: ReviewStatus!
+
+  """The text of the review, plain, with its line breaks"""
   text: String!
+
+  """When the author last wrote or changed the review"""
   updatedAt: DateTime!
+
+  """Grows when the author changes the review or a photo of it is processed"""
   version: Int!
 }
 
@@ -106,10 +130,15 @@ input AdminReviewsInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """Only reviews of this status; null or left out gives all"""
   status: ReviewStatus
 }
 
 type AdminReviewsPage {
+  """
+  The reviews of this page, the last written or changed by the author first
+  """
   items: [AdminReview!]!
 
   """How many items all pages hold"""
@@ -211,13 +240,27 @@ type Cart {
 type CartItem {
   color: String!
   maxQuantity: Int!
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
   photo: CatalogPhoto
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
   quantity: Int!
+
+  """The shoe size, such as 42.5"""
   size: Float!
   sizeId: ID!
+
+  """
+  The part of the address that names the product: small Latin letters, digits and single hyphens
+  """
   slug: String!
   state: CartItemState!
   sum: Int!
@@ -240,11 +283,15 @@ enum CartItemState {
 }
 
 type CatalogColor {
+  """The color as #rrggbb, for the swatch"""
   hex: String!
+
+  """The name of the color, unique within the product"""
   name: String!
 }
 
 type CatalogPage {
+  """The cards of this page"""
   items: [CatalogProduct!]!
 
   """How many items all pages hold"""
@@ -262,32 +309,79 @@ type CatalogPhoto {
 }
 
 type CatalogProduct {
+  """The category of the product"""
   category: Category!
+
+  """The colors by name"""
   colors: [CatalogColor!]!
+
+  """The share of oldPrice taken off, from 1 to 99; 0 without oldPrice"""
   discountPercent: Int!
+
+  """Whom the pair is made for"""
   gender: ProductGender!
+
+  """The UUID of the product"""
   id: ID!
+
+  """Whether the shop marks the product as a hit"""
   isHit: Boolean!
+
+  """Whether any size of any color has pairs in stock"""
   isInStock: Boolean!
+
+  """Whether the shop marks the product as new"""
   isNew: Boolean!
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """The first 5 photos that are processed, in their order"""
   photos: [CatalogPhoto!]!
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
+
+  """What the published reviews rate the product"""
   rating: ProductRating!
+
+  """
+  The part of the address that names the product: small Latin letters, digits and single hyphens
+  """
   slug: String!
 }
 
 type Category {
+  """The UUID of the category"""
   id: ID!
+
+  """The name of the category, unique in any case of letters"""
   name: String!
+
+  """The place in the list of categories: the lower, the earlier"""
   position: Int!
+
+  """
+  The part of the address that names the category, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
 }
 
 input CategoryInput {
+  """The name of the category, unique in any case of letters"""
   name: String!
+
+  """The place in the list of categories: the lower, the earlier"""
   position: Int!
+
+  """
+  The part of the address that names the category, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
 }
 
@@ -308,9 +402,22 @@ input ChangeUserRoleInput {
 }
 
 input ColorInput {
+  """The color as #rrggbb"""
   hex: String!
+
+  """
+  The UUID of a color of this product, to keep it; null or left out adds a new color
+  """
   id: ID
+
+  """
+  The name of the color, unique within the product in any case of letters
+  """
   name: String!
+
+  """
+  Every size of the color; a new one has no stock, and one with stock cannot be left out
+  """
   sizes: [Float!]!
 }
 
@@ -369,9 +476,18 @@ type ContactRequestsPage {
 }
 
 input CreateReviewInput {
+  """
+  The ids of finished uploads, in the order to show; null or left out keeps the photos, [] removes all
+  """
   photoIds: [ID!]
+
+  """The UUID of the reviewed product"""
   productId: ID!
+
+  """The rating of the product, from 1 to 5 stars"""
   rating: Int!
+
+  """The text of the review, plain"""
   text: String!
 }
 
@@ -484,7 +600,11 @@ input LoginInput {
 }
 
 type Mutation {
-  addFavorites(input: AddFavoritesInput!): Boolean!
+  """Adds products to the favorites; one already there counts as added last"""
+  addFavorites(
+    """The products to add"""
+    input: AddFavoritesInput!
+  ): Boolean!
   addToCart(input: CartItemQuantityInput!): Cart!
   applyPromoCode(input: ApplyPromoCodeInput!): Cart!
   changeCartItem(input: CartItemQuantityInput!): Cart!
@@ -510,7 +630,14 @@ type Mutation {
     """The current password and the new one"""
     input: ChangePasswordInput!
   ): Boolean!
-  changeStock(input: StockInput!): [ProductSize!]!
+
+  """
+  Adds to or takes off the stock of sizes and gives them back in the order sent; for administrators
+  """
+  changeStock(
+    """The changes of the stock"""
+    input: StockInput!
+  ): [ProductSize!]!
 
   """
   Gives a user a role; for administrators. The last administrator keeps the role
@@ -535,7 +662,12 @@ type Mutation {
     input: ConfirmEmailChangeInput!
   ): Boolean!
   createArticle(input: ArticleInput!): Article!
-  createCategory(input: CategoryInput!): Category!
+
+  """Creates a category; for administrators"""
+  createCategory(
+    """The new category"""
+    input: CategoryInput!
+  ): Category!
 
   """
   Saves a message of the contact form and sends it to the manager by email; for anyone, with a captcha
@@ -553,10 +685,29 @@ type Mutation {
     input: IndividualOrderInput!
   ): Boolean!
   createOrder(input: OrderInput!): Order!
-  createProduct(input: ProductInput!): Product!
+
+  """Creates a product with no stock; for administrators"""
+  createProduct(
+    """The new product"""
+    input: ProductInput!
+  ): Product!
   createPromoCode(input: PromoCodeInput!): PromoCode!
-  createReview(input: CreateReviewInput!): OwnReview!
-  createReviewUpload(input: ReviewUploadInput!): Upload!
+
+  """
+  Writes a review of a product received in a completed order; it waits for the staff
+  """
+  createReview(
+    """The new review"""
+    input: CreateReviewInput!
+  ): OwnReview!
+
+  """
+  Gives a link to send a photo of a review to; for one who may review the product or has reviewed it
+  """
+  createReviewUpload(
+    """The product and the file"""
+    input: ReviewUploadInput!
+  ): Upload!
 
   """
   Gives a link to send a picture to; for administrators. A file that nothing uses is removed after a day
@@ -577,6 +728,10 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """
+  Deletes a category that has no products, withdrawn ones included; for administrators
+  """
   deleteCategory(
     """The UUID of the record"""
     id: ID!
@@ -599,10 +754,14 @@ type Mutation {
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Deletes an own review with its photos"""
   deleteReview(
     """The UUID of the record"""
     id: ID!
   ): Boolean!
+
+  """Checks a sent photo, so that its id can go into photoIds"""
   finishReviewUpload(
     """The UUID of the record"""
     id: ID!
@@ -632,9 +791,15 @@ type Mutation {
     id: ID!
     input: PublishArticleInput!
   ): Article!
+
+  """
+  Accepts a review for the shop, once no photo of it is pending; for managers and administrators
+  """
   publishReview(
     """The UUID of the record"""
     id: ID!
+
+    """The version that was read"""
     input: ReviewVersionInput!
   ): AdminReview!
   refundOrder(
@@ -649,12 +814,20 @@ type Mutation {
     """The new account"""
     input: NewUserInput!
   ): User!
+
+  """Keeps a review out of the shop; for managers and administrators"""
   rejectReview(
     """The UUID of the record"""
     id: ID!
+
+    """The version that was read"""
     input: ReviewVersionInput!
   ): AdminReview!
   removeCartItem(input: CartItemInput!): Cart!
+
+  """
+  Takes the product with this id out of the favorites; one that is not there changes nothing
+  """
   removeFavorite(
     """The UUID of the record"""
     id: ID!
@@ -710,14 +883,22 @@ type Mutation {
     id: ID!
     input: UpdateArticleInput!
   ): Article!
+
+  """Changes the sent fields of a category; for administrators"""
   updateCategory(
     """The UUID of the record"""
     id: ID!
+
+    """The fields to change"""
     input: UpdateCategoryInput!
   ): Category!
+
+  """Changes the sent fields of a product; for administrators"""
   updateProduct(
     """The UUID of the record"""
     id: ID!
+
+    """The fields to change"""
     input: UpdateProductInput!
   ): Product!
 
@@ -733,9 +914,13 @@ type Mutation {
     id: ID!
     input: PromoCodeInput!
   ): PromoCode!
+
+  """Changes an own review, which waits for the staff again"""
   updateReview(
     """The UUID of the record"""
     id: ID!
+
+    """The review as it should be"""
     input: ReviewInput!
   ): OwnReview!
   withdrawArticle(
@@ -753,7 +938,12 @@ input MyOrdersInput {
 }
 
 type MyReview {
+  """
+  Whether createReview would accept a review: the product is on sale, the user has received it and has not reviewed it
+  """
   canReview: Boolean!
+
+  """The review of this user; null without one"""
   review: OwnReview
 }
 
@@ -856,12 +1046,26 @@ type OrderDetails {
 
 type OrderDetailsItem {
   color: String!
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
   productSlug: String
   quantity: Int!
+
+  """The shoe size, such as 42.5"""
   size: Float!
+
+  """
+  The part of the address that names the product: small Latin letters, digits and single hyphens
+  """
   slug: String!
   sum: Float!
 }
@@ -892,11 +1096,25 @@ input OrderInput {
 
 type OrderItem {
   color: String!
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
   quantity: Int!
+
+  """The shoe size, such as 42.5"""
   size: Float!
+
+  """
+  The part of the address that names the product: small Latin letters, digits and single hyphens
+  """
   slug: String!
   sum: Float!
 }
@@ -940,17 +1158,35 @@ type OrdersPage {
 }
 
 type OwnReview {
+  """When the review was first written"""
   createdAt: DateTime!
+
+  """The UUID of the review"""
   id: ID!
+
+  """Every photo of the review, in the order of the author"""
   photos: [OwnReviewPhoto!]!
+
+  """The rating of the product, from 1 to 5 stars"""
   rating: Int!
+
+  """Where the review stands in the check of the staff"""
   status: ReviewStatus!
+
+  """The text of the review, plain, with its line breaks"""
   text: String!
 }
 
 type OwnReviewPhoto {
+  """The UUID of the upload, to keep the photo in photoIds"""
   fileId: ID!
+
+  """
+  The picture in several widths by links that expire in an hour; empty unless it is ready
+  """
   sizes: [PhotoSize!]!
+
+  """Where the processing of the picture stands: pending, ready or failed"""
   state: PhotoState!
 }
 
@@ -1019,63 +1255,160 @@ type PickupShop {
 }
 
 type Product {
+  """The category of the product"""
   category: Category!
+
+  """The colors by name, each with its sizes"""
   colors: [ProductColor!]!
+
+  """The country where the pair is made; null when not stated"""
   country: String
+
+  """The text about the product"""
   description: String!
+
+  """The share of oldPrice taken off, from 1 to 99; 0 without oldPrice"""
   discountPercent: Int!
+
+  """Whom the pair is made for"""
   gender: ProductGender!
+
+  """The UUID of the product"""
   id: ID!
+
+  """Whether the shop marks the product as a hit"""
   isHit: Boolean!
+
+  """Whether the shop marks the product as new"""
   isNew: Boolean!
+
+  """Whether the product is taken off sale"""
   isWithdrawn: Boolean!
+
+  """The material of the pair; null when not stated"""
   material: String
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """
+  All photos in the order the shop shows them, those not processed yet included
+  """
   photos: [ProductPhoto!]!
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
+
+  """What the published reviews rate the product"""
   rating: ProductRating!
+
+  """The year the model was released; null when not stated"""
   releaseYear: Int
+
+  """
+  The part of the address that names the product: small Latin letters, digits and single hyphens
+  """
   slug: String!
 }
 
 type ProductColor {
+  """The color as #rrggbb, for the swatch"""
   hex: String!
+
+  """The UUID of the color of this product"""
   id: ID!
+
+  """The name of the color, unique within the product"""
   name: String!
+
+  """The sizes of the color, the smallest first, sold out ones included"""
   sizes: [ProductSize!]!
 }
 
 type ProductFilters {
+  """The categories that have a product on sale, by position, then by name"""
   categories: [Category!]!
+
+  """The names of the colors on sale, one spelling of each, at most 100"""
   colors: [String!]!
+
+  """Those of MEN, WOMEN and KIDS that would find a product"""
   genders: [ProductGender!]!
+
+  """The materials on sale, one spelling of each, at most 100"""
   materials: [String!]!
+
+  """
+  The highest price on sale, in whole cents; null when nothing is on sale
+  """
   maxPrice: Int
+
+  """The lowest price on sale, in whole cents; null when nothing is on sale"""
   minPrice: Int
+
+  """The sizes that have pairs in stock, the smallest first"""
   sizes: [Float!]!
 }
 
+"""Whom a pair is made for"""
 enum ProductGender {
   KIDS
   MEN
+
+  """For adults, both men and women"""
   UNISEX
   WOMEN
 }
 
 input ProductInput {
+  """The UUID of the category"""
   categoryId: ID!
+
+  """
+  Every color of the product; one left out is removed, and one with stock cannot be left out
+  """
   colors: [ColorInput!]!
+
+  """The country where the pair is made; null when not stated"""
   country: String
+
+  """The text about the product"""
   description: String!
+
+  """Whom the pair is made for"""
   gender: ProductGender!
+
+  """Whether the shop marks the product as a hit"""
   isHit: Boolean!
+
+  """Whether the shop marks the product as new"""
   isNew: Boolean!
+
+  """The material of the pair; null when not stated"""
   material: String
+
+  """The name of the model"""
   name: String!
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """The price to pay for a pair, in whole cents"""
   price: Int!
+
+  """The year the model was released; null when not stated"""
   releaseYear: Int
+
+  """
+  The part of the address that names the product, unique: small Latin letters, digits and single hyphens
+  """
   slug: String!
 }
 
@@ -1096,22 +1429,42 @@ type ProductPhoto {
 }
 
 type ProductRating {
+  """
+  The mean rating of the published reviews, rounded to one decimal; null without one
+  """
   average: Float
+
+  """The count of every rating from 5 down to 1, zeros included"""
   breakdown: [RatingCount!]!
+
+  """How many published reviews there are"""
   count: Int!
 }
 
 type ProductSize {
+  """The UUID of one size of one color: what a cart and an order point to"""
   id: ID!
+
+  """The shoe size, such as 42.5"""
   size: Float!
+
+  """How many pairs are in stock; 0 is sold out"""
   stock: Int!
 }
 
+"""The order of the products in the catalog"""
 enum ProductSort {
+  """The last added to the shop first"""
   NEWEST
+
+  """The first added to the shop first"""
   OLDEST
   PRICE_ASC
   PRICE_DESC
+
+  """
+  The best rated first, then the more reviewed; those without a review last
+  """
   RATING_DESC
 }
 
@@ -1121,18 +1474,41 @@ input ProductsByIdsInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """The UUIDs of the products, in the order to give the cards"""
   productIds: [ID!]!
 }
 
 input ProductsInput {
+  """Products of any of these categories"""
   categoryIds: [ID!]
+
+  """Any of these color names, in any case of letters"""
   colors: [String!]
+
+  """Products for any of these; MEN and WOMEN find UNISEX too"""
   genders: [ProductGender!]
+
+  """
+  true finds only products with oldPrice, false only without; null or left out finds both
+  """
   hasDiscount: Boolean
+
+  """true finds only hits, false only the rest; null or left out finds both"""
   isHit: Boolean
+
+  """
+  true finds only new ones, false only the rest; null or left out finds both
+  """
   isNew: Boolean
+
+  """Any of these materials, in any case of letters"""
   materials: [String!]
+
+  """The highest price, in whole cents, included"""
   maxPrice: Int
+
+  """The lowest price, in whole cents, included"""
   minPrice: Int
 
   """The number of the page, from 1"""
@@ -1140,12 +1516,23 @@ input ProductsInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """A text looked for in the names; a typo may be forgiven"""
   search: String
+
+  """
+  Any of these sizes with pairs in stock; together with colors, in one color
+  """
   sizes: [Float!]
+
+  """
+  The order; without it the newest first, or the most alike names first with a search
+  """
   sort: ProductSort
 }
 
 type ProductsPage {
+  """The products of this page, withdrawn ones included, the newest first"""
   items: [Product!]!
 
   """How many items all pages hold"""
@@ -1220,14 +1607,35 @@ type Query {
     id: ID!
   ): AdminOrder!
   adminOrders(input: AdminOrdersInput!): OrderDetailsPage!
-  adminProducts(input: AdminProductsInput!): ProductsPage!
-  adminReviews(input: AdminReviewsInput!): AdminReviewsPage!
+
+  """
+  Every product, withdrawn ones included, the newest first; for administrators
+  """
+  adminProducts(
+    """Which page"""
+    input: AdminProductsInput!
+  ): ProductsPage!
+
+  """The reviews of all users; for managers and administrators"""
+  adminReviews(
+    """The status and the page"""
+    input: AdminReviewsInput!
+  ): AdminReviewsPage!
   article(slug: String!): Article!
   articleTopics: [ArticleTopicCount!]!
   articles(input: ArticlesInput!): ArticlesPage!
   cart: Cart!
+
+  """All categories by position, then by name, at most 100"""
   categories: [Category!]!
-  category(slug: String!): Category!
+
+  """The category with this slug"""
+  category(
+    """
+    The part of the address that names the category, unique: small Latin letters, digits and single hyphens
+    """
+    slug: String!
+  ): Category!
 
   """
   The messages of the contact form, the newest first; for managers and administrators
@@ -1237,8 +1645,19 @@ type Query {
     input: ContactRequestsInput!
   ): ContactRequestsPage!
   delivery: Delivery!
+
+  """
+  The ids of the favorites of the signed-in user, withdrawn products included, the last added first, at most 200
+  """
   favoriteProductIds: [ID!]!
-  favorites(input: FavoritesInput!): CatalogPage!
+
+  """
+  The cards of the favorites of the signed-in user that are on sale, the last added first
+  """
+  favorites(
+    """Which page"""
+    input: FavoritesInput!
+  ): CatalogPage!
 
   """
   The requests for individual orders, the newest first; for managers and administrators
@@ -1258,7 +1677,14 @@ type Query {
     id: ID!
   ): OrderDetails!
   myOrders(input: MyOrdersInput!): OrdersPage!
-  myReview(productId: ID!): MyReview!
+
+  """
+  The review of a product by the signed-in user and whether one may be written
+  """
+  myReview(
+    """The UUID of the product"""
+    productId: ID!
+  ): MyReview!
 
   """The subscribed addresses, the newest first; for administrators"""
   newsletterSubscriptions(
@@ -1267,12 +1693,38 @@ type Query {
   ): NewsletterSubscriptionsPage!
   orderByRequest(input: OrderRequestInput!): Order!
   orderByToken(input: OrderTokenInput!): OrderDetails!
-  product(slug: String!): Product!
+
+  """A product on sale; a withdrawn one is not found"""
+  product(
+    """
+    The part of the address that names the product, unique: small Latin letters, digits and single hyphens
+    """
+    slug: String!
+  ): Product!
+
+  """The values the filters of products can take, of everything on sale"""
   productFilters: ProductFilters!
-  products(input: ProductsInput!): CatalogPage!
-  productsByIds(input: ProductsByIdsInput!): CatalogPage!
+
+  """The cards of the products on sale that match every filter"""
+  products(
+    """The filters, the order and the page"""
+    input: ProductsInput!
+  ): CatalogPage!
+
+  """
+  The cards of the listed products; unknown and withdrawn ones are skipped
+  """
+  productsByIds(
+    """The ids and the page"""
+    input: ProductsByIdsInput!
+  ): CatalogPage!
   promoCodes(input: PromoCodesInput!): PromoCodesPage!
-  reviews(input: ReviewsInput!): ReviewsPage!
+
+  """The published reviews of a product on sale"""
+  reviews(
+    """The product, the order and the page"""
+    input: ReviewsInput!
+  ): ReviewsPage!
 
   """The version of the API and the state of the database; for anyone"""
   system: SystemInfo!
@@ -1285,7 +1737,10 @@ type Query {
 }
 
 type RatingCount {
+  """How many published reviews gave this rating"""
   count: Int!
+
+  """A rating, from 1 to 5 stars"""
   rating: Int!
 }
 
@@ -1311,39 +1766,71 @@ input ResetPasswordInput {
 }
 
 type Review {
+  """
+  The first name and the initial of the last one, as the account had them when the review was last written; null without a name
+  """
   authorName: String
+
+  """When the review was first written"""
   createdAt: DateTime!
+
+  """The UUID of the review"""
   id: ID!
+
+  """The processed photos, in the order of the author"""
   photos: [ReviewPhoto!]!
+
+  """The rating of the product, from 1 to 5 stars"""
   rating: Int!
+
+  """The text of the review, plain, with its line breaks"""
   text: String!
 }
 
 input ReviewInput {
+  """
+  The ids of finished uploads, in the order to show; null or left out keeps the photos, [] removes all
+  """
   photoIds: [ID!]
+
+  """The rating of the product, from 1 to 5 stars"""
   rating: Int!
+
+  """The text of the review, plain"""
   text: String!
 }
 
 type ReviewPhoto {
+  """
+  The picture in several widths by links that expire in an hour; empty unless it is ready
+  """
   sizes: [PhotoSize!]!
 }
 
+"""The order of the reviews of a product; equal ratings go newest first"""
 enum ReviewSort {
   HIGHEST_RATING
   LOWEST_RATING
   NEWEST
 }
 
+"""Where a review stands in the check of the staff"""
 enum ReviewStatus {
+  """Waits for the staff, not shown"""
   PENDING
+
+  """Accepted by the staff, shown while the product is on sale"""
   PUBLISHED
+
+  """Refused by the staff, not shown"""
   REJECTED
 }
 
 input ReviewUploadInput {
   """The type of the file: image/jpeg, image/png or image/webp"""
   contentType: String!
+
+  """The UUID of the product whose review gets the photo"""
   productId: ID!
 
   """The exact size of the file in bytes, up to 5 MiB"""
@@ -1351,12 +1838,18 @@ input ReviewUploadInput {
 }
 
 input ReviewVersionInput {
+  """The version that was read; a review changed since is not decided on"""
   version: Int!
 }
 
 type ReviewedProduct {
+  """The UUID of the product"""
   id: ID!
+
+  """The name of the product"""
   name: String!
+
+  """The part of the address that names the product"""
   slug: String!
 }
 
@@ -1366,11 +1859,16 @@ input ReviewsInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """The UUID of the product"""
   productId: ID!
+
+  """The order of the reviews"""
   sort: ReviewSort! = NEWEST
 }
 
 type ReviewsPage {
+  """The published reviews of this page"""
   items: [Review!]!
 
   """How many items all pages hold"""
@@ -1378,11 +1876,15 @@ type ReviewsPage {
 }
 
 input StockChangeInput {
+  """How many pairs to add; a negative number takes off"""
   change: Int!
+
+  """The UUID of a ProductSize"""
   sizeId: ID!
 }
 
 input StockInput {
+  """The changes, each size once; all of them are stored or none"""
   changes: [StockChangeInput!]!
 }
 
@@ -1405,26 +1907,68 @@ input UpdateArticleInput {
 }
 
 input UpdateCategoryInput {
+  """The name of the category, unique in any case of letters"""
   name: String
+
+  """The place in the list of categories: the lower, the earlier"""
   position: Int
+
+  """
+  The part of the address that names the category, unique: small Latin letters, digits and single hyphens
+  """
   slug: String
 }
 
 input UpdateProductInput {
+  """The UUID of the category"""
   categoryId: ID
+
+  """
+  Every color of the product; one left out is removed, and one with stock cannot be left out
+  """
   colors: [ColorInput!]
+
+  """The country where the pair is made; null when not stated"""
   country: String
+
+  """The text about the product"""
   description: String
+
+  """Whom the pair is made for"""
   gender: ProductGender
+
+  """Whether the shop marks the product as a hit"""
   isHit: Boolean
+
+  """Whether the shop marks the product as new"""
   isNew: Boolean
+
+  """true takes the product off sale, false puts it back"""
   isWithdrawn: Boolean
+
+  """The material of the pair; null when not stated"""
   material: String
+
+  """The name of the model"""
   name: String
+
+  """
+  The price before the discount, in whole cents, above price; null without a discount
+  """
   oldPrice: Int
+
+  """Every photo in the order to show; one left out is removed"""
   photos: [PhotoInput!]
+
+  """The price to pay for a pair, in whole cents"""
   price: Int
+
+  """The year the model was released; null when not stated"""
   releaseYear: Int
+
+  """
+  The part of the address that names the product, unique: small Latin letters, digits and single hyphens
+  """
   slug: String
 }
 

@@ -50,19 +50,29 @@ import { PRODUCT_GENDER, type ProductGender } from './products.enums'
 
 @InputType()
 export class ColorInput {
-  @Field(() => ID, { nullable: true })
+  @Field(() => ID, {
+    nullable: true,
+    description:
+      'The UUID of a color of this product, to keep it; null or left out adds a new color',
+  })
   @IsOptional()
   @IsUUID()
   id?: string | null
 
-  @TextField(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, {
+    description:
+      'The name of the color, unique within the product in any case of letters',
+  })
   name!: string
 
-  @Field()
+  @Field({ description: 'The color as #rrggbb' })
   @Matches(HEX_COLOR_PATTERN)
   hex!: string
 
-  @Field(() => [Float])
+  @Field(() => [Float], {
+    description:
+      'Every size of the color; a new one has no stock, and one with stock cannot be left out',
+  })
   @ArrayMinSize(1)
   @ArrayMaxSize(COLOR_SIZES_MAX)
   @ArrayUnique()
@@ -74,54 +84,77 @@ export class ColorInput {
 
 @InputType()
 export class ProductInput {
-  @TextField(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, { description: 'The name of the model' })
   name!: string
 
-  @Field()
+  @Field({
+    description:
+      'The part of the address that names the product, unique: small Latin letters, digits and single hyphens',
+  })
   @IsNotEmpty()
   @Matches(SLUG_PATTERN)
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
 
-  @TextField(DESCRIPTION_MAX_LENGTH)
+  @TextField(DESCRIPTION_MAX_LENGTH, {
+    description: 'The text about the product',
+  })
   description!: string
 
-  @Field(() => Int)
+  @Field(() => Int, {
+    description: 'The price to pay for a pair, in whole cents',
+  })
   @IsInt()
   @Min(1)
   @Max(PRICE_MAX)
   price!: number
 
-  @Field(() => Int, { nullable: true })
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'The price before the discount, in whole cents, above price; null without a discount',
+  })
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(PRICE_MAX)
   oldPrice?: number | null
 
-  @TextField(NAME_MAX_LENGTH, { isOptional: true })
+  @TextField(NAME_MAX_LENGTH, {
+    isOptional: true,
+    description: 'The material of the pair; null when not stated',
+  })
   material?: string | null
 
-  @Field(() => PRODUCT_GENDER)
+  @Field(() => PRODUCT_GENDER, { description: 'Whom the pair is made for' })
   @IsNotEmpty()
   @IsEnum(PRODUCT_GENDER)
   gender!: ProductGender
 
-  @TextField(NAME_MAX_LENGTH, { isOptional: true })
+  @TextField(NAME_MAX_LENGTH, {
+    isOptional: true,
+    description: 'The country where the pair is made; null when not stated',
+  })
   country?: string | null
 
-  @Field(() => Int, { nullable: true })
+  @Field(() => Int, {
+    nullable: true,
+    description: 'The year the model was released; null when not stated',
+  })
   @IsOptional()
   @IsInt()
   @Min(RELEASE_YEAR_MIN)
   @Max(RELEASE_YEAR_MAX)
   releaseYear?: number | null
 
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the category' })
   @IsUUID()
   categoryId!: string
 
-  @Field(() => [ColorInput])
+  @Field(() => [ColorInput], {
+    description:
+      'Every color of the product; one left out is removed, and one with stock cannot be left out',
+  })
   @IsNotEmpty()
   @ArrayMinSize(1)
   @ArrayMaxSize(PRODUCT_COLORS_MAX)
@@ -129,22 +162,24 @@ export class ProductInput {
   @Type(() => ColorInput)
   colors!: ColorInput[]
 
-  @Field()
+  @Field({ description: 'Whether the shop marks the product as a hit' })
   @IsBoolean()
   isHit!: boolean
 
-  @Field()
+  @Field({ description: 'Whether the shop marks the product as new' })
   @IsBoolean()
   isNew!: boolean
 }
 
 @InputType({ isAbstract: true })
 class ProductChangesInput extends ProductInput {
-  @Field()
+  @Field({ description: 'true takes the product off sale, false puts it back' })
   @IsBoolean()
   isWithdrawn!: boolean
 
-  @Field(() => [PhotoInput])
+  @Field(() => [PhotoInput], {
+    description: 'Every photo in the order to show; one left out is removed',
+  })
   @ArrayMaxSize(PRODUCT_PHOTOS_MAX)
   @ArrayUnique(({ fileId }: PhotoInput) => fileId)
   @ValidateNested({ each: true })
@@ -159,11 +194,13 @@ export class UpdateProductInput extends PartialType(ProductChangesInput, {
 
 @InputType()
 export class StockChangeInput {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of a ProductSize' })
   @IsUUID()
   sizeId!: string
 
-  @Field(() => Int)
+  @Field(() => Int, {
+    description: 'How many pairs to add; a negative number takes off',
+  })
   @IsInt()
   @Min(-STOCK_CHANGE_MAX)
   @Max(STOCK_CHANGE_MAX)
@@ -172,7 +209,9 @@ export class StockChangeInput {
 
 @InputType()
 export class StockInput {
-  @Field(() => [StockChangeInput])
+  @Field(() => [StockChangeInput], {
+    description: 'The changes, each size once; all of them are stored or none',
+  })
   @ArrayMinSize(1)
   @ArrayMaxSize(STOCK_LIST_MAX)
   @ArrayUnique(({ sizeId }: StockChangeInput) => sizeId)

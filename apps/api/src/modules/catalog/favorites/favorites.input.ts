@@ -5,7 +5,10 @@ import { PaginationInput } from '@/common/pagination'
 
 @InputType()
 export class AddFavoritesInput {
-  @Field(() => [ID])
+  @Field(() => [ID], {
+    description:
+      'The UUIDs of products; unknown and withdrawn ones are skipped',
+  })
   @ArrayMaxSize(FAVORITES_MAX)
   @IsUUID(undefined, { each: true })
   productIds!: string[]

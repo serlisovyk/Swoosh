@@ -24,16 +24,23 @@ import { TextField } from '@/common/validation'
 
 @InputType()
 export class CategoryInput {
-  @TextField(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, {
+    description: 'The name of the category, unique in any case of letters',
+  })
   name!: string
 
-  @Field()
+  @Field({
+    description:
+      'The part of the address that names the category, unique: small Latin letters, digits and single hyphens',
+  })
   @IsNotEmpty()
   @Matches(SLUG_PATTERN)
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
 
-  @Field(() => Int)
+  @Field(() => Int, {
+    description: 'The place in the list of categories: the lower, the earlier',
+  })
   @IsInt()
   @Min(0)
   @Max(POSITION_MAX)

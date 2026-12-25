@@ -11,30 +11,43 @@ import { AddFavoritesInput, FavoritesInput } from './favorites.input'
 export class FavoritesResolver {
   constructor(private readonly favoritesService: FavoritesService) {}
 
-  @Query(() => CatalogPage)
+  @Query(() => CatalogPage, {
+    description:
+      'The cards of the favorites of the signed-in user that are on sale, the last added first',
+  })
   favorites(
     @CurrentUser() { id: userId }: User,
-    @Args('input') input: FavoritesInput,
+    @Args('input', { description: 'Which page' }) input: FavoritesInput,
   ): Promise<Page<CatalogProduct>> {
     return this.favoritesService.findPage(userId, input)
   }
 
-  @Query(() => [ID])
+  @Query(() => [ID], {
+    description:
+      'The ids of the favorites of the signed-in user, withdrawn products included, the last added first, at most 200',
+  })
   favoriteProductIds(@CurrentUser() { id: userId }: User): Promise<string[]> {
     return this.favoritesService.findProductIds(userId)
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Adds products to the favorites; one already there counts as added last',
+  })
   async addFavorites(
     @CurrentUser() { id: userId }: User,
-    @Args('input') input: AddFavoritesInput,
+    @Args('input', { description: 'The products to add' })
+    input: AddFavoritesInput,
   ): Promise<boolean> {
     await this.favoritesService.add(userId, input)
 
     return true
   }
 
-  @Mutation(() => Boolean)
+  @Mutation(() => Boolean, {
+    description:
+      'Takes the product with this id out of the favorites; one that is not there changes nothing',
+  })
   async removeFavorite(
     @CurrentUser() { id: userId }: User,
     @IdArg() id: string,

@@ -28,7 +28,11 @@ import {
 
 @InputType()
 export class ReviewInput {
-  @Field(() => [ID], { nullable: true })
+  @Field(() => [ID], {
+    nullable: true,
+    description:
+      'The ids of finished uploads, in the order to show; null or left out keeps the photos, [] removes all',
+  })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(REVIEW_PHOTOS_MAX)
@@ -36,33 +40,42 @@ export class ReviewInput {
   @IsUUID(undefined, { each: true })
   photoIds?: string[] | null
 
-  @Field(() => Int)
+  @Field(() => Int, {
+    description: 'The rating of the product, from 1 to 5 stars',
+  })
   @IsInt()
   @Min(REVIEW_RATING_MIN)
   @Max(REVIEW_RATING_MAX)
   rating!: number
 
-  @TextField(REVIEW_TEXT_MAX_LENGTH)
+  @TextField(REVIEW_TEXT_MAX_LENGTH, {
+    description: 'The text of the review, plain',
+  })
   text!: string
 }
 
 @InputType()
 export class CreateReviewInput extends ReviewInput {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the reviewed product' })
   @IsUUID()
   productId!: string
 }
 
 @InputType()
 export class ReviewUploadInput extends UploadInput {
-  @Field(() => ID)
+  @Field(() => ID, {
+    description: 'The UUID of the product whose review gets the photo',
+  })
   @IsUUID()
   productId!: string
 }
 
 @InputType()
 export class ReviewVersionInput {
-  @Field(() => Int)
+  @Field(() => Int, {
+    description:
+      'The version that was read; a review changed since is not decided on',
+  })
   @IsInt()
   @Min(1)
   version!: number
@@ -70,7 +83,10 @@ export class ReviewVersionInput {
 
 @InputType()
 export class AdminReviewsInput extends PaginationInput {
-  @Field(() => REVIEW_STATUS, { nullable: true })
+  @Field(() => REVIEW_STATUS, {
+    nullable: true,
+    description: 'Only reviews of this status; null or left out gives all',
+  })
   @IsOptional()
   @IsEnum(REVIEW_STATUS)
   status?: ReviewStatus | null
@@ -78,11 +94,14 @@ export class AdminReviewsInput extends PaginationInput {
 
 @InputType()
 export class ReviewsInput extends PaginationInput {
-  @Field(() => ID)
+  @Field(() => ID, { description: 'The UUID of the product' })
   @IsUUID()
   productId!: string
 
-  @Field(() => REVIEW_SORT, { defaultValue: REVIEW_SORT.NEWEST })
+  @Field(() => REVIEW_SORT, {
+    defaultValue: REVIEW_SORT.NEWEST,
+    description: 'The order of the reviews',
+  })
   @IsEnum(REVIEW_SORT)
   sort!: ReviewSort
 }
