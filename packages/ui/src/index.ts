@@ -17,4 +17,6 @@ export {
   Checkbox,
   RadioGroup,
   QuantityInput,
+  Rating,
+  RatingInput,
 } from './components'

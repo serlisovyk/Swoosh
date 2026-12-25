@@ -1,0 +1,34 @@
+.rating {
+  --rating-star-size: 14px;
+  --rating-gap: 4px;
+
+  position: relative;
+  display: inline-flex;
+  gap: var(--rating-gap);
+  color: var(--color-dark-grey);
+}
+
+.name {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.star {
+  position: relative;
+  display: flex;
+  width: var(--rating-star-size);
+  height: var(--rating-star-size);
+
+  & svg {
+    flex: none;
+    width: var(--rating-star-size);
+    height: var(--rating-star-size);
+  }
+}
+
+.share {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  overflow: hidden;
+}

@@ -38,3 +38,4 @@ export type {
   QuantityInputProps,
   QuantityOptions,
 } from './quantity-input.types'
+export type { RatingInputProps, RatingProps } from './rating.types'
