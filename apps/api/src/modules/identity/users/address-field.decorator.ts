@@ -1,16 +1,6 @@
-import { applyDecorators } from '@nestjs/common'
-import { Field } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
-import { IsNotEmpty, IsOptional, MaxLength } from 'class-validator'
 import { ADDRESS_MAX_LENGTH } from '@swoosh/shared'
-import { trimText } from '@/shared/utils'
+import { TextField, type TextFieldOptions } from '@/common/validation'
 
-export function AddressField(): PropertyDecorator {
-  return applyDecorators(
-    Field(() => String, { nullable: true }),
-    Transform(({ value }) => trimText(value)),
-    IsOptional(),
-    IsNotEmpty(),
-    MaxLength(ADDRESS_MAX_LENGTH),
-  )
+export function AddressField(options?: TextFieldOptions): PropertyDecorator {
+  return TextField(ADDRESS_MAX_LENGTH, options)
 }

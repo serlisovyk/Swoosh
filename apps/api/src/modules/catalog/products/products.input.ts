@@ -8,7 +8,7 @@ import {
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import { Transform, Type } from 'class-transformer'
+import { Type } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -44,8 +44,8 @@ import {
   STOCK_LIST_MAX,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
-import { trimText } from '@/shared/utils'
 import { PRODUCT_GENDER } from './products.constants'
 import type { ProductGender } from './products.types'
 
@@ -56,10 +56,7 @@ export class ColorInput {
   @IsUUID()
   id?: string | null
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH)
   name!: string
 
   @Field()
@@ -78,10 +75,7 @@ export class ColorInput {
 
 @InputType()
 export class ProductInput {
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH)
   name!: string
 
   @Field()
@@ -90,10 +84,7 @@ export class ProductInput {
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(DESCRIPTION_MAX_LENGTH)
+  @TextField(DESCRIPTION_MAX_LENGTH)
   description!: string
 
   @Field(() => Int)
@@ -109,11 +100,7 @@ export class ProductInput {
   @Max(PRICE_MAX)
   oldPrice?: number | null
 
-  @Field(() => String, { nullable: true })
-  @Transform(({ value }) => trimText(value))
-  @IsOptional()
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, { isOptional: true })
   material?: string | null
 
   @Field(() => PRODUCT_GENDER)
@@ -121,11 +108,7 @@ export class ProductInput {
   @IsEnum(PRODUCT_GENDER)
   gender!: ProductGender
 
-  @Field(() => String, { nullable: true })
-  @Transform(({ value }) => trimText(value))
-  @IsOptional()
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, { isOptional: true })
   country?: string | null
 
   @Field(() => Int, { nullable: true })

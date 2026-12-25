@@ -1,16 +1,13 @@
 import { Field, ID, InputType, Int } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayUnique,
   IsArray,
   IsEnum,
   IsInt,
-  IsNotEmpty,
   IsOptional,
   IsUUID,
   Max,
-  MaxLength,
   Min,
 } from 'class-validator'
 import {
@@ -20,8 +17,8 @@ import {
   REVIEW_TEXT_MAX_LENGTH,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
 import { UploadInput } from '@/modules/platform/uploads'
-import { trimText } from '@/shared/utils'
 import { REVIEW_SORT, REVIEW_STATUS } from './reviews.constants'
 import type { ReviewSort, ReviewStatus } from './reviews.types'
 
@@ -41,10 +38,7 @@ export class ReviewInput {
   @Max(REVIEW_RATING_MAX)
   rating!: number
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(REVIEW_TEXT_MAX_LENGTH)
+  @TextField(REVIEW_TEXT_MAX_LENGTH)
   text!: string
 }
 

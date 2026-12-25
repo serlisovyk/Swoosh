@@ -1,8 +1,7 @@
 import { Field, ID, InputType } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
-import { IsNotEmpty, IsUUID, MaxLength } from 'class-validator'
+import { IsUUID } from 'class-validator'
 import { PHOTO_ALT_MAX_LENGTH } from '@swoosh/shared'
-import { trimText } from '@/shared/utils'
+import { TextField } from '@/common/validation'
 
 @InputType()
 export class PhotoInput {
@@ -10,10 +9,7 @@ export class PhotoInput {
   @IsUUID()
   fileId!: string
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(PHOTO_ALT_MAX_LENGTH)
+  @TextField(PHOTO_ALT_MAX_LENGTH)
   alt!: string
 }
 

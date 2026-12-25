@@ -6,7 +6,6 @@ import {
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
 import {
   IsInt,
   IsNotEmpty,
@@ -21,14 +20,11 @@ import {
   SLUG_MAX_LENGTH,
   SLUG_PATTERN,
 } from '@swoosh/shared'
-import { trimText } from '@/shared/utils'
+import { TextField } from '@/common/validation'
 
 @InputType()
 export class CategoryInput {
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH)
   name!: string
 
   @Field()

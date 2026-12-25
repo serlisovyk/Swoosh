@@ -19,6 +19,7 @@ import {
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
@@ -41,11 +42,7 @@ export class NewUserInput {
   @MaxLength(PASSWORD_MAX_LENGTH)
   password!: string
 
-  @Field(() => String, { nullable: true })
-  @Transform(({ value }) => trimText(value))
-  @IsOptional()
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH, { isOptional: true })
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   name?: string | null
 
@@ -63,22 +60,22 @@ export class ProfileInput extends PickType(NewUserInput, [
 
 @InputType()
 export class AddressInput {
-  @AddressField()
+  @AddressField({ isOptional: true })
   company?: string | null
 
-  @AddressField()
+  @AddressField({ isOptional: true })
   region?: string | null
 
-  @AddressField()
+  @AddressField({ isOptional: true })
   city?: string | null
 
-  @AddressField()
+  @AddressField({ isOptional: true })
   street?: string | null
 
-  @AddressField()
+  @AddressField({ isOptional: true })
   house?: string | null
 
-  @AddressField()
+  @AddressField({ isOptional: true })
   postalCode?: string | null
 }
 

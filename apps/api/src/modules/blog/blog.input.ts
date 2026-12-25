@@ -5,7 +5,7 @@ import {
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import { Transform, Type } from 'class-transformer'
+import { Type } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayUnique,
@@ -27,18 +27,15 @@ import {
   SLUG_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
-import { trimText } from '@/shared/utils'
 import { ARTICLE_TOPIC, NOT_BLANK_PATTERN } from './blog.constants'
 import type { ArticleTopic } from './blog.types'
 
 @InputType()
 export class ArticleInput {
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(ARTICLE_TITLE_MAX_LENGTH)
+  @TextField(ARTICLE_TITLE_MAX_LENGTH)
   title!: string
 
   @Field()
@@ -47,10 +44,7 @@ export class ArticleInput {
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(ARTICLE_SUMMARY_MAX_LENGTH)
+  @TextField(ARTICLE_SUMMARY_MAX_LENGTH)
   summary!: string
 
   @Field(() => ARTICLE_TOPIC)

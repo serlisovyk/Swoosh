@@ -1,12 +1,10 @@
 import { Field, InputType } from '@nestjs/graphql'
-import { Transform } from 'class-transformer'
 import {
   IsEmail,
   IsEnum,
   IsNotEmpty,
   IsOptional,
   Matches,
-  MaxLength,
 } from 'class-validator'
 import {
   EMAIL_MAX_LENGTH,
@@ -16,16 +14,13 @@ import {
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
-import { trimText } from '@/shared/utils'
+import { TextField } from '@/common/validation'
 import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.constants'
 import type { IndividualOrderStatus } from './individual-orders.types'
 
 @InputType()
 export class IndividualOrderInput {
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_MAX_LENGTH)
+  @TextField(NAME_MAX_LENGTH)
   name!: string
 
   @Field()
@@ -33,19 +28,12 @@ export class IndividualOrderInput {
   @Matches(PHONE_PATTERN)
   phone!: string
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
+  @TextField(EMAIL_MAX_LENGTH)
   @IsEmail()
   @Matches(UNQUOTED_ASCII_PATTERN)
-  @MaxLength(EMAIL_MAX_LENGTH)
   email!: string
 
-  @Field(() => String, { nullable: true })
-  @Transform(({ value }) => trimText(value))
-  @IsOptional()
-  @IsNotEmpty()
-  @MaxLength(MESSAGE_MAX_LENGTH)
+  @TextField(MESSAGE_MAX_LENGTH, { isOptional: true })
   message?: string | null
 }
 

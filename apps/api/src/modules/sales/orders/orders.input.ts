@@ -24,6 +24,7 @@ import {
   SLUG_MAX_LENGTH,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
 import {
   AddressField,
   NAME_WITHOUT_LINK_PATTERN,
@@ -31,7 +32,6 @@ import {
 } from '@/modules/identity/users'
 import { DELIVERY_METHOD, type DeliveryMethod } from '@/modules/sales/delivery'
 import { trimText } from '@/shared/utils'
-import { AddressLineField } from './address-line-field.decorator'
 import {
   ORDER_STATUS,
   ORDER_TOKEN_MAX_LENGTH,
@@ -41,22 +41,22 @@ import type { OrderStatus, PaymentMethod } from './orders.types'
 
 @InputType()
 export class OrderAddressInput {
-  @AddressField()
+  @AddressField({ isOptional: true })
   company?: string | null
 
-  @AddressLineField()
+  @AddressField()
   region!: string
 
-  @AddressLineField()
+  @AddressField()
   city!: string
 
-  @AddressLineField()
+  @AddressField()
   street!: string
 
-  @AddressLineField()
+  @AddressField()
   postalCode!: string
 
-  @AddressLineField()
+  @AddressField()
   house!: string
 }
 
@@ -72,17 +72,11 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
   @Max(Number.MAX_SAFE_INTEGER)
   expectedTotal!: number
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_PART_MAX_LENGTH)
+  @TextField(NAME_PART_MAX_LENGTH)
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   firstName!: string
 
-  @Field()
-  @Transform(({ value }) => trimText(value))
-  @IsNotEmpty()
-  @MaxLength(NAME_PART_MAX_LENGTH)
+  @TextField(NAME_PART_MAX_LENGTH)
   @Matches(NAME_WITHOUT_LINK_PATTERN)
   lastName!: string
 
@@ -111,11 +105,7 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
   @IsEnum(PAYMENT_METHOD)
   paymentMethod!: PaymentMethod
 
-  @Field(() => String, { nullable: true })
-  @Transform(({ value }) => trimText(value))
-  @IsOptional()
-  @IsNotEmpty()
-  @MaxLength(MESSAGE_MAX_LENGTH)
+  @TextField(MESSAGE_MAX_LENGTH, { isOptional: true })
   comment?: string | null
 
   @Field(() => String, { nullable: true })
