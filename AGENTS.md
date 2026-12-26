@@ -48,6 +48,7 @@ still planned.
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |
 | Password hashes   | argon2                                               | in place |
 | Forms             | `@swoosh/forms`, on React Hook Form                  | in place |
+| Markdown          | `react-markdown`, on the server of the storefront    | in place |
 | Captcha           | Cloudflare Turnstile, `@marsidev/react-turnstile`    | in place |
 | Payments          | Stripe Checkout, test mode only                      | in place |
 | Rate limits       | `@nestjs/throttler`, counted in memory               | in place |

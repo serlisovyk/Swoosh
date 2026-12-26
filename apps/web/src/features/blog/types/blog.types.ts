@@ -1,6 +1,7 @@
 import type { ShownPhoto } from '@/features/products'
 import type {
   ArticleCardFragment,
+  ArticleQuery,
   ArticlesQuery,
   ArticleTopic,
   ArticleTopicsQuery,
@@ -11,6 +12,8 @@ export type BlogSearchParams = Record<string, string | string[] | undefined>
 export type ArticleTopicCounts = ArticleTopicsQuery['articleTopics']
 
 export type ArticlesPage = Pick<ArticlesQuery['articles'], 'total' | 'items'>
+
+export type ArticlePhotos = NonNullable<ArticleQuery['article']>['photos']
 
 export interface BlogTopic {
   slug: string
@@ -57,6 +60,22 @@ export interface TopicMenuProps {
 
 export interface TopicListProps {
   links: TopicLink[]
+}
+
+export interface ArticleTextProps {
+  text: string
+  photos: ArticlePhotos
+}
+
+export interface ArticlePictureProps {
+  photos: ArticlePhotos
+  address: string | Blob | undefined
+}
+
+export interface MarkdownNode {
+  type: string
+  depth?: number
+  children?: MarkdownNode[]
 }
 
 export interface BlogScreenProps {

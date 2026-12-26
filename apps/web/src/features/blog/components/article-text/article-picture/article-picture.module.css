@@ -1,0 +1,9 @@
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1;
+
+  & img {
+    object-fit: contain;
+  }
+}

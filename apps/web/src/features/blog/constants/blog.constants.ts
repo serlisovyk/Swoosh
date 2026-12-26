@@ -1,8 +1,13 @@
 import { ERROR_CODE } from '@swoosh/shared'
+import { ROUTES } from '@/shared/config'
 import { ArticleTopic } from '@/shared/graphql/generated'
 import type { BlogTopic } from '../types'
 
 export const ALL_ARTICLES_LABEL = 'All articles'
+
+export const TOP_HEADING_LEVEL = 2
+
+export const DEEPEST_HEADING_LEVEL = 6
 
 export const ARTICLES_PAGE_SIZE = 10
 
@@ -10,10 +15,18 @@ export const EAGER_ARTICLES = 2
 
 export const ARTICLES_MAX_PAGE = 10_000
 
+export const EXTERNAL_ADDRESS_PATTERN = /^(https?:)?\/\//i
+
 export const NO_ARTICLE_CODES: string[] = [
   ERROR_CODE.NOT_FOUND,
   ERROR_CODE.VALIDATION_FAILED,
 ]
+
+export const BLOG_LINK = { label: 'Blog', href: ROUTES.BLOG }
+
+export const NEW_TAB = { target: '_blank', rel: 'noreferrer' }
+
+export const TOPICS_SECTION = { id: 'topics', title: 'Topics' }
 
 export const EMPTY_ARTICLES_PAGE = { total: 0, items: [] }
 
