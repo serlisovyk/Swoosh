@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test } from '@jest/globals'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { endSession } from '@/shared/apollo'
 import { CurrentUserDocument } from '@/shared/graphql/generated'
-import { SessionProvider } from '@/shared/session'
+import { SessionProvider } from '@/shared/session/providers'
 import {
   FIRST_PRODUCT_ID,
   JANE_ANSWER,

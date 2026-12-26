@@ -7,7 +7,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react'
-import { SessionProvider } from '@/shared/session'
+import { SessionProvider } from '@/shared/session/providers'
 import { JANE_ANSWER, REFUSED_ANSWER } from '@/tests/constants'
 import type { ApiAnswer } from '@/tests/types'
 import {

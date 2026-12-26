@@ -8,7 +8,7 @@ import { CategoriesMenu } from '@/features/categories'
 import { NewsletterForm } from '@/features/newsletter'
 import { ApolloProvider } from '@/shared/apollo'
 import { PageShell } from '@/shared/layout'
-import { SessionProvider } from '@/shared/session'
+import { SessionProvider } from '@/shared/session/providers'
 import './globals.css'
 
 export const metadata: Metadata = {

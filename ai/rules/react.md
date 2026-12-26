@@ -87,6 +87,9 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   `useCurrentUserQuery`, `useLogOutMutation`. The hook turns an error into a message through
   `toApiFailure` of `@/shared/apollo` and names what it returns: `{ logOut, isLoggingOut }`. A
   component never calls `useQuery` or `useMutation` itself.
+- A request past GraphQL, such as a file sent to the storage, is a function in `api/` too, not in
+  `utils/`. A hook imports it from its file, `../api/review-photos.api`: `api/index.ts` leads to
+  code of the server.
 - A page that reads `params`, `searchParams` or cookies does it under `Suspense`. `notFound()` in a
   streamed page answers with status 200, not 404.
 
@@ -135,8 +138,10 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   goes on the smallest part that needs it. One that only puts client components side by side does
   not need it.
 - A component that calls a hook has `'use client'` in its own file, also under a parent that has it.
-  A hook in `use-<name>.ts` has none, unless a server component reaches its file through an
-  `index.ts`.
+  A hook in `use-<name>.ts` never has it. When the build asks for it, a server component reaches the
+  hook through an `index.ts`: import the component from its own folder instead, as the root layout
+  takes `SessionProvider` from `@/shared/session/providers`. A query that a feature exports waits
+  with `fetchPolicy: 'cache-only'`, not with `skipToken`, which the server does not have.
 - The `app` folder of Next holds only routes, layouts, error files and global styles, each a few
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with

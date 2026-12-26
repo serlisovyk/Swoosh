@@ -8,7 +8,7 @@ import {
   waitFor,
   within,
 } from '@testing-library/react'
-import { SessionProvider } from '@/shared/session'
+import { SessionProvider } from '@/shared/session/providers'
 import { JANE_ANSWER, REFUSED_ANSWER } from '@/tests/constants'
 import { createApiClient, mockRouterReplace } from '@/tests/utils'
 import { dismissToast, getToasts } from '@ui/utils'

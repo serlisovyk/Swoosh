@@ -14,7 +14,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react'
-import { SessionProvider } from '@/shared/session'
+import { SessionProvider } from '@/shared/session/providers'
 import { JANE, JANE_ANSWER, REFUSED_ANSWER } from '@/tests/constants'
 import {
   createApiClient,
