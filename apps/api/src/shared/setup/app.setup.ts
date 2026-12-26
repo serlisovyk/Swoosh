@@ -22,5 +22,5 @@ export function setupApp(
     exposedHeaders: [REQUEST_ID_HEADER],
   })
 
-  app.enableShutdownHooks()
+  app.enableShutdownHooks([], { useProcessExit: true })
 }

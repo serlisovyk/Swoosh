@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
-import { NestFactory } from '@nestjs/core'
+import { NestApplicationContext, NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
-import { afterEach, describe, expect, test } from '@jest/globals'
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { setupApp } from '@/shared/setup'
 
 const WEB_ORIGIN = 'http://localhost:3100'
@@ -72,6 +72,24 @@ describe('setupApp', () => {
     const headers = await request({ headers: { origin: WEB_ORIGIN } })
 
     expect(headers.get('access-control-expose-headers')).toBe('X-Request-Id')
+  })
+
+  test('exits after a signal to stop, also when something still waits', async () => {
+    const enable = jest.spyOn(
+      NestApplicationContext.prototype,
+      'enableShutdownHooks',
+    )
+    app = await NestFactory.create<NestExpressApplication>(EmptyModule, {
+      logger: false,
+    })
+
+    setupApp(app, {
+      allowedOrigins: [WEB_ORIGIN],
+      isProduction: false,
+      trustedProxies: 0,
+    })
+
+    expect(enable).toHaveBeenCalledWith([], { useProcessExit: true })
   })
 
   test('sets the security headers', async () => {
