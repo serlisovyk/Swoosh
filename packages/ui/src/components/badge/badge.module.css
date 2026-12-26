@@ -31,6 +31,12 @@
   --badge-color: var(--color-burnt-orange);
 }
 
+.frost {
+  --badge-color: var(--color-frost);
+
+  color: var(--color-dark-black);
+}
+
 .orangeOutline,
 .greenOutline,
 .redOutline {

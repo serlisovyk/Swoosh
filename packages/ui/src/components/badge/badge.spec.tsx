@@ -9,6 +9,7 @@ describe('Badge', () => {
     'blue',
     'purple',
     'orange',
+    'frost',
     'orangeOutline',
     'greenOutline',
     'redOutline',
