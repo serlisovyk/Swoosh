@@ -39,11 +39,6 @@ export interface ReviewListProps {
   firstPage: ReviewsPage
 }
 
-export interface ReviewsFailedProps {
-  message: string
-  onRetry: () => Promise<void>
-}
-
 export interface ReviewCardProps {
   review: ReviewCardFragment
 }

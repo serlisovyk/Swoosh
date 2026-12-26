@@ -2,9 +2,9 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, type PropsWithChildren } from 'react'
+import { LoadFailure } from '@/shared/components'
 import { getSignInAddress, useSession } from '@/shared/session'
 import { AccountSkeleton } from '../../account-skeleton'
-import { LoadFailure } from '../../load-failure'
 
 export function AccountGuard({ children }: PropsWithChildren) {
   const { isLoading, isGuest, errorMessage, retry } = useSession()

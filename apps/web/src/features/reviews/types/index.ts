@@ -4,7 +4,6 @@ export type {
   ReviewCardProps,
   ReviewListProps,
   ReviewPhotoProps,
-  ReviewsFailedProps,
   ReviewsRequest,
   ReviewSortOption,
   ReviewSummaryProps,

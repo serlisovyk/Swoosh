@@ -13,8 +13,3 @@ export interface FavoritesListProps extends FavoritesProps {
   errorMessage: string | undefined
   onRetry: () => Promise<void>
 }
-
-export interface FavoritesUnavailableProps {
-  message: string
-  onRetry: () => Promise<void>
-}

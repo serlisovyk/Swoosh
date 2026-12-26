@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { Pagination, Select } from '@swoosh/ui'
+import { LoadFailure } from '@/shared/components'
 import { useReviewsQuery } from '../../queries'
 import {
   FIRST_REVIEWS_REQUEST,
@@ -10,7 +11,6 @@ import {
 } from '../../constants'
 import type { ReviewListProps } from '../../types'
 import { ReviewCard } from '../review-card'
-import { ReviewsFailed } from './reviews-failed'
 import styles from './review-list.module.css'
 
 export function ReviewList({ productId, firstPage }: ReviewListProps) {
@@ -54,7 +54,7 @@ export function ReviewList({ productId, firstPage }: ReviewListProps) {
         onValueChange={handleSortChange}
       />
       {errorMessage ? (
-        <ReviewsFailed message={errorMessage} onRetry={retry} />
+        <LoadFailure message={errorMessage} onRetry={retry} />
       ) : (
         <>
           <ul

@@ -33,11 +33,6 @@ export interface LogOutButtonProps {
   onClick: (() => void) | undefined
 }
 
-export interface LoadFailureProps {
-  message: string
-  onRetry: () => Promise<void>
-}
-
 export interface AddressFieldsProps {
   values: AddressInput
   messages: Partial<Record<string, string>>

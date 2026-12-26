@@ -2,11 +2,11 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Pagination } from '@swoosh/ui'
 import { ProductGrid, ProductGridSkeleton } from '@/features/products'
+import { LoadFailure } from '@/shared/components'
 import { getFavoritesHref } from '../../utils'
 import { FAVORITES_PAGE_SIZE } from '../../constants'
 import type { FavoritesListProps } from '../../types'
 import { EmptyFavorites } from '../empty-favorites'
-import { FavoritesUnavailable } from '../favorites-unavailable'
 
 export function FavoritesList({
   page,
@@ -17,7 +17,7 @@ export function FavoritesList({
   onRetry,
 }: FavoritesListProps) {
   if (errorMessage) {
-    return <FavoritesUnavailable message={errorMessage} onRetry={onRetry} />
+    return <LoadFailure message={errorMessage} onRetry={onRetry} />
   }
 
   if (!favoritesPage) return <ProductGridSkeleton />

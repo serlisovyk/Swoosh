@@ -2,10 +2,10 @@
 
 import { useRef } from 'react'
 import { Heading } from '@swoosh/ui'
+import { LoadFailure } from '@/shared/components'
 import { useOpen } from '@/shared/hooks'
 import { useMyAddressQuery, useUpdateAddressMutation } from '../../queries'
 import { AccountSkeleton } from '../account-skeleton'
-import { LoadFailure } from '../load-failure'
 import { AddressForm } from './address-form'
 import { EmptyAddress } from './empty-address'
 import { SavedAddress } from './saved-address'

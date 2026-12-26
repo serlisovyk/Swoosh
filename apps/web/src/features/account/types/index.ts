@@ -9,5 +9,4 @@ export type {
   EmptyAddressProps,
   LogOutButtonProps,
   SavedAddressProps,
-  LoadFailureProps,
 } from './account.types'

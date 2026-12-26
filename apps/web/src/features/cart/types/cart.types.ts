@@ -22,11 +22,6 @@ export interface CartPromoCodeProps {
   promoCode: PromoCode
 }
 
-export interface CartUnavailableProps {
-  message: string
-  onRetry: () => Promise<void>
-}
-
 export interface SizeToAdd {
   id: string
   stock: number

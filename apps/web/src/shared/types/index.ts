@@ -1,3 +1,4 @@
+export type { LoadFailureProps } from './load-failure.types'
 export type { RoutePageProps } from './route-page-props.types'
 export type {
   PlainSearchFormProps,
