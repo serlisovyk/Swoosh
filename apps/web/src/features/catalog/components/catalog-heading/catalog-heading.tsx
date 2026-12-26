@@ -2,21 +2,28 @@ import Link from 'next/link'
 import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { HOME_LINK } from '@/shared/constants'
 import { formatProductCount } from '../../utils'
+import { SEARCH_PAGE_NAME } from '../../constants'
 import type { CatalogHeadingProps } from '../../types'
 import styles from './catalog-heading.module.css'
 
 export function CatalogHeading({
-  section,
+  address,
   category,
   total,
 }: CatalogHeadingProps) {
-  const title = category?.name ?? section.title
+  const { section, search } = address
+
+  const name = category?.name ?? section.title
+  const title = search ? `Search results for “${search}”` : name
+  const current = search ? SEARCH_PAGE_NAME : name
+
   const sectionLink = { label: section.title, href: section.path }
-  const links = category ? [HOME_LINK, sectionLink] : [HOME_LINK]
+  const isInSection = category && !search
+  const links = isInSection ? [HOME_LINK, sectionLink] : [HOME_LINK]
 
   return (
     <>
-      <Breadcrumbs as={Link} links={links} current={title} />
+      <Breadcrumbs as={Link} links={links} current={current} />
       <div className={styles.title}>
         <Heading level={1}>{title}</Heading>
         {total !== undefined && (

@@ -8,6 +8,8 @@ import type {
   SortOption,
 } from '../types'
 
+export const SEARCH_PAGE_NAME = 'Catalog search'
+
 export const PAGE_NUMBER_PATTERN = /^[1-9]\d*$/
 
 export const SIZE_FILTER_PATTERN = /^[1-9]\d(\.[1-9])?$/

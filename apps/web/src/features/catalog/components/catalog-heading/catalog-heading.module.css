@@ -5,6 +5,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--title-gap);
+  overflow-wrap: anywhere;
 }
 
 .count {

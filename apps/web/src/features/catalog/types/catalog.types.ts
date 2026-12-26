@@ -71,7 +71,7 @@ export interface CatalogScreenProps {
 }
 
 export interface CatalogHeadingProps {
-  section: CatalogSection
+  address: CatalogAddress
   category: CatalogCategory | undefined
   total: number | undefined
 }

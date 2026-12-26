@@ -44,7 +44,7 @@ export async function CatalogContent({
   return (
     <>
       <CatalogHeading
-        section={section}
+        address={shownAddress}
         category={category}
         total={products?.total}
       />

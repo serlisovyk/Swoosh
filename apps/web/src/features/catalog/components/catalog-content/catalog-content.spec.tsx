@@ -171,4 +171,21 @@ describe('CatalogContent', () => {
     expect(screen.getByRole('alert')).toBeTruthy()
     expect(getProducts).not.toHaveBeenCalled()
   })
+
+  test('names what was searched for and how much was found', async () => {
+    await renderContent({
+      searchParams: Promise.resolve({ search: ' <b>nike</b> ' }),
+    })
+
+    const heading = screen.getByRole('heading', { level: 1 })
+
+    expect(heading.textContent).toBe('Search results for “<b>nike</b>”')
+    expect(screen.getByText('1 product')).toBeTruthy()
+    expect(getBreadcrumbs()).toEqual(['Swoosh Store', 'Catalog search'])
+    expect(getProducts).toHaveBeenLastCalledWith({
+      ...USUAL_INPUT,
+      search: '<b>nike</b>',
+      sort: undefined,
+    })
+  })
 })
