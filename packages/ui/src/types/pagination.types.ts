@@ -23,6 +23,10 @@ export interface PaginationSlotProps {
   as: LinkComponent
 }
 
+export interface StepContentProps {
+  label: PaginationStepLabel
+}
+
 export interface PaginationStepProps {
   page: number
   totalPages: number

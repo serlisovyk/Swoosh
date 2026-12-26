@@ -56,7 +56,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   `SIGN_IN_LINK.HREF`. A constant that is passed on whole, such as an item of a list of links, keeps
   the keys of the type it is passed as: `{ label, href }`.
 - Do not repeat a type that can be derived from a value, a table or a function. A union that several
-  types use has a name, `LinkComponent`, in the shared `types/`.
+  types use has a name, `LinkComponent`, in the shared `types/`. So has a union of values in a
+  signature: `StepDirection`, not `1 | -1`.
 - Type-only imports use `import type`. A class that Nest reads at run time is imported as a value:
   an injected class, and an input class that types a decorated parameter.
 

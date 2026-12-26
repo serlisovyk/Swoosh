@@ -53,6 +53,7 @@ export type {
   PaginationProps,
   PaginationSlotProps,
   PaginationStepProps,
+  StepContentProps,
 } from './pagination.types'
 export type {
   AccordionItem,
