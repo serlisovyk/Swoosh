@@ -4,6 +4,7 @@ import type { AccountLink } from '../types'
 export const ACCOUNT_PAGE_LINKS: AccountLink[] = [
   { label: 'Edit profile', href: ROUTES.ACCOUNT_PROFILE, icon: 'user-cog' },
   { label: 'My address', href: ROUTES.ACCOUNT_ADDRESS, icon: 'map-pin' },
+  { label: 'Favorites', href: ROUTES.FAVORITES, icon: 'heart' },
   { label: 'Change password', href: ROUTES.ACCOUNT_PASSWORD, icon: 'shield' },
 ]
 

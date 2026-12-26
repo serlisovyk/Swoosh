@@ -21,6 +21,7 @@ export function mockRouterReplace() {
   const router = { replace }
 
   jest.unstable_mockModule('next/navigation', () => ({
+    redirect: replace,
     useRouter: () => router,
     usePathname: () => window.location.pathname,
     useSearchParams: readSearchParams,

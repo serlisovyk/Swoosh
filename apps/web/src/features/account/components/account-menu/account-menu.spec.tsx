@@ -44,6 +44,7 @@ describe('AccountMenu', () => {
       ['My account', '/account'],
       ['Edit profile', '/account/profile'],
       ['My address', '/account/address'],
+      ['Favorites', '/favorites'],
       ['Change password', '/account/password'],
     ])
     expect(within(menu).getByRole('button', { name: 'Log out' })).toBeDefined()

@@ -1,0 +1,17 @@
+query Favorites($input: FavoritesInput!) {
+  favorites(input: $input) {
+    total
+    items {
+      ...ProductCard
+    }
+  }
+}
+
+query FavoriteProductCards($input: ProductsByIdsInput!) {
+  productsByIds(input: $input) {
+    total
+    items {
+      ...ProductCard
+    }
+  }
+}
