@@ -1,9 +1,16 @@
 import { jest } from '@jest/globals'
 
+function readSearchParams() {
+  return new URLSearchParams(window.location.search)
+}
+
 export function mockPathname() {
   const usePathname = jest.fn<() => string>(() => '/')
 
-  jest.unstable_mockModule('next/navigation', () => ({ usePathname }))
+  jest.unstable_mockModule('next/navigation', () => ({
+    usePathname,
+    useSearchParams: readSearchParams,
+  }))
 
   return usePathname
 }
