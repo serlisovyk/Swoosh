@@ -10,8 +10,7 @@ MY-916. A person learns who sells, how to get an order and what happens to their
 | `/delivery` | Ways of delivery, then of payment at `#payment`, a note on custom orders   |
 | `/privacy`  | A note, then numbered sections: data, use, cookies, services, time, rights |
 
-Each has breadcrumbs from the home page. The newsletter form and the latest posts of the design come
-with MY-919 and MY-920.
+Each has breadcrumbs from the home page. The latest posts of the design are not on these pages.
 
 ## Delivery
 

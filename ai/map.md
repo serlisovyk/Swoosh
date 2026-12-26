@@ -67,7 +67,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
-| `apps/web/src/features`    | Home, catalog, product, cart, favorites, account etc.   |
+| `apps/web/src/features`    | Home, catalog, product, cart, blog, favorites etc.      |
 | `apps/web/src/shared`      | Layout, search, session, favorites, forms, styles etc.  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
 | `apps/web/e2e`             | Browser tests: Playwright, ports 4110 and 3110          |

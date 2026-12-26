@@ -7,9 +7,9 @@ promo codes, the checkout with pickup from a shop or a courier and payment onlin
 page of a placed order, the favorites, sign-in and registration, the account with the profile, the
 delivery address, the password and the deletion of the account, the history of orders and the page
 of an order, about the shop, delivery and payment, the privacy policy, the contacts with a form, the
-form of a custom order, the newsletter form in the footer, a 404 page and the screens of an error.
-The links of the letters open the pages of a new password, of the confirmation of an email and of an
-order.
+form of a custom order, the newsletter form in the footer, the blog with its articles, a 404 page
+and the screens of an error. The links of the letters open the pages of a new password, of the
+confirmation of an email and of an order.
 
 ## Environment
 
