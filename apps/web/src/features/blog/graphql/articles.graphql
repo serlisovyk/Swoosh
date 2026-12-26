@@ -1,0 +1,30 @@
+fragment ArticleCard on ArticlePreview {
+  id
+  slug
+  title
+  topic
+  publishedAt
+  cover {
+    alt
+    sizes {
+      url
+      width
+    }
+  }
+}
+
+query Articles($input: ArticlesInput!) {
+  articles(input: $input) {
+    total
+    items {
+      ...ArticleCard
+    }
+  }
+}
+
+query ArticleTopics {
+  articleTopics {
+    topic
+    count
+  }
+}

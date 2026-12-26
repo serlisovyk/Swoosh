@@ -1,0 +1,24 @@
+query Article($slug: String!) {
+  article(slug: $slug) {
+    id
+    title
+    topic
+    publishedAt
+    text
+    cover {
+      alt
+      sizes {
+        url
+        width
+      }
+    }
+    photos {
+      fileId
+      alt
+      sizes {
+        url
+        width
+      }
+    }
+  }
+}

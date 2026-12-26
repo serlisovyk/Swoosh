@@ -29,6 +29,7 @@ export const ROUTES = {
   ORDER_PLACED: (requestId: string) => `/checkout/success?order=${requestId}`,
   ABOUT: '/about',
   BLOG: '/blog',
+  ARTICLE: (slug: string) => `/blog/${slug}`,
   DELIVERY: '/delivery',
   PAYMENT: '/delivery#payment',
   CONTACTS: '/contacts',
