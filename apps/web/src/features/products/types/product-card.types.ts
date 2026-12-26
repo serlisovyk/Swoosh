@@ -38,6 +38,11 @@ export interface ProductPhotoProps {
   isEager?: boolean
 }
 
+export interface FavoriteButtonProps {
+  productId: string
+  productName: string
+}
+
 export interface ProductBadgesProps {
   product: Pick<
     ProductCardFragment,

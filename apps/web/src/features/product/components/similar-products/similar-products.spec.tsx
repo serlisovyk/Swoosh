@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { RUNNER, RUNNER_PRODUCT } from '@/tests/constants'
-import { mockNextImage, stubResizeObserver } from '@/tests/utils'
+import {
+  createSessionWrapper,
+  mockNextImage,
+  stubResizeObserver,
+} from '@/tests/utils'
 
 const getProduct = jest.fn<(slug: string) => Promise<unknown>>()
 const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
@@ -12,6 +16,8 @@ jest.unstable_mockModule('@/features/catalog', () => ({ getProducts }))
 await mockNextImage()
 
 const { SimilarProducts } = await import('./similar-products')
+
+const wrapper = createSessionWrapper()
 
 function makeProducts(count: number) {
   return Array.from({ length: count }, (_, index) => ({
@@ -25,7 +31,7 @@ function makeProducts(count: number) {
 async function renderSimilar() {
   const params = Promise.resolve({ slug: 'runner' })
 
-  return render(await SimilarProducts({ params }))
+  return render(await SimilarProducts({ params }), { wrapper })
 }
 
 function giveProducts(items: unknown[]) {

@@ -1,16 +1,18 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { RUNNER } from '@/tests/constants'
-import { mockNextImage } from '@/tests/utils'
+import { createSessionWrapper, mockNextImage } from '@/tests/utils'
 
 await mockNextImage()
 
 const { ProductCard } = await import('./product-card')
 const { WIDE_CARD_PHOTO_SIZES } = await import('../../constants')
 
+const wrapper = createSessionWrapper()
+
 describe('ProductCard', () => {
   test('has one link, named by the product, to its page', () => {
-    render(<ProductCard product={RUNNER} />)
+    render(<ProductCard product={RUNNER} />, { wrapper })
 
     const link = screen.getByRole('link')
 
@@ -18,8 +20,18 @@ describe('ProductCard', () => {
     expect(link.getAttribute('href')).toBe('/products/runner')
   })
 
+  test('has a heart of its own, outside the link', () => {
+    render(<ProductCard product={RUNNER} />, { wrapper })
+
+    const heart = screen.getByRole('button', {
+      name: 'Add Runner to favorites',
+    })
+
+    expect(screen.getByRole('link').contains(heart)).toBe(false)
+  })
+
   test('shows whom the pair is for, its price and its colors', () => {
-    render(<ProductCard product={RUNNER} />)
+    render(<ProductCard product={RUNNER} />, { wrapper })
 
     const colors = within(screen.getByRole('list', { name: 'Colors' }))
 
@@ -31,7 +43,7 @@ describe('ProductCard', () => {
   })
 
   test('has no badge and no old price on a usual product', () => {
-    render(<ProductCard product={RUNNER} />)
+    render(<ProductCard product={RUNNER} />, { wrapper })
 
     expect(screen.queryByText(/New|Hit|Out of stock|%|Was/)).toBeNull()
   })
@@ -45,7 +57,7 @@ describe('ProductCard', () => {
       discountPercent: 20,
     }
 
-    render(<ProductCard product={product} />)
+    render(<ProductCard product={product} />, { wrapper })
 
     expect(screen.getByText('New')).toBeTruthy()
     expect(screen.getByText('Hit')).toBeTruthy()
@@ -55,7 +67,7 @@ describe('ProductCard', () => {
   })
 
   test('can be wide, with a wider photo', () => {
-    render(<ProductCard product={RUNNER} isWide />)
+    render(<ProductCard product={RUNNER} isWide />, { wrapper })
 
     expect([...screen.getByRole('article').classList]).toContain('wide')
     expect(screen.getByRole('img').getAttribute('sizes')).toBe(
@@ -64,7 +76,9 @@ describe('ProductCard', () => {
   })
 
   test('marks a sold out product', () => {
-    render(<ProductCard product={{ ...RUNNER, isInStock: false }} />)
+    render(<ProductCard product={{ ...RUNNER, isInStock: false }} />, {
+      wrapper,
+    })
 
     expect(screen.getByText('Out of stock')).toBeTruthy()
     expect([...screen.getByRole('article').classList]).toContain('soldOut')

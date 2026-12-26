@@ -1,11 +1,13 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { RUNNER } from '@/tests/constants'
-import { mockNextImage } from '@/tests/utils'
+import { createSessionWrapper, mockNextImage } from '@/tests/utils'
 
 await mockNextImage()
 
 const { ProductGrid } = await import('./product-grid')
+
+const wrapper = createSessionWrapper()
 
 describe('ProductGrid', () => {
   test('shows a card for each product', () => {
@@ -13,6 +15,7 @@ describe('ProductGrid', () => {
       <ProductGrid
         products={[RUNNER, { ...RUNNER, id: '2', name: 'Walker' }]}
       />,
+      { wrapper },
     )
 
     const links = screen.getAllByRole('link')
@@ -26,7 +29,9 @@ describe('ProductGrid', () => {
   ])('loads the photos by the eager first row %s', (isEager, expected) => {
     const products = ['1', '2', '3', '4'].map((id) => ({ ...RUNNER, id }))
 
-    render(<ProductGrid products={products} isFirstRowEager={isEager} />)
+    render(<ProductGrid products={products} isFirstRowEager={isEager} />, {
+      wrapper,
+    })
 
     const images = screen.getAllByRole('img')
 

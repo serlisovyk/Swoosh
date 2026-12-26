@@ -10,7 +10,7 @@ import { render, screen, within } from '@testing-library/react'
 import { EMPTY_CART, RUNNER_PRODUCT } from '@/tests/constants'
 import {
   createApiClient,
-  createApiWrapper,
+  createSessionWrapper,
   installDialogStubs,
   mockNextImage,
 } from '@/tests/utils'
@@ -30,7 +30,7 @@ async function renderContent() {
   api.answer.mockReturnValue({ data: { cart: EMPTY_CART } })
 
   render(await ProductContent({ params }), {
-    wrapper: createApiWrapper(api.client),
+    wrapper: createSessionWrapper(undefined, api),
   })
 }
 
@@ -113,6 +113,15 @@ describe('ProductContent', () => {
     expect(screen.queryByRole('radio')).toBeNull()
     expect(screen.queryByText('$79')).toBeNull()
     expect(screen.queryByText('New')).toBeNull()
+    expect(screen.queryByRole('button', { name: /to favorites/ })).toBeNull()
+  })
+
+  test('has the heart of the product', async () => {
+    await renderContent()
+
+    expect(
+      screen.getByRole('button', { name: 'Add Runner to favorites' }),
+    ).toBeTruthy()
   })
 
   test('leaves out a photo without copies', async () => {

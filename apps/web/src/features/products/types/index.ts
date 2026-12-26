@@ -1,4 +1,5 @@
 export type {
+  FavoriteButtonProps,
   PhotoCopy,
   ProductBadgesProps,
   ProductCardProps,

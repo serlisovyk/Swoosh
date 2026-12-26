@@ -1,7 +1,11 @@
 import { beforeEach, describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { RUNNER } from '@/tests/constants'
-import { mockNextImage, stubResizeObserver } from '@/tests/utils'
+import {
+  createSessionWrapper,
+  mockNextImage,
+  stubResizeObserver,
+} from '@/tests/utils'
 
 await mockNextImage()
 
@@ -11,6 +15,8 @@ const PRODUCTS = [
   RUNNER,
   { ...RUNNER, id: '2', slug: 'walker', name: 'Walker' },
 ]
+
+const wrapper = createSessionWrapper()
 
 describe('ProductSlider', () => {
   beforeEach(stubResizeObserver)
@@ -22,6 +28,7 @@ describe('ProductSlider', () => {
         products={PRODUCTS}
         viewAllHref="/catalog/hits"
       />,
+      { wrapper },
     )
 
     const heading = screen.getByRole('heading', { level: 2 })
@@ -40,6 +47,7 @@ describe('ProductSlider', () => {
         products={PRODUCTS}
         viewAllHref="/catalog/hits"
       />,
+      { wrapper },
     )
 
     const links = screen.getAllByRole('link')
@@ -58,6 +66,7 @@ describe('ProductSlider', () => {
         products={PRODUCTS}
         viewAllHref="/catalog/hits"
       />,
+      { wrapper },
     )
 
     const section = container.querySelector('section')
@@ -76,6 +85,7 @@ describe('ProductSlider', () => {
         isWide
         hasBorders={false}
       />,
+      { wrapper },
     )
 
     const section = container.querySelector('section')

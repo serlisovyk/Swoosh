@@ -1,7 +1,12 @@
 import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { ADDRESS, RUNNER } from '@/tests/constants'
-import { installPopoverStubs, mockNextImage, mockRouter } from '@/tests/utils'
+import {
+  createSessionWrapper,
+  installPopoverStubs,
+  mockNextImage,
+  mockRouter,
+} from '@/tests/utils'
 import type { CatalogResultsProps } from '../../types'
 
 await mockNextImage()
@@ -10,6 +15,8 @@ await mockRouter()
 const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
 const { CatalogResults } = await import('./catalog-results')
 
+const wrapper = createSessionWrapper()
+
 const PRODUCTS = { total: 41, items: [RUNNER] }
 
 function renderResults({ address, products }: CatalogResultsProps) {
@@ -17,6 +24,7 @@ function renderResults({ address, products }: CatalogResultsProps) {
     <CatalogFiltersProvider address={address}>
       <CatalogResults address={address} products={products} />
     </CatalogFiltersProvider>,
+    { wrapper },
   )
 }
 

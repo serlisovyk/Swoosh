@@ -1,0 +1,24 @@
+.button {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --favorite-size: 40px;
+  --favorite-offset: 0px;
+
+  position: absolute;
+  z-index: 1;
+  top: var(--favorite-offset);
+  right: var(--favorite-offset);
+  display: grid;
+  place-items: center;
+  width: var(--favorite-size);
+  height: var(--favorite-size);
+  padding: 0;
+  border: 0;
+  color: var(--color-dark-black);
+  background: none;
+  cursor: pointer;
+
+  @media (width >= 1200px) {
+    --favorite-offset: 10px;
+  }
+}

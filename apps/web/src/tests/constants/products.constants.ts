@@ -39,6 +39,7 @@ export const RUNNER: ProductCardFragment = {
 
 export const RUNNER_PRODUCT: NonNullable<ProductQuery['product']> = {
   __typename: 'Product',
+  id: '1',
   name: 'Runner',
   description: 'A light pair for long runs.',
   gender: 'WOMEN',

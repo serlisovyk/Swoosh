@@ -6,6 +6,7 @@ import {
   WIDE_CARD_PHOTO_SIZES,
 } from '../../constants'
 import type { ProductCardProps } from '../../types'
+import { FavoriteButton } from '../favorite-button'
 import { ProductBadges } from '../product-badges'
 import { ProductColors } from '../product-colors'
 import { ProductPhoto } from '../product-photo'
@@ -37,6 +38,7 @@ export function ProductCard({
           />
         </div>
         <ProductBadges product={product} />
+        <FavoriteButton productId={product.id} productName={product.name} />
       </div>
       <div className={styles.info}>
         <p className={styles.gender}>{GENDER_LABELS[product.gender]}</p>

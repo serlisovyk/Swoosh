@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Breadcrumbs } from '@swoosh/ui'
-import { ProductBadges } from '@/features/products'
+import { FavoriteButton, ProductBadges } from '@/features/products'
 import { ROUTES } from '@/shared/config'
 import { HOME_LINK } from '@/shared/constants'
 import { getProduct } from '../../api'
@@ -25,7 +25,7 @@ export async function ProductContent({ params }: ProductScreenProps) {
     )
   }
 
-  const { name, category, colors, photos, isWithdrawn } = product
+  const { id, name, category, colors, photos, isWithdrawn } = product
 
   const categoryLink = {
     label: category.name,
@@ -45,6 +45,7 @@ export async function ProductContent({ params }: ProductScreenProps) {
           {!isWithdrawn && (
             <ProductBadges product={{ ...product, isInStock }} />
           )}
+          {!isWithdrawn && <FavoriteButton productId={id} productName={name} />}
         </div>
         <ProductSummary product={product} />
         <ProductDetails product={product} />

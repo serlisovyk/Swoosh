@@ -10,6 +10,7 @@ export async function mockRouter() {
     notFound,
     useRouter: () => ({ push }),
     useSearchParams: readSearchParams,
+    ServerInsertedHTMLContext: undefined,
   }))
 
   return push

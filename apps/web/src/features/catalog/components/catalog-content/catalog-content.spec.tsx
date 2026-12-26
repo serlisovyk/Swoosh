@@ -9,6 +9,7 @@ import {
 import { render, screen, within } from '@testing-library/react'
 import { PRODUCT_FILTERS, RUNNER, SNEAKERS } from '@/tests/constants'
 import {
+  createSessionWrapper,
   installDialogStubs,
   installPopoverStubs,
   mockNextImage,
@@ -31,6 +32,8 @@ await mockRouter()
 
 const { CatalogContent } = await import('./catalog-content')
 
+const wrapper = createSessionWrapper()
+
 const USUAL_INPUT = {
   sizes: [],
   colors: [],
@@ -44,7 +47,7 @@ async function renderContent({
   params,
   searchParams = Promise.resolve({}),
 }: Partial<CatalogContentProps> = {}) {
-  render(await CatalogContent({ params, searchParams }))
+  render(await CatalogContent({ params, searchParams }), { wrapper })
 }
 
 function getBreadcrumbs() {
