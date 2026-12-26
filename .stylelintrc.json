@@ -1,6 +1,11 @@
 {
   "extends": ["stylelint-config-standard"],
-  "ignoreFiles": ["**/dist/**", "**/.next/**", ".claude/worktrees/**"],
+  "ignoreFiles": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/playwright-report/**",
+    ".claude/worktrees/**"
+  ],
   "rules": {
     "custom-property-empty-line-before": null,
     "declaration-no-important": true,

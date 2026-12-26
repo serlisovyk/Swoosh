@@ -10,8 +10,9 @@
     "codegen:watch": "graphql-codegen --config codegen.ts --watch",
     "build": "next build",
     "start": "next start --port 3100",
-    "typecheck": "next typegen && tsc",
-    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js"
+    "typecheck": "next typegen && tsc && tsc -p e2e",
+    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js",
+    "test:e2e": "playwright test -c e2e"
   },
   "dependencies": {
     "@apollo/client": "^4.3.12",
@@ -26,6 +27,7 @@
     "rxjs": "catalog:"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/typed-document-node": "^8.0.0",
     "@graphql-codegen/typescript-operations": "^7.0.5",
@@ -33,6 +35,7 @@
     "@jest/globals": "catalog:",
     "@marsidev/react-turnstile": "catalog:",
     "@parcel/watcher": "^2.6.0",
+    "@playwright/test": "~1.66.1",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
     "@testing-library/dom": "catalog:",

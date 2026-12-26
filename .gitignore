@@ -9,6 +9,9 @@ dist/
 
 coverage/
 
+test-results/
+playwright-report/
+
 .emails/
 
 *.tsbuildinfo
