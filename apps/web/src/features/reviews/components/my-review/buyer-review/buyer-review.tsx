@@ -1,27 +1,53 @@
 'use client'
 
-import { Skeleton } from '@swoosh/ui'
+import { useState } from 'react'
+import { Skeleton, toast } from '@swoosh/ui'
+import { useOpen } from '@/shared/hooks'
 import { useMyReviewQuery } from '../../../queries'
 import type { ProductIdProps } from '../../../types'
-import { OwnReview } from '../own-review'
+import { ReviewWindow } from '../../review-window'
+import { ReviewChoice } from '../review-choice'
 import styles from './buyer-review.module.css'
 
 export function BuyerReview({ productId }: ProductIdProps) {
-  const { myReview, isLoading } = useMyReviewQuery(productId)
+  const [formKey, setFormKey] = useState(0)
+
+  const { isOpen, open, close } = useOpen()
+
+  const { myReview, isLoading, refetch } = useMyReviewQuery(productId)
 
   if (isLoading) return <Skeleton className={styles.blank} />
 
   if (!myReview) return
 
-  const { review, canReview } = myReview
+  function openWindow() {
+    setFormKey(formKey + 1)
+    open()
+  }
 
-  if (review) return <OwnReview productId={productId} review={review} />
-
-  if (canReview) return
+  async function showTakenReview() {
+    await refetch().catch(() => {})
+    close()
+    toast.error('You have already reviewed this product.')
+  }
 
   return (
-    <p className={styles.note}>
-      Only buyers who received this product write reviews.
-    </p>
+    <>
+      <ReviewChoice
+        productId={productId}
+        myReview={myReview}
+        onWrite={openWindow}
+      />
+      {formKey > 0 && (
+        <ReviewWindow
+          key={formKey}
+          productId={productId}
+          review={myReview.review ?? undefined}
+          isOpen={isOpen}
+          onClose={close}
+          onTaken={showTakenReview}
+        />
+      )}
+    </>
   )
 }

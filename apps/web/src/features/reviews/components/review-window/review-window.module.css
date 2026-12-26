@@ -1,0 +1,9 @@
+.sent {
+  --sent-size: 15px;
+
+  display: block;
+  font-size: var(--sent-size);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-grey);
+  text-align: center;
+}

@@ -15,9 +15,16 @@ import {
 } from '@testing-library/react'
 import type { OwnReviewCardFragment } from '@/shared/graphql/generated'
 import type { Session } from '@/shared/session/types'
-import { LOADING, LOGGED_IN, OWN_REVIEW, UNAVAILABLE } from '@/tests/constants'
+import {
+  LOADING,
+  LOGGED_IN,
+  OWN_REVIEW,
+  RUNNER_PHOTO_SIZES,
+  UNAVAILABLE,
+} from '@/tests/constants'
 import {
   createApiClient,
+  createRefusal,
   createSessionWrapper,
   installDialogStubs,
   mockNextImage,
@@ -148,6 +155,77 @@ describe('MyReview', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 
+  test('lets a buyer write a review and then shows it', async () => {
+    const api = createApiClient()
+
+    api.answer.mockImplementation((operation) => {
+      if (operation === 'CreateReview') {
+        return { data: { createReview: OWN_REVIEW } }
+      }
+
+      return answerMyReview(true, null)
+    })
+
+    renderMyReview(LOGGED_IN, api)
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Leave a review' }),
+    )
+
+    const dialog = screen.getByRole('dialog', { name: 'Leave a review' })
+
+    fireEvent.click(within(dialog).getByRole('radio', { name: '5 stars' }))
+
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Review' }), {
+      target: { value: 'Fits well.' },
+    })
+
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Leave a review' }),
+    )
+
+    expect(await screen.findByText('Waits for the check')).toBeTruthy()
+    expect(screen.getByRole('dialog', { name: 'Review sent' })).toBeTruthy()
+  })
+
+  test('shows the review that was written elsewhere meanwhile', async () => {
+    const api = createApiClient()
+
+    api.answer.mockImplementation((operation) => {
+      if (operation === 'CreateReview') {
+        return createRefusal('VALIDATION_FAILED', { productId: 'TAKEN' })
+      }
+
+      const isRefused = api.answer.mock.calls.some(
+        ([name]) => name === 'CreateReview',
+      )
+
+      return answerMyReview(!isRefused, isRefused ? OWN_REVIEW : null)
+    })
+
+    renderMyReview(LOGGED_IN, api)
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Leave a review' }),
+    )
+
+    const dialog = screen.getByRole('dialog', { name: 'Leave a review' })
+
+    fireEvent.click(within(dialog).getByRole('radio', { name: '5 stars' }))
+
+    fireEvent.change(within(dialog).getByRole('textbox', { name: 'Review' }), {
+      target: { value: 'Fits well.' },
+    })
+
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Leave a review' }),
+    )
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    expect(screen.getByText('Your review')).toBeTruthy()
+  })
+
   test.each([
     ['PENDING', 'Waits for the check'],
     ['PUBLISHED', 'Published'],
@@ -172,13 +250,10 @@ describe('MyReview', () => {
           __typename: 'OwnReviewPhoto',
           fileId: 'a',
           state: 'READY',
-          sizes: [
-            {
-              __typename: 'PhotoSize',
-              url: 'http://localhost:8334/a.webp',
-              width: 360,
-            },
-          ],
+          sizes: RUNNER_PHOTO_SIZES.map((size) => ({
+            __typename: 'PhotoSize',
+            ...size,
+          })),
         },
         {
           __typename: 'OwnReviewPhoto',
@@ -197,7 +272,9 @@ describe('MyReview', () => {
 
   test('keeps the review when the delete is not confirmed', async () => {
     const api = renderOwnReview()
+
     fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
+
     const dialog = screen.getByRole('dialog', { name: 'Delete the review?' })
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
@@ -208,6 +285,7 @@ describe('MyReview', () => {
 
   test('deletes the review and reads the review of this person again', async () => {
     const api = renderOwnReview()
+
     fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
 
     confirmDelete()
@@ -220,6 +298,7 @@ describe('MyReview', () => {
 
   test('reads the open list again when a published review is deleted', async () => {
     const api = renderOwnReview({ ...OWN_REVIEW, status: 'PUBLISHED' })
+
     fireEvent.click(await screen.findByRole('button', { name: 'Delete' }))
 
     confirmDelete()

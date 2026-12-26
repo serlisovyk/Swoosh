@@ -1,0 +1,15 @@
+form.form {
+  --form-gap: 20px;
+
+  @media (width >= 1200px) {
+    --form-gap: 40px;
+  }
+}
+
+.rating {
+  justify-self: center;
+}
+
+.submit {
+  justify-self: center;
+}

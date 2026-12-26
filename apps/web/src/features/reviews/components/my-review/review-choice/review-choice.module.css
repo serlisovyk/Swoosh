@@ -1,0 +1,7 @@
+.leave {
+  width: 100%;
+}
+
+.note {
+  composes: message from '@/features/reviews/styles/message.module.css';
+}

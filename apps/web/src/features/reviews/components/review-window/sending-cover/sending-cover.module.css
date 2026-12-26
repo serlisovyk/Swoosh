@@ -1,0 +1,27 @@
+.cover {
+  --cover-background: rgb(255 255 255 / 92%);
+  --cover-gap: 24px;
+  --spinner-size: 80px;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cover-gap);
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cover-background);
+  outline: none;
+
+  & svg {
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    stroke-width: 1;
+  }
+}
+
+.message {
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-grey);
+}

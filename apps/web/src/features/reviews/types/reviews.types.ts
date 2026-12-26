@@ -1,4 +1,6 @@
+import type { ApiFailure } from '@/shared/apollo'
 import type {
+  MyReviewQuery,
   OwnReviewCardFragment,
   ProductQuery,
   ReviewCardFragment,
@@ -30,6 +32,33 @@ export interface ProductReviewsProps extends ProductIdProps {
 
 export interface OwnReviewProps extends ProductIdProps {
   review: OwnReviewCardFragment
+  onEdit: () => void
+}
+
+export interface ReviewChoiceProps extends ProductIdProps {
+  myReview: MyReviewQuery['myReview']
+  onWrite: () => void
+}
+
+export interface ReviewWindowProps extends ProductIdProps {
+  review: OwnReviewCardFragment | undefined
+  isOpen: boolean
+  onClose: () => void
+  onTaken: () => Promise<void>
+}
+
+export interface ReviewValues {
+  rating: string
+  text: string
+}
+
+export interface ReviewFormProps {
+  review: OwnReviewCardFragment | undefined
+  onSubmit: (values: ReviewValues) => Promise<ApiFailure | undefined>
+}
+
+export interface SendingCoverProps {
+  message: string
 }
 
 export interface OwnReviewPhotoProps {

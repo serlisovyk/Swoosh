@@ -26,3 +26,15 @@ query MyReview($productId: ID!) {
 mutation DeleteReview($id: ID!) {
   deleteReview(id: $id)
 }
+
+mutation CreateReview($input: CreateReviewInput!) {
+  createReview(input: $input) {
+    ...OwnReviewCard
+  }
+}
+
+mutation UpdateReview($id: ID!, $input: ReviewInput!) {
+  updateReview(id: $id, input: $input) {
+    ...OwnReviewCard
+  }
+}

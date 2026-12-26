@@ -1,0 +1,19 @@
+.mark {
+  --mark-size: 68px;
+  --mark-space: 24px;
+  --check-size: 32px;
+
+  display: grid;
+  place-items: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  margin: 0 auto var(--mark-space);
+  color: var(--color-light-orange);
+  background-color: var(--color-frost);
+  border-radius: 50%;
+
+  & svg {
+    width: var(--check-size);
+    height: var(--check-size);
+  }
+}

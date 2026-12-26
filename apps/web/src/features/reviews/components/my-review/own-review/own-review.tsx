@@ -10,7 +10,7 @@ import { QuestionDialog } from '../../question-dialog'
 import { OwnReviewPhoto } from './own-review-photo'
 import styles from './own-review.module.css'
 
-export function OwnReview({ productId, review }: OwnReviewProps) {
+export function OwnReview({ productId, review, onEdit }: OwnReviewProps) {
   const { rating, text, status, createdAt, photos } = review
 
   const { isOpen, open, close } = useOpen()
@@ -47,6 +47,9 @@ export function OwnReview({ productId, review }: OwnReviewProps) {
         </div>
       )}
       <div className={styles.actions}>
+        <Button variant="outline" onClick={onEdit}>
+          Edit
+        </Button>
         <Button variant="outline" onClick={open}>
           Delete
         </Button>
