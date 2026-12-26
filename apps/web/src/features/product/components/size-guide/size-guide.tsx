@@ -1,3 +1,5 @@
+'use client'
+
 import { Dialog } from '@swoosh/ui'
 import { useOpen } from '@/shared/hooks'
 import { SizeTable } from './size-table'

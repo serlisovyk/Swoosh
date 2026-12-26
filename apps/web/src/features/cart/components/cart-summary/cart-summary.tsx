@@ -1,3 +1,5 @@
+'use client'
+
 import { useId } from 'react'
 import { formatPrice } from '@swoosh/shared'
 import { Heading } from '@swoosh/ui'

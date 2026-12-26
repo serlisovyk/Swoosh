@@ -1,3 +1,5 @@
+'use client'
+
 import { useId } from 'react'
 import type { SizeChoiceProps } from '../../../types'
 import { SizeGuide } from '../../size-guide'

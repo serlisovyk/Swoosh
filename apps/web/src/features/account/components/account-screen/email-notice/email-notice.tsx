@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@swoosh/ui'
 import { useRequestEmailConfirmationMutation } from '../../../queries'
 import styles from './email-notice.module.css'

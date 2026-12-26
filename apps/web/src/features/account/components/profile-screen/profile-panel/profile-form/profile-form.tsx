@@ -1,3 +1,5 @@
+'use client'
+
 import { Button, Input, PhoneInput } from '@swoosh/ui'
 import { FormFailure, useForm, type FormValues } from '@/shared/forms'
 import { useSession } from '@/shared/session'
