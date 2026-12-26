@@ -4,6 +4,7 @@ export {
   ORDER_ACCOUNT,
   PAYMENT_LETTER,
   EMAIL_FILES_DIRECTORY,
+  EMAIL_RETRY,
 } from './email.constants'
 export type {
   OrderAccount,

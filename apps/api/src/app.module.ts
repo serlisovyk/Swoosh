@@ -6,6 +6,7 @@ import { ErrorsModule } from '@/common/errors'
 import { GraphqlModule } from '@/common/graphql'
 import { JobsModule } from '@/common/jobs'
 import { StorageModule } from '@/common/storage'
+import { TelegramModule } from '@/common/telegram'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { BlogModule } from '@/modules/blog'
@@ -22,6 +23,7 @@ import { SalesModule } from '@/modules/sales'
     JobsModule,
     StorageModule,
     EmailModule,
+    TelegramModule,
     ErrorsModule,
     ValidationModule,
     GraphqlModule,
