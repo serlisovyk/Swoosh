@@ -1,0 +1,22 @@
+fragment ReviewCard on Review {
+  id
+  rating
+  text
+  authorName
+  createdAt
+  photos {
+    sizes {
+      url
+      width
+    }
+  }
+}
+
+query Reviews($input: ReviewsInput!) {
+  reviews(input: $input) {
+    total
+    items {
+      ...ReviewCard
+    }
+  }
+}
