@@ -19,7 +19,8 @@ Task: MY-888. The menu that the header opens: the design of «Меню», cut do
 
 - While the menu is open, the word Catalog and the burger are orange. The design takes this color on
   white, below the contrast rule; the exception covers these two.
-- The link of the open page in the menu is orange and underlined.
+- The link of the open page in the menu is orange and underlined. A link to a category is the open
+  one on the catalog of that category, "All products" only without a category.
 
 ## Data
 
