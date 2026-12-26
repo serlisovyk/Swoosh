@@ -18,6 +18,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - List keys are stable ids, not indexes.
 - The callback of a `map` in the markup gives one element at once. With a condition or a calculation
   in it, the item is a component of its own.
+- An object that a component reads several fields of is taken apart in its first line:
+  `const { name, colors } = product`.
+- A `className` is typed `string | undefined`, as a class of a CSS module is:
+  `className={styles.photo}`, never `styles.photo ?? ''`.
 - A blank line stands before and after a group of `useState`.
 - A handler or a `ref` callback of one line is written in place or inside the component, not as a
   function above it.
@@ -37,7 +41,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   next to `hooks/`, `types/` and `utils/`, never mixed with them.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
-  `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, next to `ROUTES`.
+  `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
+  next to `ROUTES`.
 - The parameters of the catalog are read and built by `utils/catalog-address` of `features/catalog`;
   a value that fails its check is dropped. Another page links to a category by `ROUTES.CATEGORY`.
 

@@ -78,8 +78,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   `index.ts`: `constants/field-limits/`; a single file lies in the folder of the role. A shared
   folder of one topic, such as `shared/apollo`, has the same folders of roles inside. Constants stay
   in `constants/`, also those that only one function uses. In React this holds for every fixed list
-  and map: labels, links, keys of a skeleton. A component declares none inside. Written in place are
-  a single text of the interface and a single value that one component needs.
+  and map: labels, links, keys of a skeleton. A component declares none inside. When a part of an
+  item depends on props, such as the content of a tab, its fixed part is still a constant. Written
+  in place are a single text of the interface and a single value that one component needs.
 - The folders `utils/` and `hooks/` have an `index.ts` over all their topics: `../../utils`, not
   `../../utils/pick-photo-url`.
 - A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
