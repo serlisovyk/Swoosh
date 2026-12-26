@@ -5,7 +5,9 @@ export function RadioButton({
   name,
   option,
   defaultChecked,
+  ref,
   onChange,
+  onBlur,
 }: RadioButtonProps) {
   return (
     <div className={styles.option}>
@@ -15,7 +17,9 @@ export function RadioButton({
           name={name}
           value={option.value}
           defaultChecked={defaultChecked}
+          ref={ref}
           onChange={onChange}
+          onBlur={onBlur}
           className={styles.circle}
         />
         {option.label}

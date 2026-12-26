@@ -96,6 +96,24 @@ describe('RadioGroup', () => {
     expect(handleChange).toHaveBeenCalledTimes(1)
   })
 
+  test('gives the input of every option to its ref', () => {
+    const inputs: (HTMLInputElement | null)[] = []
+
+    render(
+      <RadioGroup
+        label="Shop"
+        name="shop"
+        options={SHOPS}
+        ref={(input) => void inputs.push(input)}
+      />,
+    )
+
+    expect(inputs).toEqual([
+      getRadio('Central Street'),
+      getRadio('Harbor Square'),
+    ])
+  })
+
   test('points to its error', () => {
     render(
       <RadioGroup

@@ -16,7 +16,9 @@ export function RadioGroup({
   required,
   disabled,
   className,
+  ref,
   onChange,
+  onBlur,
 }: RadioGroupProps) {
   const groupId = useId()
   const labelId = `${groupId}-label`
@@ -44,7 +46,9 @@ export function RadioGroup({
             name={name}
             option={option}
             defaultChecked={option.value === defaultValue}
+            ref={ref}
             onChange={onChange}
+            onBlur={onBlur}
           />
         ))}
       </div>
