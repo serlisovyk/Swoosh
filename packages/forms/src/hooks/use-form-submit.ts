@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useForm, type FieldValues } from 'react-hook-form'
 import { getFieldMessage } from '../utils'
-import { INVALID_CONTROL_SELECTOR } from '../constants'
+import { CAPTCHA_PENDING_MESSAGE, INVALID_CONTROL_SELECTOR } from '../constants'
 import type { FormItem, FormProps } from '../types'
 
 export function useFormSubmit<Values extends FieldValues>({
   fields,
   defaultValues,
+  captchaSiteKey,
   onSubmit,
 }: FormProps<Values>) {
   const {
@@ -23,6 +25,7 @@ export function useFormSubmit<Values extends FieldValues>({
   })
 
   const formRef = useRef<HTMLFormElement>(null)
+  const captchaRef = useRef<TurnstileInstance>(null)
 
   const [failureMessage, setFailureMessage] = useState<string>()
 
@@ -37,9 +40,19 @@ export function useFormSubmit<Values extends FieldValues>({
   }, [isSubmitting, submitCount])
 
   async function send(values: Values) {
-    const refusal = await onSubmit(values, '')
+    const captchaToken = captchaRef.current?.getResponse()
+
+    if (captchaSiteKey && !captchaToken) {
+      setFailureMessage(CAPTCHA_PENDING_MESSAGE)
+
+      return
+    }
+
+    const refusal = await onSubmit(values, captchaToken ?? '')
 
     if (!refusal) return
+
+    captchaRef.current?.reset()
 
     const inputs = fields.filter((item) => item.type !== 'content')
 
@@ -72,5 +85,13 @@ export function useFormSubmit<Values extends FieldValues>({
     if (code) return getFieldMessage(item, code)
   }
 
-  return { formRef, register, getError, isSubmitting, failureMessage, submit }
+  return {
+    formRef,
+    captchaRef,
+    register,
+    getError,
+    isSubmitting,
+    failureMessage,
+    submit,
+  }
 }

@@ -10,9 +10,13 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
+import { mockTurnstile } from '../../tests/utils'
 import type { OrderValues } from '../../tests/types'
 import type { FormItem, FormProps } from '../../types'
-import { Form } from './form'
+
+const { getResponse, reset, draw } = mockTurnstile()
+
+const { Form } = await import('./form')
 
 type Submit = FormProps<OrderValues>['onSubmit']
 
@@ -97,6 +101,8 @@ async function fill(email = 'jane@example.com', password = 'qwerty1235') {
 describe('Form', () => {
   afterEach(() => {
     cleanup()
+    reset.mockClear()
+    draw.mockClear()
     document.body.innerHTML = ''
   })
 
@@ -285,6 +291,44 @@ describe('Form', () => {
 
     expect(getButton().getAttribute('aria-busy')).toBe('true')
     expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  test('has no captcha without the key of the site', () => {
+    renderForm()
+
+    expect(draw).not.toHaveBeenCalled()
+  })
+
+  test('sends the token of the captcha', async () => {
+    const { onSubmit } = renderForm({ captchaSiteKey: 'test-site-key' })
+
+    await fill()
+
+    expect(draw.mock.lastCall?.[0].siteKey).toBe('test-site-key')
+    expect(onSubmit.mock.lastCall?.[1]).toBe('token-1')
+    expect(reset).not.toHaveBeenCalled()
+  })
+
+  test('sends nothing before the captcha has passed', async () => {
+    const { onSubmit } = renderForm({ captchaSiteKey: 'test-site-key' })
+    getResponse.mockReturnValueOnce(undefined)
+
+    await fill()
+
+    expect(screen.getByRole('alert').textContent).toContain(
+      'has not passed yet',
+    )
+    expect(getPassword().value).toBe('qwerty1235')
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  test('takes a new token after a refusal', async () => {
+    const { onSubmit } = renderForm({ captchaSiteKey: 'test-site-key' })
+    onSubmit.mockResolvedValue({ message: 'Try again later.' })
+
+    await fill()
+
+    expect(reset).toHaveBeenCalledTimes(1)
   })
 
   test('cannot be sent before the page comes alive', () => {

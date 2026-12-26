@@ -1,4 +1,5 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, Ref } from 'react'
+import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import type {
   DefaultValues,
   FieldValues,
@@ -22,8 +23,14 @@ export interface FormProps<Values extends FieldValues> {
   submitLabel: string
   submitIcon?: ComponentProps<typeof Button>['icon']
   defaultValues?: DefaultValues<Values>
+  captchaSiteKey?: string
   className?: string | undefined
   'aria-label'?: string
+}
+
+export interface CaptchaProps {
+  ref: Ref<TurnstileInstance>
+  siteKey: string
 }
 
 export interface FormFieldProps<Values extends FieldValues> {

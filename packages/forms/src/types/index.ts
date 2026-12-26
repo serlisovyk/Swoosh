@@ -1,2 +1,2 @@
 export type { CodeMessages, FieldSchema, FormItem } from './field.types'
-export type { FormFieldProps, FormProps } from './form.types'
+export type { CaptchaProps, FormFieldProps, FormProps } from './form.types'
