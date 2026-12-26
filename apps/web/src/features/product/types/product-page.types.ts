@@ -49,6 +49,12 @@ export interface SizeOptionProps {
   onChoose: (size: ProductSize) => void
 }
 
+export interface SizeTableRow {
+  footLength: number
+  eu: number
+  us: number
+}
+
 export interface CharacteristicProps {
   label: string
   value: string | number | null

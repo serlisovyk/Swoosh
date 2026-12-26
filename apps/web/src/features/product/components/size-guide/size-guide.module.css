@@ -1,0 +1,48 @@
+.trigger {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --trigger-font-size: var(--font-size-small);
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+  font-size: var(--trigger-font-size);
+  line-height: var(--line-height-large);
+  color: var(--color-graphite);
+  background-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  @media (width >= 1200px) {
+    --trigger-font-size: var(--font-size-medium);
+  }
+}
+
+.guide {
+  --guide-gap: 15px;
+  --guide-font-size: var(--font-size-small);
+  --guide-line-height: 21px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--guide-gap);
+  overflow-wrap: normal;
+  font-size: var(--guide-font-size);
+  line-height: var(--guide-line-height);
+  color: var(--color-light-black);
+
+  @media (width >= 1200px) {
+    --guide-gap: 25px;
+    --guide-font-size: var(--font-size-medium);
+    --guide-line-height: var(--line-height-large);
+  }
+
+  & p {
+    margin: 0;
+  }
+}

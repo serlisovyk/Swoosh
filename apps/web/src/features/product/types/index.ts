@@ -11,4 +11,5 @@ export type {
   ProductSize,
   SizeChoiceProps,
   SizeOptionProps,
+  SizeTableRow,
 } from './product-page.types'

@@ -5,4 +5,5 @@ export {
   PRODUCT_DETAILS_ID,
   PRODUCT_TABS,
   SIMILAR_PRODUCTS_MAX,
+  SIZE_TABLE_ROWS,
 } from './product-page.constants'

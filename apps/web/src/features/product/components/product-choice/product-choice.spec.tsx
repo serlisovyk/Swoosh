@@ -1,6 +1,7 @@
-import { describe, expect, test } from '@jest/globals'
+import { beforeAll, describe, expect, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { RUNNER_PRODUCT } from '@/tests/constants'
+import { installDialogStubs } from '@/tests/utils'
 import type { Product } from '../../types'
 import { ProductChoice } from './product-choice'
 
@@ -17,6 +18,8 @@ function sellOut(color: Product['colors'][number]) {
 }
 
 describe('ProductChoice', () => {
+  beforeAll(installDialogStubs)
+
   test('has the first color chosen and no size', () => {
     render(<ProductChoice colors={colors} />)
 

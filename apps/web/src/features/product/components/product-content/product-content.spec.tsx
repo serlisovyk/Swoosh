@@ -1,7 +1,14 @@
-import { beforeEach, describe, expect, jest, test } from '@jest/globals'
+import {
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { RUNNER_PRODUCT } from '@/tests/constants'
-import { mockNextImage } from '@/tests/utils'
+import { installDialogStubs, mockNextImage } from '@/tests/utils'
 
 const getProduct = jest.fn<(slug: string) => Promise<unknown>>()
 
@@ -16,6 +23,8 @@ async function renderContent() {
 
   render(await ProductContent({ params }))
 }
+
+beforeAll(installDialogStubs)
 
 beforeEach(() => void getProduct.mockResolvedValue(RUNNER_PRODUCT))
 

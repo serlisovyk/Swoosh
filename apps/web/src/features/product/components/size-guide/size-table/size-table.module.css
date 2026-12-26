@@ -1,0 +1,30 @@
+.table {
+  --cell-height: 32px;
+  --cell-padding: 4px;
+  --head-background: #f9f9f9;
+
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+
+  & :is(th, td) {
+    height: var(--cell-height);
+    padding: var(--cell-padding);
+    border: var(--border-width) solid var(--color-light-grey);
+  }
+
+  & th {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-dark-black);
+    background-color: var(--head-background);
+  }
+}
+
+.caption {
+  --caption-gap: 15px;
+
+  padding-bottom: var(--caption-gap);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+  color: var(--color-dark-black);
+}
