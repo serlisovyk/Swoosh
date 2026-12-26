@@ -37,6 +37,18 @@ describe('readReturnAddress', () => {
     expect(address).toBe('/account')
   })
 
+  test.each([
+    '/sign-in',
+    '/sign-in/',
+    '/sign-in?returnTo=%2Fcart',
+    '/register',
+    '/register#top',
+  ])('drops the page %s, which would lead back to itself', (value) => {
+    const address = read(value)
+
+    expect(address).toBe('/account')
+  })
+
   test('takes the account page without an address', () => {
     const address = readReturnAddress(new URLSearchParams())
 

@@ -5,6 +5,7 @@ function setEnv(values: Record<string, string>) {
   jest.replaceProperty(process, 'env', {
     ...process.env,
     NEXT_PUBLIC_API_URL: 'http://localhost:4100',
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
     API_URL: 'http://api:4100',
     WEB_SERVER_SECRET: 'test-secret',
     ...values,
@@ -19,7 +20,10 @@ describe('readPublicEnv', () => {
 
     const env = readPublicEnv()
 
-    expect(env).toEqual({ apiUrl: 'https://api.example.com' })
+    expect(env).toEqual({
+      apiUrl: 'https://api.example.com',
+      turnstileSiteKey: 'test-site-key',
+    })
   })
 
   test('works in a browser without URL.parse', () => {
@@ -30,16 +34,19 @@ describe('readPublicEnv', () => {
 
     const env = readPublicEnv()
 
-    expect(env).toEqual({ apiUrl: 'http://localhost:4100' })
+    expect(env.apiUrl).toBe('http://localhost:4100')
   })
 
-  test('names the variable that is missing', () => {
-    setEnv({ NEXT_PUBLIC_API_URL: '' })
+  test.each(['NEXT_PUBLIC_API_URL', 'NEXT_PUBLIC_TURNSTILE_SITE_KEY'])(
+    'names %s when it is missing',
+    (name) => {
+      setEnv({ [name]: '' })
 
-    expect(() => readPublicEnv()).toThrow(
-      'Environment variable NEXT_PUBLIC_API_URL is not set',
-    )
-  })
+      expect(() => readPublicEnv()).toThrow(
+        `Environment variable ${name} is not set`,
+      )
+    },
+  )
 
   test.each(['localhost:4100', 'ftp://example.com', 'not an address'])(
     'refuses %s without printing it',

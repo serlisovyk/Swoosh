@@ -17,6 +17,7 @@ jobs:
       TURBO_TELEMETRY_DISABLED: 1
       NEXT_TELEMETRY_DISABLED: 1
       NEXT_PUBLIC_API_URL: http://localhost:4100
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
       API_URL: http://localhost:4100
       WEB_SERVER_SECRET: ci-placeholder-secret
     steps:

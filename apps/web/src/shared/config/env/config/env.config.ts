@@ -1,8 +1,12 @@
-import { readHeaderValue, readOrigin } from '../utils'
+import { readHeaderValue, readOrigin, readVariable } from '../utils'
 
 export function readPublicEnv() {
   return {
     apiUrl: readOrigin('NEXT_PUBLIC_API_URL', process.env.NEXT_PUBLIC_API_URL),
+    turnstileSiteKey: readVariable(
+      'NEXT_PUBLIC_TURNSTILE_SITE_KEY',
+      process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    ),
   }
 }
 

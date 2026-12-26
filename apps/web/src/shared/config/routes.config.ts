@@ -10,6 +10,7 @@ export const ROUTES = {
   CATEGORY: (slug: string) => `/catalog?category=${slug}`,
   PRODUCT: (slug: string) => `/products/${slug}`,
   SIGN_IN: '/sign-in',
+  REGISTER: '/register',
   ACCOUNT: '/account',
   FAVORITES: '/favorites',
   CART: '/cart',
