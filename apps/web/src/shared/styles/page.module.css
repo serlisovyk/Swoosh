@@ -1,0 +1,16 @@
+.page {
+  composes: container from './container.module.css';
+
+  --page-spacing: 16px 64px;
+  --page-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+  padding-block: var(--page-spacing);
+
+  @media (width >= 1200px) {
+    --page-spacing: 24px 96px;
+    --page-gap: 32px;
+  }
+}

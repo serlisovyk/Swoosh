@@ -1,0 +1,48 @@
+.screen {
+  --screen-spacing: 16px 64px;
+  --screen-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--screen-gap);
+  padding-block: var(--screen-spacing);
+
+  @media (width >= 1200px) {
+    --screen-spacing: 24px 96px;
+    --screen-gap: 32px;
+  }
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--screen-gap);
+}
+
+.line {
+  composes: titleLine from '@/shared/styles/title-line.module.css';
+}
+
+.intro {
+  --intro-max-width: 680px;
+  --intro-font-size: 15px;
+
+  max-width: var(--intro-max-width);
+  margin: 0;
+  font-size: var(--intro-font-size);
+  line-height: var(--line-height-large);
+
+  @media (width >= 1200px) {
+    --intro-font-size: var(--font-size-medium);
+  }
+}
+
+.photo {
+  --photo-max-width: 1500px;
+
+  align-self: center;
+  width: 100%;
+  max-width: var(--photo-max-width);
+  height: auto;
+}
