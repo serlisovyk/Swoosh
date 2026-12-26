@@ -17,6 +17,7 @@ export const ROUTES = {
   CONFIRM_EMAIL_CHANGE: '/confirm-email-change',
   ACCOUNT: '/account',
   ACCOUNT_PROFILE: '/account/profile',
+  ACCOUNT_PASSWORD: '/account/password',
   FAVORITES: '/favorites',
   CART: '/cart',
   ABOUT: '/about',

@@ -1,1 +1,5 @@
-export { checkEmailChangeForm, checkProfileForm } from './account-form'
+export {
+  checkEmailChangeForm,
+  checkPasswordChangeForm,
+  checkProfileForm,
+} from './account-form'
