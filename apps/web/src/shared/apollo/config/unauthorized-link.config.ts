@@ -1,0 +1,20 @@
+import { ErrorLink } from '@apollo/client/link/error'
+import { toast } from '@swoosh/ui'
+import { CurrentUserDocument } from '@/shared/graphql/generated'
+import { endSession, toApiFailure } from '../utils'
+import { API_FAILURE_CODE } from '../constants'
+
+export function createUnauthorizedLink() {
+  return new ErrorLink(({ error, operation: { client } }) => {
+    const { code } = toApiFailure(error)
+
+    if (code !== API_FAILURE_CODE.UNAUTHORIZED) return
+
+    const isSignedIn = client.readQuery({ query: CurrentUserDocument }) !== null
+
+    if (!isSignedIn) return
+
+    toast.error('Your session has ended. Sign in again.')
+    void endSession(client)
+  })
+}

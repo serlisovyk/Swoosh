@@ -1,2 +1,3 @@
 export { ApolloProvider } from './providers'
-export { toApiFailure } from './utils'
+export { API_FAILURE_CODE } from './constants'
+export { endSession, toApiFailure } from './utils'

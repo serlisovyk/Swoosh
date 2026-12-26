@@ -10,6 +10,7 @@ export function mockPathname() {
   jest.unstable_mockModule('next/navigation', () => ({
     usePathname,
     useSearchParams: readSearchParams,
+    ServerInsertedHTMLContext: undefined,
   }))
 
   return usePathname

@@ -7,3 +7,12 @@ export {
   RUNNER_PHOTO_SIZES,
   RUNNER_PRODUCT,
 } from './products.constants'
+export {
+  GUEST,
+  JANE,
+  JANE_ANSWER,
+  LOADING,
+  REFUSED_ANSWER,
+  LOGGED_IN,
+  UNAVAILABLE,
+} from './session.constants'

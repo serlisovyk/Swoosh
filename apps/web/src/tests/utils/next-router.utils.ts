@@ -14,3 +14,17 @@ export async function mockRouter() {
 
   return push
 }
+
+export function mockRouterReplace() {
+  const replace = jest.fn<(href: string) => void>()
+  const router = { replace }
+
+  jest.unstable_mockModule('next/navigation', () => ({
+    useRouter: () => router,
+    usePathname: () => window.location.pathname,
+    useSearchParams: readSearchParams,
+    ServerInsertedHTMLContext: undefined,
+  }))
+
+  return replace
+}
