@@ -62,23 +62,7 @@ h2.title {
 }
 
 .lead {
-  --lead-gap: 16px;
-  --lead-line-width: 40px;
-
-  display: flex;
-  align-items: center;
-  gap: var(--lead-gap);
-
-  @media (width >= 1200px) {
-    --lead-line-width: 90px;
-  }
-
-  &::after {
-    content: '';
-    width: var(--lead-line-width);
-    height: var(--border-width);
-    background-color: currentcolor;
-  }
+  composes: titleLine from '@/shared/styles/title-line.module.css';
 }
 
 .line {

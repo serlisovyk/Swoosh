@@ -1,0 +1,19 @@
+.titleLine {
+  --line-gap: 16px;
+  --line-width: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--line-gap);
+
+  @media (width >= 1200px) {
+    --line-width: 90px;
+  }
+
+  &::after {
+    content: '';
+    width: var(--line-width);
+    height: var(--border-width);
+    background-color: currentcolor;
+  }
+}
