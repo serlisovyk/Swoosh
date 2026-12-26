@@ -5,7 +5,7 @@ import { ROUTES } from '@/shared/config'
 import { visuallyHidden } from '@/shared/styles'
 import { getLineProblem } from '../../utils'
 import type { CartLineProps } from '../../types'
-import { LineQuantity } from './line-quantity'
+import { LineQuantity } from '../line-quantity'
 import { RemoveLineButton } from './remove-line-button'
 import styles from './cart-line-row.module.css'
 

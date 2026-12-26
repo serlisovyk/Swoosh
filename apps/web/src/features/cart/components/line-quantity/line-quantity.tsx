@@ -1,8 +1,8 @@
 'use client'
 
 import { QuantityInput } from '@swoosh/ui'
-import { useLineQuantity } from '../../../hooks'
-import type { CartLineProps } from '../../../types'
+import { useLineQuantity } from '../../hooks'
+import type { CartLineProps } from '../../types'
 
 export function LineQuantity({ line }: CartLineProps) {
   const { shownQuantity, chooseQuantity } = useLineQuantity(line)
