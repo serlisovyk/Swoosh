@@ -22,6 +22,8 @@ MY-912. What a person sees. The answers of the API are in
   product; a product that is no longer sold has no link.
 - Subtotal, discount and promo code when there are any, delivery, delivery method with the shop,
   payment method, the state of the payment of an order paid online, total.
+- Above the table, for an order paid online: its payment, as
+  [the checkout](2026-12-26-storefront-checkout-design.md) says.
 - The recipient: name, the address of a courier or the shop with its address of a pickup, phone,
   email, and the comment when there is one.
 - "My orders" stays marked in the menu.
@@ -29,7 +31,8 @@ MY-912. What a person sees. The answers of the API are in
 ## `/order?token=…`
 
 The link of the letters. The same order for anyone who has the link, without the menu of the account
-and "Back to orders". The token is used for the one request only. Not for search engines.
+and "Back to orders". The token only reads and pays this order; the storage of the tab keeps it for
+the way back from the payment. Not for search engines.
 
 ## States
 
@@ -60,4 +63,4 @@ A change of the status is seen when the list or the page of the order is opened 
 
 ## Not here
 
-Payment of an unpaid order (MY-911), leaving a review (MY-915).
+Leaving a review (MY-915).

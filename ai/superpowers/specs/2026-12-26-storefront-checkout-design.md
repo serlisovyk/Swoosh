@@ -1,8 +1,9 @@
 # Checkout of the storefront
 
-MY-909, MY-910. What a buyer sees: pickup from a shop or a courier, payment on receipt. The API:
-[orders](2026-12-24-orders-design.md), [delivery](2026-12-23-delivery-design.md). The look follows
-the Figma design at 360, 768 and 1920.
+MY-909, MY-910, MY-911. What a buyer sees: pickup from a shop or a courier, payment online or on
+receipt. The API: [orders](2026-12-24-orders-design.md), [delivery](2026-12-23-delivery-design.md),
+[online payment](2026-12-24-payments-design.md). The look follows the Figma design at 360, 768
+and 1920.
 
 ## `/cart`
 
@@ -17,9 +18,9 @@ text stands there instead and asks to change the quantity or remove the line.
 - A signed-in buyer sees name, email and phone of the account: the first word of the name is the
   first name, the rest the last name. The fields appear when the session is known. Signing in or out
   starts the form anew.
-- "Your order": the lines with a quantity that can be changed, the sums, "Delivery:", payment by
-  card (chosen) or in cash on receipt, the consent, the captcha and "Place order". Enter in a
-  quantity sends nothing.
+- "Your order": the lines with a quantity that can be changed, the sums, "Delivery:", payment online
+  by card, by card on receipt (chosen) or in cash on receipt, the consent, the captcha and "Place
+  order". Enter in a quantity sends nothing.
 - Loading: blank boxes, also while the address of a signed-in buyer is read. Not reachable: a text,
   with "Try again" for the cart. An empty cart leads to `/cart`.
 
@@ -52,7 +53,9 @@ text stands there instead and asks to change the quantity or remove the line.
   prices again, so an old price does not refuse the order twice. Too many tries and a lost
   connection: the texts of the other forms.
 - Success leads to `/checkout/success?order=<requestId>`, which replaces `/checkout`; the cart is
-  empty everywhere.
+  empty everywhere. With "Online by card" that page then asks for the payment and leaves for the
+  page of Stripe, so "Back" from there leads to the order, not to the form. It asks by itself only
+  this once: a return or a reload starts no second payment.
 
 ## `/checkout/success`
 
@@ -66,8 +69,31 @@ minute to one address, and the server of the storefront is one address for all b
 
 A line also names its color and size, unlike the design: two sizes of a model would look the same.
 
-Neither page is for search engines.
+## The payment of an order paid online
 
-## Not here
+The same on every page of one order: `/checkout/success`, `/account/orders/[id]` and `/order`. Only
+`paymentStatus` of the API says that an order is paid, never an address.
 
-Online payment (MY-911).
+| The order                                     | What stands there                             |
+| --------------------------------------------- | --------------------------------------------- |
+| `PAID`                                        | the payment arrived                           |
+| `UNPAID`, `PROCESSING`, back from the payment | waiting for the answer of the payment service |
+| `UNPAID`, `PROCESSING`, otherwise             | not paid, waits 2 hours, "Pay now"            |
+| anything else                                 | nothing more than the page shows without it   |
+
+- While waiting the page asks the API again every 5 seconds, 6 times, not while it is hidden. Then:
+  a letter will come when the payment arrives, and "Check again", which waits anew.
+- The text is a status that screen readers announce, with an icon of its own for each state.
+- "Pay now" is busy from the press until the browser leaves. A refusal because the order has changed
+  reads the order again; "This order can no longer be paid." stays if it still looks unpaid. Another
+  failure shows its message, and the button stays.
+
+## `/payment/success` and `/payment/cancelled`
+
+Stripe returns to these two, with no id. Before leaving, the site keeps the address of the order
+page in the storage of the tab, and both lead back to it, replacing themselves in the history; from
+`success` the address also gets `from=payment`. Without a kept address (another device, a new tab)
+they show "Payment": the state of the order is in the letter and in "My orders", with links to "My
+orders" and the catalog.
+
+None of these pages is for search engines.
