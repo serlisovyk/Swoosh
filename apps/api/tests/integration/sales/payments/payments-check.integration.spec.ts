@@ -20,6 +20,7 @@ import {
   removeSalesData,
   selectRows,
 } from '@tests/support/utils/orders.utils'
+import { OVERDUE_AGE } from '@tests/support/utils/payments.constants'
 import type {
   FakeStripe,
   PlacedOrder,
@@ -224,7 +225,7 @@ describe('online payment', () => {
     test('does nothing without the keys of Stripe', async () => {
       await openSession(app, stripe, await order())
       await order()
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
       await makePaymentsOld(app)
       jest
         .spyOn(app.get(StripeService), 'isSetUp', 'get')

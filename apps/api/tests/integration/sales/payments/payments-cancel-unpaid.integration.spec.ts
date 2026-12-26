@@ -28,7 +28,7 @@ import {
   createOrderProducts,
   removeSalesData,
 } from '@tests/support/utils/orders.utils'
-import { COMPLETED } from '@tests/support/utils/payments.constants'
+import { COMPLETED, OVERDUE_AGE } from '@tests/support/utils/payments.constants'
 import type {
   FakeSession,
   FakeStripe,
@@ -120,7 +120,7 @@ describe('online payment', () => {
   describe('an order that was not paid in 2 hours', () => {
     test('is cancelled, its pair goes back and the buyer is told', async () => {
       const placed = await order()
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
       await forgetLetters(app)
 
       await runPaymentsCheck(app)
@@ -148,7 +148,7 @@ describe('online payment', () => {
 
     test('waits while its page is good', async () => {
       const session = await openSession(app, stripe, await order())
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
       await makePaymentsOld(app)
 
       await runPaymentsCheck(app)
@@ -215,7 +215,7 @@ describe('online payment', () => {
     test('does not stop the others when it can not be cancelled', async () => {
       await order()
       await order()
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
       jest
         .spyOn(app.get(OrderPaymentService), 'cancel')
         .mockRejectedValueOnce(new Error('the database is down'))
@@ -238,7 +238,7 @@ describe('online payment', () => {
 
     test('keeps a page that was made while it was being cancelled', async () => {
       await order()
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
 
       await startWhileLocked(
         database,

@@ -8,6 +8,8 @@ export const COMPLETED = 'checkout.session.completed'
 
 export const EXPIRED = 'checkout.session.expired'
 
+export const OVERDUE_AGE = '121 minutes'
+
 export const PAY_ORDER = `mutation ($input: PayOrderInput!) {
   payOrder(input: $input) { url }
 }`

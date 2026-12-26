@@ -28,6 +28,7 @@ import {
   createOrderProducts,
   removeSalesData,
 } from '@tests/support/utils/orders.utils'
+import { OVERDUE_AGE } from '@tests/support/utils/payments.constants'
 import type {
   FakeStripe,
   PlacedOrder,
@@ -308,7 +309,7 @@ describe('online payment', () => {
 
     test('makes no new page for an order that waited too long', async () => {
       const { token } = await order()
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
 
       const reply = await payOrder(app, { token })
 
@@ -320,7 +321,7 @@ describe('online payment', () => {
     test('still answers a good page of an order that waited too long', async () => {
       const { token } = await order()
       const first = await payOrder(app, { token })
-      await ageOrders(app, '2 hours')
+      await ageOrders(app, OVERDUE_AGE)
 
       const second = await payOrder(app, { token })
 
