@@ -58,3 +58,9 @@ query MyOrder($id: ID!) {
     ...OrderPageFields
   }
 }
+
+query OrderByToken($input: OrderTokenInput!) {
+  orderByToken(input: $input) {
+    ...OrderPageFields
+  }
+}

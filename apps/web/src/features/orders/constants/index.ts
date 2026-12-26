@@ -6,6 +6,7 @@ export { ORDER_STATUS_LOOKS } from './order-status.constants'
 export {
   LAST_POSSIBLE_PAGE,
   MISSING_ORDER_CODES,
+  ORDER_TOKEN_PARAMETER,
   ORDERS_PAGE_SIZE,
   SKELETON_BOX_KEYS,
 } from './orders.constants'

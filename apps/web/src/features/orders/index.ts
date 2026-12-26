@@ -1,4 +1,5 @@
 export { AccountOrderScreen } from './components/account-order-screen'
+export { EmailedOrderScreen } from './components/emailed-order-screen'
 export { OrderHistoryScreen } from './components/order-history-screen'
 export { OrderNotFound } from './components/order-not-found'
 export { OrderTable } from './components/order-table'

@@ -24,6 +24,7 @@ export const ROUTES = {
   FAVORITES: '/favorites',
   CART: '/cart',
   CHECKOUT: '/checkout',
+  ORDER: '/order',
   ORDER_PLACED: (requestId: string) => `/checkout/success?order=${requestId}`,
   ABOUT: '/about',
   BLOG: '/blog',

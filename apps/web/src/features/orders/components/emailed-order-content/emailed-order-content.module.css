@@ -1,0 +1,7 @@
+.order {
+  --order-width: 965px;
+
+  width: 100%;
+  max-width: var(--order-width);
+  margin-inline: auto;
+}
