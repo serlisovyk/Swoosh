@@ -1,0 +1,14 @@
+.skeleton {
+  --skeleton-gap: 20px;
+  --skeleton-width: 465px;
+
+  display: grid;
+  gap: var(--skeleton-gap);
+  max-width: var(--skeleton-width);
+}
+
+.field {
+  --field-height: 60px;
+
+  height: var(--field-height);
+}

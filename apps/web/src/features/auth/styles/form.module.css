@@ -1,0 +1,13 @@
+.form {
+  --form-gap: 20px;
+  --form-width: 465px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--form-gap);
+  align-content: start;
+
+  @media (width >= 1200px) {
+    max-width: var(--form-width);
+  }
+}

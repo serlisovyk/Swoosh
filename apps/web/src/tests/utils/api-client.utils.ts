@@ -7,7 +7,11 @@ import type { ApiAnswer } from '../types'
 export function createApiClient() {
   const answer = jest.fn<(operationName: string) => ApiAnswer>()
 
+  const request = jest.fn<(variables: unknown, headers: unknown) => void>()
+
   const api = new ApolloLink((operation) => {
+    request(operation.variables, operation.getContext().headers)
+
     const result = answer(operation.operationName ?? '')
 
     return timer(0).pipe(
@@ -24,5 +28,5 @@ export function createApiClient() {
     link: ApolloLink.from([createUnauthorizedLink(), api]),
   })
 
-  return { client, answer }
+  return { client, answer, request }
 }

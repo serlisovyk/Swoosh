@@ -27,6 +27,7 @@ const ROLES = [
   'guard',
   'filter',
   'exception',
+  'validation',
   'utils',
   'config',
   'enums',
