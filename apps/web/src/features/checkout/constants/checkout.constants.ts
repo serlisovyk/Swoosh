@@ -35,6 +35,7 @@ export const CART_REFUSAL_MESSAGES: Partial<Record<string, string>> = {
 }
 
 export const PAYMENT_CHOICES = [
+  PaymentMethod.ONLINE,
   PaymentMethod.CARD_ON_RECEIPT,
   PaymentMethod.CASH,
 ].map((value) => ({ value, label: PAYMENT_METHOD_LABELS[value] }))

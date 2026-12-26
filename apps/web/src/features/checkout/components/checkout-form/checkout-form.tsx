@@ -4,7 +4,9 @@ import { useState } from 'react'
 import { Form } from '@swoosh/forms'
 import { toAddressInput, useUpdateAddressMutation } from '@/features/account'
 import { settleCartChanges } from '@/features/cart'
+import { planPayment } from '@/features/orders'
 import { readPublicEnv } from '@/shared/config'
+import { PaymentMethod } from '@/shared/graphql/generated'
 import { useCreateOrderMutation } from '../../queries'
 import {
   createCheckoutFields,
@@ -48,6 +50,8 @@ export function CheckoutForm({
     const failure = await createOrder(input, captchaToken)
 
     if (failure) return failure
+
+    if (values.paymentMethod === PaymentMethod.ONLINE) planPayment(requestId)
 
     onPlaced(requestId)
 
