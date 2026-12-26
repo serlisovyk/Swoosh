@@ -25,6 +25,26 @@ function DialogExample(dialogProps: DialogExampleProps) {
   )
 }
 
+function GuardedDialogExample(dialogProps: DialogExampleProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  function askToClose() {
+    if (window.confirm('Close the window?')) setIsOpen(false)
+  }
+
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Open</Button>
+      <Dialog
+        {...dialogProps}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        onCloseRequest={askToClose}
+      />
+    </>
+  )
+}
+
 const meta = preview.meta({
   title: 'Dialog',
   component: DialogExample,
@@ -74,6 +94,10 @@ export const LongContent = meta.story({
       </p>
     )),
   },
+})
+
+export const ClosedByRequest = meta.story({
+  render: (args) => <GuardedDialogExample {...args} />,
 })
 
 export const OverLongPage = meta.story({

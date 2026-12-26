@@ -16,6 +16,26 @@ function renderOpenDialog() {
   return handleClose
 }
 
+function renderGuardedDialog() {
+  const handleRequest = jest.fn()
+
+  render(
+    <Dialog
+      title="Review"
+      isOpen
+      onClose={jest.fn()}
+      onCloseRequest={handleRequest}
+    >
+      <label>
+        Photo
+        <input type="file" />
+      </label>
+    </Dialog>,
+  )
+
+  return handleRequest
+}
+
 describe('Dialog', () => {
   beforeAll(installDialogStubs)
 
@@ -97,6 +117,45 @@ describe('Dialog', () => {
       .close()
 
     expect(handleClose).not.toHaveBeenCalled()
+  })
+
+  test('only reports the cross when it is asked to close by request', () => {
+    const handleRequest = renderGuardedDialog()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(handleRequest).toHaveBeenCalledTimes(1)
+  })
+
+  test('only reports Escape when it is asked to close by request', () => {
+    const handleRequest = renderGuardedDialog()
+
+    const isDefault = fireEvent.keyDown(screen.getByRole('dialog'), {
+      key: 'Escape',
+    })
+
+    expect(isDefault).toBe(false)
+    expect(handleRequest).toHaveBeenCalledTimes(1)
+  })
+
+  test('only reports the backdrop when it is asked to close by request', () => {
+    const handleRequest = renderGuardedDialog()
+    const cancel = new Event('cancel', { cancelable: true })
+
+    fireEvent(screen.getByRole('dialog'), cancel)
+
+    expect(cancel.defaultPrevented).toBe(true)
+    expect(handleRequest).toHaveBeenCalledTimes(1)
+  })
+
+  test('takes a file picker closed inside it for no request to close', () => {
+    const handleRequest = renderGuardedDialog()
+    const picker = screen.getByLabelText('Photo')
+
+    fireEvent(picker, new Event('cancel', { bubbles: true }))
+
+    expect(handleRequest).not.toHaveBeenCalled()
   })
 
   test.each([

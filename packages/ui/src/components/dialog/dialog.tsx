@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, type KeyboardEvent, type SyntheticEvent } from 'react'
 import { Heading } from '@ui/components/heading'
 import { IconButton } from '@ui/components/icon-button'
 import { useModal } from '@ui/hooks'
@@ -14,10 +14,25 @@ export function Dialog({
   isWide = false,
   isOpen,
   onClose,
+  onCloseRequest,
   children,
 }: DialogProps) {
   const titleId = useId()
   const { dialogRef, handleClose, handleCloseClick } = useModal(isOpen, onClose)
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (!onCloseRequest || event.key !== 'Escape') return
+
+    event.preventDefault()
+    onCloseRequest()
+  }
+
+  function handleCancel(event: SyntheticEvent<HTMLDialogElement>) {
+    if (!onCloseRequest || event.target !== event.currentTarget) return
+
+    event.preventDefault()
+    onCloseRequest()
+  }
 
   return (
     <dialog
@@ -29,12 +44,14 @@ export function Dialog({
       )}
       aria-labelledby={titleId}
       onClose={handleClose}
+      onCancel={handleCancel}
+      onKeyDown={handleKeyDown}
     >
       <IconButton
         icon="x"
         aria-label={CLOSE_LABEL}
         className={styles.close}
-        onClick={handleCloseClick}
+        onClick={onCloseRequest ?? handleCloseClick}
       />
       <div className={styles.box}>
         <Heading level={2} id={titleId} className={styles.title}>
