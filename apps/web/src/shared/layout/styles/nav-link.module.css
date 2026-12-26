@@ -1,0 +1,11 @@
+.navLink {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 6px;
+
+  &:hover,
+  &[aria-current] {
+    text-decoration: underline;
+  }
+}
