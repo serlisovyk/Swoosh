@@ -55,3 +55,4 @@ without being asked; the author confirms it.
 - [Modules of the API in groups, its tests next to src](2026-12-24-module-groups.md)
 - [What the storefront checks itself and what CI will add](2026-12-24-storefront-checks.md)
 - [Both front ends are built from features](2026-12-26-front-end-structure.md)
+- [One server for the API and its database, behind nginx](2026-12-26-one-server.md)

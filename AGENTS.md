@@ -33,6 +33,7 @@ still planned.
 | Tests             | Jest, compiled by SWC                                | in place |
 | Build             | SWC for the API and the shared code                  | in place |
 | API image         | Docker, `node:24-alpine`                             | in place |
+| Server            | Docker Compose, nginx, certbot                       | in place |
 | Task runner       | Turborepo                                            | in place |
 | CI                | GitHub Actions                                       | in place |
 | Security checks   | `pnpm audit` and CodeQL, in GitHub Actions           | in place |

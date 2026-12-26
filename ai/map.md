@@ -59,7 +59,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `apps/api/Dockerfile`      | The image of the API; `.dockerignore` is in the root    |
-| `deploy`                   | Docker Compose files and what they need                 |
+| `deploy`                   | The API, nginx and PostgreSQL for a server              |
 | `.../*.dev.yml`            | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |

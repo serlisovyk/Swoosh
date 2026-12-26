@@ -53,6 +53,8 @@ repository. Before a commit, a hook checks and formats the staged files.
 - [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
 - [`packages/ui`](packages/ui/README.md): design tokens and components, Storybook
 
+[`deploy`](deploy/README.md) runs the API, nginx and PostgreSQL together, as on a server.
+
 ## Documents
 
 - [Design of the monorepo base](ai/superpowers/specs/2026-12-22-monorepo-base-design.md)
