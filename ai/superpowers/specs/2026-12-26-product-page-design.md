@@ -13,8 +13,9 @@ Where a person decides whether to buy the pair. Its address is `/products/<slug>
   [a color and a size](2026-12-26-color-and-size-design.md), the price and the old price.
 - A product withdrawn from sale shows its colors, "No longer on sale" in place of the price, and no
   badges.
-- Tabs "Description" and "Characteristics": gender, colors, country, material, category, release
-  year. A row without a value is left out.
+- Tabs "Description", "Characteristics" and ["Reviews"](2026-12-26-product-reviews-design.md). The
+  characteristics are gender, colors, country, material, category, release year. A row without a
+  value is left out.
 - From 768px two columns, photos on the left. The tabs stand under both, from 1200px in the right
   column.
 
@@ -29,5 +30,5 @@ Name, price and description are in the HTML that the server sends.
 
 ## Differences from the design
 
-- No quantity, cart, favorites or reviews: their tasks add them.
+- No quantity and no writing of a review: their tasks add them.
 - No "Warranty" row: the API has no such field.

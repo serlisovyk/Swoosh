@@ -5,25 +5,25 @@ and Back and Forward walk through the lists.
 
 ## Address
 
-| Part               | Values                              | Without it  |
-| ------------------ | ----------------------------------- | ----------- |
-| `/catalog`         | every product                       |             |
-| `/catalog/men`     | `genders: [MEN]`                    |             |
-| `/catalog/women`   | `genders: [WOMEN]`                  |             |
-| `/catalog/kids`    | `genders: [KIDS]`                   |             |
-| `/catalog/sale`    | `hasDiscount: true`                 |             |
-| `/catalog/new`     | `isNew: true`                       |             |
-| `/catalog/hits`    | `isHit: true`                       |             |
-| `?category=<slug>` | one category, inside the section    | every one   |
-| `?size=<n>`        | a size from 15 to 60, may repeat    | every one   |
-| `?color=<name>`    | a color, may repeat                 | every one   |
-| `?material=<name>` | a material, may repeat              | every one   |
-| `?minPrice=<n>`    | whole dollars                       | the lowest  |
-| `?maxPrice=<n>`    | whole dollars                       | the highest |
-| `?search=<text>`   | a text looked for in the names      | no search   |
-| `?sort=<order>`    | `oldest`, `price-asc`, `price-desc` | newest      |
-| `?page=<n>`        | from 1 to 10000, the API takes it   | 1           |
-| `?pageSize=<n>`    | 9, 12, 18 or 24 products a page     | 18          |
+| Part               | Values                                        | Without it  |
+| ------------------ | --------------------------------------------- | ----------- |
+| `/catalog`         | every product                                 |             |
+| `/catalog/men`     | `genders: [MEN]`                              |             |
+| `/catalog/women`   | `genders: [WOMEN]`                            |             |
+| `/catalog/kids`    | `genders: [KIDS]`                             |             |
+| `/catalog/sale`    | `hasDiscount: true`                           |             |
+| `/catalog/new`     | `isNew: true`                                 |             |
+| `/catalog/hits`    | `isHit: true`                                 |             |
+| `?category=<slug>` | one category, inside the section              | every one   |
+| `?size=<n>`        | a size from 15 to 60, may repeat              | every one   |
+| `?color=<name>`    | a color, may repeat                           | every one   |
+| `?material=<name>` | a material, may repeat                        | every one   |
+| `?minPrice=<n>`    | whole dollars                                 | the lowest  |
+| `?maxPrice=<n>`    | whole dollars                                 | the highest |
+| `?search=<text>`   | a text looked for in the names                | no search   |
+| `?sort=<order>`    | `oldest`, `price-asc`, `price-desc`, `rating` | newest      |
+| `?page=<n>`        | from 1 to 10000, the API takes it             | 1           |
+| `?pageSize=<n>`    | 9, 12, 18 or 24 products a page               | 18          |
 
 - Any other section is "Page not found".
 - A wrong value, an unknown category slug and a single value written twice are dropped: the list
@@ -64,7 +64,7 @@ and Back and Forward walk through the lists.
   material open a panel of checkboxes and name the choice, or "3 selected".
 - Below 1200px: "Show filters" opens a panel from the side with the same controls and a button that
   closes it. Under "Show filters" stand the chosen values, each with a cross, and "Reset all".
-- Sort: "Newest first", "Oldest first", "Price: low to high", "Price: high to low".
+- Sort: "Newest first", "Oldest first", "Price: low to high", "Price: high to low", "Top rated".
 - The values cannot be read: the list without the bar and the button.
 
 ## What a person sees
