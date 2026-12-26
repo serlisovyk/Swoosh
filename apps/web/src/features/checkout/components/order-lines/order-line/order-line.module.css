@@ -1,0 +1,68 @@
+.line {
+  --line-gap: 16px;
+  --photo-width: 70px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--line-gap);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+
+  & p {
+    margin: 0;
+  }
+}
+
+.photo {
+  display: grid;
+  flex: none;
+  width: var(--photo-width);
+}
+
+.info {
+  --info-gap: 8px;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--info-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  --title-gap: 12px;
+
+  display: flex;
+  align-self: stretch;
+  justify-content: space-between;
+  gap: var(--title-gap);
+}
+
+.name {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: var(--color-dark-black);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.sum {
+  white-space: nowrap;
+}
+
+.details {
+  --details-gap: 4px 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--details-gap);
+  color: var(--color-grey);
+}
+
+.problem {
+  color: var(--color-dark-red);
+}

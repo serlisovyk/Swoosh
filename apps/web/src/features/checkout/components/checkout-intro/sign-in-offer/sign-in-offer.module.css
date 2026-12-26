@@ -1,0 +1,21 @@
+.offer {
+  --offer-gap: 10px 16px;
+  --offer-padding: 15px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--offer-gap);
+  padding: var(--offer-padding);
+  border-bottom: var(--border-width) solid var(--color-frost);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+
+  & p {
+    margin: 0;
+  }
+
+  @media (width >= 1200px) {
+    --offer-padding: 16px 40px;
+  }
+}

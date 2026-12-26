@@ -1,0 +1,46 @@
+.strip {
+  --strip-background: #f9f9f9;
+  --strip-margin: 15px 15px 0;
+  --strip-padding: 16px;
+  --form-width: 325px;
+
+  margin: var(--strip-margin);
+  padding: var(--strip-padding);
+  background-color: var(--strip-background);
+
+  @media (width >= 1200px) {
+    --strip-margin: 30px 40px 0;
+  }
+}
+
+.form {
+  max-width: var(--form-width);
+
+  @media (768px <= width < 1200px) {
+    --form-width: 100%;
+  }
+}
+
+.question {
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-small);
+}
+
+.open {
+  --open-underline-offset: 3px;
+
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-orange);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: var(--open-underline-offset);
+  cursor: pointer;
+}

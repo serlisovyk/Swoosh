@@ -1,0 +1,44 @@
+.form {
+  display: contents;
+}
+
+.fields {
+  --fields-gap: 25px;
+  --fields-padding: 20px 15px;
+
+  display: grid;
+  grid-area: fields;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fields-gap);
+  padding: var(--fields-padding);
+  border: var(--border-width) solid var(--color-frost);
+  border-top: 0;
+
+  @media (width >= 1200px) {
+    --fields-padding: 30px 40px 40px;
+  }
+}
+
+.order {
+  --order-gap: 20px;
+  --order-margin: 20px;
+  --order-padding: 15px;
+
+  display: flex;
+  grid-area: order;
+  flex-direction: column;
+  gap: var(--order-gap);
+  margin-top: var(--order-margin);
+  padding: var(--order-padding);
+  border: var(--border-width) solid var(--color-frost);
+
+  @media (width >= 1200px) {
+    --order-margin: 0;
+    --order-padding: 24px;
+  }
+}
+
+h2.heading {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+}

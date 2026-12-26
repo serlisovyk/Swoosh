@@ -1,4 +1,6 @@
 import type { PlacedOrderFieldsFragment } from '@/shared/graphql/generated'
+import { CART, EMPTY_CART } from './cart.constants'
+import { DELIVERY } from './delivery.constants'
 
 export const REQUEST_ID = '5f0c6a4e-2b1d-4a3e-9c55-0d6f1c2b7a10'
 
@@ -28,3 +30,20 @@ export const PLACED_ORDER: PlacedOrderFieldsFragment = {
   deliveryPrice: 0,
   total: 15300,
 }
+
+export const CHECKOUT_SHOPS = [
+  ...DELIVERY.shops,
+  {
+    __typename: 'PickupShop' as const,
+    id: 'hill',
+    name: 'Swoosh Hill',
+    address: '2 Hill Road',
+    openingHours: 'Daily from 10 AM to 6 PM',
+  },
+]
+
+export const CART_ANSWER = { data: { cart: CART } }
+
+export const EMPTY_CART_ANSWER = { data: { cart: EMPTY_CART } }
+
+export const ORDER_ANSWER = { data: { createOrder: PLACED_ORDER } }

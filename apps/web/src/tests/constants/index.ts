@@ -19,4 +19,11 @@ export {
   UNAVAILABLE,
 } from './session.constants'
 export { JANE_REVIEW, PRODUCT_RATING } from './reviews.constants'
-export { PLACED_ORDER, REQUEST_ID } from './checkout.constants'
+export {
+  CART_ANSWER,
+  CHECKOUT_SHOPS,
+  EMPTY_CART_ANSWER,
+  ORDER_ANSWER,
+  PLACED_ORDER,
+  REQUEST_ID,
+} from './checkout.constants'

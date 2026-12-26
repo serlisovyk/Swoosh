@@ -1,0 +1,20 @@
+.checkout {
+  --checkout-gap: 20px;
+  --order-width: 440px;
+
+  display: grid;
+  grid-template:
+    'intro' auto
+    'fields' auto
+    'order' auto
+    / minmax(0, 1fr);
+
+  @media (width >= 1200px) {
+    grid-template:
+      'intro order' auto
+      'fields order' 1fr
+      / minmax(0, 1fr) var(--order-width);
+    align-items: start;
+    column-gap: var(--checkout-gap);
+  }
+}

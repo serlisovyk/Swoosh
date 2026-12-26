@@ -12,3 +12,12 @@ export { createSessionWrapper } from './session.utils'
 export { mockTurnstile } from './turnstile.utils'
 export { createRefusal } from './refusal.utils'
 export { createApiWrapper } from './api-wrapper.utils'
+export {
+  fillOrderForm,
+  getInput,
+  getSent,
+  placeOrder,
+  renderCheckout,
+  renderForm,
+  typeInto,
+} from './checkout.utils'

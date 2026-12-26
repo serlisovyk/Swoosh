@@ -1,0 +1,7 @@
+.account {
+  --account-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--account-gap);
+}

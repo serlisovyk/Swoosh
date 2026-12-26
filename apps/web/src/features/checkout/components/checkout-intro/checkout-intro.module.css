@@ -1,0 +1,5 @@
+.intro {
+  grid-area: intro;
+  border: var(--border-width) solid var(--color-frost);
+  border-bottom: 0;
+}
