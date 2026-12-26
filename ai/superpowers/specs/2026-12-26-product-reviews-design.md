@@ -2,7 +2,8 @@
 
 The third tab of [the page of a product](2026-12-26-product-page-design.md), "Reviews". What the API
 answers: [reviews](2026-12-24-reviews-design.md), [photos](2026-12-24-review-photos-design.md) and
-[ratings](2026-12-24-ratings-design.md). Writing a review is MY-915.
+[ratings](2026-12-24-ratings-design.md). What stands under the list, and writing a review:
+[leave a review](2026-12-26-leave-review-design.md).
 
 ## What a person sees
 
