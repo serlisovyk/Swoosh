@@ -1,0 +1,40 @@
+.toolbar {
+  --toolbar-gap: 12px 24px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--toolbar-gap);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.shown {
+  margin: 0;
+  color: var(--color-grey);
+}
+
+.pagination {
+  --pagination-offset: 24px;
+
+  margin-top: var(--pagination-offset);
+}
+
+.message {
+  --message-gap: 24px;
+  --message-padding: 48px 0;
+
+  display: grid;
+  gap: var(--message-gap);
+  justify-items: center;
+  margin: 0;
+  padding: var(--message-padding);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+  text-align: center;
+
+  & p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,14 @@
+.title {
+  --title-gap: 4px 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--title-gap);
+}
+
+.count {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+}

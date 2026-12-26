@@ -1,2 +1,2 @@
 export { readPublicEnv, readServerEnv } from './env'
-export { ROUTES } from './routes.config'
+export { ROUTE_PATTERNS, ROUTES } from './routes.config'

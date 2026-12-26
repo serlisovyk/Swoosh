@@ -1,0 +1,26 @@
+.link {
+  --size-side: 40px;
+
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--size-side);
+  height: var(--size-side);
+  border: var(--border-width) solid var(--color-light-grey);
+  color: var(--color-light-black);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-grey);
+  }
+
+  &[aria-current='true'] {
+    border-color: var(--color-dark-black);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-dark-black);
+    outline-offset: var(--focus-ring-width);
+  }
+}

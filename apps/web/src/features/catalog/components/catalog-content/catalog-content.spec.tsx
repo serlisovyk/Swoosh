@@ -1,0 +1,126 @@
+import { beforeEach, describe, expect, jest, test } from '@jest/globals'
+import { render, screen, within } from '@testing-library/react'
+import { RUNNER, SNEAKERS } from '@/tests/constants'
+import { mockNextImage } from '@/tests/utils'
+import type { CatalogContentProps } from '../../types'
+
+const getCategories = jest.fn<() => Promise<unknown>>()
+const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
+
+jest.unstable_mockModule('@/features/categories', () => ({ getCategories }))
+jest.unstable_mockModule('../../api', () => ({ getProducts }))
+
+await mockNextImage()
+
+const { CatalogContent } = await import('./catalog-content')
+
+async function renderContent({
+  params,
+  searchParams = Promise.resolve({}),
+}: Partial<CatalogContentProps> = {}) {
+  render(await CatalogContent({ params, searchParams }))
+}
+
+function getBreadcrumbs() {
+  const breadcrumbs = screen.getByRole('navigation', { name: 'Breadcrumbs' })
+
+  return within(breadcrumbs)
+    .getAllByRole('listitem')
+    .map((item) => item.textContent)
+}
+
+beforeEach(() => {
+  getCategories.mockResolvedValue([SNEAKERS])
+  getProducts.mockResolvedValue({ total: 1, items: [RUNNER] })
+})
+
+describe('CatalogContent', () => {
+  test('shows every product under the name of the catalog', async () => {
+    await renderContent()
+
+    const heading = screen.getByRole('heading', { level: 1 })
+
+    expect(heading.textContent).toBe('Catalog')
+    expect(screen.getByText('1 product')).toBeTruthy()
+    expect(getBreadcrumbs()).toEqual(['Swoosh Store', 'Catalog'])
+    expect(getProducts).toHaveBeenLastCalledWith({ page: 1, pageSize: 18 })
+  })
+
+  test('asks for the products of a section, its page and size', async () => {
+    getProducts.mockResolvedValue({ total: 41, items: [RUNNER] })
+
+    await renderContent({
+      params: Promise.resolve({ section: 'men' }),
+      searchParams: Promise.resolve({ page: '2', size: '9' }),
+    })
+
+    const heading = screen.getByRole('heading', { level: 1 })
+
+    expect(heading.textContent).toBe("Men's")
+    expect(screen.getByText('41 products')).toBeTruthy()
+    expect(getProducts).toHaveBeenLastCalledWith({
+      genders: ['MEN'],
+      page: 2,
+      pageSize: 9,
+    })
+  })
+
+  test('finds the category by its slug and names the page by it', async () => {
+    await renderContent({
+      params: Promise.resolve({ section: 'sale' }),
+      searchParams: Promise.resolve({ category: 'sneakers' }),
+    })
+
+    const heading = screen.getByRole('heading', { level: 1 })
+
+    expect(heading.textContent).toBe('Sneakers')
+    expect(getBreadcrumbs()).toEqual(['Swoosh Store', 'Sale', 'Sneakers'])
+    expect(getProducts).toHaveBeenLastCalledWith({
+      hasDiscount: true,
+      categoryIds: ['1'],
+      page: 1,
+      pageSize: 18,
+    })
+  })
+
+  test('drops a category that does not exist', async () => {
+    await renderContent({
+      searchParams: Promise.resolve({ category: 'sandals' }),
+    })
+
+    const sizes = screen.getByRole('link', { name: '9' })
+
+    expect(getProducts).toHaveBeenLastCalledWith({ page: 1, pageSize: 18 })
+    expect(sizes.getAttribute('href')).toBe('/catalog?size=9')
+  })
+
+  test('knows no other section', async () => {
+    const content = renderContent({
+      params: Promise.resolve({ section: 'boots' }),
+    })
+
+    await expect(content).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404')
+  })
+
+  test('keeps the heading when the products cannot be read', async () => {
+    getProducts.mockResolvedValue(undefined)
+
+    await renderContent()
+
+    const heading = screen.getByRole('heading', { level: 1 })
+
+    expect(heading.textContent).toBe('Catalog')
+    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(screen.queryByText(/\d products?/)).toBeNull()
+  })
+
+  test('asks for no products without the list of categories', async () => {
+    getCategories.mockResolvedValue(undefined)
+    getProducts.mockClear()
+
+    await renderContent()
+
+    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(getProducts).not.toHaveBeenCalled()
+  })
+})

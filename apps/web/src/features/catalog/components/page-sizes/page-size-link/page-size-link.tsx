@@ -1,0 +1,15 @@
+import Link from 'next/link'
+import { getCatalogHref } from '../../../utils'
+import type { PageSizeLinkProps } from '../../../types'
+import styles from './page-size-link.module.css'
+
+export function PageSizeLink({ address, size }: PageSizeLinkProps) {
+  const href = getCatalogHref({ ...address, size, page: 1 })
+  const current = size === address.size ? 'true' : undefined
+
+  return (
+    <Link className={styles.link} href={href} aria-current={current}>
+      {size}
+    </Link>
+  )
+}
