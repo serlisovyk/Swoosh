@@ -1,6 +1,6 @@
-import { describe, expect, test } from '@jest/globals'
+import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
-import { mockNextImage, mockPathname } from '@/tests/utils'
+import { installDialogStubs, mockNextImage, mockPathname } from '@/tests/utils'
 
 mockPathname()
 await mockNextImage()
@@ -8,6 +8,8 @@ await mockNextImage()
 const { PageShell } = await import('./page-shell')
 
 describe('PageShell', () => {
+  beforeAll(installDialogStubs)
+
   test('starts with a link that skips to the main area', () => {
     render(<PageShell>Content</PageShell>)
 

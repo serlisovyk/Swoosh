@@ -8,3 +8,4 @@ export type {
   DrawerCategoriesProps,
   MenuLinksProps,
 } from './catalog-menu.types'
+export type { CatalogMenuSlotProps, PageShellProps } from './page-shell.types'

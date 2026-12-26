@@ -1,10 +1,10 @@
-import type { PropsWithChildren } from 'react'
 import { CookieNotice } from '../cookie-notice'
 import { Footer } from '../footer'
 import { Header } from '../header'
+import type { PageShellProps } from '../../types'
 import styles from './page-shell.module.css'
 
-export function PageShell({ children }: PropsWithChildren) {
+export function PageShell({ children, catalogMenu }: PageShellProps) {
   const mainContentId = 'main-content'
 
   return (
@@ -13,7 +13,7 @@ export function PageShell({ children }: PropsWithChildren) {
         Skip to content
       </a>
       <CookieNotice />
-      <Header />
+      <Header catalogMenu={catalogMenu} />
       <main id={mainContentId} tabIndex={-1} className={styles.main}>
         {children}
       </main>

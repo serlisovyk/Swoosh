@@ -138,27 +138,6 @@
 
   @media (width >= 768px) {
     flex: none;
-    align-self: auto;
-  }
-}
-
-.catalogLink {
-  composes: navLink from '../../styles/nav-link.module.css';
-
-  --menu-icon-gap: 12px;
-
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: var(--menu-icon-gap);
-}
-
-.catalogLabel {
-  display: none;
-
-  @media (width >= 768px) {
-    display: inline;
   }
 }
 

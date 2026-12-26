@@ -1,13 +1,20 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
 import { Icon, IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
+import { CatalogMenu } from '../catalog-menu'
 import { NavLink } from '../nav-link'
-import { CATALOG_SECTION_LINKS, HEADER_PAGE_LINKS } from '../../constants'
+import {
+  CATALOG_SECTION_LINKS,
+  HEADER_PAGE_LINKS,
+  SIGN_IN_LINK,
+} from '../../constants'
+import type { CatalogMenuSlotProps } from '../../types'
 import styles from './header.module.css'
 
-export function Header() {
+export function Header({ catalogMenu }: CatalogMenuSlotProps) {
   return (
     <header className={styles.header}>
       <div className={styles.topRow}>
@@ -21,9 +28,9 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <NavLink href={ROUTES.SIGN_IN} className={styles.signIn}>
+          <NavLink href={SIGN_IN_LINK.HREF} className={styles.signIn}>
             <Icon name="user" />
-            Sign in / Register
+            {SIGN_IN_LINK.LABEL}
           </NavLink>
         </div>
       </div>
@@ -35,14 +42,9 @@ export function Header() {
           <nav aria-label="Catalog" className={styles.catalog}>
             <ul className={styles.catalogLinks}>
               <li className={styles.menuPlace}>
-                <NavLink
-                  href={ROUTES.CATALOG}
-                  aria-label="Catalog"
-                  className={styles.catalogLink}
-                >
-                  <Icon name="menu" />
-                  <span className={styles.catalogLabel}>Catalog</span>
-                </NavLink>
+                <Suspense fallback={<CatalogMenu />}>
+                  {catalogMenu ?? <CatalogMenu />}
+                </Suspense>
               </li>
               {CATALOG_SECTION_LINKS.map(({ label, href }) => (
                 <li key={href} className={styles.section}>

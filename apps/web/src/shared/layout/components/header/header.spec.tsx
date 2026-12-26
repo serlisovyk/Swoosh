@@ -1,6 +1,7 @@
-import { describe, expect, test } from '@jest/globals'
+import { lazy } from 'react'
+import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { mockNextImage, mockPathname } from '@/tests/utils'
+import { installDialogStubs, mockNextImage, mockPathname } from '@/tests/utils'
 
 const usePathname = mockPathname()
 await mockNextImage()
@@ -8,6 +9,8 @@ await mockNextImage()
 const { Header } = await import('./header')
 
 describe('Header', () => {
+  beforeAll(installDialogStubs)
+
   test('leads home through its logo', () => {
     render(<Header />)
 
@@ -16,38 +19,62 @@ describe('Header', () => {
     expect(logo.getAttribute('href')).toBe('/')
   })
 
-  test.each([
-    [
-      'Pages',
-      [
-        ['About us', '/about'],
-        ['Blog', '/blog'],
-        ['Delivery', '/delivery'],
-        ['Payment', '/delivery#payment'],
-        ['Contacts', '/contacts'],
-        ['Custom order', '/custom-order'],
-      ],
-    ],
-    [
-      'Catalog',
-      [
-        ['Catalog', '/catalog'],
-        ["Men's", '/catalog/men'],
-        ["Women's", '/catalog/women'],
-        ["Kids'", '/catalog/kids'],
-        ['Sale', '/catalog/sale'],
-      ],
-    ],
-  ])('has the links of the navigation "%s"', (name, expected) => {
+  test('has the links to the pages', () => {
     render(<Header />)
 
-    const links = within(screen.getByRole('navigation', { name })).getAllByRole(
-      'link',
-    )
+    const links = within(
+      screen.getByRole('navigation', { name: 'Pages' }),
+    ).getAllByRole('link')
 
     expect(
       links.map((link) => [link.textContent, link.getAttribute('href')]),
-    ).toEqual(expected)
+    ).toEqual([
+      ['About us', '/about'],
+      ['Blog', '/blog'],
+      ['Delivery', '/delivery'],
+      ['Payment', '/delivery#payment'],
+      ['Contacts', '/contacts'],
+      ['Custom order', '/custom-order'],
+    ])
+  })
+
+  test('has the menu and the parts of the catalog in its navigation', () => {
+    render(<Header />)
+
+    const navigation = within(
+      screen.getByRole('navigation', { name: 'Catalog' }),
+    )
+
+    expect(navigation.getAllByRole('button', { name: 'Catalog' })).toHaveLength(
+      2,
+    )
+
+    for (const name of ["Men's", "Women's", "Kids'"]) {
+      expect(navigation.getAllByRole('link', { name }).length).toBeGreaterThan(
+        0,
+      )
+    }
+  })
+
+  test('has the menu it is given in place of its own', () => {
+    render(<Header catalogMenu={<button type="button">Given menu</button>} />)
+
+    const navigation = within(
+      screen.getByRole('navigation', { name: 'Catalog' }),
+    )
+
+    expect(navigation.getByRole('button', { name: 'Given menu' })).toBeDefined()
+    expect(navigation.queryByRole('button', { name: 'Catalog' })).toBeNull()
+  })
+
+  test('has its own menu while the one it is given loads', () => {
+    const Loading = lazy(() => new Promise<never>(() => {}))
+
+    render(<Header catalogMenu={<Loading />} />)
+
+    const buttons = screen.getAllByRole('button', { name: 'Catalog' })
+
+    expect(buttons).toHaveLength(2)
   })
 
   test.each([
