@@ -1,0 +1,8 @@
+query CatalogProducts($input: ProductsInput!) {
+  products(input: $input) {
+    total
+    items {
+      ...ProductCard
+    }
+  }
+}
