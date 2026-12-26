@@ -19,6 +19,7 @@ export const ROUTES = {
   ACCOUNT_PROFILE: '/account/profile',
   ACCOUNT_ADDRESS: '/account/address',
   ACCOUNT_PASSWORD: '/account/password',
+  ACCOUNT_DELETE: '/account/delete',
   ACCOUNT_ORDERS: '/account/orders',
   ACCOUNT_ORDER: (id: string) => `/account/orders/${id}`,
   FAVORITES: '/favorites',

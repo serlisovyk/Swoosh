@@ -5,8 +5,14 @@ import {
   NAME_MESSAGES,
   REPEAT_PASSWORD_MESSAGES,
 } from '@/shared/forms'
-import type { RequestEmailChangeInput } from '@/shared/graphql/generated'
+import type {
+  DeleteAccountInput,
+  RequestEmailChangeInput,
+} from '@/shared/graphql/generated'
 import type { PasswordChangeValues, ProfileValues } from '../types'
+
+export const LAST_ADMIN_MESSAGE =
+  'You are the only administrator, so this account cannot be deleted.'
 
 const CURRENT_PASSWORD_FIELD = {
   type: FIELD_TYPE.PASSWORD,
@@ -51,6 +57,10 @@ export const EMAIL_CHANGE_FIELDS: FormItem<RequestEmailChangeInput>[] = [
       INVALID: 'Enter a correct email that is not your present one.',
     },
   },
+  { ...CURRENT_PASSWORD_FIELD, placeholder: 'Enter your password' },
+]
+
+export const DELETE_ACCOUNT_FIELDS: FormItem<DeleteAccountInput>[] = [
   { ...CURRENT_PASSWORD_FIELD, placeholder: 'Enter your password' },
 ]
 

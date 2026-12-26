@@ -3,5 +3,6 @@ export { useRequestEmailConfirmationMutation } from './use-request-email-confirm
 export { useUpdateProfileMutation } from './use-update-profile-mutation'
 export { useRequestEmailChangeMutation } from './use-request-email-change-mutation'
 export { useChangePasswordMutation } from './use-change-password-mutation'
+export { useDeleteAccountMutation } from './use-delete-account-mutation'
 export { useMyAddressQuery } from './use-my-address-query'
 export { useUpdateAddressMutation } from './use-update-address-mutation'

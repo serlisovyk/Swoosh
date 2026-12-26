@@ -1,6 +1,7 @@
 export { AccountLayout } from './components/account-layout'
 export { AccountScreen } from './components/account-screen'
 export { AddressScreen } from './components/address-screen'
+export { DeleteAccountScreen } from './components/delete-account-screen'
 export { EmailNotice } from './components/email-notice'
 export { PasswordScreen } from './components/password-screen'
 export { ProfileScreen } from './components/profile-screen'

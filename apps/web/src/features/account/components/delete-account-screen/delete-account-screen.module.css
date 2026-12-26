@@ -1,0 +1,21 @@
+.consequences {
+  --consequences-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--consequences-gap);
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-large);
+  overflow-wrap: anywhere;
+}
+
+.term {
+  font-weight: normal;
+  color: var(--color-grey);
+}
+
+.value {
+  margin: 0;
+}
