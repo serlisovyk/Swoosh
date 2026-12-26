@@ -20,6 +20,12 @@ describe('ProductPhoto', () => {
     expect(sources).not.toContain('/_next/image')
   })
 
+  test('tells the browser the width of its place', () => {
+    render(<ProductPhoto photos={RUNNER.photos} sizes="100vw" />)
+
+    expect(screen.getByRole('img').getAttribute('sizes')).toBe('100vw')
+  })
+
   test('takes the first photo that has copies', () => {
     const pending = RUNNER.photos.map((photo) => ({
       ...photo,

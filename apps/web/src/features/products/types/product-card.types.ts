@@ -14,11 +14,28 @@ export interface ProductGridProps {
   isFirstRowEager?: boolean
 }
 
+export interface ShownPhoto {
+  alt: string
+  sizes: PhotoCopy[]
+}
+
 export interface ProductPhotoProps {
-  photos: CardPhoto[]
+  photos: ShownPhoto[]
+  sizes?: string
   isEager?: boolean
 }
 
+export interface ProductBadgesProps {
+  product: Pick<
+    ProductCardFragment,
+    'isInStock' | 'isNew' | 'isHit' | 'discountPercent'
+  >
+}
+
+export interface ProductPriceProps {
+  product: Pick<ProductCardFragment, 'price' | 'oldPrice'>
+}
+
 export interface ProductColorsProps {
-  colors: ProductCardFragment['colors']
+  colors: Pick<ProductCardFragment['colors'][number], 'name' | 'hex'>[]
 }

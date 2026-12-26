@@ -1,8 +1,8 @@
 import { Badge } from '@swoosh/ui'
-import type { ProductCardProps } from '../../types'
+import type { ProductBadgesProps } from '../../types'
 import styles from './product-badges.module.css'
 
-export function ProductBadges({ product }: ProductCardProps) {
+export function ProductBadges({ product }: ProductBadgesProps) {
   const { isInStock, isNew, isHit, discountPercent } = product
 
   return (

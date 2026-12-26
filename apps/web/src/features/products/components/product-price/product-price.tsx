@@ -1,8 +1,8 @@
 import { formatPrice } from '@swoosh/shared'
-import type { ProductCardProps } from '../../types'
+import type { ProductPriceProps } from '../../types'
 import styles from './product-price.module.css'
 
-export function ProductPrice({ product }: ProductCardProps) {
+export function ProductPrice({ product }: ProductPriceProps) {
   const { price, oldPrice } = product
 
   return (
