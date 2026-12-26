@@ -34,6 +34,7 @@
     "@graphql-codegen/typescript-operations": "^7.0.5",
     "@graphql-typed-document-node/core": "^3.3.0",
     "@jest/globals": "catalog:",
+    "@lhci/cli": "^0.18.0",
     "@marsidev/react-turnstile": "catalog:",
     "@parcel/watcher": "^2.6.0",
     "@playwright/test": "~1.66.1",

@@ -6,6 +6,7 @@ const API_URL = `http://localhost:${API_PORT}`
 const WEB_URL = `http://localhost:${WEB_PORT}`
 const WEB_SERVER_SECRET = 'a-secret-of-the-browser-tests'
 const BUILD_TIMEOUT_MS = 300_000
+const LIGHTHOUSE_TIMEOUT_MS = 600_000
 
 delete process.env.TELEGRAM_BOT_TOKEN
 delete process.env.TELEGRAM_CHAT_ID
@@ -32,6 +33,11 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'lighthouse',
+      testMatch: '*.lighthouse.spec.ts',
+      timeout: LIGHTHOUSE_TIMEOUT_MS,
+    },
   ],
   webServer: [
     {
