@@ -1,0 +1,16 @@
+.screen {
+  composes: page from '@/shared/styles/page.module.css';
+
+  --text-font-size: 15px;
+
+  font-size: var(--text-font-size);
+  line-height: var(--line-height-large);
+
+  @media (width >= 1200px) {
+    --text-font-size: var(--font-size-medium);
+  }
+}
+
+.intro {
+  margin: 0;
+}

@@ -1,0 +1,49 @@
+.ways {
+  --ways-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ways-gap);
+  margin: 0;
+  padding: 0;
+  counter-reset: way;
+  list-style: none;
+}
+
+.way {
+  --way-gap: 16px;
+  --way-mark-size: 40px;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--way-gap);
+  align-items: start;
+  counter-increment: way;
+
+  @media (width >= 1200px) {
+    --way-gap: 24px;
+    --way-mark-size: 52px;
+  }
+
+  &::before {
+    content: counter(way) '.';
+    display: grid;
+    place-items: center;
+    width: var(--way-mark-size);
+    height: var(--way-mark-size);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-white);
+    background-color: var(--color-light-black);
+  }
+
+  & h3 {
+    --title-font-size: var(--font-size-medium);
+
+    font-size: var(--title-font-size);
+    line-height: var(--line-height-large);
+  }
+
+  & p {
+    margin: 0;
+  }
+}

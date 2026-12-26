@@ -1,0 +1,12 @@
+query Delivery {
+  delivery {
+    courierPrice
+    freeCourierFrom
+    shops {
+      id
+      name
+      address
+      openingHours
+    }
+  }
+}
