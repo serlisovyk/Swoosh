@@ -2,11 +2,11 @@
 
 import { formatDate } from '@swoosh/shared'
 import { Button, Heading, Rating } from '@swoosh/ui'
+import { QuestionDialog } from '@/shared/components'
 import { useOpen } from '@/shared/hooks'
 import { useDeleteReviewMutation } from '../../../queries'
 import { REVIEW_STATE_TEXTS } from '../../../constants'
 import type { OwnReviewProps } from '../../../types'
-import { QuestionDialog } from '../../question-dialog'
 import { OwnReviewPhoto } from './own-review-photo'
 import styles from './own-review.module.css'
 

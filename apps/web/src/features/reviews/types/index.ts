@@ -11,7 +11,6 @@ export type {
   OwnReviewPhotoProps,
   OwnReviewProps,
   ProductIdProps,
-  QuestionDialogProps,
   ProductReviewsProps,
   ReviewCardProps,
   ReviewChoiceProps,

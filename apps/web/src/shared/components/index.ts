@@ -1,5 +1,6 @@
 export { ConsentLabel } from './consent-label'
 export { LoadFailure } from './load-failure'
 export { PrivacyNote } from './privacy-note'
+export { QuestionDialog } from './question-dialog'
 export { SearchForm } from './search-form'
 export { ThankYouCard } from './thank-you-card'

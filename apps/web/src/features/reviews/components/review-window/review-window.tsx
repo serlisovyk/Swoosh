@@ -1,9 +1,9 @@
 'use client'
 
 import { Dialog } from '@swoosh/ui'
+import { QuestionDialog } from '@/shared/components'
 import { useReviewWindow } from '../../hooks'
 import type { ReviewWindowProps } from '../../types'
-import { QuestionDialog } from '../question-dialog'
 import { PhotoPicker } from './photo-picker'
 import { ReviewForm } from './review-form'
 import { SendingCover } from './sending-cover'
