@@ -16,6 +16,7 @@ export const CATALOG_LINK = { label: 'Catalog', href: ROUTES.CATALOG }
 export const PRODUCT_TABS = {
   DESCRIPTION: { id: 'description', label: 'Description' },
   CHARACTERISTICS: { id: 'characteristics', label: 'Characteristics' },
+  REVIEWS: { id: 'reviews', label: 'Reviews' },
 }
 
 export const PAGE_PHOTO_SIZES = {

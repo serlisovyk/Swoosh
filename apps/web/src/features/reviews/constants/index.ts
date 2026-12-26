@@ -1,5 +1,6 @@
 export {
   FIRST_REVIEWS_REQUEST,
+  NAMELESS_AUTHOR,
   REVIEWS_CACHE_LIFE,
   REVIEWS_PAGE_SIZE,
 } from './reviews.constants'

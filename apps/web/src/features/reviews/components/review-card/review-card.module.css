@@ -1,0 +1,38 @@
+.review {
+  --review-gap: 12px;
+  --meta-gap: 16px;
+  --author-size: 18px;
+  --text-size: 15px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--review-gap);
+  overflow-wrap: anywhere;
+}
+
+.author {
+  margin: 0;
+  font-size: var(--author-size);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-black);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--meta-gap);
+  align-items: center;
+}
+
+.date {
+  font-size: var(--font-size-extra-small);
+  color: var(--color-grey);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-grey);
+  white-space: pre-line;
+}

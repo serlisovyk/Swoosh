@@ -1,0 +1,25 @@
+.row {
+  --label-width: 52px;
+  --count-width: 32px;
+  --row-gap: 10px;
+  --track-height: 4px;
+
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr) var(--count-width);
+  gap: var(--row-gap);
+  align-items: center;
+}
+
+.track {
+  display: flex;
+  height: var(--track-height);
+  background-color: var(--color-light-grey);
+}
+
+.share {
+  background-color: var(--color-dark-grey);
+}
+
+.count {
+  text-align: right;
+}

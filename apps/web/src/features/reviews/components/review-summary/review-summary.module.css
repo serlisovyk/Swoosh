@@ -1,0 +1,40 @@
+.summary {
+  --summary-gap: 24px 40px;
+  --mean-gap: 6px;
+  --breakdown-width: 240px;
+  --breakdown-gap: 4px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--summary-gap);
+  align-items: center;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+}
+
+.mean {
+  display: grid;
+  gap: var(--mean-gap);
+  justify-items: start;
+
+  & p {
+    margin: 0;
+  }
+}
+
+.average {
+  font-size: var(--font-size-extra-large);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  color: var(--color-dark-black);
+}
+
+.breakdown {
+  display: grid;
+  flex: 0 1 var(--breakdown-width);
+  gap: var(--breakdown-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -19,6 +19,12 @@ const getProduct = jest.fn<(slug: string) => Promise<unknown>>()
 
 jest.unstable_mockModule('../../api', () => ({ getProduct }))
 
+jest.unstable_mockModule('@/features/reviews', () => ({
+  ProductReviews: ({ productId }: { productId: string }) => (
+    <p>Reviews of {productId}</p>
+  ),
+}))
+
 await mockNextImage()
 
 const { ProductContent } = await import('./product-content')
@@ -68,7 +74,7 @@ describe('ProductContent', () => {
     expect(within(breadcrumbs).getByText('Runner')).toBeTruthy()
   })
 
-  test('has tabs of the description and of the characteristics', async () => {
+  test('has tabs of the description, characteristics and reviews', async () => {
     await renderContent()
 
     const tabs = screen.getAllByRole('tab')
@@ -76,8 +82,10 @@ describe('ProductContent', () => {
     expect(tabs.map((tab) => tab.textContent)).toEqual([
       'Description',
       'Characteristics',
+      'Reviews',
     ])
     expect(screen.getByText('Portugal')).toBeTruthy()
+    expect(screen.getByText('Reviews of 1')).toBeTruthy()
   })
 
   test('shows the badges of the product', async () => {

@@ -1,0 +1,5 @@
+.skeleton {
+  --skeleton-height: 320px;
+
+  height: var(--skeleton-height);
+}

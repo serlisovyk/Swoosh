@@ -1,4 +1,5 @@
 import { Tabs } from '@swoosh/ui'
+import { ProductReviews } from '@/features/reviews'
 import { PRODUCT_DETAILS_ID, PRODUCT_TABS } from '../../constants'
 import type { ProductProps } from '../../types'
 import { ProductCharacteristics } from '../product-characteristics'
@@ -19,6 +20,12 @@ export function ProductDetails({ product }: ProductProps) {
           {
             ...PRODUCT_TABS.CHARACTERISTICS,
             content: <ProductCharacteristics product={product} />,
+          },
+          {
+            ...PRODUCT_TABS.REVIEWS,
+            content: (
+              <ProductReviews productId={product.id} rating={product.rating} />
+            ),
           },
         ]}
       />

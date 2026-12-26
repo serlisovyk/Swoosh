@@ -2,6 +2,7 @@ import type {
   ProductCardFragment,
   ProductQuery,
 } from '@/shared/graphql/generated'
+import { PRODUCT_RATING } from './reviews.constants'
 
 export const RUNNER_PHOTO_SIZES = [
   { url: 'http://localhost:8334/runner-360.webp', width: 360 },
@@ -49,6 +50,7 @@ export const RUNNER_PRODUCT: NonNullable<ProductQuery['product']> = {
   isNew: false,
   isHit: false,
   isWithdrawn: false,
+  rating: PRODUCT_RATING,
   country: 'Portugal',
   material: 'Knit',
   releaseYear: 2025,
