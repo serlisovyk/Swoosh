@@ -57,3 +57,4 @@ without being asked; the author confirms it.
 - [Both front ends are built from features](2026-12-26-front-end-structure.md)
 - [One server for the API and its database, behind nginx](2026-12-26-one-server.md)
 - [Telegraf, through nestjs-telegraf, runs the Telegram bot](2026-12-26-telegram-bot.md)
+- [The shop lives on subdomains of serlisovyk.dev](2026-12-26-domain-and-addresses.md)
