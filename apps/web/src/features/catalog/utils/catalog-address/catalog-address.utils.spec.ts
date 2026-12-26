@@ -7,7 +7,7 @@ import {
 
 const ALL = { title: 'Catalog', path: '/catalog', filter: {} }
 
-const USUAL = { section: ALL, category: undefined, page: 1, size: 18 }
+const USUAL = { section: ALL, category: undefined, page: 1, pageSize: 18 }
 
 describe('findCatalogSection', () => {
   test.each([
@@ -35,8 +35,8 @@ describe('readCatalogAddress', () => {
     expect(readCatalogAddress(ALL, {})).toEqual(USUAL)
   })
 
-  test('reads the category, the page and the size', () => {
-    const searchParams = { category: 'running', page: '2', size: '9' }
+  test('reads the category, the page and its size', () => {
+    const searchParams = { category: 'running', page: '2', pageSize: '9' }
 
     const address = readCatalogAddress(ALL, searchParams)
 
@@ -44,7 +44,7 @@ describe('readCatalogAddress', () => {
       section: ALL,
       category: 'running',
       page: 2,
-      size: 9,
+      pageSize: 9,
     })
   })
 
@@ -59,15 +59,18 @@ describe('readCatalogAddress', () => {
     expect(readCatalogAddress(ALL, { page: '10000' }).page).toBe(10000)
   })
 
-  test.each(['-5', '1000', '10', 'abc', ''])('drops the size "%s"', (size) => {
-    expect(readCatalogAddress(ALL, { size }).size).toBe(18)
-  })
+  test.each(['-5', '1000', '10', 'abc', ''])(
+    'drops the page size "%s"',
+    (pageSize) => {
+      expect(readCatalogAddress(ALL, { pageSize }).pageSize).toBe(18)
+    },
+  )
 
   test('drops what is written twice', () => {
     const searchParams = {
       category: ['running', 'boots'],
       page: ['2', '3'],
-      size: ['9', '12'],
+      pageSize: ['9', '12'],
     }
 
     expect(readCatalogAddress(ALL, searchParams)).toEqual(USUAL)
@@ -79,11 +82,11 @@ describe('getCatalogHref', () => {
     expect(getCatalogHref(USUAL)).toBe('/catalog')
   })
 
-  test('writes the category, the page and the size', () => {
-    const address = { ...USUAL, category: 'running', page: 2, size: 9 }
+  test('writes the category, the page and its size', () => {
+    const address = { ...USUAL, category: 'running', page: 2, pageSize: 9 }
 
     expect(getCatalogHref(address)).toBe(
-      '/catalog?category=running&page=2&size=9',
+      '/catalog?category=running&page=2&pageSize=9',
     )
   })
 

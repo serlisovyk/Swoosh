@@ -51,7 +51,7 @@ describe('CatalogContent', () => {
 
     await renderContent({
       params: Promise.resolve({ section: 'men' }),
-      searchParams: Promise.resolve({ page: '2', size: '9' }),
+      searchParams: Promise.resolve({ page: '2', pageSize: '9' }),
     })
 
     const heading = screen.getByRole('heading', { level: 1 })
@@ -91,7 +91,7 @@ describe('CatalogContent', () => {
     const sizes = screen.getByRole('link', { name: '9' })
 
     expect(getProducts).toHaveBeenLastCalledWith({ page: 1, pageSize: 18 })
-    expect(sizes.getAttribute('href')).toBe('/catalog?size=9')
+    expect(sizes.getAttribute('href')).toBe('/catalog?pageSize=9')
   })
 
   test('knows no other section', async () => {

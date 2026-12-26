@@ -23,7 +23,7 @@ export function CatalogResults({ address, products }: CatalogResultsProps) {
   if (products.items.length === 0) return <PastLastPage address={address} />
 
   const shown = `Shown ${products.items.length} of ${formatProductCount(products.total)}`
-  const totalPages = Math.ceil(products.total / address.size)
+  const totalPages = Math.ceil(products.total / address.pageSize)
 
   return (
     <>

@@ -9,7 +9,7 @@ const { CatalogResults } = await import('./catalog-results')
 
 const SECTION = { title: 'Catalog', path: '/catalog', filter: {} }
 
-const ADDRESS = { section: SECTION, category: undefined, page: 1, size: 18 }
+const ADDRESS = { section: SECTION, category: undefined, page: 1, pageSize: 18 }
 
 const PRODUCTS = { total: 41, items: [RUNNER] }
 
@@ -23,14 +23,14 @@ describe('CatalogResults', () => {
   })
 
   test('links to the other pages of the same list', () => {
-    const address = { ...ADDRESS, category: 'running', size: 9 }
+    const address = { ...ADDRESS, category: 'running', pageSize: 9 }
 
     render(<CatalogResults address={address} products={PRODUCTS} />)
 
     const link = screen.getByRole('link', { name: 'Page 2' })
 
     expect(link.getAttribute('href')).toBe(
-      '/catalog?category=running&page=2&size=9',
+      '/catalog?category=running&page=2&pageSize=9',
     )
   })
 
@@ -50,10 +50,10 @@ describe('CatalogResults', () => {
       '24',
     ])
     expect(sizes.map((link) => link.getAttribute('href'))).toEqual([
-      '/catalog?size=9',
-      '/catalog?size=12',
+      '/catalog?pageSize=9',
+      '/catalog?pageSize=12',
       '/catalog',
-      '/catalog?size=24',
+      '/catalog?pageSize=24',
     ])
     expect(sizes.map((link) => link.getAttribute('aria-current'))).toEqual([
       null,
@@ -64,7 +64,7 @@ describe('CatalogResults', () => {
   })
 
   test('leads to the first page from a page past the last', () => {
-    const address = { ...ADDRESS, page: 9, size: 9 }
+    const address = { ...ADDRESS, page: 9, pageSize: 9 }
 
     render(
       <CatalogResults address={address} products={{ total: 41, items: [] }} />,
@@ -73,7 +73,7 @@ describe('CatalogResults', () => {
     const link = screen.getByRole('link', { name: 'Go to the first page' })
 
     expect(screen.getByText('Nothing found')).toBeTruthy()
-    expect(link.getAttribute('href')).toBe('/catalog?size=9')
+    expect(link.getAttribute('href')).toBe('/catalog?pageSize=9')
     expect(screen.queryByRole('navigation')).toBeNull()
   })
 

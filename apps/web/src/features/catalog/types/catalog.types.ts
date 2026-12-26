@@ -27,7 +27,7 @@ export interface CatalogAddress {
   section: CatalogSection
   category: string | undefined
   page: number
-  size: number
+  pageSize: number
 }
 
 export interface CatalogParams {

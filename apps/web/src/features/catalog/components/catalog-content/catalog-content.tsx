@@ -32,7 +32,7 @@ export async function CatalogContent({
     ...section.filter,
     categoryIds: category && [category.id],
     page: address.page,
-    pageSize: address.size,
+    pageSize: address.pageSize,
   }
 
   const products = categories && (await getProducts(input))

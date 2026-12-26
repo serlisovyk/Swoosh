@@ -34,10 +34,10 @@ function readPage(value: string | undefined) {
   return page
 }
 
-function readSize(value: string | undefined) {
-  const size = PAGE_SIZES.find((pageSize) => String(pageSize) === value)
+function readPageSize(value: string | undefined) {
+  const pageSize = PAGE_SIZES.find((offered) => String(offered) === value)
 
-  return size ?? DEFAULT_PAGE_SIZE
+  return pageSize ?? DEFAULT_PAGE_SIZE
 }
 
 export function readCatalogAddress(
@@ -46,16 +46,16 @@ export function readCatalogAddress(
 ): CatalogAddress {
   const category = readValue(searchParams.category)
   const page = readPage(readValue(searchParams.page))
-  const size = readSize(readValue(searchParams.size))
+  const pageSize = readPageSize(readValue(searchParams.pageSize))
 
-  return { section, category, page, size }
+  return { section, category, page, pageSize }
 }
 
 export function getCatalogHref({
   section,
   category,
   page,
-  size,
+  pageSize,
 }: CatalogAddress) {
   const searchParams = new URLSearchParams()
 
@@ -63,7 +63,9 @@ export function getCatalogHref({
 
   if (page > 1) searchParams.set('page', String(page))
 
-  if (size !== DEFAULT_PAGE_SIZE) searchParams.set('size', String(size))
+  if (pageSize !== DEFAULT_PAGE_SIZE) {
+    searchParams.set('pageSize', String(pageSize))
+  }
 
   const query = searchParams.toString()
 
