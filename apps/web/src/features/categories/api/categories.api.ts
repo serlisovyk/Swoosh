@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache'
-import { query, readOrNothing } from '@/shared/apollo/server'
+import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { CategoriesDocument } from '@/shared/graphql/generated'
 
 async function readCategories() {
@@ -7,7 +7,7 @@ async function readCategories() {
 
   cacheLife('minutes')
 
-  const { data } = await query({ query: CategoriesDocument })
+  const { data } = await queryForCache({ query: CategoriesDocument })
 
   return data?.categories ?? []
 }

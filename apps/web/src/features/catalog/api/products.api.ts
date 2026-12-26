@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache'
-import { query, readOrNothing } from '@/shared/apollo/server'
+import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { CatalogProductsDocument } from '@/shared/graphql/generated'
 import type { ProductsInput } from '@/shared/graphql/generated'
 import { EMPTY_CATALOG_PAGE } from '../constants'
@@ -9,7 +9,7 @@ async function readProducts(input: ProductsInput) {
 
   cacheLife('minutes')
 
-  const { data } = await query({
+  const { data } = await queryForCache({
     query: CatalogProductsDocument,
     variables: { input },
   })

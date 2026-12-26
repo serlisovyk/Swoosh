@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache'
-import { query, readOrNothing } from '@/shared/apollo/server'
+import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { ProductFiltersDocument } from '@/shared/graphql/generated'
 
 async function readProductFilters() {
@@ -7,7 +7,7 @@ async function readProductFilters() {
 
   cacheLife('minutes')
 
-  const { data } = await query({ query: ProductFiltersDocument })
+  const { data } = await queryForCache({ query: ProductFiltersDocument })
 
   return data?.productFilters
 }

@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache'
-import { query, readOrNothing } from '@/shared/apollo/server'
+import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { DeliveryDocument } from '@/shared/graphql/generated'
 
 async function readDelivery() {
@@ -7,7 +7,7 @@ async function readDelivery() {
 
   cacheLife('minutes')
 
-  const { data } = await query({ query: DeliveryDocument })
+  const { data } = await queryForCache({ query: DeliveryDocument })
 
   return data?.delivery
 }

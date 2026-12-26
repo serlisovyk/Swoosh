@@ -1,7 +1,7 @@
 import { cacheLife } from 'next/cache'
 import { notFound } from 'next/navigation'
 import { toApiFailure } from '@/shared/apollo'
-import { query, readOrNothing } from '@/shared/apollo/server'
+import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { ProductDocument } from '@/shared/graphql/generated'
 import { NO_PRODUCT_CODES } from '../constants'
 
@@ -11,7 +11,7 @@ async function readProduct(slug: string) {
   cacheLife('minutes')
 
   try {
-    const { data } = await query({
+    const { data } = await queryForCache({
       query: ProductDocument,
       variables: { slug },
     })
