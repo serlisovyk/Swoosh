@@ -3,3 +3,11 @@
 
   height: var(--skeleton-height);
 }
+
+.reviews {
+  --reviews-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--reviews-gap);
+}

@@ -1,4 +1,5 @@
 import type {
+  OwnReviewCardFragment,
   ProductQuery,
   ReviewCardFragment,
   ReviewSort,
@@ -19,9 +20,31 @@ export interface ReviewSortOption {
   label: string
 }
 
-export interface ProductReviewsProps {
+export interface ProductIdProps {
   productId: string
+}
+
+export interface ProductReviewsProps extends ProductIdProps {
   rating: ProductRating
+}
+
+export interface OwnReviewProps extends ProductIdProps {
+  review: OwnReviewCardFragment
+}
+
+export interface OwnReviewPhotoProps {
+  photo: OwnReviewCardFragment['photos'][number]
+  number: number
+}
+
+export interface QuestionDialogProps {
+  title: string
+  confirmLabel: string
+  cancelLabel: string
+  isOpen: boolean
+  isLoading?: boolean
+  onConfirm: () => void | Promise<void>
+  onCancel: () => void
 }
 
 export interface ReviewSummaryProps {
@@ -34,8 +57,7 @@ export interface BreakdownRowProps {
   total: number
 }
 
-export interface ReviewListProps {
-  productId: string
+export interface ReviewListProps extends ProductIdProps {
   firstPage: ReviewsPage
 }
 

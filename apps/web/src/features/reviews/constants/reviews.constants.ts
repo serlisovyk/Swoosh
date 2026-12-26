@@ -1,4 +1,4 @@
-import { ReviewSort } from '@/shared/graphql/generated'
+import { ReviewSort, ReviewStatus } from '@/shared/graphql/generated'
 import type { ReviewSortOption, ReviewsRequest } from '../types'
 
 export const NAMELESS_AUTHOR = 'Buyer'
@@ -15,6 +15,12 @@ export const REVIEW_PHOTO_SIZES = {
 export const FIRST_REVIEWS_REQUEST: ReviewsRequest = {
   page: 1,
   sort: ReviewSort.NEWEST,
+}
+
+export const REVIEW_STATE_TEXTS: Record<ReviewStatus, string> = {
+  [ReviewStatus.PENDING]: 'Waits for the check',
+  [ReviewStatus.PUBLISHED]: 'Published',
+  [ReviewStatus.REJECTED]: 'Not accepted',
 }
 
 export const REVIEW_SORT_OPTIONS: ReviewSortOption[] = [

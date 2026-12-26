@@ -1,0 +1,8 @@
+.blank {
+  --photo-width: 172px;
+  --photo-gap: 8px;
+
+  width: min(var(--photo-width), 50% - var(--photo-gap) / 2);
+  aspect-ratio: 3 / 2;
+  background-color: var(--color-frost);
+}

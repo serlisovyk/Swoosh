@@ -43,6 +43,10 @@ export function ReviewList({ productId, firstPage }: ReviewListProps) {
     topRef.current?.focus({ preventScroll: true })
   }
 
+  if (shownPage.total === 0) {
+    return <p className={styles.empty}>No reviews yet</p>
+  }
+
   return (
     <div ref={topRef} className={styles.reviews} tabIndex={-1}>
       <Select

@@ -18,7 +18,7 @@ export {
   LOGGED_IN,
   UNAVAILABLE,
 } from './session.constants'
-export { JANE_REVIEW, PRODUCT_RATING } from './reviews.constants'
+export { JANE_REVIEW, OWN_REVIEW, PRODUCT_RATING } from './reviews.constants'
 export {
   CART_ANSWER,
   CHECKOUT_DELIVERY,

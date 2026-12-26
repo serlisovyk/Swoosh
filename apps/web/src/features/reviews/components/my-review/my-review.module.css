@@ -1,0 +1,5 @@
+.blank {
+  --blank-height: 52px;
+
+  height: var(--blank-height);
+}

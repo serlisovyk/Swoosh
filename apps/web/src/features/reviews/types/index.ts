@@ -1,5 +1,9 @@
 export type {
   BreakdownRowProps,
+  OwnReviewPhotoProps,
+  OwnReviewProps,
+  ProductIdProps,
+  QuestionDialogProps,
   ProductReviewsProps,
   ReviewCardProps,
   ReviewListProps,

@@ -1,0 +1,8 @@
+.actions {
+  --actions-gap: 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--actions-gap);
+  justify-content: center;
+}

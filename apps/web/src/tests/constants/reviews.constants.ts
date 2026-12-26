@@ -1,4 +1,5 @@
 import type {
+  OwnReviewCardFragment,
   ProductQuery,
   ReviewCardFragment,
 } from '@/shared/graphql/generated'
@@ -24,4 +25,14 @@ export const PRODUCT_RATING: ProductQuery['product']['rating'] = {
     { __typename: 'RatingCount', rating: 2, count: 0 },
     { __typename: 'RatingCount', rating: 1, count: 1 },
   ],
+}
+
+export const OWN_REVIEW: OwnReviewCardFragment = {
+  __typename: 'OwnReview',
+  id: 'own',
+  rating: 5,
+  text: 'Fits well.',
+  status: 'PENDING',
+  createdAt: '2026-08-20T10:00:00.000Z',
+  photos: [],
 }

@@ -1,0 +1,9 @@
+.blank {
+  --blank-height: 52px;
+
+  height: var(--blank-height);
+}
+
+.note {
+  composes: message from '@/features/reviews/styles/message.module.css';
+}

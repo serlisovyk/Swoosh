@@ -1,0 +1,28 @@
+fragment OwnReviewCard on OwnReview {
+  id
+  rating
+  text
+  status
+  createdAt
+  photos {
+    fileId
+    state
+    sizes {
+      url
+      width
+    }
+  }
+}
+
+query MyReview($productId: ID!) {
+  myReview(productId: $productId) {
+    canReview
+    review {
+      ...OwnReviewCard
+    }
+  }
+}
+
+mutation DeleteReview($id: ID!) {
+  deleteReview(id: $id)
+}

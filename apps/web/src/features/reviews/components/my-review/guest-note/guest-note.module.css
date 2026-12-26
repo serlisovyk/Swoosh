@@ -1,0 +1,8 @@
+.note {
+  composes: message from '@/features/reviews/styles/message.module.css';
+}
+
+.link {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: var(--color-dark-black);
+}
