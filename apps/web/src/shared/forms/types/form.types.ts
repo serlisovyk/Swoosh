@@ -3,10 +3,9 @@ import type { ApiFailure } from '@/shared/apollo'
 
 export type FormValues = Record<string, string>
 
-export type FieldMessages = Record<
-  string,
-  Partial<Record<FieldErrorCode, string>>
->
+export type CodeMessages = Partial<Record<FieldErrorCode, string>>
+
+export type FieldMessages = Record<string, CodeMessages>
 
 export interface FormState {
   values: FormValues

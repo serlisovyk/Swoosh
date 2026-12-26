@@ -99,8 +99,9 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   `check` gives the codes of the API for the simple rules, `send` calls the mutation hook and gives
   the failure of a refusal. `useForm` knows nothing about a captcha: a form that has one adds
   `Captcha` and `useCaptcha`, and its `send` goes through `sendWithCaptcha`.
-- The checks of a form lie in `validation/` of the feature: `auth-form.validation.ts`.
-- One map of texts by field and code serves the rules and the API.
+- The checks of a form lie in `validation/` of the feature: `auth-form.validation.ts`. One map of
+  texts by field and code serves the rules and the API. The checks and the texts of common fields
+  (email, password, name, phone) come from `@/shared/forms`.
 - React resets a form after its action: every field but a password takes `defaultValue`, or
   `defaultChecked`, from `values`.
 - The submit is a `Button` with `isLoading`, so a second press sends nothing.
