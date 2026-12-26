@@ -34,6 +34,15 @@ other prop to the real input. A form that shows its own errors sets `noValidate`
 speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a value set
 through `ref` or `value` is left as it is.
 
+`Select` is a button with our own list under it, for one value or, with `isMultiple`, several. An
+option has a `value`, a `label` and, before the label, an `addon`. `variant="plain"` drops the box,
+`isLabelInline` puts the label on the left. `onValueChange` gets the value, or the list of values in
+the order of the options; with `value`, only the parent changes the choice. With `name` the choice
+goes into a form, and nothing chosen sends nothing. `required` sets `aria-required` and the mark,
+the form checks the choice itself, and a form reset keeps it. The list is a popover: a browser
+without CSS anchor positioning shows it in the middle of the screen. jsdom has no popovers: the
+tests of the package add them with `installPopoverStubs`.
+
 `Checkbox`, `RadioGroup`, `QuantityInput` and `RatingInput` put a native field into a form under
 their look; `Rating` only shows a number of stars. The `content` of a `RadioGroup` option is shown
 while the option is chosen; its fields stay in the form all the time.
@@ -60,8 +69,7 @@ mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
 
 One `<Toaster />` stands in the layout of an app; `toast.success(text)` and `toast.error(text)` show
 a message in it, from event handlers and effects. It moves into an open `<dialog>` by itself:
-everything outside a modal dialog is inert. jsdom has no `showPopover`: a test that renders it adds
-it with `installPopoverStubs`.
+everything outside a modal dialog is inert. A test that renders it calls `installPopoverStubs` too.
 
 The page `Icon` of Storybook shows every icon with its name.
 
