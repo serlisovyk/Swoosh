@@ -1,7 +1,14 @@
-import { beforeEach, describe, expect, test } from '@jest/globals'
+import { beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { SHOP_NAME } from '@swoosh/shared'
 import { mockNextImage, stubResizeObserver } from '@/tests/utils'
+import type { ProductCollectionProps } from '../../types'
+
+jest.unstable_mockModule('../product-collection', () => ({
+  ProductCollection: ({ collection }: ProductCollectionProps) => (
+    <p data-testid="collection">{collection.heading}</p>
+  ),
+}))
 
 await mockNextImage()
 
@@ -23,5 +30,17 @@ describe('HomeScreen', () => {
 
     expect(screen.getByRole('list', { name: 'Offers' })).toBeTruthy()
     expect(screen.getByText('Original pairs only')).toBeTruthy()
+  })
+
+  test('places the collections in the order of the design', () => {
+    render(<HomeScreen />)
+
+    const collections = screen.getAllByTestId('collection')
+
+    expect(collections.map((collection) => collection.textContent)).toEqual([
+      'New arrivals',
+      'Best sellers',
+      'On sale',
+    ])
   })
 })
