@@ -43,7 +43,6 @@ without being asked; the author confirms it.
 - [Apollo Client in both front ends](2026-12-23-apollo-client.md)
 - [The storefront reads on the server and writes from the browser](2026-12-23-storefront-data.md)
 - [Closed pages are guarded in the app, not in a proxy](2026-12-23-front-end-access.md)
-- [Both front ends are built from features](2026-12-23-front-end-structure.md)
 - [Forms: useActionState in the storefront, React Hook Form in the admin panel](2026-12-23-forms.md)
 - [No state manager](2026-12-23-no-state-manager.md)
 - [Own components, toasts and sliders included](2026-12-23-own-components.md)
@@ -55,3 +54,4 @@ without being asked; the author confirms it.
 - [Online payment on the page of Stripe Checkout](2026-12-24-stripe-checkout.md)
 - [Modules of the API in groups, its tests next to src](2026-12-24-module-groups.md)
 - [What the storefront checks itself and what CI will add](2026-12-24-storefront-checks.md)
+- [Both front ends are built from features](2026-12-26-front-end-structure.md)

@@ -21,9 +21,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 ## Folders of an app
 
 - `src/app`, `src/features` and `src/shared`, as the
-  [decision](../decisions/2026-12-23-front-end-structure.md) says.
+  [decision](../decisions/2026-12-26-front-end-structure.md) says.
 - Imports go one way: `app` takes from `features` and `shared`, a feature takes from `shared`, and
-  `shared` takes from neither. A feature does not import another one.
+  `shared` takes from neither. A feature takes from another one only through its root `index.ts`:
+  `@/features/products`.
 - In the storefront another feature or folder of `src` is reached through `@/`; inside its own
   feature a file is reached by a relative path.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
