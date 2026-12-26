@@ -35,6 +35,21 @@ Under the price: the quantity and "Add to cart".
 A refused change shows why in a toast, and the numbers are those of the server again: a full cart,
 not enough pairs in stock, a product that is not on sale.
 
+## Promo code
+
+What the API does: [promo codes](2026-12-23-promo-codes-design.md). The field is in the summary.
+
+- Without a code: the field "Promo code" and "Apply promo code", side by side from 768 to 1199, one
+  under the other otherwise. Enter applies too; a spinner while the code is sent.
+- With a code: the code and "Remove". The sums have a line "Promo code <code>" with its discount
+  between "Discount" and "Total" when it takes something off.
+- A code that stopped fitting stays, with the reason under it and no line in the sums. It counts
+  again by itself.
+- A refused code shows why under the field; what was typed, the cart and its total stay. The
+  reasons: unknown, switched off, expired, used up, only sale items, a sum below the minimum (no
+  number), an empty field, more than 30 characters. More than 5 tries a minute: a text in the form,
+  no toast.
+
 ## Not here
 
-Promo code (MY-908), checkout (MY-909), "You may also like".
+Checkout (MY-909), "You may also like".
