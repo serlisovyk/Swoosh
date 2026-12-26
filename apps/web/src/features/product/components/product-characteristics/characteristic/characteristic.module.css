@@ -1,0 +1,30 @@
+.row {
+  --row-gap: 8px;
+  --value-max-width: 65%;
+
+  display: flex;
+  align-items: baseline;
+  gap: var(--row-gap);
+  overflow-wrap: anywhere;
+}
+
+.label {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: var(--row-gap);
+  color: var(--color-dark-black);
+
+  &::after {
+    flex: 1;
+    border-bottom: var(--border-width) dotted var(--color-silver);
+    content: '';
+  }
+}
+
+.value {
+  max-width: var(--value-max-width);
+  margin: 0;
+  color: var(--color-grey);
+  text-align: right;
+}

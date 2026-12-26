@@ -1,1 +1,7 @@
-export type { Product, ProductGalleryProps } from './product-page.types'
+export type {
+  CharacteristicProps,
+  Product,
+  ProductGalleryProps,
+  ProductProps,
+  ProductScreenProps,
+} from './product-page.types'

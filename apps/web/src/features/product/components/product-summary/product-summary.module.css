@@ -1,0 +1,66 @@
+.summary {
+  --summary-gap: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--summary-gap);
+  grid-area: summary;
+  overflow-wrap: anywhere;
+
+  @media (width >= 1200px) {
+    --summary-gap: 35px;
+  }
+}
+
+.title {
+  --title-gap: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--title-gap);
+
+  & h1 {
+    --heading-size: var(--font-size-large);
+    --heading-line-height: 29px;
+
+    @media (width >= 1200px) {
+      --heading-size: var(--font-size-extra-large);
+      --heading-line-height: 44px;
+    }
+  }
+
+  @media (width >= 1200px) {
+    --title-gap: 15px;
+  }
+}
+
+.excerpt {
+  --excerpt-lines: 3;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--excerpt-lines);
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-grey);
+}
+
+.more {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-grey);
+  text-underline-offset: 3px;
+}
+
+.withdrawn {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-black);
+}

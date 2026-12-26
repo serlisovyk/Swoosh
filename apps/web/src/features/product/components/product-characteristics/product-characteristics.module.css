@@ -1,0 +1,9 @@
+.characteristics {
+  --characteristics-gap: 12px;
+
+  display: grid;
+  gap: var(--characteristics-gap);
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}

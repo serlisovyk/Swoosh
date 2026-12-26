@@ -1,4 +1,8 @@
+export { ProductBadges } from './components/product-badges'
 export { ProductCard } from './components/product-card'
+export { ProductColors } from './components/product-colors'
 export { ProductGrid } from './components/product-grid'
 export { ProductGridSkeleton } from './components/product-grid-skeleton'
 export { ProductPhoto } from './components/product-photo'
+export { ProductPrice } from './components/product-price'
+export { GENDER_LABELS } from './constants'

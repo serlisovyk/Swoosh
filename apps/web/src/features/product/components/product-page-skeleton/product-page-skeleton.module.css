@@ -1,0 +1,43 @@
+.skeleton {
+  --skeleton-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--skeleton-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: minmax(0, 322fr) minmax(0, 370fr);
+  }
+
+  @media (width >= 1200px) {
+    --skeleton-gap: 49px;
+
+    grid-template-columns: minmax(0, 671fr) minmax(0, 640fr);
+  }
+}
+
+.photo {
+  aspect-ratio: 1;
+}
+
+.summary {
+  --summary-gap: 20px;
+
+  display: grid;
+  gap: var(--summary-gap);
+}
+
+.name {
+  width: 80%;
+  height: 44px;
+}
+
+.text {
+  height: 72px;
+}
+
+.price {
+  width: 30%;
+  height: 26px;
+}

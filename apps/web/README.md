@@ -2,7 +2,7 @@
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
 Modules. It reads the API with Apollo Client. It has the first screen of the home page, the pages of
-the catalog, a 404 page and the screens of an error.
+the catalog and of a product, a 404 page and the screens of an error.
 
 ## Environment
 

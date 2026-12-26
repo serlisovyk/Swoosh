@@ -1,0 +1,19 @@
+.details {
+  --panel-offset: 24px;
+
+  grid-area: details;
+  min-width: 0;
+
+  & [role='tabpanel'] {
+    padding-top: var(--panel-offset);
+  }
+}
+
+.description {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-grey);
+  white-space: pre-line;
+}
