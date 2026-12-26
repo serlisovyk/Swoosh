@@ -1,0 +1,51 @@
+'use client'
+
+import { Drawer, Icon } from '@swoosh/ui'
+import { useOpen } from '@/shared/hooks'
+import { MenuLinks } from '../menu-links'
+import {
+  ALL_PRODUCTS_LINK,
+  CATALOG_SECTION_LINKS,
+  MENU_COLLECTION_LINKS,
+  MENU_PAGE_LINKS,
+} from '../../../constants'
+import type { CatalogMenuPartProps } from '../../../types'
+import { DrawerCategories } from './drawer-categories'
+import styles from './catalog-drawer.module.css'
+
+export function CatalogDrawer({ categoryLinks }: CatalogMenuPartProps) {
+  const { isOpen, open, close } = useOpen()
+
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.burger}
+        aria-label="Catalog"
+        aria-expanded={isOpen}
+        onClick={open}
+      >
+        <Icon name="menu" />
+        <span className={styles.label}>Catalog</span>
+      </button>
+      <Drawer aria-label="Catalog" isOpen={isOpen} onClose={close}>
+        <p className={styles.title}>Catalog</p>
+        <div className={styles.group}>
+          <MenuLinks links={[ALL_PRODUCTS_LINK]} onFollow={close} />
+          <DrawerCategories links={categoryLinks} onFollow={close} />
+          <MenuLinks links={MENU_COLLECTION_LINKS} onFollow={close} />
+        </div>
+        <MenuLinks
+          links={CATALOG_SECTION_LINKS}
+          className={styles.catalogSections}
+          onFollow={close}
+        />
+        <MenuLinks
+          links={MENU_PAGE_LINKS}
+          className={styles.pages}
+          onFollow={close}
+        />
+      </Drawer>
+    </>
+  )
+}

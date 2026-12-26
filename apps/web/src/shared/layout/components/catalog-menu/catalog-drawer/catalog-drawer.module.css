@@ -1,0 +1,102 @@
+.burger {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --menu-icon-gap: 12px;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--menu-icon-gap);
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+
+  @media (width >= 1200px) {
+    display: none;
+  }
+
+  &[aria-expanded='true'] {
+    color: var(--color-light-orange);
+  }
+}
+
+.label {
+  display: none;
+
+  @media (width >= 768px) {
+    display: inline;
+  }
+}
+
+.title {
+  --title-padding: 16px 25px;
+
+  margin: 0;
+  padding: var(--title-padding);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-medium);
+  color: var(--color-white);
+  background-color: var(--color-dark-black);
+}
+
+.group {
+  --group-padding: 24px 25px;
+  --group-gap: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--group-gap);
+  padding: var(--group-padding);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-large);
+}
+
+.group .accordion {
+  --section-font-size: var(--font-size-medium);
+  --link-font-size: 15px;
+
+  & summary {
+    font-size: var(--section-font-size);
+    font-weight: var(--font-weight-bold);
+  }
+
+  & ul {
+    font-size: var(--link-font-size);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+.catalogSections {
+  composes: list from '../menu-links/menu-links.module.css';
+
+  --sections-padding: 0 25px 24px;
+
+  padding: var(--sections-padding);
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-large);
+  text-transform: uppercase;
+}
+
+.pages {
+  composes: list from '../menu-links/menu-links.module.css';
+
+  --pages-padding: 24px 25px;
+  --pages-font-size: 14px;
+
+  padding: var(--pages-padding);
+  border-top: var(--border-width) solid var(--color-light-grey);
+  font-size: var(--pages-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-grey);
+}

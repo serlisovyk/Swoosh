@@ -1,0 +1,76 @@
+.dropdown {
+  display: none;
+
+  @media (width >= 1200px) {
+    display: flex;
+  }
+}
+
+.button {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --menu-icon-gap: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--menu-icon-gap);
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-underline-offset: 6px;
+  background: none;
+  cursor: pointer;
+  anchor-name: --catalog-menu;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:has(+ .panel:popover-open) {
+    color: var(--color-light-orange);
+  }
+}
+
+.panel {
+  --panel-shadow: 0 16px 24px rgb(0 0 0 / 8%);
+  --panel-font-size: 14px;
+
+  position: fixed;
+  position-anchor: --catalog-menu;
+  position-area: bottom span-all;
+  inset: auto;
+  box-sizing: border-box;
+  width: 100%;
+  height: fit-content;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-block: var(--border-width) solid var(--color-light-grey);
+  font-size: var(--panel-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-black);
+  background-color: var(--color-white);
+  box-shadow: var(--panel-shadow);
+}
+
+.columns {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --columns-gap: 80px;
+  --columns-padding: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 200px);
+  justify-content: center;
+  align-items: start;
+  gap: var(--columns-gap);
+  padding-block: var(--columns-padding);
+}

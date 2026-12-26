@@ -1,8 +1,5 @@
-export interface FooterLink {
-  label: string
-  href: string
-}
+import type { NavigationLink } from './navigation.types'
 
 export interface FooterLinksProps {
-  links: FooterLink[]
+  links: NavigationLink[]
 }
