@@ -1,13 +1,15 @@
 import { describe, expect, test } from '@jest/globals'
+import { ADDRESS } from '@/tests/constants'
 import {
   findCatalogSection,
   getCatalogHref,
+  hasFilters,
   readCatalogAddress,
 } from './catalog-address.utils'
 
 const ALL = { title: 'Catalog', path: '/catalog', filter: {} }
 
-const USUAL = { section: ALL, category: undefined, page: 1, pageSize: 18 }
+const USUAL = { ...ADDRESS, section: ALL }
 
 describe('findCatalogSection', () => {
   test.each([
@@ -41,7 +43,7 @@ describe('readCatalogAddress', () => {
     const address = readCatalogAddress(ALL, searchParams)
 
     expect(address).toEqual({
-      section: ALL,
+      ...USUAL,
       category: 'running',
       page: 2,
       pageSize: 9,
@@ -66,11 +68,95 @@ describe('readCatalogAddress', () => {
     },
   )
 
+  test('reads the filters and the sort', () => {
+    const searchParams = {
+      size: ['42', '42.5'],
+      color: ['Black', 'Black, white'],
+      material: 'Knit',
+      minPrice: '50',
+      maxPrice: '150',
+      sort: 'price-asc',
+    }
+
+    const address = readCatalogAddress(ALL, searchParams)
+
+    expect(address).toEqual({
+      ...USUAL,
+      sizes: ['42', '42.5'],
+      colors: ['Black', 'Black, white'],
+      materials: ['Knit'],
+      minPrice: 50,
+      maxPrice: 150,
+      sort: 'price-asc',
+    })
+  })
+
+  test.each(['abc', '14', '61', '042', '42.0', '42.55', '4e1', ''])(
+    'drops the size of a shoe "%s"',
+    (size) => {
+      expect(readCatalogAddress(ALL, { size }).sizes).toEqual([])
+    },
+  )
+
+  test.each(['', 'a'.repeat(101)])('drops the color "%s"', (color) => {
+    expect(readCatalogAddress(ALL, { color }).colors).toEqual([])
+  })
+
+  test('takes a value of a list once, and at most 50 of them', () => {
+    const colors = Array.from({ length: 60 }, (_, index) => `Color ${index}`)
+
+    const address = readCatalogAddress(ALL, {
+      color: ['Color 0', ...colors],
+    })
+
+    expect(address.colors).toEqual(colors.slice(0, 50))
+  })
+
+  test.each(['-1', '1.5', '05', 'abc', '1000001', ''])(
+    'drops the price "%s"',
+    (price) => {
+      const address = readCatalogAddress(ALL, {
+        minPrice: price,
+        maxPrice: price,
+      })
+
+      expect(address).toEqual(USUAL)
+    },
+  )
+
+  test('takes the prices from zero to the highest of the API', () => {
+    const address = readCatalogAddress(ALL, {
+      minPrice: '0',
+      maxPrice: '1000000',
+    })
+
+    expect(address.minPrice).toBe(0)
+    expect(address.maxPrice).toBe(1_000_000)
+  })
+
+  test('drops a lowest price above the highest one', () => {
+    const address = readCatalogAddress(ALL, {
+      minPrice: '200',
+      maxPrice: '100',
+    })
+
+    expect(address).toEqual(USUAL)
+  })
+
+  test.each(['newest', 'PRICE_ASC', 'rating', ''])(
+    'keeps the newest first with the sort "%s"',
+    (sort) => {
+      expect(readCatalogAddress(ALL, { sort }).sort).toBe('newest')
+    },
+  )
+
   test('drops what is written twice', () => {
     const searchParams = {
       category: ['running', 'boots'],
       page: ['2', '3'],
       pageSize: ['9', '12'],
+      minPrice: ['1', '2'],
+      sort: ['oldest', 'price-asc'],
     }
 
     expect(readCatalogAddress(ALL, searchParams)).toEqual(USUAL)
@@ -90,11 +176,46 @@ describe('getCatalogHref', () => {
     )
   })
 
+  test('writes the filters and the sort, a value of a list at a time', () => {
+    const address = {
+      ...USUAL,
+      sizes: ['42', '43'],
+      colors: ['Dark navy'],
+      materials: ['Knit'],
+      minPrice: 0,
+      maxPrice: 150,
+      sort: 'price-desc' as const,
+    }
+
+    expect(getCatalogHref(address)).toBe(
+      '/catalog?size=42&size=43&color=Dark+navy&material=Knit&minPrice=0&maxPrice=150&sort=price-desc',
+    )
+  })
+
   test('keeps the path of the section', () => {
     const section = { title: 'Sale', path: '/catalog/sale', filter: {} }
 
     expect(getCatalogHref({ ...USUAL, section, page: 3 })).toBe(
       '/catalog/sale?page=3',
     )
+  })
+})
+
+describe('hasFilters', () => {
+  test('says that the sort and the pages are no filters', () => {
+    const address = { ...USUAL, sort: 'oldest' as const, page: 2, pageSize: 9 }
+
+    expect(hasFilters(address)).toBe(false)
+  })
+
+  test.each([
+    { category: 'running' },
+    { sizes: ['42'] },
+    { colors: ['Black'] },
+    { materials: ['Knit'] },
+    { minPrice: 0 },
+    { maxPrice: 100 },
+  ])('finds the filter %j', (filter) => {
+    expect(hasFilters({ ...USUAL, ...filter })).toBe(true)
   })
 })

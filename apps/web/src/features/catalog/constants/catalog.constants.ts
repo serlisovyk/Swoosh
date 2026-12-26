@@ -1,15 +1,49 @@
 import { ROUTES } from '@/shared/config'
-import type { CatalogPage, CatalogSection } from '../types'
+import type {
+  CatalogFilterValues,
+  CatalogPage,
+  CatalogSection,
+  CatalogSort,
+  SortOption,
+} from '../types'
 
 export const PAGE_NUMBER_PATTERN = /^[1-9]\d*$/
 
+export const SIZE_FILTER_PATTERN = /^[1-9]\d(\.[1-9])?$/
+
+export const PRICE_FILTER_PATTERN = /^(0|[1-9]\d*)$/
+
 export const DEFAULT_PAGE_SIZE = 18
+
+export const FILTER_VALUES_MAX = 50
+
+export const DEFAULT_SORT: CatalogSort = 'newest'
 
 export const MAX_PAGE = 10_000
 
 export const PAGE_SIZES = [9, 12, DEFAULT_PAGE_SIZE, 24]
 
 export const EMPTY_CATALOG_PAGE: CatalogPage = { total: 0, items: [] }
+
+export const NO_FILTERS: CatalogFilterValues = {
+  category: undefined,
+  sizes: [],
+  colors: [],
+  materials: [],
+  minPrice: undefined,
+  maxPrice: undefined,
+}
+
+export const SORT_OPTIONS: SortOption[] = [
+  { value: DEFAULT_SORT, label: 'Newest first', productSort: 'NEWEST' },
+  { value: 'oldest', label: 'Oldest first', productSort: 'OLDEST' },
+  { value: 'price-asc', label: 'Price: low to high', productSort: 'PRICE_ASC' },
+  {
+    value: 'price-desc',
+    label: 'Price: high to low',
+    productSort: 'PRICE_DESC',
+  },
+]
 
 export const CATALOG_SECTIONS: CatalogSection[] = [
   { title: 'Catalog', path: ROUTES.CATALOG, filter: {} },

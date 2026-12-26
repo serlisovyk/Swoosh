@@ -1,7 +1,15 @@
 import type {
   CatalogProductsQuery,
+  ProductSort,
   ProductsInput,
 } from '@/shared/graphql/generated'
+
+export type CatalogSort = 'newest' | 'oldest' | 'price-asc' | 'price-desc'
+
+export type CatalogFilterValues = Pick<
+  CatalogAddress,
+  'category' | 'sizes' | 'colors' | 'materials' | 'minPrice' | 'maxPrice'
+>
 
 export type CatalogFilter = Pick<
   ProductsInput,
@@ -23,9 +31,21 @@ export interface CatalogSection {
   filter: CatalogFilter
 }
 
+export interface SortOption {
+  value: CatalogSort
+  label: string
+  productSort: ProductSort
+}
+
 export interface CatalogAddress {
   section: CatalogSection
   category: string | undefined
+  sizes: string[]
+  colors: string[]
+  materials: string[]
+  minPrice: number | undefined
+  maxPrice: number | undefined
+  sort: CatalogSort
   page: number
   pageSize: number
 }

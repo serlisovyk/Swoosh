@@ -1,10 +1,22 @@
+import {
+  CENTS_IN_DOLLAR,
+  NAME_MAX_LENGTH,
+  PRICE_MAX,
+  SIZE_MAX,
+  SIZE_MIN,
+} from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 import {
   CATALOG_SECTIONS,
   DEFAULT_PAGE_SIZE,
+  DEFAULT_SORT,
+  FILTER_VALUES_MAX,
   MAX_PAGE,
   PAGE_NUMBER_PATTERN,
   PAGE_SIZES,
+  PRICE_FILTER_PATTERN,
+  SIZE_FILTER_PATTERN,
+  SORT_OPTIONS,
 } from '../../constants'
 import type {
   CatalogAddress,
@@ -40,6 +52,53 @@ function readPageSize(value: string | undefined) {
   return pageSize ?? DEFAULT_PAGE_SIZE
 }
 
+function readList(
+  value: string | string[] | undefined,
+  isValid: (item: string) => boolean,
+) {
+  const items = [value ?? []].flat().filter(isValid)
+
+  return [...new Set(items)].slice(0, FILTER_VALUES_MAX)
+}
+
+function isShoeSize(value: string) {
+  const size = Number(value)
+
+  return SIZE_FILTER_PATTERN.test(value) && size >= SIZE_MIN && size <= SIZE_MAX
+}
+
+function isName(value: string) {
+  return value.length > 0 && value.length <= NAME_MAX_LENGTH
+}
+
+function readPrice(value: string | undefined) {
+  if (!value || !PRICE_FILTER_PATTERN.test(value)) return
+
+  const price = Number(value)
+
+  if (price * CENTS_IN_DOLLAR > PRICE_MAX) return
+
+  return price
+}
+
+function readPrices(searchParams: CatalogSearchParams) {
+  const minPrice = readPrice(readValue(searchParams.minPrice))
+  const maxPrice = readPrice(readValue(searchParams.maxPrice))
+
+  const isCrossed =
+    minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice
+
+  if (isCrossed) return { minPrice: undefined, maxPrice: undefined }
+
+  return { minPrice, maxPrice }
+}
+
+function readSort(value: string | undefined) {
+  const option = SORT_OPTIONS.find((offered) => offered.value === value)
+
+  return option?.value ?? DEFAULT_SORT
+}
+
 export function readCatalogAddress(
   section: CatalogSection,
   searchParams: CatalogSearchParams,
@@ -48,18 +107,58 @@ export function readCatalogAddress(
   const page = readPage(readValue(searchParams.page))
   const pageSize = readPageSize(readValue(searchParams.pageSize))
 
-  return { section, category, page, pageSize }
+  const sizes = readList(searchParams.size, isShoeSize)
+  const colors = readList(searchParams.color, isName)
+  const materials = readList(searchParams.material, isName)
+  const prices = readPrices(searchParams)
+  const sort = readSort(readValue(searchParams.sort))
+
+  return {
+    section,
+    category,
+    sizes,
+    colors,
+    materials,
+    ...prices,
+    sort,
+    page,
+    pageSize,
+  }
 }
 
-export function getCatalogHref({
-  section,
-  category,
-  page,
-  pageSize,
-}: CatalogAddress) {
+function appendFilters(
+  searchParams: URLSearchParams,
+  { category, sizes, colors, materials, minPrice, maxPrice }: CatalogAddress,
+) {
+  if (category) searchParams.set('category', category)
+
+  for (const size of sizes) searchParams.append('size', size)
+
+  for (const color of colors) searchParams.append('color', color)
+
+  for (const material of materials) searchParams.append('material', material)
+
+  if (minPrice !== undefined) searchParams.set('minPrice', String(minPrice))
+
+  if (maxPrice !== undefined) searchParams.set('maxPrice', String(maxPrice))
+}
+
+export function hasFilters(address: CatalogAddress) {
   const searchParams = new URLSearchParams()
 
-  if (category) searchParams.set('category', category)
+  appendFilters(searchParams, address)
+
+  return searchParams.size > 0
+}
+
+export function getCatalogHref(address: CatalogAddress) {
+  const { section, sort, page, pageSize } = address
+
+  const searchParams = new URLSearchParams()
+
+  appendFilters(searchParams, address)
+
+  if (sort !== DEFAULT_SORT) searchParams.set('sort', sort)
 
   if (page > 1) searchParams.set('page', String(page))
 

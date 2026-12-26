@@ -9,6 +9,7 @@ import {
   findCatalogSection,
   formatProductCount,
   readCatalogAddress,
+  toProductsInput,
 } from '../../utils'
 import type { CatalogContentProps } from '../../types'
 import styles from './catalog-content.module.css'
@@ -28,12 +29,7 @@ export async function CatalogContent({
   const categories = await getCategories()
   const category = categories?.find(({ slug }) => slug === address.category)
 
-  const input = {
-    ...section.filter,
-    categoryIds: category && [category.id],
-    page: address.page,
-    pageSize: address.pageSize,
-  }
+  const input = toProductsInput(address, category?.id)
 
   const products = categories && (await getProducts(input))
 

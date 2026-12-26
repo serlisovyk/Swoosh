@@ -14,6 +14,15 @@ await mockNextImage()
 
 const { CatalogContent } = await import('./catalog-content')
 
+const USUAL_INPUT = {
+  sizes: [],
+  colors: [],
+  materials: [],
+  sort: 'NEWEST',
+  page: 1,
+  pageSize: 18,
+}
+
 async function renderContent({
   params,
   searchParams = Promise.resolve({}),
@@ -43,7 +52,7 @@ describe('CatalogContent', () => {
     expect(heading.textContent).toBe('Catalog')
     expect(screen.getByText('1 product')).toBeTruthy()
     expect(getBreadcrumbs()).toEqual(['Swoosh Store', 'Catalog'])
-    expect(getProducts).toHaveBeenLastCalledWith({ page: 1, pageSize: 18 })
+    expect(getProducts).toHaveBeenLastCalledWith(USUAL_INPUT)
   })
 
   test('asks for the products of a section, its page and size', async () => {
@@ -59,6 +68,7 @@ describe('CatalogContent', () => {
     expect(heading.textContent).toBe("Men's")
     expect(screen.getByText('41 products')).toBeTruthy()
     expect(getProducts).toHaveBeenLastCalledWith({
+      ...USUAL_INPUT,
       genders: ['MEN'],
       page: 2,
       pageSize: 9,
@@ -76,10 +86,9 @@ describe('CatalogContent', () => {
     expect(heading.textContent).toBe('Sneakers')
     expect(getBreadcrumbs()).toEqual(['Swoosh Store', 'Sale', 'Sneakers'])
     expect(getProducts).toHaveBeenLastCalledWith({
+      ...USUAL_INPUT,
       hasDiscount: true,
       categoryIds: ['1'],
-      page: 1,
-      pageSize: 18,
     })
   })
 
@@ -90,7 +99,7 @@ describe('CatalogContent', () => {
 
     const sizes = screen.getByRole('link', { name: '9' })
 
-    expect(getProducts).toHaveBeenLastCalledWith({ page: 1, pageSize: 18 })
+    expect(getProducts).toHaveBeenLastCalledWith(USUAL_INPUT)
     expect(sizes.getAttribute('href')).toBe('/catalog?pageSize=9')
   })
 

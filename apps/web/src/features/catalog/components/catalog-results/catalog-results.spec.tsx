@@ -1,15 +1,11 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { RUNNER } from '@/tests/constants'
+import { ADDRESS, RUNNER } from '@/tests/constants'
 import { mockNextImage } from '@/tests/utils'
 
 await mockNextImage()
 
 const { CatalogResults } = await import('./catalog-results')
-
-const SECTION = { title: 'Catalog', path: '/catalog', filter: {} }
-
-const ADDRESS = { section: SECTION, category: undefined, page: 1, pageSize: 18 }
 
 const PRODUCTS = { total: 41, items: [RUNNER] }
 

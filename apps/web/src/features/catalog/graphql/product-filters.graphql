@@ -1,0 +1,14 @@
+query ProductFilters {
+  productFilters {
+    categories {
+      id
+      name
+      slug
+    }
+    colors
+    materials
+    maxPrice
+    minPrice
+    sizes
+  }
+}

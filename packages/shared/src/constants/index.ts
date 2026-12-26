@@ -40,6 +40,7 @@ export {
   SLUG_PATTERN,
   HEX_COLOR_PATTERN,
 } from './field-limits'
+export { CENTS_IN_DOLLAR } from './format.constants'
 export {
   SHOP_NAME,
   SHOP_PHONE,
