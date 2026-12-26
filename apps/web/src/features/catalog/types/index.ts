@@ -7,6 +7,7 @@ export type {
   CatalogFilterOptions,
   CatalogFiltersProviderProps,
   CatalogFiltersState,
+  CatalogHeadingProps,
   CatalogFilterValues,
   CatalogListName,
   CatalogParams,

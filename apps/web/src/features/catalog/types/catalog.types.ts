@@ -70,6 +70,12 @@ export interface CatalogScreenProps {
   searchParams: Promise<CatalogSearchParams>
 }
 
+export interface CatalogHeadingProps {
+  section: CatalogSection
+  category: CatalogCategory | undefined
+  total: number | undefined
+}
+
 export interface CatalogResultsProps {
   address: CatalogAddress
   products: CatalogPage | undefined
