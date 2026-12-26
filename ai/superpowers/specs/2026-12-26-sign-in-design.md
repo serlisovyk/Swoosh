@@ -11,7 +11,8 @@ The first forms of the site. Who is signed in is in the
   right half, below that it stands under the form.
 - While the session is unknown the panel is a skeleton. A signed-in person goes to the return
   address, without one to the account; so does the one who has just signed in.
-- `/sign-in` and `/register` are never return addresses.
+- `/sign-in` and `/register` are never return addresses, as the
+  [pages of a forgotten password](2026-12-26-email-links-design.md).
 
 ## Errors
 
@@ -31,5 +32,5 @@ content blockers and to reload the page. Without the API the form is still there
 ## Differences from the design
 
 - Errors stand under their fields, not in a list above the form.
-- No "Forgot password?" (MY-903), "Remember me" or social networks: a session lives 30 days.
+- No "Remember me" or social networks: a session lives 30 days.
 - Email, not "email or login"; the name is optional, as in the API.

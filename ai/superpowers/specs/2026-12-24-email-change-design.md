@@ -15,8 +15,7 @@ MY-930. What a client of `/graphql` gets. It adds two operations to
 
 - A letter with a link goes to the new address. The account keeps its email, and a sign-in works
   with it, until the link is used.
-- The link leads to `/confirm-email-change?token=<token>` of the storefront, at `WEB_URL`. The page
-  does not exist yet.
+- The link leads to `/confirm-email-change?token=<token>` of the storefront, at `WEB_URL`.
 - The link lives 3 days and works once. A new request replaces the previous one of the same user,
   with its address. The database keeps only the hash of the token.
 

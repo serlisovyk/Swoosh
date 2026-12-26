@@ -17,8 +17,7 @@ MY-841. What a client of `/graphql` gets.
 
 ## The link
 
-- The letter leads to `/reset-password?token=<token>` of the storefront, at `WEB_URL`. The page does
-  not exist yet.
+- The letter leads to `/reset-password?token=<token>` of the storefront, at `WEB_URL`.
 - The link lives 1 hour and works once. A new one replaces the previous one of the same user. The
   database keeps only the hash of the token.
 - A used, expired, replaced and unknown token give the same answer: `VALIDATION_FAILED` with
