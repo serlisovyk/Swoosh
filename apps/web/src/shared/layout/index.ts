@@ -1,1 +1,1 @@
-export { PageShell } from './page-shell'
+export { PageShell } from './components/page-shell'

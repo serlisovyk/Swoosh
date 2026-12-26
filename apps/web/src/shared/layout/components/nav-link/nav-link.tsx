@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
-import type { NavLinkProps } from '../types'
+import type { NavLinkProps } from '../../types'
 import { CurrentLink } from './current-link'
-import styles from '../styles/nav-link.module.css'
+import styles from '../../styles/nav-link.module.css'
 
 export function NavLink({
   className = styles.navLink,

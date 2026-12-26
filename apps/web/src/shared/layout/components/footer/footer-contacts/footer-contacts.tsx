@@ -1,5 +1,5 @@
 import { PICKUP_SHOPS, SHOP_EMAIL, SHOP_PHONE } from '@swoosh/shared'
-import linkStyles from '../../styles/nav-link.module.css'
+import linkStyles from '../../../styles/nav-link.module.css'
 import styles from './footer-contacts.module.css'
 
 export function FooterContacts() {

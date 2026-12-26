@@ -27,6 +27,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   `@/features/products`.
 - In the storefront another feature or folder of `src` is reached through `@/`; inside its own
   feature a file is reached by a relative path.
+- Components of a feature, and of a folder of `shared` such as `layout`, lie in its `components/`,
+  next to `hooks/`, `types/` and `utils/`, never mixed with them.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
 
 ## Requests
