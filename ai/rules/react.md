@@ -67,7 +67,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with
   `NEXT_PUBLIC_` is public.
-- Images go through `next/image`, inner links through Next's `Link`.
+- Images go through `next/image`, inner links through Next's `Link`. A photo of the API gets a
+  `loader` that picks one of its ready copies, so nothing is compressed twice.
 
 ## `@swoosh/ui`
 
