@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { JANE_REVIEW, PRODUCT_RATING } from '@/tests/constants'
+import { createApiClient, createApiWrapper } from '@/tests/utils'
 
 const getFirstReviews = jest.fn<(productId: string) => Promise<unknown>>()
 
@@ -13,7 +14,11 @@ function answerReviews(items: unknown[]) {
 }
 
 async function renderContent() {
-  render(await ReviewsContent({ productId: '1', rating: PRODUCT_RATING }))
+  const { client } = createApiClient()
+
+  render(await ReviewsContent({ productId: '1', rating: PRODUCT_RATING }), {
+    wrapper: createApiWrapper(client),
+  })
 }
 
 beforeEach(() => answerReviews([JANE_REVIEW]))

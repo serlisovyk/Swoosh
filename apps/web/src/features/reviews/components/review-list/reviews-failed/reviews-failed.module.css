@@ -1,0 +1,13 @@
+.failed {
+  --failed-gap: 16px;
+
+  display: grid;
+  gap: var(--failed-gap);
+  justify-items: start;
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-large);
+}

@@ -12,24 +12,3 @@
   line-height: var(--line-height-large);
   color: var(--color-dark-grey);
 }
-
-.list {
-  --item-space: 35px;
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  padding-block: var(--item-space);
-  border-bottom: var(--border-width) solid var(--color-light-grey);
-
-  &:first-child {
-    padding-top: 0;
-  }
-
-  &:last-child {
-    border-bottom: 0;
-  }
-}

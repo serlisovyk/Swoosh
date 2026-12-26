@@ -1,6 +1,6 @@
 import { getFirstReviews } from '../../api'
 import type { ProductReviewsProps } from '../../types'
-import { ReviewCard } from '../review-card'
+import { ReviewList } from '../review-list'
 import { ReviewSummary } from '../review-summary'
 import styles from './reviews-content.module.css'
 
@@ -25,13 +25,7 @@ export async function ReviewsContent({
   return (
     <div className={styles.reviews}>
       <ReviewSummary rating={rating} />
-      <ul className={styles.list} aria-label="Reviews">
-        {reviews.items.map((review) => (
-          <li key={review.id} className={styles.item}>
-            <ReviewCard review={review} />
-          </li>
-        ))}
-      </ul>
+      <ReviewList productId={productId} firstPage={reviews} />
     </div>
   )
 }

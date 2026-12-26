@@ -1,5 +1,5 @@
 import { ReviewSort } from '@/shared/graphql/generated'
-import type { ReviewsRequest } from '../types'
+import type { ReviewSortOption, ReviewsRequest } from '../types'
 
 export const NAMELESS_AUTHOR = 'Buyer'
 
@@ -11,3 +11,9 @@ export const FIRST_REVIEWS_REQUEST: ReviewsRequest = {
   page: 1,
   sort: ReviewSort.NEWEST,
 }
+
+export const REVIEW_SORT_OPTIONS: ReviewSortOption[] = [
+  { value: ReviewSort.NEWEST, label: 'Newest first' },
+  { value: ReviewSort.HIGHEST_RATING, label: 'Highest rating' },
+  { value: ReviewSort.LOWEST_RATING, label: 'Lowest rating' },
+]
