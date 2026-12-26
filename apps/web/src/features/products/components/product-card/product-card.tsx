@@ -4,17 +4,11 @@ import { ProductBadges } from '../product-badges'
 import { ProductColors } from '../product-colors'
 import { ProductPhoto } from '../product-photo'
 import { ProductPrice } from '../product-price'
+import { GENDER_LABELS } from '../../constants'
 import type { ProductCardProps } from '../../types'
 import styles from './product-card.module.css'
 
 export function ProductCard({ product }: ProductCardProps) {
-  const genderLabels = {
-    MEN: 'Men',
-    WOMEN: 'Women',
-    KIDS: 'Kids',
-    UNISEX: 'Unisex',
-  }
-
   const className = product.isInStock
     ? styles.card
     : `${styles.card} ${styles.soldOut}`
@@ -28,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <ProductBadges product={product} />
       </div>
       <div className={styles.info}>
-        <p className={styles.gender}>{genderLabels[product.gender]}</p>
+        <p className={styles.gender}>{GENDER_LABELS[product.gender]}</p>
         <p className={styles.name}>
           <Link className={styles.link} href={ROUTES.PRODUCT(product.slug)}>
             {product.name}

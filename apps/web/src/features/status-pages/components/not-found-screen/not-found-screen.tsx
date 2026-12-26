@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { SHOP_NAME } from '@swoosh/shared'
 import { Breadcrumbs, ButtonLink, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
+import { HOME_LINK } from '@/shared/constants'
 import styles from './not-found-screen.module.css'
 
 export function NotFoundScreen() {
@@ -9,7 +9,7 @@ export function NotFoundScreen() {
     <div className={styles.screen}>
       <Breadcrumbs
         as={Link}
-        links={[{ label: SHOP_NAME, href: ROUTES.HOME }]}
+        links={[HOME_LINK]}
         current="Page not found"
         className={styles.breadcrumbs}
       />

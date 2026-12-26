@@ -4,32 +4,17 @@ import { SHOP_NAME } from '@swoosh/shared'
 import { Icon, IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import { NavLink } from '../nav-link'
+import { CATALOG_SECTION_LINKS, HEADER_PAGE_LINKS } from '../../constants'
 import styles from './header.module.css'
 
 export function Header() {
-  const pageLinks = [
-    { label: 'About us', href: ROUTES.ABOUT },
-    { label: 'Blog', href: ROUTES.BLOG },
-    { label: 'Delivery', href: ROUTES.DELIVERY },
-    { label: 'Payment', href: ROUTES.PAYMENT },
-    { label: 'Contacts', href: ROUTES.CONTACTS },
-    { label: 'Custom order', href: ROUTES.CUSTOM_ORDER },
-  ]
-
-  const sectionLinks = [
-    { label: "Men's", href: ROUTES.MEN },
-    { label: "Women's", href: ROUTES.WOMEN },
-    { label: "Kids'", href: ROUTES.KIDS },
-    { label: 'Sale', href: ROUTES.SALE },
-  ]
-
   return (
     <header className={styles.header}>
       <div className={styles.topRow}>
         <div className={styles.topContent}>
           <nav aria-label="Pages">
             <ul className={styles.pageLinks}>
-              {pageLinks.map(({ label, href }) => (
+              {HEADER_PAGE_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <NavLink href={href}>{label}</NavLink>
                 </li>
@@ -59,7 +44,7 @@ export function Header() {
                   <span className={styles.catalogLabel}>Catalog</span>
                 </NavLink>
               </li>
-              {sectionLinks.map(({ label, href }) => (
+              {CATALOG_SECTION_LINKS.map(({ label, href }) => (
                 <li key={href} className={styles.section}>
                   <NavLink href={href}>{label}</NavLink>
                 </li>

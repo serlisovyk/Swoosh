@@ -73,8 +73,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   in `src`. A topic with more than one file, its test counted, gets its own folder there and an
   `index.ts`: `constants/field-limits/`; a single file lies in the folder of the role. A shared
   folder of one topic, such as `shared/apollo`, has the same folders of roles inside. Constants stay
-  in `constants/`, also those that only one function uses. The exceptions are in React: a value that
-  one component needs is a variable in it, and a text of the interface is written in place.
+  in `constants/`, also those that only one function uses. In React this holds for every fixed list
+  and map: labels, links, keys of a skeleton. A component declares none inside. Written in place are
+  a single text of the interface and a single value that one component needs.
 - A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
   `apps/api` it lies outside `src`, in `tests/unit` or `tests/integration`, in the folders of its
   module without `modules`: `tests/unit/common/config/config.utils.spec.ts`.
