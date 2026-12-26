@@ -20,6 +20,7 @@ export interface CartSummaryProps {
 
 export interface CartSumsProps {
   cart: Cart
+  deliveryPrice?: number
 }
 
 export interface CartPromoCodeProps {

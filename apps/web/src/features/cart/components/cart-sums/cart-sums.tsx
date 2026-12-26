@@ -1,9 +1,13 @@
 import { formatPrice } from '@swoosh/shared'
+import { formatDeliveryPrice } from '../../utils'
 import type { CartSumsProps } from '../../types'
 import styles from './cart-sums.module.css'
 
-export function CartSums({ cart }: CartSumsProps) {
+export function CartSums({ cart, deliveryPrice }: CartSumsProps) {
   const { subtotal, discount, total, promoCode } = cart
+
+  const isDelivered = deliveryPrice !== undefined
+  const sum = total + (deliveryPrice ?? 0)
 
   return (
     <dl className={styles.sums}>
@@ -25,9 +29,17 @@ export function CartSums({ cart }: CartSumsProps) {
           <dd className={styles.amount}>−{formatPrice(promoCode.discount)}</dd>
         </div>
       )}
+      {isDelivered && (
+        <div className={styles.row}>
+          <dt className={styles.label}>Delivery</dt>
+          <dd className={styles.amount}>
+            {formatDeliveryPrice(deliveryPrice)}
+          </dd>
+        </div>
+      )}
       <div className={styles.row}>
         <dt className={styles.label}>Total</dt>
-        <dd className={styles.amount}>{formatPrice(total)}</dd>
+        <dd className={styles.amount}>{formatPrice(sum)}</dd>
       </div>
     </dl>
   )
