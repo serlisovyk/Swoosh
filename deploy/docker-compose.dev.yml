@@ -45,7 +45,7 @@ services:
       - '127.0.0.1:8334:8333'
     volumes:
       - storage-data:/data
-      - ./docker/storage.json:/etc/seaweedfs/s3.json:ro
+      - ./seaweedfs.dev.json:/etc/seaweedfs/s3.json:ro
     healthcheck:
       test:
         - CMD

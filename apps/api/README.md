@@ -118,7 +118,7 @@ the answers. The tests have their own values in `jest.setup.ts` and do not read 
 
 ## Database
 
-PostgreSQL 18 runs in Docker from `docker-compose.yml` in the root, on port 5433 of this computer.
+PostgreSQL 18 runs in Docker from `deploy/docker-compose.dev.yml`, on port 5433 of this computer.
 Its data stays in a volume between runs. With `.env` in place, run here:
 
 ```bash
@@ -142,10 +142,10 @@ read it and commit it. For SQL written by hand add `--custom`.
 
 The browser sends a file straight to an S3 storage; the API only signs the link and checks what
 arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
-8334, started by `pnpm db:up`. `docker-compose.yml` gives it the buckets `swoosh` and
+8334, started by `pnpm db:up`. `deploy/docker-compose.dev.yml` gives it the buckets `swoosh` and
 `swoosh-private`, two more for the tests, and CORS for `http://localhost:3100` and
 `http://localhost:5200`: other addresses of the front ends go to `-s3.allowedOrigins` there. The
-keys above and public reading of `files/` in `swoosh` are in `docker/storage.json`. Nothing of
+keys above and public reading of `files/` in `swoosh` are in `deploy/seaweedfs.dev.json`. Nothing of
 `swoosh-private` is public: the API gives signed links to it.
 
 In production, with AWS S3 or Cloudflare R2, set by hand on the bucket:
