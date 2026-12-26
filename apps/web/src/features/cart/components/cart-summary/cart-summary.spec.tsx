@@ -7,7 +7,7 @@ import {
   screen,
   within,
 } from '@testing-library/react'
-import { PromoCodeProblem } from '@/shared/graphql/generated'
+import { CartItemState, PromoCodeProblem } from '@/shared/graphql/generated'
 import { CART, RUNNER_LINE } from '@/tests/constants'
 import type { ApiAnswer } from '@/tests/types'
 import {
@@ -248,5 +248,24 @@ describe('CartSummary', () => {
     expect(request).toHaveBeenCalledTimes(3)
     expect(getQuantity().value).toBe('3')
     expect(getSums()).toContain('Promo code SALE10 −$20.80')
+  })
+
+  test('leads to the checkout', async () => {
+    await renderCart()
+
+    const link = screen.getByRole('link', { name: 'Checkout' })
+
+    expect(link.getAttribute('href')).toBe('/checkout')
+  })
+
+  test.each([
+    CartItemState.NOT_ENOUGH_STOCK,
+    CartItemState.OUT_OF_STOCK,
+    CartItemState.WITHDRAWN,
+  ])('asks to mend a line in %s instead of leading on', async (state) => {
+    await renderCart({ ...CART, items: [{ ...RUNNER_LINE, state }] })
+
+    expect(screen.queryByRole('link', { name: 'Checkout' })).toBeNull()
+    expect(screen.getByText(/To check out, change the quantity/)).toBeTruthy()
   })
 })

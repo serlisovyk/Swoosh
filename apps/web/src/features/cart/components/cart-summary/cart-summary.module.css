@@ -9,3 +9,10 @@
   padding: var(--summary-padding);
   background-color: var(--summary-background);
 }
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-red);
+}
