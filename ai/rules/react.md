@@ -27,6 +27,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 - An object that a component reads several fields of is taken apart in its first line:
   `const { name, colors } = product`. So is an argument whose fields with their default values make
   the signature long.
+- What goes on whole goes on as `{...field}`, not prop by prop. Keys that the component below does
+  not know are taken out first.
 - A `className` is typed `string | undefined`, as a class of a CSS module is:
   `className={styles.photo}`, never `styles.photo ?? ''`.
 - A blank line stands before and after a group of `useState`.
@@ -49,6 +51,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   `createContext` gives lies in `context/<name>.context.ts`, its provider in `components/`, the hook
   that reads it in `hooks/`.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
+- A page that search engines must not show exports `HIDDEN_PAGE_METADATA` of `shared/config` as its
+  `metadata`.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
   `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
   next to `ROUTES`.
@@ -99,18 +103,18 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 
 ## Forms
 
-- A new form is a list of fields in `constants/` of the feature and `onSubmit`, for `Form` of
-  `@swoosh/forms`. `onSubmit` gives the refusal of the mutation hook or nothing. The type of a field
-  checks its value; anything more is its `check`, its texts are `messages`.
-- The rest of this section is about the forms still on `useForm` of `@/shared/forms` (MY-959):
-  `check` gives the codes of the API, `send` the failure of a refusal; a captcha is added by the
-  form, with `Captcha`, `useCaptcha` and `sendWithCaptcha`.
-- Their checks lie in `validation/` of the feature, one map of texts by field and code. The checks
-  and texts of common fields come from `@/shared/forms`.
-- React resets a form after its action: every field but a password takes `defaultValue`, or
-  `defaultChecked`, from `values`.
+- A form is a list of fields in `constants/` of the feature and `onSubmit`, for `Form` of
+  `@swoosh/forms`. `onSubmit` gives the refusal of the mutation hook or nothing.
+- The type of a field comes from `FIELD_TYPE` of the package, never from a string in place.
+- Neither the list nor the default values are written in the component. A list that depends on data
+  is built by a function in `utils/` of the feature: `createCheckoutFields`. Markup in a list is a
+  component: `label: <ConsentLabel />`.
+- The type of a field checks its value; anything more is its `check`, a function in `validation/` of
+  the feature, and its texts are `messages`. What several features share, such as the consent field
+  and the check of a name, is in `@/shared/forms`.
 - A new `key` gives back the present values without errors: `formKey` and `resetForm`.
-- The submit is a `Button` with `isLoading`, so a second press sends nothing.
+- The layout of a form comes through `className` of the form, its groups, fields and button. A rule
+  that changes the `<form>` itself is written `form.form`, so it wins over the rule of the package.
 
 ## State and effects
 
@@ -118,6 +122,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   `window.location`.
 - An effect only connects to something outside React and cleans up after itself. A reaction to a
   click belongs in the handler.
+- Next keeps a page alive after it was left. A flag that must go out by then, such as "sent", comes
+  from `useVisitFlag` of `@/shared/hooks`.
 - What can be computed while rendering is not state. Props are not copied into state.
 - Fetching data is not an effect.
 - `localStorage` is read and written through `@/shared/utils`: the browser may block it, and those
