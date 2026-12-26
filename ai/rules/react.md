@@ -74,12 +74,28 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   shows its message. What Next throws on purpose passes through, so a missing record calls
   `notFound()` inside the cached function.
 - Personal data is read with `useQuery` and every change goes through `useMutation`, both in the
-  browser. Their errors go through `toApiFailure` of `@/shared/apollo`.
+  browser and both inside a hook in `queries/` of the feature, one per request:
+  `useCurrentUserQuery`, `useLogOutMutation`. The hook turns an error into a message through
+  `toApiFailure` of `@/shared/apollo` and names what it returns: `{ logOut, isLoggingOut }`. A
+  component never calls `useQuery` or `useMutation` itself.
 - A page that reads `params`, `searchParams` or cookies does it under `Suspense`. `notFound()` in a
   streamed page answers with status 200, not 404.
 
+## Personal data
+
+- Nothing personal is rendered on the server or passes through `use cache`: a page is one for all
+  visitors. Who has opened it comes from `useSession` of `@/shared/session`, the only reader of
+  `me`: `user`, `isLoggedIn`, `isGuest` and the like. What a hook gives is such flat fields, not a
+  union of statuses.
+- A page of the account lies under `app/account`, whose layout renders it only for a signed-in
+  person, so a guest requests nothing of an account.
+- Data of a person lives in the Apollo cache, never in `localStorage`. The session empties that
+  cache when it ends.
+
 ## State and effects
 
+- The address of the open page comes from `usePathname` and `useSearchParams`, not from
+  `window.location`.
 - An effect only connects to something outside React and cleans up after itself. A reaction to a
   click belongs in the handler.
 - What can be computed while rendering is not state. Props are not copied into state.

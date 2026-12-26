@@ -1,6 +1,6 @@
 # Closed pages are guarded in the app, not in a proxy
 
-Date: 2026-12-23 · Status: accepted, not built
+Date: 2026-12-23 · Status: accepted; built in the storefront, planned for the admin panel
 
 ## Context
 
