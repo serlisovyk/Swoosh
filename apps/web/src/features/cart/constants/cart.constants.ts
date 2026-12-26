@@ -2,9 +2,7 @@ import {
   CART_ITEM_QUANTITY_MAX,
   CART_ITEMS_MAX,
   ERROR_CODE,
-  PROMO_CODE_MAX_LENGTH,
 } from '@swoosh/shared'
-import type { FieldMessages } from '@/shared/forms'
 import { CartItemState, PromoCodeProblem } from '@/shared/graphql/generated'
 
 export const NOT_ENOUGH_STOCK_MESSAGE = `Not enough pairs in stock, ${CART_ITEM_QUANTITY_MAX} at most.`
@@ -31,15 +29,6 @@ export const PROMO_CODE_PROBLEM_MESSAGES: Record<PromoCodeProblem, string> = {
     'This code does not work on sale items.',
   [PromoCodeProblem.BELOW_MINIMUM]:
     'The items at full price are below the minimum for this code.',
-}
-
-export const PROMO_CODE_MESSAGES: FieldMessages = {
-  code: {
-    ...PROMO_CODE_PROBLEM_MESSAGES,
-    REQUIRED: 'Enter a promo code.',
-    TOO_LONG: `A promo code has up to ${PROMO_CODE_MAX_LENGTH} characters.`,
-    INVALID: 'There is no such promo code.',
-  },
 }
 
 export const SKELETON_LINE_KEYS = ['first', 'second', 'third']

@@ -1,2 +1,2 @@
-export { CONTACT_MESSAGES } from './contact-form.constants'
+export { CONTACT_FIELDS } from './contact-form.constants'
 export { MAP_SEARCH_URL } from './map.constants'

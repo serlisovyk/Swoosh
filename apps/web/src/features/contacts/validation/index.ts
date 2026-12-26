@@ -1,1 +1,1 @@
-export { checkContactForm } from './contact-form'
+export { checkMessage, checkReplyEmail } from './contact-form'

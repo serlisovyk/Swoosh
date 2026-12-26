@@ -1,1 +1,1 @@
-export { checkPromoCodeForm } from './promo-code-form.validation'
+export { checkPromoCode } from './promo-code-form.validation'
