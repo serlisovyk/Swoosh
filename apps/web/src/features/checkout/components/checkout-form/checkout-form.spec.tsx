@@ -117,6 +117,21 @@ describe('CheckoutForm', () => {
     })
   })
 
+  test('sends no password once the box is unmarked', async () => {
+    const page = await renderForm(CheckoutContent)
+    page.answer.mockReturnValue(createRefusal('INTERNAL'))
+    fillOrderForm()
+    check(/^Create an account/)
+    typeInto(/^Password/, 'qwerty1235')
+    check(/^Create an account/)
+
+    placeOrder()
+
+    await screen.findByRole('alert')
+
+    expect(JSON.stringify(getSent(page))).not.toContain('qwerty1235')
+  })
+
   test('says what is wrong with empty fields and sends nothing', async () => {
     const page = await renderForm(CheckoutContent)
     check(/^Create an account/)

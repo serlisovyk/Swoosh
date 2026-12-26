@@ -1,19 +1,12 @@
-import type { FormValues } from '@/shared/forms'
-import {
-  DeliveryMethod,
-  PaymentMethod,
-  type OrderInput,
-} from '@/shared/graphql/generated'
-import type { OrderSeen } from '../../types'
+import { DeliveryMethod, type OrderInput } from '@/shared/graphql/generated'
+import type { CheckoutValues, OrderSeen } from '../../types'
 
 export function toOrderInput(
-  formValues: FormValues,
+  values: CheckoutValues,
   { requestId, expectedTotal }: OrderSeen,
 ): OrderInput {
-  const { firstName = '', lastName = '', email = '', phone = '' } = formValues
-  const { shopId, comment = '', createAccount, password } = formValues
-
-  const isPaidInCash = formValues.paymentMethod === PaymentMethod.CASH
+  const { firstName, lastName, email, phone, comment } = values
+  const { shopId, paymentMethod, createAccount, password } = values
 
   return {
     requestId,
@@ -24,9 +17,7 @@ export function toOrderInput(
     phone,
     deliveryMethod: DeliveryMethod.PICKUP,
     shopId,
-    paymentMethod: isPaidInCash
-      ? PaymentMethod.CASH
-      : PaymentMethod.CARD_ON_RECEIPT,
+    paymentMethod,
     comment: comment.trim() || null,
     password: createAccount ? password : undefined,
   }

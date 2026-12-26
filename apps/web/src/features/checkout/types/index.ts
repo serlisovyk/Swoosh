@@ -1,9 +1,8 @@
 export type {
   CheckoutContentProps,
   CheckoutFormProps,
-  ContactFieldsProps,
-  FieldMessageByName,
-  FieldsProps,
+  CheckoutSource,
+  CheckoutValues,
   OrderItemRowProps,
   OrderLineProps,
   OrderLinesProps,
@@ -12,5 +11,5 @@ export type {
   PlacedOrder,
   PlacedOrderItem,
   PlacedOrderProps,
-  ShopChoiceProps,
+  OrderSummaryProps,
 } from './checkout.types'

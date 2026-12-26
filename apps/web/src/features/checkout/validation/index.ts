@@ -1,1 +1,1 @@
-export { checkCheckoutForm } from './checkout-form'
+export { checkComment, checkNamePart } from './checkout-form'

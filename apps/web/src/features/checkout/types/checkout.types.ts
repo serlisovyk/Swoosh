@@ -1,7 +1,7 @@
 import type { Cart, CartLine } from '@/features/cart'
-import type { FormValues } from '@/shared/forms'
 import type {
   DeliveryQuery,
+  PaymentMethod,
   PlacedOrderFieldsFragment,
 } from '@/shared/graphql/generated'
 import type { CurrentUser } from '@/shared/session'
@@ -12,34 +12,39 @@ export type PlacedOrderItem = PlacedOrder['items'][number]
 
 export type PickupShop = DeliveryQuery['delivery']['shops'][number]
 
-export type FieldMessageByName = Partial<Record<string, string>>
-
 export interface OrderSeen {
   requestId: string
   expectedTotal: number
+}
+
+export interface CheckoutValues {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  createAccount: boolean
+  password: string
+  comment: string
+  shopId: string
+  paymentMethod: PaymentMethod
+  consent: boolean
 }
 
 export interface CheckoutContentProps {
   shops: PickupShop[]
 }
 
-export interface CheckoutFormProps extends CheckoutContentProps {
+export interface CheckoutSource extends CheckoutContentProps {
   cart: Cart
   user: CurrentUser | undefined
+}
+
+export interface CheckoutFormProps extends CheckoutSource {
   onPlaced: (requestId: string) => void
 }
 
-export interface FieldsProps {
-  values: FormValues
-  fieldMessages: FieldMessageByName
-}
-
-export interface ContactFieldsProps extends FieldsProps {
-  user: CurrentUser | undefined
-}
-
-export interface ShopChoiceProps extends FieldsProps {
-  shops: PickupShop[]
+export interface OrderSummaryProps {
+  cart: Cart
 }
 
 export interface OrderLinesProps {

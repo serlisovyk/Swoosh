@@ -1,4 +1,4 @@
-import { holdOrderOnEnter } from '../../utils'
+import { holdOrderOnEnter } from '../../utils/enter-key'
 import type { OrderLinesProps } from '../../types'
 import { OrderLine } from './order-line'
 import styles from './order-lines.module.css'
