@@ -2,10 +2,10 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
+import { FormFailure } from '@swoosh/forms'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { Button } from '@swoosh/ui'
 import type { ApiFailure } from '@/shared/apollo'
-import { FormFailure } from '@/shared/forms'
 import { getSignInAddress, useSession } from '@/shared/session'
 import { LINK_TOKEN_PARAMETER } from '../../constants'
 import type { LinkConfirmationProps } from '../../types'

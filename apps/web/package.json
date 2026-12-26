@@ -16,7 +16,6 @@
   "dependencies": {
     "@apollo/client": "^4.3.12",
     "@apollo/client-integration-nextjs": "^0.14.5",
-    "@marsidev/react-turnstile": "catalog:",
     "@swoosh/forms": "workspace:*",
     "@swoosh/shared": "workspace:*",
     "@swoosh/ui": "workspace:*",
@@ -32,6 +31,7 @@
     "@graphql-codegen/typescript-operations": "^7.0.5",
     "@graphql-typed-document-node/core": "^3.3.0",
     "@jest/globals": "catalog:",
+    "@marsidev/react-turnstile": "catalog:",
     "@parcel/watcher": "^2.6.0",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",

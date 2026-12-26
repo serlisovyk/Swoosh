@@ -1,3 +1,4 @@
 export { Form } from './components/form'
+export { FormFailure } from './components/form-failure'
 export { FIELD_TYPE } from './constants'
-export type { FormItem } from './types'
+export type { CodeMessages, FormItem } from './types'
