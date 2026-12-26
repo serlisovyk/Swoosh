@@ -32,3 +32,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--form-gap);
 }
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+  overflow-wrap: anywhere;
+}

@@ -179,4 +179,69 @@ describe('ProfileScreen', () => {
     expect(alert.textContent).toContain('cannot be reached')
     expect(getInput('Name').value).toBe('Janet')
   })
+
+  test('asks for a new email and says where the letter went', async () => {
+    const page = await renderScreen()
+    page.answer.mockReturnValueOnce({ data: { requestEmailChange: true } })
+    type('New email *', ' janet@example.com ')
+    type('Current password *', 'qwerty1235')
+
+    click('Change email')
+
+    await findSent('Change email')
+
+    expect(readToasts()).toEqual([
+      'We sent a link to janet@example.com. Follow it to confirm the new email.',
+    ])
+
+    expect(page.request.mock.calls[1]?.[0]).toEqual({
+      input: { email: 'janet@example.com', currentPassword: 'qwerty1235' },
+    })
+    expect(screen.getByText('Your email is jane@example.com.')).toBeDefined()
+    expect(getInput('Current password *').value).toBe('')
+  })
+
+  test.each([
+    ['currentPassword', 'INVALID', 'The current password is wrong.'],
+    ['email', 'INVALID', 'Enter a correct email that is not your present one.'],
+    ['email', 'TAKEN', 'An account with this email already exists.'],
+  ])('shows %s: %s under its field', async (field, code, message) => {
+    const page = await renderScreen()
+    page.answer.mockReturnValueOnce({
+      errors: [
+        {
+          message: 'Validation failed',
+          extensions: {
+            code: 'VALIDATION_FAILED',
+            fields: { [field]: code },
+          },
+        },
+      ],
+    })
+    type('New email *', 'janet@example.com')
+    type('Current password *', 'qwerty1235')
+
+    click('Change email')
+
+    expect(await screen.findByText(message)).toBeDefined()
+    expect(getInput('New email *').value).toBe('janet@example.com')
+  })
+
+  test('keeps each form of the page to itself', async () => {
+    const page = await renderScreen()
+    type('Name', 'Janet')
+
+    click('Change email')
+
+    await screen.findByText('Enter your email.')
+
+    expect(screen.getByText('Enter your current password.')).toBeDefined()
+    expect(getInput('Name').value).toBe('Janet')
+
+    type('New email *', 'janet@example.com')
+    click('Cancel')
+
+    expect(getInput('New email *').value).toBe('janet@example.com')
+    expect(page.answer.mock.calls).toEqual([['CurrentUser']])
+  })
 })
