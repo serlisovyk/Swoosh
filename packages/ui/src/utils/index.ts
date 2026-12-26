@@ -15,3 +15,9 @@ export {
   getRangePosition,
   setRangeSide,
 } from './range'
+export {
+  findOptionIndex,
+  getActiveIndexForKey,
+  getOpeningIndex,
+  toggleValue,
+} from './select'
