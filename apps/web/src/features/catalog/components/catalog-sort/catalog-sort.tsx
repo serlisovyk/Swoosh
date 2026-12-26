@@ -2,22 +2,24 @@
 
 import { Select } from '@swoosh/ui'
 import { useCatalogFilters } from '../../hooks'
-import { DEFAULT_SORT, SORT_OPTIONS } from '../../constants'
+import { getDefaultSort, getSortOptions } from '../../utils'
 
 export function CatalogSort() {
   const { address, changeFilters } = useCatalogFilters()
 
-  function handleValueChange(value: string) {
-    const option = SORT_OPTIONS.find((offered) => offered.value === value)
+  const sortOptions = getSortOptions(address.search)
 
-    changeFilters({ sort: option?.value ?? DEFAULT_SORT })
+  function handleValueChange(value: string) {
+    const option = sortOptions.find((offered) => offered.value === value)
+
+    changeFilters({ sort: option?.value ?? getDefaultSort(address.search) })
   }
 
   return (
     <Select
       label="Sort:"
       isLabelInline
-      options={SORT_OPTIONS}
+      options={sortOptions}
       value={address.sort}
       onValueChange={handleValueChange}
     />

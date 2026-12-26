@@ -9,14 +9,12 @@ import { ROUTES } from '@/shared/config'
 import {
   CATALOG_SECTIONS,
   DEFAULT_PAGE_SIZE,
-  DEFAULT_SORT,
   FILTER_VALUES_MAX,
   MAX_PAGE,
   PAGE_NUMBER_PATTERN,
   PAGE_SIZES,
   PRICE_FILTER_PATTERN,
   SIZE_FILTER_PATTERN,
-  SORT_OPTIONS,
 } from '../../constants'
 import type {
   CatalogAddress,
@@ -24,6 +22,7 @@ import type {
   CatalogSearchParams,
   CatalogSection,
 } from '../../types'
+import { getDefaultSort, getSortOptions } from '../sort'
 
 export function findCatalogSection(slug: string | undefined) {
   const path = slug === undefined ? ROUTES.CATALOG : `${ROUTES.CATALOG}/${slug}`
@@ -35,6 +34,14 @@ function readValue(value: string | string[] | undefined) {
   if (typeof value !== 'string') return
 
   return value
+}
+
+function readSearch(value: string | undefined) {
+  const search = value?.trim().slice(0, NAME_MAX_LENGTH).trim()
+
+  if (!search) return
+
+  return search
 }
 
 function readPage(value: string | undefined) {
@@ -94,16 +101,19 @@ function readPrices(searchParams: CatalogSearchParams) {
   return { minPrice, maxPrice }
 }
 
-function readSort(value: string | undefined) {
-  const option = SORT_OPTIONS.find((offered) => offered.value === value)
+function readSort(value: string | undefined, search: string | undefined) {
+  const option = getSortOptions(search).find(
+    (offered) => offered.value === value,
+  )
 
-  return option?.value ?? DEFAULT_SORT
+  return option?.value ?? getDefaultSort(search)
 }
 
 export function readCatalogAddress(
   section: CatalogSection,
   searchParams: CatalogSearchParams,
 ): CatalogAddress {
+  const search = readSearch(readValue(searchParams.search))
   const category = readValue(searchParams.category)
   const page = readPage(readValue(searchParams.page))
   const pageSize = readPageSize(readValue(searchParams.pageSize))
@@ -112,10 +122,11 @@ export function readCatalogAddress(
   const colors = readList(searchParams.color, isName)
   const materials = readList(searchParams.material, isName)
   const prices = readPrices(searchParams)
-  const sort = readSort(readValue(searchParams.sort))
+  const sort = readSort(readValue(searchParams.sort), search)
 
   return {
     section,
+    search,
     category,
     sizes,
     colors,
@@ -160,13 +171,15 @@ export function changeAddress(
 }
 
 export function getCatalogHref(address: CatalogAddress) {
-  const { section, sort, page, pageSize } = address
+  const { section, search, sort, page, pageSize } = address
 
   const searchParams = new URLSearchParams()
 
+  if (search) searchParams.set('search', search)
+
   appendFilters(searchParams, address)
 
-  if (sort !== DEFAULT_SORT) searchParams.set('sort', sort)
+  if (sort !== getDefaultSort(search)) searchParams.set('sort', sort)
 
   if (page > 1) searchParams.set('page', String(page))
 

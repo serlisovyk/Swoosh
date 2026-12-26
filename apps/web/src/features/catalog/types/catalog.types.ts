@@ -5,7 +5,12 @@ import type {
   ProductsInput,
 } from '@/shared/graphql/generated'
 
-export type CatalogSort = 'newest' | 'oldest' | 'price-asc' | 'price-desc'
+export type CatalogSort =
+  | 'relevance'
+  | 'newest'
+  | 'oldest'
+  | 'price-asc'
+  | 'price-desc'
 
 export type CatalogFilterValues = Pick<
   CatalogAddress,
@@ -39,11 +44,12 @@ export type CatalogChanges = Partial<Omit<CatalogAddress, 'section' | 'page'>>
 export interface SortOption {
   value: CatalogSort
   label: string
-  productSort: ProductSort
+  productSort?: ProductSort
 }
 
 export interface CatalogAddress {
   section: CatalogSection
+  search: string | undefined
   category: string | undefined
   sizes: string[]
   colors: string[]

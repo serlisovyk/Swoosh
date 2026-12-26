@@ -3,6 +3,7 @@ import { ROUTES } from '@/shared/config'
 
 export const ADDRESS: CatalogAddress = {
   section: { title: 'Catalog', path: ROUTES.CATALOG, filter: {} },
+  search: undefined,
   category: undefined,
   sizes: [],
   colors: [],

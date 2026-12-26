@@ -13,12 +13,14 @@ export function toProductsInput(
   address: CatalogAddress,
   categoryId: string | undefined,
 ): ProductsInput {
-  const { section, sizes, colors, materials, sort, page, pageSize } = address
+  const { section, search, sizes, colors, materials, sort, page, pageSize } =
+    address
 
   const sortOption = SORT_OPTIONS.find((option) => option.value === sort)
 
   return {
     ...section.filter,
+    search,
     categoryIds: categoryId ? [categoryId] : undefined,
     sizes: sizes.map(Number),
     colors,

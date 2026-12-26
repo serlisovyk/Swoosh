@@ -20,6 +20,8 @@ export const FILTER_VALUES_MAX = 50
 
 export const DEFAULT_SORT: CatalogSort = 'newest'
 
+export const SEARCH_SORT: CatalogSort = 'relevance'
+
 export const MAX_PAGE = 10_000
 
 export const PAGE_SIZES = [9, 12, DEFAULT_PAGE_SIZE, 24]
@@ -44,6 +46,11 @@ export const SORT_OPTIONS: SortOption[] = [
     label: 'Price: high to low',
     productSort: 'PRICE_DESC',
   },
+]
+
+export const SEARCH_SORT_OPTIONS: SortOption[] = [
+  { value: SEARCH_SORT, label: 'Most relevant' },
+  ...SORT_OPTIONS,
 ]
 
 export const ALL_CATEGORIES_OPTION = { value: '', label: 'All categories' }

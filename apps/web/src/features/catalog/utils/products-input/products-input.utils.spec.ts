@@ -46,6 +46,15 @@ describe('toProductsInput', () => {
     })
   })
 
+  test('sends the text of a search and leaves its order to the API', () => {
+    const address = { ...ADDRESS, search: 'nike', sort: 'relevance' as const }
+
+    const input = toProductsInput(address, undefined)
+
+    expect(input.search).toBe('nike')
+    expect(input.sort).toBeUndefined()
+  })
+
   test('sends a lowest price of zero', () => {
     const address = { ...ADDRESS, minPrice: 0 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import { ADDRESS } from '@/tests/constants'
+import { NO_FILTERS } from '../../constants'
 import {
   changeAddress,
   findCatalogSection,
@@ -164,6 +165,36 @@ describe('readCatalogAddress', () => {
   })
 })
 
+describe('readCatalogAddress with a search', () => {
+  test('trims the text and puts the most alike first', () => {
+    const address = readCatalogAddress(ALL, { search: '  Air Max  ' })
+
+    expect(address).toEqual({ ...USUAL, search: 'Air Max', sort: 'relevance' })
+  })
+
+  test('cuts the text to 100 characters', () => {
+    const search = `${'a'.repeat(99)} b`
+
+    const address = readCatalogAddress(ALL, { search })
+
+    expect(address.search).toBe('a'.repeat(99))
+  })
+
+  test.each(['', '   ', ['nike', 'puma']])('drops the search %j', (search) => {
+    expect(readCatalogAddress(ALL, { search })).toEqual(USUAL)
+  })
+
+  test.each(['newest', 'price-asc'])('keeps the chosen sort "%s"', (sort) => {
+    const address = readCatalogAddress(ALL, { search: 'nike', sort })
+
+    expect(address.sort).toBe(sort)
+  })
+
+  test('has no most alike without a search', () => {
+    expect(readCatalogAddress(ALL, { sort: 'relevance' }).sort).toBe('newest')
+  })
+})
+
 describe('changeAddress', () => {
   test('puts the changes in and opens the first page', () => {
     const address = { ...USUAL, category: 'running', page: 5 }
@@ -215,9 +246,37 @@ describe('getCatalogHref', () => {
   })
 })
 
+describe('getCatalogHref with a search', () => {
+  const found = { ...USUAL, search: 'air max', sort: 'relevance' as const }
+
+  test('writes the text and not the usual order of a search', () => {
+    expect(getCatalogHref(found)).toBe('/catalog?search=air+max')
+  })
+
+  test('writes the newest first when it is chosen', () => {
+    expect(getCatalogHref({ ...found, sort: 'newest' })).toBe(
+      '/catalog?search=air+max&sort=newest',
+    )
+  })
+
+  test('keeps the text when the filters are reset', () => {
+    const filtered = { ...found, sizes: ['42'], page: 3 }
+
+    const address = changeAddress(filtered, NO_FILTERS)
+
+    expect(getCatalogHref(address)).toBe('/catalog?search=air+max')
+  })
+})
+
 describe('hasFilters', () => {
-  test('says that the sort and the pages are no filters', () => {
-    const address = { ...USUAL, sort: 'oldest' as const, page: 2, pageSize: 9 }
+  test('says that the search, the sort and the pages are no filters', () => {
+    const address = {
+      ...USUAL,
+      search: 'nike',
+      sort: 'oldest' as const,
+      page: 2,
+      pageSize: 9,
+    }
 
     expect(hasFilters(address)).toBe(false)
   })

@@ -28,4 +28,24 @@ describe('CatalogSort', () => {
       scroll: false,
     })
   })
+
+  test('names the usual order of a search and sorts it another way', () => {
+    const address = { ...ADDRESS, search: 'nike', sort: 'relevance' as const }
+
+    render(
+      <CatalogFiltersProvider address={address}>
+        <CatalogSort />
+      </CatalogFiltersProvider>,
+    )
+
+    const sort = screen.getByRole('combobox', { name: 'Sort:' })
+
+    expect(sort.textContent).toBe('Most relevant')
+
+    fireEvent.click(screen.getByRole('option', { name: 'Newest first' }))
+
+    expect(push).toHaveBeenLastCalledWith('/catalog?search=nike&sort=newest', {
+      scroll: false,
+    })
+  })
 })
