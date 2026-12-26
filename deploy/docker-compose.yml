@@ -1,0 +1,71 @@
+name: swoosh-server
+
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+services:
+  postgres:
+    <<: *service
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: swoosh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: swoosh
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U swoosh -d swoosh']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    <<: *service
+    image: ${API_IMAGE:?}
+    env_file: .env
+    environment:
+      PORT: 4100
+      TRUST_PROXY: 1
+      DATABASE_URL: postgresql://swoosh:${POSTGRES_PASSWORD:?}@postgres:5432/swoosh
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:4100/health']
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      start_interval: 1s
+    stop_grace_period: 40s
+
+  nginx:
+    <<: *service
+    image: nginx:1.30-alpine
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./nginx:/etc/nginx/templates:ro
+      - certificates:/etc/letsencrypt:ro
+      - certbot-challenge:/var/www/certbot:ro
+    depends_on:
+      - api
+
+  certbot:
+    profiles: [certbot]
+    image: certbot/certbot:v5.12.1
+    volumes:
+      - certificates:/etc/letsencrypt
+      - certbot-challenge:/var/www/certbot
+
+volumes:
+  postgres-data:
+  certificates:
+  certbot-challenge:
