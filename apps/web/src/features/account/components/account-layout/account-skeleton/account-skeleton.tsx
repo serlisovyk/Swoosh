@@ -8,8 +8,8 @@ export function AccountSkeleton() {
       aria-label="Loading account"
       aria-busy="true"
     >
-      <Skeleton className={styles.greeting} />
-      <Skeleton className={styles.button} />
+      <Skeleton className={styles.title} />
+      <Skeleton className={styles.block} />
     </section>
   )
 }

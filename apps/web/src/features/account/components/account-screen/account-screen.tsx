@@ -2,7 +2,7 @@
 
 import { Heading } from '@swoosh/ui'
 import { useSession } from '@/shared/session'
-import { LogOutButton } from './log-out-button'
+import { AccountMenuList } from '../account-menu-list'
 import styles from './account-screen.module.css'
 
 export function AccountScreen() {
@@ -16,7 +16,9 @@ export function AccountScreen() {
   return (
     <div className={styles.screen}>
       <Heading level={2}>{greeting}</Heading>
-      <LogOutButton />
+      <nav aria-label="Account shortcuts">
+        <AccountMenuList look="tiles" />
+      </nav>
     </div>
   )
 }

@@ -1,0 +1,29 @@
+.opener {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --opener-gap: 8px;
+  --opener-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--opener-gap);
+  min-height: var(--opener-height);
+  border: var(--border-width) solid var(--color-light-grey);
+  font-family: var(--font-family);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-black);
+  text-transform: uppercase;
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+
+  @media (width >= 768px) {
+    display: none;
+  }
+}

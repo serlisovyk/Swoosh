@@ -1,3 +1,22 @@
 .layout {
   composes: page from '@/shared/styles/page.module.css';
 }
+
+.columns {
+  --menu-width: 325px;
+  --columns-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--columns-gap);
+
+  @media (width >= 1200px) {
+    display: grid;
+    grid-template-columns: var(--menu-width) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.content {
+  min-width: 0;
+}

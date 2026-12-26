@@ -1,8 +1,13 @@
 .screen {
-  --screen-gap: 24px;
+  --screen-gap: 16px;
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--screen-gap);
-  justify-items: start;
   overflow-wrap: anywhere;
+
+  & h2 {
+    --heading-size: var(--font-size-large);
+    --heading-line-height: 29px;
+  }
 }

@@ -1,1 +1,7 @@
-export type { SessionUnavailableProps } from './account.types'
+export type {
+  AccountLink,
+  AccountMenuLinkProps,
+  AccountMenuListProps,
+  LogOutButtonProps,
+  SessionUnavailableProps,
+} from './account.types'

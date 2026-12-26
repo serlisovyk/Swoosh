@@ -1,23 +1,23 @@
 .skeleton {
-  --skeleton-gap: 24px;
+  --skeleton-gap: 16px;
 
   display: grid;
   gap: var(--skeleton-gap);
   justify-items: start;
 }
 
-.greeting {
-  --greeting-width: 280px;
-  --greeting-height: 26px;
+.title {
+  --title-width: 280px;
+  --title-height: 29px;
 
-  width: var(--greeting-width);
-  height: var(--greeting-height);
+  width: var(--title-width);
+  height: var(--title-height);
+  max-width: 100%;
 }
 
-.button {
-  --button-width: 160px;
-  --button-height: 50px;
+.block {
+  --block-height: 200px;
 
-  width: var(--button-width);
-  height: var(--button-height);
+  justify-self: stretch;
+  height: var(--block-height);
 }

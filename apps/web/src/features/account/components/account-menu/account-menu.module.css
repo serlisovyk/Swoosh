@@ -1,0 +1,19 @@
+.column {
+  display: none;
+
+  @media (width >= 1200px) {
+    display: block;
+  }
+}
+
+.tiles {
+  display: none;
+
+  @media (width >= 768px) {
+    display: block;
+  }
+
+  @media (width >= 1200px) {
+    display: none;
+  }
+}

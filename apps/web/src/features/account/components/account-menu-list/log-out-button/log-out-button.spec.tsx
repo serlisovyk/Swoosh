@@ -6,6 +6,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react'
 import { SessionProvider } from '@/shared/session'
 import { JANE_ANSWER, REFUSED_ANSWER } from '@/tests/constants'
@@ -15,7 +16,7 @@ import { dismissToast, getToasts } from '@ui/utils'
 const replace = mockRouterReplace()
 
 const { AccountLayout } = await import('../../account-layout')
-const { AccountScreen } = await import('../account-screen')
+const { AccountScreen } = await import('../../account-screen')
 
 function renderAccount() {
   window.history.replaceState(null, '', '/account')
@@ -37,7 +38,11 @@ function renderAccount() {
 }
 
 async function clickLogOut() {
-  fireEvent.click(await screen.findByRole('button', { name: 'Log out' }))
+  await screen.findByText('Welcome, Jane Doe!')
+
+  const menu = screen.getByRole('navigation', { name: 'Account menu' })
+
+  fireEvent.click(within(menu).getByRole('button', { name: 'Log out' }))
 }
 
 describe('LogOutButton', () => {

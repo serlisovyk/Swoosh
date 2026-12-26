@@ -1,8 +1,21 @@
-import { beforeEach, describe, expect, jest, test } from '@jest/globals'
+import { ApolloProvider } from '@apollo/client/react'
+import {
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { Session } from '@/shared/session/types'
 import { LOADING, LOGGED_IN, UNAVAILABLE } from '@/tests/constants'
-import { createSessionWrapper, mockRouterReplace } from '@/tests/utils'
+import {
+  createApiClient,
+  createSessionWrapper,
+  installDialogStubs,
+  mockRouterReplace,
+} from '@/tests/utils'
 
 const replace = mockRouterReplace()
 
@@ -17,15 +30,21 @@ function Orders() {
 }
 
 function renderLayout(session?: Session) {
+  const { client } = createApiClient()
+
   render(
-    <AccountLayout>
-      <Orders />
-    </AccountLayout>,
+    <ApolloProvider client={client}>
+      <AccountLayout>
+        <Orders />
+      </AccountLayout>
+    </ApolloProvider>,
     { wrapper: createSessionWrapper(session) },
   )
 }
 
 describe('AccountLayout', () => {
+  beforeAll(installDialogStubs)
+
   beforeEach(() => {
     replace.mockClear()
     readOrders.mockClear()
@@ -42,6 +61,14 @@ describe('AccountLayout', () => {
     const heading = screen.getByRole('heading', { level: 1 })
 
     expect(heading.textContent).toBe('Account')
+  })
+
+  test('shows the menu before the answer about the session', () => {
+    renderLayout(LOADING)
+
+    expect(
+      screen.getByRole('navigation', { name: 'Account menu' }),
+    ).toBeDefined()
   })
 
   test('shows a placeholder before the answer and asks for nothing', () => {
