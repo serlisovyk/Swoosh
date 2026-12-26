@@ -118,6 +118,14 @@ A request goes one way: resolver or controller, service, repository.
 - The job of a letter is the exception to «ids, not copies»: it holds the rendered letter, so that
   every try sends the same one.
 
+## Telegram
+
+- A message about an event is a method of `TelegramService`, such as `sendRegistration`: callers
+  give data, never text. Its text is in English and built in `common/telegram`; a fixed one is in
+  `telegram.constants.ts`.
+- A message names no person: no name, email, phone or address.
+- The job of a message holds its text, as the job of a letter holds the letter.
+
 ## Files
 
 - A record keeps the id of a file, never its address. The service that saves it takes the file with

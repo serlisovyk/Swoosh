@@ -86,6 +86,9 @@ S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
 
 STRIPE_SECRET_KEY=<secret key of the test mode>
 STRIPE_WEBHOOK_SECRET=<signing secret of the webhook>
+
+TELEGRAM_BOT_TOKEN=<token of the bot>
+TELEGRAM_CHAT_ID=<id of the chat>
 ```
 
 `TURNSTILE_SECRET_KEY` above is Cloudflare's public
@@ -108,6 +111,9 @@ about individual orders.
 
 The two variables of Stripe are filled from your own account: see [Payments](#payments). Outside
 production leave both lines out to run without online payment.
+
+The two variables of Telegram are filled from your own bot: see [Telegram](#telegram). Leave both
+lines out, also in production, to have its messages in the log only.
 
 `S3_ENDPOINT` is left out for AWS S3, `WEB_SERVER_SECRET` may be left out. Every other variable is
 required. With a missing or wrong one the app does not start and lists each by name, without its
@@ -171,6 +177,23 @@ an HTML file and a text file, and the log names it: open the file in a browser. 
 [Resend](https://resend.com) sends it to its real recipient, also in development, and `EMAIL_FROM`
 must be an address of a domain verified there. The log of a refused letter has only the kind of the
 refusal; the reason is in the dashboard of Resend.
+
+## Telegram
+
+A bot writes to one chat about the events of the shop, at the moment about each registration
+([spec](../../ai/superpowers/specs/2026-12-26-telegram-design.md)). It only sends and takes no
+commands. Its messages leave as background jobs. To get them:
+
+1. In Telegram write `/newbot` to [@BotFather](https://t.me/BotFather) and follow it. Put the token
+   that it gives into `TELEGRAM_BOT_TOKEN`: whoever has it controls the bot.
+2. Open the chat with your new bot and send it `/start`. For a group, add the bot to it and send
+   `/start` there.
+3. Open `https://api.telegram.org/bot<token>/getUpdates` and put `message.chat.id` of the answer
+   into `TELEGRAM_CHAT_ID`. The id of a group starts with a minus.
+4. Restart the API.
+
+Without the two variables each message is only written to the log. The log of a failed message has
+the answer of Telegram, such as `401: Unauthorized` for a wrong token.
 
 ## Payments
 

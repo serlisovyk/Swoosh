@@ -28,6 +28,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
+| `.../common/telegram`      | The messages of the bot to the chat of the owner        |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/images`        | Sizes of a picture in WebP, on sharp                    |
 | `.../common/pagination`    | Numbered pages: `PaginationInput`, `PageModel`, offset  |
