@@ -6,4 +6,5 @@ export type {
   ProductGridProps,
   ProductPhotoProps,
   ProductPriceProps,
+  ProductSliderProps,
 } from './product-card.types'

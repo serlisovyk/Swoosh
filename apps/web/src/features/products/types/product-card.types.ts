@@ -14,6 +14,12 @@ export interface ProductGridProps {
   isFirstRowEager?: boolean
 }
 
+export interface ProductSliderProps {
+  heading: string
+  products: ProductCardFragment[]
+  viewAllHref: string
+}
+
 export interface ShownPhoto {
   alt: string
   sizes: PhotoCopy[]
