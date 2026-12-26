@@ -1,0 +1,24 @@
+.group {
+  composes: group from '@/features/product/styles/choice.module.css';
+}
+
+.caption {
+  composes: caption from '@/features/product/styles/choice.module.css';
+
+  --caption-gap: 10px;
+
+  float: left;
+  margin-right: var(--caption-gap);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.name {
+  --name-offset: 10px;
+
+  margin-left: var(--name-offset);
+}

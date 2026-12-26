@@ -90,6 +90,8 @@ describe('ProductContent', () => {
     await renderContent()
 
     expect(screen.getByText('No longer on sale')).toBeTruthy()
+    expect(screen.getByRole('list', { name: 'Colors' })).toBeTruthy()
+    expect(screen.queryByRole('radio')).toBeNull()
     expect(screen.queryByText('$79')).toBeNull()
     expect(screen.queryByText('New')).toBeNull()
   })

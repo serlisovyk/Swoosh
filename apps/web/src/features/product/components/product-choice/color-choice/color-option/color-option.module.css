@@ -1,0 +1,37 @@
+.option {
+  composes: focusVisibleWithinRing from '@ui/styles/interaction.module.css';
+
+  --option-size: 25px;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--option-size);
+  height: var(--option-size);
+  border: var(--border-width) solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:has(:checked) {
+    border-color: var(--color-grey);
+  }
+}
+
+.input {
+  composes: input from '@/features/product/styles/choice.module.css';
+}
+
+.swatch {
+  --swatch-size: 13px;
+
+  box-sizing: border-box;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border: var(--border-width) solid var(--color-silver);
+  border-radius: 50%;
+
+  @media (width >= 1200px) {
+    --swatch-size: 15px;
+  }
+}

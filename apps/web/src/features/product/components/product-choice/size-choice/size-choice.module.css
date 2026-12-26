@@ -1,0 +1,37 @@
+.sizes {
+  position: relative;
+  align-self: stretch;
+}
+
+.group {
+  composes: group from '@/features/product/styles/choice.module.css';
+}
+
+.caption {
+  composes: caption from '@/features/product/styles/choice.module.css';
+
+  --caption-gap: 15px;
+
+  margin-bottom: var(--caption-gap);
+
+  @media (width >= 1200px) {
+    --caption-gap: 20px;
+  }
+}
+
+.options {
+  --size-columns: 4;
+  --size-gap: 10px;
+
+  display: grid;
+  grid-template-columns: repeat(var(--size-columns), minmax(0, 1fr));
+  gap: var(--size-gap);
+
+  @media (width >= 768px) {
+    --size-columns: 6;
+  }
+
+  @media (width >= 1200px) {
+    --size-columns: 7;
+  }
+}

@@ -21,6 +21,8 @@ query Product($slug: String!) {
       name
       hex
       sizes {
+        id
+        size
         stock
       }
     }

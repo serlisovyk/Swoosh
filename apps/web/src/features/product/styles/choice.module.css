@@ -1,0 +1,27 @@
+.group {
+  --choice-font-size: var(--font-size-small);
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--choice-font-size);
+  line-height: var(--line-height-large);
+  color: var(--color-graphite);
+
+  @media (width >= 1200px) {
+    --choice-font-size: var(--font-size-medium);
+  }
+}
+
+.caption {
+  padding: 0;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}

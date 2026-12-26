@@ -2,6 +2,7 @@ import { Heading } from '@swoosh/ui'
 import { ProductColors, ProductPrice } from '@/features/products'
 import { PRODUCT_DETAILS_ID } from '../../constants'
 import type { ProductProps } from '../../types'
+import { ProductChoice } from '../product-choice'
 import styles from './product-summary.module.css'
 
 export function ProductSummary({ product }: ProductProps) {
@@ -16,11 +17,16 @@ export function ProductSummary({ product }: ProductProps) {
           Full description
         </a>
       </div>
-      <ProductColors colors={colors} />
       {isWithdrawn ? (
-        <p className={styles.withdrawn}>No longer on sale</p>
+        <>
+          <ProductColors colors={colors} />
+          <p className={styles.withdrawn}>No longer on sale</p>
+        </>
       ) : (
-        <ProductPrice product={product} />
+        <>
+          <ProductChoice colors={colors} />
+          <ProductPrice product={product} />
+        </>
       )}
     </div>
   )

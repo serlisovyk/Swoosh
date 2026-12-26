@@ -37,6 +37,15 @@
   height: 72px;
 }
 
+.colors {
+  width: 60%;
+  height: 25px;
+}
+
+.sizes {
+  height: 141px;
+}
+
 .price {
   width: 30%;
   height: 26px;

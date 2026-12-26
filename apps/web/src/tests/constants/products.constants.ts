@@ -62,13 +62,21 @@ export const RUNNER_PRODUCT: NonNullable<ProductQuery['product']> = {
       __typename: 'ProductColor',
       name: 'Black',
       hex: '#000000',
-      sizes: [{ __typename: 'ProductSize', stock: 2 }],
+      sizes: [
+        { __typename: 'ProductSize', id: 'black-41', size: 41, stock: 2 },
+        { __typename: 'ProductSize', id: 'black-42', size: 42, stock: 0 },
+        { __typename: 'ProductSize', id: 'black-43', size: 43, stock: 1 },
+      ],
     },
     {
       __typename: 'ProductColor',
       name: 'White',
       hex: '#ffffff',
-      sizes: [{ __typename: 'ProductSize', stock: 0 }],
+      sizes: [
+        { __typename: 'ProductSize', id: 'white-41', size: 41, stock: 0 },
+        { __typename: 'ProductSize', id: 'white-42', size: 42, stock: 1 },
+        { __typename: 'ProductSize', id: 'white-43', size: 43, stock: 4 },
+      ],
     },
   ],
   photos: ['from the side', 'from above'].map((view) => ({

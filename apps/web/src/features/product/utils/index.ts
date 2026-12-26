@@ -1,1 +1,1 @@
-export { hasStock } from './stock.utils'
+export { hasStock, pickStartColor } from './stock.utils'

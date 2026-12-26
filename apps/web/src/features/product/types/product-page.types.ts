@@ -3,6 +3,10 @@ import type { RoutePageProps } from '@/shared/types'
 
 export type Product = NonNullable<ProductQuery['product']>
 
+export type ProductColor = Product['colors'][number]
+
+export type ProductSize = ProductColor['sizes'][number]
+
 export interface ProductScreenProps {
   params: RoutePageProps<'PRODUCT'>['params']
 }
@@ -13,6 +17,36 @@ export interface ProductGalleryProps {
 
 export interface ProductProps {
   product: Product
+}
+
+export interface ProductChoiceProps {
+  colors: Product['colors']
+}
+
+export interface ColorChoiceProps {
+  colors: Product['colors']
+  chosenColor: ProductColor | undefined
+  onChoose: (color: ProductColor) => void
+}
+
+export interface ColorOptionProps {
+  color: ProductColor
+  groupName: string
+  isChosen: boolean
+  onChoose: (color: ProductColor) => void
+}
+
+export interface SizeChoiceProps {
+  sizes: ProductColor['sizes']
+  chosenSize: ProductSize | undefined
+  onChoose: (size: ProductSize) => void
+}
+
+export interface SizeOptionProps {
+  size: ProductSize
+  groupName: string
+  isChosen: boolean
+  onChoose: (size: ProductSize) => void
 }
 
 export interface CharacteristicProps {

@@ -1,0 +1,33 @@
+.option {
+  composes: focusVisibleWithinRing from '@ui/styles/interaction.module.css';
+
+  --option-height: 46px;
+  --option-radius: 5px;
+  --sold-out-background: #f4f4f4;
+  --sold-out-color: #b3b3b3;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--option-height);
+  border: var(--border-width) solid var(--color-light-grey);
+  border-radius: var(--option-radius);
+  cursor: pointer;
+
+  &:has(:checked) {
+    border-color: var(--color-light-black);
+    color: var(--color-white);
+    background-color: var(--color-light-black);
+  }
+
+  &:has(:disabled) {
+    color: var(--sold-out-color);
+    background-color: var(--sold-out-background);
+    cursor: default;
+  }
+}
+
+.input {
+  composes: input from '@/features/product/styles/choice.module.css';
+}
