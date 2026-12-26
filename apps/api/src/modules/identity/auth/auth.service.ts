@@ -1,6 +1,7 @@
 import { Injectable, Logger, UnauthorizedException } from '@nestjs/common'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { TelegramService } from '@/common/telegram'
 import { ValidationException } from '@/common/validation'
 import {
   UsersService,
@@ -32,6 +33,7 @@ export class AuthService {
     private readonly emailConfirmationService: EmailConfirmationService,
     private readonly authRepository: AuthRepository,
     private readonly databaseService: DatabaseService,
+    private readonly telegramService: TelegramService,
     jobsService: JobsService,
   ) {
     jobsService.register({
@@ -51,6 +53,8 @@ export class AuthService {
     const user = await this.usersService.create(input, USER_ROLE.USER)
 
     await this.queueConfirmationLetter(user.id)
+
+    await this.queueRegistrationMessage()
 
     return this.openSession(user)
   }
@@ -153,6 +157,14 @@ export class AuthService {
       await this.emailConfirmationService.requestLink(userId)
     } catch (error) {
       this.logger.error('The confirmation letter was not queued', error)
+    }
+  }
+
+  private async queueRegistrationMessage(): Promise<void> {
+    try {
+      await this.telegramService.sendRegistration()
+    } catch (error) {
+      this.logger.error('The registration message was not queued', error)
     }
   }
 

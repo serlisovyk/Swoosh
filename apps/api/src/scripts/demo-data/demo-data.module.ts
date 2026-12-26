@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common'
 import { ConfigModule } from '@/common/config'
 import { DatabaseModule } from '@/common/database'
 import { StorageModule } from '@/common/storage'
+import { TelegramModule } from '@/common/telegram'
 import { BlogModule } from '@/modules/blog'
 import { CategoriesModule } from '@/modules/catalog/categories'
 import { ProductsModule } from '@/modules/catalog/products'
@@ -19,6 +20,7 @@ import { LocalServicesModule } from './local-services.module'
     DatabaseModule,
     StorageModule,
     LocalServicesModule,
+    TelegramModule,
     UsersModule,
     UploadsModule,
     CategoriesModule,
