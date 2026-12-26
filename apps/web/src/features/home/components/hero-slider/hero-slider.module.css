@@ -1,0 +1,18 @@
+.hero {
+  --hero-ring-room: calc(var(--focus-ring-width) * 2);
+  --hero-arrows-bottom: 32px;
+
+  margin-inline: calc(var(--hero-ring-room) * -1);
+
+  @media (width >= 768px) {
+    --slider-round-align: flex-start;
+    --slider-round-margin: calc(
+        (var(--slider-round-size) + var(--hero-arrows-bottom)) * -1
+      )
+      0 var(--hero-arrows-bottom) var(--hero-ring-room);
+  }
+
+  @media (width >= 1200px) {
+    --hero-arrows-bottom: 64px;
+  }
+}

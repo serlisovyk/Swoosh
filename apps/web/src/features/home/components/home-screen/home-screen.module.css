@@ -1,0 +1,3 @@
+.screen {
+  composes: container from '@/shared/styles/container.module.css';
+}
