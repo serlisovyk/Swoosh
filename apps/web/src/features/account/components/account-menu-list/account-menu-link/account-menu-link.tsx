@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Icon } from '@swoosh/ui'
+import { getMenuCurrent } from '../../../utils'
 import type { AccountMenuLinkProps } from '../../../types'
 
 export function AccountMenuLink({
@@ -13,12 +14,14 @@ export function AccountMenuLink({
   const { label, href, icon } = link
   const pathname = usePathname()
 
+  const current = getMenuCurrent(pathname, href)
+
   return (
     <li>
       <Link
         href={href}
         className={className}
-        aria-current={pathname === href ? 'page' : undefined}
+        aria-current={current}
         onClick={onChoose}
       >
         <Icon name={icon} />

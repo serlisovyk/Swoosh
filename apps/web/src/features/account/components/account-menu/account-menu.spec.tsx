@@ -63,6 +63,18 @@ describe('AccountMenu', () => {
     expect(marked).toEqual(['Edit profile'])
   })
 
+  test('keeps My orders marked on the page of an order', () => {
+    renderMenu('/account/orders/order-11')
+
+    const menu = screen.getByRole('navigation', { name: 'Account menu' })
+    const marked = within(menu)
+      .getAllByRole('link')
+      .filter((link) => link.hasAttribute('aria-current'))
+      .map((link) => link.textContent)
+
+    expect(marked).toEqual(['My orders'])
+  })
+
   test('has no button of the drawer on the account home', () => {
     renderMenu('/account')
 

@@ -10,3 +10,13 @@
   gap: var(--details-gap);
   color: var(--color-grey);
 }
+
+.name {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -3,15 +3,23 @@ import type { Badge } from '@swoosh/ui'
 import type {
   DeliveryMethod,
   MyOrdersQuery,
+  OrderPageFieldsFragment,
   OrderStatus,
   PaymentMethod,
+  PaymentStatus,
 } from '@/shared/graphql/generated'
+import type { RoutePageProps } from '@/shared/types'
 
 export type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
+
+export type DetailedOrder = OrderPageFieldsFragment
+
+export type OrderAddress = NonNullable<DetailedOrder['address']>
 
 export interface OrderTableItem {
   name: string
   slug: string
+  productSlug?: string | null
   color: string
   size: number
   quantity: number
@@ -28,6 +36,7 @@ export interface OrderTableContent {
   deliveryMethod: DeliveryMethod
   shop: { name: string } | null
   paymentMethod: PaymentMethod
+  paymentStatus?: PaymentStatus | null
   total: number
 }
 
@@ -54,4 +63,21 @@ export interface OrderHistoryListProps {
 
 export interface OrderHistoryItemProps {
   order: ListedOrder
+}
+
+export interface AccountOrderProps {
+  params: RoutePageProps<'ACCOUNT_ORDER'>['params']
+}
+
+export interface OrderDetailsViewProps {
+  order: DetailedOrder
+  isInAccount: boolean
+}
+
+export interface OrderRecipientProps {
+  order: DetailedOrder
+}
+
+export interface OrderNotFoundProps {
+  headingLevel?: 1 | 3
 }

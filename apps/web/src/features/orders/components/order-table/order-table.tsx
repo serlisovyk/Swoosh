@@ -1,5 +1,9 @@
 import { formatPrice } from '@swoosh/shared'
-import { DELIVERY_METHOD_LABELS, PAYMENT_METHOD_LABELS } from '../../constants'
+import {
+  DELIVERY_METHOD_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS,
+} from '../../constants'
 import type { OrderTableProps } from '../../types'
 import { OrderItemRow } from './order-item-row'
 import styles from './order-table.module.css'
@@ -15,6 +19,7 @@ export function OrderTable({ order }: OrderTableProps) {
     deliveryMethod,
     shop,
     paymentMethod,
+    paymentStatus,
     total,
   } = order
 
@@ -65,6 +70,12 @@ export function OrderTable({ order }: OrderTableProps) {
           <th scope="row">Payment method:</th>
           <td>{PAYMENT_METHOD_LABELS[paymentMethod]}</td>
         </tr>
+        {paymentStatus && (
+          <tr>
+            <th scope="row">Payment status:</th>
+            <td>{PAYMENT_STATUS_LABELS[paymentStatus]}</td>
+          </tr>
+        )}
         <tr className={styles.total}>
           <th scope="row">Total:</th>
           <td>{formatPrice(total)}</td>

@@ -1,0 +1,69 @@
+.order {
+  --order-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--order-gap);
+}
+
+.header {
+  --header-gap: 8px 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--header-gap);
+}
+
+.number {
+  --heading-size: var(--font-size-medium);
+  --heading-line-height: var(--line-height-medium);
+}
+
+h1.number {
+  --heading-size: var(--font-size-large);
+  --heading-line-height: 29px;
+}
+
+.back {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --back-gap: 4px;
+  --back-padding: 10px 16px;
+  --back-background: #f9f9f9;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--back-gap);
+  padding: var(--back-padding);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-extra-small);
+  color: var(--color-dark-black);
+  text-decoration: none;
+  text-transform: uppercase;
+  background-color: var(--back-background);
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+}
+
+.placed {
+  --placed-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--placed-gap);
+  width: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+
+  & strong {
+    color: var(--color-dark-black);
+  }
+}

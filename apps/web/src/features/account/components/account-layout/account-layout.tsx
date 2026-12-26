@@ -13,7 +13,9 @@ export function AccountLayout({ children }: PropsWithChildren) {
       <Breadcrumbs as={Link} links={[HOME_LINK]} current="Account" />
       <Heading level={1}>Account</Heading>
       <div className={styles.columns}>
-        <AccountMenu />
+        <Suspense fallback={<div />}>
+          <AccountMenu />
+        </Suspense>
         <div className={styles.content}>
           <Suspense fallback={<AccountSkeleton />}>
             <AccountGuard>{children}</AccountGuard>

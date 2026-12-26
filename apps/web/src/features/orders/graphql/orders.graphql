@@ -10,3 +10,51 @@ query MyOrders($input: MyOrdersInput!) {
     }
   }
 }
+
+fragment OrderPageFields on OrderDetails {
+  id
+  number
+  createdAt
+  status
+  paymentMethod
+  paymentStatus
+  deliveryMethod
+  shop {
+    name
+    address
+  }
+  items {
+    name
+    slug
+    productSlug
+    color
+    size
+    quantity
+    sum
+  }
+  subtotal
+  discount
+  promoCode
+  promoDiscount
+  deliveryPrice
+  total
+  firstName
+  lastName
+  email
+  phone
+  comment
+  address {
+    company
+    region
+    city
+    street
+    house
+    postalCode
+  }
+}
+
+query MyOrder($id: ID!) {
+  myOrder(id: $id) {
+    ...OrderPageFields
+  }
+}

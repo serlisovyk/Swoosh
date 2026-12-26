@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { ButtonLink, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
+import type { OrderNotFoundProps } from '../../types'
 import styles from './order-not-found.module.css'
 
-export function OrderNotFound() {
+export function OrderNotFound({ headingLevel = 1 }: OrderNotFoundProps) {
   return (
     <div className={styles.notFound}>
-      <Heading level={1}>Order not found</Heading>
+      <Heading level={headingLevel}>Order not found</Heading>
       <ButtonLink
         as={Link}
         href={ROUTES.CATALOG}

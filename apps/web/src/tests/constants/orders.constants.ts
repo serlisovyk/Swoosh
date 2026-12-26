@@ -1,4 +1,7 @@
-import type { MyOrdersQuery } from '@/shared/graphql/generated'
+import type {
+  MyOrdersQuery,
+  OrderPageFieldsFragment,
+} from '@/shared/graphql/generated'
 
 export const LISTED_ORDER: MyOrdersQuery['myOrders']['items'][number] = {
   __typename: 'Order',
@@ -7,4 +10,81 @@ export const LISTED_ORDER: MyOrdersQuery['myOrders']['items'][number] = {
   createdAt: '2026-12-26T10:00:00.000Z',
   status: 'PROCESSING',
   total: 15300,
+}
+
+export const PICKUP_ORDER: OrderPageFieldsFragment = {
+  __typename: 'OrderDetails',
+  id: 'order-11',
+  number: 10011,
+  createdAt: '2026-12-26T10:00:00.000Z',
+  status: 'PROCESSING',
+  paymentMethod: 'CASH',
+  paymentStatus: null,
+  deliveryMethod: 'PICKUP',
+  shop: {
+    __typename: 'OrderShop',
+    name: 'Swoosh Harbor',
+    address: '1 Harbor Street',
+  },
+  items: [
+    {
+      __typename: 'OrderDetailsItem',
+      name: 'Runner',
+      slug: 'runner',
+      productSlug: 'runner-2',
+      color: 'Black',
+      size: 41,
+      quantity: 2,
+      sum: 15800,
+    },
+  ],
+  subtotal: 16800,
+  discount: 1000,
+  promoCode: 'WINTER',
+  promoDiscount: 500,
+  deliveryPrice: 0,
+  total: 15300,
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
+  phone: '12025550123',
+  comment: null,
+  address: null,
+}
+
+export const COURIER_ORDER: OrderPageFieldsFragment = {
+  ...PICKUP_ORDER,
+  status: 'COMPLETED',
+  paymentMethod: 'ONLINE',
+  paymentStatus: 'PAID',
+  deliveryMethod: 'COURIER',
+  shop: null,
+  items: [
+    {
+      __typename: 'OrderDetailsItem',
+      name: 'Walker',
+      slug: 'walker',
+      productSlug: null,
+      color: 'White',
+      size: 39.5,
+      quantity: 1,
+      sum: 9000,
+    },
+  ],
+  subtotal: 9000,
+  discount: 0,
+  promoCode: null,
+  promoDiscount: 0,
+  deliveryPrice: 900,
+  total: 9900,
+  comment: 'Call before the delivery.',
+  address: {
+    __typename: 'Address',
+    company: null,
+    region: 'North',
+    city: 'Springfield',
+    street: 'Oak Street',
+    house: '12, flat 4',
+    postalCode: '55501',
+  },
 }
