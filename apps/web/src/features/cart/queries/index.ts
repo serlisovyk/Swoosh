@@ -1,3 +1,4 @@
+export { useAddToCartMutation } from './use-add-to-cart-mutation'
 export { useCartQuery } from './use-cart-query'
 export { useChangeCartItemMutation } from './use-change-cart-item-mutation'
 export { useClearCartMutation } from './use-clear-cart-mutation'

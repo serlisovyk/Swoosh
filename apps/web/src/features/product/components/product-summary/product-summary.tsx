@@ -23,10 +23,9 @@ export function ProductSummary({ product }: ProductProps) {
           <p className={styles.withdrawn}>No longer on sale</p>
         </>
       ) : (
-        <>
-          <ProductChoice colors={colors} />
+        <ProductChoice colors={colors}>
           <ProductPrice product={product} />
-        </>
+        </ProductChoice>
       )}
     </div>
   )

@@ -4,13 +4,22 @@ import { SizeGuide } from '../../size-guide'
 import { SizeOption } from './size-option'
 import styles from './size-choice.module.css'
 
-export function SizeChoice({ sizes, chosenSize, onChoose }: SizeChoiceProps) {
+export function SizeChoice({
+  sizes,
+  chosenSize,
+  isSizeMissing,
+  onChoose,
+}: SizeChoiceProps) {
   const groupName = useId()
+  const messageId = useId()
 
   return (
     <div className={styles.sizes}>
       <SizeGuide />
-      <fieldset className={styles.group}>
+      <fieldset
+        className={styles.group}
+        aria-describedby={isSizeMissing ? messageId : undefined}
+      >
         <legend className={styles.caption}>Size (EU):</legend>
         <div className={styles.options}>
           {sizes.map((size) => (
@@ -24,6 +33,11 @@ export function SizeChoice({ sizes, chosenSize, onChoose }: SizeChoiceProps) {
           ))}
         </div>
       </fieldset>
+      {isSizeMissing && (
+        <p id={messageId} className={styles.missing} role="alert">
+          Choose a size
+        </p>
+      )}
     </div>
   )
 }

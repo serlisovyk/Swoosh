@@ -7,8 +7,13 @@ import {
   test,
 } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { RUNNER_PRODUCT } from '@/tests/constants'
-import { installDialogStubs, mockNextImage } from '@/tests/utils'
+import { EMPTY_CART, RUNNER_PRODUCT } from '@/tests/constants'
+import {
+  createApiClient,
+  createApiWrapper,
+  installDialogStubs,
+  mockNextImage,
+} from '@/tests/utils'
 
 const getProduct = jest.fn<(slug: string) => Promise<unknown>>()
 
@@ -21,7 +26,12 @@ const { ProductContent } = await import('./product-content')
 async function renderContent() {
   const params = Promise.resolve({ slug: 'runner' })
 
-  render(await ProductContent({ params }))
+  const api = createApiClient()
+  api.answer.mockReturnValue({ data: { cart: EMPTY_CART } })
+
+  render(await ProductContent({ params }), {
+    wrapper: createApiWrapper(api.client),
+  })
 }
 
 beforeAll(installDialogStubs)

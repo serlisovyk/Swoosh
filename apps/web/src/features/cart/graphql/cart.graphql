@@ -46,3 +46,9 @@ mutation ClearCart {
     ...CartFields
   }
 }
+
+mutation AddToCart($input: CartItemQuantityInput!) {
+  addToCart(input: $input) {
+    ...CartFields
+  }
+}

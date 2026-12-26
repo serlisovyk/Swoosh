@@ -20,3 +20,13 @@ export interface CartUnavailableProps {
   message: string
   onRetry: () => Promise<void>
 }
+
+export interface SizeToAdd {
+  id: string
+  stock: number
+}
+
+export interface AddToCartProps {
+  size: SizeToAdd | undefined
+  onSizeMissing: () => void
+}

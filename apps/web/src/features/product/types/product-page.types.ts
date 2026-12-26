@@ -1,3 +1,4 @@
+import type { PropsWithChildren } from 'react'
 import type { ProductQuery } from '@/shared/graphql/generated'
 import type { RoutePageProps } from '@/shared/types'
 
@@ -19,7 +20,7 @@ export interface ProductProps {
   product: Product
 }
 
-export interface ProductChoiceProps {
+export interface ProductChoiceProps extends PropsWithChildren {
   colors: Product['colors']
 }
 
@@ -39,6 +40,7 @@ export interface ColorOptionProps {
 export interface SizeChoiceProps {
   sizes: ProductColor['sizes']
   chosenSize: ProductSize | undefined
+  isSizeMissing: boolean
   onChoose: (size: ProductSize) => void
 }
 

@@ -35,3 +35,12 @@
     --size-columns: 7;
   }
 }
+
+.missing {
+  --missing-gap: 10px;
+
+  margin: var(--missing-gap) 0 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-red);
+}

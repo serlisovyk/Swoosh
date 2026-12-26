@@ -5,3 +5,20 @@
   line-height: var(--line-height-medium);
   color: var(--color-dark-black);
 }
+
+.purchase {
+  --purchase-gap: 16px 24px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--purchase-gap);
+
+  @media (width >= 1200px) {
+    --purchase-gap: 30px 24px;
+
+    & > p {
+      flex-basis: 100%;
+    }
+  }
+}
