@@ -14,6 +14,7 @@ describe('ProductPhoto', () => {
     const image = screen.getByRole('img', {
       name: 'A black runner from the side',
     })
+
     const sources = image.getAttribute('srcset')
 
     expect(sources).toContain('http://localhost:8334/runner-360.webp')

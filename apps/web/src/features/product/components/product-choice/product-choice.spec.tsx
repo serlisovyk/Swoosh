@@ -45,6 +45,7 @@ describe('ProductChoice', () => {
     renderChoice()
 
     const sizes = screen.getByRole('group', { name: 'Size (EU):' })
+
     const chosen = screen.getAllByRole<HTMLInputElement>('radio', {
       checked: true,
     })

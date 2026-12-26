@@ -109,6 +109,7 @@ describe.each(Object.values(PAGES))('the page $path', (page) => {
     replace.mockImplementation((address) =>
       window.history.replaceState(null, '', address),
     )
+
     const api = renderPage(page)
     api.answer.mockReturnValueOnce(page.answer)
     api.answer.mockReturnValue(JANE_ANSWER)
@@ -188,6 +189,7 @@ describe('the page /confirm-email-change', () => {
 
   test('says that another account has taken the email', async () => {
     const api = renderPage(PAGES.change)
+
     api.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { email: 'TAKEN' }),
     )

@@ -60,7 +60,9 @@ describe('ReviewCard', () => {
     render(<ReviewCard review={PHOTOGRAPHED_REVIEW} />)
 
     const name = 'Photo 1 of the review by Jane D.'
+
     fireEvent.click(screen.getByRole('button', { name }))
+
     const dialog = screen.getByRole('dialog', { name: 'Review photo' })
 
     expect(within(dialog).getByRole('img', { name })).toBeTruthy()

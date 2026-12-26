@@ -81,6 +81,7 @@ describe('ForgotPasswordScreen', () => {
   test('shows the form again on the next visit', async () => {
     const page = renderScreen()
     page.answer.mockReturnValue(SENT_ANSWER)
+
     submit()
 
     await screen.findByRole('status')

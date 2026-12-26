@@ -38,6 +38,7 @@ describe('CookieNotice', () => {
     expect(queryNotice()).toBeNull()
 
     unmount()
+
     render(<CookieNotice />)
 
     expect(queryNotice()).toBeNull()
@@ -54,6 +55,7 @@ describe('CookieNotice', () => {
     jest.spyOn(Storage.prototype, 'setItem').mockImplementation(refuse)
 
     render(<CookieNotice />)
+
     fireEvent.click(screen.getByRole('button', { name: 'Accept and close' }))
 
     expect(queryNotice()).toBeNull()

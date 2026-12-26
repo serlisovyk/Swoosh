@@ -142,6 +142,7 @@ describe('CartContent', () => {
     )
 
     answer.mockReturnValueOnce(answerCart())
+
     fireEvent.click(retry)
 
     expect(await screen.findByRole('link', { name: 'Runner' })).toBeTruthy()
@@ -164,9 +165,11 @@ describe('CartContent', () => {
     const remove = await screen.findByRole('button', {
       name: 'Remove Runner, size 41',
     })
+
     answer.mockReturnValueOnce({
       data: { removeCartItem: { ...CART, items: [TRAINER_LINE] } },
     })
+
     fireEvent.click(remove)
 
     await screen.findByRole('link', { name: 'Trainer' })
@@ -183,6 +186,7 @@ describe('CartContent', () => {
 
     const clear = await screen.findByRole('button', { name: 'Clear cart' })
     answer.mockReturnValueOnce({ data: { clearCart: EMPTY_CART } })
+
     fireEvent.click(clear)
 
     expect(
@@ -196,6 +200,7 @@ describe('CartContent', () => {
       quantity: 1,
       maxQuantity: 10,
     })
+
     answer.mockReturnValueOnce(answerChange(6))
 
     for (let press = 0; press < 5; press += 1) increase()
@@ -256,11 +261,13 @@ describe('CartContent', () => {
 
   test('reads the cart again when the product left the sale', async () => {
     const { answer } = await renderLine()
+
     const withdrawn = {
       ...RUNNER_LINE,
       state: 'WITHDRAWN' as const,
       maxQuantity: 0,
     }
+
     answer.mockReturnValueOnce(createRefusal('NOT_FOUND'))
     answer.mockReturnValueOnce(answerCart([withdrawn]))
 
@@ -297,9 +304,11 @@ describe('CartContent', () => {
     answer.mockReturnValueOnce({ data: { removeCartItem: EMPTY_CART } })
 
     increase()
+
     fireEvent.click(
       screen.getByRole('button', { name: 'Remove Runner, size 41' }),
     )
+
     await wait(PAUSE_MS + 10)
 
     expect(request).toHaveBeenCalledTimes(2)

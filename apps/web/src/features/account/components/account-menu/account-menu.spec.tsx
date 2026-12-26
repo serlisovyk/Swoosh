@@ -36,6 +36,7 @@ describe('AccountMenu', () => {
     renderMenu('/account')
 
     const menu = screen.getByRole('navigation', { name: 'Account menu' })
+
     const links = within(menu)
       .getAllByRole('link')
       .map((link) => [link.textContent, link.getAttribute('href')])
@@ -55,6 +56,7 @@ describe('AccountMenu', () => {
     renderMenu('/account/profile')
 
     const menu = screen.getByRole('navigation', { name: 'Account menu' })
+
     const marked = within(menu)
       .getAllByRole('link')
       .filter((link) => link.getAttribute('aria-current') === 'page')
@@ -67,6 +69,7 @@ describe('AccountMenu', () => {
     renderMenu('/account/orders/order-11')
 
     const menu = screen.getByRole('navigation', { name: 'Account menu' })
+
     const marked = within(menu)
       .getAllByRole('link')
       .filter((link) => link.hasAttribute('aria-current'))

@@ -82,6 +82,7 @@ describe('EmailedOrderScreen', () => {
     const retry = await screen.findByRole('button', { name: 'Try again' })
 
     answer.mockReturnValueOnce(ORDER_ANSWER)
+
     fireEvent.click(retry)
 
     expect(await screen.findByRole('table')).toBeDefined()

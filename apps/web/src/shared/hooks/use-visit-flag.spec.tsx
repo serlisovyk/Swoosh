@@ -41,6 +41,7 @@ describe('useVisitFlag', () => {
         <Letter />
       </Activity>,
     )
+
     rerender(
       <Activity mode="visible">
         <Letter />

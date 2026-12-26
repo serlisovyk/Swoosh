@@ -100,8 +100,10 @@ describe('ProfileScreen', () => {
   test('saves and shows the new name everywhere', async () => {
     const page = await renderScreen()
     page.answer.mockReturnValueOnce(savedAnswer('Janet Doe', '15550100'))
+
     type('Name', ' Janet Doe ')
     type('Phone', '+1 (555) 01-00')
+
     const save = screen.getByRole('button', { name: 'Save' })
 
     fireEvent.click(save)
@@ -126,6 +128,7 @@ describe('ProfileScreen', () => {
   test('clears a value by an empty field', async () => {
     const page = await renderScreen()
     page.answer.mockReturnValueOnce(savedAnswer(null, null))
+
     type('Name', '  ')
     type('Phone', '')
 
@@ -144,6 +147,7 @@ describe('ProfileScreen', () => {
 
   test('brings the present values back after a cancel', async () => {
     const page = await renderScreen()
+
     type('Name', 'Janet')
     type('Phone', '1')
 
@@ -158,6 +162,7 @@ describe('ProfileScreen', () => {
 
   test('brings them back after a refused submit too', async () => {
     const page = await renderScreen()
+
     type('Phone', '12a')
 
     click('Save')
@@ -178,6 +183,7 @@ describe('ProfileScreen', () => {
   test('says why the profile was not saved and keeps what was typed', async () => {
     const page = await renderScreen()
     page.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
+
     type('Name', 'Janet')
 
     click('Save')
@@ -191,6 +197,7 @@ describe('ProfileScreen', () => {
   test('asks for a new email and says where the letter went', async () => {
     const page = await renderScreen()
     page.answer.mockReturnValueOnce({ data: { requestEmailChange: true } })
+
     type('New email *', ' janet@example.com ')
     type('Current password *', 'qwerty1235')
 
@@ -215,6 +222,7 @@ describe('ProfileScreen', () => {
     ['email', 'TAKEN', 'An account with this email already exists.'],
   ])('shows %s: %s under its field', async (field, code, message) => {
     const page = await renderScreen()
+
     page.answer.mockReturnValueOnce({
       errors: [
         {
@@ -226,6 +234,7 @@ describe('ProfileScreen', () => {
         },
       ],
     })
+
     type('New email *', 'janet@example.com')
     type('Current password *', 'qwerty1235')
 
@@ -237,6 +246,7 @@ describe('ProfileScreen', () => {
 
   test('keeps each form of the page to itself', async () => {
     const page = await renderScreen()
+
     type('Name', 'Janet')
 
     click('Change email')

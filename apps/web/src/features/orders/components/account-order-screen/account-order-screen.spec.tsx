@@ -118,6 +118,7 @@ describe('AccountOrderScreen', () => {
 
   test('reads the status again each time the order is opened', async () => {
     const api = await renderOrder(PICKUP_ORDER)
+
     await screen.findByText('Processing')
     cleanup()
 
@@ -149,6 +150,7 @@ describe('AccountOrderScreen', () => {
     const retry = await screen.findByRole('button', { name: 'Try again' })
 
     answer.mockReturnValueOnce({ data: { myOrder: PICKUP_ORDER } })
+
     fireEvent.click(retry)
 
     expect(await screen.findByRole('table')).toBeDefined()

@@ -59,6 +59,7 @@ describe('CheckoutForm', () => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValueOnce(ORDER_ANSWER)
     page.answer.mockReturnValueOnce(EMPTY_CART_ANSWER)
+
     fillOrderForm()
 
     placeOrder()
@@ -97,6 +98,7 @@ describe('CheckoutForm', () => {
   test('sends the chosen shop, payment, comment and password', async () => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValue(createRefusal('INTERNAL'))
+
     fillOrderForm()
     check(/^Swoosh Hill/)
     check(/^In cash/)
@@ -121,6 +123,7 @@ describe('CheckoutForm', () => {
   test('sends no password once the box is unmarked', async () => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValue(createRefusal('INTERNAL'))
+
     fillOrderForm()
     check(/^Create an account/)
     typeInto(/^Password/, 'qwerty1235')
@@ -135,6 +138,7 @@ describe('CheckoutForm', () => {
 
   test('says what is wrong with empty fields and sends nothing', async () => {
     const page = await renderForm(CheckoutContent)
+
     check(/^Create an account/)
 
     placeOrder()
@@ -160,6 +164,7 @@ describe('CheckoutForm', () => {
 
   test('refuses too long names and a wrong email', async () => {
     const page = await renderForm(CheckoutContent)
+
     fillOrderForm()
     typeInto(/^First name/, 'a'.repeat(50))
     typeInto(/^Email/, 'jane')
@@ -176,9 +181,11 @@ describe('CheckoutForm', () => {
 
   test('keeps what was typed and puts a refused field in focus', async () => {
     const page = await renderForm(CheckoutContent)
+
     page.answer.mockReturnValueOnce(
       createRefusal('VALIDATION_FAILED', { lastName: 'INVALID' }),
     )
+
     fillOrderForm()
     check(/^Swoosh Hill/)
     check(/^In cash/)
@@ -187,6 +194,7 @@ describe('CheckoutForm', () => {
     placeOrder()
 
     await screen.findByText('A name cannot contain a web address.')
+
     await waitFor(() =>
       expect(document.activeElement).toBe(getInput(/^Last name/)),
     )
@@ -202,9 +210,11 @@ describe('CheckoutForm', () => {
 
   test('says at the shops that a shop is refused', async () => {
     const page = await renderForm(CheckoutContent)
+
     page.answer.mockReturnValueOnce(
       createRefusal('VALIDATION_FAILED', { shopId: 'INVALID' }),
     )
+
     fillOrderForm()
 
     placeOrder()
@@ -229,11 +239,14 @@ describe('CheckoutForm', () => {
     const page = await renderForm(CheckoutContent)
     const changedLine = { ...RUNNER_LINE, name: 'Racer' }
     page.answer.mockReturnValueOnce(createRefusal('VALIDATION_FAILED', fields))
+
     page.answer.mockReturnValueOnce({
       data: { cart: { ...CART, items: [changedLine], total: 9900 } },
     })
+
     for (const answer of afterCart) page.answer.mockReturnValueOnce(answer)
     page.answer.mockReturnValueOnce(createRefusal('INTERNAL'))
+
     fillOrderForm()
 
     placeOrder()
@@ -253,10 +266,13 @@ describe('CheckoutForm', () => {
 
   test('leads to the cart when the order finds it empty', async () => {
     const page = await renderForm(CheckoutContent)
+
     page.answer.mockReturnValueOnce(
       createRefusal('VALIDATION_FAILED', { cart: 'REQUIRED' }),
     )
+
     page.answer.mockReturnValueOnce(EMPTY_CART_ANSWER)
+
     fillOrderForm()
 
     placeOrder()
@@ -278,6 +294,7 @@ describe('CheckoutForm', () => {
   ])('says about %s', async (_case, answer, text) => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValueOnce(answer)
+
     fillOrderForm()
 
     placeOrder()
@@ -290,6 +307,7 @@ describe('CheckoutForm', () => {
     page.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
     page.answer.mockReturnValueOnce(ORDER_ANSWER)
     page.answer.mockReturnValueOnce(EMPTY_CART_ANSWER)
+
     fillOrderForm()
     placeOrder()
     await screen.findByRole('alert')
@@ -307,6 +325,7 @@ describe('CheckoutForm', () => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValue(new TypeError('Failed to fetch'))
     page.delay.mockReturnValue(20)
+
     fillOrderForm()
 
     placeOrder()
@@ -319,17 +338,22 @@ describe('CheckoutForm', () => {
 
   test('saves a waiting quantity and orders nothing before a new press', async () => {
     const page = await renderForm(CheckoutContent)
+
     const changedCart = {
       ...CART,
       items: [{ ...RUNNER_LINE, quantity: 3 }],
       total: 23700,
     }
+
     page.answer.mockReturnValueOnce({ data: { changeCartItem: changedCart } })
     page.answer.mockReturnValueOnce(createRefusal('INTERNAL'))
+
     fillOrderForm()
+
     const [increase] = screen.getAllByRole('button', {
       name: 'Increase quantity',
     })
+
     fireEvent.click(increase ?? document.body)
 
     placeOrder()

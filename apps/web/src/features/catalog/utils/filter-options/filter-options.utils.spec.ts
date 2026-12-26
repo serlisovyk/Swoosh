@@ -22,6 +22,7 @@ describe('toFilterOptions', () => {
       colors: ['Pink'],
       materials: ['Felt'],
     }
+
     const sandals = { name: 'Sandals', slug: 'sandals' }
 
     const options = toFilterOptions(PRODUCT_FILTERS, address, sandals)

@@ -30,6 +30,7 @@ describe('readPublicEnv', () => {
     jest.spyOn(URL, 'parse').mockImplementation(() => {
       throw new TypeError('URL.parse is not a function')
     })
+
     setEnv({})
 
     const env = readPublicEnv()

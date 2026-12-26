@@ -102,14 +102,18 @@ describe('FavoritesLink', () => {
 
   test('sends the list of the browser after a sign-in and removes it', async () => {
     storeGuestIds(FIRST_PRODUCT_ID)
+
     const api = renderLink(REFUSED_ANSWER)
+
     await findLink('Favorites, 1 product')
 
     api.answers.CurrentUser = JANE_ANSWER
+
     api.answers.FavoriteProductIds = listIds([
       FIRST_PRODUCT_ID,
       SECOND_PRODUCT_ID,
     ])
+
     await act(() =>
       api.client.refetchQueries({ include: [CurrentUserDocument] }),
     )
@@ -126,7 +130,9 @@ describe('FavoritesLink', () => {
 
   test('keeps the list after a failure and sends it at the next load', async () => {
     storeGuestIds(FIRST_PRODUCT_ID)
+
     const failed = renderLink(JANE_ANSWER)
+
     failed.answers.AddFavorites = new TypeError('Failed to fetch')
 
     await waitFor(() => expect(countCalls(failed, 'AddFavorites')).toBe(1))
@@ -135,6 +141,7 @@ describe('FavoritesLink', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toContain(FIRST_PRODUCT_ID)
 
     cleanup()
+
     const next = renderLink(JANE_ANSWER, [FIRST_PRODUCT_ID])
 
     await waitFor(() => expect(localStorage.getItem(STORAGE_KEY)).toBe('[]'))
@@ -144,6 +151,7 @@ describe('FavoritesLink', () => {
 
   test('counts those of the browser again after a sign-out', async () => {
     const api = renderLink(JANE_ANSWER, [FIRST_PRODUCT_ID, SECOND_PRODUCT_ID])
+
     await findLink('Favorites, 2 products')
 
     api.answers.CurrentUser = REFUSED_ANSWER

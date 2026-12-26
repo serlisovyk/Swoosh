@@ -120,6 +120,7 @@ describe('ContactPanel', () => {
   test('is empty again on the next visit', async () => {
     const page = renderForm()
     page.answer.mockReturnValue(SENT_ANSWER)
+
     submit()
 
     await screen.findByRole('status')
@@ -153,6 +154,7 @@ describe('ContactPanel', () => {
 
   test('puts the refusal of a field under it', async () => {
     const page = renderForm()
+
     page.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { email: 'INVALID' }),
     )

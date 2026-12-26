@@ -109,9 +109,11 @@ describe('useFavorites', () => {
     jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('Blocked')
     })
+
     jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('Blocked')
     })
+
     const { result } = renderFavorites()
 
     act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
@@ -165,7 +167,9 @@ describe('useFavorites', () => {
 
   test('changes a favorite of the account at once', async () => {
     const { result, api } = renderAccount([])
+
     await waitFor(() => expect(result.current.isLoading).toBe(false))
+
     api.delay.mockReturnValue(20)
 
     act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
@@ -189,6 +193,7 @@ describe('useFavorites', () => {
       [FIRST_PRODUCT_ID],
       createRefusal('TOO_MANY_REQUESTS'),
     )
+
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
     act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
@@ -200,7 +205,9 @@ describe('useFavorites', () => {
 
   test('ends quick presses on one heart in what is seen', async () => {
     const { result, api } = renderAccount([])
+
     await waitFor(() => expect(result.current.isLoading).toBe(false))
+
     api.delay.mockReturnValue(100)
     api.answer.mockReturnValueOnce(ADDED)
     api.answer.mockReturnValueOnce(REMOVED)
@@ -225,7 +232,9 @@ describe('useFavorites', () => {
 
   test('changes two hearts without one waiting for the other', async () => {
     const { result, api } = renderAccount([])
+
     await waitFor(() => expect(result.current.isLoading).toBe(false))
+
     api.delay.mockReturnValueOnce(40)
 
     act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
@@ -245,6 +254,7 @@ describe('useFavorites', () => {
     api.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
     api.answer.mockReturnValue(listIds([FIRST_PRODUCT_ID]))
     const { result } = renderFavorites(LOGGED_IN, api)
+
     await waitFor(() => expect(result.current.errorMessage).toBeDefined())
 
     await act(() => result.current.retry())

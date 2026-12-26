@@ -37,6 +37,7 @@ describe('NavLink', () => {
   ])('on %s a link to %s has aria-current %s', (address, href, current) => {
     const [pathname = '', search = ''] = address.split('?')
     usePathname.mockReturnValue(pathname)
+
     window.history.replaceState(null, '', `?${search}`)
 
     render(<NavLink href={href}>Link</NavLink>)

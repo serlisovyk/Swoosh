@@ -56,6 +56,7 @@ describe('EmailNotice', () => {
 
   test('says why the letter was not sent', async () => {
     const { answer } = renderNotice()
+
     answer.mockReturnValue({
       errors: [
         {

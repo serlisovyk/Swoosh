@@ -116,6 +116,7 @@ describe('RegisterScreen', () => {
     const page = await renderForm()
     page.answer.mockReturnValueOnce({ data: { register: JANE } })
     page.answer.mockReturnValue(JANE_ANSWER)
+
     fillForm()
 
     submit()
@@ -139,6 +140,7 @@ describe('RegisterScreen', () => {
     const page = await renderForm()
     page.answer.mockReturnValueOnce({ data: { register: JANE } })
     page.answer.mockReturnValue(JANE_ANSWER)
+
     fillForm()
     type(/^Name/, '  ')
     type(/^Phone/, '')
@@ -159,6 +161,7 @@ describe('RegisterScreen', () => {
 
   test('says that the email is taken and keeps all but the passwords', async () => {
     const page = await renderForm()
+
     page.answer.mockReturnValue({
       errors: [
         {
@@ -170,6 +173,7 @@ describe('RegisterScreen', () => {
         },
       ],
     })
+
     fillForm()
 
     submit()
@@ -188,11 +192,14 @@ describe('RegisterScreen', () => {
   test('sends once when pressed twice', async () => {
     const page = await renderForm()
     page.answer.mockReturnValue(new TypeError('Failed to fetch'))
+
     fillForm()
 
     submit()
+
     const button = screen.getByRole('button', { name: 'Create account' })
     const isBlocked = button.getAttribute('aria-disabled')
+
     fireEvent.click(button)
 
     await screen.findByRole('alert')
@@ -216,6 +223,7 @@ describe('RegisterScreen', () => {
 
   test('refuses a too long name and passwords that differ', async () => {
     const page = await renderForm()
+
     fillForm()
     type(/^Name/, 'a'.repeat(101))
     type(/^Password again/, 'qwerty1236')
@@ -230,6 +238,7 @@ describe('RegisterScreen', () => {
 
   test('says of a short password only under the password', async () => {
     await renderForm()
+
     fillForm()
     type(/^Password \*$/, '123')
     type(/^Password again/, '123')
@@ -245,6 +254,7 @@ describe('RegisterScreen', () => {
 
   test('does not register without a consent', async () => {
     const page = await renderForm()
+
     fillForm()
     fireEvent.click(screen.getByRole('checkbox'))
 

@@ -132,6 +132,7 @@ describe('CatalogMenu', () => {
     fireEvent.blur(button, {
       relatedTarget: within(panel).getByRole('link', { name: 'New' }),
     })
+
     fireEvent.blur(button)
 
     expect(togglePopover).not.toHaveBeenCalled()
@@ -170,6 +171,7 @@ describe('CatalogMenu', () => {
     render(<CatalogMenu />, { wrapper })
 
     fireEvent.click(getBurger())
+
     fireEvent.submit(
       screen.getByRole('searchbox', { name: 'Search the catalog' }),
     )

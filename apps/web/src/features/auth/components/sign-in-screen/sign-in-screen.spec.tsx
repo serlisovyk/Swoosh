@@ -106,6 +106,7 @@ describe('SignInScreen', () => {
     ['/sign-in?returnTo=%2Fregister', '/account'],
   ])('leads a signed-in person from %s to %s', async (address, target) => {
     window.history.replaceState(null, '', address)
+
     const api = createApiClient()
     api.answer.mockReturnValue(JANE_ANSWER)
 
@@ -158,8 +159,10 @@ describe('SignInScreen', () => {
     page.answer.mockReturnValue(createRefusal('TOO_MANY_REQUESTS'))
 
     submit()
+
     const button = screen.getByRole('button', { name: 'Sign in to account' })
     const isBlocked = button.getAttribute('aria-disabled')
+
     fireEvent.click(button)
 
     await screen.findByRole('alert')
@@ -217,6 +220,7 @@ describe('SignInScreen', () => {
 
   test('shows an error of the API under its field', async () => {
     const page = await renderForm()
+
     page.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { email: 'INVALID' }),
     )
@@ -232,6 +236,7 @@ describe('SignInScreen', () => {
 
   test('has the form when the shop cannot be reached', async () => {
     window.history.replaceState(null, '', '/sign-in')
+
     const api = createApiClient()
     api.answer.mockReturnValue(new TypeError('Failed to fetch'))
 

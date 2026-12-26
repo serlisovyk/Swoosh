@@ -118,6 +118,7 @@ describe('CustomOrderPanel', () => {
 
   test('keeps what was typed when the session is read later', () => {
     const page = renderPanel(UNAVAILABLE)
+
     type(/Your name/, 'John Doe')
 
     page.changeSession(LOGGED_IN)
@@ -210,6 +211,7 @@ describe('CustomOrderPanel', () => {
   test('is empty again on the next visit', async () => {
     const page = renderPanel()
     page.answer.mockReturnValue(SENT_ANSWER)
+
     submit()
 
     await screen.findByRole('status')
@@ -241,6 +243,7 @@ describe('CustomOrderPanel', () => {
 
   test('puts the refusal of a field under it', async () => {
     const page = renderPanel()
+
     page.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { phone: 'INVALID' }),
     )

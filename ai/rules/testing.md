@@ -37,6 +37,21 @@ library.
 - A hook with one call takes one line, with `void` when the call returns something:
   `beforeEach(() => void jest.useFakeTimers())`. A function without arguments is passed as it is,
   one hook for each: `beforeAll(installPopoverStubs)`. A blank line follows `render(...)`.
+- The part before the action is not one block either. A blank line stands between the stubs and what
+  the person does, before a `const` that is found on the page, and around a statement of several
+  lines. Calls of one line and one kind, such as the filling of a form, stay together:
+
+  ```ts
+  renderMyReview(LOGGED_IN, api)
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Leave a review' }))
+
+  const dialog = screen.getByRole('dialog', { name: 'Leave a review' })
+
+  chooseStars(dialog, 5)
+  write(dialog, 'Fits well.')
+  ```
+
 - Above `describe` a blank line stands before and after each `jest.unstable_mockModule` and each
   `await import`.
 - A test creates its own data and does not depend on `.env` or on another test.

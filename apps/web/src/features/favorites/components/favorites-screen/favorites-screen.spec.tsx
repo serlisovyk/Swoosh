@@ -130,7 +130,9 @@ describe('FavoritesScreen', () => {
 
   test('shows the cards of a guest by their ids', async () => {
     storeGuestIds(FIRST_PRODUCT_ID, SECOND_PRODUCT_ID)
+
     const api = createApiClient()
+
     api.answer.mockReturnValue({
       data: { productsByIds: makePage([RUNNER_CARD, WALKER_CARD]) },
     })
@@ -153,14 +155,19 @@ describe('FavoritesScreen', () => {
 
   test('takes a card off the list of a guest by its heart', async () => {
     storeGuestIds(FIRST_PRODUCT_ID, SECOND_PRODUCT_ID)
+
     const api = createApiClient()
+
     api.answer.mockReturnValueOnce({
       data: { productsByIds: makePage([RUNNER_CARD, WALKER_CARD]) },
     })
+
     api.answer.mockReturnValue({
       data: { productsByIds: makePage([WALKER_CARD]) },
     })
+
     renderScreen(GUEST, api)
+
     await waitFor(() => expect(getCardNames()).toHaveLength(2))
 
     pressHeart('Runner')
@@ -188,10 +195,13 @@ describe('FavoritesScreen', () => {
 
   test('takes a card off the list of the account by its heart', async () => {
     let cards = [RUNNER_CARD, WALKER_CARD]
+
     const api = answerAccount([FIRST_PRODUCT_ID, SECOND_PRODUCT_ID], () => ({
       data: { favorites: makePage(cards) },
     }))
+
     renderScreen(LOGGED_IN, api)
+
     await waitFor(() => expect(getCardNames()).toHaveLength(2))
 
     cards = [WALKER_CARD]
@@ -207,6 +217,7 @@ describe('FavoritesScreen', () => {
 
   test('reads the page of the address', async () => {
     window.history.replaceState(null, '', '/favorites?page=2')
+
     const api = answerAccount([FIRST_PRODUCT_ID], () => ({
       data: { favorites: makePage([RUNNER_CARD], 13) },
     }))
@@ -224,11 +235,15 @@ describe('FavoritesScreen', () => {
 
   test('goes back from the last page when its last product is taken off', async () => {
     window.history.replaceState(null, '', '/favorites?page=2')
+
     let favorites = makePage([RUNNER_CARD], 13)
+
     const api = answerAccount([FIRST_PRODUCT_ID, SECOND_PRODUCT_ID], () => ({
       data: { favorites },
     }))
+
     renderScreen(LOGGED_IN, api)
+
     await waitFor(() => expect(getCardNames()).toHaveLength(1))
 
     favorites = makePage([], 12)
@@ -240,6 +255,7 @@ describe('FavoritesScreen', () => {
   test('goes to the last page from one past it', async () => {
     window.history.replaceState(null, '', '/favorites?page=9')
     storeGuestIds(FIRST_PRODUCT_ID)
+
     const api = createApiClient()
     api.answer.mockReturnValue({ data: { productsByIds: makePage([], 13) } })
 
@@ -252,6 +268,7 @@ describe('FavoritesScreen', () => {
 
   test('is empty when every favorite is withdrawn', async () => {
     storeGuestIds(FIRST_PRODUCT_ID)
+
     const api = createApiClient()
     api.answer.mockReturnValue({ data: { productsByIds: makePage([]) } })
 
@@ -262,12 +279,16 @@ describe('FavoritesScreen', () => {
 
   test('says that the cards cannot be read and tries again', async () => {
     storeGuestIds(FIRST_PRODUCT_ID)
+
     const api = createApiClient()
     api.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
+
     api.answer.mockReturnValue({
       data: { productsByIds: makePage([RUNNER_CARD]) },
     })
+
     renderScreen(GUEST, api)
+
     await screen.findByRole('alert')
 
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))

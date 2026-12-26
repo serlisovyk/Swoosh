@@ -123,6 +123,7 @@ describe('OrderPlacedScreen', () => {
     )
 
     answer.mockReturnValueOnce(ORDER_ANSWER)
+
     fireEvent.click(retry)
 
     expect(await screen.findByRole('table')).toBeTruthy()

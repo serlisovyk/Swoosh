@@ -95,7 +95,9 @@ describe('ReviewList', () => {
 
   test('brings the start of the list into view and focus on another page', async () => {
     const scrollIntoView = jest.fn()
+
     HTMLElement.prototype.scrollIntoView = scrollIntoView
+
     renderList()
 
     openPage(2)
@@ -107,8 +109,10 @@ describe('ReviewList', () => {
 
   test('reads the first page again when the person comes back to it', async () => {
     const api = renderList()
+
     openPage(2)
     await screen.findByText('Second page')
+
     api.answer.mockReturnValue(answerPage('First page anew'))
 
     openPage(1)
@@ -118,8 +122,10 @@ describe('ReviewList', () => {
 
   test('goes to page 1 in another order', async () => {
     const api = renderList()
+
     openPage(2)
     await screen.findByText('Second page')
+
     api.answer.mockReturnValue(answerPage('Best first'))
 
     chooseSort('Highest rating')
@@ -133,6 +139,7 @@ describe('ReviewList', () => {
     jest.useFakeTimers()
     const api = renderList()
     api.delay.mockReturnValueOnce(1000).mockReturnValueOnce(10)
+
     api.answer
       .mockReturnValueOnce(answerPage('Late page'))
       .mockReturnValueOnce(answerPage('Third page'))
@@ -150,6 +157,7 @@ describe('ReviewList', () => {
   test('says that a page failed and reads it again', async () => {
     const api = renderList()
     api.answer.mockReturnValueOnce(new TypeError('fetch failed'))
+
     openPage(2)
     await screen.findByRole('alert')
 

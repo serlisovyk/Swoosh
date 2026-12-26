@@ -150,6 +150,7 @@ describe('OrderHistoryScreen', () => {
 
   test('reads the orders again each time the list is opened', async () => {
     const api = renderScreen(makePage([CANCELLED_ORDER]))
+
     await waitFor(() => expect(getRows()).toHaveLength(1))
     cleanup()
 
@@ -163,6 +164,7 @@ describe('OrderHistoryScreen', () => {
     const retry = await screen.findByRole('button', { name: 'Try again' })
 
     api.answer.mockReturnValueOnce(makePage([LISTED_ORDER]))
+
     fireEvent.click(retry)
 
     await waitFor(() => expect(getRows()).toHaveLength(1))

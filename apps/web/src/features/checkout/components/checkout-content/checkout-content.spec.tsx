@@ -100,12 +100,15 @@ describe('CheckoutContent', () => {
     const page = await renderForm(CheckoutContent)
     page.answer.mockReturnValueOnce(ORDER_ANSWER)
     page.answer.mockReturnValueOnce(CART_ANSWER)
+
     fillOrderForm()
     placeOrder()
     await waitFor(() => expect(replace).toHaveBeenCalled())
 
     page.leaveAndReturn()
+
     page.answer.mockReturnValueOnce(createRefusal('INTERNAL'))
+
     await screen.findByRole('form', { name: 'Order' })
     fillOrderForm()
     placeOrder()
@@ -118,6 +121,7 @@ describe('CheckoutContent', () => {
 
   test('sends no order on Enter in a quantity', async () => {
     await renderForm(CheckoutContent)
+
     const quantity = screen.getByRole('textbox', {
       name: 'Quantity of Runner, size 41',
     })
@@ -137,6 +141,7 @@ describe('CheckoutContent', () => {
 
   test('shows a text and tries again when the session is unknown', async () => {
     const retrySession = jest.fn(() => Promise.resolve())
+
     await renderCheckout(CheckoutContent, {
       ...UNAVAILABLE,
       retry: retrySession,
@@ -165,6 +170,7 @@ describe('CheckoutContent', () => {
 
     const retry = await screen.findByRole('button', { name: 'Try again' })
     page.answer.mockReturnValueOnce(CART_ANSWER)
+
     fireEvent.click(retry)
 
     expect(await screen.findByRole('form', { name: 'Order' })).toBeTruthy()

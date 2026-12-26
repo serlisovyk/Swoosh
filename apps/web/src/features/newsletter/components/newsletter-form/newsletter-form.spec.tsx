@@ -100,6 +100,7 @@ describe('NewsletterForm', () => {
 
   test('puts the refusal of the email under it', async () => {
     const api = renderForm()
+
     api.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { email: 'INVALID' }),
     )

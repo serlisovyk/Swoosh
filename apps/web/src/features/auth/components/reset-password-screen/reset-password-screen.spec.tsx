@@ -128,10 +128,12 @@ describe('ResetPasswordScreen', () => {
 
   test('shows a signed-in browser as a guest without a message', async () => {
     window.history.replaceState(null, '', '/reset-password?token=secret')
+
     const api = createApiClient()
     api.answer.mockReturnValueOnce(JANE_ANSWER)
     api.answer.mockReturnValueOnce(RESET_ANSWER)
     api.answer.mockReturnValue(REFUSED_ANSWER)
+
     render(
       <ApolloProvider client={api.client}>
         <SessionProvider>
@@ -154,6 +156,7 @@ describe('ResetPasswordScreen', () => {
 
   test('keeps the form after a weak password', async () => {
     const page = renderScreen()
+
     page.answer.mockReturnValue(
       createRefusal('VALIDATION_FAILED', { password: 'TOO_SHORT' }),
     )

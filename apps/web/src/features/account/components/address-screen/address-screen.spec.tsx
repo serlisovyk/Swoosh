@@ -169,6 +169,7 @@ describe('AddressScreen', () => {
 
   test('forgets what was typed after a cancel', async () => {
     const api = await openScreen(ADDRESS)
+
     click('Edit')
 
     expect(getInput('City').value).toBe('Springfield')
@@ -234,6 +235,7 @@ describe('AddressScreen', () => {
 
   test('puts a refusal of the API under its field', async () => {
     const api = await openScreen(ADDRESS)
+
     api.answer.mockReturnValueOnce({
       errors: [
         {
@@ -245,6 +247,7 @@ describe('AddressScreen', () => {
         },
       ],
     })
+
     click('Edit')
     type('City', 'Shelbyville')
 
@@ -260,6 +263,7 @@ describe('AddressScreen', () => {
 
   test('refuses a long value before asking the API', async () => {
     const api = await openScreen(null)
+
     click('Add address')
     type('Company', 'a'.repeat(101))
     type('City', `${'a'.repeat(100)} `)
@@ -276,6 +280,7 @@ describe('AddressScreen', () => {
   test('says why the address was not saved', async () => {
     const api = await openScreen(null)
     api.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
+
     click('Add address')
     type('City', 'Springfield')
 
@@ -300,9 +305,11 @@ describe('AddressScreen', () => {
 
   test('says why the address cannot be shown and tries again', async () => {
     const api = createApiClient()
+
     api.answer
       .mockReturnValueOnce(new TypeError('Failed to fetch'))
       .mockReturnValueOnce(savedAnswer(ADDRESS))
+
     renderScreen(api)
     const alert = await screen.findByRole('alert')
 
@@ -315,10 +322,13 @@ describe('AddressScreen', () => {
 
   test('does not show the address to the next person', async () => {
     const api = await openScreen(ADDRESS)
+
     cleanup()
+
     api.answer.mockReturnValueOnce(savedAnswer(null))
 
     await endSession(api.client)
+
     renderScreen(api)
 
     expect(screen.queryByText('Springfield')).toBeNull()

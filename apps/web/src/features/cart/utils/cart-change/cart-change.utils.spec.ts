@@ -18,6 +18,7 @@ describe('settleCartChanges', () => {
     const send = jest.fn(async () => undefined)
 
     void changeCart(client, send)
+
     const wasChanging = await settleCartChanges()
 
     expect(wasChanging).toBe(true)

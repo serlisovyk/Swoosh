@@ -189,6 +189,7 @@ describe('CartSummary', () => {
     const { answer } = await renderCart()
     answer.mockReturnValueOnce(answerApplied())
     answer.mockReturnValueOnce({ data: { removePromoCode: CART } })
+
     apply('SALE10')
 
     fireEvent.click(
@@ -204,9 +205,11 @@ describe('CartSummary', () => {
   test('applies a code after the quantity that is on its way', async () => {
     const { answer, delay, request } = await renderCart(ONE_LINE_CART)
     const items = [{ ...RUNNER_LINE, quantity: 3 }]
+
     answer.mockReturnValueOnce({
       data: { changeCartItem: { ...CART, items } },
     })
+
     answer.mockReturnValueOnce(answerApplied({ ...CART_WITH_CODE, items }))
     delay.mockReturnValueOnce(1000)
     jest.useFakeTimers()
@@ -228,12 +231,15 @@ describe('CartSummary', () => {
   test('keeps a waiting quantity when a code is applied first', async () => {
     const { answer, request } = await renderCart(ONE_LINE_CART)
     const items = [{ ...RUNNER_LINE, quantity: 3 }]
+
     answer.mockReturnValueOnce(
       answerApplied({ ...CART_WITH_CODE, items: [RUNNER_LINE] }),
     )
+
     answer.mockReturnValueOnce({
       data: { changeCartItem: { ...CART_WITH_CODE, items } },
     })
+
     jest.useFakeTimers()
 
     increase()

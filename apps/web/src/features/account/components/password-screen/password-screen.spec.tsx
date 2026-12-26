@@ -56,6 +56,7 @@ describe('PasswordScreen', () => {
   test('changes the password, says what ended and empties the form', async () => {
     const api = renderScreen()
     api.answer.mockReturnValue({ data: { changePassword: true } })
+
     fillForm()
 
     submit()
@@ -72,6 +73,7 @@ describe('PasswordScreen', () => {
 
   test('shows a wrong current password under its field', async () => {
     const api = renderScreen()
+
     api.answer.mockReturnValue({
       errors: [
         {
@@ -83,11 +85,13 @@ describe('PasswordScreen', () => {
         },
       ],
     })
+
     fillForm()
 
     submit()
 
     await screen.findByText('The current password is wrong.')
+
     await waitFor(() =>
       expect(document.activeElement).toBe(getInput('Current password *')),
     )
@@ -102,6 +106,7 @@ describe('PasswordScreen', () => {
 
   test('checks the new password before the request', async () => {
     const api = renderScreen()
+
     fillForm('qwerty0000')
 
     submit()
