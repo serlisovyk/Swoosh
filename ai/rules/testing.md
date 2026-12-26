@@ -37,6 +37,8 @@ library.
 - A hook with one call takes one line, with `void` when the call returns something:
   `beforeEach(() => void jest.useFakeTimers())`. A function without arguments is passed as it is,
   one hook for each: `beforeAll(installPopoverStubs)`. A blank line follows `render(...)`.
+- Above `describe` a blank line stands before and after each `jest.unstable_mockModule` and each
+  `await import`.
 - A test creates its own data and does not depend on `.env` or on another test.
 - Test data is in English and names nobody real: Jane Doe, `jane@example.com`. Letters outside ASCII
   appear only where they are what is tested.

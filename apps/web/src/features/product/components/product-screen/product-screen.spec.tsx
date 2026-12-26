@@ -7,6 +7,7 @@ const UNFINISHED = new Promise<never>(() => {})
 const ProductContent = jest.fn<() => ReactNode>()
 
 jest.unstable_mockModule('../product-content', () => ({ ProductContent }))
+
 jest.unstable_mockModule('../similar-products', () => ({
   SimilarProducts: () => use(UNFINISHED),
 }))

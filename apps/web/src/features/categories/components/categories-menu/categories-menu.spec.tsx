@@ -13,6 +13,7 @@ const readCategories = jest.fn<typeof getCategories>()
 jest.unstable_mockModule('../../api', () => ({
   getCategories: readCategories,
 }))
+
 mockPathname()
 
 const { CategoriesMenu } = await import('./categories-menu')

@@ -23,6 +23,7 @@ export function HeroSlide({ slide, isFirst }: HeroSlideProps) {
           className={styles.image}
           src={slide.picture}
           alt=""
+          aria-hidden
           sizes="(width >= 1200px) 812px, (width >= 768px) 50vw, 100vw"
           loading={isFirst ? 'eager' : 'lazy'}
           fetchPriority={isFirst ? 'high' : 'auto'}

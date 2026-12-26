@@ -11,6 +11,7 @@ const getProduct = jest.fn<(slug: string) => Promise<unknown>>()
 const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
 
 jest.unstable_mockModule('../../api', () => ({ getProduct }))
+
 jest.unstable_mockModule('@/features/catalog', () => ({ getProducts }))
 
 await mockNextImage()

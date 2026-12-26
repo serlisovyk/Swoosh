@@ -22,6 +22,7 @@ const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
 const getProductFilters = jest.fn<() => Promise<unknown>>()
 
 jest.unstable_mockModule('@/features/categories', () => ({ getCategories }))
+
 jest.unstable_mockModule('../../api', () => ({
   getProducts,
   getProductFilters,

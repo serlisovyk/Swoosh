@@ -158,7 +158,7 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 - Every field has a visible label; every other control has a name from its text or `aria-label`.
 - A field with an error has `aria-invalid` and points to its message, which stands under the field.
 - Everything works from the keyboard, and the focus is visible.
-- One `h1` per page, no skipped heading levels. An image has a meaningful `alt`, or an empty one
-  when it is decoration.
+- One `h1` per page, no skipped heading levels. An image has an `alt` that says what is on it; a
+  decoration has `aria-hidden` next to its empty `alt`.
 - Where the design breaks a contrast rule on purpose, the exception covers that one component and is
   written down.
