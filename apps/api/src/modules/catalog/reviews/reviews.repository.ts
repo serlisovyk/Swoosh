@@ -42,6 +42,12 @@ export class ReviewsRepository {
     return this.selectPage(window, order, filter)
   }
 
+  countPending(): Promise<number> {
+    const isPending = eq(reviews.status, REVIEW_STATUS.PENDING)
+
+    return this.databaseService.db.$count(reviews, isPending)
+  }
+
   async findVersion(id: string): Promise<number | undefined> {
     const [review] = await this.databaseService.db
       .select({ version: reviews.version })

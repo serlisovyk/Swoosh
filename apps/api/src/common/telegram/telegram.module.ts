@@ -3,16 +3,15 @@ import { ConfigService } from '@nestjs/config'
 import { TelegrafModule } from 'nestjs-telegraf'
 import { getEnv, type AppEnv } from '@/common/config'
 import { TelegramService } from './telegram.service'
+import { getTelegrafConfig } from './telegram.config'
 
 @Global()
 @Module({
   imports: [
     TelegrafModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (configService: ConfigService<AppEnv, true>) => ({
-        token: getEnv(configService, 'telegram')?.botToken ?? '',
-        launchOptions: false,
-      }),
+      useFactory: (configService: ConfigService<AppEnv, true>) =>
+        getTelegrafConfig(getEnv(configService, 'telegram')),
     }),
   ],
   providers: [TelegramService],

@@ -67,6 +67,10 @@ export class ReviewsService {
     return { items: toReviews(items, photos), total }
   }
 
+  countPending(): Promise<number> {
+    return this.reviewsRepository.countPending()
+  }
+
   async findMine(user: User, productId: string): Promise<MyReview> {
     const review = await this.reviewsRepository.findByAuthor(user.id, productId)
 

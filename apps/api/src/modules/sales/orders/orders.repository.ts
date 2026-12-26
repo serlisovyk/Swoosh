@@ -2,13 +2,17 @@ import { Injectable } from '@nestjs/common'
 import {
   and,
   asc,
+  count,
   desc,
   eq,
+  gte,
   inArray,
   isNull,
   lte,
+  ne,
   notInArray,
   or,
+  sql,
   type SQL,
 } from 'drizzle-orm'
 import {
@@ -32,6 +36,7 @@ import type {
   OrderLine,
   OrderRow,
   OrderStatusChange,
+  OrderTotals,
   OrderWithItems,
   StatusGuard,
 } from './orders.types'
@@ -86,6 +91,36 @@ export class OrdersRepository {
       .for('no key update')
 
     return order
+  }
+
+  async sumPlacedSince(since: Date): Promise<OrderTotals> {
+    const { db } = this.databaseService
+
+    const lines = db
+      .select({
+        sum: sql`sum(${orderItems.price} * ${orderItems.quantity})`.as('sum'),
+      })
+      .from(orderItems)
+      .where(eq(orderItems.orderId, orders.id))
+      .as('lines')
+
+    const orderTotal = sql`${lines.sum} - ${orders.promoDiscount} + ${orders.deliveryPrice}`
+
+    const isPlaced = and(
+      gte(orders.createdAt, since),
+      ne(orders.status, ORDER_STATUS.CANCELLED),
+    )
+
+    const [totals] = await db
+      .select({
+        count: count(),
+        total: sql`coalesce(sum(${orderTotal}), 0)`.mapWith(Number),
+      })
+      .from(orders)
+      .innerJoinLateral(lines, sql`true`)
+      .where(isPlaced)
+
+    return totals ?? { count: 0, total: 0 }
   }
 
   async findUnpaidIds(createdBefore: Date, limit: number): Promise<string[]> {

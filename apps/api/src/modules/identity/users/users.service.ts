@@ -49,6 +49,10 @@ export class UsersService {
     return user
   }
 
+  countCreatedSince(since: Date): Promise<number> {
+    return this.usersRepository.countCreatedSince(since)
+  }
+
   hashPassword(password: string): Promise<string> {
     return hash(password)
   }

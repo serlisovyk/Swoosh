@@ -36,6 +36,11 @@ export interface OrderSums {
   total: number
 }
 
+export interface OrderTotals {
+  count: number
+  total: number
+}
+
 export interface StatusGuard {
   sources: OrderStatus[]
   barredPaymentStatuses: PaymentStatus[]

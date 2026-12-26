@@ -5,7 +5,10 @@ import type { Page, PageWindow } from '@/common/pagination'
 import { individualOrders } from './individual-orders.tables'
 import type { IndividualOrderInput } from './individual-orders.input'
 import type { IndividualOrder } from './individual-orders.models'
-import type { IndividualOrderStatus } from './individual-orders.enums'
+import {
+  INDIVIDUAL_ORDER_STATUS,
+  type IndividualOrderStatus,
+} from './individual-orders.enums'
 
 @Injectable()
 export class IndividualOrdersRepository {
@@ -36,6 +39,12 @@ export class IndividualOrdersRepository {
     ])
 
     return { items, total }
+  }
+
+  countNew(): Promise<number> {
+    const isNew = eq(individualOrders.status, INDIVIDUAL_ORDER_STATUS.NEW)
+
+    return this.databaseService.db.$count(individualOrders, isNew)
   }
 
   async updateStatus(

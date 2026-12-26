@@ -38,6 +38,10 @@ export class IndividualOrdersService {
     return this.individualOrdersRepository.findPage(status, toPageWindow(input))
   }
 
+  countNew(): Promise<number> {
+    return this.individualOrdersRepository.countNew()
+  }
+
   async changeStatus(
     id: string,
     { status }: IndividualOrderStatusInput,

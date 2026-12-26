@@ -7,7 +7,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
   constructor(private readonly adapterHost: HttpAdapterHost) {}
 
   catch(exception: unknown, host: ArgumentsHost): unknown {
-    if (host.getType<GqlContextType>() === 'graphql') return exception
+    const type = host.getType<GqlContextType | 'telegraf'>()
+
+    if (type === 'graphql') return exception
+
+    if (type === 'telegraf') throw exception
 
     const httpFilter = new BaseExceptionFilter(this.adapterHost.httpAdapter)
 

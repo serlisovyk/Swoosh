@@ -1,4 +1,4 @@
-import { TelegramError } from 'telegraf'
+import { TelegramError, type Context, type MiddlewareFn } from 'telegraf'
 import { formatPrice } from '@swoosh/shared'
 import { PAYMENT_LETTER } from '@/common/email'
 import { ACCOUNT_CREATED_LINE } from './telegram.constants'
@@ -45,6 +45,14 @@ export function toReviewText({ productName, rating }: ReviewMessage): string {
     `Product: ${productName}`,
     `Rating: ${rating} of 5`,
   ].join('\n')
+}
+
+export function allowOnlyChat(
+  chatId: string | undefined,
+): MiddlewareFn<Context> {
+  return async (context, next) => {
+    if (String(context.chat?.id) === chatId) await next()
+  }
 }
 
 export function toDeliveryError(error: unknown): Error {

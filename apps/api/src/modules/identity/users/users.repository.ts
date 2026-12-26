@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, ilike, inArray } from 'drizzle-orm'
+import { and, desc, eq, gte, ilike, inArray } from 'drizzle-orm'
 import type { LockStrength } from 'drizzle-orm/pg-core'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
@@ -71,6 +71,10 @@ export class UsersRepository {
     ])
 
     return { items, total }
+  }
+
+  countCreatedSince(since: Date): Promise<number> {
+    return this.databaseService.db.$count(users, gte(users.createdAt, since))
   }
 
   async findById(id: string): Promise<User | undefined> {

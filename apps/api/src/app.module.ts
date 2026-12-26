@@ -10,6 +10,7 @@ import { TelegramModule } from '@/common/telegram'
 import { ThrottlerModule } from '@/common/throttler'
 import { ValidationModule } from '@/common/validation'
 import { BlogModule } from '@/modules/blog'
+import { BotModule } from '@/modules/bot'
 import { CatalogModule } from '@/modules/catalog'
 import { FormsModule } from '@/modules/forms'
 import { IdentityModule } from '@/modules/identity'
@@ -34,6 +35,7 @@ import { SalesModule } from '@/modules/sales'
     SalesModule,
     FormsModule,
     BlogModule,
+    BotModule,
   ],
 })
 export class AppModule {}

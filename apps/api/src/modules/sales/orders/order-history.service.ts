@@ -17,7 +17,7 @@ import type {
 } from './orders.models'
 import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
-import type { OrderRow, OrderWithItems } from './orders.types'
+import type { OrderRow, OrderTotals, OrderWithItems } from './orders.types'
 
 @Injectable()
 export class OrderHistoryService {
@@ -26,6 +26,10 @@ export class OrderHistoryService {
     private readonly productsService: ProductsService,
     private readonly usersService: UsersService,
   ) {}
+
+  sumSince(since: Date): Promise<OrderTotals> {
+    return this.ordersRepository.sumPlacedSince(since)
+  }
 
   async findOwnPage(user: User, input: MyOrdersInput): Promise<Page<Order>> {
     const { items: rows, total } = await this.ordersRepository.findOwnedPage(

@@ -9,5 +9,6 @@ import { IndividualOrdersRepository } from './individual-orders.repository'
     IndividualOrdersService,
     IndividualOrdersRepository,
   ],
+  exports: [IndividualOrdersService],
 })
 export class IndividualOrdersModule {}
