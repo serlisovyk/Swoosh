@@ -1,9 +1,9 @@
 'use client'
 
-import { useLayoutEffect, useState } from 'react'
 import { Form } from '@swoosh/forms'
 import { readPublicEnv } from '@/shared/config'
 import type { RequestPasswordResetInput } from '@/shared/graphql/generated'
+import { useVisitFlag } from '@/shared/hooks'
 import { useRequestPasswordResetMutation } from '../../queries'
 import { FORGOT_PASSWORD_FIELDS, RESET_LETTER_SENT } from '../../constants'
 import { PanelNotice } from '../panel-notice'
@@ -13,9 +13,7 @@ export function ForgotPasswordForm() {
   const { requestPasswordReset } = useRequestPasswordResetMutation()
   const { turnstileSiteKey } = readPublicEnv()
 
-  const [isSent, setIsSent] = useState(false)
-
-  useLayoutEffect(() => () => setIsSent(false), [])
+  const [isSent, setIsSent] = useVisitFlag()
 
   async function sendLink(
     input: RequestPasswordResetInput,

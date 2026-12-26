@@ -1,13 +1,11 @@
 'use client'
 
-import { useLayoutEffect, useState } from 'react'
+import { useVisitFlag } from '@/shared/hooks'
 import { ContactForm } from './contact-form'
 import { ContactSent } from './contact-sent'
 
 export function ContactPanel() {
-  const [isSent, setIsSent] = useState(false)
-
-  useLayoutEffect(() => () => setIsSent(false), [])
+  const [isSent, setIsSent] = useVisitFlag()
 
   if (isSent) return <ContactSent />
 

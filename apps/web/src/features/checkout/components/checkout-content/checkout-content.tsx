@@ -1,10 +1,10 @@
 'use client'
 
 import { redirect, usePathname, useRouter } from 'next/navigation'
-import { useLayoutEffect, useState } from 'react'
 import { useCartQuery } from '@/features/cart'
 import { LoadFailure } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
+import { useVisitFlag } from '@/shared/hooks'
 import { useSession } from '@/shared/session'
 import type { CheckoutContentProps } from '../../types'
 import { CheckoutForm } from '../checkout-form'
@@ -25,9 +25,7 @@ export function CheckoutContent({ shops }: CheckoutContentProps) {
   const router = useRouter()
   const pathname = usePathname()
 
-  const [isPlaced, setIsPlaced] = useState(false)
-
-  useLayoutEffect(() => () => setIsPlaced(false), [])
+  const [isPlaced, setIsPlaced] = useVisitFlag()
 
   function showPlacedOrder(requestId: string) {
     setIsPlaced(true)
