@@ -46,6 +46,7 @@ still planned.
 | Validation        | class-validator and class-transformer                | in place |
 | API settings      | `@nestjs/config`; security headers from helmet       | in place |
 | Password hashes   | argon2                                               | in place |
+| Forms             | `@swoosh/forms`, on React Hook Form                  | in place |
 | Captcha           | Cloudflare Turnstile, `@marsidev/react-turnstile`    | in place |
 | Payments          | Stripe Checkout, test mode only                      | in place |
 | Rate limits       | `@nestjs/throttler`, counted in memory               | in place |

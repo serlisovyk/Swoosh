@@ -43,7 +43,7 @@ without being asked; the author confirms it.
 - [Apollo Client in both front ends](2026-12-23-apollo-client.md)
 - [The storefront reads on the server and writes from the browser](2026-12-23-storefront-data.md)
 - [Closed pages are guarded in the app, not in a proxy](2026-12-23-front-end-access.md)
-- [Forms: useActionState in the storefront, React Hook Form in the admin panel](2026-12-23-forms.md)
+- [Forms: one package, `@swoosh/forms`, on React Hook Form](2026-12-26-forms-package.md)
 - [No state manager](2026-12-23-no-state-manager.md)
 - [Own components, toasts and sliders included](2026-12-23-own-components.md)
 - [React Router in the admin panel](2026-12-23-react-router.md)

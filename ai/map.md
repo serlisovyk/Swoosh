@@ -71,6 +71,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/public`          | Logo, social icons, pictures of the home and about page |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
+| `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |

@@ -52,6 +52,7 @@ repository. Before a commit, a hook checks and formats the staged files.
 - [`apps/admin`](apps/admin/README.md): the admin panel, React and Vite
 - [`packages/shared`](packages/shared/README.md): constants and pure functions used by several apps
 - [`packages/ui`](packages/ui/README.md): design tokens and components, Storybook
+- [`packages/forms`](packages/forms/README.md): forms built from a list of fields
 
 [`deploy`](deploy/README.md) runs the API, nginx and PostgreSQL together, as on a server.
 

@@ -1,6 +1,6 @@
 # React
 
-For `apps/web`, `apps/admin` and `packages/ui`.
+For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 
 ## Components
 
@@ -99,17 +99,17 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 
 ## Forms
 
-- A form of the storefront uses `useForm` of `@/shared/forms`, which stands on `useActionState`:
-  `check` gives the codes of the API for the simple rules, `send` calls the mutation hook and gives
-  the failure of a refusal. `useForm` knows nothing about a captcha: a form that has one adds
-  `Captcha` and `useCaptcha`, and its `send` goes through `sendWithCaptcha`.
-- The checks of a form lie in `validation/` of the feature: `auth-form.validation.ts`. One map of
-  texts by field and code serves the rules and the API. The checks and the texts of common fields
-  (email, password, name, phone) come from `@/shared/forms`.
+- A new form is a list of fields in `constants/` of the feature and `onSubmit`, for `Form` of
+  `@swoosh/forms`. `onSubmit` gives the refusal of the mutation hook or nothing. The type of a field
+  checks its value; anything more is its `check`, its texts are `messages`.
+- The rest of this section is about the forms still on `useForm` of `@/shared/forms` (MY-959):
+  `check` gives the codes of the API, `send` the failure of a refusal; a captcha is added by the
+  form, with `Captcha`, `useCaptcha` and `sendWithCaptcha`.
+- Their checks lie in `validation/` of the feature, one map of texts by field and code. The checks
+  and texts of common fields come from `@/shared/forms`.
 - React resets a form after its action: every field but a password takes `defaultValue`, or
   `defaultChecked`, from `values`.
-- A form goes back to its present values, without its errors, by a new `key`: React then builds it
-  anew. The state is `formKey`, the function that changes it `resetForm`.
+- A new `key` gives back the present values without errors: `formKey` and `resetForm`.
 - The submit is a `Button` with `isLoading`, so a second press sends nothing.
 
 ## State and effects
