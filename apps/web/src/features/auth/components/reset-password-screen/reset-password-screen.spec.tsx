@@ -20,12 +20,10 @@ import {
   createApiClient,
   createRefusal,
   mockRouterReplace,
-  mockTurnstile,
 } from '@/tests/utils'
 import { getToasts } from '@ui/utils'
 
 const replace = mockRouterReplace()
-mockTurnstile()
 
 const { ResetPasswordScreen } = await import('./reset-password-screen')
 
@@ -83,11 +81,6 @@ function sentOperations({ answer }: ReturnType<typeof createApiClient>) {
 
 describe('ResetPasswordScreen', () => {
   beforeEach(() => {
-    jest.replaceProperty(process, 'env', {
-      ...process.env,
-      NEXT_PUBLIC_API_URL: 'http://localhost:4100',
-      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
-    })
     replace.mockImplementation((address) =>
       window.history.replaceState(null, '', address),
     )
@@ -126,7 +119,7 @@ describe('ResetPasswordScreen', () => {
     expect(screen.getByRole('status').textContent).toContain('new password')
     expect(page.request.mock.calls[1]).toEqual([
       { input: { token: 'secret', password: 'qwerty1235' } },
-      { 'cf-turnstile-token': 'token-1' },
+      undefined,
     ])
     expect(replace.mock.calls).toEqual([['/reset-password', { scroll: false }]])
     expect(screen.queryByText(DEAD_LINK_TITLE)).toBeNull()

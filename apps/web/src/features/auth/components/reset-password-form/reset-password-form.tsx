@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Form } from '@swoosh/forms'
-import { readPublicEnv, ROUTES } from '@/shared/config'
+import { ROUTES } from '@/shared/config'
 import { useResetPasswordMutation } from '../../queries'
 import {
   LINK_TOKEN_PARAMETER,
@@ -17,7 +17,6 @@ import styles from '../../styles/form.module.css'
 
 export function ResetPasswordForm() {
   const { resetPassword } = useResetPasswordMutation()
-  const { turnstileSiteKey } = readPublicEnv()
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -26,13 +25,10 @@ export function ResetPasswordForm() {
 
   const token = searchParams.get(LINK_TOKEN_PARAMETER) ?? ''
 
-  async function changePassword(
-    values: NewPasswordValues,
-    captchaToken: string,
-  ) {
+  async function changePassword(values: NewPasswordValues) {
     const { password } = values
 
-    const failure = await resetPassword({ token, password }, captchaToken)
+    const failure = await resetPassword({ token, password })
 
     if (failure) {
       setIsRefused(Boolean(failure.fields?.token))
@@ -52,7 +48,6 @@ export function ResetPasswordForm() {
     <Form
       className={styles.form}
       fields={RESET_PASSWORD_FIELDS}
-      captchaSiteKey={turnstileSiteKey}
       submitLabel="Change password"
       submitIcon="arrow-right"
       onSubmit={changePassword}

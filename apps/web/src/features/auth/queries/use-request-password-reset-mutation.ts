@@ -1,6 +1,5 @@
 import { useMutation } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
-import { getCaptchaContext } from '@/shared/forms'
 import {
   RequestPasswordResetDocument,
   type RequestPasswordResetInput,
@@ -9,14 +8,9 @@ import {
 export function useRequestPasswordResetMutation() {
   const [sendRequest] = useMutation(RequestPasswordResetDocument)
 
-  async function requestPasswordReset(
-    input: RequestPasswordResetInput,
-    captchaToken: string,
-  ) {
-    const context = getCaptchaContext(captchaToken)
-
+  async function requestPasswordReset(input: RequestPasswordResetInput) {
     try {
-      await sendRequest({ variables: { input }, context })
+      await sendRequest({ variables: { input } })
     } catch (error) {
       return toApiFailure(error)
     }

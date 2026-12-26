@@ -1,6 +1,5 @@
 import { useMutation } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
-import { getCaptchaContext } from '@/shared/forms'
 import {
   CreateContactRequestDocument,
   type ContactRequestInput,
@@ -9,14 +8,9 @@ import {
 export function useCreateContactRequestMutation() {
   const [sendRequest] = useMutation(CreateContactRequestDocument)
 
-  async function createContactRequest(
-    input: ContactRequestInput,
-    captchaToken: string,
-  ) {
-    const context = getCaptchaContext(captchaToken)
-
+  async function createContactRequest(input: ContactRequestInput) {
     try {
-      await sendRequest({ variables: { input }, context })
+      await sendRequest({ variables: { input } })
     } catch (error) {
       return toApiFailure(error)
     }

@@ -1,22 +1,12 @@
 import { Activity } from 'react'
 import { ApolloProvider } from '@apollo/client/react'
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  jest,
-  test,
-} from '@jest/globals'
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { SessionContext } from '@/shared/session/context'
 import type { Session } from '@/shared/session/types'
 import { GUEST, LOADING, LOGGED_IN, UNAVAILABLE } from '@/tests/constants'
-import { createApiClient, createRefusal, mockTurnstile } from '@/tests/utils'
-
-const turnstile = mockTurnstile()
-
-const { CustomOrderPanel } = await import('./custom-order-panel')
+import { createApiClient, createRefusal } from '@/tests/utils'
+import { CustomOrderPanel } from './custom-order-panel'
 
 const SENT_ANSWER = { data: { createIndividualOrder: true } }
 
@@ -86,14 +76,6 @@ function submit({ name, phone, email, message } = ORDER) {
 }
 
 describe('CustomOrderPanel', () => {
-  beforeEach(() => {
-    jest.replaceProperty(process, 'env', {
-      ...process.env,
-      NEXT_PUBLIC_API_URL: 'http://localhost:4100',
-      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
-    })
-  })
-
   afterEach(() => {
     cleanup()
     jest.restoreAllMocks()
@@ -194,7 +176,7 @@ describe('CustomOrderPanel', () => {
     },
   )
 
-  test('sends the digits of a pasted phone with the captcha', async () => {
+  test('sends the digits of a pasted phone', async () => {
     const page = renderPanel()
     page.answer.mockReturnValue(SENT_ANSWER)
 
@@ -208,7 +190,7 @@ describe('CustomOrderPanel', () => {
     expect(screen.getByRole('heading', { name: 'Thank you!' })).toBeDefined()
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(page.request.mock.calls).toEqual([
-      [{ input: SENT_ORDER }, { 'cf-turnstile-token': 'token-1' }],
+      [{ input: SENT_ORDER }, undefined],
     ])
   })
 
@@ -238,28 +220,11 @@ describe('CustomOrderPanel', () => {
     expect(screen.queryByRole('status')).toBeNull()
   })
 
-  test('sends nothing before the captcha has passed', async () => {
-    const page = renderPanel()
-    turnstile.getResponse.mockReturnValueOnce(undefined)
-
-    submit()
-
-    const alert = await screen.findByRole('alert')
-
-    expect(alert.textContent).toContain('has not passed yet')
-    expect(page.request).not.toHaveBeenCalled()
-  })
-
   test.each([
     [
       'too many tries',
       createRefusal('TOO_MANY_REQUESTS'),
       'Too many requests.',
-    ],
-    [
-      'a refused captcha',
-      createRefusal('CAPTCHA_FAILED'),
-      'not a robot failed',
     ],
     ['no API', new TypeError('Failed to fetch'), 'cannot be reached'],
   ])('announces %s and keeps the text', async (_name, answer, message) => {

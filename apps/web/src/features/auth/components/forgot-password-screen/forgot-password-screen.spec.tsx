@@ -1,19 +1,9 @@
 import { Activity } from 'react'
 import { ApolloProvider } from '@apollo/client/react'
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  jest,
-  test,
-} from '@jest/globals'
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { createApiClient, createRefusal, mockTurnstile } from '@/tests/utils'
-
-mockTurnstile()
-
-const { ForgotPasswordScreen } = await import('./forgot-password-screen')
+import { createApiClient, createRefusal } from '@/tests/utils'
+import { ForgotPasswordScreen } from './forgot-password-screen'
 
 const SENT_ANSWER = { data: { requestPasswordReset: true } }
 
@@ -54,14 +44,6 @@ function submit(email = 'jane@example.com') {
 }
 
 describe('ForgotPasswordScreen', () => {
-  beforeEach(() => {
-    jest.replaceProperty(process, 'env', {
-      ...process.env,
-      NEXT_PUBLIC_API_URL: 'http://localhost:4100',
-      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
-    })
-  })
-
   afterEach(() => {
     cleanup()
     jest.restoreAllMocks()
@@ -92,10 +74,7 @@ describe('ForgotPasswordScreen', () => {
     expect(status.textContent).toContain('The link lives one hour.')
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(page.request.mock.calls).toEqual([
-      [
-        { input: { email: 'nobody@example.com' } },
-        { 'cf-turnstile-token': 'token-1' },
-      ],
+      [{ input: { email: 'nobody@example.com' } }, undefined],
     ])
   })
 
@@ -129,11 +108,6 @@ describe('ForgotPasswordScreen', () => {
       'too many attempts',
       createRefusal('TOO_MANY_REQUESTS'),
       'Too many requests.',
-    ],
-    [
-      'a refused captcha',
-      createRefusal('CAPTCHA_FAILED'),
-      'not a robot failed',
     ],
     ['no API', new TypeError('Failed to fetch'), 'cannot be reached'],
   ])('announces %s and keeps the email', async (_name, answer, message) => {

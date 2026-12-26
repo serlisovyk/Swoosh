@@ -17,8 +17,8 @@ export function OutsideServices() {
         </li>
         <li>
           Cloudflare Turnstile checks that a person, not a program, is signing
-          up or sending a form. It runs in your browser and receives technical
-          data about it.
+          in, signing up or placing an order. It runs in your browser and
+          receives technical data about it.
         </li>
         <li>
           Photos of reviews are kept in an online file storage. They are private

@@ -1,6 +1,5 @@
 import { useMutation } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
-import { getCaptchaContext } from '@/shared/forms'
 import {
   CreateIndividualOrderDocument,
   type IndividualOrderInput,
@@ -9,14 +8,9 @@ import {
 export function useCreateCustomOrderMutation() {
   const [sendOrder] = useMutation(CreateIndividualOrderDocument)
 
-  async function createCustomOrder(
-    input: IndividualOrderInput,
-    captchaToken: string,
-  ) {
-    const context = getCaptchaContext(captchaToken)
-
+  async function createCustomOrder(input: IndividualOrderInput) {
     try {
-      await sendOrder({ variables: { input }, context })
+      await sendOrder({ variables: { input } })
     } catch (error) {
       return toApiFailure(error)
     }

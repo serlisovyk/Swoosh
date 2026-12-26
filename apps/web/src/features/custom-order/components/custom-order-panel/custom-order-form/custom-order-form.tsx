@@ -1,7 +1,6 @@
 'use client'
 
 import { Form } from '@swoosh/forms'
-import { readPublicEnv } from '@/shared/config'
 import type { IndividualOrderInput } from '@/shared/graphql/generated'
 import { useSession } from '@/shared/session'
 import { useCreateCustomOrderMutation } from '../../../queries'
@@ -12,7 +11,6 @@ import styles from './custom-order-form.module.css'
 export function CustomOrderForm({ onSent }: CustomOrderFormProps) {
   const { user } = useSession()
   const { createCustomOrder } = useCreateCustomOrderMutation()
-  const { turnstileSiteKey } = readPublicEnv()
 
   const defaultValues = {
     name: user?.name ?? '',
@@ -20,12 +18,12 @@ export function CustomOrderForm({ onSent }: CustomOrderFormProps) {
     email: user?.email ?? '',
   }
 
-  async function sendOrder(values: IndividualOrderInput, captchaToken: string) {
+  async function sendOrder(values: IndividualOrderInput) {
     const message = values.message ?? ''
 
     const input = { ...values, message: message.trim() || null }
 
-    const failure = await createCustomOrder(input, captchaToken)
+    const failure = await createCustomOrder(input)
 
     if (!failure) onSent()
 
@@ -37,7 +35,6 @@ export function CustomOrderForm({ onSent }: CustomOrderFormProps) {
       className={styles.form}
       fields={CUSTOM_ORDER_FIELDS}
       defaultValues={defaultValues}
-      captchaSiteKey={turnstileSiteKey}
       submitLabel="Send"
       submitIcon="arrow-right"
       submitVariant="orange"
