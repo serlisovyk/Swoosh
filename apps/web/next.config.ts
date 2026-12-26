@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: { root: REPOSITORY_ROOT },
+  images: { deviceSizes: [360, 768, 1920], imageSizes: [] },
   agentRules: false,
   experimental: { agentUpgrade: false },
 }

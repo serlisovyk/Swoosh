@@ -1,0 +1,23 @@
+fragment ProductCard on CatalogProduct {
+  id
+  slug
+  name
+  gender
+  price
+  oldPrice
+  discountPercent
+  isNew
+  isHit
+  isInStock
+  colors {
+    name
+    hex
+  }
+  photos {
+    alt
+    sizes {
+      url
+      width
+    }
+  }
+}
