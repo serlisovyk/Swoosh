@@ -18,6 +18,10 @@ export interface CartSummaryProps {
   cart: Cart
 }
 
+export interface CartSumsProps {
+  cart: Cart
+}
+
 export interface CartPromoCodeProps {
   promoCode: PromoCode
 }
