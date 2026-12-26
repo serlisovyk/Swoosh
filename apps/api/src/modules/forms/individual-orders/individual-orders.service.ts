@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow, type Page } from '@/common/pagination'
+import { TelegramService } from '@/common/telegram'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
@@ -17,6 +18,7 @@ export class IndividualOrdersService {
     private readonly individualOrdersRepository: IndividualOrdersRepository,
     private readonly databaseService: DatabaseService,
     private readonly emailService: EmailService,
+    private readonly telegramService: TelegramService,
   ) {}
 
   async create(input: IndividualOrderInput): Promise<void> {
@@ -24,6 +26,8 @@ export class IndividualOrdersService {
       await this.individualOrdersRepository.insert(input, transaction)
 
       await this.emailService.sendIndividualOrder(input, transaction)
+
+      await this.telegramService.sendIndividualOrder(transaction)
     })
   }
 

@@ -109,6 +109,16 @@ describe('TelegramService', () => {
         }),
       '↩️ Order #1024 refunded\nAmount: $129',
     ],
+    [
+      'a question from the contact form',
+      (service) => service.sendContactRequest(),
+      '✉️ New question from the contact form',
+    ],
+    [
+      'a request for an individual order',
+      (service) => service.sendIndividualOrder(),
+      '👟 New individual order request',
+    ],
   ])('queues the message of %s', async (_, send, text) => {
     const { data } = await queue(send)
 

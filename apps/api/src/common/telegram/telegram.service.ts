@@ -12,7 +12,12 @@ import {
   toOrderPaymentText,
   toOrderText,
 } from './telegram.utils'
-import { REGISTRATION_MESSAGE, TELEGRAM_JOB } from './telegram.constants'
+import {
+  CONTACT_REQUEST_MESSAGE,
+  INDIVIDUAL_ORDER_MESSAGE,
+  REGISTRATION_MESSAGE,
+  TELEGRAM_JOB,
+} from './telegram.constants'
 import type { OrderMessage, OrderPaymentMessage } from './telegram.types'
 
 @Injectable()
@@ -52,6 +57,14 @@ export class TelegramService {
     transaction?: Transaction,
   ): Promise<void> {
     await this.send(toOrderPaymentText(payment), transaction)
+  }
+
+  async sendContactRequest(transaction?: Transaction): Promise<void> {
+    await this.send(CONTACT_REQUEST_MESSAGE, transaction)
+  }
+
+  async sendIndividualOrder(transaction?: Transaction): Promise<void> {
+    await this.send(INDIVIDUAL_ORDER_MESSAGE, transaction)
   }
 
   private async send(text: string, transaction?: Transaction): Promise<void> {

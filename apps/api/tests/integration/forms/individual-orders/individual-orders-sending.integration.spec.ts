@@ -24,6 +24,10 @@ import {
   createJobsApp,
   readQueuedLetters,
 } from '@tests/support/utils/jobs.utils'
+import {
+  failAfterMessage,
+  readQueuedMessages,
+} from '@tests/support/utils/telegram.utils'
 
 const TAKEN_IN = { data: { createIndividualOrder: true } }
 
@@ -82,6 +86,22 @@ describe('individual orders', () => {
       expect(await readLetters()).toMatchObject([
         { to: 'manager@example.com', replyTo: 'jane@example.com' },
       ])
+    })
+
+    test('writes to Telegram of it, without what was typed', async () => {
+      await send()
+
+      expect(await readQueuedMessages(app)).toEqual([
+        '👟 New individual order request',
+      ])
+    })
+
+    test('keeps no request when the message about it fails', async () => {
+      failAfterMessage(app)
+
+      expect(await send()).toMatchObject(refusal('INTERNAL'))
+      expect(await readOrders()).toEqual([])
+      expect(await readQueuedMessages(app)).toEqual([])
     })
 
     test.each([

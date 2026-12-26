@@ -25,6 +25,10 @@ import {
   readQueuedLetters,
 } from '@tests/support/utils/jobs.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
+import {
+  failAfterMessage,
+  readQueuedMessages,
+} from '@tests/support/utils/telegram.utils'
 
 const CREATE = `mutation ($input: ContactRequestInput!) {
   createContactRequest(input: $input)
@@ -139,6 +143,22 @@ describe('contact requests', () => {
       expect(await readLetters()).toMatchObject([
         { to: 'manager@example.com', replyTo: 'jane@example.com' },
       ])
+    })
+
+    test('writes to Telegram of it, without what was typed', async () => {
+      await send()
+
+      expect(await readQueuedMessages(app)).toEqual([
+        '✉️ New question from the contact form',
+      ])
+    })
+
+    test('keeps no request when the message about it fails', async () => {
+      failAfterMessage(app)
+
+      expect(await send()).toMatchObject(refusal('INTERNAL'))
+      expect(await readRequests()).toEqual([])
+      expect(await readQueuedMessages(app)).toEqual([])
     })
 
     test('trims the fields and takes the longest ones', async () => {

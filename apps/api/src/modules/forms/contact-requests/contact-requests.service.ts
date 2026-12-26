@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow, type Page } from '@/common/pagination'
+import { TelegramService } from '@/common/telegram'
 import { ContactRequestsRepository } from './contact-requests.repository'
 import type {
   ContactRequestInput,
@@ -15,6 +16,7 @@ export class ContactRequestsService {
     private readonly contactRequestsRepository: ContactRequestsRepository,
     private readonly databaseService: DatabaseService,
     private readonly emailService: EmailService,
+    private readonly telegramService: TelegramService,
   ) {}
 
   async create(input: ContactRequestInput): Promise<void> {
@@ -22,6 +24,8 @@ export class ContactRequestsService {
       await this.contactRequestsRepository.insert(input, transaction)
 
       await this.emailService.sendContactRequest(input, transaction)
+
+      await this.telegramService.sendContactRequest(transaction)
     })
   }
 
