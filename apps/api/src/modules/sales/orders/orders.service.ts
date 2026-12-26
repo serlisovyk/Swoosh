@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
-import { EmailService } from '@/common/email'
+import { EmailService, ORDER_ACCOUNT } from '@/common/email'
+import { TelegramService } from '@/common/telegram'
 import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/catalog/products'
 import { AuthService } from '@/modules/identity/auth'
@@ -35,6 +36,7 @@ export class OrdersService {
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
     private readonly emailService: EmailService,
+    private readonly telegramService: TelegramService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -136,6 +138,13 @@ export class OrdersService {
     const letter = toOrderLetter(saved, account)
 
     await this.emailService.sendOrder(letter, transaction)
+
+    const { number, delivery } = letter
+
+    const hasNewAccount = account === ORDER_ACCOUNT.CREATED
+    const message = { number, delivery, total: sums.total, hasNewAccount }
+
+    await this.telegramService.sendOrder(message, transaction)
 
     return toOrder(saved)
   }

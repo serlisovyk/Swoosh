@@ -1,9 +1,16 @@
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
-import type { INestApplicationContext } from '@nestjs/common'
+import { Logger, type INestApplicationContext } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
+import {
+  afterAll,
+  beforeAll,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
 import sharp from 'sharp'
 import { DatabaseService } from '@/common/database'
 import {
@@ -133,7 +140,13 @@ describe('seedDemoData', () => {
   }
 
   test('creates the data, and nothing on a second run', async () => {
+    const log = jest.spyOn(Logger.prototype, 'log')
+
     await seed()
+
+    expect(log).not.toHaveBeenCalledWith(
+      expect.stringContaining('Telegram message'),
+    )
 
     const first = await readEverything()
 

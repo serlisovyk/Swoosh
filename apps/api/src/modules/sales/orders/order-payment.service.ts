@@ -5,6 +5,7 @@ import {
   PAYMENT_LETTER,
   type PaymentLetter,
 } from '@/common/email'
+import { TelegramService } from '@/common/telegram'
 import type { User } from '@/modules/identity/users'
 import { OrderStatusService } from './order-status.service'
 import { OrdersRepository } from './orders.repository'
@@ -19,6 +20,7 @@ export class OrderPaymentService {
     private readonly ordersRepository: OrdersRepository,
     private readonly orderStatusService: OrderStatusService,
     private readonly emailService: EmailService,
+    private readonly telegramService: TelegramService,
   ) {}
 
   async findId(proof: OrderProof, user: User | undefined): Promise<string> {
@@ -59,11 +61,11 @@ export class OrderPaymentService {
     if (!order) return
 
     if (status === PAYMENT_STATUS.PAID) {
-      await this.sendLetter(order, PAYMENT_LETTER.PAID, transaction)
+      await this.tellOfPayment(order, PAYMENT_LETTER.PAID, transaction)
     }
 
     if (status === PAYMENT_STATUS.REFUNDED) {
-      await this.sendLetter(order, PAYMENT_LETTER.REFUNDED, transaction)
+      await this.tellOfPayment(order, PAYMENT_LETTER.REFUNDED, transaction)
     }
   }
 
@@ -88,19 +90,18 @@ export class OrderPaymentService {
     return []
   }
 
-  private async sendLetter(
+  private async tellOfPayment(
     order: OrderRow,
     event: PaymentLetter,
     transaction: Transaction,
   ): Promise<void> {
-    const letter = {
-      to: order.email,
-      token: order.accessToken,
-      number: order.number,
-      total: await this.findTotal(order, transaction),
-      event,
-    }
+    const total = await this.findTotal(order, transaction)
+
+    const payment = { number: order.number, total, event }
+    const letter = { ...payment, to: order.email, token: order.accessToken }
 
     await this.emailService.sendOrderPayment(letter, transaction)
+
+    await this.telegramService.sendOrderPayment(payment, transaction)
   }
 }

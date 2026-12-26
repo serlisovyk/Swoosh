@@ -36,7 +36,8 @@ describe('TelegramService', () => {
     jest.restoreAllMocks()
   })
 
-  async function queueRegistration(
+  async function queue(
+    send: (telegramService: TelegramService) => Promise<void>,
     telegram?: TelegramConfig,
   ): Promise<QueuedMessage> {
     const configService = new ConfigService<AppEnv, true>({
@@ -47,11 +48,7 @@ describe('TelegramService', () => {
     const register = jest.spyOn(jobsService, 'register')
     const add = jest.spyOn(jobsService, 'add').mockResolvedValue()
 
-    await new TelegramService(
-      configService,
-      jobsService,
-      bot,
-    ).sendRegistration()
+    await send(new TelegramService(configService, jobsService, bot))
 
     const definition = register.mock.lastCall?.[0]
     const [name, data] = add.mock.lastCall ?? []
@@ -62,6 +59,61 @@ describe('TelegramService', () => {
 
     return { definition, name, data }
   }
+
+  function queueRegistration(
+    telegram?: TelegramConfig,
+  ): Promise<QueuedMessage> {
+    return queue((service) => service.sendRegistration(), telegram)
+  }
+
+  test.each<[string, (service: TelegramService) => Promise<void>, string]>([
+    [
+      'a new order',
+      (service) =>
+        service.sendOrder({
+          number: 1024,
+          total: 12_900,
+          delivery: 'Courier',
+          hasNewAccount: false,
+        }),
+      '🛒 New order #1024\nTotal: $129\nDelivery: Courier',
+    ],
+    [
+      'an order with a new account',
+      (service) =>
+        service.sendOrder({
+          number: 1024,
+          total: 12_900,
+          delivery: 'Store pickup',
+          hasNewAccount: true,
+        }),
+      '🛒 New order #1024\nTotal: $129\nDelivery: Store pickup\nAccount created with the order',
+    ],
+    [
+      'a payment',
+      (service) =>
+        service.sendOrderPayment({
+          number: 1024,
+          total: 12_900,
+          event: 'PAID',
+        }),
+      '💰 Order #1024 paid\nAmount: $129',
+    ],
+    [
+      'returned money',
+      (service) =>
+        service.sendOrderPayment({
+          number: 1024,
+          total: 12_900,
+          event: 'REFUNDED',
+        }),
+      '↩️ Order #1024 refunded\nAmount: $129',
+    ],
+  ])('queues the message of %s', async (_, send, text) => {
+    const { data } = await queue(send)
+
+    expect(data).toEqual({ text })
+  })
 
   test('queues the message of a registration', async () => {
     const { definition, name, data } = await queueRegistration()

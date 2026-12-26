@@ -1,4 +1,39 @@
 import { TelegramError } from 'telegraf'
+import { formatPrice } from '@swoosh/shared'
+import { PAYMENT_LETTER } from '@/common/email'
+import { ACCOUNT_CREATED_LINE } from './telegram.constants'
+import type { OrderMessage, OrderPaymentMessage } from './telegram.types'
+
+export function toOrderText({
+  number,
+  total,
+  delivery,
+  hasNewAccount,
+}: OrderMessage): string {
+  const lines = [
+    `🛒 New order #${number}`,
+    `Total: ${formatPrice(total)}`,
+    `Delivery: ${delivery}`,
+  ]
+
+  if (hasNewAccount) lines.push(ACCOUNT_CREATED_LINE)
+
+  return lines.join('\n')
+}
+
+export function toOrderPaymentText({
+  number,
+  total,
+  event,
+}: OrderPaymentMessage): string {
+  const isPaid = event === PAYMENT_LETTER.PAID
+
+  const title = isPaid
+    ? `💰 Order #${number} paid`
+    : `↩️ Order #${number} refunded`
+
+  return [title, `Amount: ${formatPrice(total)}`].join('\n')
+}
 
 export function toDeliveryError(error: unknown): Error {
   if (error instanceof TelegramError) {

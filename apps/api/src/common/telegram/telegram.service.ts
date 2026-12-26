@@ -7,8 +7,13 @@ import type { Transaction } from '@/common/database'
 import { EMAIL_RETRY } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { TelegramJobData } from './telegram.input'
-import { toDeliveryError } from './telegram.utils'
+import {
+  toDeliveryError,
+  toOrderPaymentText,
+  toOrderText,
+} from './telegram.utils'
 import { REGISTRATION_MESSAGE, TELEGRAM_JOB } from './telegram.constants'
+import type { OrderMessage, OrderPaymentMessage } from './telegram.types'
 
 @Injectable()
 export class TelegramService {
@@ -33,6 +38,20 @@ export class TelegramService {
 
   async sendRegistration(transaction?: Transaction): Promise<void> {
     await this.send(REGISTRATION_MESSAGE, transaction)
+  }
+
+  async sendOrder(
+    order: OrderMessage,
+    transaction?: Transaction,
+  ): Promise<void> {
+    await this.send(toOrderText(order), transaction)
+  }
+
+  async sendOrderPayment(
+    payment: OrderPaymentMessage,
+    transaction?: Transaction,
+  ): Promise<void> {
+    await this.send(toOrderPaymentText(payment), transaction)
   }
 
   private async send(text: string, transaction?: Transaction): Promise<void> {
