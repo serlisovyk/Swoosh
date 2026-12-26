@@ -1,17 +1,26 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useForm, type FieldValues } from 'react-hook-form'
-import { getFieldMessage } from '../utils'
-import { CAPTCHA_PENDING_MESSAGE, INVALID_CONTROL_SELECTOR } from '../constants'
-import type { FormItem, FormProps } from '../types'
+import { getFieldMessage, listFields } from '../utils'
+import {
+  CAPTCHA_PENDING_MESSAGE,
+  FIELD_TYPE,
+  INVALID_CONTROL_SELECTOR,
+} from '../constants'
+import type { FieldSchema, FormProps } from '../types'
 
 export function useFormSubmit<Values extends FieldValues>({
   fields,
   defaultValues,
   captchaSiteKey,
+  submitLabel,
+  submitIcon,
+  submitVariant,
+  submitClassName,
   onSubmit,
 }: FormProps<Values>) {
   const {
+    control,
     register,
     handleSubmit,
     getFieldState,
@@ -50,20 +59,24 @@ export function useFormSubmit<Values extends FieldValues>({
 
     const refusal = await onSubmit(values, captchaToken ?? '')
 
+    const inputs = listFields(fields)
+
+    for (const { name, type } of inputs) {
+      if (type === FIELD_TYPE.PASSWORD) resetField(name)
+    }
+
     if (!refusal) return
 
     captchaRef.current?.reset()
 
-    const inputs = fields.filter((item) => item.type !== 'content')
-
     let isShownAtFields = false
 
-    for (const { name, type } of inputs) {
-      if (type === 'password') resetField(name)
-
+    for (const { name, visibleWhen } of inputs) {
       const code = refusal.fields?.[name]
 
-      if (!code) continue
+      const isHidden = visibleWhen?.(values) === false
+
+      if (!code || isHidden) continue
 
       setError(name, { message: code })
       isShownAtFields = true
@@ -77,21 +90,24 @@ export function useFormSubmit<Values extends FieldValues>({
     void handleSubmit(send)(event)
   }
 
-  function getError(item: FormItem<Values>) {
-    if (item.type === 'content') return
+  function getError(field: FieldSchema<Values>) {
+    const code = getFieldState(field.name, formState).error?.message
 
-    const code = getFieldState(item.name, formState).error?.message
-
-    if (code) return getFieldMessage(item, code)
+    if (code) return getFieldMessage(field, code)
   }
 
-  return {
-    formRef,
+  const end = {
     captchaRef,
-    register,
-    getError,
-    isSubmitting,
+    captchaSiteKey,
     failureMessage,
-    submit,
+    isSubmitting,
+    submitLabel,
+    submitIcon,
+    submitVariant,
+    submitClassName,
   }
+
+  const parts = { control, register, getError, end }
+
+  return { formRef, parts, submit }
 }

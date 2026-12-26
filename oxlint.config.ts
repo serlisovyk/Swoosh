@@ -10,6 +10,10 @@ export default defineConfig({
     eqeqeq: 'error',
     'no-console': ['error', { allow: ['warn', 'error'] }],
     'no-else-return': 'error',
+    'no-unused-vars': [
+      'error',
+      { argsIgnorePattern: '^_', ignoreRestSiblings: true },
+    ],
     'no-nested-ternary': 'error',
     'typescript/consistent-return': 'off',
     'no-var': 'error',

@@ -7,65 +7,36 @@ import {
   RadioGroup,
   Textarea,
 } from '@swoosh/ui'
-import { checkField } from '../../../utils'
+import { checkField, getControlProps } from '../../../utils'
+import { FIELD_TYPE } from '../../../constants'
 import type { FormFieldProps } from '../../../types'
 
 export function FormField<Values extends FieldValues>({
-  item,
-  register,
-  error,
+  field,
+  form,
 }: FormFieldProps<Values>) {
-  if (item.type === 'content') return item.content
+  const fieldProps = {
+    ...form.register(field.name, {
+      validate: (value, values) => checkField(field, value, values) ?? true,
+    }),
+    error: form.getError(field),
+  }
 
-  const control = register(item.name, {
-    validate: (value, values) => checkField(item, value, values) ?? true,
-  })
-
-  const fieldProps = { ...control, required: item.required, error }
-
-  switch (item.type) {
-    case 'text':
-    case 'email':
+  switch (field.type) {
+    case FIELD_TYPE.TEXT:
+    case FIELD_TYPE.EMAIL:
       return (
-        <Input
-          {...fieldProps}
-          type={item.type}
-          label={item.label}
-          placeholder={item.placeholder}
-          autoComplete={item.autoComplete}
-        />
+        <Input {...getControlProps(field)} {...fieldProps} type={field.type} />
       )
-    case 'password':
-      return (
-        <PasswordInput
-          {...fieldProps}
-          label={item.label}
-          placeholder={item.placeholder}
-          autoComplete={item.autoComplete}
-        />
-      )
-    case 'phone':
-      return (
-        <PhoneInput
-          {...fieldProps}
-          label={item.label}
-          placeholder={item.placeholder}
-        />
-      )
-    case 'textarea':
-      return (
-        <Textarea
-          {...fieldProps}
-          label={item.label}
-          placeholder={item.placeholder}
-          rows={item.rows}
-        />
-      )
-    case 'checkbox':
-      return <Checkbox {...fieldProps} label={item.label} />
-    case 'radio':
-      return (
-        <RadioGroup {...fieldProps} label={item.label} options={item.options} />
-      )
+    case FIELD_TYPE.PASSWORD:
+      return <PasswordInput {...getControlProps(field)} {...fieldProps} />
+    case FIELD_TYPE.PHONE:
+      return <PhoneInput {...getControlProps(field)} {...fieldProps} />
+    case FIELD_TYPE.TEXTAREA:
+      return <Textarea {...getControlProps(field)} {...fieldProps} />
+    case FIELD_TYPE.CHECKBOX:
+      return <Checkbox {...getControlProps(field)} {...fieldProps} />
+    case FIELD_TYPE.RADIO:
+      return <RadioGroup {...getControlProps(field)} {...fieldProps} />
   }
 }

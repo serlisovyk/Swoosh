@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals'
 import { act, cleanup, render, screen } from '@testing-library/react'
-import { mockTurnstile } from '../../../tests/utils'
+import { mockTurnstile } from '../../../../tests/utils'
 
 const { draw } = mockTurnstile()
 

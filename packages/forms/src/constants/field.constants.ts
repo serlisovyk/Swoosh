@@ -4,22 +4,23 @@ import {
   PASSWORD_MIN_LENGTH,
 } from '@swoosh/shared'
 import type { CodeMessages } from '../types'
+import { FIELD_TYPE } from './field-type.constants'
 
 export const DEFAULT_FIELD_MESSAGE = 'Check this field.'
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const TYPE_MESSAGES: Partial<Record<string, CodeMessages>> = {
-  email: {
+  [FIELD_TYPE.EMAIL]: {
     REQUIRED: 'Enter your email.',
     INVALID: 'Enter a correct email, such as jane@example.com.',
     TOO_LONG: `An email has up to ${EMAIL_MAX_LENGTH} characters.`,
     TAKEN: 'An account with this email already exists.',
   },
-  password: {
+  [FIELD_TYPE.PASSWORD]: {
     REQUIRED: 'Enter your password.',
     TOO_SHORT: `A password has at least ${PASSWORD_MIN_LENGTH} characters.`,
     TOO_LONG: `A password has up to ${PASSWORD_MAX_LENGTH} characters.`,
   },
-  phone: { INVALID: 'Use up to 20 digits and nothing else.' },
+  [FIELD_TYPE.PHONE]: { INVALID: 'Use up to 20 digits and nothing else.' },
 }

@@ -1,4 +1,5 @@
 import preview from '@ui/storybook/preview'
+import { FIELD_TYPE } from '../../constants'
 import type { StoryValues } from '../../tests/types'
 import type { FormItem } from '../../types'
 import { Form } from './form'
@@ -6,14 +7,33 @@ import { Form } from './form'
 const TEST_SITE_KEY = '1x00000000000000000000AA'
 
 const fields: FormItem<StoryValues>[] = [
-  { type: 'text', name: 'name', label: 'Name', placeholder: 'Your full name' },
-  { type: 'email', name: 'email', label: 'Email', required: true },
-  { type: 'password', name: 'password', label: 'Password', required: true },
-  { type: 'phone', name: 'phone', label: 'Phone', placeholder: 'Digits only' },
-  { type: 'content', key: 'note', content: <a href="#note">A link</a> },
-  { type: 'textarea', name: 'comment', label: 'Comment', rows: 3 },
   {
-    type: 'radio',
+    type: FIELD_TYPE.TEXT,
+    name: 'name',
+    label: 'Name',
+    placeholder: 'Your full name',
+  },
+  { type: FIELD_TYPE.EMAIL, name: 'email', label: 'Email', required: true },
+  {
+    type: FIELD_TYPE.PASSWORD,
+    name: 'password',
+    label: 'Password',
+    required: true,
+  },
+  {
+    type: FIELD_TYPE.PHONE,
+    name: 'phone',
+    label: 'Phone',
+    placeholder: 'Digits only',
+  },
+  {
+    type: FIELD_TYPE.CONTENT,
+    key: 'note',
+    content: <a href="#note">A link</a>,
+  },
+  { type: FIELD_TYPE.TEXTAREA, name: 'comment', label: 'Comment', rows: 3 },
+  {
+    type: FIELD_TYPE.RADIO,
     name: 'delivery',
     label: 'Delivery',
     required: true,
@@ -24,7 +44,7 @@ const fields: FormItem<StoryValues>[] = [
     messages: { REQUIRED: 'Choose a delivery.' },
   },
   {
-    type: 'checkbox',
+    type: FIELD_TYPE.CHECKBOX,
     name: 'consent',
     label: (
       <>
@@ -62,7 +82,7 @@ export const WithErrors = meta.story({
 export const Refused = meta.story({
   render: () => (
     <Form
-      fields={fields.filter(({ type }) => type !== 'password')}
+      fields={fields.filter(({ type }) => type !== FIELD_TYPE.PASSWORD)}
       defaultValues={{
         email: 'jane@example.com',
         delivery: 'pickup',
@@ -88,6 +108,53 @@ export const WithCaptcha = meta.story({
       fields={fields}
       captchaSiteKey={TEST_SITE_KEY}
       submitLabel="Send"
+      onSubmit={send}
+    />
+  ),
+})
+
+const layoutFields: FormItem<StoryValues>[] = [
+  {
+    type: FIELD_TYPE.GROUP,
+    key: 'contacts',
+    'aria-label': 'Contacts',
+    fields: [
+      {
+        type: FIELD_TYPE.TEXT,
+        name: 'name',
+        label: 'Your name',
+        variant: 'line',
+      },
+      {
+        type: FIELD_TYPE.TEXTAREA,
+        name: 'comment',
+        label: 'Comment',
+        variant: 'line',
+      },
+      {
+        type: FIELD_TYPE.CHECKBOX,
+        name: 'consent',
+        label: 'Create an account',
+      },
+      {
+        type: FIELD_TYPE.PASSWORD,
+        name: 'password',
+        label: 'Password',
+        required: true,
+        visibleWhen: ({ consent }) => Boolean(consent),
+      },
+      { type: FIELD_TYPE.SUBMIT, key: 'submit' },
+    ],
+  },
+  { type: FIELD_TYPE.CONTENT, key: 'note', content: <p>Under the button</p> },
+]
+
+export const GroupsAndLines = meta.story({
+  render: () => (
+    <Form
+      fields={layoutFields}
+      submitLabel="Send"
+      submitVariant="outline"
       onSubmit={send}
     />
   ),

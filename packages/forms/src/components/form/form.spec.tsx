@@ -10,7 +10,16 @@ import {
   waitFor,
 } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
-import { mockTurnstile } from '../../tests/utils'
+import {
+  getButton,
+  getEmail,
+  getInput,
+  getPassword,
+  mockTurnstile,
+  press,
+  type,
+} from '../../tests/utils'
+import { FIELD_TYPE } from '../../constants'
 import type { OrderValues } from '../../tests/types'
 import type { FormItem, FormProps } from '../../types'
 
@@ -21,13 +30,18 @@ const { Form } = await import('./form')
 type Submit = FormProps<OrderValues>['onSubmit']
 
 const FIELDS: FormItem<OrderValues>[] = [
-  { type: 'email', name: 'email', label: 'Email', required: true },
-  { type: 'password', name: 'password', label: 'Password', required: true },
-  { type: 'content', key: 'note', content: <p>Between the fields</p> },
-  { type: 'textarea', name: 'comment', label: 'Comment' },
-  { type: 'text', name: 'address.city', label: 'City' },
+  { type: FIELD_TYPE.EMAIL, name: 'email', label: 'Email', required: true },
   {
-    type: 'radio',
+    type: FIELD_TYPE.PASSWORD,
+    name: 'password',
+    label: 'Password',
+    required: true,
+  },
+  { type: FIELD_TYPE.CONTENT, key: 'note', content: <p>Between the fields</p> },
+  { type: FIELD_TYPE.TEXTAREA, name: 'comment', label: 'Comment' },
+  { type: FIELD_TYPE.TEXT, name: 'address.city', label: 'City' },
+  {
+    type: FIELD_TYPE.RADIO,
     name: 'method',
     label: 'Delivery',
     required: true,
@@ -38,7 +52,7 @@ const FIELDS: FormItem<OrderValues>[] = [
     messages: { REQUIRED: 'Choose a delivery.' },
   },
   {
-    type: 'checkbox',
+    type: FIELD_TYPE.CHECKBOX,
     name: 'consent',
     label: (
       <>
@@ -65,30 +79,6 @@ function renderForm(props?: Partial<FormProps<OrderValues>>) {
   const { container } = render(createForm(onSubmit, props))
 
   return { onSubmit, container }
-}
-
-function getInput(name: RegExp | string) {
-  return screen.getByLabelText<HTMLInputElement>(name)
-}
-
-function getEmail() {
-  return getInput(/^Email/)
-}
-
-function getPassword() {
-  return getInput(/^Password \*$/)
-}
-
-function getButton() {
-  return screen.getByRole<HTMLButtonElement>('button', { name: 'Send' })
-}
-
-function type(input: HTMLElement, value: string) {
-  fireEvent.change(input, { target: { value } })
-}
-
-async function press() {
-  await act(async () => void fireEvent.click(getButton()))
 }
 
 async function fill(email = 'jane@example.com', password = 'qwerty1235') {
@@ -143,7 +133,7 @@ describe('Form', () => {
       <Form
         fields={[
           {
-            type: 'email',
+            type: FIELD_TYPE.EMAIL,
             name: 'email',
             label: 'Email',
             autoComplete: 'username',
@@ -214,6 +204,15 @@ describe('Form', () => {
     await fill('jane', 'qwerty1235')
 
     expect(getPassword().value).toBe('qwerty1235')
+  })
+
+  test('clears a password after it was sent', async () => {
+    renderForm()
+
+    await fill()
+
+    expect(getPassword().value).toBe('')
+    expect(getEmail().value).toBe('jane@example.com')
   })
 
   test('shows the errors of a refusal under their fields', async () => {

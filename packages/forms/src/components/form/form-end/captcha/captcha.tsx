@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { Turnstile } from '@marsidev/react-turnstile'
-import { CAPTCHA_OPTIONS } from '../../../constants'
-import type { CaptchaProps } from '../../../types'
-import { FormFailure } from '../../form-failure'
+import { CAPTCHA_OPTIONS } from '../../../../constants'
+import type { CaptchaProps } from '../../../../types'
+import { FormFailure } from '../../../form-failure'
 
 export function Captcha({ ref, siteKey }: CaptchaProps) {
   const [hasFailed, setHasFailed] = useState(false)

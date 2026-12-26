@@ -10,12 +10,13 @@ import {
 import {
   DEFAULT_FIELD_MESSAGE,
   EMAIL_PATTERN,
+  FIELD_TYPE,
   TYPE_MESSAGES,
 } from '../../constants'
 import type { FieldSchema } from '../../types'
 
 function checkType(type: string, value: string): FieldErrorCode | undefined {
-  if (type === 'email') {
+  if (type === FIELD_TYPE.EMAIL) {
     const address = value.trim()
 
     if (address.length > EMAIL_MAX_LENGTH) return FIELD_ERROR_CODE.TOO_LONG
@@ -23,13 +24,13 @@ function checkType(type: string, value: string): FieldErrorCode | undefined {
     if (!EMAIL_PATTERN.test(address)) return FIELD_ERROR_CODE.INVALID
   }
 
-  if (type === 'password') {
+  if (type === FIELD_TYPE.PASSWORD) {
     if (value.length < PASSWORD_MIN_LENGTH) return FIELD_ERROR_CODE.TOO_SHORT
 
     if (value.length > PASSWORD_MAX_LENGTH) return FIELD_ERROR_CODE.TOO_LONG
   }
 
-  if (type === 'phone' && !PHONE_PATTERN.test(value)) {
+  if (type === FIELD_TYPE.PHONE && !PHONE_PATTERN.test(value)) {
     return FIELD_ERROR_CODE.INVALID
   }
 }
@@ -39,7 +40,9 @@ export function checkField<Values extends FieldValues>(
   value: unknown,
   values: Values,
 ): FieldErrorCode | undefined {
-  if (field.type === 'checkbox') {
+  if (field.visibleWhen?.(values) === false) return
+
+  if (field.type === FIELD_TYPE.CHECKBOX) {
     const isChecked = value === true
 
     if (field.required && !isChecked) return FIELD_ERROR_CODE.REQUIRED
@@ -48,13 +51,15 @@ export function checkField<Values extends FieldValues>(
   }
 
   const text = typeof value === 'string' ? value : ''
-  const isEmpty = field.type === 'password' ? !text : !text.trim()
+  const isEmpty = field.type === FIELD_TYPE.PASSWORD ? !text : !text.trim()
 
   if (field.required && isEmpty) return FIELD_ERROR_CODE.REQUIRED
 
   const code = field.check?.(text, values)
 
-  if (code || isEmpty) return code
+  const isUnmeasured = field.type === FIELD_TYPE.PASSWORD && field.isAnyLength
+
+  if (code || isEmpty || isUnmeasured) return code
 
   return checkType(field.type, text)
 }

@@ -1,35 +1,21 @@
 'use client'
 
 import type { FieldValues } from 'react-hook-form'
-import { Button } from '@swoosh/ui'
-import { useFormSubmit, useHydrated } from '../../hooks'
+import { useFormSubmit } from '../../hooks'
+import { hasSubmitItem } from '../../utils'
+import { FORM_END_ITEM } from '../../constants'
 import type { FormProps } from '../../types'
-import { FormFailure } from '../form-failure'
-import { Captcha } from './captcha'
-import { FormField } from './form-field'
+import { FormItemView } from './form-item-view'
 import styles from './form.module.css'
 
 export function Form<Values extends FieldValues>(props: FormProps<Values>) {
-  const {
-    fields,
-    submitLabel,
-    submitIcon,
-    captchaSiteKey,
-    className,
-    'aria-label': ariaLabel,
-  } = props
+  const { fields, className, 'aria-label': ariaLabel } = props
 
-  const {
-    formRef,
-    captchaRef,
-    register,
-    getError,
-    isSubmitting,
-    failureMessage,
-    submit,
-  } = useFormSubmit(props)
+  const { formRef, parts, submit } = useFormSubmit(props)
 
-  const isHydrated = useHydrated()
+  const hasSubmit = hasSubmitItem(fields)
+
+  const items = hasSubmit ? fields : [...fields, FORM_END_ITEM]
 
   return (
     <form
@@ -40,24 +26,13 @@ export function Form<Values extends FieldValues>(props: FormProps<Values>) {
       onSubmit={submit}
       noValidate
     >
-      {fields.map((item) => (
-        <FormField
-          key={item.type === 'content' ? item.key : item.name}
+      {items.map((item) => (
+        <FormItemView
+          key={'key' in item ? item.key : item.name}
           item={item}
-          register={register}
-          error={getError(item)}
+          form={parts}
         />
       ))}
-      {captchaSiteKey && <Captcha ref={captchaRef} siteKey={captchaSiteKey} />}
-      {failureMessage && <FormFailure>{failureMessage}</FormFailure>}
-      <Button
-        type="submit"
-        icon={submitIcon}
-        isLoading={isSubmitting}
-        disabled={!isHydrated}
-      >
-        {submitLabel}
-      </Button>
     </form>
   )
 }

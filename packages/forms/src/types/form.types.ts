@@ -1,27 +1,33 @@
 import type { ComponentProps, Ref } from 'react'
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import type {
+  Control,
   DefaultValues,
   FieldValues,
   UseFormRegister,
 } from 'react-hook-form'
 import type { FieldErrors } from '@swoosh/shared'
 import type { Button } from '@swoosh/ui'
-import type { FormItem } from './field.types'
+import type { FieldSchema, FormItem } from './field.types'
 
 export interface FormRefusal {
   message: string
   fields?: FieldErrors
 }
 
-export interface FormProps<Values extends FieldValues> {
+export interface SubmitLook {
+  submitLabel: string
+  submitIcon?: ComponentProps<typeof Button>['icon']
+  submitVariant?: ComponentProps<typeof Button>['variant']
+  submitClassName?: string | undefined
+}
+
+export interface FormProps<Values extends FieldValues> extends SubmitLook {
   fields: FormItem<Values>[]
   onSubmit: (
     values: Values,
     captchaToken: string,
   ) => Promise<FormRefusal | undefined>
-  submitLabel: string
-  submitIcon?: ComponentProps<typeof Button>['icon']
   defaultValues?: DefaultValues<Values>
   captchaSiteKey?: string
   className?: string | undefined
@@ -33,8 +39,26 @@ export interface CaptchaProps {
   siteKey: string
 }
 
-export interface FormFieldProps<Values extends FieldValues> {
-  item: FormItem<Values>
+export interface FormEndProps extends SubmitLook {
+  captchaRef: Ref<TurnstileInstance>
+  captchaSiteKey: string | undefined
+  failureMessage: string | undefined
+  isSubmitting: boolean
+}
+
+export interface FormParts<Values extends FieldValues> {
+  control: Control<Values>
   register: UseFormRegister<Values>
-  error: string | undefined
+  getError: (field: FieldSchema<Values>) => string | undefined
+  end: FormEndProps
+}
+
+export interface FormItemViewProps<Values extends FieldValues> {
+  item: FormItem<Values>
+  form: FormParts<Values>
+}
+
+export interface FormFieldProps<Values extends FieldValues> {
+  field: FieldSchema<Values>
+  form: FormParts<Values>
 }

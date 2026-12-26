@@ -4,15 +4,42 @@ A form from a list of fields and `onSubmit`, for the storefront and the admin pa
 Form and the components of `@swoosh/ui`.
 
 ```tsx
+const LOGIN_FIELDS: FormItem<LoginInput>[] = [
+  { type: FIELD_TYPE.EMAIL, name: 'email', label: 'Email', required: true },
+  {
+    type: FIELD_TYPE.PASSWORD,
+    name: 'password',
+    label: 'Password',
+    required: true,
+  },
+]
+
 <Form
-  fields={[
-    { type: 'email', name: 'email', label: 'Email', required: true },
-    { type: 'password', name: 'password', label: 'Password', required: true },
-  ]}
+  fields={LOGIN_FIELDS}
   submitLabel="Sign in"
   onSubmit={login}
 />
 ```
+
+An item of the list is a field, markup (`CONTENT`), a block of items (`GROUP`) or the place of the
+captcha, the failure and the button (`SUBMIT`); without it they stand at the end.
+
+```tsx
+{
+  type: FIELD_TYPE.GROUP,
+  key: 'address',
+  className: styles.address,
+  fields: ADDRESS_FIELDS,
+}
+{
+  type: FIELD_TYPE.PASSWORD,
+  name: 'password',
+  label: 'Password',
+  visibleWhen: ({ createAccount }) => Boolean(createAccount),
+}
+```
+
+The layout belongs to the app: `className` of the form, of a group, of a field and of the button.
 
 The package is used as source, so it has no build. Its stories are in the Storybook of
 [`@swoosh/ui`](../ui/README.md).

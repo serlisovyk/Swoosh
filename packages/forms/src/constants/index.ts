@@ -3,5 +3,6 @@ export {
   EMAIL_PATTERN,
   TYPE_MESSAGES,
 } from './field.constants'
-export { INVALID_CONTROL_SELECTOR } from './form.constants'
+export { FIELD_TYPE } from './field-type.constants'
+export { FORM_END_ITEM, INVALID_CONTROL_SELECTOR } from './form.constants'
 export { CAPTCHA_OPTIONS, CAPTCHA_PENDING_MESSAGE } from './captcha.constants'

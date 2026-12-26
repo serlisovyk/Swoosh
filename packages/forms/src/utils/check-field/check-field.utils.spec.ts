@@ -1,4 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
+import { FIELD_TYPE } from '../../constants'
 import type { CheckedValues } from '../../tests/types'
 import type { FieldSchema } from '../../types'
 import { checkField, getFieldMessage } from './check-field.utils'
@@ -10,29 +11,32 @@ const VALUES: CheckedValues = {
 }
 
 const TEXT: FieldSchema<CheckedValues> = {
-  type: 'text',
+  type: FIELD_TYPE.TEXT,
   name: 'text',
   label: 'Text',
 }
 
-const EMAIL: FieldSchema<CheckedValues> = { ...TEXT, type: 'email' }
+const EMAIL: FieldSchema<CheckedValues> = { ...TEXT, type: FIELD_TYPE.EMAIL }
 
-const PASSWORD: FieldSchema<CheckedValues> = { ...TEXT, type: 'password' }
+const PASSWORD: FieldSchema<CheckedValues> = {
+  ...TEXT,
+  type: FIELD_TYPE.PASSWORD,
+}
 
 const PHONE: FieldSchema<CheckedValues> = {
-  type: 'phone',
+  type: FIELD_TYPE.PHONE,
   name: 'text',
   label: 'P',
 }
 
 const CHECKBOX: FieldSchema<CheckedValues> = {
-  type: 'checkbox',
+  type: FIELD_TYPE.CHECKBOX,
   name: 'agreed',
   label: 'I agree',
 }
 
 const REPEAT: FieldSchema<CheckedValues> = {
-  type: 'password',
+  type: FIELD_TYPE.PASSWORD,
   name: 'text',
   label: 'Again',
   check: (value, { password }) => {

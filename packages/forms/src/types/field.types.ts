@@ -1,14 +1,24 @@
 import type { ComponentProps, ReactNode } from 'react'
-import type { FieldPathByValue, FieldValues } from 'react-hook-form'
+import type {
+  DeepPartial,
+  FieldPathByValue,
+  FieldValues,
+} from 'react-hook-form'
 import type { FieldErrorCode } from '@swoosh/shared'
-import type { RadioGroup } from '@swoosh/ui'
+import type { Input, RadioGroup } from '@swoosh/ui'
+import type { FIELD_TYPE } from '../constants'
 
 export type CodeMessages = Partial<Record<FieldErrorCode, string>>
 
-export type TextFieldType = 'text' | 'email' | 'password'
+export type FieldType = (typeof FIELD_TYPE)[keyof typeof FIELD_TYPE]
+
+export type TextFieldType = typeof FIELD_TYPE.TEXT | typeof FIELD_TYPE.EMAIL
+
+export type FieldVariant = ComponentProps<typeof Input>['variant']
 
 export type FieldSchema<Values extends FieldValues> =
   | TextFieldSchema<Values>
+  | PasswordFieldSchema<Values>
   | PhoneFieldSchema<Values>
   | TextareaFieldSchema<Values>
   | CheckboxFieldSchema<Values>
@@ -17,12 +27,24 @@ export type FieldSchema<Values extends FieldValues> =
 export type FormItem<Values extends FieldValues> =
   | FieldSchema<Values>
   | FormContent
+  | FormGroup<Values>
+  | FormSubmit
 
 export interface BaseFieldSchema<Values extends FieldValues, Value> {
   name: FieldPathByValue<Values, Value | null | undefined>
   required?: boolean
   check?: (value: Value, values: Values) => FieldErrorCode | undefined
   messages?: CodeMessages
+  className?: string | undefined
+  visibleWhen?: (values: Values | DeepPartial<Values>) => boolean
+}
+
+export interface FieldRules {
+  type: FieldType
+  check?: unknown
+  messages?: CodeMessages
+  visibleWhen?: unknown
+  isAnyLength?: boolean
 }
 
 export interface TextFieldSchema<
@@ -32,12 +54,23 @@ export interface TextFieldSchema<
   label: string
   placeholder?: string
   autoComplete?: string
+  variant?: FieldVariant
+}
+
+export interface PasswordFieldSchema<
+  Values extends FieldValues,
+> extends BaseFieldSchema<Values, string> {
+  type: typeof FIELD_TYPE.PASSWORD
+  label: string
+  placeholder?: string
+  autoComplete?: string
+  isAnyLength?: boolean
 }
 
 export interface PhoneFieldSchema<
   Values extends FieldValues,
 > extends BaseFieldSchema<Values, string> {
-  type: 'phone'
+  type: typeof FIELD_TYPE.PHONE
   label: string
   placeholder?: string
 }
@@ -45,29 +78,44 @@ export interface PhoneFieldSchema<
 export interface TextareaFieldSchema<
   Values extends FieldValues,
 > extends BaseFieldSchema<Values, string> {
-  type: 'textarea'
+  type: typeof FIELD_TYPE.TEXTAREA
   label: string
   placeholder?: string
   rows?: number
+  variant?: FieldVariant
 }
 
 export interface CheckboxFieldSchema<
   Values extends FieldValues,
 > extends BaseFieldSchema<Values, boolean> {
-  type: 'checkbox'
+  type: typeof FIELD_TYPE.CHECKBOX
   label: ReactNode
 }
 
 export interface RadioFieldSchema<
   Values extends FieldValues,
 > extends BaseFieldSchema<Values, string> {
-  type: 'radio'
+  type: typeof FIELD_TYPE.RADIO
   label: string
+  isLabelHidden?: boolean
   options: ComponentProps<typeof RadioGroup>['options']
 }
 
 export interface FormContent {
-  type: 'content'
+  type: typeof FIELD_TYPE.CONTENT
   key: string
   content: ReactNode
+}
+
+export interface FormGroup<Values extends FieldValues> {
+  type: typeof FIELD_TYPE.GROUP
+  key: string
+  className?: string | undefined
+  'aria-label'?: string
+  fields: FormItem<Values>[]
+}
+
+export interface FormSubmit {
+  type: typeof FIELD_TYPE.SUBMIT
+  key: string
 }
