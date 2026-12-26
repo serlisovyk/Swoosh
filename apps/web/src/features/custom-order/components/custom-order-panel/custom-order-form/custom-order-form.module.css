@@ -1,0 +1,15 @@
+form.form {
+  --form-gap: 24px;
+  --form-padding: 24px 15px;
+
+  padding: var(--form-padding);
+  box-shadow: 0 10px 50px rgb(0 0 0 / 10%);
+
+  @media (width >= 768px) {
+    --form-padding: 40px;
+  }
+}
+
+.button {
+  justify-self: center;
+}

@@ -1,0 +1,32 @@
+.screen {
+  composes: page from '@/shared/styles/page.module.css';
+
+  --text-font-size: 15px;
+  --intro-width: 985px;
+  --form-column: 620px;
+  --columns-gap: 32px;
+
+  font-size: var(--text-font-size);
+  line-height: var(--line-height-large);
+
+  @media (width >= 1200px) {
+    --text-font-size: var(--font-size-medium);
+    --columns-gap: 120px;
+  }
+}
+
+.intro {
+  max-width: var(--intro-width);
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--columns-gap);
+  align-items: start;
+
+  @media (width >= 1200px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--form-column));
+  }
+}

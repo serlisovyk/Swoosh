@@ -1,0 +1,3 @@
+mutation CreateIndividualOrder($input: IndividualOrderInput!) {
+  createIndividualOrder(input: $input)
+}

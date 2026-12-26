@@ -1,0 +1,5 @@
+.placeholder {
+  --placeholder-height: 760px;
+
+  height: var(--placeholder-height);
+}
