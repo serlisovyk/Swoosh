@@ -1,3 +1,5 @@
+'use client'
+
 import { useActionState, useEffect, useRef } from 'react'
 import { omitSecretFields, readFormValues, toFieldMessages } from '../utils'
 import { INITIAL_FORM_STATE } from '../constants'

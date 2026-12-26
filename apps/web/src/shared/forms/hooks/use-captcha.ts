@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { CAPTCHA_PENDING_FAILURE } from '../constants'

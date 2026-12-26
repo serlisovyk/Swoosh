@@ -1,0 +1,38 @@
+.section {
+  --section-space: 32px;
+
+  padding-top: var(--section-space);
+
+  @media (width >= 1200px) {
+    --section-space: 68px;
+
+    margin-top: var(--section-space);
+    border-top: var(--border-width) solid var(--color-light-grey);
+  }
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --content-gap: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+.intro {
+  --intro-gap: 12px;
+  --intro-font-size: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--intro-gap);
+  text-align: center;
+
+  & p {
+    margin: 0;
+    font-size: var(--intro-font-size);
+    line-height: var(--line-height-large);
+  }
+}

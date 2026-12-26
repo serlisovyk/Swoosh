@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { HOME_LINK } from '@/shared/constants'
 import { ShopContacts } from '../shop-contacts'
+import { ContactSection } from './contact-section'
 import styles from './contacts-screen.module.css'
 
 export function ContactsScreen() {
@@ -17,6 +18,7 @@ export function ContactsScreen() {
       <Suspense fallback={<p className={styles.loading}>Loading the shops…</p>}>
         <ShopContacts />
       </Suspense>
+      <ContactSection />
     </div>
   )
 }

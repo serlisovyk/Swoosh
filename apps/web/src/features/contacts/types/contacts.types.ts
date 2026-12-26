@@ -12,3 +12,7 @@ export interface ContactItemProps extends PropsWithChildren {
   icon: ComponentProps<typeof Icon>['name']
   title: string
 }
+
+export interface ContactFormProps {
+  onSent: () => void
+}

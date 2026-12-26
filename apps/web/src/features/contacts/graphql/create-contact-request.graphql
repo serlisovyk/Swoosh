@@ -1,0 +1,3 @@
+mutation CreateContactRequest($input: ContactRequestInput!) {
+  createContactRequest(input: $input)
+}

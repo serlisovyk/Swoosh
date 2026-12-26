@@ -1,0 +1,55 @@
+.form {
+  --form-gap: 24px 30px;
+  --form-width: 750px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--form-gap);
+  align-items: start;
+  width: 100%;
+  max-width: var(--form-width);
+  margin-inline: auto;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.button {
+  composes: wide;
+
+  --button-width: 360px;
+
+  justify-self: center;
+  width: 100%;
+
+  @media (width >= 768px) {
+    max-width: var(--button-width);
+  }
+}
+
+.privacy {
+  composes: wide;
+
+  --privacy-font-size: var(--font-size-small);
+
+  margin: 0;
+  font-size: var(--privacy-font-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-grey);
+  text-align: center;
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--color-dark-black);
+      outline-offset: var(--focus-ring-width);
+    }
+  }
+}
