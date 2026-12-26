@@ -46,6 +46,11 @@
   }
 }
 
+.code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .amount {
   margin: 0;
 }

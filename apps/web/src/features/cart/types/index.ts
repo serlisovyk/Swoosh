@@ -4,7 +4,9 @@ export type {
   CartLine,
   CartLineProps,
   CartLinesProps,
+  CartPromoCodeProps,
   CartSummaryProps,
   CartUnavailableProps,
+  PromoCode,
   SizeToAdd,
 } from './cart.types'

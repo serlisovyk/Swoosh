@@ -1,5 +1,7 @@
 export { useAddToCartMutation } from './use-add-to-cart-mutation'
+export { useApplyPromoCodeMutation } from './use-apply-promo-code-mutation'
 export { useCartQuery } from './use-cart-query'
 export { useChangeCartItemMutation } from './use-change-cart-item-mutation'
 export { useClearCartMutation } from './use-clear-cart-mutation'
 export { useRemoveCartItemMutation } from './use-remove-cart-item-mutation'
+export { useRemovePromoCodeMutation } from './use-remove-promo-code-mutation'

@@ -122,7 +122,9 @@ describe('CartContent', () => {
     renderCart(answerCart([{ ...RUNNER_LINE, state, maxQuantity }]))
 
     expect(await screen.findByText(reason)).toBeTruthy()
-    expect(Boolean(screen.queryByRole('textbox'))).toBe(hasQuantity)
+    expect(Boolean(screen.queryByRole('textbox', { name: /^Quantity/ }))).toBe(
+      hasQuantity,
+    )
     expect(
       screen.getByRole('button', { name: 'Remove Runner, size 41' }),
     ).toBeTruthy()

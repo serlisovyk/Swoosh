@@ -1,0 +1,43 @@
+.promoCode {
+  --promo-code-gap: 8px 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--promo-code-gap);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.code {
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.remove {
+  --remove-underline-offset: 3px;
+
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+  text-decoration: underline;
+  text-underline-offset: var(--remove-underline-offset);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-dark-black);
+  }
+}
+
+.problem {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-dark-red);
+}

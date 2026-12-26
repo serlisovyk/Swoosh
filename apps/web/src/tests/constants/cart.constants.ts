@@ -42,6 +42,7 @@ export const CART: CartFieldsFragment = {
   subtotal: 20800,
   discount: 0,
   total: 20800,
+  promoCode: null,
 }
 
 export const EMPTY_CART: CartFieldsFragment = {
@@ -50,4 +51,5 @@ export const EMPTY_CART: CartFieldsFragment = {
   subtotal: 0,
   discount: 0,
   total: 0,
+  promoCode: null,
 }

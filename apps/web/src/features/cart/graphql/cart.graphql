@@ -21,6 +21,11 @@ fragment CartFields on Cart {
   subtotal
   discount
   total
+  promoCode {
+    code
+    discount
+    problem
+  }
 }
 
 query Cart {
@@ -49,6 +54,18 @@ mutation ClearCart {
 
 mutation AddToCart($input: CartItemQuantityInput!) {
   addToCart(input: $input) {
+    ...CartFields
+  }
+}
+
+mutation ApplyPromoCode($input: ApplyPromoCodeInput!) {
+  applyPromoCode(input: $input) {
+    ...CartFields
+  }
+}
+
+mutation RemovePromoCode {
+  removePromoCode {
     ...CartFields
   }
 }

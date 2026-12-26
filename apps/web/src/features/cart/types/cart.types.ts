@@ -4,6 +4,8 @@ export type Cart = CartFieldsFragment
 
 export type CartLine = Cart['items'][number]
 
+export type PromoCode = NonNullable<Cart['promoCode']>
+
 export interface CartLinesProps {
   lines: CartLine[]
 }
@@ -14,6 +16,10 @@ export interface CartLineProps {
 
 export interface CartSummaryProps {
   cart: Cart
+}
+
+export interface CartPromoCodeProps {
+  promoCode: PromoCode
 }
 
 export interface CartUnavailableProps {
