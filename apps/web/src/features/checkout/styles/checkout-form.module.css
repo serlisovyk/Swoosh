@@ -51,18 +51,14 @@ form.form {
   }
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+
 .account {
   --account-gap: 20px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--account-gap);
-}
-
-.delivery {
-  --delivery-gap: 15px;
-
-  display: flex;
-  flex-direction: column;
-  gap: var(--delivery-gap);
 }

@@ -1,5 +1,7 @@
 import type { Cart, CartLine } from '@/features/cart'
 import type {
+  AddressDataFragment,
+  DeliveryMethod,
   DeliveryQuery,
   PaymentMethod,
   PlacedOrderFieldsFragment,
@@ -8,11 +10,26 @@ import type { CurrentUser } from '@/shared/session'
 
 export type PlacedOrder = PlacedOrderFieldsFragment
 
-export type PickupShop = DeliveryQuery['delivery']['shops'][number]
+export type Delivery = DeliveryQuery['delivery']
+
+export type PickupShop = Delivery['shops'][number]
 
 export interface OrderSeen {
   requestId: string
   expectedTotal: number
+}
+
+export interface AddressValues {
+  company: string
+  region: string
+  city: string
+  street: string
+  postalCode: string
+  house: string
+}
+
+export interface DeliveryChoice {
+  deliveryMethod?: DeliveryMethod
 }
 
 export interface CheckoutValues {
@@ -23,13 +40,16 @@ export interface CheckoutValues {
   createAccount: boolean
   password: string
   comment: string
+  deliveryMethod: DeliveryMethod
+  address: AddressValues
+  saveAddress: boolean
   shopId: string
   paymentMethod: PaymentMethod
   consent: boolean
 }
 
 export interface CheckoutContentProps {
-  shops: PickupShop[]
+  delivery: Delivery
 }
 
 export interface CheckoutSource extends CheckoutContentProps {
@@ -38,11 +58,14 @@ export interface CheckoutSource extends CheckoutContentProps {
 }
 
 export interface CheckoutFormProps extends CheckoutSource {
+  address: AddressDataFragment | undefined
   onPlaced: (requestId: string) => void
 }
 
 export interface OrderSummaryProps {
   cart: Cart
+  delivery: Delivery
+  deliveryMethod: DeliveryMethod | undefined
 }
 
 export interface OrderLinesProps {

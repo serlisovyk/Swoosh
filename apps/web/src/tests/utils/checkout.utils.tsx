@@ -4,7 +4,12 @@ import { expect } from '@jest/globals'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { SessionContext } from '@/shared/session/context'
 import type { Session } from '@/shared/session/types'
-import { CART_ANSWER, CHECKOUT_SHOPS, GUEST } from '../constants'
+import {
+  CART_ANSWER,
+  CHECKOUT_DELIVERY,
+  GUEST,
+  NO_ADDRESS_ANSWER,
+} from '../constants'
 import type { ApiAnswer, CheckoutStubProps } from '../types'
 import { createApiClient } from './api-client.utils'
 
@@ -12,17 +17,20 @@ export async function renderCheckout(
   Checkout: ComponentType<CheckoutStubProps>,
   session: Session = GUEST,
   first: ApiAnswer = CART_ANSWER,
+  addressAnswer: ApiAnswer = NO_ADDRESS_ANSWER,
 ) {
   window.history.replaceState(null, '', '/checkout')
 
   const api = createApiClient()
   api.answer.mockReturnValueOnce(first)
 
+  if (session.isLoggedIn) api.answer.mockReturnValueOnce(addressAnswer)
+
   const page = (mode: 'visible' | 'hidden') => (
     <ApolloProvider client={api.client}>
       <SessionContext value={session}>
         <Activity mode={mode}>
-          <Checkout shops={CHECKOUT_SHOPS} />
+          <Checkout delivery={CHECKOUT_DELIVERY} />
         </Activity>
       </SessionContext>
     </ApolloProvider>
@@ -63,8 +71,14 @@ export function placeOrder() {
 export async function renderForm(
   Checkout: ComponentType<CheckoutStubProps>,
   session: Session = GUEST,
+  addressAnswer: ApiAnswer = NO_ADDRESS_ANSWER,
 ) {
-  const page = await renderCheckout(Checkout, session)
+  const page = await renderCheckout(
+    Checkout,
+    session,
+    CART_ANSWER,
+    addressAnswer,
+  )
 
   await screen.findByRole('form', { name: 'Order' })
 

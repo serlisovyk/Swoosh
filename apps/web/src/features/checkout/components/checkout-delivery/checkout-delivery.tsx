@@ -11,5 +11,5 @@ export async function CheckoutDelivery() {
     )
   }
 
-  return <CheckoutContent shops={delivery.shops} />
+  return <CheckoutContent delivery={delivery} />
 }

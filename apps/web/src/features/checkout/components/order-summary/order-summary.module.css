@@ -2,3 +2,9 @@ h2.heading {
   font-size: var(--font-size-large);
   font-weight: var(--font-weight-bold);
 }
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}

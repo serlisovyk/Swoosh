@@ -1,8 +1,11 @@
 export type {
+  AddressValues,
   CheckoutContentProps,
   CheckoutFormProps,
   CheckoutSource,
   CheckoutValues,
+  Delivery,
+  DeliveryChoice,
   OrderLineProps,
   OrderLinesProps,
   OrderSeen,

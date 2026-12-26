@@ -31,19 +31,24 @@ export const PLACED_ORDER: PlacedOrderFieldsFragment = {
   total: 15300,
 }
 
-export const CHECKOUT_SHOPS = [
-  ...DELIVERY.shops,
-  {
-    __typename: 'PickupShop' as const,
-    id: 'hill',
-    name: 'Swoosh Hill',
-    address: '2 Hill Road',
-    openingHours: 'Daily from 10 AM to 6 PM',
-  },
-]
+export const CHECKOUT_DELIVERY = {
+  ...DELIVERY,
+  shops: [
+    ...DELIVERY.shops,
+    {
+      __typename: 'PickupShop' as const,
+      id: 'hill',
+      name: 'Swoosh Hill',
+      address: '2 Hill Road',
+      openingHours: 'Daily from 10 AM to 6 PM',
+    },
+  ],
+}
 
 export const CART_ANSWER = { data: { cart: CART } }
 
 export const EMPTY_CART_ANSWER = { data: { cart: EMPTY_CART } }
 
 export const ORDER_ANSWER = { data: { createOrder: PLACED_ORDER } }
+
+export const NO_ADDRESS_ANSWER = { data: { myAddress: null } }

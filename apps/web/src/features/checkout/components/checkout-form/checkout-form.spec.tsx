@@ -9,6 +9,7 @@ import {
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import {
   CART,
+  CHECKOUT_DELIVERY,
   EMPTY_CART_ANSWER,
   ORDER_ANSWER,
   RUNNER_LINE,
@@ -218,15 +219,20 @@ describe('CheckoutForm', () => {
   })
 
   test.each([
-    [{ cart: 'UNAVAILABLE' }, /can no longer be bought as they are/],
-    [{ expectedTotal: 'CHANGED' }, /total of your order has changed/],
-  ])('reads the cart again after %j', async (fields, message) => {
+    [{ cart: 'UNAVAILABLE' }, /can no longer be bought as they are/, []],
+    [
+      { expectedTotal: 'CHANGED' },
+      /total of your order has changed/,
+      [{ data: { delivery: CHECKOUT_DELIVERY } }],
+    ],
+  ])('reads the cart again after %j', async (fields, message, afterCart) => {
     const page = await renderForm(CheckoutContent)
     const changedLine = { ...RUNNER_LINE, name: 'Racer' }
     page.answer.mockReturnValueOnce(createRefusal('VALIDATION_FAILED', fields))
     page.answer.mockReturnValueOnce({
       data: { cart: { ...CART, items: [changedLine], total: 9900 } },
     })
+    for (const answer of afterCart) page.answer.mockReturnValueOnce(answer)
     page.answer.mockReturnValueOnce(createRefusal('INTERNAL'))
     fillOrderForm()
 

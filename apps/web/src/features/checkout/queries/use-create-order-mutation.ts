@@ -4,6 +4,7 @@ import { getCaptchaContext } from '@/shared/forms'
 import {
   CartDocument,
   CreateOrderDocument,
+  DeliveryDocument,
   type OrderInput,
 } from '@/shared/graphql/generated'
 import { getCartRefusal } from '../utils'
@@ -13,6 +14,12 @@ export function useCreateOrderMutation() {
   const [sendOrder] = useMutation(CreateOrderDocument, {
     refetchQueries: [CartDocument],
   })
+
+  async function readDelivery() {
+    await client
+      .query({ query: DeliveryDocument, fetchPolicy: 'network-only' })
+      .catch(() => {})
+  }
 
   async function createOrder(input: OrderInput, captchaToken: string) {
     const context = getCaptchaContext(captchaToken)
@@ -26,6 +33,8 @@ export function useCreateOrderMutation() {
       if (!cartRefusal) return failure
 
       await client.refetchQueries({ include: [CartDocument] }).catch(() => {})
+
+      if (failure.fields?.expectedTotal) await readDelivery()
 
       return { code: failure.code, message: cartRefusal }
     }
