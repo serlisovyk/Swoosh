@@ -40,4 +40,10 @@ export {
   SLUG_PATTERN,
   HEX_COLOR_PATTERN,
 } from './field-limits'
-export { SHOP_NAME, PAYMENT_WAIT_HOURS } from './shop.constants'
+export {
+  SHOP_NAME,
+  SHOP_PHONE,
+  SHOP_EMAIL,
+  PICKUP_SHOPS,
+  PAYMENT_WAIT_HOURS,
+} from './shop.constants'

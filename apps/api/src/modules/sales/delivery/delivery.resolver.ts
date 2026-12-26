@@ -1,11 +1,8 @@
 import { Query, Resolver } from '@nestjs/graphql'
+import { PICKUP_SHOPS } from '@swoosh/shared'
 import { Public } from '@/common/access'
 import { Delivery } from './delivery.models'
-import {
-  COURIER_PRICE,
-  FREE_COURIER_FROM,
-  PICKUP_SHOPS,
-} from './delivery.constants'
+import { COURIER_PRICE, FREE_COURIER_FROM } from './delivery.constants'
 
 @Resolver()
 export class DeliveryResolver {

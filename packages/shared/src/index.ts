@@ -41,6 +41,9 @@ export {
   SLUG_PATTERN,
   HEX_COLOR_PATTERN,
   SHOP_NAME,
+  SHOP_PHONE,
+  SHOP_EMAIL,
+  PICKUP_SHOPS,
   PAYMENT_WAIT_HOURS,
 } from './constants'
 export type {

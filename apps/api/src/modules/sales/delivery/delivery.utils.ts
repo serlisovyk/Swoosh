@@ -1,10 +1,7 @@
+import { PICKUP_SHOPS } from '@swoosh/shared'
 import type { PickupShop } from './delivery.models'
 import { DELIVERY_METHOD, type DeliveryMethod } from './delivery.enums'
-import {
-  COURIER_PRICE,
-  FREE_COURIER_FROM,
-  PICKUP_SHOPS,
-} from './delivery.constants'
+import { COURIER_PRICE, FREE_COURIER_FROM } from './delivery.constants'
 
 export function toDeliveryPrice(
   method: DeliveryMethod,
