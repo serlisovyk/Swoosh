@@ -58,7 +58,7 @@ describe('the message about a registration', () => {
       "select data from pgboss.job where name = 'send-telegram-message'",
     )
 
-    expect(rows).toEqual([{ data: { text: 'New user registered' } }])
+    expect(rows).toEqual([{ data: { text: '👤 New user registered' } }])
   })
 
   test('does not stop a registration when it can not be queued', async () => {

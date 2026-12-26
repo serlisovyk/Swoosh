@@ -134,7 +134,7 @@ describe('TelegramService', () => {
     const { definition, name, data } = await queueRegistration()
 
     expect(name).toBe(definition.name)
-    expect(data).toEqual({ text: 'New user registered' })
+    expect(data).toEqual({ text: '👤 New user registered' })
   })
 
   test('writes the message to the log without a token', async () => {
@@ -145,7 +145,7 @@ describe('TelegramService', () => {
 
     await definition.handle(data, JOB_ID)
 
-    expect(log).toHaveBeenCalledWith('Telegram message: New user registered')
+    expect(log).toHaveBeenCalledWith('Telegram message: 👤 New user registered')
     expect(send).not.toHaveBeenCalled()
   })
 
@@ -160,7 +160,7 @@ describe('TelegramService', () => {
       'sendMessage',
       expect.objectContaining({
         chat_id: TELEGRAM.chatId,
-        text: 'New user registered',
+        text: '👤 New user registered',
       }),
     )
   })

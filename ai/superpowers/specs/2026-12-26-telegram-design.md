@@ -9,7 +9,7 @@ Numbers, sums, names of products and ratings below are examples.
 
 | Event                               | Message                                                                  |
 | ----------------------------------- | ------------------------------------------------------------------------ |
-| Registration through the form (API) | `New user registered`                                                    |
+| Registration through the form (API) | `👤 New user registered`                                                 |
 | New order                           | `🛒 New order #1024`<br>`Total: $129`<br>`Delivery: Courier`             |
 | New order that opened an account    | the same with a fourth line, `Account created with the order`            |
 | An order is paid                    | `💰 Order #1024 paid`<br>`Amount: $129`                                  |
