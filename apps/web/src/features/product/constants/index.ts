@@ -4,4 +4,5 @@ export {
   PAGE_PHOTO_SIZES,
   PRODUCT_DETAILS_ID,
   PRODUCT_TABS,
+  SIMILAR_PRODUCTS_MAX,
 } from './product-page.constants'

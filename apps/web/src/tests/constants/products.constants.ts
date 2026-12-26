@@ -51,7 +51,12 @@ export const RUNNER_PRODUCT: NonNullable<ProductQuery['product']> = {
   country: 'Portugal',
   material: 'Knit',
   releaseYear: 2025,
-  category: { __typename: 'Category', name: 'Sneakers', slug: 'sneakers' },
+  category: {
+    __typename: 'Category',
+    id: '1',
+    name: 'Sneakers',
+    slug: 'sneakers',
+  },
   colors: [
     {
       __typename: 'ProductColor',

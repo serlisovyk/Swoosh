@@ -13,6 +13,7 @@ query Product($slug: String!) {
     material
     releaseYear
     category {
+      id
       name
       slug
     }

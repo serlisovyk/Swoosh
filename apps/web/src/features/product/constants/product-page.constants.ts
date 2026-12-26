@@ -1,6 +1,8 @@
 import { ERROR_CODE } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 
+export const SIMILAR_PRODUCTS_MAX = 12
+
 export const PRODUCT_DETAILS_ID = 'product-details'
 
 export const NO_PRODUCT_CODES: string[] = [
