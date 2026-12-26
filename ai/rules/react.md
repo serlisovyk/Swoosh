@@ -23,7 +23,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - The callback of a `map` in the markup gives one element at once. With a condition or a calculation
   in it, the item is a component of its own.
 - An object that a component reads several fields of is taken apart in its first line:
-  `const { name, colors } = product`.
+  `const { name, colors } = product`. So is an argument whose fields with their default values make
+  the signature long.
 - A `className` is typed `string | undefined`, as a class of a CSS module is:
   `className={styles.photo}`, never `styles.photo ?? ''`.
 - A blank line stands before and after a group of `useState`.
@@ -42,9 +43,9 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - In the storefront another feature or folder of `src` is reached through `@/`; inside its own
   feature a file is reached by a relative path.
 - Components of a feature, and of a folder of `shared` such as `layout`, lie in its `components/`,
-  next to `context/`, `hooks/`, `types/` and `utils/`, never mixed with them. What `createContext`
-  gives lies in `context/<name>.context.ts`, its provider in `components/`, the hook that reads it
-  in `hooks/`.
+  next to `context/`, `hooks/`, `types/`, `utils/` and `validation/`, never mixed with them. What
+  `createContext` gives lies in `context/<name>.context.ts`, its provider in `components/`, the hook
+  that reads it in `hooks/`.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
   `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
@@ -91,6 +92,18 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   person, so a guest requests nothing of an account.
 - Data of a person lives in the Apollo cache, never in `localStorage`. The session empties that
   cache when it ends.
+
+## Forms
+
+- A form of the storefront uses `useForm` of `@/shared/forms`, which stands on `useActionState`:
+  `check` gives the codes of the API for the simple rules, `send` calls the mutation hook and gives
+  the failure of a refusal. `useForm` knows nothing about a captcha: a form that has one adds
+  `Captcha` and `useCaptcha`, and its `send` goes through `sendWithCaptcha`.
+- The checks of a form lie in `validation/` of the feature: `auth-form.validation.ts`.
+- One map of texts by field and code serves the rules and the API.
+- React resets a form after its action: every field but a password takes `defaultValue`, or
+  `defaultChecked`, from `values`.
+- The submit is a `Button` with `isLoading`, so a second press sends nothing.
 
 ## State and effects
 

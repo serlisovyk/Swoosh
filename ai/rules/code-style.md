@@ -55,6 +55,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - No `enum`: an `as const` object and a union type derived from it. Its keys are UPPER_SNAKE_CASE,
   as its name: `TOAST_TYPE.SUCCESS`, not `TOAST_TYPE.success`. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.
+- A code that such an object lists is taken from it, also from `@swoosh/shared`:
+  `FIELD_ERROR_CODE.REQUIRED`, not `'REQUIRED'`.
 - The keys of any other constant whose fields are read by name are UPPER_SNAKE_CASE too:
   `SIGN_IN_LINK.HREF`. A constant that is passed on whole, such as an item of a list of links, keeps
   the keys of the type it is passed as: `{ label, href }`.
@@ -118,8 +120,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   alphabetically. An `import type` line is ordered by its path like any other.
 - The parent and sibling files, and the aliases of `packages/ui`, go by role: `module`, `resolver`,
   `controller`, `middleware`, `service`, `repository`, `storage`, `schema`, `tables`, `input`,
-  `models`, `decorator`, `guard`, `filter`, `exception`, `utils`, `config`, `enums`, `constants`,
-  `types`, then the rest. Folders named by a role, such as `../../utils` and `../../types`, go after
-  the other folders of the same distance, in the same order.
+  `models`, `decorator`, `guard`, `filter`, `exception`, `validation`, `utils`, `config`, `enums`,
+  `constants`, `types`, then the rest. Folders named by a role, such as `../../utils` and
+  `../../types`, go after the other folders of the same distance, in the same order.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

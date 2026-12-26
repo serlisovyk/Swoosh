@@ -2,8 +2,8 @@
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
 Modules. It reads the API with Apollo Client. It has the first screen of the home page, the pages of
-the catalog and of a product, about the shop, delivery and payment, the privacy policy, a 404 page
-and the screens of an error.
+the catalog and of a product, sign-in and registration, about the shop, delivery and payment, the
+privacy policy, a 404 page and the screens of an error.
 
 ## Environment
 
@@ -12,14 +12,17 @@ Create `.env` next to `.env.example`, which describes every variable. For develo
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:4100
 
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+
 API_URL=http://localhost:4100
 
 WEB_SERVER_SECRET=<the same string as WEB_SERVER_SECRET of the API>
 ```
 
-All three are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it.
-`NEXT_PUBLIC_API_URL` is written into the build. With another secret than the API has, the site
-works, but the API counts its calls in the limit of one address.
+All four are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it. The
+two `NEXT_PUBLIC_` variables are written into the build. The key above is the test key of
+Cloudflare, which always passes; the API then needs its test secret. With another secret than the
+API has, the site works, but the API counts its calls in the limit of one address.
 
 No API has to run for `build`, `typecheck` and `test`. A page built without it reads its data at the
 first request.
