@@ -6,8 +6,8 @@ and [the confirmation](2026-12-23-email-confirmation-design.md).
 
 ## Menu
 
-- Items: My account, Edit profile, My address, Change password, Log out. A page that does not exist
-  has none.
+- Items: My account, Edit profile, My address, Favorites, Change password, Log out. A page that does
+  not exist has none.
 - The open page is marked, `aria-current`.
 - From 1200px a column stands left of every page of the account.
 - From 768 to 1199px tiles stand above the content, without "My account".
