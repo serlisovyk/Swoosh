@@ -3,9 +3,9 @@
 import { useId, useRef, type FocusEvent } from 'react'
 import { Icon } from '@swoosh/ui'
 import { useCatalogFilters } from '../../../hooks'
-import { CheckboxFilter } from '../../checkbox-filter'
 import { formatSelection } from '../../../utils'
 import type { CheckboxFilterProps } from '../../../types'
+import { CheckboxFilter } from '../../checkbox-filter'
 import barStyles from '../filter-bar.module.css'
 import styles from './checkbox-dropdown.module.css'
 

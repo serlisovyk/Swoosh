@@ -12,6 +12,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   library offers it or a large project would have it.
 - Names are whole words: `context`, not `ctx`; no one-letter names. A function is a verb, a value is
   a noun, a boolean starts with `is`, `has`, `can` or `should`.
+- The result of a request is named by what it holds: `categoryProducts`, not `found`, `result` or
+  `data`.
 - Early `return` instead of nested `if`. A function that may give nothing leaves with a bare
   `return` and is typed `string | undefined`. No nested ternaries, no ternary that is itself
   returned: use a guard.
@@ -110,13 +112,14 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   that tables import, which `drizzle-kit` can not load through one; an import that the index would
   turn into a cycle; a file in a folder without an index; server code next to code for the browser,
   as `read-or-nothing` in `shared/apollo/utils`.
-- Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
-  Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
-  the rest go alphabetically. An `import type` line is ordered by its path like any other.
+- Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles. A
+  farther parent folder stands above a nearer one: `../../types`, then `../product-card`. Among the
+  external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`), the rest go
+  alphabetically. An `import type` line is ordered by its path like any other.
 - The parent and sibling files, and the aliases of `packages/ui`, go by role: `module`, `resolver`,
   `controller`, `middleware`, `service`, `repository`, `storage`, `schema`, `tables`, `input`,
   `models`, `decorator`, `guard`, `filter`, `exception`, `utils`, `config`, `enums`, `constants`,
   `types`, then the rest. Folders named by a role, such as `../../utils` and `../../types`, go after
-  the other parent folders, in the same order.
+  the other folders of the same distance, in the same order.
 - The imports are one block: no blank line between the groups, one after the last import.
   `pnpm format` sorts them; the order is in `oxfmt.config.ts`.

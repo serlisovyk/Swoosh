@@ -4,12 +4,6 @@ import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { getCategories } from '@/features/categories'
 import { HOME_LINK } from '@/shared/constants'
 import { getProductFilters, getProducts } from '../../api'
-import { CatalogFiltersProvider } from '../catalog-filters-provider'
-import { CatalogResults } from '../catalog-results'
-import { CatalogUpdating } from '../catalog-updating'
-import { ChosenFilters } from '../chosen-filters'
-import { FilterBar } from '../filter-bar'
-import { FilterPanel } from '../filter-panel'
 import {
   findCatalogSection,
   formatProductCount,
@@ -18,6 +12,12 @@ import {
   toProductsInput,
 } from '../../utils'
 import type { CatalogContentProps } from '../../types'
+import { CatalogFiltersProvider } from '../catalog-filters-provider'
+import { CatalogResults } from '../catalog-results'
+import { CatalogUpdating } from '../catalog-updating'
+import { ChosenFilters } from '../chosen-filters'
+import { FilterBar } from '../filter-bar'
+import { FilterPanel } from '../filter-panel'
 import styles from './catalog-content.module.css'
 
 export async function CatalogContent({

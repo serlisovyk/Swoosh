@@ -1,6 +1,6 @@
-import { ProductCard } from '../product-card'
 import { FIRST_ROW_SIZE } from '../../constants'
 import type { ProductGridProps } from '../../types'
+import { ProductCard } from '../product-card'
 import styles from '../../styles/product-grid.module.css'
 
 export function ProductGrid({

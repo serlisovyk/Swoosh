@@ -2,9 +2,9 @@
 
 import { Icon } from '@swoosh/ui'
 import { useCatalogFilters } from '../../hooks'
-import { ResetFilters } from '../reset-filters'
 import { listChosenFilters } from '../../utils'
 import type { ChosenFiltersProps } from '../../types'
+import { ResetFilters } from '../reset-filters'
 import styles from './chosen-filters.module.css'
 
 export function ChosenFilters({ categories }: ChosenFiltersProps) {

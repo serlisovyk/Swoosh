@@ -4,14 +4,14 @@ import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
 import { Icon, IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
-import { CatalogMenu } from '../catalog-menu'
-import { NavLink } from '../nav-link'
 import {
   CATALOG_SECTION_LINKS,
   HEADER_PAGE_LINKS,
   SIGN_IN_LINK,
 } from '../../constants'
 import type { CatalogMenuSlotProps } from '../../types'
+import { CatalogMenu } from '../catalog-menu'
+import { NavLink } from '../nav-link'
 import styles from './header.module.css'
 
 export function Header({ catalogMenu }: CatalogMenuSlotProps) {

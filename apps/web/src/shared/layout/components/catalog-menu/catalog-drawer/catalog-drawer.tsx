@@ -2,7 +2,6 @@
 
 import { Drawer, Icon } from '@swoosh/ui'
 import { useOpen } from '@/shared/hooks'
-import { MenuLinks } from '../menu-links'
 import {
   ALL_PRODUCTS_LINK,
   CATALOG_SECTION_LINKS,
@@ -10,6 +9,7 @@ import {
   MENU_PAGE_LINKS,
 } from '../../../constants'
 import type { CatalogMenuPartProps } from '../../../types'
+import { MenuLinks } from '../menu-links'
 import { DrawerCategories } from './drawer-categories'
 import styles from './catalog-drawer.module.css'
 

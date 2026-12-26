@@ -1,7 +1,7 @@
 import { Tabs } from '@swoosh/ui'
-import { ProductCharacteristics } from '../product-characteristics'
 import { PRODUCT_DETAILS_ID, PRODUCT_TABS } from '../../constants'
 import type { ProductProps } from '../../types'
+import { ProductCharacteristics } from '../product-characteristics'
 import styles from './product-details.module.css'
 
 export function ProductDetails({ product }: ProductProps) {

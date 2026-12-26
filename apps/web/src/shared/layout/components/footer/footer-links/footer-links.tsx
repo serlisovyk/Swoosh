@@ -1,5 +1,5 @@
-import { NavLink } from '../../nav-link'
 import type { FooterLinksProps } from '../../../types'
+import { NavLink } from '../../nav-link'
 import styles from './footer-links.module.css'
 
 export function FooterLinks({ links }: FooterLinksProps) {

@@ -1,8 +1,8 @@
 import { Suspense } from 'react'
+import type { ProductScreenProps } from '../../types'
 import { ProductContent } from '../product-content'
 import { ProductPageSkeleton } from '../product-page-skeleton'
 import { SimilarProducts } from '../similar-products'
-import type { ProductScreenProps } from '../../types'
 import styles from './product-screen.module.css'
 
 export function ProductScreen({ params }: ProductScreenProps) {

@@ -34,6 +34,8 @@ const ROLES = [
   'types',
 ]
 
+const PARENT_FOLDERS = ['../../../../', '../../../', '../../', '../']
+
 const BASE_GROUPS = [
   { groupName: 'framework', elementNamePattern: FRAMEWORK_PACKAGES },
   { groupName: 'workspace', elementNamePattern: ['@swoosh/**'] },
@@ -44,20 +46,27 @@ const aliasGroups = ROLES.map((role) => ({
   elementNamePattern: [`@ui/${role}`],
 }))
 
-const parentGroups = ROLES.map((role) => ({
-  groupName: `parent-${role}`,
-  elementNamePattern: [`../**/*.${role}`],
-}))
-
-const parentFolderGroups = ROLES.map((role) => ({
-  groupName: `parent-folder-${role}`,
-  elementNamePattern: [`../**/${role}`, `../**/${role}/**`],
+const parentGroups = PARENT_FOLDERS.map((folder) => ({
+  files: ROLES.map((role) => ({
+    groupName: `${folder}*.${role}`,
+    elementNamePattern: [`${folder}**/*.${role}`],
+  })),
+  folders: ROLES.map((role) => ({
+    groupName: `${folder}${role}`,
+    elementNamePattern: [`${folder}**/${role}`, `${folder}**/${role}/**`],
+  })),
+  rest: { groupName: folder, elementNamePattern: [`${folder}**`] },
 }))
 
 const siblingGroups = ROLES.map((role) => ({
   groupName: `sibling-${role}`,
   elementNamePattern: [`./**/*.${role}`],
 }))
+
+const styleGroup = {
+  groupName: 'styles',
+  elementNamePattern: ['./**/*.css', '../**/*.css'],
+}
 
 const templateGroup = {
   groupName: 'sibling-templates',
@@ -81,8 +90,12 @@ export default defineConfig({
     customGroups: [
       ...BASE_GROUPS,
       ...aliasGroups,
-      ...parentFolderGroups,
-      ...parentGroups,
+      styleGroup,
+      ...parentGroups.flatMap(({ folders, files, rest }) => [
+        ...folders,
+        ...files,
+        rest,
+      ]),
       ...siblingGroups,
       templateGroup,
     ],
@@ -90,13 +103,15 @@ export default defineConfig({
       ...PACKAGE_GROUPS,
       ['internal', 'subpath'],
       ...toNames(aliasGroups),
-      ...toNames(parentGroups),
+      ...parentGroups.flatMap(({ files, rest, folders }) =>
+        toNames([...files, rest, ...folders]),
+      ),
       'parent',
-      ...toNames(parentFolderGroups),
       ...toNames(siblingGroups.slice(0, ROLES.indexOf('input'))),
       templateGroup.groupName,
       ...toNames(siblingGroups.slice(ROLES.indexOf('input'))),
       ['sibling', 'index'],
+      styleGroup.groupName,
       'style',
       'unknown',
     ],

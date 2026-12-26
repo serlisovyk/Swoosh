@@ -1,6 +1,6 @@
 import { Accordion, Heading } from '@swoosh/ui'
-import { FooterLinks } from '../footer-links'
 import { FOOTER_COLUMNS } from '../../../constants'
+import { FooterLinks } from '../footer-links'
 import styles from './footer-navigation.module.css'
 
 export function FooterNavigation() {

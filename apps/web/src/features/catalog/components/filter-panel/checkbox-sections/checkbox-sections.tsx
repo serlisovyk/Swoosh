@@ -2,10 +2,10 @@
 
 import { Accordion } from '@swoosh/ui'
 import { useCatalogFilters } from '../../../hooks'
-import { CheckboxFilter } from '../../checkbox-filter'
 import { formatSelection } from '../../../utils'
 import { CHECKBOX_GROUPS } from '../../../constants'
 import type { FilterOptionsProps } from '../../../types'
+import { CheckboxFilter } from '../../checkbox-filter'
 
 export function CheckboxSections({ options }: FilterOptionsProps) {
   const { address } = useCatalogFilters()

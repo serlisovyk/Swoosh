@@ -3,11 +3,11 @@
 import { Button, Drawer, Icon } from '@swoosh/ui'
 import { useOpen } from '@/shared/hooks'
 import { useCatalogFilters } from '../../hooks'
+import { formatProductCount } from '../../utils'
+import type { FilterPanelProps } from '../../types'
 import { CategoryFilter } from '../category-filter'
 import { PriceFilter } from '../price-filter'
 import { ResetFilters } from '../reset-filters'
-import { formatProductCount } from '../../utils'
-import type { FilterPanelProps } from '../../types'
 import { CheckboxSections } from './checkbox-sections'
 import styles from './filter-panel.module.css'
 

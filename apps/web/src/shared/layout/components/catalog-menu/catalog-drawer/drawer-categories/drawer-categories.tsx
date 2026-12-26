@@ -1,6 +1,6 @@
 import { Accordion } from '@swoosh/ui'
-import { MenuLinks } from '../../menu-links'
 import type { DrawerCategoriesProps } from '../../../../types'
+import { MenuLinks } from '../../menu-links'
 import styles from '../catalog-drawer.module.css'
 
 export function DrawerCategories({ links, onFollow }: DrawerCategoriesProps) {

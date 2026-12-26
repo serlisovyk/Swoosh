@@ -1,5 +1,5 @@
-import { NavLink } from '../../nav-link'
 import type { MenuLinksProps } from '../../../types'
+import { NavLink } from '../../nav-link'
 import styles from './menu-links.module.css'
 
 export function MenuLinks({

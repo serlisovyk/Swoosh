@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { ROUTES } from '@/shared/config'
+import { GENDER_LABELS } from '../../constants'
+import type { ProductCardProps } from '../../types'
 import { ProductBadges } from '../product-badges'
 import { ProductColors } from '../product-colors'
 import { ProductPhoto } from '../product-photo'
 import { ProductPrice } from '../product-price'
-import { GENDER_LABELS } from '../../constants'
-import type { ProductCardProps } from '../../types'
 import styles from './product-card.module.css'
 
 export function ProductCard({

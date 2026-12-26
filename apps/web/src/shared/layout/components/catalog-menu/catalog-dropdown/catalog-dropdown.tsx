@@ -2,12 +2,12 @@
 
 import { useId, useRef, type FocusEvent } from 'react'
 import { Icon } from '@swoosh/ui'
-import { MenuLinks } from '../menu-links'
 import {
   ALL_PRODUCTS_LINK,
   DROPDOWN_COLLECTION_LINKS,
 } from '../../../constants'
 import type { CatalogMenuPartProps } from '../../../types'
+import { MenuLinks } from '../menu-links'
 import styles from './catalog-dropdown.module.css'
 
 export function CatalogDropdown({ categoryLinks }: CatalogMenuPartProps) {

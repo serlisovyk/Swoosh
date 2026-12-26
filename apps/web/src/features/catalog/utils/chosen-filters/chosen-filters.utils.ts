@@ -1,6 +1,6 @@
+import type { CatalogAddress, CatalogCategory, ChosenFilter } from '../../types'
 import { formatDollars } from '../format-dollars'
 import { toggleValue } from '../selection'
-import type { CatalogAddress, CatalogCategory, ChosenFilter } from '../../types'
 
 function listCategory(
   slug: string | undefined,

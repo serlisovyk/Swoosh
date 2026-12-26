@@ -1,8 +1,8 @@
+import { COLOR_GROUP, MATERIAL_GROUP, SIZE_GROUP } from '../../constants'
+import type { FilterOptionsProps } from '../../types'
 import { CategoryFilter } from '../category-filter'
 import { PriceFilter } from '../price-filter'
 import { ResetFilters } from '../reset-filters'
-import { COLOR_GROUP, MATERIAL_GROUP, SIZE_GROUP } from '../../constants'
-import type { FilterOptionsProps } from '../../types'
 import { CheckboxDropdown } from './checkbox-dropdown'
 import styles from './filter-bar.module.css'
 

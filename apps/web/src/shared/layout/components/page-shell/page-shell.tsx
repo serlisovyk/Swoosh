@@ -1,7 +1,7 @@
+import type { PageShellProps } from '../../types'
 import { CookieNotice } from '../cookie-notice'
 import { Footer } from '../footer'
 import { Header } from '../header'
-import type { PageShellProps } from '../../types'
 import styles from './page-shell.module.css'
 
 export function PageShell({ children, catalogMenu }: PageShellProps) {

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Heading, Slider } from '@swoosh/ui'
-import { ProductCard } from '../product-card'
 import type { ProductSliderProps } from '../../types'
+import { ProductCard } from '../product-card'
 import styles from './product-slider.module.css'
 
 export function ProductSlider({
