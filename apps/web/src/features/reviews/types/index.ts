@@ -3,6 +3,7 @@ export type {
   ProductReviewsProps,
   ReviewCardProps,
   ReviewListProps,
+  ReviewPhotoProps,
   ReviewsFailedProps,
   ReviewsRequest,
   ReviewSortOption,

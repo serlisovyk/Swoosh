@@ -47,3 +47,8 @@ export interface ReviewsFailedProps {
 export interface ReviewCardProps {
   review: ReviewCardFragment
 }
+
+export interface ReviewPhotoProps {
+  photo: ReviewCardFragment['photos'][number]
+  alt: string
+}

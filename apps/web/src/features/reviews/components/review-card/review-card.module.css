@@ -36,3 +36,12 @@
   color: var(--color-dark-grey);
   white-space: pre-line;
 }
+
+.photos {
+  --photos-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--photos-gap);
+  margin-top: var(--photos-gap);
+}

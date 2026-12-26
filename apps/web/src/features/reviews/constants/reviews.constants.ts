@@ -7,6 +7,11 @@ export const REVIEWS_PAGE_SIZE = 5
 
 export const REVIEWS_CACHE_LIFE = { stale: 300, revalidate: 60, expire: 300 }
 
+export const REVIEW_PHOTO_SIZES = {
+  SMALL: '172px',
+  LARGE: '(width >= 1200px) 902px, 100vw',
+}
+
 export const FIRST_REVIEWS_REQUEST: ReviewsRequest = {
   page: 1,
   sort: ReviewSort.NEWEST,

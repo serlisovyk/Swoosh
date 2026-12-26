@@ -1,0 +1,29 @@
+.thumbnail {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --photo-width: 172px;
+  --photo-gap: 8px;
+
+  position: relative;
+  width: min(var(--photo-width), 50% - var(--photo-gap) / 2);
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-frost);
+  cursor: pointer;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.large {
+  --large-height: 65dvh;
+
+  position: relative;
+  height: var(--large-height);
+}
+
+.whole {
+  object-fit: contain;
+}

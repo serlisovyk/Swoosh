@@ -1,7 +1,23 @@
-import { describe, expect, test } from '@jest/globals'
-import { render, screen } from '@testing-library/react'
-import { JANE_REVIEW } from '@/tests/constants'
-import { ReviewCard } from './review-card'
+import { beforeAll, describe, expect, test } from '@jest/globals'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { JANE_REVIEW, RUNNER_PHOTO_SIZES } from '@/tests/constants'
+import { installDialogStubs, mockNextImage } from '@/tests/utils'
+
+await mockNextImage()
+
+const { ReviewCard } = await import('./review-card')
+
+const PHOTO = {
+  __typename: 'ReviewPhoto' as const,
+  sizes: RUNNER_PHOTO_SIZES.map((size) => ({
+    __typename: 'PhotoSize' as const,
+    ...size,
+  })),
+}
+
+const PHOTOGRAPHED_REVIEW = { ...JANE_REVIEW, photos: [PHOTO] }
+
+beforeAll(installDialogStubs)
 
 describe('ReviewCard', () => {
   test('shows the author, the stars, the date and the text', () => {
@@ -38,5 +54,20 @@ describe('ReviewCard', () => {
 
     expect(screen.getByText('<b>Bold</b>')).toBeTruthy()
     expect(container.querySelector('b')).toBeNull()
+  })
+
+  test('opens a photo large and closes it', () => {
+    render(<ReviewCard review={PHOTOGRAPHED_REVIEW} />)
+
+    const name = 'Photo 1 of the review by Jane D.'
+    fireEvent.click(screen.getByRole('button', { name }))
+    const dialog = screen.getByRole('dialog', { name: 'Review photo' })
+
+    expect(within(dialog).getByRole('img', { name })).toBeTruthy()
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getAllByRole('img')).toHaveLength(1)
   })
 })
