@@ -1,4 +1,5 @@
 export { mockCacheLife } from './next-cache.utils'
+export { mockPathname } from './next-navigation.utils'
 export { mockConnection } from './next-server.utils'
 export { mockQuery } from './query.utils'
 export { mockNextImage } from './next-image.utils'
