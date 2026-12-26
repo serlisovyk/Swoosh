@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, type PropsWithChildren } from 'react'
 import { readReturnAddress, useSession } from '@/shared/session'
-import { AuthSkeleton } from '../auth-skeleton'
+import { AuthSkeleton } from '../../auth-skeleton'
 
 export function GuestGuard({ children }: PropsWithChildren) {
   const { isLoading, isLoggedIn } = useSession()
