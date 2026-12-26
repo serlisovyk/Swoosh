@@ -1,69 +1,35 @@
 'use client'
 
-import { useState } from 'react'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { Dialog } from '@swoosh/ui'
-import { useOpen } from '@/shared/hooks'
-import { useSendReviewMutation } from '../../queries'
-import type { ReviewValues, ReviewWindowProps } from '../../types'
+import { useReviewWindow } from '../../hooks'
+import type { ReviewWindowProps } from '../../types'
 import { QuestionDialog } from '../question-dialog'
+import { PhotoPicker } from './photo-picker'
 import { ReviewForm } from './review-form'
 import { SendingCover } from './sending-cover'
 import { SentTitle } from './sent-title'
 import styles from './review-window.module.css'
 
-export function ReviewWindow({
-  productId,
-  review,
-  isOpen,
-  onClose,
-  onTaken,
-}: ReviewWindowProps) {
-  const [isChanged, setIsChanged] = useState(false)
-  const [isSending, setIsSending] = useState(false)
-  const [isSent, setIsSent] = useState(false)
+export function ReviewWindow(props: ReviewWindowProps) {
+  const { review, isOpen, onClose } = props
 
-  const { isOpen: isAsking, open: ask, close: keepWriting } = useOpen()
-
-  const { sendReview } = useSendReviewMutation(productId)
+  const {
+    photos,
+    refusals,
+    uploadProgress,
+    isAsking,
+    isSending,
+    isSent,
+    markChanged,
+    requestClose,
+    keepWriting,
+    discard,
+    add,
+    remove,
+    send,
+  } = useReviewWindow(props)
 
   const title = review ? 'Edit your review' : 'Leave a review'
-
-  function handleCloseRequest() {
-    if (isSending) return
-
-    if (isChanged && !isSent) {
-      ask()
-
-      return
-    }
-
-    onClose()
-  }
-
-  function discard() {
-    keepWriting()
-    onClose()
-  }
-
-  async function send({ rating, text }: ReviewValues) {
-    setIsSending(true)
-
-    const input = { rating: Number(rating), text }
-    const failure = await sendReview(input, review)
-
-    if (failure?.fields?.productId === FIELD_ERROR_CODE.TAKEN) {
-      await onTaken()
-
-      return
-    }
-
-    setIsSending(false)
-
-    if (!failure) setIsSent(true)
-
-    return failure
-  }
 
   return (
     <>
@@ -79,18 +45,31 @@ export function ReviewWindow({
         title={isSent ? <SentTitle /> : title}
         isOpen={isOpen}
         onClose={onClose}
-        onCloseRequest={handleCloseRequest}
+        onCloseRequest={requestClose}
       >
         {isSent ? (
           <output className={styles.sent}>
             Thank you! Your review will appear after the check.
           </output>
         ) : (
-          <div inert={isSending} onChange={() => setIsChanged(true)}>
-            <ReviewForm review={review} onSubmit={send} />
+          <div inert={isSending} onChange={markChanged}>
+            <ReviewForm
+              review={review}
+              photoPicker={
+                <PhotoPicker
+                  photos={photos}
+                  refusals={refusals}
+                  onAdd={add}
+                  onRemove={remove}
+                />
+              }
+              onSubmit={send}
+            />
           </div>
         )}
-        {isSending && <SendingCover message="Sending your review" />}
+        {isSending && (
+          <SendingCover message={uploadProgress ?? 'Sending your review'} />
+        )}
       </Dialog>
     </>
   )

@@ -1,5 +1,13 @@
 export type {
   BreakdownRowProps,
+  FilePictureProps,
+  PhotoPickerProps,
+  PhotoThumbnailProps,
+  PhotoUpload,
+  ReviewPhotoDraft,
+  ReviewRefusal,
+  StoredPictureProps,
+  UnsentPhotoDraft,
   OwnReviewPhotoProps,
   OwnReviewProps,
   ProductIdProps,

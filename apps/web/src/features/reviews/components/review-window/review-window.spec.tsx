@@ -76,6 +76,7 @@ describe('ReviewWindow', () => {
 
   test('refuses a text that is too long', async () => {
     const { api } = renderWindow()
+
     chooseStars(4)
     write('a'.repeat(2001))
 
@@ -89,13 +90,21 @@ describe('ReviewWindow', () => {
 
   test('creates the review and says that it waits for the check', async () => {
     const { api } = renderWindow()
+
     chooseStars(4)
     write('Light and soft.')
 
     await send()
 
     expect(api.request).toHaveBeenCalledWith(
-      { input: { productId: '1', rating: 4, text: 'Light and soft.' } },
+      {
+        input: {
+          productId: '1',
+          rating: 4,
+          text: 'Light and soft.',
+          photoIds: [],
+        },
+      },
       undefined,
     )
     expect(screen.getByRole('dialog', { name: 'Review sent' })).toBeTruthy()
@@ -106,6 +115,7 @@ describe('ReviewWindow', () => {
     const { api } = renderWindow(OWN_REVIEW, {
       data: { updateReview: OWN_REVIEW },
     })
+
     const stars = screen.getByRole<HTMLInputElement>('radio', {
       name: '5 stars',
     })
@@ -120,7 +130,10 @@ describe('ReviewWindow', () => {
     await send('Save changes')
 
     expect(api.request.mock.calls).toEqual([
-      [{ id: 'own', input: { rating: 3, text: 'Fits well.' } }, undefined],
+      [
+        { id: 'own', input: { rating: 3, text: 'Fits well.', photoIds: [] } },
+        undefined,
+      ],
     ])
   })
 
@@ -135,6 +148,7 @@ describe('ReviewWindow', () => {
 
   test('keeps the form and says why the review was refused', async () => {
     renderWindow(undefined, createRefusal('FORBIDDEN'))
+
     chooseStars(4)
     write('Light and soft.')
 
@@ -149,6 +163,7 @@ describe('ReviewWindow', () => {
   test('hands over to the review that was written meanwhile', async () => {
     const refusal = createRefusal('VALIDATION_FAILED', { productId: 'TAKEN' })
     const { onTaken } = renderWindow(undefined, refusal)
+
     chooseStars(4)
     write('Light and soft.')
 
@@ -168,6 +183,7 @@ describe('ReviewWindow', () => {
 
   test('asks before it drops what was typed', () => {
     const { onClose } = renderWindow()
+
     write('Light')
 
     pressCross()
@@ -187,6 +203,7 @@ describe('ReviewWindow', () => {
     jest.useFakeTimers()
     const { api, onClose } = renderWindow()
     api.delay.mockReturnValue(1000)
+
     chooseStars(4)
     write('Light and soft.')
 
@@ -208,6 +225,7 @@ describe('ReviewWindow', () => {
 
   test('closes the sent review without a question', async () => {
     const { onClose } = renderWindow()
+
     chooseStars(4)
     write('Light and soft.')
     await send()

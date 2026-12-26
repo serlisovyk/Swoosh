@@ -1,5 +1,12 @@
 export { REVIEW_FORM_FIELDS } from './review-form.constants'
 export {
+  PHOTO_NOT_STORED_MESSAGE,
+  PHOTO_UPLOAD_MESSAGES,
+  PHOTOS_NOT_SENT,
+  REVIEW_PHOTO_HINT,
+  REVIEW_PHOTO_TYPES,
+} from './review-photos.constants'
+export {
   FIRST_REVIEWS_REQUEST,
   NAMELESS_AUTHOR,
   REVIEW_PHOTO_SIZES,

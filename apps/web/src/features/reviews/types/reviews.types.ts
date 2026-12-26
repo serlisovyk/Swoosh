@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { ApiFailure } from '@/shared/apollo'
 import type {
   MyReviewQuery,
@@ -12,6 +13,10 @@ export type ProductRating = ProductQuery['product']['rating']
 
 export type ReviewsPage = ReviewsQuery['reviews']
 
+export type ReviewRefusal = Pick<ApiFailure, 'message' | 'fields'>
+
+export type PhotoSizes = OwnReviewCardFragment['photos'][number]['sizes']
+
 export interface ReviewsRequest {
   page: number
   sort: ReviewSort
@@ -20,6 +25,46 @@ export interface ReviewsRequest {
 export interface ReviewSortOption {
   value: ReviewSort
   label: string
+}
+
+export interface ReviewPhotoDraft {
+  key: string
+  name: string
+  sizes: PhotoSizes
+  file?: File
+  fileId?: string
+  failure?: string | undefined
+}
+
+export interface UnsentPhotoDraft extends ReviewPhotoDraft {
+  file: File
+}
+
+export interface PhotoUpload {
+  fileId?: string
+  failure?: string
+}
+
+export interface PhotoPickerProps {
+  photos: ReviewPhotoDraft[]
+  refusals: string[]
+  onAdd: (files: File[]) => void
+  onRemove: (key: string) => void
+}
+
+export interface PhotoThumbnailProps {
+  photo: ReviewPhotoDraft
+  onRemove: (key: string) => void
+}
+
+export interface FilePictureProps {
+  file: File
+  alt: string
+}
+
+export interface StoredPictureProps {
+  sizes: PhotoSizes
+  alt: string
 }
 
 export interface ProductIdProps {
@@ -54,7 +99,8 @@ export interface ReviewValues {
 
 export interface ReviewFormProps {
   review: OwnReviewCardFragment | undefined
-  onSubmit: (values: ReviewValues) => Promise<ApiFailure | undefined>
+  photoPicker: ReactNode
+  onSubmit: (values: ReviewValues) => Promise<ReviewRefusal | undefined>
 }
 
 export interface SendingCoverProps {

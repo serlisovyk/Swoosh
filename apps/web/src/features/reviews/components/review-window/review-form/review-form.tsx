@@ -1,17 +1,18 @@
 'use client'
 
 import { Form } from '@swoosh/forms'
-import { toReviewValues } from '../../../utils'
-import { REVIEW_FORM_FIELDS } from '../../../constants'
+import { createReviewFields, toReviewValues } from '../../../utils'
 import type { ReviewFormProps } from '../../../types'
 import styles from '../../../styles/review-form.module.css'
 
-export function ReviewForm({ review, onSubmit }: ReviewFormProps) {
+export function ReviewForm({ review, photoPicker, onSubmit }: ReviewFormProps) {
+  const fields = createReviewFields(photoPicker)
+
   return (
     <Form
       aria-label="Review"
       className={styles.form}
-      fields={REVIEW_FORM_FIELDS}
+      fields={fields}
       defaultValues={review && toReviewValues(review)}
       submitLabel={review ? 'Save changes' : 'Leave a review'}
       submitIcon="arrow-right"

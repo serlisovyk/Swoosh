@@ -1,0 +1,74 @@
+.picker {
+  --picker-gap: 8px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--picker-gap);
+}
+
+.area {
+  --area-height: 102px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: var(--area-height);
+  border: var(--border-width) dashed var(--color-silver);
+}
+
+.zone {
+  composes: focusVisibleWithinRing from '@ui/styles/interaction.module.css';
+
+  --zone-padding: 16px;
+  --zone-gap: 4px;
+
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  gap: var(--zone-gap);
+  align-items: center;
+  justify-content: center;
+  padding: var(--zone-padding);
+  text-align: center;
+  cursor: pointer;
+}
+
+.title {
+  font-size: var(--font-size-medium);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-grey);
+}
+
+.hint {
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}
+
+.photos {
+  --photos-gap: 16px;
+  --photos-padding: 20px 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: 1 / 1;
+  gap: var(--photos-gap);
+  justify-content: center;
+  align-self: center;
+  margin: 0;
+  padding: var(--photos-padding);
+  list-style: none;
+  pointer-events: none;
+}
+
+.photo {
+  pointer-events: auto;
+}
+
+.refusals {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-large);
+  color: var(--color-dark-red);
+  list-style: none;
+  overflow-wrap: anywhere;
+}

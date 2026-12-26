@@ -38,3 +38,14 @@ mutation UpdateReview($id: ID!, $input: ReviewInput!) {
     ...OwnReviewCard
   }
 }
+
+mutation CreateReviewUpload($input: ReviewUploadInput!) {
+  createReviewUpload(input: $input) {
+    id
+    url
+  }
+}
+
+mutation FinishReviewUpload($id: ID!) {
+  finishReviewUpload(id: $id)
+}

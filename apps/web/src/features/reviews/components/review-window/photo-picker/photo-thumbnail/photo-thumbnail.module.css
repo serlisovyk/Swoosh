@@ -1,0 +1,34 @@
+.thumbnail {
+  --thumbnail-size: 104px;
+  --remove-offset: -8px;
+  --failure-gap: 6px;
+
+  position: relative;
+  width: var(--thumbnail-size);
+}
+
+.picture {
+  position: relative;
+  width: var(--thumbnail-size);
+  height: var(--thumbnail-size);
+  overflow: hidden;
+  background-color: var(--color-frost);
+}
+
+button.remove {
+  --icon-button-size: 24px;
+
+  position: absolute;
+  top: var(--remove-offset);
+  right: var(--remove-offset);
+  color: var(--color-white);
+  background-color: var(--color-light-orange);
+  border-radius: 50%;
+}
+
+.failure {
+  margin: var(--failure-gap) 0 0;
+  font-size: var(--font-size-extra-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-red);
+}
