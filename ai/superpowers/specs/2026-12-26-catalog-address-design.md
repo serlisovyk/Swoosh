@@ -1,4 +1,4 @@
-# The address of the catalog (MY-890, MY-892)
+# The address of the catalog (MY-890, MY-892, MY-893)
 
 The catalog keeps everything it shows in its address: a link opens the same list for another person,
 and Back and Forward walk through the lists.
@@ -20,6 +20,7 @@ and Back and Forward walk through the lists.
 | `?material=<name>` | a material, may repeat              | every one   |
 | `?minPrice=<n>`    | whole dollars                       | the lowest  |
 | `?maxPrice=<n>`    | whole dollars                       | the highest |
+| `?search=<text>`   | a text looked for in the names      | no search   |
 | `?sort=<order>`    | `oldest`, `price-asc`, `price-desc` | newest      |
 | `?page=<n>`        | from 1 to 10000, the API takes it   | 1           |
 | `?pageSize=<n>`    | 9, 12, 18 or 24 products a page     | 18          |
@@ -32,7 +33,24 @@ and Back and Forward walk through the lists.
 - A size, color or material that no product has stays chosen: the link finds nothing, not all.
 - Page 1, 18 products and the newest first are never written. A new filter, sort or size of the page
   goes back to page 1. Page numbers and sizes of a page keep the filters.
+- The search text is trimmed and cut to 100 characters; an empty one is no search.
+- The search is not a filter: filters, sort and pages keep it, and "Reset all" leaves it.
 - Other parameters are ignored.
+
+## Search
+
+- The field is a plain form that opens `/catalog?search=<text>`. It suggests nothing.
+- From 768px: the magnifier in the header opens the field over the links of the catalog and stands
+  black beside it; there it sends the search. A click outside or Escape closes the field.
+- Below 768px: the field is the first row of the menu.
+- Every field holds the text of the address.
+- A search without a chosen sort puts the most alike names first and forgives a typo. The sort names
+  it "Most relevant"; the address does not hold it.
+- The heading is `Search results for “<text>”` with the number of products, the breadcrumbs end with
+  "Catalog search".
+- Nothing found: no filters and no number, but a message, the field and "Go to the catalog". With
+  chosen filters it is the usual "Nothing matches these filters.", which keeps the search.
+- The field has no visible label, as in the design: its name is read by a screen reader.
 
 ## Filters and sort
 
