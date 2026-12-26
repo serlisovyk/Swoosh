@@ -4,7 +4,9 @@ import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { getCategories } from '@/features/categories'
 import { HOME_LINK } from '@/shared/constants'
 import { getProducts } from '../../api'
+import { CatalogFiltersProvider } from '../catalog-filters-provider'
 import { CatalogResults } from '../catalog-results'
+import { CatalogUpdating } from '../catalog-updating'
 import {
   findCatalogSection,
   formatProductCount,
@@ -33,6 +35,8 @@ export async function CatalogContent({
 
   const products = categories && (await getProducts(input))
 
+  const shownAddress = { ...address, category: category?.slug }
+
   const title = category?.name ?? section.title
   const sectionLink = { label: section.title, href: section.path }
   const links = category ? [HOME_LINK, sectionLink] : [HOME_LINK]
@@ -48,10 +52,11 @@ export async function CatalogContent({
           </span>
         )}
       </div>
-      <CatalogResults
-        address={{ ...address, category: category?.slug }}
-        products={products}
-      />
+      <CatalogFiltersProvider address={shownAddress}>
+        <CatalogUpdating>
+          <CatalogResults address={shownAddress} products={products} />
+        </CatalogUpdating>
+      </CatalogFiltersProvider>
     </>
   )
 }

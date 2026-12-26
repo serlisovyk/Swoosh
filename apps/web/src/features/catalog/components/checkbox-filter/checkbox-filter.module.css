@@ -1,0 +1,31 @@
+.filter {
+  --filter-gap: 14px;
+  --filter-column-width: 76px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  composes: hidden from '@/shared/styles/visually-hidden.module.css';
+}
+
+.list,
+.grid {
+  gap: var(--filter-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(var(--filter-column-width), 1fr));
+}

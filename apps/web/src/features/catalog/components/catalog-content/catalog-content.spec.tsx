@@ -1,16 +1,26 @@
-import { beforeEach, describe, expect, jest, test } from '@jest/globals'
+import {
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { RUNNER, SNEAKERS } from '@/tests/constants'
-import { mockNextImage } from '@/tests/utils'
+import { installPopoverStubs, mockNextImage, mockRouter } from '@/tests/utils'
 import type { CatalogContentProps } from '../../types'
 
 const getCategories = jest.fn<() => Promise<unknown>>()
 const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
 
 jest.unstable_mockModule('@/features/categories', () => ({ getCategories }))
-jest.unstable_mockModule('../../api', () => ({ getProducts }))
+jest.unstable_mockModule('../../api', () => ({
+  getProducts,
+}))
 
 await mockNextImage()
+await mockRouter()
 
 const { CatalogContent } = await import('./catalog-content')
 
@@ -44,6 +54,8 @@ beforeEach(() => {
 })
 
 describe('CatalogContent', () => {
+  beforeAll(installPopoverStubs)
+
   test('shows every product under the name of the catalog', async () => {
     await renderContent()
 

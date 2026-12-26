@@ -2,10 +2,14 @@
   --sizes-gap: 12px;
   --size-gap: 8px;
 
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sizes-gap);
+
+  @media (width >= 1200px) {
+    display: flex;
+  }
 }
 
 .list {

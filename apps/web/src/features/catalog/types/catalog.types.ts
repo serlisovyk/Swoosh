@@ -34,9 +34,7 @@ export interface CatalogSection {
 
 export type CatalogListName = 'sizes' | 'colors' | 'materials'
 
-export type CatalogChanges = Partial<
-  Omit<CatalogAddress, 'section' | 'page' | 'pageSize'>
->
+export type CatalogChanges = Partial<Omit<CatalogAddress, 'section' | 'page'>>
 
 export interface SortOption {
   value: CatalogSort

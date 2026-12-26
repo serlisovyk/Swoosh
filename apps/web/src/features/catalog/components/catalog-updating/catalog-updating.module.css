@@ -1,0 +1,13 @@
+.updating {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity var(--transition-duration);
+  }
+
+  &[aria-busy='true'] {
+    opacity: var(--opacity-disabled);
+  }
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Pagination } from '@swoosh/ui'
 import { ProductGrid } from '@/features/products'
+import { CatalogSort } from '../catalog-sort'
 import { PageSizes } from '../page-sizes'
 import { formatProductCount, getCatalogHref } from '../../utils'
 import type { CatalogResultsProps } from '../../types'
@@ -29,7 +30,10 @@ export function CatalogResults({ address, products }: CatalogResultsProps) {
     <>
       <div className={styles.toolbar}>
         <p className={styles.shown}>{shown}</p>
-        <PageSizes address={address} />
+        <div className={styles.controls}>
+          <PageSizes address={address} />
+          <CatalogSort />
+        </div>
       </div>
       <ProductGrid products={products.items} isFirstRowEager />
       <Pagination

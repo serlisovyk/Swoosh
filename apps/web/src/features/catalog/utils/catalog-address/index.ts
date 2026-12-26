@@ -1,4 +1,5 @@
 export {
+  changeAddress,
   findCatalogSection,
   getCatalogHref,
   hasFilters,

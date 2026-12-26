@@ -1,6 +1,7 @@
 import { describe, expect, test } from '@jest/globals'
 import { ADDRESS } from '@/tests/constants'
 import {
+  changeAddress,
   findCatalogSection,
   getCatalogHref,
   hasFilters,
@@ -160,6 +161,19 @@ describe('readCatalogAddress', () => {
     }
 
     expect(readCatalogAddress(ALL, searchParams)).toEqual(USUAL)
+  })
+})
+
+describe('changeAddress', () => {
+  test('puts the changes in and opens the first page', () => {
+    const address = { ...USUAL, category: 'running', page: 5 }
+
+    expect(changeAddress(address, { sizes: ['42'] })).toEqual({
+      ...USUAL,
+      category: 'running',
+      sizes: ['42'],
+      page: 1,
+    })
   })
 })
 

@@ -20,6 +20,7 @@ import {
 } from '../../constants'
 import type {
   CatalogAddress,
+  CatalogChanges,
   CatalogSearchParams,
   CatalogSection,
 } from '../../types'
@@ -149,6 +150,13 @@ export function hasFilters(address: CatalogAddress) {
   appendFilters(searchParams, address)
 
   return searchParams.size > 0
+}
+
+export function changeAddress(
+  address: CatalogAddress,
+  changes: CatalogChanges,
+): CatalogAddress {
+  return { ...address, ...changes, page: 1 }
 }
 
 export function getCatalogHref(address: CatalogAddress) {

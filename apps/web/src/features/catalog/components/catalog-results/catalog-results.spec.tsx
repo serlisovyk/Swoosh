@@ -1,17 +1,30 @@
-import { describe, expect, test } from '@jest/globals'
+import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
 import { ADDRESS, RUNNER } from '@/tests/constants'
-import { mockNextImage } from '@/tests/utils'
+import { installPopoverStubs, mockNextImage, mockRouter } from '@/tests/utils'
+import type { CatalogResultsProps } from '../../types'
 
 await mockNextImage()
+await mockRouter()
 
+const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
 const { CatalogResults } = await import('./catalog-results')
 
 const PRODUCTS = { total: 41, items: [RUNNER] }
 
+function renderResults({ address, products }: CatalogResultsProps) {
+  render(
+    <CatalogFiltersProvider address={address}>
+      <CatalogResults address={address} products={products} />
+    </CatalogFiltersProvider>,
+  )
+}
+
 describe('CatalogResults', () => {
+  beforeAll(installPopoverStubs)
+
   test('shows how many of the products are shown, and their cards', () => {
-    render(<CatalogResults address={ADDRESS} products={PRODUCTS} />)
+    renderResults({ address: ADDRESS, products: PRODUCTS })
 
     expect(screen.getByText('Shown 1 of 41 products')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Runner' })).toBeTruthy()
@@ -21,7 +34,7 @@ describe('CatalogResults', () => {
   test('links to the other pages of the same list', () => {
     const address = { ...ADDRESS, category: 'running', pageSize: 9 }
 
-    render(<CatalogResults address={address} products={PRODUCTS} />)
+    renderResults({ address: address, products: PRODUCTS })
 
     const link = screen.getByRole('link', { name: 'Page 2' })
 
@@ -33,7 +46,7 @@ describe('CatalogResults', () => {
   test('offers the sizes of a page, each from the first page', () => {
     const address = { ...ADDRESS, page: 3 }
 
-    render(<CatalogResults address={address} products={PRODUCTS} />)
+    renderResults({ address: address, products: PRODUCTS })
 
     const sizes = within(
       screen.getByRole('navigation', { name: 'Products per page' }),
@@ -62,9 +75,7 @@ describe('CatalogResults', () => {
   test('leads to the first page from a page past the last', () => {
     const address = { ...ADDRESS, page: 9, pageSize: 9 }
 
-    render(
-      <CatalogResults address={address} products={{ total: 41, items: [] }} />,
-    )
+    renderResults({ address: address, products: { total: 41, items: [] } })
 
     const link = screen.getByRole('link', { name: 'Go to the first page' })
 
@@ -74,16 +85,14 @@ describe('CatalogResults', () => {
   })
 
   test('says that there are no products', () => {
-    render(
-      <CatalogResults address={ADDRESS} products={{ total: 0, items: [] }} />,
-    )
+    renderResults({ address: ADDRESS, products: { total: 0, items: [] } })
 
     expect(screen.getByText('No products here yet.')).toBeTruthy()
     expect(screen.queryByRole('link')).toBeNull()
   })
 
   test('says that the products could not be loaded', () => {
-    render(<CatalogResults address={ADDRESS} products={undefined} />)
+    renderResults({ address: ADDRESS, products: undefined })
 
     expect(screen.getByRole('alert').textContent).toBe(
       'The products could not be loaded.',
