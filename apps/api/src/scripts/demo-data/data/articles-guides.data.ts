@@ -33,7 +33,7 @@ export const GUIDES: ArticleSeed[] = [
       'Three common materials compared by weight, weather and how long they last.',
     paragraphs: [
       'No material wins at everything. The right one depends on where the shoes will spend their days.',
-      '| Material | Weight | Rain | Care |\n| --- | --- | --- | --- |\n| Canvas | Light | Soaks through | Washes by hand |\n| Leather | Medium | Holds up | Wipe and condition |\n| Knit | Lightest | Soaks through | Gentle brush |',
+      '- **Canvas** is light and washes by hand, but the rain soaks through.\n- **Leather** weighs more and holds up in the rain. Wipe it and condition it.\n- **Knit** is the lightest and soaks through. A gentle brush is enough.',
       'For a dry summer, canvas is hard to beat. For a city with puddles, leather earns its price. For running, knit and mesh keep the foot cool.',
     ],
   },
