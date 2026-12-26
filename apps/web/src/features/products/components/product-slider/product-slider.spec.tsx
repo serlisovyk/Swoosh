@@ -50,4 +50,38 @@ describe('ProductSlider', () => {
       '/products/walker',
     ])
   })
+
+  test('has usual cards between two lines', () => {
+    const { container } = render(
+      <ProductSlider
+        heading="Best sellers"
+        products={PRODUCTS}
+        viewAllHref="/catalog/hits"
+      />,
+    )
+
+    const section = container.querySelector('section')
+    const [card] = screen.getAllByRole('article')
+
+    expect([...(section?.classList ?? [])]).toContain('bordered')
+    expect([...(card?.classList ?? [])]).not.toContain('wide')
+  })
+
+  test('can have wide cards and no lines', () => {
+    const { container } = render(
+      <ProductSlider
+        heading="On sale"
+        products={PRODUCTS}
+        viewAllHref="/catalog/sale"
+        isWide
+        hasBorders={false}
+      />,
+    )
+
+    const section = container.querySelector('section')
+    const [card] = screen.getAllByRole('article')
+
+    expect([...(section?.classList ?? [])]).not.toContain('bordered')
+    expect([...(card?.classList ?? [])]).toContain('wide')
+  })
 })

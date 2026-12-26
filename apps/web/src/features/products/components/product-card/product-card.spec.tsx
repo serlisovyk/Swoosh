@@ -6,6 +6,7 @@ import { mockNextImage } from '@/tests/utils'
 await mockNextImage()
 
 const { ProductCard } = await import('./product-card')
+const { WIDE_CARD_PHOTO_SIZES } = await import('../../constants')
 
 describe('ProductCard', () => {
   test('has one link, named by the product, to its page', () => {
@@ -51,6 +52,15 @@ describe('ProductCard', () => {
     expect(screen.getByText('-20%')).toBeTruthy()
     expect(screen.getByText('$99').textContent).toBe('$99')
     expect(screen.getByText('Was')).toBeTruthy()
+  })
+
+  test('can be wide, with a wider photo', () => {
+    render(<ProductCard product={RUNNER} isWide />)
+
+    expect([...screen.getByRole('article').classList]).toContain('wide')
+    expect(screen.getByRole('img').getAttribute('sizes')).toBe(
+      WIDE_CARD_PHOTO_SIZES,
+    )
   })
 
   test('marks a sold out product', () => {

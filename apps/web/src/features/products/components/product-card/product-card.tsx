@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import { ROUTES } from '@/shared/config'
-import { GENDER_LABELS } from '../../constants'
+import {
+  CARD_PHOTO_SIZES,
+  GENDER_LABELS,
+  WIDE_CARD_PHOTO_SIZES,
+} from '../../constants'
 import type { ProductCardProps } from '../../types'
 import { ProductBadges } from '../product-badges'
 import { ProductColors } from '../product-colors'
@@ -11,16 +15,26 @@ import styles from './product-card.module.css'
 export function ProductCard({
   product,
   isPhotoEager = false,
+  isWide = false,
 }: ProductCardProps) {
-  const className = product.isInStock
-    ? styles.card
-    : `${styles.card} ${styles.soldOut}`
+  const classNames = [
+    styles.card,
+    isWide && styles.wide,
+    !product.isInStock && styles.soldOut,
+  ]
+
+  const className = classNames.filter(Boolean).join(' ')
+  const photoSizes = isWide ? WIDE_CARD_PHOTO_SIZES : CARD_PHOTO_SIZES
 
   return (
     <article className={className}>
       <div className={styles.media}>
         <div className={styles.photo}>
-          <ProductPhoto photos={product.photos} isEager={isPhotoEager} />
+          <ProductPhoto
+            photos={product.photos}
+            sizes={photoSizes}
+            isEager={isPhotoEager}
+          />
         </div>
         <ProductBadges product={product} />
       </div>

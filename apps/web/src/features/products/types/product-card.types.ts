@@ -7,6 +7,7 @@ export type PhotoCopy = Pick<CardPhoto['sizes'][number], 'url' | 'width'>
 export interface ProductCardProps {
   product: ProductCardFragment
   isPhotoEager?: boolean
+  isWide?: boolean
 }
 
 export interface ProductGridProps {
@@ -18,6 +19,12 @@ export interface ProductSliderProps {
   heading: string
   products: ProductCardFragment[]
   viewAllHref: string
+  isWide?: boolean
+  hasBorders?: boolean
+}
+
+export interface ProductSliderSkeletonProps {
+  isWide?: boolean
 }
 
 export interface ShownPhoto {

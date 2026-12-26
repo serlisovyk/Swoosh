@@ -1,16 +1,5 @@
-.section {
-  --section-padding: 32px;
-
-  padding-block: var(--section-padding);
+.bordered {
   border-block: var(--border-width) solid var(--color-light-grey);
-
-  @media (width >= 1200px) {
-    --section-padding: 60px;
-  }
-}
-
-.content {
-  composes: container from '@/shared/styles/container.module.css';
 }
 
 .slider {
@@ -29,6 +18,17 @@
 
   @media (width >= 1200px) {
     --slider-header-space: 60px;
+  }
+}
+
+.wide {
+  --slider-slide-width: min(
+    var(--wide-card-width) + var(--card-ring-room) * 2,
+    100%
+  );
+
+  & .slide > article {
+    min-height: var(--wide-card-height);
   }
 }
 

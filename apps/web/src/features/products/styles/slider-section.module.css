@@ -1,0 +1,22 @@
+.section {
+  --section-padding: 32px;
+  --wide-card-width: 258px;
+  --wide-card-height: 440px;
+
+  padding-block: var(--section-padding);
+
+  @media (width >= 768px) {
+    --wide-card-width: 522px;
+    --wide-card-height: 240px;
+  }
+
+  @media (width >= 1200px) {
+    --section-padding: 60px;
+    --wide-card-width: 900px;
+    --wide-card-height: 455px;
+  }
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+}

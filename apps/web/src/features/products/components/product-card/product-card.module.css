@@ -69,6 +69,44 @@
   }
 }
 
+.wide {
+  --wide-background: #f6f6f6;
+  --wide-info-padding: 0 15px 20px;
+
+  background-color: var(--wide-background);
+
+  & .media {
+    position: static;
+  }
+
+  & .info {
+    padding: var(--wide-info-padding);
+  }
+
+  @media (width >= 768px) {
+    --card-gap: 0px;
+    --wide-info-padding: 25px 15px 25px 0;
+
+    flex-direction: row;
+    align-items: center;
+
+    & .media,
+    & .info {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  @media (width >= 1200px) {
+    --wide-info-padding: 25px 30px 25px 66px;
+
+    & .name {
+      font-size: 28px;
+      line-height: 40px;
+    }
+  }
+}
+
 .soldOut {
   --card-text-color: var(--color-grey);
 
