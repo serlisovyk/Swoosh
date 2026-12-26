@@ -43,6 +43,7 @@ describe('readReturnAddress', () => {
     '/sign-in?returnTo=%2Fcart',
     '/register',
     '/register#top',
+    '/forgot-password',
   ])('drops the page %s, which would lead back to itself', (value) => {
     const address = read(value)
 

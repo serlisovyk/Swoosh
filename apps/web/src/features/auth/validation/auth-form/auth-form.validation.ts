@@ -20,6 +20,10 @@ export function checkLoginForm({ email, password }: FormValues) {
   })
 }
 
+export function checkForgotPasswordForm({ email }: FormValues) {
+  return keepFailed({ email: checkEmail(email) })
+}
+
 export function checkRegisterForm(values: FormValues) {
   const { email, name, phone, password, repeatPassword, consent } = values
 

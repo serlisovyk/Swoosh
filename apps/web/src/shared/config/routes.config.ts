@@ -11,6 +11,7 @@ export const ROUTES = {
   PRODUCT: (slug: string) => `/products/${slug}`,
   SIGN_IN: '/sign-in',
   REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
   ACCOUNT: '/account',
   FAVORITES: '/favorites',
   CART: '/cart',

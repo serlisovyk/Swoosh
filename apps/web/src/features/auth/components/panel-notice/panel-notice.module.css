@@ -1,0 +1,27 @@
+.notice {
+  --notice-gap: 20px;
+  --notice-text-size: 15px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--notice-gap);
+  justify-items: center;
+  font-size: var(--notice-text-size);
+  line-height: var(--line-height-large);
+  text-align: center;
+
+  & output {
+    display: block;
+  }
+}
+
+.icon {
+  --icon-size: 40px;
+
+  color: var(--color-grey);
+
+  & svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+}

@@ -1,1 +1,6 @@
-export type { AuthPageProps, AuthSwitchProps } from './auth.types'
+export type {
+  AuthPageProps,
+  AuthSwitchProps,
+  NoticeLink,
+  PanelNoticeProps,
+} from './auth.types'

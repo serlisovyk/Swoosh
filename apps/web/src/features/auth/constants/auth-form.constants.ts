@@ -14,6 +14,10 @@ export const LOGIN_MESSAGES: FieldMessages = {
   password: PASSWORD_MESSAGES,
 }
 
+export const FORGOT_PASSWORD_MESSAGES: FieldMessages = {
+  email: EMAIL_MESSAGES,
+}
+
 export const REGISTER_MESSAGES: FieldMessages = {
   ...LOGIN_MESSAGES,
   name: NAME_MESSAGES,

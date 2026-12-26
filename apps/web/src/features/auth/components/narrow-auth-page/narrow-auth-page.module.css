@@ -1,0 +1,20 @@
+.panel {
+  --panel-padding: 15px;
+  --panel-width: 540px;
+
+  padding: var(--panel-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+
+  @media (width >= 768px) {
+    --panel-padding: 25px;
+  }
+
+  @media (width >= 1200px) {
+    --panel-padding: 40px;
+
+    box-sizing: border-box;
+    align-self: center;
+    width: 100%;
+    max-width: var(--panel-width);
+  }
+}

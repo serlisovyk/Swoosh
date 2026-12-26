@@ -1,6 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { Button, Input, PasswordInput } from '@swoosh/ui'
+import { ROUTES } from '@/shared/config'
 import {
   Captcha,
   FormFailure,
@@ -58,6 +60,9 @@ export function LoginForm() {
         required
         error={fieldMessages.password}
       />
+      <Link href={ROUTES.FORGOT_PASSWORD} className={styles.recoveryLink}>
+        Forgot password?
+      </Link>
       <Captcha ref={captchaRef} />
       {failureMessage && <FormFailure>{failureMessage}</FormFailure>}
       <Button type="submit" icon="arrow-right" isLoading={isSending}>

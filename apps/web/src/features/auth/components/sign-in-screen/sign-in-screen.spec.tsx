@@ -18,6 +18,7 @@ import { SessionProvider } from '@/shared/session'
 import { JANE, JANE_ANSWER, REFUSED_ANSWER } from '@/tests/constants'
 import {
   createApiClient,
+  createRefusal,
   mockRouterReplace,
   mockTurnstile,
 } from '@/tests/utils'
@@ -28,12 +29,6 @@ mockTurnstile()
 const { SignInScreen } = await import('./sign-in-screen')
 
 const LOGGED_IN_ANSWER = { data: { login: JANE } }
-
-function refusal(code: string, fields?: Record<string, string>) {
-  return {
-    errors: [{ message: 'Refused', extensions: { code, fields } }],
-  }
-}
 
 function renderScreen(address = '/sign-in') {
   window.history.replaceState(null, '', address)
@@ -127,6 +122,14 @@ describe('SignInScreen', () => {
     expect(screen.queryByRole('textbox')).toBeNull()
   })
 
+  test('leads to the page of a forgotten password', async () => {
+    await renderForm()
+
+    const link = screen.getByRole('link', { name: 'Forgot password?' })
+
+    expect(link.getAttribute('href')).toBe('/forgot-password')
+  })
+
   test('keeps the return address on the way to the registration', async () => {
     await renderForm('/sign-in?returnTo=%2Fcart')
 
@@ -152,7 +155,7 @@ describe('SignInScreen', () => {
 
   test('sends once when pressed twice', async () => {
     const page = await renderForm()
-    page.answer.mockReturnValue(refusal('TOO_MANY_REQUESTS'))
+    page.answer.mockReturnValue(createRefusal('TOO_MANY_REQUESTS'))
 
     submit()
     const button = screen.getByRole('button', { name: 'Sign in to account' })
@@ -182,9 +185,21 @@ describe('SignInScreen', () => {
   })
 
   test.each([
-    ['wrong credentials', refusal('UNAUTHORIZED'), 'Wrong email or password.'],
-    ['too many attempts', refusal('TOO_MANY_REQUESTS'), 'Too many requests.'],
-    ['a refused captcha', refusal('CAPTCHA_FAILED'), 'not a robot failed'],
+    [
+      'wrong credentials',
+      createRefusal('UNAUTHORIZED'),
+      'Wrong email or password.',
+    ],
+    [
+      'too many attempts',
+      createRefusal('TOO_MANY_REQUESTS'),
+      'Too many requests.',
+    ],
+    [
+      'a refused captcha',
+      createRefusal('CAPTCHA_FAILED'),
+      'not a robot failed',
+    ],
     ['no API', new TypeError('Failed to fetch'), 'cannot be reached'],
   ])('announces %s and keeps the email', async (_name, answer, message) => {
     const page = await renderForm()
@@ -203,7 +218,7 @@ describe('SignInScreen', () => {
   test('shows an error of the API under its field', async () => {
     const page = await renderForm()
     page.answer.mockReturnValue(
-      refusal('VALIDATION_FAILED', { email: 'INVALID' }),
+      createRefusal('VALIDATION_FAILED', { email: 'INVALID' }),
     )
 
     submit()

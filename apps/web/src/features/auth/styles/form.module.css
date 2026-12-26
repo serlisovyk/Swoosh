@@ -11,3 +11,34 @@
     max-width: var(--form-width);
   }
 }
+
+.intro {
+  --intro-text-size: 15px;
+
+  margin: 0;
+  font-size: var(--intro-text-size);
+  line-height: var(--line-height-large);
+  text-align: center;
+}
+
+.recoveryLink {
+  --link-background: #f9f9f9;
+  --link-padding: 10px;
+
+  padding: var(--link-padding);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-black);
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--link-background);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-dark-black);
+    outline-offset: var(--focus-ring-width);
+  }
+}
