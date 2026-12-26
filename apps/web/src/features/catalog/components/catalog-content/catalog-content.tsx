@@ -3,14 +3,17 @@ import { notFound } from 'next/navigation'
 import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { getCategories } from '@/features/categories'
 import { HOME_LINK } from '@/shared/constants'
-import { getProducts } from '../../api'
+import { getProductFilters, getProducts } from '../../api'
 import { CatalogFiltersProvider } from '../catalog-filters-provider'
 import { CatalogResults } from '../catalog-results'
 import { CatalogUpdating } from '../catalog-updating'
+import { FilterBar } from '../filter-bar'
+import { FilterPanel } from '../filter-panel'
 import {
   findCatalogSection,
   formatProductCount,
   readCatalogAddress,
+  toFilterOptions,
   toProductsInput,
 } from '../../utils'
 import type { CatalogContentProps } from '../../types'
@@ -28,7 +31,10 @@ export async function CatalogContent({
 
   const address = readCatalogAddress(section, await searchParams)
 
-  const categories = await getCategories()
+  const [categories, filters] = await Promise.all([
+    getCategories(),
+    getProductFilters(),
+  ])
   const category = categories?.find(({ slug }) => slug === address.category)
 
   const input = toProductsInput(address, category?.id)
@@ -36,6 +42,7 @@ export async function CatalogContent({
   const products = categories && (await getProducts(input))
 
   const shownAddress = { ...address, category: category?.slug }
+  const options = filters && toFilterOptions(filters, shownAddress, category)
 
   const title = category?.name ?? section.title
   const sectionLink = { label: section.title, href: section.path }
@@ -53,6 +60,8 @@ export async function CatalogContent({
         )}
       </div>
       <CatalogFiltersProvider address={shownAddress}>
+        {options && <FilterBar options={options} />}
+        {options && <FilterPanel options={options} total={products?.total} />}
         <CatalogUpdating>
           <CatalogResults address={shownAddress} products={products} />
         </CatalogUpdating>

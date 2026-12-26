@@ -1,0 +1,65 @@
+.dropdown {
+  anchor-scope: --filter;
+}
+
+.button {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --button-gap: 10px;
+  --button-value-width: 110px;
+  --button-icon-size: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--button-gap);
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-black);
+  background: none;
+  cursor: pointer;
+  anchor-name: --filter;
+
+  & svg {
+    width: var(--button-icon-size);
+    height: var(--button-icon-size);
+    color: var(--color-grey);
+  }
+}
+
+.value {
+  max-width: var(--button-value-width);
+  overflow: hidden;
+  color: var(--color-grey);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  --panel-padding: 20px;
+  --panel-gap: 8px;
+  --panel-height: min(360px, 50dvh);
+
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 320px;
+  max-height: var(--panel-height);
+  padding: var(--panel-padding);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--border-width) solid var(--color-silver);
+  background-color: var(--color-white);
+
+  @supports (anchor-scope: --filter) {
+    position-anchor: --filter;
+    position-area: bottom span-right;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    inset: auto;
+    margin: var(--panel-gap) 0;
+  }
+}

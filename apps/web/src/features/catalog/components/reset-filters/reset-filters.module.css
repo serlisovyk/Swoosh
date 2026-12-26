@@ -1,0 +1,20 @@
+.button {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --reset-gap: 6px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--reset-gap);
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-black);
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: none;
+  cursor: pointer;
+}

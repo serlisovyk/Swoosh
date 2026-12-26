@@ -7,16 +7,23 @@ import {
   test,
 } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { RUNNER, SNEAKERS } from '@/tests/constants'
-import { installPopoverStubs, mockNextImage, mockRouter } from '@/tests/utils'
+import { PRODUCT_FILTERS, RUNNER, SNEAKERS } from '@/tests/constants'
+import {
+  installDialogStubs,
+  installPopoverStubs,
+  mockNextImage,
+  mockRouter,
+} from '@/tests/utils'
 import type { CatalogContentProps } from '../../types'
 
 const getCategories = jest.fn<() => Promise<unknown>>()
 const getProducts = jest.fn<(input: unknown) => Promise<unknown>>()
+const getProductFilters = jest.fn<() => Promise<unknown>>()
 
 jest.unstable_mockModule('@/features/categories', () => ({ getCategories }))
 jest.unstable_mockModule('../../api', () => ({
   getProducts,
+  getProductFilters,
 }))
 
 await mockNextImage()
@@ -51,9 +58,12 @@ function getBreadcrumbs() {
 beforeEach(() => {
   getCategories.mockResolvedValue([SNEAKERS])
   getProducts.mockResolvedValue({ total: 1, items: [RUNNER] })
+  getProductFilters.mockResolvedValue(PRODUCT_FILTERS)
 })
 
 describe('CatalogContent', () => {
+  beforeAll(installDialogStubs)
+
   beforeAll(installPopoverStubs)
 
   test('shows every product under the name of the catalog', async () => {
@@ -121,6 +131,23 @@ describe('CatalogContent', () => {
     })
 
     await expect(content).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404')
+  })
+
+  test('has the filters of the API', async () => {
+    await renderContent()
+
+    expect(screen.getByRole('group', { name: 'Filters' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Show filters' })).toBeTruthy()
+  })
+
+  test('shows the list without filters that cannot be read', async () => {
+    getProductFilters.mockResolvedValue(undefined)
+
+    await renderContent()
+
+    expect(screen.getByRole('link', { name: 'Runner' })).toBeTruthy()
+    expect(screen.queryByRole('group', { name: 'Filters' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Show filters' })).toBeNull()
   })
 
   test('keeps the heading when the products cannot be read', async () => {
