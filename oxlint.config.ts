@@ -77,6 +77,10 @@ export default defineConfig({
         'react/hooks': 'off',
         'react/exhaustive-effect-dependencies': 'off',
         'react/react-in-jsx-scope': 'off',
+        'react/forbid-elements': [
+          'error',
+          { forbid: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] },
+        ],
       },
     },
     { files: ['apps/web/**/*.{ts,tsx}'], plugins: ['nextjs'] },
@@ -91,10 +95,11 @@ export default defineConfig({
     },
     {
       files: ['**/*.spec.{ts,tsx}'],
-      plugins: ['jest'],
+      plugins: ['jest', 'react'],
       rules: {
         'jest/prefer-importing-jest-globals': 'error',
         'jest/padding-around-all': 'error',
+        'react/forbid-elements': 'off',
       },
     },
     {

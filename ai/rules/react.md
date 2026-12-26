@@ -139,7 +139,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 
 - Components know nothing about the shop, the router or the API: they take props.
 - A link component is passed in from outside, through `as` (borders: `ai/map.md`).
-- A heading is `<Heading level={1}>`, also inside an app: a bare `<h1>` has no styles.
+- A heading is `<Heading level={1}>`, also inside an app: a bare `<h1>` has no styles, and the
+  linter refuses it. A look of its own comes through `className`, as `h2.heading { … }`.
 - An icon is `<Icon name="..." />`. A new one is added to the list of `Icon`; `lucide-react` is
   imported nowhere else.
 - Every component has a story for each variant and state.
