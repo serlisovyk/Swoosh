@@ -1,12 +1,12 @@
 import { Suspense } from 'react'
-import { CheckoutSkeleton } from '../checkout-skeleton'
+import { OrderSkeleton } from '@/features/orders'
 import { OrderPlacedContent } from '../order-placed-content'
 import styles from './order-placed-screen.module.css'
 
 export function OrderPlacedScreen() {
   return (
     <div className={styles.screen}>
-      <Suspense fallback={<CheckoutSkeleton />}>
+      <Suspense fallback={<OrderSkeleton />}>
         <OrderPlacedContent />
       </Suspense>
     </div>

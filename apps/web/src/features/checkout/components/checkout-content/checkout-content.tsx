@@ -2,6 +2,7 @@
 
 import { redirect, usePathname, useRouter } from 'next/navigation'
 import { useCartQuery } from '@/features/cart'
+import { OrderSkeleton } from '@/features/orders'
 import { LoadFailure } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { useVisitFlag } from '@/shared/hooks'
@@ -9,7 +10,6 @@ import { useSession } from '@/shared/session'
 import type { CheckoutContentProps } from '../../types'
 import { CheckoutForm } from '../checkout-form'
 import { CheckoutIntro } from '../checkout-intro'
-import { CheckoutSkeleton } from '../checkout-skeleton'
 import styles from './checkout-content.module.css'
 
 export function CheckoutContent({ shops }: CheckoutContentProps) {
@@ -45,8 +45,9 @@ export function CheckoutContent({ shops }: CheckoutContentProps) {
 
   if (isOpen && isEmpty && !isPlaced) redirect(ROUTES.CART)
 
-  if (!cart || isSessionLoading || isEmpty || isPlaced)
-    return <CheckoutSkeleton />
+  if (!cart || isSessionLoading || isEmpty || isPlaced) {
+    return <OrderSkeleton />
+  }
 
   return (
     <div className={styles.checkout}>

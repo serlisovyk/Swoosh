@@ -1,7 +1,6 @@
 import { skipToken, useQuery } from '@apollo/client/react'
-import { toApiFailure } from '@/shared/apollo'
+import { readOrderFailure } from '@/features/orders'
 import { OrderByRequestDocument } from '@/shared/graphql/generated'
-import { MISSING_ORDER_CODES } from '../constants'
 
 export function useOrderByRequestQuery(requestId: string | null) {
   const { data, error, refetch } = useQuery(
@@ -9,9 +8,7 @@ export function useOrderByRequestQuery(requestId: string | null) {
     requestId ? { variables: { input: { requestId } }, ssr: false } : skipToken,
   )
 
-  const failure = error && toApiFailure(error)
-
-  const isMissing = MISSING_ORDER_CODES.some((code) => code === failure?.code)
+  const { isMissing, errorMessage } = readOrderFailure(error)
 
   async function retry() {
     await refetch().catch(() => {})
@@ -20,7 +17,7 @@ export function useOrderByRequestQuery(requestId: string | null) {
   return {
     order: data?.orderByRequest,
     isNotFound: !requestId || isMissing,
-    errorMessage: failure?.message,
+    errorMessage,
     retry,
   }
 }

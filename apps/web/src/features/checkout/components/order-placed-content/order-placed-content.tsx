@@ -1,11 +1,10 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { OrderNotFound } from '@/features/orders'
+import { OrderNotFound, OrderSkeleton } from '@/features/orders'
 import { LoadFailure } from '@/shared/components'
 import { useOrderByRequestQuery } from '../../queries'
 import { ORDER_PARAMETER } from '../../constants'
-import { CheckoutSkeleton } from '../checkout-skeleton'
 import { PlacedOrderDetails } from '../placed-order-details'
 
 export function OrderPlacedContent() {
@@ -22,7 +21,7 @@ export function OrderPlacedContent() {
     return <LoadFailure message={errorMessage} onRetry={retry} />
   }
 
-  if (!order) return <CheckoutSkeleton />
+  if (!order) return <OrderSkeleton />
 
   return <PlacedOrderDetails order={order} />
 }

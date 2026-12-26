@@ -8,14 +8,7 @@ export const ORDER_PARAMETER = 'order'
 export const TOTAL_CHANGED_MESSAGE =
   'The total of your order has changed. Check it and place the order again.'
 
-export const SKELETON_BOX_KEYS = ['first', 'second', 'third']
-
 export const NAME_WORD_GAP = /\s+/
-
-export const MISSING_ORDER_CODES: string[] = [
-  API_FAILURE_CODE.NOT_FOUND,
-  API_FAILURE_CODE.VALIDATION_FAILED,
-]
 
 export const CART_UPDATED_FAILURE: ApiFailure = {
   code: API_FAILURE_CODE.CONFLICT,
