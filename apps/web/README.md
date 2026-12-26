@@ -1,8 +1,8 @@
 # @swoosh/web
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
-Modules. It reads the API with Apollo Client. It has the first screen of the home page, the pages of
-the catalog and of a product, sign-in and registration, about the shop, delivery and payment, the
+Modules. It reads the API with Apollo Client. It has the home page with its collections, the pages
+of the catalog and of a product, sign-in and registration, about the shop, delivery and payment, the
 privacy policy, a 404 page and the screens of an error.
 
 ## Environment

@@ -31,6 +31,9 @@ Rejected:
   cache of `fetch`, which the guide of Apollo uses, is not: it keeps an answer of GraphQL with
   errors, which comes with status 200.
 - A thrown error leaves `use cache` without its code or message.
+- A thrown error is also a value of that cache, and Next writes it into the prerendered page.
+  `queryForCache` of `@/shared/apollo/server` gives a failed read a lifetime of zero, which keeps it
+  out: of several calls of `cacheLife` the shortest time counts.
 - While the API is down, a page older than its lifetime shows a message, not the old data.
 - Next does not learn that a product was changed in the admin panel. The cache lives for a short
   time; if that is not enough, the API calls an address of Next that clears it.

@@ -24,7 +24,7 @@ With the API back, the next visit shows the names: nothing has to be restarted.
 - An answer with an error and an API that does not answer are never kept.
 - An API that does not answer the server of the site within 10 seconds counts as down.
 - A page built while the API was up is plain HTML. Built without it, the list arrives in the same
-  response but needs scripts to appear, until the first renewal with the API up.
+  response but needs scripts to appear, until the next build.
 - When the API goes down, a page older than a minute shows the message instead of the old list.
 
 ## Errors of the API
