@@ -9,7 +9,10 @@ import {
 } from '../../constants'
 import type { Cart } from '../../types'
 
+export const waitingChanges = new Set<() => void>()
+
 let lastChange: Promise<unknown> = Promise.resolve()
+let unfinishedChanges = 0
 
 async function showFailure(client: ApolloClient, error: unknown) {
   const { code, fields, message } = toApiFailure(error)
@@ -41,8 +44,22 @@ export function changeCart(
     }
   }
 
-  const nextChange = lastChange.then(change)
+  unfinishedChanges += 1
+
+  const nextChange = lastChange.then(change).finally(() => {
+    unfinishedChanges -= 1
+  })
   lastChange = nextChange.catch(() => {})
 
   return nextChange
+}
+
+export async function settleCartChanges() {
+  waitingChanges.forEach((sendNow) => sendNow())
+
+  const wasChanging = unfinishedChanges > 0
+
+  await lastChange
+
+  return wasChanging
 }

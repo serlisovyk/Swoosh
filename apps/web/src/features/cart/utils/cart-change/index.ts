@@ -1,1 +1,5 @@
-export { changeCart } from './cart-change.utils'
+export {
+  changeCart,
+  settleCartChanges,
+  waitingChanges,
+} from './cart-change.utils'
