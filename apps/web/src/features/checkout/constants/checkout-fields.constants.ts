@@ -1,7 +1,7 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { MESSAGE_MAX_LENGTH, NAME_PART_MAX_LENGTH } from '@swoosh/shared'
-import { CONSENT_FIELD, NAME_MESSAGES } from '@/shared/forms'
-import { checkComment, checkNamePart } from '../validation'
+import { checkMessage, CONSENT_FIELD, NAME_MESSAGES } from '@/shared/forms'
+import { checkNamePart } from '../validation'
 import type { CheckoutValues } from '../types'
 import { PAYMENT_CHOICES } from './checkout.constants'
 import styles from '../styles/checkout-form.module.css'
@@ -85,7 +85,7 @@ export const COMMENT_FIELD: FormItem<CheckoutValues> = {
   name: 'comment',
   label: 'Order comment',
   placeholder: 'Your comment',
-  check: checkComment,
+  check: checkMessage,
   messages: {
     TOO_LONG: `A comment has up to ${MESSAGE_MAX_LENGTH} characters.`,
   },

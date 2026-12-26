@@ -1,0 +1,19 @@
+.note {
+  --note-font-size: var(--font-size-small);
+
+  margin: 0;
+  font-size: var(--note-font-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-grey);
+  text-align: center;
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+
+    &:focus-visible {
+      outline: var(--focus-ring-width) solid var(--color-dark-black);
+      outline-offset: var(--focus-ring-width);
+    }
+  }
+}

@@ -1,5 +1,10 @@
 export { getCaptchaContext } from './utils'
-export { checkName, checkRepeatedPassword } from './validation'
+export {
+  checkMessage,
+  checkName,
+  checkRepeatedPassword,
+  checkReplyEmail,
+} from './validation'
 export {
   CONSENT_FIELD,
   NAME_MESSAGES,

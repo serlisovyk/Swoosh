@@ -1,10 +1,8 @@
-import Link from 'next/link'
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { MESSAGE_MAX_LENGTH, NAME_MAX_LENGTH } from '@swoosh/shared'
-import { ROUTES } from '@/shared/config'
-import { checkName } from '@/shared/forms'
+import { PrivacyNote } from '@/shared/components'
+import { checkMessage, checkName, checkReplyEmail } from '@/shared/forms'
 import type { ContactRequestInput } from '@/shared/graphql/generated'
-import { checkMessage, checkReplyEmail } from '../validation'
 import styles from '../styles/contact-form.module.css'
 
 export const CONTACT_FIELDS: FormItem<ContactRequestInput>[] = [
@@ -50,14 +48,5 @@ export const CONTACT_FIELDS: FormItem<ContactRequestInput>[] = [
     },
   },
   { type: FIELD_TYPE.SUBMIT, key: 'submit' },
-  {
-    type: FIELD_TYPE.CONTENT,
-    key: 'privacy',
-    content: (
-      <p className={styles.privacy}>
-        By pressing “Send” you agree to the{' '}
-        <Link href={ROUTES.PRIVACY}>privacy policy</Link>
-      </p>
-    ),
-  },
+  { type: FIELD_TYPE.CONTENT, key: 'privacy', content: <PrivacyNote /> },
 ]

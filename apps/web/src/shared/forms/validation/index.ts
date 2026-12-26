@@ -1,1 +1,6 @@
-export { checkName, checkRepeatedPassword } from './field'
+export {
+  checkMessage,
+  checkName,
+  checkRepeatedPassword,
+  checkReplyEmail,
+} from './field'

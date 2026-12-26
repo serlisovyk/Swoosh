@@ -1,1 +1,6 @@
-export { checkName, checkRepeatedPassword } from './field.validation'
+export {
+  checkMessage,
+  checkName,
+  checkRepeatedPassword,
+  checkReplyEmail,
+} from './field.validation'
