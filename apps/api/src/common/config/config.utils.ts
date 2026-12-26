@@ -12,6 +12,7 @@ import type {
   EmailConfig,
   PaymentsConfig,
   StorageConfig,
+  TelegramConfig,
   ThrottlerConfig,
 } from './config.types'
 
@@ -85,6 +86,15 @@ export function toPaymentsConfig({
   return { secretKey, webhookSecret }
 }
 
+export function toTelegramConfig({
+  TELEGRAM_BOT_TOKEN: botToken,
+  TELEGRAM_CHAT_ID: chatId,
+}: EnvSchema): TelegramConfig | undefined {
+  if (!botToken || !chatId) return
+
+  return { botToken, chatId }
+}
+
 export function validateEnv(source: Record<string, unknown>): AppEnv {
   const env = plainToInstance(EnvSchema, source)
   const errors = validateSync(env, { stopAtFirstError: true })
@@ -107,5 +117,6 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
     email: toEmailConfig(env),
     storage: toStorageConfig(env),
     payments: toPaymentsConfig(env),
+    telegram: toTelegramConfig(env),
   }
 }

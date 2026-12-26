@@ -18,6 +18,11 @@ const VALID_ENV = {
   S3_PUBLIC_URL: 'https://files.example.com',
 }
 
+const TELEGRAM_VARIABLES = {
+  TELEGRAM_BOT_TOKEN: '1:a-token',
+  TELEGRAM_CHAT_ID: '-100123',
+}
+
 describe('validateEnv', () => {
   test('turns a full environment into typed values', () => {
     expect(validateEnv(VALID_ENV)).toEqual({
@@ -337,4 +342,29 @@ describe('validateEnv', () => {
       /STRIPE_SECRET_KEY: [\s\S]*STRIPE_WEBHOOK_SECRET: /,
     )
   })
+
+  test('writes to Telegram with a token and a chat', () => {
+    const env = validateEnv({ ...VALID_ENV, ...TELEGRAM_VARIABLES })
+
+    expect(env.telegram).toEqual({ botToken: '1:a-token', chatId: '-100123' })
+  })
+
+  test.each(['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'])(
+    'names a missing %s next to the other one, without its value',
+    (name) => {
+      const env = { ...VALID_ENV, ...TELEGRAM_VARIABLES, [name]: undefined }
+
+      expect(() => validateEnv(env)).toThrow(`${name}: must not be empty`)
+      expect(() => validateEnv(env)).not.toThrow(/a-token|-100123/)
+    },
+  )
+
+  test.each(['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'])(
+    'rejects an empty %s',
+    (name) => {
+      const env = { ...VALID_ENV, ...TELEGRAM_VARIABLES, [name]: '' }
+
+      expect(() => validateEnv(env)).toThrow(`${name}: `)
+    },
+  )
 })

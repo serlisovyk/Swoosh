@@ -37,6 +37,13 @@ export function isStripeNeeded({
   )
 }
 
+export function isTelegramNeeded({
+  TELEGRAM_BOT_TOKEN: botToken,
+  TELEGRAM_CHAT_ID: chatId,
+}: Pick<EnvSchema, 'TELEGRAM_BOT_TOKEN' | 'TELEGRAM_CHAT_ID'>): boolean {
+  return botToken !== undefined || chatId !== undefined
+}
+
 export function toWholeNumber(value: unknown): number {
   if (typeof value !== 'string' || !WHOLE_NUMBER_PATTERN.test(value)) {
     return Number.NaN

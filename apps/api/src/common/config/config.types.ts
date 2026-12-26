@@ -51,6 +51,11 @@ export interface PaymentsConfig {
   webhookSecret: string
 }
 
+export interface TelegramConfig {
+  botToken: string
+  chatId: string
+}
+
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
@@ -59,4 +64,5 @@ export interface AppEnv {
   email: EmailConfig
   storage: StorageConfig
   payments?: PaymentsConfig
+  telegram?: TelegramConfig
 }

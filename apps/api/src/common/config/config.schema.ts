@@ -16,6 +16,7 @@ import {
   isAnotherBucket,
   isResendNeeded,
   isStripeNeeded,
+  isTelegramNeeded,
   toBaseUrl,
   toDatabaseUrl,
   toOptionalOrigin,
@@ -123,4 +124,12 @@ export class EnvSchema {
     message: 'must be the signing secret of a webhook, whsec_...',
   })
   STRIPE_WEBHOOK_SECRET?: string
+
+  @ValidateIf(isTelegramNeeded)
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  TELEGRAM_BOT_TOKEN?: string
+
+  @ValidateIf(isTelegramNeeded)
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  TELEGRAM_CHAT_ID?: string
 }
