@@ -1,0 +1,16 @@
+.notice {
+  --notice-gap: 16px;
+  --notice-padding: 20px;
+
+  display: grid;
+  gap: var(--notice-gap);
+  justify-items: start;
+  padding: var(--notice-padding);
+  border: var(--border-width) solid var(--color-light-orange);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+}

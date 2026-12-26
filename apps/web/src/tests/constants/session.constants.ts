@@ -4,6 +4,9 @@ export const JANE = {
   __typename: 'User',
   id: 'jane',
   name: 'Jane Doe',
+  email: 'jane@example.com',
+  phone: '12025550123',
+  emailConfirmedAt: '2026-01-01T00:00:00.000Z',
 } as const
 
 export const JANE_ANSWER = { data: { me: JANE } }

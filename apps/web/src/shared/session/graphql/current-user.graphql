@@ -2,5 +2,8 @@ query CurrentUser {
   me {
     id
     name
+    email
+    phone
+    emailConfirmedAt
   }
 }
