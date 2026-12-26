@@ -66,7 +66,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/src/features`    | Home, 404 and errors, cards, categories, catalog        |
 | `apps/web/src/shared`      | Header, menu, footer, shell, addresses, Apollo, styles  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
-| `apps/web/public`          | Logo and icons of the social networks                   |
+| `apps/web/public`          | Logo, social icons, pictures of the home page           |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
