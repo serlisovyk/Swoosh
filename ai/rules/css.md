@@ -12,6 +12,9 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 - A component of the storefront takes a shared class from the index:
   `import { longText } from '@/shared/styles'`. In `composes` the file is named: CSS cannot read an
   `index.ts`.
+- `composes` names every file through an alias, one of the same feature too:
+  `from '@/features/product/styles/choice.module.css'`, never `'../../../styles/…'`. The linter
+  checks it.
 - A class in `composes` that its file does not have is no error, the style is only missing: check
   the name.
 - Global styles are only the reset, the fonts and the tokens. The tokens live in `@swoosh/ui`.

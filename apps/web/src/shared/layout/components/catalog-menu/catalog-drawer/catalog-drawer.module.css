@@ -76,7 +76,7 @@
 }
 
 .catalogSections {
-  composes: list from '../menu-links/menu-links.module.css';
+  composes: list from '@/shared/layout/components/catalog-menu/menu-links/menu-links.module.css';
 
   --sections-padding: 0 25px 24px;
 
@@ -88,7 +88,7 @@
 }
 
 .pages {
-  composes: list from '../menu-links/menu-links.module.css';
+  composes: list from '@/shared/layout/components/catalog-menu/menu-links/menu-links.module.css';
 
   --pages-padding: 24px 25px;
   --pages-font-size: 14px;

@@ -5,6 +5,7 @@
     "custom-property-empty-line-before": null,
     "declaration-no-important": true,
     "declaration-property-value-disallowed-list": {
+      "composes": ["/from '\\.\\.\//"],
       "transition": ["/\\ball\\b/"],
       "transition-property": ["all"]
     },

@@ -95,7 +95,7 @@
 }
 
 .title {
-  composes: footerTitle from '../../styles/footer-title.module.css';
+  composes: footerTitle from '@/shared/layout/styles/footer-title.module.css';
 }
 
 .text {
@@ -143,6 +143,6 @@
 }
 
 .privacy {
-  composes: navLink from '../../styles/nav-link.module.css';
+  composes: navLink from '@/shared/layout/styles/nav-link.module.css';
   text-decoration: underline;
 }

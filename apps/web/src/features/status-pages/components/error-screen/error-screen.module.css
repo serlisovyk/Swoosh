@@ -14,9 +14,9 @@
 }
 
 .text {
-  composes: text from '../../styles/status-page.module.css';
+  composes: text from '@/features/status-pages/styles/status-page.module.css';
 }
 
 .actions {
-  composes: actions from '../../styles/status-page.module.css';
+  composes: actions from '@/features/status-pages/styles/status-page.module.css';
 }

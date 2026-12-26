@@ -98,11 +98,11 @@
 }
 
 .text {
-  composes: text from '../../styles/status-page.module.css';
+  composes: text from '@/features/status-pages/styles/status-page.module.css';
   max-width: var(--text-max-width);
   color: var(--text-color);
 }
 
 .actions {
-  composes: actions from '../../styles/status-page.module.css';
+  composes: actions from '@/features/status-pages/styles/status-page.module.css';
 }

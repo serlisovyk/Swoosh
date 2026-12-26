@@ -10,7 +10,7 @@
 }
 
 .photo {
-  composes: ratio from '../../styles/photo-ratio.module.css';
+  composes: ratio from '@/features/products/styles/photo-ratio.module.css';
 }
 
 .name {

@@ -42,7 +42,7 @@
 }
 
 .signIn {
-  composes: navLink from '../../styles/nav-link.module.css';
+  composes: navLink from '@/shared/layout/styles/nav-link.module.css';
 
   --sign-in-gap: 4px;
 
