@@ -1,1 +1,1 @@
-export { getFavoritesHref, readPageNumber } from './favorites-address.utils'
+export { getFavoritesHref } from './favorites-address.utils'
