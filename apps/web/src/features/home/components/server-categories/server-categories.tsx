@@ -1,4 +1,4 @@
-import { getCategories } from '../../api/categories'
+import { getCategories } from '@/features/categories'
 import { CategoryList } from '../category-list'
 
 export async function ServerCategories() {

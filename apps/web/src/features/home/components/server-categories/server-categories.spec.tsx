@@ -4,7 +4,7 @@ import { SNEAKERS } from '@/tests/constants'
 
 const getCategories = jest.fn<() => Promise<unknown>>()
 
-jest.unstable_mockModule('../../api/categories', () => ({ getCategories }))
+jest.unstable_mockModule('@/features/categories', () => ({ getCategories }))
 
 const { ServerCategories } = await import('./server-categories')
 
