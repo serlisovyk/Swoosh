@@ -1,1 +1,1 @@
-export { NO_PRODUCT_CODES } from './product-page.constants'
+export { NO_PRODUCT_CODES, PAGE_PHOTO_SIZES } from './product-page.constants'
