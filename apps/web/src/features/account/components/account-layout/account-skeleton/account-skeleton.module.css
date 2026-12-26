@@ -1,0 +1,23 @@
+.skeleton {
+  --skeleton-gap: 24px;
+
+  display: grid;
+  gap: var(--skeleton-gap);
+  justify-items: start;
+}
+
+.greeting {
+  --greeting-width: 280px;
+  --greeting-height: 26px;
+
+  width: var(--greeting-width);
+  height: var(--greeting-height);
+}
+
+.button {
+  --button-width: 160px;
+  --button-height: 50px;
+
+  width: var(--button-width);
+  height: var(--button-height);
+}

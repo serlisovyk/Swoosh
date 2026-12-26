@@ -1,0 +1,7 @@
+.message {
+  --message-gap: 16px;
+
+  display: grid;
+  gap: var(--message-gap);
+  justify-items: start;
+}

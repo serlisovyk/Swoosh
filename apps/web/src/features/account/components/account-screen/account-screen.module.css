@@ -1,0 +1,8 @@
+.screen {
+  --screen-gap: 24px;
+
+  display: grid;
+  gap: var(--screen-gap);
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
