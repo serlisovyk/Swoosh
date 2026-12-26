@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
-import { IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import { CATALOG_SECTION_LINKS, HEADER_PAGE_LINKS } from '../../constants'
 import type { HeaderProps } from '../../types'
@@ -10,6 +9,7 @@ import { AccountIconLink } from '../account-icon-link'
 import { AccountTextLink } from '../account-text-link'
 import { CartLink } from '../cart-link'
 import { CatalogMenu } from '../catalog-menu'
+import { FavoritesLink } from '../favorites-link'
 import { HeaderSearch } from '../header-search'
 import { NavLink } from '../nav-link'
 import styles from './header.module.css'
@@ -53,12 +53,7 @@ export function Header({ catalogMenu, cartLink }: HeaderProps) {
           <div className={styles.actions}>
             <AccountIconLink className={styles.account} />
             <HeaderSearch className={styles.search} />
-            <IconButtonLink
-              as={NavLink}
-              href={ROUTES.FAVORITES}
-              icon="heart"
-              aria-label="Favorites"
-            />
+            <FavoritesLink />
             {cartLink ?? <CartLink />}
           </div>
         </div>

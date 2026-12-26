@@ -1,1 +1,1 @@
-export { useFavorites } from './hooks'
+export { useFavorites, useGuestFavoritesMerge } from './hooks'
