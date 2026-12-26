@@ -32,6 +32,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   const loggedCause = cause ? { cause: toLoggedError(cause) } : {}
   ```
 
+- A `const { … }` that takes several lines, such as props or the result of a hook, has a blank line
+  before and after it.
+
 - Exported functions, components and hooks are function declarations; arrow functions are for
   callbacks and small local helpers. A callback with one call takes one line when it fits:
   `act(() => toast.error('Failed'))`.
