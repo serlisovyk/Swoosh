@@ -13,6 +13,11 @@ export function BrowserStorage() {
           The note that you closed the cookie notice stays in the local storage
           of your browser and is not sent to us.
         </li>
+        <li>
+          The favorites of a visitor without an account stay there too. After
+          you sign in they are saved to your account and removed from the
+          browser.
+        </li>
       </ol>
       <table>
         <thead>
@@ -32,6 +37,11 @@ export function BrowserStorage() {
             <td>swoosh_cart</td>
             <td>Finds the cart of a visitor without an account</td>
             <td>30 days after the last change of the cart</td>
+          </tr>
+          <tr>
+            <td>favoriteProductIds</td>
+            <td>Keeps your favorites while you have not signed in</td>
+            <td>Until you sign in or clear the data of your browser</td>
           </tr>
           <tr>
             <td>cookie-notice-closed</td>

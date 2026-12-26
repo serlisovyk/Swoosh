@@ -26,6 +26,7 @@ describe('PrivacyScreen', () => {
     expect(rows.map((row) => row.firstChild?.textContent)).toEqual([
       'swoosh_session',
       'swoosh_cart',
+      'favoriteProductIds',
       'cookie-notice-closed',
     ])
   })
