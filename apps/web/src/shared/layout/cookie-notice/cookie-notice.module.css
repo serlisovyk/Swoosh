@@ -1,0 +1,67 @@
+.notice {
+  --notice-shadow: 0 -8px 30px rgb(0 0 0 / 8%);
+
+  position: fixed;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  box-shadow: var(--notice-shadow);
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --notice-padding: 24px;
+  --notice-gap: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--notice-gap);
+  padding-block: var(--notice-padding);
+
+  @media (width >= 768px) {
+    --notice-gap: 40px;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (width >= 1200px) {
+    --notice-padding: 40px;
+  }
+
+  & .title {
+    --title-gap: 8px;
+    --title-size: var(--font-size-medium);
+
+    margin-bottom: var(--title-gap);
+    font-size: var(--title-size);
+    line-height: var(--line-height-large);
+    color: var(--color-dark-black);
+  }
+}
+
+.text {
+  --text-max-width: 850px;
+  --text-line-height: 21px;
+
+  max-width: var(--text-max-width);
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--text-line-height);
+  color: var(--color-light-black);
+}
+
+.link {
+  composes: navLink from '../styles/nav-link.module.css';
+  text-decoration: underline;
+}
+
+.button {
+  flex: none;
+}
