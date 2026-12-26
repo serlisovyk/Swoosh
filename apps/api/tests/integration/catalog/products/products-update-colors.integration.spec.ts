@@ -59,9 +59,7 @@ describe('change of the colors and sizes of a product', () => {
     id = await createProduct(app, cookie, categoryId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function update(input: object, as = cookie): Promise<unknown> {
     return askAs(app, as, UPDATE_PRODUCT, { id, input })

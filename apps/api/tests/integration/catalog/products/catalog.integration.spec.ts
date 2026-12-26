@@ -61,9 +61,7 @@ describe('catalog', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function list(input: object = {}): Promise<unknown> {
     return sendQuery(app, CATALOG_SLUGS, { input })

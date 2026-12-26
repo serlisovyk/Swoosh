@@ -59,13 +59,9 @@ describe('list of products for the administrator', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function list(input: object = {}, as = cookie): Promise<unknown> {
     return askAs(app, as, ADMIN_PRODUCTS, { input })

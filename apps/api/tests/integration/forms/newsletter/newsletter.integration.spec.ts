@@ -189,9 +189,7 @@ describe('newsletter', () => {
   })
 
   describe('for the administrator', () => {
-    beforeEach(async () => {
-      await changeRole('ADMIN')
-    })
+    beforeEach(() => changeRole('ADMIN'))
 
     test('shows an empty list before the first address', async () => {
       expect(await list()).toEqual(page(0))

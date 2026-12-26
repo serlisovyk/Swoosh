@@ -32,9 +32,7 @@ describe('TelegramService', () => {
     bot = new Telegraf(TELEGRAM.botToken)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   async function queue(
     send: (telegramService: TelegramService) => Promise<void>,

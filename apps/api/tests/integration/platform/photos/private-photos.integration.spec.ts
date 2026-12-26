@@ -97,9 +97,7 @@ describe('private photos', () => {
     isGone = () => false
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function send(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
     const input = { contentType: 'image/png', size: bytes.length }

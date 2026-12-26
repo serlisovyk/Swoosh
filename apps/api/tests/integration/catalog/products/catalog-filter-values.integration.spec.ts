@@ -51,9 +51,7 @@ describe('values of the catalog filters', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test('gives nothing for an empty shop', async () => {
     expect(await sendQuery(app, FILTERS)).toEqual({

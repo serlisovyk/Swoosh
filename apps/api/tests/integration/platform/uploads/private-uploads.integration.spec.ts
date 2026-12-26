@@ -41,13 +41,9 @@ describe('private uploads', () => {
     otherId = await register('other@example.com')
   })
 
-  beforeEach(async () => {
-    await database.db.$client.query('delete from files')
-  })
+  beforeEach(() => database.db.$client.query('delete from files'))
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function register(email: string): Promise<string> {
     await registerCustomer(app, email, 'secret123')

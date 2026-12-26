@@ -84,13 +84,9 @@ describe('deletion of an account', () => {
     buyer = await registerCustomer(app, EMAIL, PASSWORD)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function query(text: string): Promise<unknown> {
     return database.db.$client.query(text)

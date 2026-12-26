@@ -14,9 +14,7 @@ describe('CreateAdminModule', () => {
     })
   })
 
-  afterAll(async () => {
-    await context.close()
-  })
+  afterAll(() => context.close())
 
   test('gives the users without the job queue', () => {
     expect(context.get(UsersService)).toBeInstanceOf(UsersService)

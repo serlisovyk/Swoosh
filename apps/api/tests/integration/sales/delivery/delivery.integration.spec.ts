@@ -17,9 +17,7 @@ describe('delivery query', () => {
     app = await createTestApp()
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test('gives anyone both shops and the price of the courier', async () => {
     const shop = {

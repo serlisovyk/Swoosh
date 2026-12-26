@@ -43,9 +43,7 @@ describe('publishing of an article', () => {
     await setRole(app, 'ADMIN')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function ask(query: string, variables?: object): Promise<unknown> {
     return askAs(app, cookie, query, variables)

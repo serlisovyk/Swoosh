@@ -68,13 +68,9 @@ describe('change of the email', () => {
     cookie = await signUp(EMAIL)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function query<T extends object>(text: string): Promise<T[]> {
     return queryRows<T>(database, text)

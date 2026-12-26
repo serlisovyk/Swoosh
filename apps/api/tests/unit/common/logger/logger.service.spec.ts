@@ -29,9 +29,7 @@ describe('AppLogger', () => {
     })
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   test('writes colored text for a person in development', () => {
     const logger = new AppLogger({ level: 'log', isDevelopment: true })

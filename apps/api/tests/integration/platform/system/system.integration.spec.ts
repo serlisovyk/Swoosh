@@ -18,9 +18,7 @@ beforeAll(async () => {
   app = await createTestApp()
 })
 
-afterAll(async () => {
-  await app.close()
-})
+afterAll(() => app.close())
 
 async function getHealth(): Promise<Response> {
   return fetch(`${await app.getUrl()}/health`)
@@ -37,9 +35,7 @@ describe('system query', () => {
 })
 
 describe('GET /', () => {
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   test('greets with the version without asking the database', async () => {
     const check = jest.spyOn(SystemRepository.prototype, 'isDatabaseAvailable')
@@ -69,9 +65,7 @@ describe('GET /', () => {
 })
 
 describe('GET /health', () => {
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   test('answers 200 with nothing while the database answers', async () => {
     const response = await getHealth()

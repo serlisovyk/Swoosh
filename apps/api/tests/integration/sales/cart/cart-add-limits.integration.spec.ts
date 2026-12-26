@@ -63,13 +63,9 @@ describe('cart', () => {
     await query('update product_sizes set stock = 5')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function query(text: string, values: unknown[] = []): Promise<void> {
     await database.db.$client.query(text, values)

@@ -77,13 +77,9 @@ describe('order history', () => {
       slug = 'air-max', is_withdrawn = false where name = 'Air Max'`)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function query(text: string): Promise<void> {
     await database.db.$client.query(text)

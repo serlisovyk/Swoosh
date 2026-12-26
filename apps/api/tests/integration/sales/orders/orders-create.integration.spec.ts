@@ -95,13 +95,9 @@ describe('createOrder', () => {
       name = 'Air Max', is_withdrawn = false where slug = 'air-max'`)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function fillCart(cookie = ''): Promise<string> {
     return fillOrderCart(app, reduced, full, cookie)

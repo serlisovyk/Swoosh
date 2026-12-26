@@ -33,13 +33,9 @@ describe('errors of the GraphQL API', () => {
     log = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => {})
   })
 
-  afterEach(() => {
-    log.mockRestore()
-  })
+  afterEach(() => log.mockRestore())
 
-  afterAll(async () => {
-    await probe.app.close()
-  })
+  afterAll(() => probe.app.close())
 
   test('passes a right input to the resolver', async () => {
     const { body } = await ask(RENAME, {

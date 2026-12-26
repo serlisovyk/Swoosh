@@ -16,9 +16,7 @@ describe('abandoned carts', () => {
     database = app.get(DatabaseService)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test('are removed once a day', async () => {
     const { rows } = await database.db.$client.query(

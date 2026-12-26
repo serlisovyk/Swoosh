@@ -80,9 +80,7 @@ describe('products', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function create(changes: object = {}, as = cookie): Promise<unknown> {
     const input = { ...AIR_MAX, categoryId, ...changes }

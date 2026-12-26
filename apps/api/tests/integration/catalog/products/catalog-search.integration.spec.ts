@@ -65,9 +65,7 @@ describe('search of the catalog', () => {
     jest.restoreAllMocks()
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function search(text: string, filters: object = {}): Promise<unknown> {
     return sendQuery(app, SEARCH, { input: { search: text, ...filters } })

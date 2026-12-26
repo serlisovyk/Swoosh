@@ -39,13 +39,9 @@ describe('abandoned files', () => {
     uploads = app.get(UploadsService)
   })
 
-  beforeEach(async () => {
-    await database.db.$client.query('delete from files')
-  })
+  beforeEach(() => database.db.$client.query('delete from files'))
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function putObject(key: string): Promise<void> {
     const url = await storage.createUploadUrl(key, 'image/png', PNG_FILE.length)

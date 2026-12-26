@@ -59,13 +59,9 @@ describe('changes of a cart', () => {
     await database.db.$client.query('update product_sizes set stock = 5')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function fill(): Promise<CartReply> {
     const first = await addToCart(app, white, 3)

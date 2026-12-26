@@ -9,9 +9,7 @@ describe('getGraphqlConfig', () => {
     probe = await createProbeApp()
   })
 
-  afterAll(async () => {
-    await probe.app.close()
-  })
+  afterAll(() => probe.app.close())
 
   test('answers a query of 600 fields', async () => {
     const query = `{ ${'__typename '.repeat(600)} }`
@@ -90,9 +88,7 @@ describe('getGraphqlConfig', () => {
       app = await createProbeApp(isProduction)
     })
 
-    afterAll(async () => {
-      await app.app.close()
-    })
+    afterAll(() => app.app.close())
 
     test('answers introspection', async () => {
       const answer = await app.send({

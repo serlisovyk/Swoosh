@@ -78,9 +78,7 @@ describe('the open list of reviews', () => {
     await database.db.$client.query('update products set is_withdrawn = false')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function list(input: object = {}): Promise<unknown> {
     return sendQuery(app, REVIEWS, { input: { productId, ...input } })

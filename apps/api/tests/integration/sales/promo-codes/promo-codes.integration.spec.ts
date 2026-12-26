@@ -61,13 +61,9 @@ describe('the promo codes of the administrator', () => {
     await setRole(app, 'ADMIN')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function create(input: object): Promise<unknown> {
     return askAs(app, admin, CREATE_PROMO_CODE, { input })

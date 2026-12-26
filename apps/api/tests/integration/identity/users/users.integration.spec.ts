@@ -32,13 +32,9 @@ describe('users', () => {
     usersService = app.get(UsersService)
   })
 
-  beforeEach(async () => {
-    await resetDatabase(database)
-  })
+  beforeEach(() => resetDatabase(database))
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function findRows(): Promise<StoredUser[]> {
     const { rows } = await database.db.$client.query<StoredUser>(

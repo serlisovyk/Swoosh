@@ -109,9 +109,7 @@ describe('files of a deleted account', () => {
     jest.restoreAllMocks()
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function query(text: string): Promise<unknown> {
     return database.db.$client.query(text)

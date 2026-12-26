@@ -63,9 +63,7 @@ describe('catalog by ids', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function create(slug: string): Promise<string> {
     return createProduct(app, cookie, categoryId, { slug })

@@ -48,9 +48,7 @@ describe('JobsService with the queue', () => {
     )
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test('runs a job with its checked data', async () => {
     sendLetter.mockReset()

@@ -21,9 +21,7 @@ function createService(port: number): SystemService {
 }
 
 describe('SystemService', () => {
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   test('reports a stopped database and warns without its address', async () => {
     const warn = jest.spyOn(Logger.prototype, 'warn').mockReturnValue()

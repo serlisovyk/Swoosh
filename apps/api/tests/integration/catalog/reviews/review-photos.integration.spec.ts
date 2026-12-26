@@ -95,9 +95,7 @@ describe('photos of a review', () => {
     await insertOrder(app, OTHER, productId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function send(cookie = buyer): Promise<string> {
     return sendReviewPhoto(app, cookie, productId)

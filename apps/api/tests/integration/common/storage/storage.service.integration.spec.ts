@@ -39,9 +39,7 @@ describe('StorageService', () => {
     storage = app.get(StorageService)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test.each([
     ['another length', new TextEncoder().encode('bytes!'), TYPE],

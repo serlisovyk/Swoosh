@@ -83,9 +83,7 @@ describe('checking of reviews', () => {
     reviewId = await createReview(app, buyer, productId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function list(input: object = {}, cookie = admin): Promise<unknown> {
     return askAs(app, cookie, ADMIN_REVIEWS, { input })

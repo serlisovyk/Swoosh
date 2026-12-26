@@ -80,9 +80,7 @@ describe('EmailService', () => {
     jest.spyOn(globalThis, 'fetch').mockImplementation(resend)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   test('queues the welcome letter', async () => {
     const { data } = await queueEmail({})

@@ -53,9 +53,7 @@ describe('catalog by rating', () => {
     categoryId = await insertCategory(app, 'Sneakers', 'sneakers')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function list(input: object = {}): Promise<unknown> {
     const sorted = { sort: 'RATING_DESC', ...input }

@@ -76,9 +76,7 @@ describe('change of a stock', () => {
     whiteIds = await findWhiteIds()
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function findWhiteIds(): Promise<string[]> {
     const { rows } = await database.db.$client.query<{ id: string }>(

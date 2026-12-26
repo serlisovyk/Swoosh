@@ -13,9 +13,7 @@ describe('resetDatabase', () => {
     database = app.get(DatabaseService)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   test('removes what a test left and applies the migrations', async () => {
     await database.db.$client.query('create table leftovers (id int)')

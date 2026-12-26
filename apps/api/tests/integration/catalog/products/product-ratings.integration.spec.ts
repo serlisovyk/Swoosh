@@ -99,9 +99,7 @@ describe('rating of a product', () => {
     productId = await createProduct(app, cookie, categoryId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function writeReview(changes: object = {}) {
     const buyer = await registerBuyer(app, 'jane@example.com')

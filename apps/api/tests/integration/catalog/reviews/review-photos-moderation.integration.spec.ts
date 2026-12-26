@@ -84,9 +84,7 @@ describe('photos while a review is checked', () => {
     await insertOrder(app, BUYER, productId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function send(bytes?: Buffer): Promise<string> {
     return sendReviewPhoto(app, buyer, productId, bytes)

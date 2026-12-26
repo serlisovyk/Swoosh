@@ -79,9 +79,7 @@ describe('reviews of a buyer', () => {
     productId = await createProduct(app, admin, categoryId)
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function write(changes: object = {}, cookie = buyer): Promise<unknown> {
     const input = { ...REVIEW, productId, ...changes }

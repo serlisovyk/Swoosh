@@ -68,9 +68,7 @@ describe('photos of products', () => {
     productId = await createProduct(app, cookie, categoryId)
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
   afterAll(async () => {
     await database.db.$client.query('delete from pgboss.job')

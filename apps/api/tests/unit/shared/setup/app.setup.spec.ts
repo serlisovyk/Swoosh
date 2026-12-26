@@ -35,9 +35,7 @@ describe('setupApp', () => {
     return headers
   }
 
-  afterEach(async () => {
-    await app.close()
-  })
+  afterEach(() => app.close())
 
   test.each([WEB_ORIGIN, ADMIN_ORIGIN])(
     'lets %s read answers',

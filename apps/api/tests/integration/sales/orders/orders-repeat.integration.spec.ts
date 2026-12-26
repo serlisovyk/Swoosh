@@ -84,13 +84,9 @@ describe('orders at the same moment', () => {
     await query('update product_sizes set stock = 5')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function query(text: string): Promise<unknown> {
     return database.db.$client.query(text)

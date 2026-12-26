@@ -52,13 +52,9 @@ describe('order of a request id', () => {
     await database.db.$client.query('update product_sizes set stock = 5')
   })
 
-  afterEach(() => {
-    jest.restoreAllMocks()
-  })
+  afterEach(() => void jest.restoreAllMocks())
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   async function order(cookie = ''): Promise<unknown> {
     const cart = await addToCart(app, sizeId, 1, cookie)

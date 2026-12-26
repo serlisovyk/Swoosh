@@ -52,9 +52,7 @@ describe('uploads', () => {
     await changeRole('ADMIN')
   })
 
-  afterAll(async () => {
-    await app.close()
-  })
+  afterAll(() => app.close())
 
   function changeRole(role: string): Promise<void> {
     return setRole(app, role)
