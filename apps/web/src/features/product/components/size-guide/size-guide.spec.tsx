@@ -21,6 +21,7 @@ describe('SizeGuide', () => {
       'US',
     ])
     expect(within(table).getByRole('row', { name: '28 44 10.5' })).toBeTruthy()
+    expect(within(table).getByRole('row', { name: '17 28 11C' })).toBeTruthy()
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
 

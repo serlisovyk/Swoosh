@@ -52,7 +52,7 @@ export interface SizeOptionProps {
 export interface SizeTableRow {
   footLength: number
   eu: number
-  us: number
+  us: string
 }
 
 export interface CharacteristicProps {
