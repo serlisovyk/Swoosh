@@ -4,13 +4,11 @@ import {
   asc,
   desc,
   eq,
-  ilike,
   inArray,
   isNull,
   lte,
   notInArray,
   or,
-  sql,
   type SQL,
 } from 'drizzle-orm'
 import {
@@ -20,14 +18,13 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
-import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
+import { isFoundBy, isOwnedBy } from './orders.utils'
 import {
   ORDER_STATUS,
   PAYMENT_STATUS,
   type PaymentStatus,
 } from './orders.enums'
-import { ORDER_NUMBER_SEARCH_PATTERN } from './orders.constants'
 import type {
   NewOrderRow,
   OrderFilter,
@@ -256,29 +253,4 @@ export class OrdersRepository {
 
     return { items, total }
   }
-}
-
-function isOwnedBy({ id, email, emailConfirmedAt }: User): SQL | undefined {
-  const isOwn = eq(orders.userId, id)
-
-  if (!emailConfirmedAt) return isOwn
-
-  const isGuestOrder = and(isNull(orders.userId), eq(orders.email, email))
-
-  return or(isOwn, isGuestOrder)
-}
-
-function isFoundBy(search: string): SQL | undefined {
-  const pattern = toContainsPattern(search)
-  const fullName = sql`${orders.firstName} || ' ' || ${orders.lastName}`
-
-  const isNumber = ORDER_NUMBER_SEARCH_PATTERN.test(search)
-  const byNumber = isNumber ? eq(orders.number, Number(search)) : undefined
-
-  return or(
-    ilike(orders.email, pattern),
-    ilike(orders.phone, pattern),
-    ilike(fullName, pattern),
-    byNumber,
-  )
 }

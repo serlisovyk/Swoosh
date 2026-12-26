@@ -1,7 +1,12 @@
+import { and, eq, ilike, isNull, or, sql, type SQL } from 'drizzle-orm'
+import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
+import { toContainsPattern } from '@/shared/utils'
+import { orders } from './orders.tables'
 import type { Order, OrderDetails } from './orders.models'
 import { ORDER_STATUS, type OrderStatus } from './orders.enums'
 import {
+  ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS_TRANSITIONS,
   PAYMENT_STATUSES_BARRING,
 } from './orders.constants'
@@ -61,12 +66,12 @@ export function toOrderDetails(
 }
 
 export function toOrdersWithItems(
-  orders: OrderRow[],
+  rows: OrderRow[],
   items: OrderItemRow[],
 ): OrderWithItems[] {
   const itemsByOrderId = Map.groupBy(items, ({ orderId }) => orderId)
 
-  return orders.map((order) => ({
+  return rows.map((order) => ({
     order,
     items: itemsByOrderId.get(order.id) ?? [],
   }))
@@ -100,4 +105,33 @@ export function toStatusGuard(target: OrderStatus): StatusGuard {
     sources: findStatusSources(target),
     barredPaymentStatuses: [...PAYMENT_STATUSES_BARRING[target]],
   }
+}
+
+export function isOwnedBy({
+  id,
+  email,
+  emailConfirmedAt,
+}: User): SQL | undefined {
+  const isOwn = eq(orders.userId, id)
+
+  if (!emailConfirmedAt) return isOwn
+
+  const isGuestOrder = and(isNull(orders.userId), eq(orders.email, email))
+
+  return or(isOwn, isGuestOrder)
+}
+
+export function isFoundBy(search: string): SQL | undefined {
+  const pattern = toContainsPattern(search)
+  const fullName = sql`${orders.firstName} || ' ' || ${orders.lastName}`
+
+  const isNumber = ORDER_NUMBER_SEARCH_PATTERN.test(search)
+  const byNumber = isNumber ? eq(orders.number, Number(search)) : undefined
+
+  return or(
+    ilike(orders.email, pattern),
+    ilike(orders.phone, pattern),
+    ilike(fullName, pattern),
+    byNumber,
+  )
 }
