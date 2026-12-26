@@ -7,7 +7,7 @@ const UI_STYLES = resolve(import.meta.dirname, '../src/styles')
 
 export default defineMain({
   framework: '@storybook/react-vite',
-  stories: ['../src/**/*.stories.tsx'],
+  stories: ['../src/**/*.stories.tsx', '../../forms/src/**/*.stories.tsx'],
   addons: ['@storybook/addon-a11y'],
   viteFinal: (config) => ({
     ...config,

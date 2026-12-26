@@ -12,3 +12,13 @@ export interface OrderValues {
   consent: boolean
   address: { city: string }
 }
+
+export interface StoryValues {
+  name: string
+  email: string
+  password: string
+  phone: string
+  comment: string
+  delivery: string
+  consent: boolean
+}

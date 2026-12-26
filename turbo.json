@@ -29,6 +29,15 @@
     "build-storybook": {
       "outputs": ["dist/**"]
     },
+    "@swoosh/ui#build-storybook": {
+      "dependsOn": ["@swoosh/shared#build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/forms/package.json",
+        "$TURBO_ROOT$/packages/forms/src/**"
+      ],
+      "outputs": ["dist/**"]
+    },
     "typecheck": {
       "dependsOn": ["^typecheck"]
     },
@@ -55,6 +64,11 @@
     },
     "dev": {
       "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@swoosh/ui#dev": {
+      "dependsOn": ["@swoosh/shared#build"],
       "cache": false,
       "persistent": true
     },
