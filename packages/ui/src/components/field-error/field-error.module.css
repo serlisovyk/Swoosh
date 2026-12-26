@@ -6,5 +6,5 @@
   font-family: var(--font-family);
   font-size: var(--field-error-text-size);
   line-height: var(--field-error-line-height);
-  color: var(--color-dark-red);
+  color: var(--field-error-color, var(--color-dark-red));
 }

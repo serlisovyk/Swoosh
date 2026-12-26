@@ -5,7 +5,7 @@ import type {
   FieldValues,
 } from 'react-hook-form'
 import type { FieldErrorCode } from '@swoosh/shared'
-import type { Input, RadioGroup } from '@swoosh/ui'
+import type { Input, RadioGroup, Textarea } from '@swoosh/ui'
 import type { FIELD_TYPE } from '../constants'
 
 export type CodeMessages = Partial<Record<FieldErrorCode, string>>
@@ -82,7 +82,7 @@ export interface TextareaFieldSchema<
   label: string
   placeholder?: string
   rows?: number
-  variant?: FieldVariant
+  variant?: ComponentProps<typeof Textarea>['variant']
 }
 
 export interface CheckboxFieldSchema<

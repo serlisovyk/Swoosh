@@ -1,5 +1,6 @@
 import preview from '@ui/storybook/preview'
 import { Input } from './input'
+import styles from './input.module.css'
 
 const meta = preview.meta({
   title: 'Input',
@@ -73,4 +74,19 @@ export const LineDisabled = meta.story({
     defaultValue: 'Jane Doe',
     disabled: true,
   },
+})
+
+export const Dark = meta.story({
+  args: { variant: 'dark', placeholder: 'Email' },
+  decorators: [
+    (Story) => (
+      <div className={styles.darkBackdrop}>
+        <Story />
+      </div>
+    ),
+  ],
+})
+
+export const DarkWrong = Dark.extend({
+  args: { defaultValue: 'jane@', error: 'Enter a correct email' },
 })

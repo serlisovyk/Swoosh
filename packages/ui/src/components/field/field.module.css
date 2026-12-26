@@ -23,6 +23,14 @@
   opacity: var(--field-label-opacity, 1);
 }
 
+.hiddenLabel {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.dark {
+  --field-error-color: var(--color-light-red);
+}
+
 .box {
   & .label {
     font-size: var(--field-text-size);

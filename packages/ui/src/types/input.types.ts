@@ -1,7 +1,9 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
-import type { FieldLook } from './field.types'
+import type { FieldLook, InputVariant } from './field.types'
 
-export interface InputProps extends FieldLook, ComponentPropsWithRef<'input'> {
+export interface InputProps
+  extends Omit<FieldLook, 'variant'>, ComponentPropsWithRef<'input'> {
+  variant?: InputVariant
   action?: ReactNode
 }
 

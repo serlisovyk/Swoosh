@@ -1,4 +1,4 @@
-import type { ControlAria, FieldVariant } from '@ui/types'
+import type { ControlAria, InputVariant } from '@ui/types'
 
 export function getErrorId(inputId: string): string {
   return `${inputId}-error`
@@ -24,7 +24,7 @@ export function getControlAria(
 }
 
 export function getControlPlaceholder(
-  variant: FieldVariant,
+  variant: InputVariant,
   placeholder: string | undefined,
 ): string | undefined {
   if (variant === 'line' && !placeholder) return ' '

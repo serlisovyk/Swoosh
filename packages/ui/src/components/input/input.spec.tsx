@@ -131,6 +131,16 @@ describe('Input', () => {
     )
   })
 
+  test('keeps its name in the dark look, the label only for a reader', () => {
+    render(<Input label="Email" variant="dark" />)
+
+    const input = screen.getByRole('textbox', { name: 'Email' })
+
+    expect([...input.classList]).toEqual(['dark'])
+    expect([...screen.getByText('Email').classList]).toContain('hiddenLabel')
+    expect(input.hasAttribute('placeholder')).toBe(false)
+  })
+
   test('has no accessibility violations', async () => {
     const { container } = render(
       <>
@@ -138,6 +148,7 @@ describe('Input', () => {
         <Input label="Email" error="Enter a correct email" />
         <Input label="Promo code" variant="line" />
         <Input label="City" disabled />
+        <Input label="News" variant="dark" error="Enter a correct email" />
       </>,
     )
 

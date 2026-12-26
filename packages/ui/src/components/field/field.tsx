@@ -13,9 +13,11 @@ export function Field({
   className,
   children,
 }: FieldProps) {
+  const labelClassName = variant === 'dark' ? styles.hiddenLabel : styles.label
+
   return (
     <div className={joinClassNames(styles.field, styles[variant], className)}>
-      <label htmlFor={inputId} className={styles.label}>
+      <label htmlFor={inputId} className={labelClassName}>
         {label}
         {isRequired && <RequiredMark />}
       </label>

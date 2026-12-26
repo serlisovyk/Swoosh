@@ -24,6 +24,39 @@
   padding: var(--input-line-padding);
 }
 
+.dark {
+  composes: text from '@ui/styles/control.module.css';
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --input-height: 46px;
+  --input-padding: 0 17px;
+  --input-font-size: 14px;
+
+  height: var(--input-height);
+  padding: var(--input-padding);
+  padding-right: var(--input-action-space, 17px);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-white) 20%, transparent);
+  font-size: var(--input-font-size);
+  color: var(--color-white);
+
+  &::placeholder {
+    color: var(--color-white);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-light-red);
+    color: var(--color-white);
+  }
+}
+
+.darkBackdrop {
+  --backdrop-padding: 20px;
+
+  padding: var(--backdrop-padding);
+  background-color: var(--color-light-black);
+}
+
 .fieldWithAction {
   --input-action-space: 60px;
   --line-label-end: var(--input-action-space);

@@ -15,6 +15,7 @@ export type {
   FieldErrorProps,
   FieldProps,
   FieldVariant,
+  InputVariant,
 } from './field.types'
 export type {
   InputProps,
