@@ -15,6 +15,9 @@ export function RatingInput({
   required,
   disabled,
   className,
+  ref,
+  onChange,
+  onBlur,
 }: RatingInputProps) {
   const groupId = useId()
   const labelId = `${groupId}-label`
@@ -36,12 +39,15 @@ export function RatingInput({
         {STARS.map((star) => (
           <label key={star} className={styles.star}>
             <input
+              ref={ref}
               type="radio"
               name={name}
               value={star}
               defaultChecked={star === defaultValue}
               aria-label={star === 1 ? '1 star' : `${star} stars`}
               className={styles.radio}
+              onChange={onChange}
+              onBlur={onBlur}
             />
             <Icon name="star" />
           </label>

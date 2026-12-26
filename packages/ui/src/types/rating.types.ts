@@ -1,9 +1,14 @@
+import type { ComponentPropsWithRef } from 'react'
+
 export interface RatingProps {
   value: number
   className?: string | undefined
 }
 
-export interface RatingInputProps {
+export interface RatingInputProps extends Pick<
+  ComponentPropsWithRef<'input'>,
+  'ref' | 'onChange' | 'onBlur'
+> {
   label: string
   name: string
   defaultValue?: number

@@ -6,6 +6,7 @@ export const FIELD_TYPE = {
   TEXTAREA: 'textarea',
   CHECKBOX: 'checkbox',
   RADIO: 'radio',
+  RATING: 'rating',
   GROUP: 'group',
   CONTENT: 'content',
   SUBMIT: 'submit',

@@ -22,5 +22,6 @@ export const TYPE_MESSAGES: Partial<Record<string, CodeMessages>> = {
     TOO_SHORT: `A password has at least ${PASSWORD_MIN_LENGTH} characters.`,
     TOO_LONG: `A password has up to ${PASSWORD_MAX_LENGTH} characters.`,
   },
+  [FIELD_TYPE.RATING]: { REQUIRED: 'Choose a rating.' },
   [FIELD_TYPE.PHONE]: { INVALID: 'Use up to 20 digits and nothing else.' },
 }

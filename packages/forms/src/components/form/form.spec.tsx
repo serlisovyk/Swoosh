@@ -356,6 +356,36 @@ describe('Form', () => {
     })
   })
 
+  test('requires a rating and sends the chosen number of stars', async () => {
+    const onSubmit =
+      jest.fn<(values: { rating: string }) => Promise<undefined>>()
+
+    render(
+      <Form
+        fields={[
+          {
+            type: FIELD_TYPE.RATING,
+            name: 'rating',
+            label: 'Your rating',
+            required: true,
+          },
+        ]}
+        submitLabel="Send"
+        onSubmit={onSubmit}
+      />,
+    )
+
+    await press()
+
+    expect(screen.getByRole('alert').textContent).toBe('Choose a rating.')
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('radio', { name: '4 stars' }))
+    await press()
+
+    expect(onSubmit.mock.lastCall?.[0]).toEqual({ rating: '4' })
+  })
+
   test('has no accessibility violations, also with errors', async () => {
     const { container } = renderForm()
 

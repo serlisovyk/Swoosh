@@ -23,6 +23,7 @@ export type FieldSchema<Values extends FieldValues> =
   | TextareaFieldSchema<Values>
   | CheckboxFieldSchema<Values>
   | RadioFieldSchema<Values>
+  | RatingFieldSchema<Values>
 
 export type FormItem<Values extends FieldValues> =
   | FieldSchema<Values>
@@ -105,6 +106,13 @@ export interface RadioFieldOption<Values extends FieldValues> {
   value: string
   label: string
   field?: FieldSchema<Values>
+}
+
+export interface RatingFieldSchema<
+  Values extends FieldValues,
+> extends BaseFieldSchema<Values, string> {
+  type: typeof FIELD_TYPE.RATING
+  label: string
 }
 
 export type ContentOfValues<Values extends FieldValues> = (

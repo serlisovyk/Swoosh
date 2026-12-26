@@ -1,4 +1,4 @@
-import { describe, expect, test } from '@jest/globals'
+import { describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { RatingInput } from './rating-input'
@@ -35,6 +35,25 @@ describe('RatingInput', () => {
     fireEvent.click(getStar('4 stars'))
 
     expect(new FormData(form).get('rating')).toBe('4')
+  })
+
+  test('gives every star its ref and reports a choice', () => {
+    const ref = jest.fn<() => void>()
+    const handleChange = jest.fn()
+
+    render(
+      <RatingInput
+        label="Your rating"
+        name="rating"
+        ref={ref}
+        onChange={handleChange}
+      />,
+    )
+
+    fireEvent.click(getStar('4 stars'))
+
+    expect(ref).toHaveBeenCalledTimes(5)
+    expect(handleChange).toHaveBeenCalledTimes(1)
   })
 
   test('says it is required without blocking the form', () => {

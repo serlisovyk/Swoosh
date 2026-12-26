@@ -5,6 +5,7 @@ import {
   PasswordInput,
   PhoneInput,
   RadioGroup,
+  RatingInput,
   Textarea,
 } from '@swoosh/ui'
 import { checkField, getControlProps } from '../../../utils'
@@ -53,5 +54,7 @@ export function FormField<Values extends FieldValues>({
           options={field.options.map(toRadioOption)}
         />
       )
+    case FIELD_TYPE.RATING:
+      return <RatingInput {...getControlProps(field)} {...fieldProps} />
   }
 }
