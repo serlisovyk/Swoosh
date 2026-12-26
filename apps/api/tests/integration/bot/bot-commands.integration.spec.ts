@@ -1,4 +1,4 @@
-import type { INestApplication } from '@nestjs/common'
+import { Logger, type INestApplication } from '@nestjs/common'
 import {
   afterAll,
   beforeAll,
@@ -19,6 +19,8 @@ import { standInForTelegram, writeToBot } from '@tests/support/utils/bot.utils'
 
 process.env.TELEGRAM_BOT_TOKEN = BOT_TOKEN
 process.env.TELEGRAM_CHAT_ID = String(OWNER_CHAT_ID)
+
+const { UsersService } = await import('@/modules/identity/users')
 
 const { seedDay } = await import('@tests/support/utils/bot-day.utils')
 
@@ -85,6 +87,20 @@ describe('commands of the bot', () => {
       expect(await ask(text)).toEqual([])
     },
   )
+
+  test('logs a command that fails and does not answer it', async () => {
+    const failure = new Error('the database is down')
+    const log = jest
+      .spyOn(Logger.prototype, 'error')
+      .mockImplementation(jest.fn())
+
+    jest
+      .spyOn(app.get(UsersService), 'countCreatedSince')
+      .mockRejectedValueOnce(failure)
+
+    expect(await ask('/today')).toEqual([])
+    expect(log).toHaveBeenCalledWith('A command of the bot failed', failure)
+  })
 
   describe('with a day of work', () => {
     beforeAll(() => seedDay(app))

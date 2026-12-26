@@ -1,7 +1,7 @@
 import { TelegramError, type Context, type MiddlewareFn } from 'telegraf'
 import { formatPrice } from '@swoosh/shared'
 import { PAYMENT_LETTER } from '@/common/email'
-import { ACCOUNT_CREATED_LINE } from './telegram.constants'
+import { ACCOUNT_CREATED_LINE, NO_ANSWER_MESSAGE } from './telegram.constants'
 import type {
   OrderMessage,
   OrderPaymentMessage,
@@ -60,5 +60,15 @@ export function toDeliveryError(error: unknown): Error {
     return new Error(`Telegram did not accept the message: ${error.message}`)
   }
 
-  return new Error('Telegram did not answer')
+  return new Error(NO_ANSWER_MESSAGE)
+}
+
+export function toFailureReason(error: unknown): unknown {
+  if (error instanceof TelegramError) return error.message
+
+  const isNetworkError = error instanceof Error && error.name === 'FetchError'
+
+  if (isNetworkError) return NO_ANSWER_MESSAGE
+
+  return error
 }
