@@ -1,0 +1,12 @@
+.skeleton {
+  --skeleton-gap: 10px;
+  --skeleton-box-height: 120px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--skeleton-gap);
+}
+
+.box {
+  height: var(--skeleton-box-height);
+}

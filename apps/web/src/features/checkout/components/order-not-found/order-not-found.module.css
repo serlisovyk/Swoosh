@@ -1,0 +1,9 @@
+.notFound {
+  --not-found-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--not-found-gap);
+  text-align: center;
+}

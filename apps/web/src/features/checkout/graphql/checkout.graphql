@@ -1,0 +1,36 @@
+fragment PlacedOrderFields on Order {
+  id
+  number
+  createdAt
+  paymentMethod
+  deliveryMethod
+  shop {
+    name
+  }
+  items {
+    name
+    slug
+    color
+    size
+    quantity
+    sum
+  }
+  subtotal
+  discount
+  promoCode
+  promoDiscount
+  deliveryPrice
+  total
+}
+
+mutation CreateOrder($input: OrderInput!) {
+  createOrder(input: $input) {
+    ...PlacedOrderFields
+  }
+}
+
+query OrderByRequest($input: OrderRequestInput!) {
+  orderByRequest(input: $input) {
+    ...PlacedOrderFields
+  }
+}

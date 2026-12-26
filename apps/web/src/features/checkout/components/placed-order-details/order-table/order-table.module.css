@@ -1,0 +1,39 @@
+.table {
+  --cell-padding: 12px 10px;
+
+  width: 100%;
+  border: var(--border-width) solid var(--color-frost);
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  overflow-wrap: anywhere;
+
+  @media (width >= 768px) {
+    --cell-padding: 14px 16px;
+  }
+
+  & tbody tr,
+  & tfoot tr {
+    border-top: var(--border-width) solid var(--color-frost);
+  }
+
+  & th,
+  & td {
+    padding: var(--cell-padding);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  & :is(th, td):last-child {
+    text-align: right;
+  }
+
+  & tbody th {
+    font-weight: normal;
+  }
+}
+
+.total {
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-medium);
+}
