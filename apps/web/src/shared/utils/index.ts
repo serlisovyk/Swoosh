@@ -1,2 +1,2 @@
-export { readLocalStorage, writeLocalStorage } from './local-storage.utils'
+export { localStore, sessionStore } from './browser-storage'
 export { readPageNumber } from './page-address'

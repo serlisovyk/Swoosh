@@ -129,8 +129,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   from `useVisitFlag` of `@/shared/hooks`.
 - What can be computed while rendering is not state. Props are not copied into state.
 - Fetching data is not an effect.
-- `localStorage` is read and written through `@/shared/utils`: the browser may block it, and those
-  functions do not throw.
+- The storages of the browser are reached through `localStore` and `sessionStore` of
+  `@/shared/utils`, one utility for both: the browser may block them, and it does not throw.
 
 ## Server and client in the storefront
 

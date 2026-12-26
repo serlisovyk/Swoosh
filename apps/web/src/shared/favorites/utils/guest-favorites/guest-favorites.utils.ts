@@ -1,5 +1,5 @@
 import { FAVORITES_MAX } from '@swoosh/shared'
-import { readLocalStorage, writeLocalStorage } from '@/shared/utils'
+import { localStore } from '@/shared/utils'
 import {
   GUEST_FAVORITES_KEY,
   NO_FAVORITE_IDS,
@@ -33,7 +33,7 @@ function parseIds(text: string | null) {
 }
 
 export function readGuestFavorites() {
-  const text = unsavedText ?? readLocalStorage(GUEST_FAVORITES_KEY)
+  const text = unsavedText ?? localStore.read(GUEST_FAVORITES_KEY)
 
   if (text !== parsedText) {
     parsedText = text
@@ -46,9 +46,9 @@ export function readGuestFavorites() {
 export function writeGuestFavorites(productIds: string[]) {
   const text = JSON.stringify(productIds.slice(0, FAVORITES_MAX))
 
-  writeLocalStorage(GUEST_FAVORITES_KEY, text)
+  localStore.write(GUEST_FAVORITES_KEY, text)
 
-  const isSaved = readLocalStorage(GUEST_FAVORITES_KEY) === text
+  const isSaved = localStore.read(GUEST_FAVORITES_KEY) === text
 
   unsavedText = isSaved ? undefined : text
   listeners.forEach((notify) => notify())

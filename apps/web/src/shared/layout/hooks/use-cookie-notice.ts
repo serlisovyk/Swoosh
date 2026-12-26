@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import { readLocalStorage, writeLocalStorage } from '@/shared/utils'
+import { localStore } from '@/shared/utils'
 import { COOKIE_NOTICE_KEY } from '../constants'
 
 function subscribe() {
@@ -7,7 +7,7 @@ function subscribe() {
 }
 
 function readWasClosed() {
-  return readLocalStorage(COOKIE_NOTICE_KEY) === 'true'
+  return localStore.read(COOKIE_NOTICE_KEY) === 'true'
 }
 
 export function useCookieNotice() {
@@ -18,7 +18,7 @@ export function useCookieNotice() {
   const isShown = !wasClosed && !isClosedNow
 
   function close() {
-    writeLocalStorage(COOKIE_NOTICE_KEY, 'true')
+    localStore.write(COOKIE_NOTICE_KEY, 'true')
     setIsClosedNow(true)
   }
 
