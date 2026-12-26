@@ -1,4 +1,5 @@
 import { ROUTES } from '@/shared/config'
+import { ProductGender, ProductSort } from '@/shared/graphql/generated'
 import type {
   CatalogFilterValues,
   CatalogPage,
@@ -40,13 +41,21 @@ export const NO_FILTERS: CatalogFilterValues = {
 }
 
 export const SORT_OPTIONS: SortOption[] = [
-  { value: DEFAULT_SORT, label: 'Newest first', productSort: 'NEWEST' },
-  { value: 'oldest', label: 'Oldest first', productSort: 'OLDEST' },
-  { value: 'price-asc', label: 'Price: low to high', productSort: 'PRICE_ASC' },
+  {
+    value: DEFAULT_SORT,
+    label: 'Newest first',
+    productSort: ProductSort.NEWEST,
+  },
+  { value: 'oldest', label: 'Oldest first', productSort: ProductSort.OLDEST },
+  {
+    value: 'price-asc',
+    label: 'Price: low to high',
+    productSort: ProductSort.PRICE_ASC,
+  },
   {
     value: 'price-desc',
     label: 'Price: high to low',
-    productSort: 'PRICE_DESC',
+    productSort: ProductSort.PRICE_DESC,
   },
 ]
 
@@ -82,9 +91,21 @@ export const CHECKBOX_GROUPS = [SIZE_GROUP, COLOR_GROUP, MATERIAL_GROUP]
 
 export const CATALOG_SECTIONS: CatalogSection[] = [
   { title: 'Catalog', path: ROUTES.CATALOG, filter: {} },
-  { title: "Men's", path: ROUTES.MEN, filter: { genders: ['MEN'] } },
-  { title: "Women's", path: ROUTES.WOMEN, filter: { genders: ['WOMEN'] } },
-  { title: "Kids'", path: ROUTES.KIDS, filter: { genders: ['KIDS'] } },
+  {
+    title: "Men's",
+    path: ROUTES.MEN,
+    filter: { genders: [ProductGender.MEN] },
+  },
+  {
+    title: "Women's",
+    path: ROUTES.WOMEN,
+    filter: { genders: [ProductGender.WOMEN] },
+  },
+  {
+    title: "Kids'",
+    path: ROUTES.KIDS,
+    filter: { genders: [ProductGender.KIDS] },
+  },
   { title: 'Sale', path: ROUTES.SALE, filter: { hasDiscount: true } },
   { title: 'New', path: ROUTES.NEW, filter: { isNew: true } },
   { title: 'Hits', path: ROUTES.HITS, filter: { isHit: true } },

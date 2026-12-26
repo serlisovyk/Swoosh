@@ -61,6 +61,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   unique in the app.
 - `codegen` turns it into `<Name>Document`, with the types of its result and variables, in
   `src/shared/graphql/generated.ts`. That file is not kept in git and is never edited.
+- An enum of the schema comes from the same file as an object with a type of the same name:
+  `CartItemState.OUT_OF_STOCK`, not `'OUT_OF_STOCK'`.
 - A new scalar of the schema gets its type in `codegen.ts`: without it the generator fails.
 - Only the storefront has the generator; the admin panel gets it with its first request.
 

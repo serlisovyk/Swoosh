@@ -12,6 +12,8 @@ const config: CodegenConfig = {
         nonOptionalTypename: true,
         skipTypeNameForRoot: true,
         strictScalars: true,
+        enumType: 'const',
+        namingConvention: { enumValues: 'keep' },
         scalars: { DateTime: 'string' },
       },
     },
