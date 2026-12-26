@@ -13,6 +13,7 @@ export {
   keepFailed,
 } from './validation'
 export {
+  CONSENT_FIELD,
   EMAIL_MESSAGES,
   NAME_MESSAGES,
   PASSWORD_MESSAGES,

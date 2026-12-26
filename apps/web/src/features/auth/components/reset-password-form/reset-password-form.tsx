@@ -2,29 +2,22 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
-import { Button, PasswordInput } from '@swoosh/ui'
-import { ROUTES } from '@/shared/config'
-import {
-  Captcha,
-  FormFailure,
-  useCaptcha,
-  useForm,
-  type FormValues,
-} from '@/shared/forms'
+import { Form } from '@swoosh/forms'
+import { readPublicEnv, ROUTES } from '@/shared/config'
 import { useResetPasswordMutation } from '../../queries'
-import { checkResetPasswordForm } from '../../validation'
 import {
   LINK_TOKEN_PARAMETER,
   PASSWORD_CHANGED,
   RESET_DEAD_LINK,
-  RESET_PASSWORD_MESSAGES,
+  RESET_PASSWORD_FIELDS,
 } from '../../constants'
+import type { NewPasswordValues } from '../../types'
 import { PanelNotice } from '../panel-notice'
 import styles from '../../styles/form.module.css'
 
 export function ResetPasswordForm() {
   const { resetPassword } = useResetPasswordMutation()
-  const { captchaRef, sendWithCaptcha } = useCaptcha()
+  const { turnstileSiteKey } = readPublicEnv()
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -33,19 +26,13 @@ export function ResetPasswordForm() {
 
   const token = searchParams.get(LINK_TOKEN_PARAMETER) ?? ''
 
-  const { formRef, formAction, isSending, fieldMessages, failureMessage } =
-    useForm({
-      messages: RESET_PASSWORD_MESSAGES,
-      check: checkResetPasswordForm,
-      send: sendValues,
-    })
+  async function changePassword(
+    values: NewPasswordValues,
+    captchaToken: string,
+  ) {
+    const { password } = values
 
-  async function sendValues(formValues: FormValues) {
-    const { password = '' } = formValues
-
-    const failure = await sendWithCaptcha((captchaToken) =>
-      resetPassword({ token, password }, captchaToken),
-    )
+    const failure = await resetPassword({ token, password }, captchaToken)
 
     if (failure) {
       setIsRefused(Boolean(failure.fields?.token))
@@ -62,28 +49,13 @@ export function ResetPasswordForm() {
   if (!token || isRefused) return <PanelNotice {...RESET_DEAD_LINK} />
 
   return (
-    <form ref={formRef} action={formAction} className={styles.form} noValidate>
-      <PasswordInput
-        label="New password"
-        name="password"
-        autoComplete="new-password"
-        placeholder="Come up with a password"
-        required
-        error={fieldMessages.password}
-      />
-      <PasswordInput
-        label="New password again"
-        name="repeatPassword"
-        autoComplete="new-password"
-        placeholder="Repeat the password"
-        required
-        error={fieldMessages.repeatPassword}
-      />
-      <Captcha ref={captchaRef} />
-      {failureMessage && <FormFailure>{failureMessage}</FormFailure>}
-      <Button type="submit" icon="arrow-right" isLoading={isSending}>
-        Change password
-      </Button>
-    </form>
+    <Form
+      className={styles.form}
+      fields={RESET_PASSWORD_FIELDS}
+      captchaSiteKey={turnstileSiteKey}
+      submitLabel="Change password"
+      submitIcon="arrow-right"
+      onSubmit={changePassword}
+    />
   )
 }

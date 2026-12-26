@@ -1,6 +1,19 @@
 import type { ComponentProps, PropsWithChildren } from 'react'
 import type { Icon } from '@swoosh/ui'
 import type { ApiFailure } from '@/shared/apollo'
+import type { NewUserInput } from '@/shared/graphql/generated'
+
+export interface NewPasswordValues {
+  password: string
+  repeatPassword: string
+}
+
+export interface RegisterValues extends NewUserInput {
+  name: string
+  phone: string
+  repeatPassword: string
+  consent: boolean
+}
 
 export interface AuthPageProps extends PropsWithChildren {
   title: string

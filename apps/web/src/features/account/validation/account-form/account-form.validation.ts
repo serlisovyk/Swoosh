@@ -52,6 +52,6 @@ export function checkPasswordChangeForm(values: FormValues) {
   return keepFailed({
     currentPassword: checkCurrentPassword(currentPassword),
     password: checkPassword(password),
-    repeatPassword: checkRepeatedPassword(repeatPassword, password),
+    repeatPassword: checkRepeatedPassword(repeatPassword, { password }),
   })
 }

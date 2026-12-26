@@ -18,3 +18,7 @@ export interface FormOptions {
   check: (values: FormValues) => FieldErrors
   send: (values: FormValues) => Promise<ApiFailure | undefined>
 }
+
+export interface RepeatedPassword {
+  password?: string
+}

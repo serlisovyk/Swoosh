@@ -3,6 +3,7 @@ export {
   CAPTCHA_PENDING_FAILURE,
   CAPTCHA_TOKEN_HEADER,
 } from './captcha.constants'
+export { CONSENT_FIELD } from './consent.constants'
 export {
   EMAIL_MESSAGES,
   EMAIL_PATTERN,

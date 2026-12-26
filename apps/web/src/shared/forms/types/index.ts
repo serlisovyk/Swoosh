@@ -6,4 +6,5 @@ export type {
   FormOptions,
   FormState,
   FormValues,
+  RepeatedPassword,
 } from './form.types'

@@ -201,6 +201,48 @@ describe('RegisterScreen', () => {
     expect(page.answer.mock.calls).toEqual([['CurrentUser'], ['Register']])
   })
 
+  test('asks for every required field of an empty form', async () => {
+    const page = await renderForm()
+
+    submit()
+
+    await screen.findByText('Enter your email.')
+
+    expect(screen.getByText('Enter your password.')).toBeDefined()
+    expect(screen.getByText('Repeat the password.')).toBeDefined()
+    expect(document.activeElement).toBe(getInput(/^Email/))
+    expect(page.answer.mock.calls).toEqual([['CurrentUser']])
+  })
+
+  test('refuses a too long name and passwords that differ', async () => {
+    const page = await renderForm()
+    fillForm()
+    type(/^Name/, 'a'.repeat(101))
+    type(/^Password again/, 'qwerty1236')
+
+    submit()
+
+    await screen.findByText('A name has up to 100 characters.')
+
+    expect(screen.getByText('The passwords do not match.')).toBeDefined()
+    expect(page.answer.mock.calls).toEqual([['CurrentUser']])
+  })
+
+  test('says of a short password only under the password', async () => {
+    await renderForm()
+    fillForm()
+    type(/^Password \*$/, '123')
+    type(/^Password again/, '123')
+
+    submit()
+
+    const problems = await screen.findAllByText(
+      'A password has at least 6 characters.',
+    )
+
+    expect(problems).toHaveLength(1)
+  })
+
   test('does not register without a consent', async () => {
     const page = await renderForm()
     fillForm()

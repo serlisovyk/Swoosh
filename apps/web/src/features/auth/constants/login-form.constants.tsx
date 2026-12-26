@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import type { FormItem } from '@swoosh/forms'
+import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { ROUTES } from '@/shared/config'
 import type { LoginInput } from '@/shared/graphql/generated'
 import styles from '../styles/form.module.css'
 
 export const LOGIN_FIELDS: FormItem<LoginInput>[] = [
   {
-    type: 'email',
+    type: FIELD_TYPE.EMAIL,
     name: 'email',
     label: 'Email',
     autoComplete: 'username',
@@ -14,7 +14,7 @@ export const LOGIN_FIELDS: FormItem<LoginInput>[] = [
     required: true,
   },
   {
-    type: 'password',
+    type: FIELD_TYPE.PASSWORD,
     name: 'password',
     label: 'Password',
     autoComplete: 'current-password',
@@ -22,7 +22,7 @@ export const LOGIN_FIELDS: FormItem<LoginInput>[] = [
     required: true,
   },
   {
-    type: 'content',
+    type: FIELD_TYPE.CONTENT,
     key: 'recovery',
     content: (
       <Link href={ROUTES.FORGOT_PASSWORD} className={styles.recoveryLink}>

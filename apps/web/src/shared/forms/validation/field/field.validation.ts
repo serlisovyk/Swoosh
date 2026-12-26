@@ -9,6 +9,7 @@ import {
   type FieldErrors,
 } from '@swoosh/shared'
 import { EMAIL_PATTERN } from '../../constants'
+import type { RepeatedPassword } from '../../types'
 
 export function checkEmail(email = ''): FieldErrorCode | undefined {
   const address = email.trim()
@@ -38,7 +39,7 @@ export function checkPhone(phone = ''): FieldErrorCode | undefined {
 
 export function checkRepeatedPassword(
   repeatPassword = '',
-  password = '',
+  { password }: RepeatedPassword,
 ): FieldErrorCode | undefined {
   if (!repeatPassword) return FIELD_ERROR_CODE.REQUIRED
 
