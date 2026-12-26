@@ -29,10 +29,11 @@ while they are closed. jsdom has no `showModal`: the tests of the package add it
 
 `Input`, `Textarea`, `PasswordInput` and `PhoneInput` show their `label`, a mark when they are
 `required` and their `error` under them. `variant="line"` puts the label inside the field, from
-where it rises; it is not made for date types. `className` goes to the root of the field, every
-other prop to the real input. A form that shows its own errors sets `noValidate`, or the browser
-speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a value set
-through `ref` or `value` is left as it is.
+where it rises; it is not made for date types. `variant="dark"` of `Input` is a bordered field for a
+dark background, its label only for a screen reader. `className` goes to the root of the field,
+every other prop to the real input. A form that shows its own errors sets `noValidate`, or the
+browser speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a
+value set through `ref` or `value` is left as it is.
 
 `Select` is a button with our own list under it, for one value or, with `isMultiple`, several. An
 option has a `value`, a `label` and, before the label, an `addon`. `variant="plain"` drops the box,
