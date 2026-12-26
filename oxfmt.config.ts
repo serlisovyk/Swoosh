@@ -49,6 +49,11 @@ const parentGroups = ROLES.map((role) => ({
   elementNamePattern: [`../**/*.${role}`],
 }))
 
+const parentFolderGroups = ROLES.map((role) => ({
+  groupName: `parent-folder-${role}`,
+  elementNamePattern: [`../**/${role}`, `../**/${role}/**`],
+}))
+
 const siblingGroups = ROLES.map((role) => ({
   groupName: `sibling-${role}`,
   elementNamePattern: [`./**/*.${role}`],
@@ -76,6 +81,7 @@ export default defineConfig({
     customGroups: [
       ...BASE_GROUPS,
       ...aliasGroups,
+      ...parentFolderGroups,
       ...parentGroups,
       ...siblingGroups,
       templateGroup,
@@ -86,6 +92,7 @@ export default defineConfig({
       ...toNames(aliasGroups),
       ...toNames(parentGroups),
       'parent',
+      ...toNames(parentFolderGroups),
       ...toNames(siblingGroups.slice(0, ROLES.indexOf('input'))),
       templateGroup.groupName,
       ...toNames(siblingGroups.slice(ROLES.indexOf('input'))),

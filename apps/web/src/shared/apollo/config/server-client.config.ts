@@ -4,8 +4,8 @@ import {
   registerApolloClient,
 } from '@apollo/client-integration-nextjs'
 import { readServerEnv } from '@/shared/config'
-import { WEB_SERVER_SECRET_HEADER } from '../constants'
 import { fetchWithTimeout } from '../utils/fetch-with-timeout'
+import { WEB_SERVER_SECRET_HEADER } from '../constants'
 import { createApiLink } from './api-link.config'
 
 export const { query } = registerApolloClient(() => {
