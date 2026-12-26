@@ -94,11 +94,10 @@ export class AuthResolver {
   }
 
   @Public()
-  @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone, with a captcha',
+      'Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone',
   })
   async requestPasswordReset(
     @Args('input', { description: 'The email of the account' }) {
@@ -111,11 +110,10 @@ export class AuthResolver {
   }
 
   @Public()
-  @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Sets a new password with the token of the link and ends every session of the account; for anyone, with a captcha',
+      'Sets a new password with the token of the link and ends every session of the account; for anyone',
   })
   async resetPassword(
     @Args('input', { description: 'The token and the new password' })

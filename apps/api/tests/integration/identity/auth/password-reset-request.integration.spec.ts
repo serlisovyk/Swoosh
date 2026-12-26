@@ -11,11 +11,8 @@ import {
 import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
+import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import type { QueuedLetter } from '@tests/support/utils/jobs.types'
 import { createJobsApp, waitForJob } from '@tests/support/utils/jobs.utils'
@@ -75,7 +72,7 @@ describe('password reset', () => {
   })
 
   function answer(query: string, input: object): Promise<unknown> {
-    return sendWithCaptcha(app, query, { input })
+    return sendQuery(app, query, { input })
   }
 
   function register(email = EMAIL): Promise<string> {
@@ -176,17 +173,6 @@ describe('password reset', () => {
     const [stored] = await findTokens()
 
     expect(stored?.tokenHash).toBe(toHash(TOKEN))
-  })
-
-  test.each([
-    ['request', REQUEST, { email: EMAIL }],
-    ['reset', RESET, { token: TOKEN, password: NEW_PASSWORD }],
-  ])('takes no %s without a captcha', async (_name, query, input) => {
-    const response = await postQuery(app, query, { input })
-
-    expect(await response.json()).toMatchObject({
-      errors: [{ extensions: { code: 'CAPTCHA_FAILED' } }],
-    })
   })
 
   test.each([

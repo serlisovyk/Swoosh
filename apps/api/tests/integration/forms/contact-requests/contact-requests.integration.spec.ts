@@ -13,10 +13,7 @@ import { JobsService } from '@/common/jobs'
 import { askAs } from '@tests/support/utils/account.utils'
 import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { readIdByName, signInAs } from '@tests/support/utils/forms.utils'
 import type { QueuedLetter } from '@tests/support/utils/jobs.types'
@@ -99,7 +96,7 @@ describe('contact requests', () => {
   }
 
   function send(input: object = QUESTION): Promise<unknown> {
-    return sendWithCaptcha(app, CREATE, { input })
+    return ask(CREATE, { input })
   }
 
   async function readRequests(): Promise<unknown[]> {
@@ -205,13 +202,6 @@ describe('contact requests', () => {
       expect(body).toMatchObject(refusal('VALIDATION_FAILED', fields))
       expect(await readRequests()).toEqual([])
       expect(await readLetters()).toEqual([])
-    })
-
-    test('refuses a request without the captcha', async () => {
-      const body = await ask(CREATE, { input: QUESTION })
-
-      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
-      expect(await readRequests()).toEqual([])
     })
 
     test('takes 5 requests in 5 minutes', async () => {

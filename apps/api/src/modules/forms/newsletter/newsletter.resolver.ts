@@ -1,7 +1,6 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
-import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
@@ -21,11 +20,10 @@ export class NewsletterResolver {
   constructor(private readonly newsletterService: NewsletterService) {}
 
   @Public()
-  @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Keeps an email for the newsletter, once however often it is sent; for anyone, with a captcha',
+      'Keeps an email for the newsletter, once however often it is sent; for anyone',
   })
   async subscribeToNewsletter(
     @Args('input', { description: 'The email to subscribe' })

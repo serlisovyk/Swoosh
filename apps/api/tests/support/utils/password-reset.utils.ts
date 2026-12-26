@@ -1,6 +1,6 @@
 import type { INestApplication } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
-import { sendWithCaptcha } from './captcha.utils'
+import { sendQuery } from './app.utils'
 import { readQueuedLetters, waitForJob } from './jobs.utils'
 import { REQUEST } from './password-reset.constants'
 import type { QueuedLetter } from './jobs.types'
@@ -13,7 +13,7 @@ export async function requestResetLetters(
 
   await database.db.$client.query('delete from pgboss.job')
 
-  await sendWithCaptcha(app, REQUEST, { input: { email } })
+  await sendQuery(app, REQUEST, { input: { email } })
 
   await waitForJob(database, 'request-password-reset', 'completed')
 

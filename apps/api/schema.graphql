@@ -882,7 +882,7 @@ type Mutation {
   ): Category!
 
   """
-  Saves a message of the contact form and sends it to the manager by email; for anyone, with a captcha
+  Saves a message of the contact form and sends it to the manager by email; for anyone
   """
   createContactRequest(
     """The message and the sender"""
@@ -890,7 +890,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Saves a request for an individual order and sends it to the manager by email; for anyone, with a captcha
+  Saves a request for an individual order and sends it to the manager by email; for anyone
   """
   createIndividualOrder(
     """The request and the sender"""
@@ -1094,7 +1094,7 @@ type Mutation {
   requestEmailConfirmation: Boolean!
 
   """
-  Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone, with a captcha
+  Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone
   """
   requestPasswordReset(
     """The email of the account"""
@@ -1102,7 +1102,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Sets a new password with the token of the link and ends every session of the account; for anyone, with a captcha
+  Sets a new password with the token of the link and ends every session of the account; for anyone
   """
   resetPassword(
     """The token and the new password"""
@@ -1110,7 +1110,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Keeps an email for the newsletter, once however often it is sent; for anyone, with a captcha
+  Keeps an email for the newsletter, once however often it is sent; for anyone
   """
   subscribeToNewsletter(
     """The email to subscribe"""

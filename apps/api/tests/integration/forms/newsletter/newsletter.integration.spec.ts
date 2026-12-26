@@ -12,10 +12,7 @@ import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { setRole } from '@tests/support/utils/products.utils'
@@ -72,8 +69,6 @@ describe('newsletter', () => {
   })
 
   beforeEach(async () => {
-    acceptCaptcha()
-
     app = await createTestApp()
     database = app.get(DatabaseService)
 
@@ -91,7 +86,7 @@ describe('newsletter', () => {
   }
 
   function subscribe(email: string): Promise<unknown> {
-    return sendWithCaptcha(app, SUBSCRIBE, { input: { email } })
+    return ask(SUBSCRIBE, { input: { email } })
   }
 
   async function readSubscriptions(): Promise<object[]> {
@@ -167,13 +162,6 @@ describe('newsletter', () => {
       expect(await subscribe(email)).toMatchObject(
         refusal('VALIDATION_FAILED', { email: code }),
       )
-      expect(await readSubscriptions()).toEqual([])
-    })
-
-    test('refuses a call without the captcha', async () => {
-      const body = await ask(SUBSCRIBE, { input: { email: EMAIL } })
-
-      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
       expect(await readSubscriptions()).toEqual([])
     })
 

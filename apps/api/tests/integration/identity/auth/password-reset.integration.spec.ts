@@ -12,12 +12,13 @@ import {
 import { DatabaseService } from '@/common/database'
 import { LOGIN } from '@tests/support/utils/account.constants'
 import { postLogin, registerCustomer } from '@tests/support/utils/account.utils'
-import { createTestApp, postQuery } from '@tests/support/utils/app.utils'
-import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
 import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
+  createTestApp,
+  postQuery,
+  sendQuery,
+} from '@tests/support/utils/app.utils'
+import { CAPTCHA_HEADERS } from '@tests/support/utils/captcha.constants'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import type { QueuedLetter } from '@tests/support/utils/jobs.types'
 import { createJobsApp } from '@tests/support/utils/jobs.utils'
@@ -85,7 +86,7 @@ describe('password reset', () => {
   }
 
   function answer(query: string, input: object): Promise<unknown> {
-    return sendWithCaptcha(app, query, { input })
+    return sendQuery(app, query, { input })
   }
 
   function register(email = EMAIL): Promise<string> {

@@ -251,7 +251,7 @@ describe('change of the email', () => {
         database,
         'lock table users in share mode',
         () => confirm(token),
-        () => postQuery(app, REQUEST_RESET, { input }, CAPTCHA_HEADERS),
+        () => postQuery(app, REQUEST_RESET, { input }),
       )
 
       await waitForAllJobs(database, 'request-password-reset')

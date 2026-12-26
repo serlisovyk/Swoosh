@@ -12,10 +12,6 @@ import { DatabaseService } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { refusal, refusalWith } from '@tests/support/utils/answers.utils'
 import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { CREATE, ORDER } from '@tests/support/utils/individual-orders.constants'
 import { readIndividualOrders } from '@tests/support/utils/individual-orders.utils'
@@ -44,8 +40,6 @@ describe('individual orders', () => {
   })
 
   beforeEach(async () => {
-    acceptCaptcha()
-
     app = await createTestApp()
     database = app.get(DatabaseService)
 
@@ -62,12 +56,8 @@ describe('individual orders', () => {
     await app.close()
   })
 
-  function ask(query: string, variables: object): Promise<unknown> {
-    return sendQuery(app, query, variables)
-  }
-
   function send(input: object = ORDER): Promise<unknown> {
-    return sendWithCaptcha(app, CREATE, { input })
+    return sendQuery(app, CREATE, { input })
   }
 
   function readOrders(): Promise<unknown[]> {
@@ -151,13 +141,6 @@ describe('individual orders', () => {
       expect(body).toMatchObject(refusal('VALIDATION_FAILED', fields))
       expect(await readOrders()).toEqual([])
       expect(await readLetters()).toEqual([])
-    })
-
-    test('refuses a request without the captcha', async () => {
-      const body = await ask(CREATE, { input: ORDER })
-
-      expect(body).toMatchObject(refusal('CAPTCHA_FAILED'))
-      expect(await readOrders()).toEqual([])
     })
 
     test('takes 5 requests in 5 minutes', async () => {

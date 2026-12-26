@@ -11,11 +11,8 @@ import {
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
-import { createTestApp } from '@tests/support/utils/app.utils'
-import {
-  acceptCaptcha,
-  sendWithCaptcha,
-} from '@tests/support/utils/captcha.utils'
+import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import { readIdByName, signInAs } from '@tests/support/utils/forms.utils'
 import { CREATE, ORDER } from '@tests/support/utils/individual-orders.constants'
@@ -80,7 +77,7 @@ describe('individual orders', () => {
   })
 
   function send(input: object = ORDER): Promise<unknown> {
-    return sendWithCaptcha(app, CREATE, { input })
+    return sendQuery(app, CREATE, { input })
   }
 
   function readOrders(): Promise<unknown[]> {

@@ -1,7 +1,6 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
-import { Captcha } from '@/common/captcha'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
@@ -24,11 +23,10 @@ export class IndividualOrdersResolver {
   ) {}
 
   @Public()
-  @Captcha()
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Saves a request for an individual order and sends it to the manager by email; for anyone, with a captcha',
+      'Saves a request for an individual order and sends it to the manager by email; for anyone',
   })
   async createIndividualOrder(
     @Args('input', { description: 'The request and the sender' })
