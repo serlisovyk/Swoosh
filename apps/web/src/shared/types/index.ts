@@ -5,3 +5,4 @@ export type {
   SearchFormProps,
   SearchFormVariant,
 } from './search-form.types'
+export type { ThankYouCardProps } from './thank-you-card.types'
