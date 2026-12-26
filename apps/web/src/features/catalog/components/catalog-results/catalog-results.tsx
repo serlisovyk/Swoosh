@@ -3,8 +3,9 @@ import { Pagination } from '@swoosh/ui'
 import { ProductGrid } from '@/features/products'
 import { CatalogSort } from '../catalog-sort'
 import { PageSizes } from '../page-sizes'
-import { formatProductCount, getCatalogHref } from '../../utils'
+import { formatProductCount, getCatalogHref, hasFilters } from '../../utils'
 import type { CatalogResultsProps } from '../../types'
+import { NothingMatches } from './nothing-matches'
 import { PastLastPage } from './past-last-page'
 import styles from './catalog-results.module.css'
 
@@ -15,6 +16,10 @@ export function CatalogResults({ address, products }: CatalogResultsProps) {
         The products could not be loaded.
       </p>
     )
+  }
+
+  if (products.total === 0 && hasFilters(address)) {
+    return <NothingMatches address={address} />
   }
 
   if (products.total === 0) {

@@ -91,6 +91,17 @@ describe('CatalogResults', () => {
     expect(screen.queryByRole('link')).toBeNull()
   })
 
+  test('offers to reset the filters that nothing matches', () => {
+    const address = { ...ADDRESS, colors: ['Pink'], sort: 'oldest' as const }
+
+    renderResults({ address, products: { total: 0, items: [] } })
+
+    const link = screen.getByRole('link', { name: 'Reset filters' })
+
+    expect(screen.getByText('Nothing matches these filters.')).toBeTruthy()
+    expect(link.getAttribute('href')).toBe('/catalog?sort=oldest')
+  })
+
   test('says that the products could not be loaded', () => {
     renderResults({ address: ADDRESS, products: undefined })
 

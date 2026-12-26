@@ -7,6 +7,7 @@ import { getProductFilters, getProducts } from '../../api'
 import { CatalogFiltersProvider } from '../catalog-filters-provider'
 import { CatalogResults } from '../catalog-results'
 import { CatalogUpdating } from '../catalog-updating'
+import { ChosenFilters } from '../chosen-filters'
 import { FilterBar } from '../filter-bar'
 import { FilterPanel } from '../filter-panel'
 import {
@@ -62,6 +63,7 @@ export async function CatalogContent({
       <CatalogFiltersProvider address={shownAddress}>
         {options && <FilterBar options={options} />}
         {options && <FilterPanel options={options} total={products?.total} />}
+        {categories && <ChosenFilters categories={categories} />}
         <CatalogUpdating>
           <CatalogResults address={shownAddress} products={products} />
         </CatalogUpdating>
