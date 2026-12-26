@@ -50,6 +50,7 @@ export type {
 export type { BreadcrumbLink, BreadcrumbsProps } from './breadcrumbs.types'
 export type {
   PageSlot,
+  PaginationControlProps,
   PaginationProps,
   PaginationSlotProps,
   PaginationStepProps,

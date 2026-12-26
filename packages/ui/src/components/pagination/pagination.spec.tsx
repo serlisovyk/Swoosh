@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react'
-import { describe, expect, test } from '@jest/globals'
-import { render, screen } from '@testing-library/react'
+import { describe, expect, jest, test } from '@jest/globals'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { Pagination } from '.'
 
@@ -81,6 +81,42 @@ describe('Pagination', () => {
     const links = screen.getAllByRole('link')
 
     expect(links.every((link) => link.hasAttribute('data-router'))).toBe(true)
+  })
+
+  test.each([
+    ['Page 3', 3],
+    ['Back', 1],
+    ['Next', 3],
+  ])('asks for another page with the button %s', (name, page) => {
+    const onPageChange = jest.fn()
+    render(
+      <Pagination currentPage={2} totalPages={3} onPageChange={onPageChange} />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name }))
+
+    expect(onPageChange).toHaveBeenCalledWith(page)
+    expect(screen.queryByRole('link')).toBeNull()
+  })
+
+  test('marks the current page of the buttons', () => {
+    render(
+      <Pagination currentPage={2} totalPages={3} onPageChange={() => {}} />,
+    )
+
+    const current = screen.getByRole('button', { name: 'Page 2' })
+
+    expect(current.getAttribute('aria-current')).toBe('page')
+  })
+
+  test('has no accessibility violations with buttons', async () => {
+    const { container } = render(
+      <Pagination currentPage={1} totalPages={50} onPageChange={() => {}} />,
+    )
+
+    const violations = await findViolations(container)
+
+    expect(violations).toEqual([])
   })
 
   test('has no accessibility violations', async () => {

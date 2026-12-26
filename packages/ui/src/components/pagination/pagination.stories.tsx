@@ -24,3 +24,9 @@ export const BeyondLastPage = meta.story({
 })
 
 export const OnePage = meta.story({ args: { totalPages: 1 } })
+
+export const Buttons = meta.story({
+  render: () => (
+    <Pagination currentPage={2} totalPages={231} onPageChange={() => {}} />
+  ),
+})

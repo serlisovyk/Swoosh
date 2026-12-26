@@ -49,7 +49,17 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  margin: 0;
+  border: 0;
+  font-family: var(--font-family);
+  font-size: var(--pagination-font-size);
+  line-height: var(--line-height-small);
   text-decoration: none;
+  background-color: transparent;
+
+  &:is(button) {
+    cursor: pointer;
+  }
 }
 
 .page {
@@ -59,7 +69,7 @@
   border: var(--border-width) solid var(--color-light-grey);
   color: var(--color-light-black);
 
-  &:is(a):hover {
+  &:is(a, button):hover {
     border-color: var(--color-dark-black);
   }
 
@@ -76,7 +86,7 @@
   padding: var(--pagination-step-padding);
   color: var(--color-dark-black);
 
-  &:is(a):hover {
+  &:is(a, button):hover {
     color: var(--color-grey);
   }
 }

@@ -1,5 +1,6 @@
 import { joinClassNames } from '@ui/utils'
 import type { PaginationStepProps } from '@ui/types'
+import { PaginationControl } from '../pagination-control'
 import { StepContent } from './step-content'
 import styles from '../pagination.module.css'
 
@@ -7,8 +8,7 @@ export function PaginationStep({
   page,
   totalPages,
   label,
-  getHref,
-  as: Link,
+  target,
 }: PaginationStepProps) {
   if (page < 1 || page > totalPages) {
     return (
@@ -22,8 +22,13 @@ export function PaginationStep({
   }
 
   return (
-    <Link href={getHref(page)} className={styles.step} aria-label={label}>
+    <PaginationControl
+      page={page}
+      target={target}
+      className={styles.step}
+      aria-label={label}
+    >
       <StepContent label={label} />
-    </Link>
+    </PaginationControl>
   )
 }

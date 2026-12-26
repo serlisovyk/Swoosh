@@ -1,12 +1,12 @@
 import type { PaginationSlotProps } from '@ui/types'
+import { PaginationControl } from '../pagination-control'
 import styles from '../pagination.module.css'
 
 export function PaginationSlot({
   slot,
   currentPage,
   nearbyPages,
-  getHref,
-  as: Link,
+  target,
 }: PaginationSlotProps) {
   if (typeof slot !== 'number') {
     return (
@@ -20,14 +20,15 @@ export function PaginationSlot({
 
   return (
     <li className={isNearby ? styles.item : styles.wideItem}>
-      <Link
-        href={getHref(slot)}
+      <PaginationControl
+        page={slot}
+        target={target}
         className={styles.page}
         aria-label={`Page ${slot}`}
         aria-current={slot === currentPage ? 'page' : undefined}
       >
         {slot}
-      </Link>
+      </PaginationControl>
     </li>
   )
 }

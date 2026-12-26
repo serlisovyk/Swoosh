@@ -7,9 +7,8 @@ import styles from './pagination.module.css'
 export function Pagination({
   currentPage,
   totalPages,
-  getHref,
-  as: Link = 'a',
   className,
+  ...target
 }: PaginationProps) {
   const slots = getPageSlots(currentPage, totalPages)
 
@@ -31,8 +30,7 @@ export function Pagination({
             page={previousPage}
             totalPages={totalPages}
             label="Back"
-            getHref={getHref}
-            as={Link}
+            target={target}
           />
         </li>
         {slots.map((slot) => (
@@ -41,8 +39,7 @@ export function Pagination({
             slot={slot}
             currentPage={currentPage}
             nearbyPages={nearbyPages}
-            getHref={getHref}
-            as={Link}
+            target={target}
           />
         ))}
         <li className={styles.item}>
@@ -50,8 +47,7 @@ export function Pagination({
             page={currentPage + 1}
             totalPages={totalPages}
             label="Next"
-            getHref={getHref}
-            as={Link}
+            target={target}
           />
         </li>
       </ul>
