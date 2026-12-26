@@ -17,6 +17,7 @@
     "@apollo/client": "^4.3.12",
     "@apollo/client-integration-nextjs": "^0.14.5",
     "@marsidev/react-turnstile": "catalog:",
+    "@swoosh/forms": "workspace:*",
     "@swoosh/shared": "workspace:*",
     "@swoosh/ui": "workspace:*",
     "graphql": "catalog:",

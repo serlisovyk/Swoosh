@@ -9,11 +9,6 @@ import {
 
 export const WRONG_CREDENTIALS_MESSAGE = 'Wrong email or password.'
 
-export const LOGIN_MESSAGES: FieldMessages = {
-  email: EMAIL_MESSAGES,
-  password: PASSWORD_MESSAGES,
-}
-
 export const FORGOT_PASSWORD_MESSAGES: FieldMessages = {
   email: EMAIL_MESSAGES,
 }
@@ -24,7 +19,8 @@ export const RESET_PASSWORD_MESSAGES: FieldMessages = {
 }
 
 export const REGISTER_MESSAGES: FieldMessages = {
-  ...LOGIN_MESSAGES,
+  email: EMAIL_MESSAGES,
+  password: PASSWORD_MESSAGES,
   name: NAME_MESSAGES,
   phone: PHONE_MESSAGES,
   repeatPassword: REPEAT_PASSWORD_MESSAGES,

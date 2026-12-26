@@ -1,21 +1,18 @@
 import { describe, expect, test } from '@jest/globals'
-import { checkLoginForm, checkRegisterForm } from './auth-form.validation'
+import { checkRegisterForm } from './auth-form.validation'
 
-const LOGIN = { email: 'jane@example.com', password: 'qwerty1235' }
+const REGISTRATION = {
+  email: 'jane@example.com',
+  password: 'qwerty1235',
+  repeatPassword: 'qwerty1235',
+  consent: 'on',
+}
 
-const REGISTRATION = { ...LOGIN, repeatPassword: LOGIN.password, consent: 'on' }
-
-describe('checkLoginForm', () => {
-  test('finds nothing wrong in a filled form', () => {
-    const errors = checkLoginForm(LOGIN)
+describe('checkRegisterForm', () => {
+  test('does not ask for a name or a phone', () => {
+    const errors = checkRegisterForm({ ...REGISTRATION, name: '', phone: '' })
 
     expect(errors).toEqual({})
-  })
-
-  test('asks for both fields of an empty form', () => {
-    const errors = checkLoginForm({})
-
-    expect(errors).toEqual({ email: 'REQUIRED', password: 'REQUIRED' })
   })
 
   test.each([
@@ -25,13 +22,15 @@ describe('checkLoginForm', () => {
     ['jane doe@example.com', 'INVALID'],
     [`${'a'.repeat(243)}@example.com`, 'TOO_LONG'],
   ])('refuses the email %j', (email, code) => {
-    const errors = checkLoginForm({ ...LOGIN, email })
+    const errors = checkRegisterForm({ ...REGISTRATION, email })
 
     expect(errors).toEqual({ email: code })
   })
 
   test('takes an email with spaces around it', () => {
-    const errors = checkLoginForm({ ...LOGIN, email: ' jane@example.com ' })
+    const email = ' jane@example.com '
+
+    const errors = checkRegisterForm({ ...REGISTRATION, email })
 
     expect(errors).toEqual({})
   })
@@ -40,17 +39,11 @@ describe('checkLoginForm', () => {
     ['a'.repeat(5), 'TOO_SHORT'],
     ['a'.repeat(129), 'TOO_LONG'],
   ])('refuses a password of a wrong length, %j', (password, code) => {
-    const errors = checkLoginForm({ ...LOGIN, password })
+    const repeated = { password, repeatPassword: password }
+
+    const errors = checkRegisterForm({ ...REGISTRATION, ...repeated })
 
     expect(errors).toEqual({ password: code })
-  })
-})
-
-describe('checkRegisterForm', () => {
-  test('does not ask for a name or a phone', () => {
-    const errors = checkRegisterForm({ ...REGISTRATION, name: '', phone: '' })
-
-    expect(errors).toEqual({})
   })
 
   test('asks for the rest of an empty form', () => {

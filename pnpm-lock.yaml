@@ -490,6 +490,9 @@ importers:
       '@marsidev/react-turnstile':
         specifier: 'catalog:'
         version: 1.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@swoosh/forms':
+        specifier: workspace:*
+        version: link:../../packages/forms
       '@swoosh/shared':
         specifier: workspace:*
         version: link:../../packages/shared

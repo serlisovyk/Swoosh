@@ -1,10 +1,10 @@
 export {
   FORGOT_PASSWORD_MESSAGES,
-  LOGIN_MESSAGES,
   REGISTER_MESSAGES,
   RESET_PASSWORD_MESSAGES,
   WRONG_CREDENTIALS_MESSAGE,
 } from './auth-form.constants'
+export { LOGIN_FIELDS } from './login-form.constants'
 export {
   PASSWORD_CHANGED,
   RESET_DEAD_LINK,
