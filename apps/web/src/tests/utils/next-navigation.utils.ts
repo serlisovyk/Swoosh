@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals'
 
-function readSearchParams() {
+export function readSearchParams() {
   return new URLSearchParams(window.location.search)
 }
 

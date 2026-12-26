@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals'
+import { readSearchParams } from './next-navigation.utils'
 
 export async function mockRouter() {
   const push = jest.fn<(href: string, options: unknown) => void>()
@@ -8,6 +9,7 @@ export async function mockRouter() {
   jest.unstable_mockModule('next/navigation', () => ({
     notFound,
     useRouter: () => ({ push }),
+    useSearchParams: readSearchParams,
   }))
 
   return push

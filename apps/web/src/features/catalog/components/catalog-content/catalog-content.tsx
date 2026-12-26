@@ -3,6 +3,7 @@ import { getCategories } from '@/features/categories'
 import { getProductFilters, getProducts } from '../../api'
 import {
   findCatalogSection,
+  hasFilters,
   readCatalogAddress,
   toFilterOptions,
   toProductsInput,
@@ -15,6 +16,7 @@ import { CatalogUpdating } from '../catalog-updating'
 import { ChosenFilters } from '../chosen-filters'
 import { FilterBar } from '../filter-bar'
 import { FilterPanel } from '../filter-panel'
+import { SearchNothingFound } from '../search-nothing-found'
 
 export async function CatalogContent({
   params,
@@ -40,6 +42,22 @@ export async function CatalogContent({
 
   const shownAddress = { ...address, category: category?.slug }
   const options = filters && toFilterOptions(filters, shownAddress, category)
+
+  const isSearchAlone = address.search && !hasFilters(shownAddress)
+  const isNothingFound = isSearchAlone && products?.total === 0
+
+  if (isNothingFound) {
+    return (
+      <>
+        <CatalogHeading
+          address={shownAddress}
+          category={category}
+          total={undefined}
+        />
+        <SearchNothingFound />
+      </>
+    )
+  }
 
   return (
     <>

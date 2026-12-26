@@ -188,4 +188,36 @@ describe('CatalogContent', () => {
       sort: undefined,
     })
   })
+
+  test('says that a search found nothing and leads to the catalog', async () => {
+    getProducts.mockResolvedValue({ total: 0, items: [] })
+
+    await renderContent({
+      searchParams: Promise.resolve({ search: 'sandals' }),
+    })
+
+    const heading = screen.getByRole('heading', { level: 1 })
+    const link = screen.getByRole('link', { name: 'Go to the catalog' })
+
+    expect(heading.textContent).toBe('Search results for “sandals”')
+    expect(screen.getByText(/^Nothing was found/)).toBeTruthy()
+    expect(link.getAttribute('href')).toBe('/catalog')
+    expect(screen.getByRole('searchbox')).toBeTruthy()
+    expect(screen.queryByRole('group', { name: 'Filters' })).toBeNull()
+    expect(screen.queryByText(/\d products?/)).toBeNull()
+  })
+
+  test('keeps the filters when they leave a search with nothing', async () => {
+    getProducts.mockResolvedValue({ total: 0, items: [] })
+
+    await renderContent({
+      searchParams: Promise.resolve({ search: 'nike', size: '42' }),
+    })
+
+    const reset = screen.getByRole('link', { name: 'Reset filters' })
+
+    expect(reset.getAttribute('href')).toBe('/catalog?search=nike')
+    expect(screen.getByRole('group', { name: 'Filters' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Go to the catalog' })).toBeNull()
+  })
 })

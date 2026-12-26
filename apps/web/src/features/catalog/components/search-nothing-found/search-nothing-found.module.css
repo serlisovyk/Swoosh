@@ -1,0 +1,47 @@
+.nothing {
+  --nothing-gap: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nothing-gap);
+
+  @media (width >= 1200px) {
+    --nothing-gap: 50px;
+  }
+}
+
+.message {
+  --message-gap: 16px;
+  --message-padding: 32px 15px;
+  --message-background: #f9f9f9;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--message-gap);
+  padding: var(--message-padding);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+  text-align: center;
+  background-color: var(--message-background);
+
+  @media (width >= 1200px) {
+    --message-padding: 38px 25px;
+
+    flex-direction: row;
+  }
+}
+
+.icon {
+  display: flex;
+  color: var(--color-grey);
+}
+
+.text {
+  margin: 0;
+}
+
+.button {
+  align-self: center;
+}
