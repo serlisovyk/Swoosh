@@ -6,8 +6,8 @@ of the catalog and of a product with its reviews, the cart with promo codes, the
 pickup from a shop and payment on receipt, the page of a placed order, the favorites, sign-in and
 registration, the account with the profile, the delivery address and the password, the history of
 orders and the page of an order, about the shop, delivery and payment, the privacy policy, the
-contacts with a form, a 404 page and the screens of an error. The links of the letters open the
-pages of a new password, of the confirmation of an email and of an order.
+contacts with a form, the form of a custom order, a 404 page and the screens of an error. The links
+of the letters open the pages of a new password, of the confirmation of an email and of an order.
 
 ## Environment
 
