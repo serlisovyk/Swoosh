@@ -24,6 +24,9 @@ const LOGIN_FIELDS: FormItem<LoginInput>[] = [
 An item of the list is a field, markup (`CONTENT`), a block of items (`GROUP`) or the place of the
 captcha, the failure and the button (`SUBMIT`); without it they stand at the end.
 
+The `content` of a `CONTENT` item may be a function of the values of the form. An option of a radio
+field may hold one `field`, shown under it while the option is chosen.
+
 ```tsx
 {
   type: FIELD_TYPE.GROUP,

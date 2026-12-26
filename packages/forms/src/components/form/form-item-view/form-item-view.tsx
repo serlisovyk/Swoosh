@@ -1,6 +1,7 @@
 import type { FieldValues } from 'react-hook-form'
 import { FIELD_TYPE } from '../../../constants'
 import type { FormItemViewProps } from '../../../types'
+import { ComputedContent } from '../computed-content'
 import { ConditionalField } from '../conditional-field'
 import { FormEnd } from '../form-end'
 import { FormField } from '../form-field'
@@ -9,7 +10,13 @@ export function FormItemView<Values extends FieldValues>({
   item,
   form,
 }: FormItemViewProps<Values>) {
-  if (item.type === FIELD_TYPE.CONTENT) return item.content
+  if (item.type === FIELD_TYPE.CONTENT) {
+    const { content } = item
+
+    if (typeof content !== 'function') return content
+
+    return <ComputedContent content={content} control={form.control} />
+  }
 
   if (item.type === FIELD_TYPE.SUBMIT) return <FormEnd {...form.end} />
 

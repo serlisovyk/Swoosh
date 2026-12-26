@@ -11,8 +11,18 @@ export function listFields<Values extends FieldValues>(
     if (item.type === FIELD_TYPE.CONTENT || item.type === FIELD_TYPE.SUBMIT)
       continue
 
-    if (item.type === FIELD_TYPE.GROUP) fields.push(...listFields(item.fields))
-    else fields.push(item)
+    if (item.type === FIELD_TYPE.GROUP) {
+      fields.push(...listFields(item.fields))
+      continue
+    }
+
+    fields.push(item)
+
+    if (item.type !== FIELD_TYPE.RADIO) continue
+
+    for (const { field } of item.options) {
+      if (field) fields.push(field)
+    }
   }
 
   return fields

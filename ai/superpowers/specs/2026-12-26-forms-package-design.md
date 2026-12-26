@@ -57,7 +57,7 @@ wrong name fails the type check.
 | `phone`    | `placeholder`                                | digits only, the length              |
 | `textarea` | `placeholder`, `rows`, `variant`             |                                      |
 | `checkbox` | `label` may be markup                        |                                      |
-| `radio`    | `options` of `RadioGroup`, `isLabelHidden`   |                                      |
+| `radio`    | `options`, `isLabelHidden`                   |                                      |
 
 `variant` is that of `Input` and `Textarea`: `box` or `line`. `isAnyLength` is for a password that
 is not a new one, a current or a repeated one: its length is not checked.
@@ -71,6 +71,7 @@ A setting of another type, such as `options` of a text field, fails the type che
 ### Items that are not fields
 
 - `{ type: 'content', key, content }` stands where it is in the list: the link "Forgot password?".
+  `content` may also be a function of the values: the sums that follow the delivery method.
 - `{ type: 'group', key, className?, 'aria-label'?, fields }` is a block of items, also of groups;
   with a name it is a `section`, without one a `div`.
 - `{ type: 'submit', key }` says where the captcha, the failure and the button stand. Without it
@@ -84,10 +85,11 @@ A field with `visibleWhen(values)` is shown while it returns `true`. A hidden on
 nor checked, and keeps what was typed: the password under "Create an account". Its value is still
 given to `onSubmit`, so the app leaves out what it does not mean.
 
-## Built later
+### A field under an option
 
-- `visibleWhen` of a group, for the courier. MY-910.
-- `content` as a function of the values, for a sum that follows the delivery method. MY-910.
+An option of a `radio` field is `{ value, label, field? }`. The field, such as the shops of a
+pickup, stands under its option with an indent and is shown by CSS while the option is chosen. It
+keeps what was chosen, and is checked and given to `onSubmit` whatever the option.
 
 ## A field type of an app
 

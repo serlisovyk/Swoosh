@@ -9,7 +9,7 @@ import {
 } from '@swoosh/ui'
 import { checkField, getControlProps } from '../../../utils'
 import { FIELD_TYPE } from '../../../constants'
-import type { FormFieldProps } from '../../../types'
+import type { FormFieldProps, RadioFieldOption } from '../../../types'
 
 export function FormField<Values extends FieldValues>({
   field,
@@ -20,6 +20,15 @@ export function FormField<Values extends FieldValues>({
       validate: (value, values) => checkField(field, value, values) ?? true,
     }),
     error: form.getError(field),
+  }
+
+  function toRadioOption({
+    field: optionField,
+    ...option
+  }: RadioFieldOption<Values>) {
+    const content = optionField && <FormField field={optionField} form={form} />
+
+    return { ...option, content }
   }
 
   switch (field.type) {
@@ -37,6 +46,12 @@ export function FormField<Values extends FieldValues>({
     case FIELD_TYPE.CHECKBOX:
       return <Checkbox {...getControlProps(field)} {...fieldProps} />
     case FIELD_TYPE.RADIO:
-      return <RadioGroup {...getControlProps(field)} {...fieldProps} />
+      return (
+        <RadioGroup
+          {...getControlProps(field)}
+          {...fieldProps}
+          options={field.options.map(toRadioOption)}
+        />
+      )
   }
 }

@@ -5,7 +5,7 @@ import type {
   FieldValues,
 } from 'react-hook-form'
 import type { FieldErrorCode } from '@swoosh/shared'
-import type { Input, RadioGroup, Textarea } from '@swoosh/ui'
+import type { Input, Textarea } from '@swoosh/ui'
 import type { FIELD_TYPE } from '../constants'
 
 export type CodeMessages = Partial<Record<FieldErrorCode, string>>
@@ -26,7 +26,7 @@ export type FieldSchema<Values extends FieldValues> =
 
 export type FormItem<Values extends FieldValues> =
   | FieldSchema<Values>
-  | FormContent
+  | FormContent<Values>
   | FormGroup<Values>
   | FormSubmit
 
@@ -98,13 +98,23 @@ export interface RadioFieldSchema<
   type: typeof FIELD_TYPE.RADIO
   label: string
   isLabelHidden?: boolean
-  options: ComponentProps<typeof RadioGroup>['options']
+  options: RadioFieldOption<Values>[]
 }
 
-export interface FormContent {
+export interface RadioFieldOption<Values extends FieldValues> {
+  value: string
+  label: string
+  field?: FieldSchema<Values>
+}
+
+export type ContentOfValues<Values extends FieldValues> = (
+  values: Values | DeepPartial<Values>,
+) => ReactNode
+
+export interface FormContent<Values extends FieldValues> {
   type: typeof FIELD_TYPE.CONTENT
   key: string
-  content: ReactNode
+  content: ReactNode | ContentOfValues<Values>
 }
 
 export interface FormGroup<Values extends FieldValues> {

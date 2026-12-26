@@ -38,10 +38,28 @@ const fields: FormItem<StoryValues>[] = [
     label: 'Delivery',
     required: true,
     options: [
-      { value: 'pickup', label: 'Pickup from a shop' },
+      {
+        value: 'pickup',
+        label: 'Pickup from a shop',
+        field: {
+          type: FIELD_TYPE.RADIO,
+          name: 'shop',
+          label: 'Shop',
+          isLabelHidden: true,
+          options: [
+            { value: 'central', label: 'Central Street' },
+            { value: 'harbor', label: 'Harbor Square' },
+          ],
+        },
+      },
       { value: 'courier', label: 'Courier' },
     ],
     messages: { REQUIRED: 'Choose a delivery.' },
+  },
+  {
+    type: FIELD_TYPE.CONTENT,
+    key: 'chosen',
+    content: ({ delivery }) => <p>Chosen: {delivery ?? 'nothing'}</p>,
   },
   {
     type: FIELD_TYPE.CHECKBOX,

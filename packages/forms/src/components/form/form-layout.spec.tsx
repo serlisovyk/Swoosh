@@ -56,6 +56,32 @@ const ACCOUNT_FIELDS: FormItem<OrderValues>[] = [
   },
 ]
 
+const DELIVERY_FIELDS: FormItem<OrderValues>[] = [
+  {
+    type: FIELD_TYPE.RADIO,
+    name: 'method',
+    label: 'Delivery',
+    options: [
+      {
+        value: 'pickup',
+        label: 'Pickup',
+        field: {
+          type: FIELD_TYPE.RADIO,
+          name: 'comment',
+          label: 'Shop',
+          options: [{ value: 'harbor', label: 'Harbor' }],
+        },
+      },
+      { value: 'courier', label: 'Courier' },
+    ],
+  },
+  {
+    type: FIELD_TYPE.CONTENT,
+    key: 'chosen',
+    content: ({ method }) => <p>Chosen: {method}</p>,
+  },
+]
+
 function renderForm(props: Partial<FormProps<OrderValues>>) {
   const onSubmit = jest.fn<Submit>()
   const { container } = render(
@@ -241,6 +267,53 @@ describe('Form layout', () => {
     await press()
 
     expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  test('draws content that follows the values', () => {
+    renderForm({
+      fields: DELIVERY_FIELDS,
+      defaultValues: { method: 'pickup' },
+    })
+
+    expect(screen.getByText('Chosen: pickup')).toBeDefined()
+
+    fireEvent.click(getInput('Courier'))
+
+    expect(screen.getByText('Chosen: courier')).toBeDefined()
+  })
+
+  test('gives the value of a field under an option of a radio', async () => {
+    const { onSubmit } = renderForm({ fields: DELIVERY_FIELDS })
+    fireEvent.click(getInput('Pickup'))
+    fireEvent.click(getInput('Harbor'))
+
+    await press()
+
+    expect(onSubmit.mock.lastCall?.[0]).toMatchObject({
+      method: 'pickup',
+      comment: 'harbor',
+    })
+  })
+
+  test('shows the refusal of a field under an option at that field', async () => {
+    const { onSubmit } = renderForm({ fields: DELIVERY_FIELDS })
+    onSubmit.mockResolvedValue({
+      message: 'Check the form.',
+      fields: { comment: 'INVALID' },
+    })
+
+    await press()
+
+    const shops = screen.getByRole('radiogroup', { name: 'Shop' })
+
+    expect(shops.textContent).toContain('Check this field.')
+    expect(screen.queryByText('Check the form.')).toBeNull()
+  })
+
+  test('has no violations with a field under an option', async () => {
+    const { container } = renderForm({ fields: DELIVERY_FIELDS })
+
+    expect(await findViolations(container)).toEqual([])
   })
 
   test('has no accessibility violations with groups', async () => {

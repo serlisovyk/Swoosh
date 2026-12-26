@@ -3,9 +3,11 @@ export type {
   FieldRules,
   FieldSchema,
   FormItem,
+  RadioFieldOption,
 } from './field.types'
 export type {
   CaptchaProps,
+  ComputedContentProps,
   FormEndProps,
   FormFieldProps,
   FormItemViewProps,

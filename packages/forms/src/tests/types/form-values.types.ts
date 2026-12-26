@@ -20,5 +20,6 @@ export interface StoryValues {
   phone: string
   comment: string
   delivery: string
+  shop: string
   consent: boolean
 }
