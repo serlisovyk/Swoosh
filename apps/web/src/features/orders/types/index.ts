@@ -17,6 +17,7 @@ export type {
   OrderTableProps,
   PayableOrder,
   PaymentNotice,
+  PaymentReturnProps,
   PaymentState,
   PayOrderProps,
 } from './orders.types'

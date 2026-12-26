@@ -1,0 +1,12 @@
+.notice {
+  --notice-gap: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--notice-gap);
+}
+
+.text {
+  width: 100%;
+  margin: 0;
+}

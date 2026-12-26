@@ -92,6 +92,10 @@ export interface OrderPaymentProps extends PayOrderProps {
   order: PayableOrder
 }
 
+export interface PaymentReturnProps {
+  isFromSuccess: boolean
+}
+
 export interface OrderDetailsViewProps extends PayOrderProps {
   order: DetailedOrder
   isInAccount: boolean

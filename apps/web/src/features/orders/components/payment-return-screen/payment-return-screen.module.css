@@ -1,0 +1,3 @@
+.screen {
+  composes: page from '@/shared/styles/page.module.css';
+}
