@@ -38,7 +38,9 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - In the storefront another feature or folder of `src` is reached through `@/`; inside its own
   feature a file is reached by a relative path.
 - Components of a feature, and of a folder of `shared` such as `layout`, lie in its `components/`,
-  next to `hooks/`, `types/` and `utils/`, never mixed with them.
+  next to `context/`, `hooks/`, `types/` and `utils/`, never mixed with them. What `createContext`
+  gives lies in `context/<name>.context.ts`, its provider in `components/`, the hook that reads it
+  in `hooks/`.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
   `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
@@ -84,7 +86,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 ## Server and client in the storefront
 
 - A component is a server component until it needs state, an effect or a browser API. `'use client'`
-  goes on the smallest part that needs it.
+  goes on the smallest part that needs it. One that only puts client components side by side does
+  not need it.
 - The `app` folder of Next holds only routes, layouts, error files and global styles, each a few
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with

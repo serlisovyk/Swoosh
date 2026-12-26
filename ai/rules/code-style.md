@@ -37,7 +37,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 
 - Exported functions, components and hooks are function declarations; arrow functions are for
   callbacks and small local helpers. A callback with one call takes one line when it fits:
-  `act(() => toast.error('Failed'))`.
+  `act(() => toast.error('Failed'))`. A local helper that does not fit on one line is a `function`
+  with braces: no `const change = () =>` with its body on the next line.
 - `async` / `await`, and no promise left without `await`.
 
 ## TypeScript

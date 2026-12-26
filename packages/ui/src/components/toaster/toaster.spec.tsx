@@ -60,10 +60,9 @@ async function openDialog(dialog: HTMLElement, isOpen: boolean) {
 }
 
 describe('Toaster', () => {
-  beforeAll(() => {
-    installDialogStubs()
-    installPopoverStubs()
-  })
+  beforeAll(installDialogStubs)
+
+  beforeAll(installPopoverStubs)
 
   beforeEach(() => void jest.useFakeTimers())
 
