@@ -63,10 +63,10 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
-| `apps/web/src/features`    | Home, 404, errors, cards, categories, catalog, product  |
+| `apps/web/src/features`    | Home, catalog, product, cards, information, errors      |
 | `apps/web/src/shared`      | Header, menu, footer, shell, addresses, Apollo, styles  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
-| `apps/web/public`          | Logo, social icons, pictures of the home page           |
+| `apps/web/public`          | Logo, social icons, pictures of the home and about page |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |

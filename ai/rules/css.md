@@ -9,6 +9,9 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 - What different components share, such as the focus ring, is a class of a module in `src/styles` of
   `ui`, taken with `composes` through the alias: `from '@ui/styles/interaction.module.css'`. Vite
   does not read `tsconfig.json` for `composes`, so its two configs name `@ui/styles` as well.
+- A component of the storefront takes a shared class from the index:
+  `import { longText } from '@/shared/styles'`. In `composes` the file is named: CSS cannot read an
+  `index.ts`.
 - A class in `composes` that its file does not have is no error, the style is only missing: check
   the name.
 - Global styles are only the reset, the fonts and the tokens. The tokens live in `@swoosh/ui`.
