@@ -43,6 +43,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
   `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
   next to `ROUTES`.
+- A control of the catalog changes the address through `useCatalogFilters`, which opens the first
+  page of the new list in a transition.
 - The parameters of the catalog are read and built by `utils/catalog-address` of `features/catalog`;
   a value that fails its check is dropped. Another page links to a category by `ROUTES.CATEGORY`.
 
