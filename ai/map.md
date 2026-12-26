@@ -64,10 +64,11 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
 | `apps/web/src/features`    | Home, 404 and errors (`status-pages`), product cards    |
-| `apps/web/src/shared`      | Page shell, addresses, settings, Apollo, common styles  |
+| `apps/web/src/shared`      | Header, footer, shell, addresses, Apollo, styles        |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
+| `apps/web/public`          | Logo and icons of the social networks                   |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
-| `packages/shared`          | `@swoosh/shared`: shop name, value formats, error codes |
+| `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |

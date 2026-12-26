@@ -59,6 +59,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   click belongs in the handler.
 - What can be computed while rendering is not state. Props are not copied into state.
 - Fetching data is not an effect.
+- `localStorage` is read and written through `@/shared/utils`: the browser may block it, and those
+  functions do not throw.
 
 ## Server and client in the storefront
 
