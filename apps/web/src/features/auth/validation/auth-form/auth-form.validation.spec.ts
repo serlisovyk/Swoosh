@@ -1,7 +1,9 @@
 import { describe, expect, test } from '@jest/globals'
-import { checkLoginForm } from './auth-form.validation'
+import { checkLoginForm, checkRegisterForm } from './auth-form.validation'
 
 const LOGIN = { email: 'jane@example.com', password: 'qwerty1235' }
+
+const REGISTRATION = { ...LOGIN, repeatPassword: LOGIN.password, consent: 'on' }
 
 describe('checkLoginForm', () => {
   test('finds nothing wrong in a filled form', () => {
@@ -41,5 +43,35 @@ describe('checkLoginForm', () => {
     const errors = checkLoginForm({ ...LOGIN, password })
 
     expect(errors).toEqual({ password: code })
+  })
+})
+
+describe('checkRegisterForm', () => {
+  test('does not ask for a name or a phone', () => {
+    const errors = checkRegisterForm({ ...REGISTRATION, name: '', phone: '' })
+
+    expect(errors).toEqual({})
+  })
+
+  test('asks for the rest of an empty form', () => {
+    const errors = checkRegisterForm({})
+
+    expect(errors).toEqual({
+      email: 'REQUIRED',
+      password: 'REQUIRED',
+      repeatPassword: 'REQUIRED',
+      consent: 'REQUIRED',
+    })
+  })
+
+  test.each([
+    ['name', 'a'.repeat(101), 'TOO_LONG'],
+    ['phone', '1'.repeat(21), 'INVALID'],
+    ['phone', '12a4', 'INVALID'],
+    ['repeatPassword', 'qwerty1236', 'INVALID'],
+  ])('refuses the %s %j', (field, value, code) => {
+    const errors = checkRegisterForm({ ...REGISTRATION, [field]: value })
+
+    expect(errors).toEqual({ [field]: code })
   })
 })

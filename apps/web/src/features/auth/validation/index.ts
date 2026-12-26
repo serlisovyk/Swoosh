@@ -1,1 +1,1 @@
-export { checkLoginForm } from './auth-form'
+export { checkLoginForm, checkRegisterForm } from './auth-form'

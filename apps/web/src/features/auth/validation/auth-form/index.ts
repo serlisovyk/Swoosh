@@ -1,1 +1,1 @@
-export { checkLoginForm } from './auth-form.validation'
+export { checkLoginForm, checkRegisterForm } from './auth-form.validation'

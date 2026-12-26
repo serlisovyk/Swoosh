@@ -1,8 +1,10 @@
 import {
   EMAIL_MAX_LENGTH,
   FIELD_ERROR_CODE,
+  NAME_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
+  PHONE_PATTERN,
   type FieldErrorCode,
   type FieldErrors,
 } from '@swoosh/shared'
@@ -27,6 +29,27 @@ function checkPassword(password = ''): FieldErrorCode | undefined {
   if (password.length > PASSWORD_MAX_LENGTH) return FIELD_ERROR_CODE.TOO_LONG
 }
 
+function checkName(name = ''): FieldErrorCode | undefined {
+  if (name.trim().length > NAME_MAX_LENGTH) return FIELD_ERROR_CODE.TOO_LONG
+}
+
+function checkPhone(phone = ''): FieldErrorCode | undefined {
+  if (phone && !PHONE_PATTERN.test(phone)) return FIELD_ERROR_CODE.INVALID
+}
+
+function checkRepeatedPassword(
+  repeatPassword = '',
+  password = '',
+): FieldErrorCode | undefined {
+  if (!repeatPassword) return FIELD_ERROR_CODE.REQUIRED
+
+  if (repeatPassword !== password) return FIELD_ERROR_CODE.INVALID
+}
+
+function checkConsent(consent = ''): FieldErrorCode | undefined {
+  if (!consent) return FIELD_ERROR_CODE.REQUIRED
+}
+
 function keepFailed(checks: Record<string, FieldErrorCode | undefined>) {
   const errors: FieldErrors = {}
 
@@ -41,5 +64,18 @@ export function checkLoginForm({ email, password }: FormValues) {
   return keepFailed({
     email: checkEmail(email),
     password: checkPassword(password),
+  })
+}
+
+export function checkRegisterForm(values: FormValues) {
+  const { email, name, phone, password, repeatPassword, consent } = values
+
+  return keepFailed({
+    email: checkEmail(email),
+    name: checkName(name),
+    phone: checkPhone(phone),
+    password: checkPassword(password),
+    repeatPassword: checkRepeatedPassword(repeatPassword, password),
+    consent: checkConsent(consent),
   })
 }
