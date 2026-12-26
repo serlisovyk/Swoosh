@@ -9,5 +9,5 @@ export interface BreadcrumbsProps {
   links: BreadcrumbLink[]
   current: string
   as?: LinkComponent
-  className?: string
+  className?: string | undefined
 }

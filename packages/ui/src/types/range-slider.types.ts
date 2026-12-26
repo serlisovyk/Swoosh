@@ -12,7 +12,7 @@ export interface RangeSliderProps {
   step?: number
   value?: RangeValue
   defaultValue?: RangeValue
-  className?: string
+  className?: string | undefined
   formatValue: (value: number) => string
   onValueChange?: (value: RangeValue) => void
   onValueCommit?: (value: RangeValue) => void

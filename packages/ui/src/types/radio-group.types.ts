@@ -15,7 +15,7 @@ export interface RadioGroupProps {
   error?: string
   required?: boolean
   disabled?: boolean
-  className?: string
+  className?: string | undefined
   onChange?: ChangeEventHandler<HTMLInputElement>
 }
 

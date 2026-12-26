@@ -12,5 +12,5 @@ export interface TabsProps {
   tabs: TabItem[]
   'aria-label': string
   variant?: TabsVariant
-  className?: string
+  className?: string | undefined
 }

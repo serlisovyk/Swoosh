@@ -12,9 +12,9 @@ export function ProductGridSkeleton() {
     >
       {SKELETON_CARD_KEYS.map((key) => (
         <li key={key} className={styles.card}>
-          <Skeleton className={styles.photo ?? ''} />
-          <Skeleton className={styles.name ?? ''} />
-          <Skeleton className={styles.price ?? ''} />
+          <Skeleton className={styles.photo} />
+          <Skeleton className={styles.name} />
+          <Skeleton className={styles.price} />
         </li>
       ))}
     </ul>

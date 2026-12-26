@@ -10,7 +10,7 @@ export interface SliderProps {
   variant?: SliderVariant
   hasArrows?: boolean
   hasDashes?: boolean
-  className?: string
+  className?: string | undefined
   children: ReactNode
 }
 

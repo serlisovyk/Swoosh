@@ -12,7 +12,7 @@ export interface PaginationProps {
   totalPages: number
   getHref: (page: number) => string
   as?: LinkComponent
-  className?: string
+  className?: string | undefined
 }
 
 export interface PaginationSlotProps {

@@ -20,7 +20,7 @@ export interface QuantityInputProps {
   size?: ControlSize
   error?: string
   disabled?: boolean
-  className?: string
+  className?: string | undefined
   onValueChange?: (value: number) => void
 }
 

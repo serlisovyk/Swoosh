@@ -11,5 +11,5 @@ export interface AccordionItem {
 export interface AccordionProps {
   items: AccordionItem[]
   variant?: AccordionVariant
-  className?: string
+  className?: string | undefined
 }

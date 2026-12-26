@@ -1,6 +1,6 @@
 export interface RatingProps {
   value: number
-  className?: string
+  className?: string | undefined
 }
 
 export interface RatingInputProps {
@@ -10,5 +10,5 @@ export interface RatingInputProps {
   error?: string
   required?: boolean
   disabled?: boolean
-  className?: string
+  className?: string | undefined
 }

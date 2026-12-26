@@ -1,3 +1,3 @@
 export interface SkeletonProps {
-  className: string
+  className: string | undefined
 }

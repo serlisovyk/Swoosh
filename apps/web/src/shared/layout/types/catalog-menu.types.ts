@@ -20,6 +20,6 @@ export interface DrawerCategoriesProps {
 
 export interface MenuLinksProps {
   links: NavigationLink[]
-  className?: string
+  className?: string | undefined
   onFollow: () => void
 }

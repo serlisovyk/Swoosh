@@ -20,7 +20,7 @@ export interface SelectLook {
   disabled?: boolean
   variant?: SelectVariant
   isLabelInline?: boolean
-  className?: string
+  className?: string | undefined
 }
 
 export interface SingleSelectProps extends SelectLook {
