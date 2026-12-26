@@ -9,7 +9,6 @@ export const ROUTES = {
   HITS: '/catalog/hits',
   CATEGORY: (slug: string) => `/catalog?category=${slug}`,
   PRODUCT: (slug: string) => `/products/${slug}`,
-  SEARCH: '/search',
   SIGN_IN: '/sign-in',
   ACCOUNT: '/account',
   FAVORITES: '/favorites',

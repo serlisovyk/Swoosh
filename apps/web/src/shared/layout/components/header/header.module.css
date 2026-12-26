@@ -81,6 +81,7 @@
   grid-area: logo;
   align-items: center;
   justify-content: center;
+  anchor-name: --header-logo;
 
   @media (width >= 768px) {
     justify-content: flex-start;
@@ -154,7 +155,12 @@
   grid-area: actions;
   border-left: var(--line);
 
-  & a {
+  & .search {
+    anchor-name: --header-search;
+  }
+
+  & a,
+  & .search {
     width: var(--phone-icon-width);
 
     &[aria-current] {
@@ -171,7 +177,8 @@
   @media (width >= 768px) {
     border-left: 0;
 
-    & a {
+    & a,
+    & .search {
       width: var(--header-height);
       border-left: var(--line);
 

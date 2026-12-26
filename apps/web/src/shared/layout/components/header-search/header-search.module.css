@@ -1,0 +1,14 @@
+.panel {
+  position: fixed;
+  position-anchor: --header-search;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(--header-logo right);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &:popover-open {
+    display: flex;
+  }
+}

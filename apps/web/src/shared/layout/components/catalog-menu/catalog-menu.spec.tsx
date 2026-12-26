@@ -159,6 +159,17 @@ describe('CatalogMenu', () => {
     ])
   })
 
+  test('closes the panel from the side when a search is sent', () => {
+    render(<CatalogMenu />)
+
+    fireEvent.click(getBurger())
+    fireEvent.submit(
+      screen.getByRole('searchbox', { name: 'Search the catalog' }),
+    )
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   test('has no section of categories when there are none', () => {
     render(<CatalogMenu />)
 

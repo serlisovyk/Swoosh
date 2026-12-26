@@ -1,6 +1,7 @@
 'use client'
 
 import { Drawer, Icon } from '@swoosh/ui'
+import { SearchForm } from '@/shared/components'
 import { useOpen } from '@/shared/hooks'
 import {
   ALL_PRODUCTS_LINK,
@@ -29,6 +30,7 @@ export function CatalogDrawer({ categoryLinks }: CatalogMenuPartProps) {
         <span className={styles.label}>Catalog</span>
       </button>
       <Drawer aria-label="Catalog" isOpen={isOpen} onClose={close}>
+        <SearchForm variant="drawer" onSubmit={close} />
         <p className={styles.title}>Catalog</p>
         <div className={styles.group}>
           <MenuLinks links={[ALL_PRODUCTS_LINK]} onFollow={close} />

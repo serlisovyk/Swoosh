@@ -11,6 +11,7 @@ import {
 } from '../../constants'
 import type { CatalogMenuSlotProps } from '../../types'
 import { CatalogMenu } from '../catalog-menu'
+import { HeaderSearch } from '../header-search'
 import { NavLink } from '../nav-link'
 import styles from './header.module.css'
 
@@ -61,13 +62,7 @@ export function Header({ catalogMenu }: CatalogMenuSlotProps) {
               aria-label="Account"
               className={styles.account}
             />
-            <IconButtonLink
-              as={NavLink}
-              href={ROUTES.SEARCH}
-              icon="search"
-              aria-label="Search"
-              className={styles.search}
-            />
+            <HeaderSearch className={styles.search} />
             <IconButtonLink
               as={NavLink}
               href={ROUTES.FAVORITES}

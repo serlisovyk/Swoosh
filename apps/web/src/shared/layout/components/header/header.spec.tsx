@@ -80,7 +80,6 @@ describe('Header', () => {
   test.each([
     ['Sign in / Register', '/sign-in'],
     ['Account', '/account'],
-    ['Search', '/search'],
     ['Favorites', '/favorites'],
     ['Cart', '/cart'],
   ])('links "%s" to %s', (name, address) => {
@@ -89,6 +88,14 @@ describe('Header', () => {
     const link = screen.getByRole('link', { name })
 
     expect(link.getAttribute('href')).toBe(address)
+  })
+
+  test('opens the search by its magnifier', () => {
+    render(<Header />)
+
+    const magnifier = screen.getByRole('button', { name: 'Open search' })
+
+    expect(magnifier.hasAttribute('popovertarget')).toBe(true)
   })
 
   test('marks the icon of the open page', () => {
