@@ -140,8 +140,9 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 - A component that calls a hook has `'use client'` in its own file, also under a parent that has it.
   A hook in `use-<name>.ts` never has it. When the build asks for it, a server component reaches the
   hook through an `index.ts`: import the component from its own folder instead, as the root layout
-  takes `SessionProvider` from `@/shared/session/providers`. A query that a feature exports waits
-  with `fetchPolicy: 'cache-only'`, not with `skipToken`, which the server does not have.
+  takes `SessionProvider` from `@/shared/session/providers`.
+- A query that a feature exports waits with `fetchPolicy: 'standby'`. The server does not have
+  `skipToken`, and from `cache-only` Apollo sends no request when the policy changes.
 - The `app` folder of Next holds only routes, layouts, error files and global styles, each a few
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with
