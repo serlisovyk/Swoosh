@@ -1,0 +1,45 @@
+.colors {
+  --colors-gap: 10px;
+  --swatch-size: 13px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--colors-gap);
+  font-size: var(--font-size-small);
+  line-height: 26px;
+  color: var(--color-graphite);
+
+  @media (width >= 1200px) {
+    --swatch-size: 15px;
+
+    font-size: 15px;
+  }
+}
+
+.label {
+  flex: none;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--colors-gap);
+  min-height: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: block;
+  box-sizing: border-box;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border: var(--border-width) solid var(--color-silver);
+  border-radius: 50%;
+}
+
+.hidden {
+  composes: hidden from '@/shared/styles/visually-hidden.module.css';
+}

@@ -1,0 +1,78 @@
+.card {
+  --card-gap: 15px;
+  --info-gap: 8px;
+  --card-text-color: var(--color-dark-black);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  min-width: 0;
+
+  &:has(.link:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-dark-black);
+    outline-offset: var(--focus-ring-width);
+  }
+
+  @media (width >= 1200px) {
+    --card-gap: 25px;
+    --info-gap: 9px;
+  }
+}
+
+.media {
+  position: relative;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--info-gap);
+  overflow-wrap: anywhere;
+  color: var(--card-text-color);
+}
+
+.gender {
+  margin: 0;
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-medium);
+  line-height: 11px;
+  color: var(--color-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  @media (width >= 1200px) {
+    font-size: 12px;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  line-height: 22px;
+
+  @media (width >= 1200px) {
+    font-size: 19px;
+    line-height: 26px;
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+}
+
+.soldOut {
+  --card-text-color: var(--color-grey);
+
+  & .photo {
+    opacity: var(--opacity-disabled);
+  }
+}

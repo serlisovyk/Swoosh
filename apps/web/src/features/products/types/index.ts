@@ -1,1 +1,6 @@
-export type { PhotoCopy, ProductPhotoProps } from './product-card.types'
+export type {
+  PhotoCopy,
+  ProductCardProps,
+  ProductColorsProps,
+  ProductPhotoProps,
+} from './product-card.types'

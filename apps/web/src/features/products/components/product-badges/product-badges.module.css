@@ -1,0 +1,32 @@
+.badges {
+  --badges-offset-block: 10px;
+  --badges-offset-inline: 10px;
+  --badges-heart-space: 35px;
+  --badges-gap: 9px;
+
+  position: absolute;
+  inset: var(--badges-offset-block) var(--badges-heart-space) auto
+    var(--badges-offset-inline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--badges-gap);
+
+  & > span {
+    --badge-padding: 5px 10px;
+
+    font-size: var(--font-size-tiny);
+    line-height: var(--line-height-extra-small);
+  }
+
+  @media (width >= 1200px) {
+    --badges-offset-block: 20px;
+    --badges-offset-inline: 20px;
+    --badges-heart-space: 60px;
+
+    & > span {
+      --badge-padding: 10px;
+
+      font-size: var(--font-size-extra-small);
+    }
+  }
+}
