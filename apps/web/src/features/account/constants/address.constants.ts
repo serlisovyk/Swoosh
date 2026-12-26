@@ -2,6 +2,7 @@ import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { ADDRESS_MAX_LENGTH } from '@swoosh/shared'
 import type { AddressInput } from '@/shared/graphql/generated'
 import { checkAddressField } from '../validation'
+import type { AddressField } from '../types'
 import styles from '../styles/address-fields.module.css'
 
 const ADDRESS_FIELD_RULES = {
@@ -27,7 +28,7 @@ export const EMPTY_ADDRESS: AddressInput = {
   postalCode: null,
 }
 
-export const ADDRESS_FIELDS: FormItem<AddressInput>[] = [
+export const ADDRESS_FIELDS: AddressField[] = [
   {
     ...ADDRESS_FIELD_RULES,
     type: FIELD_TYPE.TEXT,

@@ -1,4 +1,6 @@
 import type { ComponentProps, PropsWithChildren } from 'react'
+import type { CodeMessages, FIELD_TYPE } from '@swoosh/forms'
+import type { FieldErrorCode } from '@swoosh/shared'
 import type { Icon } from '@swoosh/ui'
 import type { AddressDataFragment } from '@/shared/graphql/generated'
 
@@ -7,6 +9,19 @@ export type AccountIconName = ComponentProps<typeof Icon>['name']
 export type AccountMenuLook = 'column' | 'tiles'
 
 export type Address = AddressDataFragment
+
+export type AddressFieldName = keyof Omit<Address, '__typename'>
+
+export interface AddressField {
+  type: typeof FIELD_TYPE.TEXT
+  name: AddressFieldName
+  label: string
+  autoComplete: string
+  placeholder: string
+  className?: string | undefined
+  check: (value: string) => FieldErrorCode | undefined
+  messages: CodeMessages
+}
 
 export interface ProfileValues {
   name: string
