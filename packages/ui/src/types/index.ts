@@ -39,7 +39,14 @@ export type {
   QuantityOptions,
 } from './quantity-input.types'
 export type { RatingInputProps, RatingProps } from './rating.types'
-export type { SliderArrowProps, SliderProps } from './slider.types'
+export type { StepDirection } from './step.types'
+export type {
+  SliderArrowProps,
+  SliderArrowsProps,
+  SliderDashesProps,
+  SliderDotsProps,
+  SliderProps,
+} from './slider.types'
 export type { BreadcrumbLink, BreadcrumbsProps } from './breadcrumbs.types'
 export type {
   PageSlot,

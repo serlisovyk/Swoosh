@@ -67,6 +67,11 @@ and the dashes appear after it, when not all slides fit. The CSS of the caller s
 arrows to its right. `hasDashes` shows the position and `hasArrows={false}` hides the arrows. A
 mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
 
+`variant="round"` puts two round arrows under the slides, and `hasDashes` becomes a column of dots
+that are buttons. The CSS of the caller places the arrows with `--slider-round-margin` and
+`--slider-round-align`; their size is `--slider-round-size`. Their row keeps its height before
+JavaScript, so nothing moves when they appear.
+
 One `<Toaster />` stands in the layout of an app; `toast.success(text)` and `toast.error(text)` show
 a message in it, from event handlers and effects. It moves into an open `<dialog>` by itself:
 everything outside a modal dialog is inert. A test that renders it calls `installPopoverStubs` too.

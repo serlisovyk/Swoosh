@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getSliderPosition, readSliderStops } from '@ui/utils'
+import type { StepDirection } from '@ui/types'
 
 export function useSlider(slideCount: number) {
   const listRef = useRef<HTMLUListElement>(null)
@@ -31,18 +32,27 @@ export function useSlider(slideCount: number) {
     return () => observer.disconnect()
   }, [slideCount])
 
-  function step(by: 1 | -1) {
+  function goTo(stop: number) {
     const list = listRef.current
 
     if (!list) return
 
-    const stops = readSliderStops(list)
-    const left = stops[getSliderPosition(stops, list.scrollLeft) + by]
+    const left = readSliderStops(list)[stop]
 
     if (left === undefined) return
 
     list.scrollTo({ left })
   }
 
-  return { listRef, stopCount, position, measure, step }
+  function step(direction: StepDirection) {
+    const list = listRef.current
+
+    if (!list) return
+
+    const stops = readSliderStops(list)
+
+    goTo(getSliderPosition(stops, list.scrollLeft) + direction)
+  }
+
+  return { listRef, stopCount, position, measure, step, goTo }
 }

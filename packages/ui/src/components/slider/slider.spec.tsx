@@ -30,6 +30,10 @@ function getArrow(name: 'Previous slide' | 'Next slide') {
   return screen.getByRole('button', { name })
 }
 
+function getDot(slide: number) {
+  return screen.getByRole('button', { name: `Show slide ${slide}` })
+}
+
 function isOff(name: 'Previous slide' | 'Next slide') {
   return getArrow(name).getAttribute('aria-disabled') === 'true'
 }
@@ -218,6 +222,48 @@ describe('Slider', () => {
     expect(getArrow('Next slide').getAttribute('aria-controls')).toBe(
       getList().id,
     )
+  })
+
+  test('puts the round arrows after the slides', () => {
+    render(
+      <Slider aria-label="Pairs" variant="round">
+        <span>First</span>
+        <span>Second</span>
+      </Slider>,
+    )
+
+    const order = getList().compareDocumentPosition(getArrow('Next slide'))
+
+    expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  test('moves to the slide of a round dot and marks it', () => {
+    render(
+      <Slider aria-label="Pairs" variant="round" hasDashes>
+        <span>First</span>
+        <span>Second</span>
+        <span>Third</span>
+      </Slider>,
+    )
+
+    fireEvent.click(getDot(3))
+
+    expect(getList().scrollLeft).toBe(600)
+    expect(getDot(3).getAttribute('aria-current')).toBe('true')
+    expect(getDot(1).hasAttribute('aria-current')).toBe(false)
+  })
+
+  test('has no accessibility violations with round controls', async () => {
+    const { container } = render(
+      <Slider aria-label="Pairs" variant="round" hasDashes>
+        <span>First</span>
+        <span>Second</span>
+      </Slider>,
+    )
+
+    const violations = await findViolations(container)
+
+    expect(violations).toEqual([])
   })
 
   test('has no accessibility violations', async () => {

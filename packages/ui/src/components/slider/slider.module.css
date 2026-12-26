@@ -2,9 +2,13 @@
   --slider-slide-width: 100%;
   --slider-gap: 0px;
   --slider-header-space: 16px;
+  --slider-round-size: 56px;
+  --slider-round-margin: 24px 0 0;
+  --slider-round-align: center;
 
   @media (width >= 1200px) {
     --slider-header-space: 40px;
+    --slider-round-size: 78px;
   }
 }
 
@@ -66,6 +70,82 @@
       (var(--slider-arrow-height) - var(--slider-arrow-length)) / 2
     );
     stroke-width: var(--slider-arrow-stroke);
+  }
+}
+
+.roundArrows {
+  --slider-round-gap: 16px;
+
+  position: relative;
+  display: flex;
+  gap: var(--slider-round-gap);
+  align-self: var(--slider-round-align);
+  height: var(--slider-round-size);
+  margin: var(--slider-round-margin);
+}
+
+.roundArrow {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  display: grid;
+  place-content: center;
+  width: var(--slider-round-size);
+  height: var(--slider-round-size);
+  padding: 0;
+  border: var(--border-width) solid var(--color-light-grey);
+  border-radius: 50%;
+  color: var(--color-dark-black);
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  & + & {
+    border-color: var(--color-frost);
+    background-color: var(--color-frost);
+  }
+
+  &:hover:not([aria-disabled='true']) {
+    border-color: var(--color-light-black);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-disabled);
+    cursor: default;
+  }
+}
+
+.dots {
+  --slider-dot-target: 24px;
+  --slider-dot-size: 6px;
+  --slider-dot-ring-gap: 3px;
+
+  position: absolute;
+  inset: 50% 0 auto auto;
+  display: flex;
+  flex-direction: column;
+  translate: 0 -50%;
+}
+
+.dot {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: grid;
+  place-content: center;
+  width: var(--slider-dot-target);
+  height: var(--slider-dot-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    border: calc(var(--slider-dot-size) / 2) solid var(--color-grey);
+    border-radius: 50%;
+  }
+
+  &[aria-current='true']::before {
+    border-color: var(--color-graphite);
+    outline: var(--border-width) solid var(--color-graphite);
+    outline-offset: var(--slider-dot-ring-gap);
   }
 }
 
@@ -156,6 +236,11 @@
 
 .storyCard {
   font-family: var(--font-family);
+}
+
+.storyRound {
+  --slider-round-margin: 16px 0 0;
+  --slider-round-align: flex-start;
 }
 
 .storyNarrow {
