@@ -70,6 +70,7 @@ export default defineConfig({
         'apps/web/**/*.{ts,tsx}',
         'apps/admin/**/*.{ts,tsx}',
         'packages/ui/**/*.{ts,tsx}',
+        'packages/forms/**/*.{ts,tsx}',
       ],
       plugins: ['react', 'jsx-a11y'],
       rules: {

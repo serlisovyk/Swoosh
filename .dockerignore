@@ -6,6 +6,7 @@ ai
 
 apps/admin
 apps/web
+packages/forms
 packages/ui
 
 **/node_modules
