@@ -9,6 +9,8 @@ export const API_FAILURE_MESSAGES: Partial<Record<string, string>> = {
   [API_FAILURE_CODE.FORBIDDEN]: 'You do not have access to this.',
   [API_FAILURE_CODE.UNAUTHORIZED]: 'Sign in to continue.',
   [API_FAILURE_CODE.NOT_FOUND]: 'We could not find this.',
+  [API_FAILURE_CODE.CAPTCHA_FAILED]:
+    'The check that you are not a robot failed. Try again.',
   [API_FAILURE_CODE.TOO_MANY_REQUESTS]:
     'Too many requests. Try again a little later.',
   [API_FAILURE_CODE.UNAVAILABLE]:

@@ -13,6 +13,7 @@ describe('toApiFailure', () => {
     ['FORBIDDEN', 'You do not have access to this.'],
     ['UNAUTHORIZED', 'Sign in to continue.'],
     ['NOT_FOUND', 'We could not find this.'],
+    ['CAPTCHA_FAILED', 'The check that you are not a robot failed. Try again.'],
     ['INTERNAL', 'Something went wrong. Try again.'],
     ['CONFLICT', 'Something went wrong. Try again.'],
   ])('gives the code %s its message', (code, message) => {
