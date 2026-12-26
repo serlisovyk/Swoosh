@@ -1,6 +1,11 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
-import { PageShell } from './page-shell'
+import { mockNextImage, mockPathname } from '@/tests/utils'
+
+mockPathname()
+await mockNextImage()
+
+const { PageShell } = await import('./page-shell')
 
 describe('PageShell', () => {
   test('starts with a link that skips to the main area', () => {
@@ -20,5 +25,15 @@ describe('PageShell', () => {
     const main = screen.getByRole('main')
 
     expect(main.textContent).toBe('Content')
+  })
+
+  test('puts the header, the footer and the notice around the page', () => {
+    render(<PageShell>Content</PageShell>)
+
+    expect(screen.getByRole('banner')).toBeDefined()
+    expect(screen.getByRole('contentinfo')).toBeDefined()
+    expect(
+      screen.getByRole('region', { name: 'This site uses cookies' }),
+    ).toBeDefined()
   })
 })
