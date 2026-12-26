@@ -4,7 +4,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 
 ## Components
 
-- One component per file. A component with real logic moves it to its own hook and keeps the markup.
+- One component per file, and every component in a folder of its own with an `index.tsx`. One that
+  belongs to another component lies in a folder inside that one: `button/button-content/`. Other
+  components do not import it from there.
+- A component with real logic moves it to its own hook and keeps the markup.
 - Props are an `interface` in `*.types.ts`. Callbacks are named `on<Action>`, local handlers
   `handle<Action>`.
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
@@ -106,8 +109,6 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 - The folder of a component holds the component, its styles, its tests, its stories and an
   `index.tsx`. Types, constants, hooks and helpers lie in `src/types`, `src/constants`, `src/hooks`
   and `src/utils`.
-- A component that belongs to another one lies in a folder of its own inside that one:
-  `button/button-content/`. Other components do not import it from there.
 
 ## Accessibility
 

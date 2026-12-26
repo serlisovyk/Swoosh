@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { getAriaCurrent } from '../../utils'
-import type { NavLinkProps } from '../../types'
+import { getAriaCurrent } from '../../../utils'
+import type { NavLinkProps } from '../../../types'
 
 export function CurrentLink(props: NavLinkProps) {
   const pathname = usePathname()
