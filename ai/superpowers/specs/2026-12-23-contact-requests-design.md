@@ -12,7 +12,7 @@ MY-847. A question from the contacts page reaches the shop and is not lost in th
 
 A `ContactRequest` has `id`, `name`, `email`, `message` and `createdAt`.
 
-`createContactRequest` needs the captcha and takes 5 calls in 5 minutes from one address.
+`createContactRequest` takes 5 calls in 5 minutes from one address.
 
 ## Fields
 

@@ -14,7 +14,7 @@ its end.
 
 An `IndividualOrder` has `id`, `name`, `phone`, `email`, `message`, `status` and `createdAt`.
 
-`createIndividualOrder` needs the captcha and takes 5 calls in 5 minutes from one address.
+`createIndividualOrder` takes 5 calls in 5 minutes from one address.
 
 ## Fields
 

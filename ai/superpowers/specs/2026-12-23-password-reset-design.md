@@ -9,8 +9,7 @@ MY-841. What a client of `/graphql` gets.
 | `requestPasswordReset(input)` | anyone | `true` | 5 in 5 minutes   |
 | `resetPassword(input)`        | anyone | `true` | 5 in 5 minutes   |
 
-- `requestPasswordReset` takes `email`, `resetPassword` takes `token` and `password`. Both need the
-  captcha.
+- `requestPasswordReset` takes `email`, `resetPassword` takes `token` and `password`.
 - A request answers in the same way and time whether the email has an account or not: it only queues
   a job. The job looks for the user, makes the token and writes the letter.
 - The password follows the rules of registration. A refused password leaves the link alive.

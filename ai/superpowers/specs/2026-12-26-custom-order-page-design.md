@@ -11,9 +11,9 @@ the browser.
 
 ## The form
 
-Name, phone and email are required, the message is not. With a captcha and a link to the privacy
-policy. Before sending, the fields are checked as the API checks them. A pasted phone keeps its
-digits only; an empty message is sent as `null`.
+Name, phone and email are required, the message is not. With a link to the privacy policy. Before
+sending, the fields are checked as the API checks them. A pasted phone keeps its digits only; an
+empty message is sent as `null`.
 
 For a signed-in buyer the name, the phone and the email are filled in from the account. Until the
 session is known a blank box stands in place of the form. A session that cannot be read gives an

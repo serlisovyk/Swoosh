@@ -14,7 +14,7 @@ mailing.
 
 A `NewsletterSubscription` has `id`, `email` and `createdAt`.
 
-`subscribeToNewsletter` needs the captcha and takes 5 calls in 5 minutes from one address.
+`subscribeToNewsletter` takes 5 calls in 5 minutes from one address.
 
 ## The address
 

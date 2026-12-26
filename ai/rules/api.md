@@ -152,8 +152,8 @@ A request goes one way: resolver or controller, service, repository.
   method with `@Throttle({ default: { limit, ttl } })`. The two usual ones are in
   `common/throttler`: `FIVE_PER_MINUTE_LIMIT`, as for a login, and `FIVE_PER_FIVE_MINUTES_LIMIT`, as
   for a registration.
-- An operation that anyone may call and a bot gains from, such as a login, a registration, a
-  password reset or a public form, is marked with `@Captcha()`.
+- `@Captcha()` stands on `login`, `register` and `createOrder` only. Another public operation, such
+  as a form or a password reset, has a stricter limit instead.
 
 ## Durations
 

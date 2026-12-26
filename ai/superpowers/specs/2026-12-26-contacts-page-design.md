@@ -20,9 +20,9 @@ in a new tab.
 
 ## The form
 
-Name, email and message, all required, with a captcha and a link to the privacy policy. Before
-sending, the fields are checked as the API checks them. A refusal keeps what was typed, an error of
-a field stands under it, and a second press while sending sends nothing.
+Name, email and message, all required, with a link to the privacy policy. Before sending, the fields
+are checked as the API checks them. A refusal keeps what was typed, an error of a field stands under
+it, and a second press while sending sends nothing.
 
 After sending, a card of thanks takes the place of the form and is announced. The next visit of the
 page shows an empty form.

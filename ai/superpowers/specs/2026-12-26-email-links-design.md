@@ -8,11 +8,11 @@ below.
 
 ## Pages
 
-- `/forgot-password`, linked as "Forgot password?" under the password of sign-in: email and captcha.
-  After success one text for any email replaces the form. A later visit shows the form again.
-- `/reset-password?token=…`: password, password again, captcha. After success: the password is
-  changed, a button to sign in, and the browser reads again who is signed in, without a message of
-  an ended session.
+- `/forgot-password`, linked as "Forgot password?" under the password of sign-in: email. After
+  success one text for any email replaces the form. A later visit shows the form again.
+- `/reset-password?token=…`: password, password again. After success: the password is changed, a
+  button to sign in, and the browser reads again who is signed in, without a message of an ended
+  session.
 - `/confirm-email?token=…` and `/confirm-email-change?token=…`: a button; opening sends nothing. A
   guest is asked to sign in and comes back with the token. While the session is unknown the panel is
   a skeleton. After success: a text, a link to the account, the session is read again.
@@ -30,8 +30,7 @@ below.
 
 - Rules are checked before the request; a refused password stands under its field and the link stays
   alive.
-- Too many requests, a refused captcha and an API that cannot be reached are announced as on
-  sign-in.
+- Too many requests and an API that cannot be reached are announced as on sign-in.
 - An email that another account took after the change was asked for has a screen of its own.
 
 ## Differences from the design
