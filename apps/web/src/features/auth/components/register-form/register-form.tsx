@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
-import { Button, Checkbox, Input, PasswordInput, PhoneInput } from '@swoosh/ui'
-import { ROUTES } from '@/shared/config'
+import { Button, Input, PasswordInput, PhoneInput } from '@swoosh/ui'
 import {
   Captcha,
+  ConsentCheckbox,
   FormFailure,
   useCaptcha,
   useForm,
@@ -88,16 +87,8 @@ export function RegisterForm() {
         required
         error={fieldMessages.repeatPassword}
       />
-      <Checkbox
-        label={
-          <>
-            I agree to the processing of my personal data as the{' '}
-            <Link href={ROUTES.PRIVACY}>privacy policy</Link> describes
-          </>
-        }
-        name="consent"
-        required
-        defaultChecked={values.consent === 'on'}
+      <ConsentCheckbox
+        isChecked={values.consent === 'on'}
         error={fieldMessages.consent}
       />
       <Captcha ref={captchaRef} />

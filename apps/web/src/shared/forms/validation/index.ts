@@ -1,4 +1,5 @@
 export {
+  checkConsent,
   checkEmail,
   checkName,
   checkPassword,

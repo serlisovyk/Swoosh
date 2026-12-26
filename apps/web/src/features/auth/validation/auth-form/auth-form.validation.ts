@@ -1,5 +1,5 @@
-import { FIELD_ERROR_CODE, type FieldErrorCode } from '@swoosh/shared'
 import {
+  checkConsent,
   checkEmail,
   checkName,
   checkPassword,
@@ -8,10 +8,6 @@ import {
   keepFailed,
   type FormValues,
 } from '@/shared/forms'
-
-function checkConsent(consent = ''): FieldErrorCode | undefined {
-  if (!consent) return FIELD_ERROR_CODE.REQUIRED
-}
 
 export function checkForgotPasswordForm({ email }: FormValues) {
   return keepFailed({ email: checkEmail(email) })

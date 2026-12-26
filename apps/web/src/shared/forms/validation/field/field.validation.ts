@@ -45,6 +45,10 @@ export function checkRepeatedPassword(
   if (repeatPassword !== password) return FIELD_ERROR_CODE.INVALID
 }
 
+export function checkConsent(consent = ''): FieldErrorCode | undefined {
+  if (!consent) return FIELD_ERROR_CODE.REQUIRED
+}
+
 export function keepFailed(checks: Record<string, FieldErrorCode | undefined>) {
   const errors: FieldErrors = {}
 
