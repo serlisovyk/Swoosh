@@ -6,9 +6,10 @@ and [the confirmation](2026-12-23-email-confirmation-design.md).
 
 ## Menu
 
-- Items: My account, Edit profile, My address, Favorites, Change password, Log out. A page that does
-  not exist has none.
-- The open page is marked, `aria-current`.
+- Items: My account, Edit profile, My orders, My address, Favorites, Change password, Log out. A
+  page that does not exist has none.
+- The open page is marked, `aria-current`; on the page of an order it is My orders
+  ([orders](2026-12-26-storefront-orders-design.md)).
 - From 1200px a column stands left of every page of the account.
 - From 768 to 1199px tiles stand above the content, without "My account".
 - Below 768px an inner page has the button "Open account menu", which opens the column in a drawer
