@@ -1,0 +1,34 @@
+.screen {
+  --screen-gap: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--screen-gap);
+}
+
+.panel {
+  --panel-gap: 20px;
+  --panel-padding: 20px;
+  --panel-width: 550px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--panel-gap);
+  box-sizing: border-box;
+  padding: var(--panel-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+
+  @media (width >= 1200px) {
+    --panel-padding: 40px;
+
+    max-width: var(--panel-width);
+  }
+}
+
+.form {
+  --form-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--form-gap);
+}

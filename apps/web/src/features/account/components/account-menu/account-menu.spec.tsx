@@ -40,16 +40,23 @@ describe('AccountMenu', () => {
       .getAllByRole('link')
       .map((link) => [link.textContent, link.getAttribute('href')])
 
-    expect(links).toEqual([['My account', '/account']])
+    expect(links).toEqual([
+      ['My account', '/account'],
+      ['Edit profile', '/account/profile'],
+    ])
     expect(within(menu).getByRole('button', { name: 'Log out' })).toBeDefined()
   })
 
-  test('marks the present page', () => {
-    renderMenu('/account')
+  test('marks the present page and no other', () => {
+    renderMenu('/account/profile')
 
-    const link = screen.getByRole('link', { name: 'My account' })
+    const menu = screen.getByRole('navigation', { name: 'Account menu' })
+    const marked = within(menu)
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('aria-current') === 'page')
+      .map((link) => link.textContent)
 
-    expect(link.getAttribute('aria-current')).toBe('page')
+    expect(marked).toEqual(['Edit profile'])
   })
 
   test('has no button of the drawer on the account home', () => {

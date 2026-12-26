@@ -104,6 +104,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   (email, password, name, phone) come from `@/shared/forms`.
 - React resets a form after its action: every field but a password takes `defaultValue`, or
   `defaultChecked`, from `values`.
+- A form goes back to its present values, without its errors, by a new `key`: React then builds it
+  anew. The state is `formKey`, the function that changes it `resetForm`.
 - The submit is a `Button` with `isLoading`, so a second press sends nothing.
 
 ## State and effects
