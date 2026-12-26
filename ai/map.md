@@ -63,7 +63,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
-| `apps/web/src/features`    | Home, 404 and errors, product cards, categories         |
+| `apps/web/src/features`    | Home, 404 and errors, cards, categories, catalog        |
 | `apps/web/src/shared`      | Header, menu, footer, shell, addresses, Apollo, styles  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
 | `apps/web/public`          | Logo and icons of the social networks                   |

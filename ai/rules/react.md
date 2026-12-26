@@ -9,6 +9,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   `handle<Action>`.
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
 - `condition && <Element />` for optional markup; a number is compared first: `count > 0 &&`.
+- A state such as empty, failed or not found is written in place while its markup takes one to three
+  lines; a longer one is a component of its own.
 - Markup is not kept in a variable next to the `return`: it is written in place or is a component of
   its own.
 - What opens and closes takes its state from `useOpen` of `@/shared/hooks`, not from a `useState` of
@@ -34,6 +36,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - Components of a feature, and of a folder of `shared` such as `layout`, lie in its `components/`,
   next to `hooks/`, `types/` and `utils/`, never mixed with them.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
+- A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
+  `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, next to `ROUTES`.
+- The parameters of the catalog are read and built by `utils/catalog-address` of `features/catalog`;
+  a value that fails its check is dropped. Another page links to a category by `ROUTES.CATEGORY`.
 
 ## Requests
 
