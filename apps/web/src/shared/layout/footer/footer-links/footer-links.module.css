@@ -1,0 +1,12 @@
+.links {
+  --links-gap: 15px;
+  --links-font-size: 14px;
+
+  display: grid;
+  gap: var(--links-gap);
+  margin: 0;
+  padding: 0;
+  font-size: var(--links-font-size);
+  line-height: var(--line-height-medium);
+  list-style: none;
+}

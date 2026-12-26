@@ -1,0 +1,10 @@
+h2.footerTitle {
+  --footer-title-gap: 15px;
+
+  margin-bottom: var(--footer-title-gap);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-medium);
+  color: color-mix(in srgb, var(--color-white) 55%, transparent);
+  text-transform: uppercase;
+}

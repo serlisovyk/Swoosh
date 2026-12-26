@@ -1,0 +1,22 @@
+.sections {
+  @media (width >= 768px) {
+    display: none;
+  }
+}
+
+.columns {
+  display: none;
+
+  @media (width >= 768px) {
+    display: grid;
+    grid-template-columns: minmax(0, 172fr) minmax(0, 150fr) minmax(0, 133fr);
+  }
+
+  @media (width >= 1200px) {
+    grid-template-columns: minmax(0, 240fr) minmax(0, 219fr) minmax(0, 247fr);
+  }
+}
+
+.title {
+  composes: footerTitle from '../../styles/footer-title.module.css';
+}

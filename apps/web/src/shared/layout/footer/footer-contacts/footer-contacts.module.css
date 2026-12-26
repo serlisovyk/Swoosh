@@ -1,0 +1,16 @@
+.contacts {
+  --contacts-gap: 6px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--contacts-gap);
+  align-items: center;
+  font-size: var(--font-size-small);
+  font-style: normal;
+  line-height: var(--line-height-small);
+  color: var(--color-white-dimmed);
+
+  @media (width >= 768px) {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,53 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { SHOP_NAME } from '@swoosh/shared'
+import { Heading } from '@swoosh/ui'
+import { ROUTES } from '@/shared/config'
+import { NavLink } from '../nav-link'
+import { FooterContacts } from './footer-contacts'
+import { FooterNavigation } from './footer-navigation'
+import { FooterSocial } from './footer-social'
+import styles from './footer.module.css'
+
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.main}>
+        <div className={styles.brand}>
+          <Link href={ROUTES.HOME} className={styles.logo}>
+            <Image
+              src="/logo-footer.svg"
+              alt={SHOP_NAME}
+              width={214}
+              height={44}
+              className={styles.logoPicture}
+            />
+          </Link>
+          <div className={styles.social}>
+            <FooterSocial />
+          </div>
+          <div className={styles.contacts}>
+            <FooterContacts />
+          </div>
+        </div>
+        <FooterNavigation />
+        <section className={styles.newsletter}>
+          <Heading level={2} className={styles.title}>
+            Newsletter
+          </Heading>
+          <p className={styles.text}>Subscribe to news and discounts</p>
+        </section>
+      </div>
+      <div className={styles.bottom}>
+        <div className={styles.bottomContent}>
+          <p className={styles.copyright}>
+            © 2026 {SHOP_NAME} - Online store of original sneakers
+          </p>
+          <NavLink href={ROUTES.PRIVACY} className={styles.privacy}>
+            Privacy policy
+          </NavLink>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,33 @@
+.networks {
+  --networks-gap: 9px;
+
+  display: flex;
+  gap: var(--networks-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 1200px) {
+    --networks-gap: 11px;
+  }
+}
+
+.network {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --network-size: 40px;
+
+  display: grid;
+  place-items: center;
+  width: var(--network-size);
+  height: var(--network-size);
+  background-color: color-mix(in srgb, var(--color-white) 4%, transparent);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-white) 14%, transparent);
+  }
+
+  @media (width >= 1200px) {
+    --network-size: 46px;
+  }
+}
