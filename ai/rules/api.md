@@ -123,7 +123,8 @@ A request goes one way: resolver or controller, service, repository.
 - A message about an event is a method of `TelegramService`, such as `sendRegistration`: callers
   give data, never text. Its text is in English and built in `common/telegram`; a fixed one is in
   `telegram.constants.ts`.
-- A message names no person: no name, email, phone or address.
+- A message names no person: no name, email, phone or address. It holds no text of a visitor.
+- A method that the demo data reaches has its twin in `MutedTelegramService` of `scripts/demo-data`.
 - The job of a message holds its text, as the job of a letter holds the letter.
 
 ## Files

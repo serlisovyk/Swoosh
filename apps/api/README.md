@@ -180,7 +180,8 @@ refusal; the reason is in the dashboard of Resend.
 
 ## Telegram
 
-A bot writes to one chat about the events of the shop, at the moment about each registration
+A bot writes to one chat about the events of the shop: a registration, an order, its payment and
+refund, a question, an individual order and a review
 ([spec](../../ai/superpowers/specs/2026-12-26-telegram-design.md)). It only sends and takes no
 commands. Its messages leave as background jobs. To get them:
 
