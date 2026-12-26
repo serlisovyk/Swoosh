@@ -1,0 +1,11 @@
+.ratio {
+  aspect-ratio: 330 / 390;
+
+  @media (width >= 768px) {
+    aspect-ratio: 350 / 370;
+  }
+
+  @media (width >= 1200px) {
+    aspect-ratio: 498 / 342;
+  }
+}

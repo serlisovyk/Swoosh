@@ -1,0 +1,35 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  & + .item {
+    border-top: var(--border-width) solid var(--color-light-grey);
+  }
+}
+
+.link {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --link-padding: 14px 0;
+  --link-gap: 12px;
+  --link-line-height: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: var(--link-gap);
+  padding: var(--link-padding);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--link-line-height);
+  color: var(--color-grey);
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &:hover,
+  &[aria-current='true'] {
+    color: var(--color-dark-black);
+  }
+}

@@ -9,4 +9,5 @@ export type {
   ProductPriceProps,
   ProductSliderProps,
   ProductSliderSkeletonProps,
+  ShownPhoto,
 } from './product-card.types'

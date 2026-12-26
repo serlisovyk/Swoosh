@@ -1,0 +1,3 @@
+.card {
+  composes: ratio from '@/features/blog/styles/card-ratio.module.css';
+}

@@ -1,0 +1,33 @@
+.drop {
+  --drop-padding: 6px 20px;
+
+  padding: var(--drop-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+
+  @media (width >= 768px) {
+    display: none;
+  }
+}
+
+.panel {
+  --panel-padding: 20px;
+  --panel-gap: 8px;
+
+  display: none;
+  padding: var(--panel-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+
+  @media (width >= 768px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--panel-gap);
+  }
+}
+
+h2.title {
+  --title-font-size: 23px;
+  --title-line-height: 27px;
+
+  font-size: var(--title-font-size);
+  line-height: var(--title-line-height);
+}

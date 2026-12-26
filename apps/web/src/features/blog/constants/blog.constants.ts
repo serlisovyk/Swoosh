@@ -6,6 +6,8 @@ export const ALL_ARTICLES_LABEL = 'All articles'
 
 export const ARTICLES_PAGE_SIZE = 10
 
+export const EAGER_ARTICLES = 2
+
 export const ARTICLES_MAX_PAGE = 10_000
 
 export const NO_ARTICLE_CODES: string[] = [
@@ -20,4 +22,11 @@ export const BLOG_TOPICS: Record<ArticleTopic, BlogTopic> = {
   [ArticleTopic.ARTICLES]: { slug: 'articles', label: 'Articles' },
   [ArticleTopic.TIPS]: { slug: 'tips', label: 'Tips' },
   [ArticleTopic.REVIEWS]: { slug: 'reviews', label: 'Reviews' },
+}
+
+export const SKELETON_ARTICLE_KEYS = ['first', 'second', 'third', 'fourth']
+
+export const ARTICLE_PHOTO_SIZES = {
+  CARD: '(width >= 1200px) 498px, (width >= 768px) 50vw, 100vw',
+  ARTICLE: '(width >= 1200px) 1015px, 100vw',
 }

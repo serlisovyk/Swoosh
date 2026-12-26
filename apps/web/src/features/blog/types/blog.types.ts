@@ -1,4 +1,7 @@
+import type { ShownPhoto } from '@/features/products'
 import type {
+  ArticleCardFragment,
+  ArticlesQuery,
   ArticleTopic,
   ArticleTopicsQuery,
 } from '@/shared/graphql/generated'
@@ -6,6 +9,8 @@ import type {
 export type BlogSearchParams = Record<string, string | string[] | undefined>
 
 export type ArticleTopicCounts = ArticleTopicsQuery['articleTopics']
+
+export type ArticlesPage = Pick<ArticlesQuery['articles'], 'total' | 'items'>
 
 export interface BlogTopic {
   slug: string
@@ -22,4 +27,38 @@ export interface TopicLink {
   href: string
   count: number
   isCurrent: boolean
+}
+
+export interface ArticlePhotoProps {
+  photo: ShownPhoto | null | undefined
+  sizes: string
+  className: string | undefined
+  isEager?: boolean
+}
+
+export interface ArticleCardProps {
+  article: ArticleCardFragment
+  isPhotoEager?: boolean
+}
+
+export interface ArticleResultsProps {
+  address: BlogAddress
+  articles: ArticlesPage | undefined
+}
+
+export interface PastLastPageProps {
+  address: BlogAddress
+}
+
+export interface TopicMenuProps {
+  links: TopicLink[]
+  className: string | undefined
+}
+
+export interface TopicListProps {
+  links: TopicLink[]
+}
+
+export interface BlogScreenProps {
+  searchParams: Promise<BlogSearchParams>
 }
