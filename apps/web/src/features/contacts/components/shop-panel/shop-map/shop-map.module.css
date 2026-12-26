@@ -1,0 +1,59 @@
+.map {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --pin-size: 40px;
+
+  position: relative;
+  display: block;
+  margin-inline: calc(-1 * var(--page-padding));
+  color: var(--color-light-black);
+  text-decoration: none;
+
+  @media (width >= 1200px) {
+    margin-inline: 0;
+  }
+}
+
+.picture {
+  --map-height: 508px;
+
+  display: block;
+  width: 100%;
+  height: var(--map-height);
+  object-fit: cover;
+}
+
+.marker {
+  --marker-gap: 8px;
+
+  position: absolute;
+  top: 45%;
+  right: var(--marker-gap);
+  left: calc(50% - var(--pin-size) / 2);
+  display: flex;
+  gap: var(--marker-gap);
+  align-items: center;
+  translate: 0 -50%;
+}
+
+.pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--pin-size);
+  height: var(--pin-size);
+  border-radius: 50%;
+  color: var(--color-white);
+  background-color: var(--color-red);
+}
+
+.address {
+  --address-padding: 4px 8px;
+
+  min-width: 0;
+  padding: var(--address-padding);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  background-color: var(--color-white);
+}

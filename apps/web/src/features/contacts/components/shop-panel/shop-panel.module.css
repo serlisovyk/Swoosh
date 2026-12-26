@@ -1,0 +1,16 @@
+.panel {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --panel-gap: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--panel-gap);
+  align-items: start;
+
+  @media (width >= 1200px) {
+    grid-template-columns: minmax(0, 455fr) minmax(0, 905fr);
+
+    --panel-gap: 0;
+  }
+}

@@ -1,0 +1,26 @@
+.screen {
+  --screen-spacing: 16px 64px;
+  --screen-gap: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--screen-gap);
+  padding-block: var(--screen-spacing);
+
+  @media (width >= 1200px) {
+    --screen-spacing: 24px 96px;
+    --screen-gap: 32px;
+  }
+}
+
+.title {
+  composes: container from '@/shared/styles/container.module.css';
+  display: flex;
+  flex-direction: column;
+  gap: var(--screen-gap);
+}
+
+.loading {
+  composes: container from '@/shared/styles/container.module.css';
+  margin-block: 0;
+}

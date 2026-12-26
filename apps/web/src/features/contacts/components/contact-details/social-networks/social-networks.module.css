@@ -1,0 +1,42 @@
+.social {
+  --social-gap: 24px;
+  --social-font-size: 14px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--social-gap);
+  align-items: center;
+  font-size: var(--social-font-size);
+  line-height: var(--line-height-medium);
+}
+
+.networks {
+  --networks-gap: 12px;
+
+  display: flex;
+  gap: var(--networks-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.network {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --network-size: 46px;
+  --network-background: #f6f6f6;
+
+  display: grid;
+  place-items: center;
+  width: var(--network-size);
+  height: var(--network-size);
+  background-color: var(--network-background);
+
+  &:hover {
+    background-color: var(--color-light-grey);
+  }
+}
+
+.icon {
+  filter: brightness(0);
+}

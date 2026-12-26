@@ -1,0 +1,13 @@
+.unavailable {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --unavailable-gap: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--unavailable-gap);
+}
+
+.message {
+  margin: 0;
+}

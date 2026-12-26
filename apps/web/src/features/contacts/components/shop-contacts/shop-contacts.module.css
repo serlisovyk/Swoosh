@@ -1,0 +1,21 @@
+.shops {
+  --content-width: 1360px;
+  --page-padding: 15px;
+  --panel-offset: 32px;
+
+  @media (width >= 768px) {
+    --page-padding: 25px;
+  }
+
+  @media (width >= 1200px) {
+    --panel-offset: 48px;
+  }
+
+  & [role='tablist'] {
+    padding-inline: max(var(--page-padding), 50% - var(--content-width) / 2);
+  }
+
+  & [role='tabpanel'] {
+    padding-top: var(--panel-offset);
+  }
+}
