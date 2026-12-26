@@ -1,0 +1,30 @@
+fragment CartFields on Cart {
+  items {
+    sizeId
+    name
+    slug
+    color
+    size
+    price
+    quantity
+    maxQuantity
+    state
+    sum
+    photo {
+      alt
+      sizes {
+        url
+        width
+      }
+    }
+  }
+  subtotal
+  discount
+  total
+}
+
+query Cart {
+  cart {
+    ...CartFields
+  }
+}

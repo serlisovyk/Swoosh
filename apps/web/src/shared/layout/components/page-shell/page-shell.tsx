@@ -4,7 +4,7 @@ import { Footer } from '../footer'
 import { Header } from '../header'
 import styles from './page-shell.module.css'
 
-export function PageShell({ children, catalogMenu }: PageShellProps) {
+export function PageShell({ children, catalogMenu, cartLink }: PageShellProps) {
   const mainContentId = 'main-content'
 
   return (
@@ -13,7 +13,7 @@ export function PageShell({ children, catalogMenu }: PageShellProps) {
         Skip to content
       </a>
       <CookieNotice />
-      <Header catalogMenu={catalogMenu} />
+      <Header catalogMenu={catalogMenu} cartLink={cartLink} />
       <main id={mainContentId} tabIndex={-1} className={styles.main}>
         {children}
       </main>

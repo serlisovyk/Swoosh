@@ -134,6 +134,15 @@ describe('Header', () => {
     expect(link.getAttribute('href')).toBe('/sign-in')
   })
 
+  test('has the cart link it is given in place of its own', () => {
+    render(<Header cartLink={<button type="button">Given cart</button>} />, {
+      wrapper: guest,
+    })
+
+    expect(screen.getByRole('button', { name: 'Given cart' })).toBeDefined()
+    expect(screen.queryByRole('link', { name: 'Cart' })).toBeNull()
+  })
+
   test('marks the icon of the open page', () => {
     usePathname.mockReturnValue('/cart')
 

@@ -3,6 +3,7 @@ import { SHOP_NAME } from '@swoosh/shared'
 import { Toaster } from '@swoosh/ui'
 import '@swoosh/ui/fonts.css'
 import '@swoosh/ui/tokens.css'
+import { CartIconLink } from '@/features/cart'
 import { CategoriesMenu } from '@/features/categories'
 import { ApolloProvider } from '@/shared/apollo'
 import { PageShell } from '@/shared/layout'
@@ -20,7 +21,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body>
         <ApolloProvider>
           <SessionProvider>
-            <PageShell catalogMenu={<CategoriesMenu />}>{children}</PageShell>
+            <PageShell
+              catalogMenu={<CategoriesMenu />}
+              cartLink={<CartIconLink />}
+            >
+              {children}
+            </PageShell>
           </SessionProvider>
           <Toaster />
         </ApolloProvider>

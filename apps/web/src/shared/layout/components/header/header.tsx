@@ -5,15 +5,16 @@ import { SHOP_NAME } from '@swoosh/shared'
 import { IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import { CATALOG_SECTION_LINKS, HEADER_PAGE_LINKS } from '../../constants'
-import type { CatalogMenuSlotProps } from '../../types'
+import type { HeaderProps } from '../../types'
 import { AccountIconLink } from '../account-icon-link'
 import { AccountTextLink } from '../account-text-link'
+import { CartLink } from '../cart-link'
 import { CatalogMenu } from '../catalog-menu'
 import { HeaderSearch } from '../header-search'
 import { NavLink } from '../nav-link'
 import styles from './header.module.css'
 
-export function Header({ catalogMenu }: CatalogMenuSlotProps) {
+export function Header({ catalogMenu, cartLink }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.topRow}>
@@ -58,12 +59,7 @@ export function Header({ catalogMenu }: CatalogMenuSlotProps) {
               icon="heart"
               aria-label="Favorites"
             />
-            <IconButtonLink
-              as={NavLink}
-              href={ROUTES.CART}
-              icon="handbag"
-              aria-label="Cart"
-            />
+            {cartLink ?? <CartLink />}
           </div>
         </div>
       </div>

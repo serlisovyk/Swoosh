@@ -12,6 +12,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   `handle<Action>`.
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
 - `condition && <Element />` for optional markup; a number is compared first: `count > 0 &&`.
+- A place that a prop may fill falls back to a component: `{cartLink ?? <CartLink />}`. With `&&` it
+  would stay empty without the prop.
 - A state such as empty, failed or not found is written in place while its markup takes one to three
   lines; a longer one is a component of its own.
 - Markup is not kept in a variable next to the `return`: it is written in place or is a component of

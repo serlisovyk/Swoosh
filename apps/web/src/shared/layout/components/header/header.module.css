@@ -161,6 +161,8 @@
 
   & a,
   & .search {
+    --counter-offset: 10px;
+
     width: var(--phone-icon-width);
 
     &[aria-current] {
@@ -179,6 +181,8 @@
 
     & a,
     & .search {
+      --counter-offset: 16px;
+
       width: var(--header-height);
       border-left: var(--line);
 
@@ -194,6 +198,10 @@
   }
 
   @media (width >= 1200px) {
+    & a {
+      --counter-offset: -3px;
+    }
+
     & .account {
       display: none;
     }

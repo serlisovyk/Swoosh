@@ -1,3 +1,4 @@
+export { CART, EMPTY_CART, RUNNER_LINE, TRAINER_LINE } from './cart.constants'
 export { ADDRESS } from './catalog.constants'
 export { BOOTS, SNEAKERS } from './categories.constants'
 export { DELIVERY } from './delivery.constants'
