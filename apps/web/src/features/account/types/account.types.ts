@@ -41,6 +41,10 @@ export interface LogOutButtonProps {
   onClick: (() => void) | undefined
 }
 
+export interface EmailNoticeProps {
+  text?: string
+}
+
 export interface AddressPanelProps extends PropsWithChildren {
   title: string | undefined
 }

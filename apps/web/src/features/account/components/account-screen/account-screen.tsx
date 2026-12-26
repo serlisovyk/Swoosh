@@ -3,7 +3,7 @@
 import { Heading } from '@swoosh/ui'
 import { useSession } from '@/shared/session'
 import { AccountMenuList } from '../account-menu-list'
-import { EmailNotice } from './email-notice'
+import { EmailNotice } from '../email-notice'
 import styles from './account-screen.module.css'
 
 export function AccountScreen() {

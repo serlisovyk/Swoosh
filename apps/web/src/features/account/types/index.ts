@@ -5,6 +5,7 @@ export type {
   Address,
   AddressFormProps,
   AddressPanelProps,
+  EmailNoticeProps,
   EmptyAddressProps,
   LogOutButtonProps,
   PasswordChangeValues,
