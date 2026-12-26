@@ -10,12 +10,13 @@ import type { User } from '@/modules/identity/users'
 import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { LocalJobsService } from './local-jobs.service'
 import { toSlug } from './demo-data.utils'
-import { putPhoto, readPhoto, toInput } from './seed.utils'
+import { putPhoto, toInput } from './seed.utils'
 import type {
   AccountReview,
   DemoAccounts,
   DemoData,
   PersonSeed,
+  ReadPicture,
 } from './demo-data.types'
 import { placeOrder } from './orders.seed'
 
@@ -42,13 +43,13 @@ async function uploadReviewPhotos(
   user: User,
   product: Product,
   { photoCount = 0 }: AccountReview,
-  photoFolder: string,
+  readPicture: ReadPicture,
 ): Promise<string[]> {
   const reviews = app.get(ReviewsService)
   const fileIds: string[] = []
 
   for (let number = 1; number <= photoCount; number += 1) {
-    const body = await readPhoto(photoFolder, `${product.slug}-${number}`)
+    const body = await readPicture(`${product.slug}-${number}`)
 
     const upload = await reviews.createUpload(user, {
       productId: product.id,
@@ -89,7 +90,7 @@ async function createReview(
   user: User,
   product: Product,
   seed: AccountReview,
-  photoFolder: string,
+  readPicture: ReadPicture,
 ): Promise<void> {
   const reviews = app.get(ReviewsService)
   const photoIds = await uploadReviewPhotos(
@@ -97,7 +98,7 @@ async function createReview(
     user,
     product,
     seed,
-    photoFolder,
+    readPicture,
   )
 
   const input = await toInput(CreateReviewInput, {
@@ -123,7 +124,7 @@ async function seedAccountReviews(
   person: PersonSeed,
   seeds: AccountReview[],
   authorId: string,
-  photoFolder: string,
+  readPicture: ReadPicture,
 ): Promise<number> {
   const reviews = app.get(ReviewsService)
   const found = await findProducts(
@@ -156,7 +157,7 @@ async function seedAccountReviews(
   })
 
   for (const { seed, product } of missing) {
-    await createReview(app, user, product, seed, photoFolder)
+    await createReview(app, user, product, seed, readPicture)
   }
 
   return missing.length
@@ -195,7 +196,7 @@ export async function seedReviews(
       person,
       seeds,
       adminId,
-      data.photoFolder,
+      data.readPicture,
     )
   }
 

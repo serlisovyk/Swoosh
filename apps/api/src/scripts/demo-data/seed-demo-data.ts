@@ -22,11 +22,11 @@ export async function seedDemoData(
     app,
     data.categories,
     categoryIds,
-    data.photoFolder,
+    data.readPicture,
   )
   logger.log(`Products created: ${products}`)
 
-  const articles = await seedArticles(app, data.articles, data.photoFolder)
+  const articles = await seedArticles(app, data)
   logger.log(`Articles created: ${articles}`)
 
   const reviews = await seedReviews(app, data, accounts)

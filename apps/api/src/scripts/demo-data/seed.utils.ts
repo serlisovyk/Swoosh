@@ -1,5 +1,3 @@
-import { readFile } from 'node:fs/promises'
-import { basename, join } from 'node:path'
 import type { INestApplicationContext } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { createValidationPipe, ValidationException } from '@/common/validation'
@@ -8,7 +6,7 @@ import {
   UploadsService,
   type Upload,
 } from '@/modules/platform/uploads'
-import { toPhotoPath } from './demo-data.utils'
+import type { ReadPicture } from './demo-data.types'
 
 export function toInput<T>(
   metatype: new () => T & object,
@@ -33,14 +31,6 @@ export async function createMissing<T>(
   }
 }
 
-export function readPhoto(folder: string, picture: string) {
-  const path = toPhotoPath(picture)
-
-  if (!path) throw new Error(`The list has no photo for ${picture}`)
-
-  return readFile(join(folder, basename(path)))
-}
-
 export async function putPhoto(
   { url }: Upload,
   body: Buffer<ArrayBuffer>,
@@ -56,11 +46,11 @@ export async function putPhoto(
 
 export async function uploadPhoto(
   app: INestApplicationContext,
-  folder: string,
+  readPicture: ReadPicture,
   picture: string,
 ): Promise<string> {
   const uploads = app.get(UploadsService)
-  const body = await readPhoto(folder, picture)
+  const body = await readPicture(picture)
 
   const upload = await uploads.createUpload({
     contentType: IMAGE_TYPE.JPEG,

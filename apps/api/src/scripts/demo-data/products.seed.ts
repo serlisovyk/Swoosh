@@ -7,7 +7,7 @@ import {
 import { LocalJobsService } from './local-jobs.service'
 import { toPhotos, toProductFields, toStock } from './demo-data.utils'
 import { createMissing, toInput, uploadPhoto } from './seed.utils'
-import type { CategorySeed, ProductSeed } from './demo-data.types'
+import type { CategorySeed, ProductSeed, ReadPicture } from './demo-data.types'
 
 async function saveStock(
   products: ProductsService,
@@ -30,7 +30,7 @@ async function createProduct(
   app: INestApplicationContext,
   seed: ProductSeed,
   categoryId: string,
-  photoFolder: string,
+  readPicture: ReadPicture,
 ): Promise<boolean> {
   const products = app.get(ProductsService)
   const input = await toInput(ProductInput, toProductFields(seed, categoryId))
@@ -43,7 +43,7 @@ async function createProduct(
 
   const photos = await Promise.all(
     toPhotos(seed).map(async ({ picture, alt }) => ({
-      fileId: await uploadPhoto(app, photoFolder, picture),
+      fileId: await uploadPhoto(app, readPicture, picture),
       alt,
     })),
   )
@@ -60,7 +60,7 @@ export async function seedProducts(
   app: INestApplicationContext,
   categories: CategorySeed[],
   categoryIds: Map<string, string>,
-  photoFolder: string,
+  readPicture: ReadPicture,
 ): Promise<number> {
   let count = 0
 
@@ -70,7 +70,7 @@ export async function seedProducts(
     if (!categoryId) throw new Error(`No category with the slug ${slug}`)
 
     for (const seed of products) {
-      const isCreated = await createProduct(app, seed, categoryId, photoFolder)
+      const isCreated = await createProduct(app, seed, categoryId, readPicture)
 
       if (isCreated) count += 1
     }

@@ -1,6 +1,3 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { basename, join } from 'node:path'
 import { Logger, type INestApplicationContext } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import {
@@ -22,7 +19,6 @@ import {
 } from '@/scripts/demo-data/data'
 import { DemoDataModule } from '@/scripts/demo-data/demo-data.module'
 import type { DemoData } from '@/scripts/demo-data/demo-data.types'
-import { toPhotoPath, toPhotos } from '@/scripts/demo-data/demo-data.utils'
 import { seedDemoData } from '@/scripts/demo-data/seed-demo-data'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 
@@ -33,7 +29,7 @@ const categories = CATEGORIES.map((category) => ({
   products: category.products.filter(({ name }) => names.includes(name)),
 })).filter(({ products }) => products.length > 0)
 
-const data: Omit<DemoData, 'photoFolder'> = {
+const data: Omit<DemoData, 'readPicture'> = {
   categories,
   articles: [
     {
@@ -63,34 +59,20 @@ const data: Omit<DemoData, 'photoFolder'> = {
   promoCode: PROMO_CODE,
 }
 
-async function writePhotos(folder: string): Promise<void> {
-  const create = {
-    width: 8,
-    height: 8,
-    channels: 3,
-    background: 'red',
-  } as const
-  const picture = await sharp({ create }).jpeg().toBuffer()
-
-  const paths = categories.flatMap(({ products }) =>
-    products.flatMap((product) =>
-      toPhotos(product).map((photo) => toPhotoPath(photo.picture) ?? ''),
-    ),
-  )
-
-  for (const path of paths) {
-    await writeFile(join(folder, basename(path)), picture)
-  }
-}
-
 describe('seedDemoData', () => {
   let app: INestApplicationContext
   let database: DatabaseService
-  let photoFolder: string
+  let picture: Buffer<ArrayBuffer>
 
   beforeAll(async () => {
-    photoFolder = await mkdtemp(join(tmpdir(), 'demo-photos-'))
-    await writePhotos(photoFolder)
+    const create = {
+      width: 8,
+      height: 8,
+      channels: 3,
+      background: 'red',
+    } as const
+
+    picture = await sharp({ create }).jpeg().toBuffer()
 
     app = await NestFactory.createApplicationContext(DemoDataModule, {
       logger: false,
@@ -102,11 +84,14 @@ describe('seedDemoData', () => {
 
   afterAll(async () => {
     await app.close()
-    await rm(photoFolder, { recursive: true })
   })
 
+  function readPicture(): Promise<Buffer<ArrayBuffer>> {
+    return Promise.resolve(picture)
+  }
+
   function seed(): Promise<void> {
-    return seedDemoData(app, { ...data, photoFolder }, 'long-enough')
+    return seedDemoData(app, { ...data, readPicture }, 'long-enough')
   }
 
   async function read(query: string): Promise<object[]> {

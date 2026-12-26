@@ -3,12 +3,12 @@ import { ArticleInput, BlogService } from '@/modules/blog'
 import { LocalJobsService } from './local-jobs.service'
 import { toAlt, toArticleText, toSlug } from './demo-data.utils'
 import { createMissing, toInput, uploadPhoto } from './seed.utils'
-import type { ArticleSeed } from './demo-data.types'
+import type { ArticleSeed, DemoData } from './demo-data.types'
 
 async function createArticle(
   app: INestApplicationContext,
   seed: ArticleSeed,
-  photoFolder: string,
+  { categories, readPicture }: DemoData,
 ): Promise<boolean> {
   const blog = app.get(BlogService)
   const { title, summary, topic, paragraphs, pictures = [] } = seed
@@ -26,13 +26,13 @@ async function createArticle(
   if (!created) return false
 
   const cover = {
-    fileId: await uploadPhoto(app, photoFolder, seed.cover),
-    alt: toAlt(seed.cover),
+    fileId: await uploadPhoto(app, readPicture, seed.cover),
+    alt: toAlt(categories, seed.cover),
   }
 
   const photos = await Promise.all(
     pictures.map(async ({ picture, alt }) => ({
-      fileId: await uploadPhoto(app, photoFolder, picture),
+      fileId: await uploadPhoto(app, readPicture, picture),
       alt,
     })),
   )
@@ -52,13 +52,12 @@ async function createArticle(
 
 export async function seedArticles(
   app: INestApplicationContext,
-  seeds: ArticleSeed[],
-  photoFolder: string,
+  data: DemoData,
 ): Promise<number> {
   let count = 0
 
-  for (const seed of seeds) {
-    const isCreated = await createArticle(app, seed, photoFolder)
+  for (const seed of data.articles) {
+    const isCreated = await createArticle(app, seed, data)
 
     if (isCreated) count += 1
   }

@@ -9,6 +9,8 @@ export type PhotoView = keyof typeof VIEW_TEXTS
 
 export type ColorKey = keyof typeof COLORS
 
+export type ReadPicture = (picture: string) => Promise<Buffer<ArrayBuffer>>
+
 export interface VariantSeed {
   color: ColorKey
   look: string
@@ -89,7 +91,7 @@ export interface DemoData {
   customerCompletedProducts: string[]
   customerOpenProducts: string[]
   promoCode: PromoCodeSeed
-  photoFolder: string
+  readPicture: ReadPicture
 }
 
 export interface PromoCodeSeed {

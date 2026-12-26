@@ -22,11 +22,11 @@ import {
 } from '@/scripts/demo-data/data'
 import {
   toArticleText,
-  toPhotoPath,
   toPhotos,
   toProductFields,
   toSlug,
 } from '@/scripts/demo-data/demo-data.utils'
+import { toPhotoPath } from '@/scripts/demo-data/download-photos.utils'
 
 const products = CATEGORIES.flatMap((category) => category.products)
 

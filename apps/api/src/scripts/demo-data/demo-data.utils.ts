@@ -11,8 +11,7 @@ import {
   WELL_STOCKED_EXTRA,
   WELL_STOCKED_SIZE,
 } from './demo-data.constants'
-import type { PhotoSeed, ProductSeed } from './demo-data.types'
-import { CATEGORIES, PRODUCT_PHOTOS } from './data'
+import type { CategorySeed, PhotoSeed, ProductSeed } from './demo-data.types'
 
 export function toSlug(name: string): string {
   return name
@@ -70,13 +69,6 @@ export function toPhotos({ name, variants }: ProductSeed): PhotoSeed[] {
     .map((alt, index) => ({ picture: `${slug}-${index + 1}`, alt }))
 }
 
-export function toPhotoPath(picture: string): string | undefined {
-  const end = picture.lastIndexOf('-')
-  const paths = PRODUCT_PHOTOS[picture.slice(0, end)]
-
-  return paths?.[Number(picture.slice(end + 1)) - 1]
-}
-
 export function toArticleText(paragraphs: string[], fileIds: string[]): string {
   return paragraphs
     .join('\n\n')
@@ -85,10 +77,10 @@ export function toArticleText(paragraphs: string[], fileIds: string[]): string {
     })
 }
 
-export function toAlt(picture: string): string {
-  const found = CATEGORIES.flatMap(({ products }) =>
-    products.flatMap((product) => toPhotos(product)),
-  ).find((photo) => photo.picture === picture)
+export function toAlt(categories: CategorySeed[], picture: string): string {
+  const found = categories
+    .flatMap(({ products }) => products.flatMap((product) => toPhotos(product)))
+    .find((photo) => photo.picture === picture)
 
   if (!found) throw new Error(`No product has the photo ${picture}`)
 

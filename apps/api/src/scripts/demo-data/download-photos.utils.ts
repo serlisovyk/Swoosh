@@ -1,10 +1,27 @@
-import { access, mkdir, rename, writeFile } from 'node:fs/promises'
+import { access, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import {
   DOWNLOAD_TIMEOUT,
   DOWNLOADS_AT_ONCE,
+  PHOTO_FOLDER,
   PHOTO_SOURCE,
 } from './demo-data.constants'
+import { PRODUCT_PHOTOS } from './data'
+
+export function toPhotoPath(picture: string): string | undefined {
+  const end = picture.lastIndexOf('-')
+  const paths = PRODUCT_PHOTOS[picture.slice(0, end)]
+
+  return paths?.[Number(picture.slice(end + 1)) - 1]
+}
+
+export function readDownloadedPhoto(picture: string) {
+  const path = toPhotoPath(picture)
+
+  if (!path) throw new Error(`The list has no photo for ${picture}`)
+
+  return readFile(join(PHOTO_FOLDER, basename(path)))
+}
 
 async function downloadPhoto(path: string, folder: string): Promise<void> {
   const file = join(folder, basename(path))

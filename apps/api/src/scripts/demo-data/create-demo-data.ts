@@ -4,7 +4,7 @@ import { DrizzleQueryError } from 'drizzle-orm'
 import { ValidationException } from '@/common/validation'
 import { DemoDataModule } from './demo-data.module'
 import { findRefusal } from './demo-guard.utils'
-import { downloadPhotos } from './download-photos.utils'
+import { downloadPhotos, readDownloadedPhoto } from './download-photos.utils'
 import { PHOTO_FOLDER } from './demo-data.constants'
 import {
   ADMIN,
@@ -52,7 +52,7 @@ async function createDemoData(): Promise<void> {
       customerCompletedProducts: CUSTOMER_COMPLETED_PRODUCTS,
       customerOpenProducts: CUSTOMER_OPEN_PRODUCTS,
       promoCode: PROMO_CODE,
-      photoFolder: PHOTO_FOLDER,
+      readPicture: readDownloadedPhoto,
     }
 
     await seedDemoData(app, data, process.env.DEMO_PASSWORD)
