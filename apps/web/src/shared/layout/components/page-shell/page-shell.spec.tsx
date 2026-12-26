@@ -1,17 +1,24 @@
 import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
-import { installDialogStubs, mockNextImage, mockPathname } from '@/tests/utils'
+import {
+  createSessionWrapper,
+  installDialogStubs,
+  mockNextImage,
+  mockPathname,
+} from '@/tests/utils'
 
 mockPathname()
 await mockNextImage()
 
 const { PageShell } = await import('./page-shell')
 
+const wrapper = createSessionWrapper()
+
 describe('PageShell', () => {
   beforeAll(installDialogStubs)
 
   test('starts with a link that skips to the main area', () => {
-    render(<PageShell>Content</PageShell>)
+    render(<PageShell>Content</PageShell>, { wrapper })
 
     const skipLink = screen.getByRole('link', { name: 'Skip to content' })
     const target = screen.getByRole('main')
@@ -22,7 +29,7 @@ describe('PageShell', () => {
   })
 
   test('shows the page in the main area', () => {
-    render(<PageShell>Content</PageShell>)
+    render(<PageShell>Content</PageShell>, { wrapper })
 
     const main = screen.getByRole('main')
 
@@ -30,7 +37,7 @@ describe('PageShell', () => {
   })
 
   test('puts the header, the footer and the notice around the page', () => {
-    render(<PageShell>Content</PageShell>)
+    render(<PageShell>Content</PageShell>, { wrapper })
 
     expect(screen.getByRole('banner')).toBeDefined()
     expect(screen.getByRole('contentinfo')).toBeDefined()

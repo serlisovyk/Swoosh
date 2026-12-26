@@ -7,12 +7,18 @@ import {
   test,
 } from '@jest/globals'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { BOOTS, SNEAKERS } from '@/tests/constants'
-import { installDialogStubs, mockPathname } from '@/tests/utils'
+import { BOOTS, LOGGED_IN, SNEAKERS } from '@/tests/constants'
+import {
+  createSessionWrapper,
+  installDialogStubs,
+  mockPathname,
+} from '@/tests/utils'
 
 mockPathname()
 
 const { CatalogMenu } = await import('./catalog-menu')
+
+const wrapper = createSessionWrapper()
 
 const togglePopover = jest.fn<(force?: boolean) => boolean>()
 
@@ -59,7 +65,7 @@ describe('CatalogMenu', () => {
   beforeEach(() => void togglePopover.mockClear())
 
   test('has the categories and the collections under the button', () => {
-    render(<CatalogMenu categories={[SNEAKERS, BOOTS]} />)
+    render(<CatalogMenu categories={[SNEAKERS, BOOTS]} />, { wrapper })
 
     const { panel } = getPanel()
 
@@ -77,7 +83,7 @@ describe('CatalogMenu', () => {
   test.each([undefined, []])(
     'leads to the whole catalog with the categories %j',
     (categories) => {
-      render(<CatalogMenu categories={categories} />)
+      render(<CatalogMenu categories={categories} />, { wrapper })
 
       const { panel } = getPanel()
 
@@ -91,7 +97,7 @@ describe('CatalogMenu', () => {
   )
 
   test('closes the panel under the button by a link', () => {
-    render(<CatalogMenu categories={[SNEAKERS]} />)
+    render(<CatalogMenu categories={[SNEAKERS]} />, { wrapper })
 
     const { panel } = getPanel()
 
@@ -106,6 +112,7 @@ describe('CatalogMenu', () => {
         <CatalogMenu />
         <button type="button">Outside</button>
       </>,
+      { wrapper },
     )
 
     const { button } = getPanel()
@@ -118,7 +125,7 @@ describe('CatalogMenu', () => {
   })
 
   test('keeps the panel while the focus stays in the menu or nowhere', () => {
-    render(<CatalogMenu />)
+    render(<CatalogMenu />, { wrapper })
 
     const { button, panel } = getPanel()
 
@@ -131,7 +138,7 @@ describe('CatalogMenu', () => {
   })
 
   test('opens a panel from the side by the burger', () => {
-    render(<CatalogMenu categories={[SNEAKERS]} />)
+    render(<CatalogMenu categories={[SNEAKERS]} />, { wrapper })
 
     const burger = getBurger()
 
@@ -160,7 +167,7 @@ describe('CatalogMenu', () => {
   })
 
   test('closes the panel from the side when a search is sent', () => {
-    render(<CatalogMenu />)
+    render(<CatalogMenu />, { wrapper })
 
     fireEvent.click(getBurger())
     fireEvent.submit(
@@ -170,8 +177,20 @@ describe('CatalogMenu', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  test('leads a signed-in person to their account from the side', () => {
+    render(<CatalogMenu />, {
+      wrapper: createSessionWrapper(LOGGED_IN),
+    })
+
+    fireEvent.click(getBurger())
+
+    const drawer = screen.getByRole('dialog', { name: 'Catalog' })
+
+    expect(readLinks(drawer).at(-1)).toEqual(['Account', '/account'])
+  })
+
   test('has no section of categories when there are none', () => {
-    render(<CatalogMenu />)
+    render(<CatalogMenu />, { wrapper })
 
     fireEvent.click(getBurger())
 
@@ -179,7 +198,7 @@ describe('CatalogMenu', () => {
   })
 
   test('closes the panel from the side by a link', () => {
-    render(<CatalogMenu />)
+    render(<CatalogMenu />, { wrapper })
 
     const burger = getBurger()
 

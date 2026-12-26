@@ -1,18 +1,27 @@
 import { lazy } from 'react'
 import { beforeAll, describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { installDialogStubs, mockNextImage, mockPathname } from '@/tests/utils'
+import { LOADING, LOGGED_IN, UNAVAILABLE } from '@/tests/constants'
+import {
+  createSessionWrapper,
+  installDialogStubs,
+  mockNextImage,
+  mockPathname,
+} from '@/tests/utils'
 
 const usePathname = mockPathname()
 await mockNextImage()
 
 const { Header } = await import('./header')
 
+const guest = createSessionWrapper()
+const signedIn = createSessionWrapper(LOGGED_IN)
+
 describe('Header', () => {
   beforeAll(installDialogStubs)
 
   test('leads home through its logo', () => {
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const logo = screen.getByRole('link', { name: 'Swoosh Store' })
 
@@ -20,7 +29,7 @@ describe('Header', () => {
   })
 
   test('has the links to the pages', () => {
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const links = within(
       screen.getByRole('navigation', { name: 'Pages' }),
@@ -39,7 +48,7 @@ describe('Header', () => {
   })
 
   test('has the menu and the parts of the catalog in its navigation', () => {
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const navigation = within(
       screen.getByRole('navigation', { name: 'Catalog' }),
@@ -57,7 +66,9 @@ describe('Header', () => {
   })
 
   test('has the menu it is given in place of its own', () => {
-    render(<Header catalogMenu={<button type="button">Given menu</button>} />)
+    render(<Header catalogMenu={<button type="button">Given menu</button>} />, {
+      wrapper: guest,
+    })
 
     const navigation = within(
       screen.getByRole('navigation', { name: 'Catalog' }),
@@ -70,7 +81,7 @@ describe('Header', () => {
   test('has its own menu while the one it is given loads', () => {
     const Loading = lazy(() => new Promise<never>(() => {}))
 
-    render(<Header catalogMenu={<Loading />} />)
+    render(<Header catalogMenu={<Loading />} />, { wrapper: guest })
 
     const buttons = screen.getAllByRole('button', { name: 'Catalog' })
 
@@ -79,11 +90,11 @@ describe('Header', () => {
 
   test.each([
     ['Sign in / Register', '/sign-in'],
-    ['Account', '/account'],
+    ['Account', '/sign-in'],
     ['Favorites', '/favorites'],
     ['Cart', '/cart'],
   ])('links "%s" to %s', (name, address) => {
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const link = screen.getByRole('link', { name })
 
@@ -91,17 +102,42 @@ describe('Header', () => {
   })
 
   test('opens the search by its magnifier', () => {
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const magnifier = screen.getByRole('button', { name: 'Open search' })
 
     expect(magnifier.hasAttribute('popovertarget')).toBe(true)
   })
 
+  test('leads a signed-in person to their account, by text and by icon', () => {
+    render(<Header />, { wrapper: signedIn })
+
+    const links = screen.getAllByRole('link', { name: 'Account' })
+
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/account',
+      '/account',
+    ])
+    expect(
+      screen.queryByRole('link', { name: 'Sign in / Register' }),
+    ).toBeNull()
+  })
+
+  test.each([
+    ['loading', LOADING],
+    ['unavailable', UNAVAILABLE],
+  ])('looks as for a guest while the session is %s', (_state, session) => {
+    render(<Header />, { wrapper: createSessionWrapper(session) })
+
+    const link = screen.getByRole('link', { name: 'Sign in / Register' })
+
+    expect(link.getAttribute('href')).toBe('/sign-in')
+  })
+
   test('marks the icon of the open page', () => {
     usePathname.mockReturnValue('/cart')
 
-    render(<Header />)
+    render(<Header />, { wrapper: guest })
 
     const cart = screen.getByRole('link', { name: 'Cart' })
 

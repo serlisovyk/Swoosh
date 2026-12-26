@@ -9,9 +9,11 @@ export const INFORMATION_LINKS = [
 ]
 
 export const SIGN_IN_LINK = {
-  LABEL: 'Sign in / Register',
-  HREF: ROUTES.SIGN_IN,
-} as const
+  label: 'Sign in / Register',
+  href: ROUTES.SIGN_IN,
+}
+
+export const ACCOUNT_LINK = { label: 'Account', href: ROUTES.ACCOUNT }
 
 export const ALL_PRODUCTS_LINK = { label: 'All products', href: ROUTES.CATALOG }
 
@@ -36,11 +38,6 @@ export const HEADER_PAGE_LINKS = [
   { label: 'Custom order', href: ROUTES.CUSTOM_ORDER },
 ]
 
-export const MENU_PAGE_LINKS = [
-  ...HEADER_PAGE_LINKS,
-  { label: SIGN_IN_LINK.LABEL, href: SIGN_IN_LINK.HREF },
-]
-
 export const FOOTER_COLUMNS = [
   { id: 'information', title: 'Information', links: INFORMATION_LINKS },
   {
@@ -55,7 +52,7 @@ export const FOOTER_COLUMNS = [
     id: 'store',
     title: 'Store',
     links: [
-      { label: 'Account', href: ROUTES.ACCOUNT },
+      ACCOUNT_LINK,
       { label: 'Favorites', href: ROUTES.FAVORITES },
       { label: 'Cart', href: ROUTES.CART },
     ],

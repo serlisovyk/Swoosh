@@ -1,7 +1,11 @@
 import { beforeAll, describe, expect, jest, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { SNEAKERS } from '@/tests/constants'
-import { installDialogStubs, mockPathname } from '@/tests/utils'
+import {
+  createSessionWrapper,
+  installDialogStubs,
+  mockPathname,
+} from '@/tests/utils'
 import type { getCategories } from '../../api'
 
 const readCategories = jest.fn<typeof getCategories>()
@@ -13,13 +17,15 @@ mockPathname()
 
 const { CategoriesMenu } = await import('./categories-menu')
 
+const wrapper = createSessionWrapper()
+
 describe('CategoriesMenu', () => {
   beforeAll(installDialogStubs)
 
   test('has a link to each category of the API', async () => {
     readCategories.mockResolvedValue([SNEAKERS])
 
-    render(await CategoriesMenu())
+    render(await CategoriesMenu(), { wrapper })
 
     const link = screen.getByRole('link', { name: 'Sneakers' })
 
@@ -29,7 +35,7 @@ describe('CategoriesMenu', () => {
   test('leads to the whole catalog when the API cannot be read', async () => {
     readCategories.mockResolvedValue(undefined)
 
-    render(await CategoriesMenu())
+    render(await CategoriesMenu(), { wrapper })
 
     const link = screen.getByRole('link', { name: 'All products' })
 

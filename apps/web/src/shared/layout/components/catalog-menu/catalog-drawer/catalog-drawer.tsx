@@ -3,11 +3,12 @@
 import { Drawer, Icon } from '@swoosh/ui'
 import { SearchForm } from '@/shared/components'
 import { useOpen } from '@/shared/hooks'
+import { useAccountLink } from '../../../hooks'
 import {
   ALL_PRODUCTS_LINK,
   CATALOG_SECTION_LINKS,
+  HEADER_PAGE_LINKS,
   MENU_COLLECTION_LINKS,
-  MENU_PAGE_LINKS,
 } from '../../../constants'
 import type { CatalogMenuPartProps } from '../../../types'
 import { MenuLinks } from '../menu-links'
@@ -16,6 +17,7 @@ import styles from './catalog-drawer.module.css'
 
 export function CatalogDrawer({ categoryLinks }: CatalogMenuPartProps) {
   const { isOpen, open, close } = useOpen()
+  const accountLink = useAccountLink()
 
   return (
     <>
@@ -43,7 +45,7 @@ export function CatalogDrawer({ categoryLinks }: CatalogMenuPartProps) {
           onFollow={close}
         />
         <MenuLinks
-          links={MENU_PAGE_LINKS}
+          links={[...HEADER_PAGE_LINKS, accountLink]}
           className={styles.pages}
           onFollow={close}
         />

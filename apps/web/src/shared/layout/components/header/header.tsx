@@ -2,14 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
-import { Icon, IconButtonLink } from '@swoosh/ui'
+import { IconButtonLink } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
-import {
-  CATALOG_SECTION_LINKS,
-  HEADER_PAGE_LINKS,
-  SIGN_IN_LINK,
-} from '../../constants'
+import { CATALOG_SECTION_LINKS, HEADER_PAGE_LINKS } from '../../constants'
 import type { CatalogMenuSlotProps } from '../../types'
+import { AccountIconLink } from '../account-icon-link'
+import { AccountTextLink } from '../account-text-link'
 import { CatalogMenu } from '../catalog-menu'
 import { HeaderSearch } from '../header-search'
 import { NavLink } from '../nav-link'
@@ -29,10 +27,7 @@ export function Header({ catalogMenu }: CatalogMenuSlotProps) {
               ))}
             </ul>
           </nav>
-          <NavLink href={SIGN_IN_LINK.HREF} className={styles.signIn}>
-            <Icon name="user" />
-            {SIGN_IN_LINK.LABEL}
-          </NavLink>
+          <AccountTextLink className={styles.signIn} />
         </div>
       </div>
       <div className={styles.mainRow}>
@@ -55,13 +50,7 @@ export function Header({ catalogMenu }: CatalogMenuSlotProps) {
             </ul>
           </nav>
           <div className={styles.actions}>
-            <IconButtonLink
-              as={NavLink}
-              href={ROUTES.ACCOUNT}
-              icon="user"
-              aria-label="Account"
-              className={styles.account}
-            />
+            <AccountIconLink className={styles.account} />
             <HeaderSearch className={styles.search} />
             <IconButtonLink
               as={NavLink}

@@ -9,4 +9,5 @@ export type {
   MenuLinksProps,
 } from './catalog-menu.types'
 export type { CatalogMenuSlotProps, PageShellProps } from './page-shell.types'
+export type { AccountLinkProps } from './account-link.types'
 export type { HeaderSearchProps } from './header-search.types'
