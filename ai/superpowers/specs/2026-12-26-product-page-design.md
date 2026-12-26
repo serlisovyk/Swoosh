@@ -9,9 +9,10 @@ Where a person decides whether to buy the pair. Its address is `/products/<slug>
   they stand in two columns, below that in one row that scrolls sideways. One photo has no small
   ones. A photo without copies is not shown; without any photo the box says "No photo".
 - The badges of the card on the large photo.
-- The name, the description cut to three lines with the link "Full description", the colors, the
-  price and the old price.
-- A product withdrawn from sale has "No longer on sale" in place of the price, and no badges.
+- The name, the description cut to three lines with the link "Full description", the choice of
+  [a color and a size](2026-12-26-color-and-size-design.md), the price and the old price.
+- A product withdrawn from sale shows its colors, "No longer on sale" in place of the price, and no
+  badges.
 - Tabs "Description" and "Characteristics": gender, colors, country, material, category, release
   year. A row without a value is left out.
 - From 768px two columns, photos on the left. The tabs stand under both, from 1200px in the right
@@ -28,5 +29,5 @@ Name, price and description are in the HTML that the server sends.
 
 ## Differences from the design
 
-- No sizes, quantity, cart, favorites or reviews: their tasks add them.
+- No quantity, cart, favorites or reviews: their tasks add them.
 - No "Warranty" row: the API has no such field.
