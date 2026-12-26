@@ -1,0 +1,24 @@
+.card {
+  --card-gap: 15px;
+
+  display: grid;
+  gap: var(--card-gap);
+
+  @media (width >= 1200px) {
+    --card-gap: 25px;
+  }
+}
+
+.photo {
+  composes: ratio from '../../styles/photo-ratio.module.css';
+}
+
+.name {
+  width: 80%;
+  height: 22px;
+}
+
+.price {
+  width: 40%;
+  height: 26px;
+}

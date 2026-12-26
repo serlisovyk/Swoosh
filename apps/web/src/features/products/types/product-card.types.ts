@@ -8,6 +8,10 @@ export interface ProductCardProps {
   product: ProductCardFragment
 }
 
+export interface ProductGridProps {
+  products: ProductCardFragment[]
+}
+
 export interface ProductPhotoProps {
   photos: CardPhoto[]
 }
