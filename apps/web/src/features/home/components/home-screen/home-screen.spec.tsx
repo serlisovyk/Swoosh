@@ -18,9 +18,10 @@ describe('HomeScreen', () => {
     expect(heading.textContent).toBe(SHOP_NAME)
   })
 
-  test('shows the offers', () => {
+  test('shows the offers and the advantages', () => {
     render(<HomeScreen />)
 
     expect(screen.getByRole('list', { name: 'Offers' })).toBeTruthy()
+    expect(screen.getByText('Original pairs only')).toBeTruthy()
   })
 })
