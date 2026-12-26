@@ -4,6 +4,7 @@ import type {
   CatalogPage,
   CatalogSection,
   CatalogSort,
+  CheckboxGroup,
   SortOption,
 } from '../types'
 
@@ -44,6 +45,31 @@ export const SORT_OPTIONS: SortOption[] = [
     productSort: 'PRICE_DESC',
   },
 ]
+
+export const ALL_CATEGORIES_OPTION = { value: '', label: 'All categories' }
+
+export const SIZE_GROUP: CheckboxGroup = {
+  list: 'sizes',
+  title: 'Size',
+  unit: ' (EU)',
+  isGrid: true,
+}
+
+export const COLOR_GROUP: CheckboxGroup = {
+  list: 'colors',
+  title: 'Color',
+  unit: '',
+  isGrid: false,
+}
+
+export const MATERIAL_GROUP: CheckboxGroup = {
+  list: 'materials',
+  title: 'Material',
+  unit: '',
+  isGrid: false,
+}
+
+export const CHECKBOX_GROUPS = [SIZE_GROUP, COLOR_GROUP, MATERIAL_GROUP]
 
 export const CATALOG_SECTIONS: CatalogSection[] = [
   { title: 'Catalog', path: ROUTES.CATALOG, filter: {} },
