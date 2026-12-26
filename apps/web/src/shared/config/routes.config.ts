@@ -22,8 +22,3 @@ export const ROUTES = {
   CUSTOM_ORDER: '/custom-order',
   PRIVACY: '/privacy',
 } as const
-
-export const ROUTE_PATTERNS = {
-  CATALOG: ROUTES.CATALOG,
-  CATALOG_SECTION: `${ROUTES.CATALOG}/[section]`,
-} as const
