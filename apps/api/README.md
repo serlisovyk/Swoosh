@@ -226,6 +226,38 @@ command reads `.env`, runs only against a local database and storage, and a next
 what is missing. It can be stopped and run again, but a record that was left without its photos
 stays so: delete it in the admin panel first.
 
+## Docker image
+
+The `Dockerfile` here packs the API with its production packages, the migrations and the command of
+the first administrator. Build it in the root of the repository:
+
+```bash
+docker build -f apps/api/Dockerfile -t swoosh-api .
+```
+
+The image holds no settings and sets only `NODE_ENV=production`. To try it on this computer, create
+`.env.docker` in the root, which git ignores:
+
+- every variable of [Environment](#environment) but `NODE_ENV`;
+- `DATABASE_URL=postgresql://swoosh:swoosh@postgres:5432/swoosh`: the address of the database of
+  `pnpm db:up` inside its Docker network;
+- the variables of Resend and Stripe, which production requires. With made-up values the API starts,
+  but sends no letters and takes no payments.
+
+```bash
+docker run --rm --network swoosh_default --env-file .env.docker swoosh-api node node_modules/drizzle-kit/bin.js migrate
+docker run --rm --network swoosh_default --env-file .env.docker --stop-timeout 40 -p 127.0.0.1:4100:4100 swoosh-api
+```
+
+The first command applies the migrations and ends with an error code when one fails, the second
+starts the API. The first administrator is created like the migrations, by
+`node dist/scripts/create-admin.js` with `-e ADMIN_EMAIL=... -e ADMIN_PASSWORD=...`. Files can not
+be uploaded here: the container and the browser reach the local storage by different addresses.
+
+A stopped API gives its running jobs up to 30 seconds to finish. Docker waits less by default and
+then kills the container, hence `--stop-timeout`. While the database does not answer, a stop can
+take longer than that.
+
 ## Logs
 
 Every answer has a number in `X-Request-Id`, and every line of that request carries it as

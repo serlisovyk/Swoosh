@@ -34,6 +34,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   const loggedCause = cause ? { cause: toLoggedError(cause) } : {}
   ```
 
+- In a `Dockerfile` a blank line stands between instructions; `COPY` lines of one step, or `RUN`
+  lines of one step, stay together. In an ignore file it stands between the topics.
+
 - A `const { … }` that takes several lines, such as props or the result of a hook, has a blank line
   before and after it.
 
