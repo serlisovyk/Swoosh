@@ -6,7 +6,7 @@ categories, a 404 page and the screens of an error.
 
 ## Environment
 
-Create `.env.local` next to `.env.example`, which describes every variable. For development:
+Create `.env` next to `.env.example`, which describes every variable. For development:
 
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:4100

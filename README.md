@@ -21,8 +21,7 @@ pnpm install
 The install stops with an error if the Node.js version does not fit. Then create `apps/api/.env`:
 its [README](apps/api/README.md#environment) lists the values, and
 [how to start the database and the file storage](apps/api/README.md#database). The storefront does
-not build without `apps/web/.env.local`: its [README](apps/web/README.md#environment) lists the
-values.
+not build without `apps/web/.env`: its [README](apps/web/README.md#environment) lists the values.
 
 Start everything, or one app:
 
