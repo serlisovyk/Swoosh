@@ -68,3 +68,4 @@ export type {
   RangeSliderProps,
   RangeValue,
 } from './range-slider.types'
+export type { SelectOptionProps, SelectProps } from './select.types'

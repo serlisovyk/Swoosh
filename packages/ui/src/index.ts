@@ -26,5 +26,6 @@ export {
   Accordion,
   Tabs,
   Toaster,
+  Select,
 } from './components'
 export { toast } from './utils'

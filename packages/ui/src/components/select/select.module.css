@@ -1,0 +1,177 @@
+.select {
+  --select-height: 60px;
+  --select-padding: 0 20px;
+  --select-text-size: var(--font-size-medium);
+  --select-inline-height: 46px;
+  --select-inline-width: 242px;
+  --select-inline-text-size: 15px;
+  --select-label-gap: 30px;
+  --select-value-gap: 10px;
+  --select-icon-size: 16px;
+  --select-value-width: 180px;
+  --select-list-gap: 5px;
+  --select-list-width: 360px;
+  --select-list-height: min(320px, 45dvh);
+  --select-screen-space: 30px;
+  --select-option-height: 40px;
+  --select-option-padding: 10px 20px;
+
+  anchor-scope: --select;
+}
+
+.control {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: flex;
+  gap: var(--select-value-gap);
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--select-height);
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--select-text-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-grey);
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+  anchor-name: --select;
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  & > .value ~ svg {
+    flex: none;
+    width: var(--select-icon-size);
+    height: var(--select-icon-size);
+  }
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--color-grey);
+}
+
+.box {
+  & > .control {
+    width: 100%;
+    padding: var(--select-padding);
+    border: var(--border-width) solid var(--color-silver);
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-red);
+    }
+  }
+}
+
+.plain {
+  & > .control {
+    justify-self: start;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    color: var(--color-grey);
+
+    & > .value {
+      max-width: var(--select-value-width);
+    }
+
+    &[aria-invalid='true'] {
+      color: var(--color-dark-red);
+    }
+  }
+}
+
+div.inline {
+  --select-height: var(--select-inline-height);
+  --select-text-size: var(--select-inline-text-size);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: start;
+  column-gap: var(--select-label-gap);
+  align-items: center;
+
+  &.plain {
+    --select-label-gap: var(--select-value-gap);
+  }
+
+  &.box {
+    grid-template-columns: auto minmax(0, var(--select-inline-width));
+  }
+
+  & > p {
+    grid-column: 2;
+  }
+}
+
+.list {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--select-list-width), 100vw - var(--select-screen-space));
+  max-height: var(--select-list-height);
+  padding: var(--select-list-gap) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border-width) solid var(--color-silver);
+  font-family: var(--font-family);
+  font-size: var(--select-inline-text-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-grey);
+  text-align: left;
+  background-color: var(--color-white);
+
+  @supports (anchor-scope: --select) {
+    position-anchor: --select;
+    position-area: bottom span-right;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    inset: auto;
+    min-width: anchor-size(width);
+    margin: var(--select-list-gap) 0;
+  }
+}
+
+.option {
+  composes: colorTransition from '@ui/styles/interaction.module.css';
+  display: flex;
+  gap: var(--select-value-gap);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--select-option-height);
+  padding: var(--select-option-padding);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &[data-active],
+  &:hover {
+    background-color: var(--color-frost);
+  }
+
+  & > .name ~ svg {
+    flex: none;
+    width: var(--select-icon-size);
+    height: var(--select-icon-size);
+  }
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.control:focus-visible + .list > .option[data-active] {
+  outline: var(--focus-ring-width) solid var(--color-dark-black);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}

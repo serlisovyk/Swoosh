@@ -13,7 +13,7 @@
   min-width: 0;
   font-family: var(--font-family);
 
-  &:has(input:disabled, textarea:disabled) {
+  &:has(input:disabled, textarea:disabled, [role='combobox']:disabled) {
     --field-label-opacity: var(--opacity-disabled);
     --field-label-cursor: not-allowed;
   }

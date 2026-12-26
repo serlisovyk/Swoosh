@@ -13,4 +13,4 @@ export {
 } from './pagination.constants'
 export { MAX_TOASTS, SUCCESS_DURATION, TOAST_TYPE } from './toast.constants'
 export { HANDLES_TOGETHER_PERCENT } from './range-slider.constants'
-export { SELECT_PAGE_STEP } from './select.constants'
+export { SELECT_PAGE_STEP, SELECT_SEARCH_PAUSE } from './select.constants'
