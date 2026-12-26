@@ -39,5 +39,7 @@ Rejected:
   time; if that is not enough, the API calls an address of Next that clears it.
 - A cached page may show old stock. The API checks the stock when an order is placed.
 - Pages read by Next come from one address, so the server of the storefront sends
-  `WEB_SERVER_SECRET`, and the general limit of the API does not count it.
+  `WEB_SERVER_SECRET`, and the general limit of the API does not count it. A limit of one operation
+  still does: such a read, as `orderByRequest` of a placed order, is made by the browser, or all
+  buyers would share it.
 - After `notFound()` in a streamed page the status stays 200.

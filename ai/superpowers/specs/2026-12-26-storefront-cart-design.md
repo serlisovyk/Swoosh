@@ -52,4 +52,4 @@ What the API does: [promo codes](2026-12-23-promo-codes-design.md). The field is
 
 ## Not here
 
-Checkout (MY-909), "You may also like".
+"You may also like". The way to the checkout: [checkout](2026-12-26-storefront-checkout-design.md).
