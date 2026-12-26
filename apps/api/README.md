@@ -261,6 +261,9 @@ command reads `.env`, runs only against a local database and storage, and a next
 what is missing. It can be stopped and run again, but a record that was left without its photos
 stays so: delete it in the admin panel first.
 
+The browser tests of the storefront put a few products of their own into an empty database with the
+same code, from `src/scripts/test-data`; that folder stays when the demo data is deleted.
+
 ## Docker image
 
 The `Dockerfile` here packs the API with its production packages, the migrations and the command of

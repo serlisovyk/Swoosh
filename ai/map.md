@@ -12,7 +12,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
-| `.github/workflows/ci.yml` | `pnpm verify` and the database tests, on every push     |
+| `.github/workflows/ci.yml` | `pnpm verify`, database and browser tests, on each push |
 | `.../workflows/audit.yml`  | Vulnerable packages: every push and weekly              |
 | `.../workflows/codeql.yml` | CodeQL on `main`: every push there and weekly           |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
@@ -56,7 +56,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `.../modules/bot`          | Answers of the Telegram bot to its commands             |
-| `apps/api/src/scripts`     | Commands run by hand: first administrator, demo data    |
+| `apps/api/src/scripts`     | First administrator, demo data, data of browser tests   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
@@ -70,6 +70,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/src/features`    | Home, catalog, product, cart, favorites, account etc.   |
 | `apps/web/src/shared`      | Layout, search, session, favorites, forms, styles etc.  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
+| `apps/web/e2e`             | Browser tests: Playwright, ports 4110 and 3110          |
 | `apps/web/public`          | Logo, social icons, pictures of home, about, contacts   |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |

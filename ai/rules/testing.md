@@ -26,6 +26,20 @@ which Jest cannot load without that flag.
 Not tested: plain constant values (a regular expression is tested), styles, the internals of a
 library.
 
+## In a browser
+
+Playwright, in `apps/web/e2e`, checks that the storefront, the API and the database work together,
+on the built apps.
+
+- Only the main paths, not every screen, state or error of a field: those belong to the tests above.
+- A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails.
+- A step asserts what it changes for a person, not only that the click passed.
+- No retries and no waiting for a time.
+- The data is what `apps/api/src/scripts/test-data` creates, anew for each run.
+- The API keeps its limits. The server of the storefront is not counted; the browser has the general
+  limit of one address.
+- A file is `<name>.e2e.spec.ts`; Jest does not read it.
+
 ## How
 
 - `describe` names the unit, `test` says the behavior: `rejects a phone without digits`.

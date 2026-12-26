@@ -45,6 +45,9 @@ pnpm verify   # formatting, types, tests, build, linter
 `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm lint` run one part. `pnpm format` formats the
 repository. Before a commit, a hook checks and formats the staged files.
 
+`pnpm test:e2e` walks the shop in a browser on a desktop and on a phone; it needs the containers and
+a browser of its own, see [browser tests](apps/web/README.md#browser-tests).
+
 ## Apps and packages
 
 - [`apps/api`](apps/api/README.md): the API, Nest
