@@ -82,15 +82,26 @@
 }
 
 .newsletter {
+  --newsletter-gap: 22px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--newsletter-gap);
+  align-content: start;
   text-align: center;
 
   @media (width >= 768px) {
+    --form-width: 455px;
+
     grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--form-width));
+    align-items: center;
     text-align: left;
   }
 
   @media (width >= 1200px) {
     grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

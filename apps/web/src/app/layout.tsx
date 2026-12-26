@@ -5,6 +5,7 @@ import '@swoosh/ui/fonts.css'
 import '@swoosh/ui/tokens.css'
 import { CartIconLink } from '@/features/cart'
 import { CategoriesMenu } from '@/features/categories'
+import { NewsletterForm } from '@/features/newsletter'
 import { ApolloProvider } from '@/shared/apollo'
 import { PageShell } from '@/shared/layout'
 import { SessionProvider } from '@/shared/session'
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <PageShell
               catalogMenu={<CategoriesMenu />}
               cartLink={<CartIconLink />}
+              newsletterForm={<NewsletterForm />}
             >
               {children}
             </PageShell>

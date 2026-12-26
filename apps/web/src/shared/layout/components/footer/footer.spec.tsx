@@ -9,7 +9,7 @@ const { Footer } = await import('./footer')
 
 describe('Footer', () => {
   test('has the headings of its columns and of the newsletter', () => {
-    render(<Footer />)
+    render(<Footer newsletterForm={<form aria-label="Newsletter" />} />)
 
     const headings = screen.getAllByRole('heading', { level: 2 })
 
@@ -19,6 +19,23 @@ describe('Footer', () => {
       'Store',
       'Newsletter',
     ])
+  })
+
+  test('puts the given form into the block of the newsletter', () => {
+    render(<Footer newsletterForm={<form aria-label="Newsletter" />} />)
+
+    const form = screen.getByRole('form', { name: 'Newsletter' })
+
+    expect(form.closest('section')?.textContent).toContain(
+      'Subscribe to news and discounts',
+    )
+  })
+
+  test('has no block of the newsletter without its form', () => {
+    render(<Footer />)
+
+    expect(screen.queryByRole('heading', { name: 'Newsletter' })).toBeNull()
+    expect(screen.queryByText('Subscribe to news and discounts')).toBeNull()
   })
 
   test.each([

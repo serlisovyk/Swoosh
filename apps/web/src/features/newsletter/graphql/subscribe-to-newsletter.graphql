@@ -1,0 +1,3 @@
+mutation SubscribeToNewsletter($input: NewsletterSubscriptionInput!) {
+  subscribeToNewsletter(input: $input)
+}

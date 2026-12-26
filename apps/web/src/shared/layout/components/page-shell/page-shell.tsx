@@ -4,7 +4,12 @@ import { Footer } from '../footer'
 import { Header } from '../header'
 import styles from './page-shell.module.css'
 
-export function PageShell({ children, catalogMenu, cartLink }: PageShellProps) {
+export function PageShell({
+  children,
+  catalogMenu,
+  cartLink,
+  newsletterForm,
+}: PageShellProps) {
   const mainContentId = 'main-content'
 
   return (
@@ -17,7 +22,7 @@ export function PageShell({ children, catalogMenu, cartLink }: PageShellProps) {
       <main id={mainContentId} tabIndex={-1} className={styles.main}>
         {children}
       </main>
-      <Footer />
+      <Footer newsletterForm={newsletterForm} />
     </div>
   )
 }

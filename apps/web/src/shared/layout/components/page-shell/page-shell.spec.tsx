@@ -36,6 +36,19 @@ describe('PageShell', () => {
     expect(main.textContent).toBe('Content')
   })
 
+  test('gives the footer the form of the newsletter', () => {
+    render(
+      <PageShell newsletterForm={<form aria-label="Newsletter" />}>
+        Content
+      </PageShell>,
+      { wrapper },
+    )
+
+    const form = screen.getByRole('form', { name: 'Newsletter' })
+
+    expect(screen.getByRole('contentinfo').contains(form)).toBe(true)
+  })
+
   test('puts the header, the footer and the notice around the page', () => {
     render(<PageShell>Content</PageShell>, { wrapper })
 

@@ -3,13 +3,14 @@ import Link from 'next/link'
 import { SHOP_NAME } from '@swoosh/shared'
 import { Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
+import type { FooterProps } from '../../types'
 import { NavLink } from '../nav-link'
 import { FooterContacts } from './footer-contacts'
 import { FooterNavigation } from './footer-navigation'
 import { FooterSocial } from './footer-social'
 import styles from './footer.module.css'
 
-export function Footer() {
+export function Footer({ newsletterForm }: FooterProps) {
   return (
     <footer className={styles.footer}>
       <div className={styles.main}>
@@ -31,12 +32,17 @@ export function Footer() {
           </div>
         </div>
         <FooterNavigation />
-        <section className={styles.newsletter}>
-          <Heading level={2} className={styles.title}>
-            Newsletter
-          </Heading>
-          <p className={styles.text}>Subscribe to news and discounts</p>
-        </section>
+        {newsletterForm && (
+          <section className={styles.newsletter}>
+            <div>
+              <Heading level={2} className={styles.title}>
+                Newsletter
+              </Heading>
+              <p className={styles.text}>Subscribe to news and discounts</p>
+            </div>
+            {newsletterForm}
+          </section>
+        )}
       </div>
       <div className={styles.bottom}>
         <div className={styles.bottomContent}>

@@ -1,5 +1,5 @@
 export type { NavigationLink } from './navigation.types'
-export type { FooterLinksProps } from './footer.types'
+export type { FooterLinksProps, FooterProps } from './footer.types'
 export type { NavLinkProps } from './nav-link.types'
 export type {
   MenuCategory,
