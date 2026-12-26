@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { getAriaCurrent } from '../../utils/aria-current.utils'
+import { getAriaCurrent } from '../../utils'
 import type { NavLinkProps } from '../../types'
 
 export function CurrentLink(props: NavLinkProps) {

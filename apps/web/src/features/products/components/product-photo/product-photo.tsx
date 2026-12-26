@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { pickPhotoUrl } from '../../utils/pick-photo-url'
+import { pickPhotoUrl } from '../../utils'
 import type { ProductPhotoProps } from '../../types'
 import styles from './product-photo.module.css'
 

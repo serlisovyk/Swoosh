@@ -4,7 +4,7 @@ import {
   registerApolloClient,
 } from '@apollo/client-integration-nextjs'
 import { readServerEnv } from '@/shared/config'
-import { fetchWithTimeout } from '../utils/fetch-with-timeout'
+import { fetchWithTimeout } from '../utils'
 import { WEB_SERVER_SECRET_HEADER } from '../constants'
 import { createApiLink } from './api-link.config'
 

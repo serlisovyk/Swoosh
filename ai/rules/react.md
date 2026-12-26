@@ -9,6 +9,10 @@ For `apps/web`, `apps/admin` and `packages/ui`.
   `handle<Action>`.
 - React Compiler memoizes: no `useMemo`, `useCallback` or `memo` by hand.
 - `condition && <Element />` for optional markup; a number is compared first: `count > 0 &&`.
+- Markup is not kept in a variable next to the `return`: it is written in place or is a component of
+  its own.
+- What opens and closes takes its state from `useOpen` of `@/shared/hooks`, not from a `useState` of
+  its own.
 - List keys are stable ids, not indexes.
 - The callback of a `map` in the markup gives one element at once. With a condition or a calculation
   in it, the item is a component of its own.

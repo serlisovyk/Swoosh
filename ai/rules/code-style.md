@@ -52,6 +52,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - No `enum`: an `as const` object and a union type derived from it. Its keys are UPPER_SNAKE_CASE,
   as its name: `TOAST_TYPE.SUCCESS`, not `TOAST_TYPE.success`. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.
+- The keys of any other constant whose fields are read by name are UPPER_SNAKE_CASE too:
+  `SIGN_IN_LINK.HREF`. A constant that is passed on whole, such as an item of a list of links, keeps
+  the keys of the type it is passed as: `{ label, href }`.
 - Do not repeat a type that can be derived from a value, a table or a function. A union that several
   types use has a name, `LinkComponent`, in the shared `types/`.
 - Type-only imports use `import type`. A class that Nest reads at run time is imported as a value:
@@ -76,6 +79,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   in `constants/`, also those that only one function uses. In React this holds for every fixed list
   and map: labels, links, keys of a skeleton. A component declares none inside. Written in place are
   a single text of the interface and a single value that one component needs.
+- The folders `utils/` and `hooks/` have an `index.ts` over all their topics: `../../utils`, not
+  `../../utils/pick-photo-url`.
 - A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
   `apps/api` it lies outside `src`, in `tests/unit` or `tests/integration`, in the folders of its
   module without `modules`: `tests/unit/common/config/config.utils.spec.ts`.
@@ -100,7 +105,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   folder.
 - A file is reached past an index where the index can not be used: `*.tables.ts` and the constants
   that tables import, which `drizzle-kit` can not load through one; an import that the index would
-  turn into a cycle; a file in a folder without an index.
+  turn into a cycle; a file in a folder without an index; server code next to code for the browser,
+  as `read-or-nothing` in `shared/apollo/utils`.
 - Order: Node, external packages, `@swoosh/*`, aliases, parent folders, the same folder, styles.
   Among the external packages the one of the framework comes first (`@nestjs/*`, `react`, `next`),
   the rest go alphabetically. An `import type` line is ordered by its path like any other.

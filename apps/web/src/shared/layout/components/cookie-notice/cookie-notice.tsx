@@ -3,7 +3,7 @@
 import { useId } from 'react'
 import { Button, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
-import { useCookieNotice } from '../../hooks/use-cookie-notice'
+import { useCookieNotice } from '../../hooks'
 import { NavLink } from '../nav-link'
 import styles from './cookie-notice.module.css'
 
