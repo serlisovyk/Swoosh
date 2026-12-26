@@ -1,0 +1,83 @@
+import type { DemoData } from '../demo-data/demo-data.types'
+
+export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
+  categories: [
+    {
+      name: 'Running',
+      slug: 'running',
+      position: 1,
+      products: [
+        {
+          name: 'Meadow Runner',
+          shape: 'runner',
+          gender: 'UNISEX',
+          price: 90,
+          isNew: true,
+          isHit: true,
+          description: 'A light running shoe.',
+          variants: [
+            { color: 'grey', look: 'Grey running shoe', views: ['side'] },
+          ],
+        },
+        {
+          name: 'Ember Runner',
+          shape: 'runner',
+          gender: 'MEN',
+          price: 120,
+          oldPrice: 150,
+          isNew: true,
+          description: 'A cushioned running shoe.',
+          variants: [
+            { color: 'black', look: 'Black running shoe', views: ['side'] },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'High-Tops',
+      slug: 'high-tops',
+      position: 2,
+      products: [
+        {
+          name: 'Cobalt High',
+          shape: 'high',
+          gender: 'MEN',
+          price: 110,
+          isHit: true,
+          description: 'A high-top shoe.',
+          variants: [
+            { color: 'blue', look: 'Blue high-top shoe', views: ['side'] },
+          ],
+        },
+      ],
+    },
+  ],
+  articles: [
+    {
+      title: 'How we test the shop',
+      cover: 'meadow-runner-1',
+      topic: 'NEWS',
+      publishedAt: '2026-01-10T09:00:00.000Z',
+      summary: 'An article of the test shop.',
+      paragraphs: ['The browser tests walk through this shop.'],
+    },
+  ],
+  admin: {
+    email: 'test-admin@example.com',
+    firstName: 'John',
+    lastName: 'Doe',
+    phone: '10000000001',
+  },
+  customer: {
+    email: 'test-customer@example.com',
+    firstName: 'Jane',
+    lastName: 'Doe',
+    phone: '10000000002',
+  },
+  reviewers: [],
+  reviews: [],
+  pendingReviews: [],
+  customerCompletedProducts: [],
+  customerOpenProducts: [],
+  promoCode: { code: 'TEST10', percent: 10, isActive: true },
+}

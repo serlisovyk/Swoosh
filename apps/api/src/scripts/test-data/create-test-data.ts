@@ -1,0 +1,53 @@
+import { Logger } from '@nestjs/common'
+import { NestFactory } from '@nestjs/core'
+import { migrate } from 'drizzle-orm/node-postgres/migrator'
+import { DatabaseService } from '@/common/database'
+import { DemoDataModule } from '../demo-data/demo-data.module'
+import { seedDemoData } from '../demo-data/seed-demo-data'
+import {
+  findTestDataRefusal,
+  recreateTestDatabase,
+} from './test-database.utils'
+import { drawTestPicture } from './test-picture.utils'
+import { TEST_SHOP } from './test-shop.data'
+
+const logger = new Logger('TestData')
+
+async function createTestData(): Promise<void> {
+  const {
+    NODE_ENV: nodeEnv,
+    DATABASE_URL: databaseUrl = '',
+    S3_ENDPOINT: storageEndpoint,
+    DEMO_PASSWORD: password,
+  } = process.env
+
+  const refusal = findTestDataRefusal({
+    nodeEnv,
+    databaseUrl,
+    storageEndpoint,
+  })
+
+  if (refusal) throw new Error(`Refused: ${refusal}`)
+
+  await recreateTestDatabase(databaseUrl)
+
+  const app = await NestFactory.createApplicationContext(DemoDataModule, {
+    logger: ['log', 'warn', 'error'],
+  })
+
+  try {
+    await migrate(app.get(DatabaseService).db, { migrationsFolder: 'drizzle' })
+
+    const data = { ...TEST_SHOP, readPicture: drawTestPicture }
+
+    await seedDemoData(app, data, password)
+  } finally {
+    await app.close()
+  }
+}
+
+void createTestData().catch((error: unknown) => {
+  logger.error(String(error))
+
+  process.exitCode = 1
+})
