@@ -1,0 +1,12 @@
+query MyOrders($input: MyOrdersInput!) {
+  myOrders(input: $input) {
+    total
+    items {
+      id
+      number
+      createdAt
+      status
+      total
+    }
+  }
+}

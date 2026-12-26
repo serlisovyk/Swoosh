@@ -27,3 +27,4 @@ export {
   PLACED_ORDER,
   REQUEST_ID,
 } from './checkout.constants'
+export { LISTED_ORDER } from './orders.constants'

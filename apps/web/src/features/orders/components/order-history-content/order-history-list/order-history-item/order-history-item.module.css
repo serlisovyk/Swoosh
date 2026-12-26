@@ -1,0 +1,96 @@
+.order {
+  --fact-gap: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--order-gap);
+  padding: var(--order-padding);
+  border: var(--history-border);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    border-top: 0;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fact-gap);
+  margin: 0;
+
+  @media (width >= 768px) {
+    flex: 1;
+    grid-template-columns: var(--order-columns);
+    gap: var(--order-gap);
+    align-items: center;
+  }
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--order-gap);
+  overflow-wrap: anywhere;
+}
+
+.term {
+  font-size: var(--font-size-extra-small);
+  text-transform: uppercase;
+
+  @media (width >= 768px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.value {
+  margin: 0;
+}
+
+.total {
+  composes: value;
+  font-size: var(--font-size-medium);
+}
+
+.link {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --link-gap: 8px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--link-gap);
+  height: var(--order-link-size);
+  border: var(--history-border);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-light-orange);
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+
+  @media (width >= 768px) {
+    flex: none;
+    width: var(--order-link-size);
+    color: var(--color-grey);
+  }
+}
+
+.linkText {
+  @media (width >= 768px) {
+    display: none;
+  }
+}

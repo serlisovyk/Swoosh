@@ -43,6 +43,7 @@ describe('AccountMenu', () => {
     expect(links).toEqual([
       ['My account', '/account'],
       ['Edit profile', '/account/profile'],
+      ['My orders', '/account/orders'],
       ['My address', '/account/address'],
       ['Favorites', '/favorites'],
       ['Change password', '/account/password'],

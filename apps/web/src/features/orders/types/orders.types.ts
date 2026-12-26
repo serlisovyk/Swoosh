@@ -1,4 +1,13 @@
-import type { DeliveryMethod, PaymentMethod } from '@/shared/graphql/generated'
+import type { ComponentProps } from 'react'
+import type { Badge } from '@swoosh/ui'
+import type {
+  DeliveryMethod,
+  MyOrdersQuery,
+  OrderStatus,
+  PaymentMethod,
+} from '@/shared/graphql/generated'
+
+export type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
 
 export interface OrderTableItem {
   name: string
@@ -28,4 +37,21 @@ export interface OrderTableProps {
 
 export interface OrderItemRowProps {
   item: OrderTableItem
+}
+
+export interface OrderStatusLook {
+  LABEL: string
+  VARIANT: ComponentProps<typeof Badge>['variant']
+}
+
+export interface OrderStatusBadgeProps {
+  status: OrderStatus
+}
+
+export interface OrderHistoryListProps {
+  orders: ListedOrder[]
+}
+
+export interface OrderHistoryItemProps {
+  order: ListedOrder
 }

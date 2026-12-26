@@ -7,10 +7,10 @@ import {
   createApiClient,
   createRefusal,
   createSessionWrapper,
-  mockPathname,
+  mockRouterReplace,
 } from '@/tests/utils'
 
-mockPathname()
+mockRouterReplace()
 
 const { OrderPlacedScreen } = await import('./order-placed-screen')
 
