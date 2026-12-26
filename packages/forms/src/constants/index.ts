@@ -3,3 +3,4 @@ export {
   EMAIL_PATTERN,
   TYPE_MESSAGES,
 } from './field.constants'
+export { INVALID_CONTROL_SELECTOR } from './form.constants'

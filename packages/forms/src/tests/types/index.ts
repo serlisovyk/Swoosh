@@ -1,1 +1,1 @@
-export type { CheckedValues } from './form-values.types'
+export type { CheckedValues, OrderValues } from './form-values.types'

@@ -1,0 +1,8 @@
+.failure {
+  --failure-text-size: 15px;
+
+  margin: 0;
+  font-size: var(--failure-text-size);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-red);
+}
