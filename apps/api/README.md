@@ -182,16 +182,27 @@ refusal; the reason is in the dashboard of Resend.
 
 A bot writes to one chat about the events of the shop: a registration, an order, its payment and
 refund, a question, an individual order and a review
-([spec](../../ai/superpowers/specs/2026-12-26-telegram-design.md)). It only sends and takes no
-commands. Its messages leave as background jobs. To get them:
+([spec](../../ai/superpowers/specs/2026-12-26-telegram-design.md)). Its messages leave as background
+jobs. It also answers commands, only in that chat:
+
+- `/today`: orders, their total and registrations of today, by UTC;
+- `/pending`: reviews and individual orders that wait;
+- `/help` or `/start`: the list of commands.
+
+To set it up:
 
 1. In Telegram write `/newbot` to [@BotFather](https://t.me/BotFather) and follow it. Put the token
    that it gives into `TELEGRAM_BOT_TOKEN`: whoever has it controls the bot.
 2. Open the chat with your new bot and send it `/start`. For a group, add the bot to it and send
    `/start` there.
 3. Open `https://api.telegram.org/bot<token>/getUpdates` and put `message.chat.id` of the answer
-   into `TELEGRAM_CHAT_ID`. The id of a group starts with a minus.
+   into `TELEGRAM_CHAT_ID`. The id of a group starts with a minus. This works only while no API with
+   this token runs: the API takes these updates itself.
 4. Restart the API.
+
+Use a separate bot for development. Telegram gives the commands of one token to one program: while
+two APIs run with it, such as yours and the one on a server, one of them gets `409: Conflict` and
+tries again every minute.
 
 Without the two variables each message is only written to the log. The log of a failed message has
 the answer of Telegram, such as `401: Unauthorized` for a wrong token.

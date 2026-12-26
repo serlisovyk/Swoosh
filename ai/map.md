@@ -28,7 +28,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
 | `.../common/email`         | Letters: their templates and how they are sent          |
-| `.../common/telegram`      | The messages of the bot to the chat of the owner        |
+| `.../common/telegram`      | The bot: its launch and messages to the owner's chat    |
 | `.../common/graphql`       | The Apollo driver, its settings and `@IdArg()`          |
 | `.../common/images`        | Sizes of a picture in WebP, on sharp                    |
 | `.../common/pagination`    | Numbered pages: `PaginationInput`, `PageModel`, offset  |
@@ -55,6 +55,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
+| `.../modules/bot`          | Answers of the Telegram bot to its commands             |
 | `apps/api/src/scripts`     | Commands run by hand: first administrator, demo data    |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |

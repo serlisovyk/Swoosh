@@ -39,6 +39,10 @@ A request goes one way: resolver or controller, service, repository.
 - A **service** holds the logic and the errors. It knows nothing about the request or the response,
   and builds no queries.
 - A **repository** holds the queries of its module and nothing else. Other modules do not use it.
+  Functions that build a condition lie in `utils`. A single query is no reason for a second
+  repository.
+- Options of a library's module lie in `<topic>.config.ts`, as in `telegram.config.ts`; the module
+  only passes the settings to them.
 - One exception to that: `products` only reads the table of reviews, for the rating, because
   `reviews` already depends on `products`.
 - A module reaches another one only through the service exported from its `index.ts`. Two modules
@@ -126,6 +130,10 @@ A request goes one way: resolver or controller, service, repository.
 - A message names no person: no name, email, phone or address. It holds no text of a visitor.
 - A method that the demo data reaches has its twin in `MutedTelegramService` of `scripts/demo-data`.
 - The job of a message holds its text, as the job of a letter holds the letter.
+- A command is a method of `BotUpdate` in `modules/bot` with `@Command()` and `@Public()`, which
+  returns the text of the answer. It goes into `TELEGRAM_COMMANDS` of `common/telegram`, the menu
+  and the list of `/help`. It only reads: only the chat of the owner reaches it, but the global
+  guards know no user there.
 
 ## Files
 
@@ -210,7 +218,8 @@ A request goes one way: resolver or controller, service, repository.
 - A role has no permissions of its own and none includes another: a mark lists every role it lets
   in. The daily work of the shop is `@Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)`, the rest of the
   admin panel `@Roles(USER_ROLE.ADMIN)`.
-- The guard runs for queries and mutations only, not for field resolvers, where `@Roles()` does
-  nothing: a field that not everyone who reaches its object may read needs its own check.
+- The guard runs for queries, mutations and commands of the bot, not for field resolvers, where
+  `@Roles()` does nothing: a field that not everyone who reaches its object may read needs its own
+  check.
 - That a record belongs to the user is checked by the service, with the id of the current user and
   never with one from the input.

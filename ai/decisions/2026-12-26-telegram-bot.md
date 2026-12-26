@@ -4,8 +4,8 @@ Date: 2026-12-26 · Status: accepted
 
 ## Context
 
-The owner wants to hear of the events of the shop at once. Today the bot only sends; it is going to
-grow, with commands.
+The owner wants to hear of the events of the shop at once. At first the bot only sends; it is going
+to grow, with commands.
 
 ## Decision
 
@@ -18,8 +18,9 @@ Rejected:
 
 ## Consequences
 
-- `launchOptions: false` stays until the bot takes commands: a launch that fails, on a wrong token
-  or with Telegram down, is not caught and stops the whole API.
+- `launchOptions: false` stays: the launch of the library is not caught, so one that fails, on a
+  wrong token or with Telegram down, stops the whole API. `common/telegram` launches the bot itself,
+  takes its commands by long polling and tries again a minute after a failure.
 - Without a token the bot is built with an empty one and never calls.
 - The address of a request holds the token, so the error of a failed message is our own, without the
   error of the library as its `cause`.
