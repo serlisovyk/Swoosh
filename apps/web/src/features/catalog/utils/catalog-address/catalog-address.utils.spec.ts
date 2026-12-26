@@ -145,7 +145,7 @@ describe('readCatalogAddress', () => {
     expect(address).toEqual(USUAL)
   })
 
-  test.each(['newest', 'PRICE_ASC', 'rating', ''])(
+  test.each(['newest', 'PRICE_ASC', 'popular', ''])(
     'keeps the newest first with the sort "%s"',
     (sort) => {
       expect(readCatalogAddress(ALL, { sort }).sort).toBe('newest')

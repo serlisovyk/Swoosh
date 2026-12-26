@@ -29,6 +29,20 @@ describe('CatalogSort', () => {
     })
   })
 
+  test('sorts by the rating of the products', () => {
+    render(
+      <CatalogFiltersProvider address={ADDRESS}>
+        <CatalogSort />
+      </CatalogFiltersProvider>,
+    )
+
+    fireEvent.click(screen.getByRole('option', { name: 'Top rated' }))
+
+    expect(push).toHaveBeenLastCalledWith('/catalog?sort=rating', {
+      scroll: false,
+    })
+  })
+
   test('names the usual order of a search and sorts it another way', () => {
     const address = { ...ADDRESS, search: 'nike', sort: 'relevance' as const }
 

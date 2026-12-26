@@ -11,6 +11,7 @@ export type CatalogSort =
   | 'oldest'
   | 'price-asc'
   | 'price-desc'
+  | 'rating'
 
 export type CatalogFilterValues = Pick<
   CatalogAddress,

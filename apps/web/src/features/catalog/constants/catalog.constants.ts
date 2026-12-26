@@ -57,6 +57,7 @@ export const SORT_OPTIONS: SortOption[] = [
     label: 'Price: high to low',
     productSort: ProductSort.PRICE_DESC,
   },
+  { value: 'rating', label: 'Top rated', productSort: ProductSort.RATING_DESC },
 ]
 
 export const SEARCH_SORT_OPTIONS: SortOption[] = [
