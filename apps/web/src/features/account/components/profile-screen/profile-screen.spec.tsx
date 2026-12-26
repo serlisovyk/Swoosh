@@ -80,9 +80,8 @@ async function findSent(name: string) {
 }
 
 async function findSaved() {
+  await waitFor(() => expect(readToasts()).toEqual(['Your profile is saved.']))
   await findSent('Save')
-
-  expect(readToasts()).toEqual(['Your profile is saved.'])
 }
 
 describe('ProfileScreen', () => {
@@ -102,8 +101,9 @@ describe('ProfileScreen', () => {
     page.answer.mockReturnValueOnce(savedAnswer('Janet Doe', '15550100'))
     type('Name', ' Janet Doe ')
     type('Phone', '+1 (555) 01-00')
+    const save = screen.getByRole('button', { name: 'Save' })
 
-    click('Save')
+    fireEvent.click(save)
 
     await findSaved()
 
@@ -111,6 +111,10 @@ describe('ProfileScreen', () => {
       input: { name: 'Janet Doe', phone: '15550100' },
     })
     expect(screen.getByRole('status').textContent).toBe('Janet Doe')
+    expect(save.isConnected).toBe(true)
+
+    click('Cancel')
+
     expect(readProfile()).toEqual(['Janet Doe', '15550100'])
 
     page.leaveAndComeBack()
@@ -131,6 +135,9 @@ describe('ProfileScreen', () => {
     expect(page.request.mock.calls[1]?.[0]).toEqual({
       input: { name: null, phone: null },
     })
+
+    click('Cancel')
+
     expect(readProfile()).toEqual(['', ''])
   })
 

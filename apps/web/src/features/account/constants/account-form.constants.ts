@@ -1,32 +1,78 @@
+import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import {
-  EMAIL_MESSAGES,
+  checkName,
+  checkRepeatedPassword,
   NAME_MESSAGES,
-  PASSWORD_MESSAGES,
-  PHONE_MESSAGES,
   REPEAT_PASSWORD_MESSAGES,
-  type FieldMessages,
 } from '@/shared/forms'
+import type { RequestEmailChangeInput } from '@/shared/graphql/generated'
+import type { PasswordChangeValues, ProfileValues } from '../types'
 
-export const PROFILE_MESSAGES: FieldMessages = {
-  name: NAME_MESSAGES,
-  phone: PHONE_MESSAGES,
-}
-
-const CURRENT_PASSWORD_MESSAGES = {
-  REQUIRED: 'Enter your current password.',
-  INVALID: 'The current password is wrong.',
-}
-
-export const EMAIL_CHANGE_MESSAGES: FieldMessages = {
-  email: {
-    ...EMAIL_MESSAGES,
-    INVALID: 'Enter a correct email that is not your present one.',
+const CURRENT_PASSWORD_FIELD = {
+  type: FIELD_TYPE.PASSWORD,
+  name: 'currentPassword',
+  label: 'Current password',
+  autoComplete: 'current-password',
+  required: true,
+  isAnyLength: true,
+  messages: {
+    REQUIRED: 'Enter your current password.',
+    INVALID: 'The current password is wrong.',
   },
-  currentPassword: CURRENT_PASSWORD_MESSAGES,
-}
+} as const
 
-export const PASSWORD_CHANGE_MESSAGES: FieldMessages = {
-  currentPassword: CURRENT_PASSWORD_MESSAGES,
-  password: PASSWORD_MESSAGES,
-  repeatPassword: REPEAT_PASSWORD_MESSAGES,
-}
+export const PROFILE_FIELDS: FormItem<ProfileValues>[] = [
+  {
+    type: FIELD_TYPE.TEXT,
+    name: 'name',
+    label: 'Name',
+    autoComplete: 'name',
+    placeholder: 'Your full name',
+    check: checkName,
+    messages: NAME_MESSAGES,
+  },
+  {
+    type: FIELD_TYPE.PHONE,
+    name: 'phone',
+    label: 'Phone',
+    placeholder: 'Digits only',
+  },
+]
+
+export const EMAIL_CHANGE_FIELDS: FormItem<RequestEmailChangeInput>[] = [
+  {
+    type: FIELD_TYPE.EMAIL,
+    name: 'email',
+    label: 'New email',
+    autoComplete: 'email',
+    placeholder: 'Enter your new email',
+    required: true,
+    messages: {
+      INVALID: 'Enter a correct email that is not your present one.',
+    },
+  },
+  { ...CURRENT_PASSWORD_FIELD, placeholder: 'Enter your password' },
+]
+
+export const PASSWORD_CHANGE_FIELDS: FormItem<PasswordChangeValues>[] = [
+  { ...CURRENT_PASSWORD_FIELD, placeholder: 'Enter your current password' },
+  {
+    type: FIELD_TYPE.PASSWORD,
+    name: 'password',
+    label: 'New password',
+    autoComplete: 'new-password',
+    placeholder: 'Come up with a password',
+    required: true,
+  },
+  {
+    type: FIELD_TYPE.PASSWORD,
+    name: 'repeatPassword',
+    label: 'New password again',
+    autoComplete: 'new-password',
+    placeholder: 'Repeat the new password',
+    required: true,
+    isAnyLength: true,
+    check: checkRepeatedPassword,
+    messages: REPEAT_PASSWORD_MESSAGES,
+  },
+]

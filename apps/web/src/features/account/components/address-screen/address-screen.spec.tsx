@@ -213,6 +213,25 @@ describe('AddressScreen', () => {
     expect(screen.getByText('Springfield')).toBeDefined()
   })
 
+  test('tells the browser what to fill in', async () => {
+    await openScreen(ADDRESS)
+
+    click('Edit')
+
+    const filled = screen
+      .getAllByRole<HTMLInputElement>('textbox')
+      .map((input) => [input.name, input.autocomplete])
+
+    expect(filled).toEqual([
+      ['company', 'organization'],
+      ['region', 'address-level1'],
+      ['city', 'address-level2'],
+      ['street', 'address-line1'],
+      ['postalCode', 'postal-code'],
+      ['house', 'address-line2'],
+    ])
+  })
+
   test('puts a refusal of the API under its field', async () => {
     const api = await openScreen(ADDRESS)
     api.answer.mockReturnValueOnce({

@@ -3,10 +3,11 @@ export type {
   AccountMenuLinkProps,
   AccountMenuListProps,
   Address,
-  AddressFieldsProps,
   AddressFormProps,
   AddressPanelProps,
   EmptyAddressProps,
   LogOutButtonProps,
+  PasswordChangeValues,
+  ProfileValues,
   SavedAddressProps,
 } from './account.types'
