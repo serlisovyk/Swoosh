@@ -3,7 +3,6 @@
   --breadcrumbs-font-size: 14px;
   --breadcrumbs-arrow-size: 16px;
   --breadcrumbs-link-padding: 4px 0;
-  --breadcrumbs-current-min-width: 30%;
 
   font-family: var(--font-family);
   font-size: var(--breadcrumbs-font-size);
@@ -13,8 +12,9 @@
 
 .list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--breadcrumbs-gap);
+  column-gap: var(--breadcrumbs-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -25,15 +25,7 @@
   align-items: center;
   gap: var(--breadcrumbs-gap);
   min-width: 0;
-
-  &:first-child {
-    flex: none;
-  }
-
-  &:last-child {
-    flex: 1 1 0;
-    min-width: var(--breadcrumbs-current-min-width);
-  }
+  max-width: 100%;
 }
 
 .link,

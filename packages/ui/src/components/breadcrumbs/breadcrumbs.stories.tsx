@@ -22,6 +22,17 @@ export const TwoLevels = meta.story({
   },
 })
 
+export const ThreeLevels = meta.story({
+  args: {
+    links: [
+      { label: 'Swoosh Store', href: '#home' },
+      { label: 'Catalog', href: '#catalog' },
+      { label: 'Skateboarding', href: '#category' },
+    ],
+    current: 'Meadow Pace',
+  },
+})
+
 export const LongNames = meta.story({
   args: {
     links: [
