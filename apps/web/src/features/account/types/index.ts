@@ -3,5 +3,5 @@ export type {
   AccountMenuLinkProps,
   AccountMenuListProps,
   LogOutButtonProps,
-  SessionUnavailableProps,
+  LoadFailureProps,
 } from './account.types'

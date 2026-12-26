@@ -3,8 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, type PropsWithChildren } from 'react'
 import { getSignInAddress, useSession } from '@/shared/session'
-import { AccountSkeleton } from '../account-skeleton'
-import { SessionUnavailable } from '../session-unavailable'
+import { AccountSkeleton } from '../../account-skeleton'
+import { LoadFailure } from '../../load-failure'
 
 export function AccountGuard({ children }: PropsWithChildren) {
   const { isLoading, isGuest, errorMessage, retry } = useSession()
@@ -21,7 +21,7 @@ export function AccountGuard({ children }: PropsWithChildren) {
   }, [isGuest, signInAddress, router])
 
   if (errorMessage) {
-    return <SessionUnavailable message={errorMessage} onRetry={retry} />
+    return <LoadFailure message={errorMessage} onRetry={retry} />
   }
 
   if (isLoading || isGuest) return <AccountSkeleton />

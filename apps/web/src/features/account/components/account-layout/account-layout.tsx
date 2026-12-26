@@ -3,8 +3,8 @@ import { Suspense, type PropsWithChildren } from 'react'
 import { Breadcrumbs, Heading } from '@swoosh/ui'
 import { HOME_LINK } from '@/shared/constants'
 import { AccountMenu } from '../account-menu'
+import { AccountSkeleton } from '../account-skeleton'
 import { AccountGuard } from './account-guard'
-import { AccountSkeleton } from './account-skeleton'
 import styles from './account-layout.module.css'
 
 export function AccountLayout({ children }: PropsWithChildren) {

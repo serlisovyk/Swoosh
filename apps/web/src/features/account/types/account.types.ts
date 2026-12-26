@@ -27,7 +27,7 @@ export interface LogOutButtonProps {
   onClick: (() => void) | undefined
 }
 
-export interface SessionUnavailableProps {
+export interface LoadFailureProps {
   message: string
   onRetry: () => Promise<void>
 }
