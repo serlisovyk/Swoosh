@@ -37,8 +37,10 @@ first request.
 
 Playwright walks one path in Chromium, on a desktop and on a phone: the home page, the search, a
 filter, a product and its size. axe checks the home page, the found products and the product page.
-They lie in `e2e/`. Once, download the browser; then, with Docker running, start the containers and
-the tests from the root:
+Then Lighthouse opens the home page, the catalog and a product page three times each, as a phone.
+Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run; speed below
+it only warns. All of it lies in `e2e/`. Once, download the browser; then, with Docker running,
+start the containers and the tests from the root:
 
 ```bash
 pnpm --filter @swoosh/web exec playwright install chromium
@@ -50,6 +52,10 @@ No `.env` is needed: the settings are in `e2e/playwright.config.ts`. The command
 the storefront and starts them on ports 4110 and 3110, both of which have to be free. The API gets
 the database `swoosh_e2e` of the test container, made anew each time, and the test buckets of the
 storage. Afterwards `apps/web/.next` holds the build of the tests: build again before `pnpm start`.
+
+`pnpm test:e2e --project=lighthouse` runs Lighthouse alone. Its reports, one HTML file for a run of
+a page, are in `apps/web/test-results/lighthouse`; CI keeps them with each run as the artifact
+`lighthouse`.
 
 A failed run leaves a report with screenshots and traces:
 `pnpm --filter @swoosh/web exec playwright show-report`.

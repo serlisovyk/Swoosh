@@ -40,6 +40,16 @@ on the built apps.
   limit of one address.
 - A file is `<name>.e2e.spec.ts`; Jest does not read it.
 
+## Lighthouse
+
+The project `lighthouse` of the same Playwright runs `@lhci/cli` on the servers of the browser
+tests. The pages are in `apps/web/e2e/pages.lighthouse.spec.ts`, the thresholds in
+`apps/web/e2e/lighthouserc.json`.
+
+- Accessibility and search below 90 fail the run. Before the launch the threshold becomes 100. It is
+  not lowered to get a green run.
+- Speed only warns: the machines of CI are shared.
+
 ## How
 
 - `describe` names the unit, `test` says the behavior: `rejects a phone without digits`.

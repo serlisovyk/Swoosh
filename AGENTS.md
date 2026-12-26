@@ -31,6 +31,7 @@ still planned.
 | Font              | IBM Plex Sans, files in `@swoosh/ui`                 | in place |
 | Accessibility     | `axe-core` in the tests of `@swoosh/ui`              | in place |
 | Browser tests     | Playwright in Chromium, with axe                     | in place |
+| Page checks       | Lighthouse through `@lhci/cli`, on the same servers  | in place |
 | Tests             | Jest, compiled by SWC                                | in place |
 | Build             | SWC for the API and the shared code                  | in place |
 | API image         | Docker, `node:24-alpine`                             | in place |
@@ -101,8 +102,9 @@ the only place that describes the tracker.
   types that the build of Next generates. `pnpm format` fixes the formatting.
 - `pnpm test:integration` passes when the change touches the database; it needs `pnpm db:up` in
   `apps/api`. CI always runs it.
-- `pnpm test:e2e` passes when the change touches what the browser tests walk through; it needs
-  `pnpm db:up` and the browser, see `apps/web/README.md`. CI always runs it.
+- `pnpm test:e2e` passes when the change touches what the browser tests walk through or what
+  Lighthouse checks; it needs `pnpm db:up` and the browser, see `apps/web/README.md`. CI always runs
+  it.
 - Between commits, one package and what depends on it:
   `pnpm turbo run typecheck test --filter=...@swoosh/shared`.
 
