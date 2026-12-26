@@ -1,13 +1,10 @@
 import { formatPrice } from '@swoosh/shared'
-import {
-  DELIVERY_METHOD_LABELS,
-  PAYMENT_METHOD_LABELS,
-} from '../../../constants'
-import type { PlacedOrderProps } from '../../../types'
+import { DELIVERY_METHOD_LABELS, PAYMENT_METHOD_LABELS } from '../../constants'
+import type { OrderTableProps } from '../../types'
 import { OrderItemRow } from './order-item-row'
 import styles from './order-table.module.css'
 
-export function OrderTable({ order }: PlacedOrderProps) {
+export function OrderTable({ order }: OrderTableProps) {
   const {
     items,
     subtotal,

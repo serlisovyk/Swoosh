@@ -1,11 +1,11 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { OrderNotFound } from '@/features/orders'
 import { LoadFailure } from '@/shared/components'
 import { useOrderByRequestQuery } from '../../queries'
 import { ORDER_PARAMETER } from '../../constants'
 import { CheckoutSkeleton } from '../checkout-skeleton'
-import { OrderNotFound } from '../order-not-found'
 import { PlacedOrderDetails } from '../placed-order-details'
 
 export function OrderPlacedContent() {

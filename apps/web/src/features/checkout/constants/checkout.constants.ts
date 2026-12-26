@@ -1,6 +1,7 @@
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { PAYMENT_METHOD_LABELS } from '@/features/orders'
 import { API_FAILURE_CODE, type ApiFailure } from '@/shared/apollo'
-import { DeliveryMethod, PaymentMethod } from '@/shared/graphql/generated'
+import { PaymentMethod } from '@/shared/graphql/generated'
 
 export const ORDER_PARAMETER = 'order'
 
@@ -29,18 +30,7 @@ export const CART_REFUSAL_MESSAGES: Partial<Record<string, string>> = {
     'Your cart is empty. Check it and place the order again.',
 }
 
-export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
-  [PaymentMethod.CARD_ON_RECEIPT]: 'By card on receipt',
-  [PaymentMethod.CASH]: 'In cash on receipt',
-  [PaymentMethod.ONLINE]: 'Online by card',
-}
-
 export const PAYMENT_CHOICES = [
   PaymentMethod.CARD_ON_RECEIPT,
   PaymentMethod.CASH,
 ].map((value) => ({ value, label: PAYMENT_METHOD_LABELS[value] }))
-
-export const DELIVERY_METHOD_LABELS: Record<DeliveryMethod, string> = {
-  [DeliveryMethod.PICKUP]: 'Pickup',
-  [DeliveryMethod.COURIER]: 'Courier',
-}

@@ -2,11 +2,11 @@
 
 import Link from 'next/link'
 import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { OrderTable } from '@/features/orders'
 import { HOME_LINK } from '@/shared/constants'
 import { useSession } from '@/shared/session'
 import type { PlacedOrderProps } from '../../types'
 import { OrderFacts } from './order-facts'
-import { OrderTable } from './order-table'
 import styles from './placed-order-details.module.css'
 
 export function PlacedOrderDetails({ order }: PlacedOrderProps) {

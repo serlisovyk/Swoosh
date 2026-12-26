@@ -8,8 +8,6 @@ import type { CurrentUser } from '@/shared/session'
 
 export type PlacedOrder = PlacedOrderFieldsFragment
 
-export type PlacedOrderItem = PlacedOrder['items'][number]
-
 export type PickupShop = DeliveryQuery['delivery']['shops'][number]
 
 export interface OrderSeen {
@@ -57,8 +55,4 @@ export interface OrderLineProps {
 
 export interface PlacedOrderProps {
   order: PlacedOrder
-}
-
-export interface OrderItemRowProps {
-  item: PlacedOrderItem
 }

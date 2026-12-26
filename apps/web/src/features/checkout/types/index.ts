@@ -3,13 +3,11 @@ export type {
   CheckoutFormProps,
   CheckoutSource,
   CheckoutValues,
-  OrderItemRowProps,
   OrderLineProps,
   OrderLinesProps,
   OrderSeen,
   PickupShop,
   PlacedOrder,
-  PlacedOrderItem,
   PlacedOrderProps,
   OrderSummaryProps,
 } from './checkout.types'

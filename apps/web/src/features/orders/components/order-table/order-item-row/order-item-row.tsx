@@ -1,5 +1,5 @@
 import { formatPrice } from '@swoosh/shared'
-import type { OrderItemRowProps } from '../../../../types'
+import type { OrderItemRowProps } from '../../../types'
 import styles from './order-item-row.module.css'
 
 export function OrderItemRow({ item }: OrderItemRowProps) {
