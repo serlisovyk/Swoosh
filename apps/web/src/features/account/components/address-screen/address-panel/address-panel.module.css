@@ -1,0 +1,53 @@
+.panel {
+  --header-gap: 20px;
+  --title-padding: 20px;
+  --label-gap: 10px;
+  --label-padding: 20px 30px;
+  --label-background: #f9f9f9;
+
+  border: var(--border-width) solid var(--color-light-grey);
+}
+
+.header {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--header-gap);
+  align-items: center;
+
+  @media (width >= 768px) {
+    --title-padding: 30px;
+
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+h3.title {
+  --heading-size: var(--font-size-medium);
+  --heading-line-height: var(--line-height-medium);
+
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--title-padding);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.label {
+  display: flex;
+  flex: none;
+  gap: var(--label-gap);
+  align-items: center;
+  margin: 0;
+  padding: var(--label-padding);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-extra-small);
+  color: var(--color-light-orange);
+  text-transform: uppercase;
+  background-color: var(--label-background);
+
+  @media (width >= 768px) {
+    margin-left: auto;
+  }
+}

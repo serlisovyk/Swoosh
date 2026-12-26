@@ -1,10 +1,15 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, PropsWithChildren } from 'react'
 import type { Icon } from '@swoosh/ui'
-import type { AddressInput } from '@/shared/graphql/generated'
+import type {
+  AddressDataFragment,
+  AddressInput,
+} from '@/shared/graphql/generated'
 
 export type AccountIconName = ComponentProps<typeof Icon>['name']
 
 export type AccountMenuLook = 'column' | 'tiles'
+
+export type Address = AddressDataFragment
 
 export interface AccountLink {
   label: string
@@ -36,4 +41,24 @@ export interface LoadFailureProps {
 export interface AddressFieldsProps {
   values: AddressInput
   messages: Partial<Record<string, string>>
+}
+
+export interface AddressPanelProps extends PropsWithChildren {
+  title: string | undefined
+}
+
+export interface EmptyAddressProps {
+  onAdd: () => void
+}
+
+export interface SavedAddressProps {
+  address: Address
+  isDeleting: boolean
+  onEdit: () => void
+  onDelete: () => Promise<void>
+}
+
+export interface AddressFormProps {
+  address: Address | undefined
+  onClose: () => void
 }

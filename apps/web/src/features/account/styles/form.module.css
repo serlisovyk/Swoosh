@@ -39,3 +39,9 @@
   line-height: var(--line-height-large);
   overflow-wrap: anywhere;
 }
+
+.widePanel {
+  composes: panel;
+
+  --panel-width: none;
+}

@@ -1,0 +1,104 @@
+.details {
+  --details-gap: 20px;
+  --details-padding: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--details-gap);
+  padding: var(--details-padding);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-large);
+  overflow-wrap: anywhere;
+
+  @media (width >= 768px) {
+    --details-padding: 20px 30px 30px;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.lines {
+  margin: 0;
+
+  & span {
+    display: block;
+  }
+}
+
+.contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--details-gap);
+  align-content: start;
+  margin: 0;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.term {
+  font-weight: normal;
+  color: var(--color-grey);
+}
+
+.value {
+  margin: 0;
+}
+
+.actions {
+  --actions-border: var(--border-width) solid var(--color-light-grey);
+  --divider-height: 20px;
+
+  display: flex;
+  border-top: var(--actions-border);
+
+  @media (width >= 768px) {
+    width: fit-content;
+    border-right: var(--actions-border);
+  }
+}
+
+.action {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --action-gap: 8px;
+  --action-padding: 24px 20px;
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: var(--action-gap);
+  justify-content: center;
+  align-items: center;
+  padding: var(--action-padding);
+  border: 0;
+  outline-offset: calc(-1 * var(--focus-ring-width));
+  font-family: var(--font-family);
+  font-size: var(--font-size-extra-small);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-extra-small);
+  color: var(--color-dark-black);
+  text-transform: uppercase;
+  background-color: var(--color-white);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: progress;
+  }
+
+  & + .action::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: var(--border-width);
+    height: var(--divider-height);
+    background-color: var(--color-light-grey);
+  }
+}
