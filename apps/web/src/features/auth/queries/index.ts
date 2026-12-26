@@ -1,3 +1,5 @@
+export { useConfirmEmailChangeMutation } from './use-confirm-email-change-mutation'
+export { useConfirmEmailMutation } from './use-confirm-email-mutation'
 export { useLoginMutation } from './use-login-mutation'
 export { useRegisterMutation } from './use-register-mutation'
 export { useRequestPasswordResetMutation } from './use-request-password-reset-mutation'

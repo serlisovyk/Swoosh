@@ -31,7 +31,7 @@ const { ResetPasswordScreen } = await import('./reset-password-screen')
 
 const RESET_ANSWER = { data: { resetPassword: true } }
 
-const DEAD_LINK_TITLE = 'The link does not work any more'
+const DEAD_LINK_TITLE = 'The link no longer works'
 
 function SessionProbe() {
   const { user, isGuest } = useSession()

@@ -1,3 +1,5 @@
+export { ConfirmEmailChangeScreen } from './components/confirm-email-change-screen'
+export { ConfirmEmailScreen } from './components/confirm-email-screen'
 export { ForgotPasswordScreen } from './components/forgot-password-screen'
 export { RegisterScreen } from './components/register-screen'
 export { ResetPasswordScreen } from './components/reset-password-screen'

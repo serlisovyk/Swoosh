@@ -11,3 +11,7 @@ export {
   RESET_LETTER_SENT,
 } from './panel-notice.constants'
 export { LINK_TOKEN_PARAMETER } from './link-token.constants'
+export {
+  CONFIRM_EMAIL_CHANGE_TEXTS,
+  CONFIRM_EMAIL_TEXTS,
+} from './link-confirmation.constants'

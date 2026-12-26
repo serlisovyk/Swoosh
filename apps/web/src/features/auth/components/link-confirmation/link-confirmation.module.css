@@ -1,0 +1,15 @@
+.confirmation {
+  --confirmation-gap: 20px;
+  --confirmation-text-size: 15px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--confirmation-gap);
+  font-size: var(--confirmation-text-size);
+  line-height: var(--line-height-large);
+  text-align: center;
+
+  & p {
+    margin: 0;
+  }
+}
