@@ -19,4 +19,19 @@ describe('ProductGrid', () => {
 
     expect(links.map((link) => link.textContent)).toEqual(['Runner', 'Walker'])
   })
+
+  test.each([
+    [true, ['eager', 'eager', 'eager', 'lazy']],
+    [false, ['lazy', 'lazy', 'lazy', 'lazy']],
+  ])('loads the photos by the eager first row %s', (isEager, expected) => {
+    const products = ['1', '2', '3', '4'].map((id) => ({ ...RUNNER, id }))
+
+    render(<ProductGrid products={products} isFirstRowEager={isEager} />)
+
+    const images = screen.getAllByRole('img')
+
+    expect(images.map((image) => image.getAttribute('loading'))).toEqual(
+      expected,
+    )
+  })
 })

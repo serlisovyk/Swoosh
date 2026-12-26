@@ -8,7 +8,10 @@ import { GENDER_LABELS } from '../../constants'
 import type { ProductCardProps } from '../../types'
 import styles from './product-card.module.css'
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({
+  product,
+  isPhotoEager = false,
+}: ProductCardProps) {
   const className = product.isInStock
     ? styles.card
     : `${styles.card} ${styles.soldOut}`
@@ -17,7 +20,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className={className}>
       <div className={styles.media}>
         <div className={styles.photo}>
-          <ProductPhoto photos={product.photos} />
+          <ProductPhoto photos={product.photos} isEager={isPhotoEager} />
         </div>
         <ProductBadges product={product} />
       </div>
