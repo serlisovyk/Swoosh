@@ -28,7 +28,7 @@ export class ProductsResolver {
 
   @Public()
   @Query(() => Product, {
-    description: 'A product on sale; a withdrawn one is not found',
+    description: 'A product, also one that is withdrawn from sale',
   })
   product(@Args() { slug }: ProductSlugArgs): Promise<Product> {
     return this.productsService.findBySlug(slug)

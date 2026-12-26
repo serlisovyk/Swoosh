@@ -48,7 +48,7 @@ export class ProductsService {
   ) {}
 
   async findBySlug(slug: string): Promise<Product> {
-    const rows = await this.productsRepository.findOnSaleBySlug(slug)
+    const rows = await this.productsRepository.findBySlug(slug)
 
     return this.loadFirstProduct(rows)
   }

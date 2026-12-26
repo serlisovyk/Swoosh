@@ -31,8 +31,8 @@ It is counted at every request, so the next answer after a change of a review al
 | `rejectReview` of a published one           | leaves     |
 | `deleteReview`, `deleteAccount`             | leaves     |
 
-A product withdrawn from sale keeps its rating, which only the administrator then sees: the catalog,
-the favorites and `product(slug)` do not show such a product.
+A product withdrawn from sale keeps its rating. The catalog and the favorites do not show such a
+product; `product(slug)` does.
 
 ## Sorting
 

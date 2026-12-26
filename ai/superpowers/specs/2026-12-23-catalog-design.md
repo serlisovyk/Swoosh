@@ -14,8 +14,9 @@ MY-851. What anyone gets from `/graphql` about the products on sale. The product
 An item of the page has `id`, `name`, `slug`, `price`, `oldPrice`, `discountPercent`, `gender`,
 `isHit`, `isNew`, `isInStock`, `category`, `colors`, each a `name` and a `hex`, `photos` and
 `rating`, see [ratings](2026-12-24-ratings-design.md). Sizes, stock and the description are in
-`product(slug)`. A withdrawn product is never shown. A sold-out one is, with `isInStock: false`: it
-is `true` when any size of the product has stock. The list gives no numbers of stock.
+`product(slug)`. The lists never show a withdrawn product. A sold-out one is, with
+`isInStock: false`: it is `true` when any size of the product has stock. The list gives no numbers
+of stock.
 
 `photos` are the first 5 photos of the product whose sizes are ready, in their order, each with
 `alt` and `sizes`, see [photos](2026-12-23-product-photos-design.md). Without one the list is empty.

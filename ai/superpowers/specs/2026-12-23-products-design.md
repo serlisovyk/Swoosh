@@ -78,8 +78,9 @@ Not guaranteed:
 
 ## Withdrawn products
 
-A product is never deleted. With `isWithdrawn: true` it is `NOT_FOUND` in `product(slug)`; it stays
-in `adminProducts` and keeps its slug, its sizes and their stock. `false` puts it back.
+A product is never deleted. With `isWithdrawn: true` it leaves the catalog but stays in
+`adminProducts` and in `product(slug)`, so a link to it from an order or a search engine still
+opens. It keeps its slug, its sizes and their stock. `false` puts it back.
 
 ## The list of the administrator
 

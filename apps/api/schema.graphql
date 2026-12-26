@@ -2233,7 +2233,7 @@ type Query {
     input: OrderTokenInput!
   ): OrderDetails!
 
-  """A product on sale; a withdrawn one is not found"""
+  """A product, also one that is withdrawn from sale"""
   product(
     """
     The part of the address that names the product, unique: small Latin letters, digits and single hyphens

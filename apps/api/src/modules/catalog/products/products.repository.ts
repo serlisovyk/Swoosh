@@ -36,11 +36,11 @@ export class ProductsRepository {
       .where(inArray(products.id, ids))
   }
 
-  findOnSaleBySlug(slug: string): Promise<ProductRow[]> {
+  findBySlug(slug: string): Promise<ProductRow[]> {
     return this.databaseService.db
       .select()
       .from(products)
-      .where(and(eq(products.slug, slug), eq(products.isWithdrawn, false)))
+      .where(eq(products.slug, slug))
   }
 
   findSlugsOnSale(ids: string[]): Promise<ProductSlugRow[]> {

@@ -185,7 +185,7 @@ describe('change of a product', () => {
     )
   })
 
-  test('hides a withdrawn product from a customer and puts it back', async () => {
+  test('withdraws a product from sale and puts it back', async () => {
     await storeStock(2)
 
     const sizes = await findSizes()
@@ -194,16 +194,17 @@ describe('change of a product', () => {
       'data.updateProduct.isWithdrawn',
       true,
     )
-    expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toMatchObject(
-      refusal('NOT_FOUND'),
+    expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toHaveProperty(
+      'data.product.isWithdrawn',
+      true,
     )
     expect(await findSizes()).toEqual(sizes)
 
     await update({ isWithdrawn: false })
 
     expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toHaveProperty(
-      'data.product.slug',
-      'air-max',
+      'data.product.isWithdrawn',
+      false,
     )
   })
 
