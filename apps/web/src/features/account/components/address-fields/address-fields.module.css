@@ -1,0 +1,17 @@
+.fields {
+  --fields-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fields-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  @media (width >= 768px) {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,20 @@
+fragment AddressData on Address {
+  company
+  region
+  city
+  street
+  house
+  postalCode
+}
+
+query MyAddress {
+  myAddress {
+    ...AddressData
+  }
+}
+
+mutation UpdateAddress($input: AddressInput!) {
+  updateAddress(input: $input) {
+    ...AddressData
+  }
+}
