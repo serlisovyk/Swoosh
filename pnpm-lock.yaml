@@ -402,6 +402,9 @@ importers:
       class-validator:
         specifier: ^0.15.1
         version: 0.15.1
+      drizzle-kit:
+        specifier: 1.0.0-rc.6
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.10.0)(@sinclair/typebox@0.34.52)(@types/pg@8.23.1)(pg@8.23.1))
       drizzle-orm:
         specifier: 1.0.0-rc.6
         version: 1.0.0-rc.6(@opentelemetry/api@1.10.0)(@sinclair/typebox@0.34.52)(@types/pg@8.23.1)(pg@8.23.1)
@@ -466,9 +469,6 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
-      drizzle-kit:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.10.0)(@sinclair/typebox@0.34.52)(@types/pg@8.23.1)(pg@8.23.1))
       jest:
         specifier: 'catalog:'
         version: 30.5.2(@types/node@24.19.5)(supports-color@8.1.1)
