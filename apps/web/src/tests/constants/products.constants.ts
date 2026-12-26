@@ -1,4 +1,7 @@
-import type { ProductCardFragment } from '@/shared/graphql/generated'
+import type {
+  ProductCardFragment,
+  ProductQuery,
+} from '@/shared/graphql/generated'
 
 export const RUNNER_PHOTO_SIZES = [
   { url: 'http://localhost:8334/runner-360.webp', width: 360 },
@@ -32,4 +35,44 @@ export const RUNNER: ProductCardFragment = {
       })),
     },
   ],
+}
+
+export const RUNNER_PRODUCT: NonNullable<ProductQuery['product']> = {
+  __typename: 'Product',
+  name: 'Runner',
+  description: 'A light pair for long runs.',
+  gender: 'WOMEN',
+  price: 7900,
+  oldPrice: null,
+  discountPercent: 0,
+  isNew: false,
+  isHit: false,
+  isWithdrawn: false,
+  country: 'Portugal',
+  material: 'Knit',
+  releaseYear: 2025,
+  category: { __typename: 'Category', name: 'Sneakers', slug: 'sneakers' },
+  colors: [
+    {
+      __typename: 'ProductColor',
+      name: 'Black',
+      hex: '#000000',
+      sizes: [{ __typename: 'ProductSize', stock: 2 }],
+    },
+    {
+      __typename: 'ProductColor',
+      name: 'White',
+      hex: '#ffffff',
+      sizes: [{ __typename: 'ProductSize', stock: 0 }],
+    },
+  ],
+  photos: ['from the side', 'from above'].map((view) => ({
+    __typename: 'ProductPhoto',
+    fileId: view,
+    alt: `A black runner ${view}`,
+    sizes: RUNNER_PHOTO_SIZES.map((size) => ({
+      __typename: 'PhotoSize',
+      ...size,
+    })),
+  })),
 }

@@ -1,0 +1,35 @@
+query Product($slug: String!) {
+  product(slug: $slug) {
+    name
+    description
+    gender
+    price
+    oldPrice
+    discountPercent
+    isNew
+    isHit
+    isWithdrawn
+    country
+    material
+    releaseYear
+    category {
+      name
+      slug
+    }
+    colors {
+      name
+      hex
+      sizes {
+        stock
+      }
+    }
+    photos {
+      fileId
+      alt
+      sizes {
+        url
+        width
+      }
+    }
+  }
+}
