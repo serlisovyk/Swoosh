@@ -28,5 +28,5 @@ Name, price and description are in the HTML that the server sends.
 
 ## Differences from the design
 
-- No sizes, quantity, cart, favorites, reviews or similar products: their tasks add them.
+- No sizes, quantity, cart, favorites or reviews: their tasks add them.
 - No "Warranty" row: the API has no such field.
