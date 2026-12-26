@@ -1,1 +1,1 @@
-export { NEWSLETTER_FIELDS } from './newsletter-form.constants'
+export { NEWSLETTER_LOOKS } from './newsletter-form.constants'

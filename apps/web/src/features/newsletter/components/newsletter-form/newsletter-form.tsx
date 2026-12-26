@@ -4,13 +4,16 @@ import { useState } from 'react'
 import { Form } from '@swoosh/forms'
 import type { NewsletterSubscriptionInput } from '@/shared/graphql/generated'
 import { useSubscribeToNewsletterMutation } from '../../queries'
-import { NEWSLETTER_FIELDS } from '../../constants'
+import { NEWSLETTER_LOOKS } from '../../constants'
+import type { NewsletterFormProps } from '../../types'
 import styles from '../../styles/newsletter-form.module.css'
 
-export function NewsletterForm() {
+export function NewsletterForm({ isLight = false }: NewsletterFormProps) {
   const { subscribeToNewsletter } = useSubscribeToNewsletterMutation()
 
   const [isSubscribed, setIsSubscribed] = useState(false)
+
+  const look = isLight ? NEWSLETTER_LOOKS.LIGHT : NEWSLETTER_LOOKS.DARK
 
   async function subscribe(input: NewsletterSubscriptionInput) {
     const failure = await subscribeToNewsletter(input)
@@ -26,10 +29,10 @@ export function NewsletterForm() {
 
   return (
     <Form
-      className={styles.form}
-      fields={NEWSLETTER_FIELDS}
+      className={look.className}
+      fields={look.fields}
       submitLabel="Subscribe"
-      submitClassName={styles.button}
+      submitClassName={look.submitClassName}
       onSubmit={subscribe}
     />
   )

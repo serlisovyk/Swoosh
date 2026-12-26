@@ -4,14 +4,6 @@
   margin: 0;
   font-size: var(--consent-font-size);
   line-height: var(--line-height-small);
-  color: color-mix(in srgb, var(--color-white) 55%, transparent);
-
-  @media (width >= 768px) and (width < 1200px) {
-    --consent-padding: 7px;
-
-    grid-area: 1 / 2;
-    padding-block: var(--consent-padding);
-  }
 }
 
 .link {

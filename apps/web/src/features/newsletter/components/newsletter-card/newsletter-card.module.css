@@ -1,0 +1,25 @@
+.card {
+  --card-background: #f9f9f9;
+  --card-padding: 24px 20px;
+  --card-gap: 12px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+  background-color: var(--card-background);
+  text-align: center;
+}
+
+h2.title {
+  --title-font-size: 18px;
+
+  font-size: var(--title-font-size);
+  line-height: var(--line-height-large);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+}

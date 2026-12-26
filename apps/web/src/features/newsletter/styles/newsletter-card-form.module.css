@@ -1,0 +1,8 @@
+.form {
+  text-align: start;
+}
+
+.consent {
+  color: var(--color-grey);
+  text-align: center;
+}
