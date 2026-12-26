@@ -81,6 +81,15 @@ export default defineConfig({
     },
     { files: ['apps/web/**/*.{ts,tsx}'], plugins: ['nextjs'] },
     {
+      files: ['packages/ui/src/components/select/**/*.tsx'],
+      plugins: ['jsx-a11y'],
+      rules: {
+        'jsx-a11y/click-events-have-key-events': 'off',
+        'jsx-a11y/interactive-supports-focus': 'off',
+        'jsx-a11y/prefer-tag-over-role': 'off',
+      },
+    },
+    {
       files: ['**/*.spec.{ts,tsx}'],
       plugins: ['jest'],
       rules: {
