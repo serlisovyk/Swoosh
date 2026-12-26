@@ -1,1 +1,6 @@
 export type { RoutePageProps } from './route-page-props.types'
+export type {
+  PlainSearchFormProps,
+  SearchFormProps,
+  SearchFormVariant,
+} from './search-form.types'

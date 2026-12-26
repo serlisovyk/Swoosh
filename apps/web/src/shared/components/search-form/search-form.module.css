@@ -1,0 +1,61 @@
+.search {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+}
+
+.field {
+  composes: text from '@ui/styles/control.module.css';
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: var(--field-padding);
+}
+
+.search .field:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.header {
+  --field-padding: 0 24px;
+
+  background-color: var(--color-white);
+}
+
+.header .submit {
+  align-self: stretch;
+  height: auto;
+  color: var(--color-white);
+  background-color: var(--color-dark-black);
+}
+
+.drawer {
+  --field-padding: 0 15px;
+  --drawer-field-height: 70px;
+  --drawer-field-background: #f9f9f9;
+
+  min-height: var(--drawer-field-height);
+  border-bottom: var(--border-width) solid var(--color-light-grey);
+  background-color: var(--drawer-field-background);
+}
+
+.drawer .submit {
+  border-left: var(--border-width) solid var(--color-light-grey);
+  background-color: transparent;
+}
+
+.box {
+  --field-padding: 0 20px;
+
+  border: var(--border-width) solid var(--color-silver);
+}
+
+.box .submit {
+  --icon-button-size: 53px;
+}
