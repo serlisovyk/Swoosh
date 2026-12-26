@@ -10,9 +10,9 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { ADD_FAVORITES } from '@tests/support/utils/favorites.constants'
 import {
   createProduct,
@@ -75,10 +75,8 @@ describe('rating of a product', () => {
   let productId: string
 
   beforeAll(async () => {
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
-
-    await resetDatabase(database)
 
     cookie = await registerAdmin(app)
 

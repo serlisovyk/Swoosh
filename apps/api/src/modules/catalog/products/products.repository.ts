@@ -29,8 +29,10 @@ export class ProductsRepository {
       .where(eq(products.id, id))
   }
 
-  findNames(ids: string[]): Promise<ProductName[]> {
-    return this.databaseService.db
+  findNames(ids: string[], transaction?: Transaction): Promise<ProductName[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor
       .select({ id: products.id, name: products.name, slug: products.slug })
       .from(products)
       .where(inArray(products.id, ids))

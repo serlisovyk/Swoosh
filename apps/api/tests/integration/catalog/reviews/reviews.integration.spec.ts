@@ -12,11 +12,9 @@ import { REVIEW_TEXT_MAX_LENGTH } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { askAs } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import {
-  resetDatabase,
-  startWhileLocked,
-} from '@tests/support/utils/database.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
+import { startWhileLocked } from '@tests/support/utils/database.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { confirmEmail } from '@tests/support/utils/orders.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
@@ -57,10 +55,8 @@ describe('reviews of a buyer', () => {
   let productId: string
 
   beforeAll(async () => {
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
-
-    await resetDatabase(database)
 
     admin = await registerAdmin(app)
     buyer = await registerBuyer(app, BUYER, 'Jane Doe')

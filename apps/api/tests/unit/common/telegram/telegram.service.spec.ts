@@ -119,6 +119,11 @@ describe('TelegramService', () => {
       (service) => service.sendIndividualOrder(),
       '👟 New individual order request',
     ],
+    [
+      'a review',
+      (service) => service.sendReview({ productName: 'Forum', rating: 4 }),
+      '⭐ Review waiting for approval\nProduct: Forum\nRating: 4 of 5',
+    ],
   ])('queues the message of %s', async (_, send, text) => {
     const { data } = await queue(send)
 

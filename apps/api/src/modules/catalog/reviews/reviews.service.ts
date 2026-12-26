@@ -7,6 +7,7 @@ import {
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
+import { TelegramService } from '@/common/telegram'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CatalogService, ProductsService } from '@/modules/catalog/products'
 import { UsersService, type User } from '@/modules/identity/users'
@@ -41,6 +42,7 @@ export class ReviewsService {
     private readonly productsService: ProductsService,
     private readonly ordersService: OrdersService,
     private readonly usersService: UsersService,
+    private readonly telegramService: TelegramService,
   ) {}
 
   async findPublishedPage({
@@ -117,6 +119,8 @@ export class ReviewsService {
           transaction,
         )
 
+        await this.queueReviewMessage(review, transaction)
+
         return review
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
@@ -147,6 +151,8 @@ export class ReviewsService {
         if (photoIds) {
           await this.reviewPhotosService.save(id, userId, photoIds, transaction)
         }
+
+        await this.queueReviewMessage(review, transaction)
 
         return review
       },
@@ -218,6 +224,22 @@ export class ReviewsService {
     }
 
     throw new ConflictException('The photos are not processed yet')
+  }
+
+  private async queueReviewMessage(
+    { productId, rating }: ReviewRow,
+    transaction: Transaction,
+  ): Promise<void> {
+    const [product] = await this.productsService.findNames(
+      [productId],
+      transaction,
+    )
+
+    if (!product) return
+
+    const message = { productName: product.name, rating }
+
+    await this.telegramService.sendReview(message, transaction)
   }
 
   private async loadOwnReview(row: ReviewRow): Promise<OwnReview> {

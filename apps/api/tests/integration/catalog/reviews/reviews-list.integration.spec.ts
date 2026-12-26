@@ -9,8 +9,8 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { createTestApp, sendQuery } from '@tests/support/utils/app.utils'
-import { resetDatabase } from '@tests/support/utils/database.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
+import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import {
   createProduct,
@@ -45,10 +45,8 @@ describe('the open list of reviews', () => {
   let otherProductId: string
 
   beforeAll(async () => {
-    app = await createTestApp()
+    app = await createAppOnEmptyDatabase()
     database = app.get(DatabaseService)
-
-    await resetDatabase(database)
 
     const admin = await registerAdmin(app)
 

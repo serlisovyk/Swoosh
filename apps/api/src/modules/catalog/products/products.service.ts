@@ -53,8 +53,8 @@ export class ProductsService {
     return this.loadFirstProduct(rows)
   }
 
-  findNames(ids: string[]): Promise<ProductName[]> {
-    return this.productsRepository.findNames(ids)
+  findNames(ids: string[], transaction?: Transaction): Promise<ProductName[]> {
+    return this.productsRepository.findNames(ids, transaction)
   }
 
   async findSizes(sizeIds: string[]): Promise<SizeWithProduct[]> {

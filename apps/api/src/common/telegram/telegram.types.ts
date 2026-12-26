@@ -12,3 +12,8 @@ export interface OrderPaymentMessage {
   total: number
   event: PaymentLetter
 }
+
+export interface ReviewMessage {
+  productName: string
+  rating: number
+}

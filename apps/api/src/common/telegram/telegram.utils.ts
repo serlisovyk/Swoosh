@@ -2,7 +2,11 @@ import { TelegramError } from 'telegraf'
 import { formatPrice } from '@swoosh/shared'
 import { PAYMENT_LETTER } from '@/common/email'
 import { ACCOUNT_CREATED_LINE } from './telegram.constants'
-import type { OrderMessage, OrderPaymentMessage } from './telegram.types'
+import type {
+  OrderMessage,
+  OrderPaymentMessage,
+  ReviewMessage,
+} from './telegram.types'
 
 export function toOrderText({
   number,
@@ -33,6 +37,14 @@ export function toOrderPaymentText({
     : `↩️ Order #${number} refunded`
 
   return [title, `Amount: ${formatPrice(total)}`].join('\n')
+}
+
+export function toReviewText({ productName, rating }: ReviewMessage): string {
+  return [
+    '⭐ Review waiting for approval',
+    `Product: ${productName}`,
+    `Rating: ${rating} of 5`,
+  ].join('\n')
 }
 
 export function toDeliveryError(error: unknown): Error {
