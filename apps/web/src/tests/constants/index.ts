@@ -2,6 +2,7 @@ export { CART, EMPTY_CART, RUNNER_LINE, TRAINER_LINE } from './cart.constants'
 export { ADDRESS } from './catalog.constants'
 export { BOOTS, SNEAKERS } from './categories.constants'
 export { DELIVERY } from './delivery.constants'
+export { FIRST_PRODUCT_ID, SECOND_PRODUCT_ID } from './favorites.constants'
 export { PRODUCT_FILTERS } from './product-filters.constants'
 export {
   RUNNER,

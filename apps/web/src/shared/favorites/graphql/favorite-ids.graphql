@@ -1,0 +1,11 @@
+query FavoriteProductIds {
+  favoriteProductIds
+}
+
+mutation AddFavorites($input: AddFavoritesInput!) {
+  addFavorites(input: $input)
+}
+
+mutation RemoveFavorite($id: ID!) {
+  removeFavorite(id: $id)
+}
