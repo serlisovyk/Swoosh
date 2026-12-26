@@ -18,6 +18,11 @@ export const FORGOT_PASSWORD_MESSAGES: FieldMessages = {
   email: EMAIL_MESSAGES,
 }
 
+export const RESET_PASSWORD_MESSAGES: FieldMessages = {
+  password: PASSWORD_MESSAGES,
+  repeatPassword: REPEAT_PASSWORD_MESSAGES,
+}
+
 export const REGISTER_MESSAGES: FieldMessages = {
   ...LOGIN_MESSAGES,
   name: NAME_MESSAGES,

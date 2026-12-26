@@ -12,6 +12,7 @@ export const ROUTES = {
   SIGN_IN: '/sign-in',
   REGISTER: '/register',
   FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
   ACCOUNT: '/account',
   FAVORITES: '/favorites',
   CART: '/cart',

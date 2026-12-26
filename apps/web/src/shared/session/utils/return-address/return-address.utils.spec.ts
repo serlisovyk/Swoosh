@@ -44,6 +44,7 @@ describe('readReturnAddress', () => {
     '/register',
     '/register#top',
     '/forgot-password',
+    '/reset-password?token=secret',
   ])('drops the page %s, which would lead back to itself', (value) => {
     const address = read(value)
 

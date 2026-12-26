@@ -24,6 +24,16 @@ export function checkForgotPasswordForm({ email }: FormValues) {
   return keepFailed({ email: checkEmail(email) })
 }
 
+export function checkResetPasswordForm({
+  password,
+  repeatPassword,
+}: FormValues) {
+  return keepFailed({
+    password: checkPassword(password),
+    repeatPassword: checkRepeatedPassword(repeatPassword, password),
+  })
+}
+
 export function checkRegisterForm(values: FormValues) {
   const { email, name, phone, password, repeatPassword, consent } = values
 
