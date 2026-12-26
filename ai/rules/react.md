@@ -128,6 +128,9 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 - A component is a server component until it needs state, an effect or a browser API. `'use client'`
   goes on the smallest part that needs it. One that only puts client components side by side does
   not need it.
+- A component that calls a hook has `'use client'` in its own file, also under a parent that has it.
+  A hook in `use-<name>.ts` has none, unless a server component reaches its file through an
+  `index.ts`.
 - The `app` folder of Next holds only routes, layouts, error files and global styles, each a few
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with

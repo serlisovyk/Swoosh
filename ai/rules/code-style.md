@@ -12,6 +12,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   library offers it or a large project would have it.
 - Names are whole words: `context`, not `ctx`; no one-letter names. A function is a verb, a value is
   a noun, a boolean starts with `is`, `has`, `can` or `should`.
+- A boolean parameter says what is so, not what is left out, and no caller has to turn it over:
+  `useFavoriteIdsQuery(isLoggedIn)`, not `isSkipped` with `!user` in the call.
 - The result of a request is named by what it holds: `categoryProducts`, not `found`, `result` or
   `data`.
 - Early `return` instead of nested `if`. A function that may give nothing leaves with a bare
