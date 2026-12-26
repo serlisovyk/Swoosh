@@ -31,7 +31,12 @@ export function EmailedOrderContent() {
     <>
       <Breadcrumbs as={Link} links={[HOME_LINK]} current="Order" />
       <div className={styles.order}>
-        <OrderDetailsView order={order} isInAccount={false} />
+        <OrderDetailsView
+          order={order}
+          isInAccount={false}
+          proof={{ token }}
+          onRefresh={retry}
+        />
       </div>
     </>
   )

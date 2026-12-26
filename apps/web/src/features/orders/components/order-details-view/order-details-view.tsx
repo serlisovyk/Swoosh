@@ -3,6 +3,7 @@ import { formatDate } from '@swoosh/shared'
 import { Heading, Icon } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import type { OrderDetailsViewProps } from '../../types'
+import { OrderPayment } from '../order-payment'
 import { OrderStatusBadge } from '../order-status-badge'
 import { OrderTable } from '../order-table'
 import { OrderRecipient } from './order-recipient'
@@ -11,6 +12,8 @@ import styles from './order-details-view.module.css'
 export function OrderDetailsView({
   order,
   isInAccount,
+  proof,
+  onRefresh,
 }: OrderDetailsViewProps) {
   const { number, createdAt, status } = order
 
@@ -31,6 +34,7 @@ export function OrderDetailsView({
           <OrderStatusBadge status={status} />
         </p>
       </div>
+      <OrderPayment order={order} proof={proof} onRefresh={onRefresh} />
       <OrderTable order={order} />
       <OrderRecipient order={order} />
     </div>

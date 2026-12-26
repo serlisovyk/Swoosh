@@ -23,5 +23,7 @@ export function OrderPlacedContent() {
 
   if (!order) return <OrderSkeleton />
 
-  return <PlacedOrderDetails order={order} />
+  return (
+    <PlacedOrderDetails order={order} requestId={requestId} onRefresh={retry} />
+  )
 }

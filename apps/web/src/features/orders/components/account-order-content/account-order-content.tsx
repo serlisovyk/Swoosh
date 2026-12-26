@@ -21,5 +21,12 @@ export function AccountOrderContent({ params }: AccountOrderProps) {
 
   if (!order) return <OrderSkeleton />
 
-  return <OrderDetailsView order={order} isInAccount />
+  return (
+    <OrderDetailsView
+      order={order}
+      isInAccount
+      proof={{ orderId: order.id }}
+      onRefresh={retry}
+    />
+  )
 }

@@ -9,7 +9,9 @@ export const PLACED_ORDER: PlacedOrderFieldsFragment = {
   id: 'order-1',
   number: 10001,
   createdAt: '2026-12-26T10:00:00.000Z',
+  status: 'PROCESSING',
   paymentMethod: 'CASH',
+  paymentStatus: null,
   deliveryMethod: 'PICKUP',
   shop: { __typename: 'OrderShop', name: 'Swoosh Harbor' },
   items: [

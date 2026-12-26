@@ -2,7 +2,9 @@ fragment PlacedOrderFields on Order {
   id
   number
   createdAt
+  status
   paymentMethod
+  paymentStatus
   deliveryMethod
   shop {
     name

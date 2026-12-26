@@ -53,6 +53,12 @@ fragment OrderPageFields on OrderDetails {
   }
 }
 
+mutation PayOrder($input: PayOrderInput!) {
+  payOrder(input: $input) {
+    url
+  }
+}
+
 query MyOrder($id: ID!) {
   myOrder(id: $id) {
     ...OrderPageFields

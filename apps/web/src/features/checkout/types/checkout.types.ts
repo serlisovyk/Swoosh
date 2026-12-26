@@ -79,3 +79,8 @@ export interface OrderLineProps {
 export interface PlacedOrderProps {
   order: PlacedOrder
 }
+
+export interface PlacedOrderDetailsProps extends PlacedOrderProps {
+  requestId: string | null
+  onRefresh: () => Promise<void>
+}

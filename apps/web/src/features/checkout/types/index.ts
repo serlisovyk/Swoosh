@@ -11,6 +11,7 @@ export type {
   OrderSeen,
   PickupShop,
   PlacedOrder,
+  PlacedOrderDetailsProps,
   PlacedOrderProps,
   OrderSummaryProps,
 } from './checkout.types'

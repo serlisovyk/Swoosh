@@ -5,16 +5,29 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react'
-import { COURIER_ORDER, LOGGED_IN, PICKUP_ORDER } from '@/tests/constants'
+import {
+  COURIER_ORDER,
+  LOGGED_IN,
+  PAYMENT_LINK_ANSWER,
+  PICKUP_ORDER,
+  UNPAID_ORDER,
+} from '@/tests/constants'
 import type { ApiAnswer } from '@/tests/types'
 import {
   createApiClient,
   createRefusal,
   createSessionWrapper,
+  mockLeaveShop,
+  mockPathname,
 } from '@/tests/utils'
-import { AccountOrderScreen } from './account-order-screen'
+
+mockPathname()
+const leaveShop = mockLeaveShop()
+
+const { AccountOrderScreen } = await import('./account-order-screen')
 
 async function renderScreen(answer: ApiAnswer, api = createApiClient()) {
   api.answer.mockReturnValueOnce(answer)
@@ -105,6 +118,20 @@ describe('AccountOrderScreen', () => {
       ),
     ).toBeDefined()
     expect(getRecipient().getByText('Call before the delivery.')).toBeDefined()
+  })
+
+  test('pays an order of the account by its id', async () => {
+    const api = await renderOrder(UNPAID_ORDER)
+    api.answer.mockReturnValueOnce(PAYMENT_LINK_ANSWER)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Pay now' }))
+
+    await waitFor(() => expect(leaveShop).toHaveBeenCalled())
+
+    expect(api.request.mock.calls[1]).toEqual([
+      { input: { orderId: 'order-11' } },
+      undefined,
+    ])
   })
 
   test('does not link a product that is no longer sold', async () => {

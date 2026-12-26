@@ -1,20 +1,46 @@
 import { afterEach, describe, expect, test } from '@jest/globals'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react'
+import { planPayment } from '@/features/orders/utils/planned-payment'
 import type { Session } from '@/shared/session/types'
-import { GUEST, LOGGED_IN, PLACED_ORDER, REQUEST_ID } from '@/tests/constants'
+import {
+  GUEST,
+  LOGGED_IN,
+  PAYMENT_LINK_ANSWER,
+  PAYMENT_URL,
+  PLACED_ORDER,
+  REQUEST_ID,
+} from '@/tests/constants'
 import type { ApiAnswer } from '@/tests/types'
 import {
   createApiClient,
   createRefusal,
   createSessionWrapper,
+  mockLeaveShop,
   mockRouterReplace,
 } from '@/tests/utils'
 
 mockRouterReplace()
+const leaveShop = mockLeaveShop()
 
 const { OrderPlacedScreen } = await import('./order-placed-screen')
 
 const ORDER_ANSWER = { data: { orderByRequest: PLACED_ORDER } }
+
+const UNPAID_ANSWER = {
+  data: {
+    orderByRequest: {
+      ...PLACED_ORDER,
+      paymentMethod: 'ONLINE',
+      paymentStatus: 'UNPAID',
+    },
+  },
+}
 
 function renderPage(
   answer: ApiAnswer,
@@ -38,7 +64,11 @@ function getRow(name: string) {
 }
 
 describe('OrderPlacedScreen', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    sessionStorage.clear()
+    leaveShop.mockClear()
+  })
 
   test('shows the order of the request in the address', async () => {
     const { request } = renderPage(ORDER_ANSWER)
@@ -64,6 +94,43 @@ describe('OrderPlacedScreen', () => {
     expect(getRow('Total:')).toBe('Total:$153')
     expect(screen.getByText(/details of your order by email/)).toBeTruthy()
     expect(screen.getByText(/If you asked for an account/)).toBeTruthy()
+  })
+
+  test('goes on to the payment of a planned order only once', async () => {
+    planPayment(REQUEST_ID)
+
+    const first = renderPage(UNPAID_ANSWER)
+    first.answer.mockReturnValueOnce(PAYMENT_LINK_ANSWER)
+
+    await waitFor(() => expect(leaveShop).toHaveBeenCalledWith(PAYMENT_URL))
+
+    expect(first.request.mock.calls[1]).toEqual([
+      { input: { requestId: REQUEST_ID } },
+      undefined,
+    ])
+
+    cleanup()
+
+    const second = renderPage(UNPAID_ANSWER)
+
+    await screen.findByRole('button', { name: 'Pay now' })
+
+    expect(second.request).toHaveBeenCalledTimes(1)
+    expect(leaveShop).toHaveBeenCalledTimes(1)
+  })
+
+  test('stays on the order when the payment can not start', async () => {
+    planPayment(REQUEST_ID)
+
+    const { answer } = renderPage(UNPAID_ANSWER)
+    answer.mockReturnValueOnce(createRefusal('INTERNAL'))
+
+    const failure = await screen.findByRole('alert')
+
+    expect(failure.textContent).toBe('Something went wrong. Try again.')
+    expect(screen.getByRole('button', { name: 'Pay now' })).toBeDefined()
+    expect(getRow('Payment status')).toBe('Payment status:Not paid')
+    expect(leaveShop).not.toHaveBeenCalled()
   })
 
   test('says nothing of a new account to a signed-in buyer', async () => {
