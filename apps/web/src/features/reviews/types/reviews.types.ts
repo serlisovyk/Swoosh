@@ -44,6 +44,6 @@ export interface ReviewCardProps {
 }
 
 export interface ReviewPhotoProps {
-  photo: ReviewCardFragment['photos'][number]
+  photo: Pick<ReviewCardFragment['photos'][number], 'sizes'>
   alt: string
 }

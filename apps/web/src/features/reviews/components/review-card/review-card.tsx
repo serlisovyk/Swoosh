@@ -2,7 +2,7 @@ import { formatDate } from '@swoosh/shared'
 import { Rating } from '@swoosh/ui'
 import { NAMELESS_AUTHOR } from '../../constants'
 import type { ReviewCardProps } from '../../types'
-import { ReviewPhoto } from './review-photo'
+import { ReviewPhoto } from '../review-photo'
 import styles from './review-card.module.css'
 
 export function ReviewCard({ review }: ReviewCardProps) {

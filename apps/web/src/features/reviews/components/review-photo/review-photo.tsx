@@ -4,8 +4,8 @@ import Image, { type ImageLoaderProps } from 'next/image'
 import { Dialog } from '@swoosh/ui'
 import { pickPhotoUrl } from '@/features/products'
 import { useOpen } from '@/shared/hooks'
-import { REVIEW_PHOTO_SIZES } from '../../../constants'
-import type { ReviewPhotoProps } from '../../../types'
+import { REVIEW_PHOTO_SIZES } from '../../constants'
+import type { ReviewPhotoProps } from '../../types'
 import styles from './review-photo.module.css'
 
 export function ReviewPhoto({ photo, alt }: ReviewPhotoProps) {
