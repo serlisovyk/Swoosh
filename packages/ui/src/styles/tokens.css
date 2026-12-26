@@ -4,6 +4,7 @@
   --color-dark-black: #000;
   --color-light-orange: #ff6915;
   --color-dark-orange: #fb5a00;
+  --color-burnt-orange: #c94a00;
   --color-light-orange-hover: #ff9315;
   --color-dark-orange-hover: #fb7800;
   --color-white-faded: rgb(255 255 255 / 80%);
@@ -18,7 +19,7 @@
   --color-frost: #eceff4;
   --color-dark-red: #d30f1b;
   --color-light-red: #ff6b73;
-  --color-grey: #767676;
+  --color-grey: #707070;
   --color-silver: #d6d6d6;
   --color-backdrop: rgb(0 0 0 / 90%);
   --color-backdrop-light: rgb(0 0 0 / 70%);
