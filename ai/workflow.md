@@ -105,7 +105,8 @@ One session leads (`ai/prompts/orchestrator.md`), each task has its own agent
 - **Run alone:** a change of `tsconfig.base.json`, the root `package.json`, the linter, the task
   runner or CI, and any mass move or rename. Adding a package to the catalog in
   `pnpm-workspace.yaml` is not such a change.
-- **One worktree per task.** Nobody works in the main checkout or in another task's worktree.
+- **One worktree per task.** Nobody works in the main checkout or in another task's worktree. Nobody
+  runs `git stash`: all worktrees share one stash. Work is set aside in a commit.
 - **Shared files.** `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `ai/map.md`, `AGENTS.md`, `README.md`
   and `ai/decisions/README.md` are touched by many tasks. Change only your own lines and never
   reorder the rest. The branch merged later resolves the conflict (`ai/skills/merge.md`).
