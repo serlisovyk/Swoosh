@@ -3,6 +3,7 @@ export type {
   ArticlePhotoProps,
   ArticlePhotos,
   ArticlePictureProps,
+  ArticleScreenProps,
   ArticleTextProps,
   ArticleResultsProps,
   ArticleTopicCounts,

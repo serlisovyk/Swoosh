@@ -6,6 +6,7 @@ import type {
   ArticleTopic,
   ArticleTopicsQuery,
 } from '@/shared/graphql/generated'
+import type { RoutePageProps } from '@/shared/types'
 
 export type BlogSearchParams = Record<string, string | string[] | undefined>
 
@@ -76,6 +77,10 @@ export interface MarkdownNode {
   type: string
   depth?: number
   children?: MarkdownNode[]
+}
+
+export interface ArticleScreenProps {
+  params: RoutePageProps<'ARTICLE'>['params']
 }
 
 export interface BlogScreenProps {

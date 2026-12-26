@@ -1,0 +1,25 @@
+.skeleton {
+  --skeleton-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--skeleton-gap);
+}
+
+.title {
+  width: 60%;
+  height: 48px;
+}
+
+.facts {
+  width: 180px;
+  height: 32px;
+}
+
+.cover {
+  aspect-ratio: 2 / 1;
+}
+
+.text {
+  height: 320px;
+}
