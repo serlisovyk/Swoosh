@@ -17,7 +17,8 @@ For `apps/web`, `apps/admin` and `packages/ui`.
 - Markup is not kept in a variable next to the `return`: it is written in place or is a component of
   its own.
 - What opens and closes takes its state from `useOpen` of `@/shared/hooks`, not from a `useState` of
-  its own.
+  its own. A panel with the `popover` attribute takes its id, its `ref` and its closing from
+  `usePopover` there.
 - List keys are stable ids, not indexes.
 - The callback of a `map` in the markup gives one element at once. With a condition or a calculation
   in it, the item is a component of its own.

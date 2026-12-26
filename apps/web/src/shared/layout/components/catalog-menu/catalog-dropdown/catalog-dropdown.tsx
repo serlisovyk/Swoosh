@@ -1,7 +1,7 @@
 'use client'
 
-import { useId, useRef, type FocusEvent } from 'react'
 import { Icon } from '@swoosh/ui'
+import { usePopover } from '@/shared/hooks'
 import {
   ALL_PRODUCTS_LINK,
   DROPDOWN_COLLECTION_LINKS,
@@ -11,17 +11,10 @@ import { MenuLinks } from '../menu-links'
 import styles from './catalog-dropdown.module.css'
 
 export function CatalogDropdown({ categoryLinks }: CatalogMenuPartProps) {
-  const panelId = useId()
-  const panelRef = useRef<HTMLDivElement>(null)
-
-  const close = () => panelRef.current?.togglePopover(false)
-
-  const handleBlur = ({ currentTarget, relatedTarget }: FocusEvent) => {
-    if (relatedTarget && !currentTarget.contains(relatedTarget)) close()
-  }
+  const { panelId, panelRef, close, closeOnLeave } = usePopover()
 
   return (
-    <div className={styles.dropdown} onBlur={handleBlur}>
+    <div className={styles.dropdown} onBlur={closeOnLeave}>
       <button type="button" className={styles.button} popoverTarget={panelId}>
         <Icon name="menu" />
         Catalog
