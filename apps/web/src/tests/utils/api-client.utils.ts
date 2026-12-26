@@ -9,12 +9,14 @@ export function createApiClient() {
 
   const request = jest.fn<(variables: unknown, headers: unknown) => void>()
 
+  const delay = jest.fn<() => number | undefined>()
+
   const api = new ApolloLink((operation) => {
     request(operation.variables, operation.getContext().headers)
 
     const result = answer(operation.operationName ?? '')
 
-    return timer(0).pipe(
+    return timer(delay() ?? 0).pipe(
       map(() => {
         if (result instanceof Error) throw result
 
@@ -28,5 +30,5 @@ export function createApiClient() {
     link: ApolloLink.from([createUnauthorizedLink(), api]),
   })
 
-  return { client, answer, request }
+  return { client, answer, delay, request }
 }

@@ -1,0 +1,13 @@
+.cart {
+  --cart-gap: 20px;
+  --cart-summary-width: 325px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--cart-gap);
+
+  @media (width >= 1200px) {
+    grid-template-columns: minmax(0, 1fr) var(--cart-summary-width);
+  }
+}

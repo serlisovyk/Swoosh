@@ -28,3 +28,21 @@ query Cart {
     ...CartFields
   }
 }
+
+mutation ChangeCartItem($input: CartItemQuantityInput!) {
+  changeCartItem(input: $input) {
+    ...CartFields
+  }
+}
+
+mutation RemoveCartItem($input: CartItemInput!) {
+  removeCartItem(input: $input) {
+    ...CartFields
+  }
+}
+
+mutation ClearCart {
+  clearCart {
+    ...CartFields
+  }
+}

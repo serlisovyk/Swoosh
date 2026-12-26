@@ -1,0 +1,19 @@
+.clear {
+  --clear-underline-offset: 3px;
+
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+  text-decoration: underline;
+  text-underline-offset: var(--clear-underline-offset);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-dark-black);
+  }
+}

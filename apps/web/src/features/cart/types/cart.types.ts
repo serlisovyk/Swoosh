@@ -3,3 +3,20 @@ import type { CartFieldsFragment } from '@/shared/graphql/generated'
 export type Cart = CartFieldsFragment
 
 export type CartLine = Cart['items'][number]
+
+export interface CartLinesProps {
+  lines: CartLine[]
+}
+
+export interface CartLineProps {
+  line: CartLine
+}
+
+export interface CartSummaryProps {
+  cart: Cart
+}
+
+export interface CartUnavailableProps {
+  message: string
+  onRetry: () => Promise<void>
+}

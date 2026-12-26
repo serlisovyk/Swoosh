@@ -1,0 +1,7 @@
+.unavailable {
+  --unavailable-gap: 16px;
+
+  display: grid;
+  gap: var(--unavailable-gap);
+  justify-items: start;
+}

@@ -1,0 +1,109 @@
+.line {
+  --line-gap: 15px 10px;
+  --photo-width: 72px;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'product product product'
+    'quantity price remove';
+  align-items: center;
+  gap: var(--line-gap);
+  padding: var(--line-padding);
+
+  & + & {
+    border-top: var(--border-width) solid var(--color-frost);
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  & .remove {
+    --icon-button-size: 40px;
+
+    grid-area: remove;
+    color: var(--color-grey);
+
+    &:hover {
+      color: var(--color-white);
+    }
+  }
+
+  @media (width >= 768px) {
+    --line-gap: 10px;
+    --photo-width: 90px;
+
+    grid-template-columns: var(--line-columns);
+    grid-template-areas: 'product price quantity sum remove';
+  }
+}
+
+.product {
+  --product-gap: 16px;
+
+  display: flex;
+  grid-area: product;
+  align-items: center;
+  gap: var(--product-gap);
+}
+
+.photo {
+  display: grid;
+  flex: none;
+  width: var(--photo-width);
+}
+
+.info {
+  --info-gap: 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--info-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: var(--color-dark-black);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.details {
+  --details-gap: 4px 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--details-gap);
+  color: var(--color-grey);
+}
+
+.problem {
+  color: var(--color-dark-red);
+}
+
+.price {
+  grid-area: price;
+}
+
+.quantity {
+  --quantity-width: 90px;
+
+  grid-area: quantity;
+  min-width: var(--quantity-width);
+}
+
+.sum {
+  display: none;
+
+  @media (width >= 768px) {
+    display: block;
+    grid-area: sum;
+  }
+}
