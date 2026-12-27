@@ -4,3 +4,4 @@ export type {
   FieldErrorCode,
   FieldErrors,
 } from './error.types'
+export type { ApiFailure, ApiFailureCode } from './api-failure.types'

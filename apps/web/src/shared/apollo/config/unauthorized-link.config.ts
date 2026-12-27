@@ -1,8 +1,8 @@
 import { ErrorLink } from '@apollo/client/link/error'
+import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast } from '@swoosh/ui'
 import { CurrentUserDocument } from '@/shared/graphql/generated'
 import { endSession, toApiFailure } from '../utils'
-import { API_FAILURE_CODE } from '../constants'
 
 export function createUnauthorizedLink() {
   return new ErrorLink(({ error, operation: { client } }) => {

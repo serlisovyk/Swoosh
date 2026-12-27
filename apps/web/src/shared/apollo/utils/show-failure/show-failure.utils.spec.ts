@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from '@jest/globals'
+import { API_FAILURE_CODE } from '@swoosh/shared'
 import { dismissToast, getToasts } from '@ui/utils'
-import { API_FAILURE_CODE } from '../../constants'
 import { showFailure } from './show-failure.utils'
 
 function getToastTexts() {

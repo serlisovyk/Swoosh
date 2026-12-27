@@ -1,4 +1,5 @@
 export {
+  API_FAILURE_CODE,
   ERROR_CODE,
   FIELD_ERROR_CODE,
   EMAIL_MAX_LENGTH,
@@ -48,9 +49,16 @@ export {
   PAYMENT_WAIT_HOURS,
 } from './constants'
 export type {
+  ApiFailure,
+  ApiFailureCode,
   ErrorCode,
   ErrorExtensions,
   FieldErrorCode,
   FieldErrors,
 } from './types'
-export { formatPrice, formatDate } from './utils'
+export {
+  createApiFailure,
+  readApiFailure,
+  formatPrice,
+  formatDate,
+} from './utils'

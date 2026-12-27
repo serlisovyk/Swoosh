@@ -1,5 +1,10 @@
 export { ERROR_CODE, FIELD_ERROR_CODE } from './error-codes'
 export {
+  API_FAILURE_CODE,
+  API_FAILURE_MESSAGES,
+  DEFAULT_API_FAILURE_MESSAGE,
+} from './api-failure.constants'
+export {
   EMAIL_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH,

@@ -1,4 +1,6 @@
-import { ERROR_CODE } from '@swoosh/shared'
+import { ERROR_CODE } from './error-codes'
+
+export const DEFAULT_API_FAILURE_MESSAGE = 'Something went wrong. Try again.'
 
 export const API_FAILURE_CODE = {
   ...ERROR_CODE,
@@ -16,5 +18,3 @@ export const API_FAILURE_MESSAGES: Partial<Record<string, string>> = {
   [API_FAILURE_CODE.UNAVAILABLE]:
     'The shop cannot be reached. Check the connection and retry.',
 }
-
-export const DEFAULT_API_FAILURE_MESSAGE = 'Something went wrong. Try again.'

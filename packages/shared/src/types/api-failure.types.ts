@@ -1,5 +1,5 @@
-import type { FieldErrors } from '@swoosh/shared'
-import type { API_FAILURE_CODE } from '../constants'
+import type { API_FAILURE_CODE } from '../constants/api-failure.constants'
+import type { FieldErrors } from './error.types'
 
 export type ApiFailureCode =
   (typeof API_FAILURE_CODE)[keyof typeof API_FAILURE_CODE]
