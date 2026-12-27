@@ -233,7 +233,9 @@ describe('setupLogger', () => {
       body: JSON.stringify({
         name: 'Ann',
         Password: 'SECRET',
-        variables: { input: { accessToken: 'SECRET', newPassword: 'SECRET' } },
+        variables: {
+          input: { accessToken: 'SECRET', currentPassword: 'SECRET' },
+        },
         sessions: [{ Cookie: 'SECRET', authorization: 'SECRET' }],
       }),
     })
