@@ -1,4 +1,4 @@
-.form {
+form.form {
   --form-gap: 20px;
   --form-width: 465px;
 
@@ -22,7 +22,6 @@
 }
 
 .recoveryLink {
-  --link-background: #f9f9f9;
   --link-padding: 10px;
 
   padding: var(--link-padding);
@@ -31,7 +30,7 @@
   color: var(--color-dark-black);
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-background);
+  background-color: var(--color-snow);
 
   &:hover {
     text-decoration: underline;
