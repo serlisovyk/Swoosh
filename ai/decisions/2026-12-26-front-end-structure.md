@@ -18,8 +18,8 @@ the products.
   hooks around them, `components/` for the components, and an `index.ts` for what is used outside.
 - Imports go one way: `app`, `pages`, `features`, `shared`. A feature may use another one through
   its root `index.ts`.
-- The client and the reading of API errors live in `shared/apollo`, the current user in
-  `shared/session`.
+- The client lives in `shared/apollo`, the current user in `shared/session`. The codes of API errors
+  and their texts are in `@swoosh/shared`: the admin panel will show the same ones (MY-969).
 
 Rejected:
 
