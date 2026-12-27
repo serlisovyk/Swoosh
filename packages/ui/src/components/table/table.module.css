@@ -77,6 +77,7 @@
 }
 
 .row {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--table-line-gap);
