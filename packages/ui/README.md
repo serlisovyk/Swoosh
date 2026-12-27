@@ -68,6 +68,12 @@ and the dashes appear after it, when not all slides fit. The CSS of the caller s
 arrows to its right. `hasDashes` shows the position and `hasArrows={false}` hides the arrows. A
 mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
 
+`Table` takes `columns` and `rows`, each with an `id`, and sorts nothing itself: `sort` marks a
+header, `onSortChange` asks for another one. While `isLoading` it shows a skeleton, or dims the rows
+it has; otherwise `notice` takes the place of the rows and is read out. Below 768px a row is a card
+without the header, so the page offers its own choice of sorting. A column whose text may be one
+long word, such as an email, sets `hasLongWords`, or it widens the page.
+
 One `<Toaster />` stands in the layout of an app; `toast.success(text)` and `toast.error(text)` show
 a message in it, from event handlers and effects. It moves into an open `<dialog>` by itself:
 everything outside a modal dialog is inert. A test that renders it calls `installPopoverStubs` too.
