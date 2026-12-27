@@ -1,0 +1,19 @@
+.panel {
+  --panel-gap: 12px;
+  --panel-padding: 0 10px;
+
+  display: grid;
+  gap: var(--panel-gap);
+  margin-top: auto;
+  padding: var(--panel-padding);
+  overflow-wrap: anywhere;
+}
+
+.name,
+.role {
+  margin: 0;
+}
+
+.role {
+  color: var(--color-dark-grey);
+}

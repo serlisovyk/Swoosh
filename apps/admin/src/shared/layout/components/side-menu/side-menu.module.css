@@ -1,0 +1,63 @@
+.menu {
+  --menu-padding: 22px 14px;
+  --menu-font-size: 14px;
+  --menu-gap: 22px;
+  --item-gap: 2px;
+  --item-height: 36px;
+  --item-padding: 0 10px;
+  --item-radius: 6px;
+  --icon-gap: 10px;
+  --title-margin: 0 0 4px;
+  --current-bar: 3px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--menu-gap);
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--menu-padding);
+  font-size: var(--menu-font-size);
+  line-height: var(--line-height-medium);
+  background-color: var(--color-frost);
+}
+
+.logo {
+  padding: var(--item-padding);
+}
+
+.title {
+  margin: var(--title-margin);
+  padding: var(--item-padding);
+  font-size: var(--font-size-small);
+  color: var(--color-dark-grey);
+}
+
+.links {
+  display: grid;
+  gap: var(--item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  height: var(--item-height);
+  padding: var(--item-padding);
+  border-radius: var(--item-radius);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-light-grey);
+  }
+
+  &[aria-current] {
+    font-weight: var(--font-weight-medium);
+    background-color: var(--color-white);
+    box-shadow: inset var(--current-bar) 0 var(--color-light-orange);
+  }
+}

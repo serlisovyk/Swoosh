@@ -78,6 +78,7 @@ describe('createRoutes', () => {
     expect(await findHeading('No access')).toBeDefined()
     expect(screen.getByText(/jane@example\.com/)).toBeDefined()
     expect(screen.queryByRole('heading', { name: 'Orders' })).toBeNull()
+    expect(screen.queryByRole('navigation')).toBeNull()
   })
 
   test.each([

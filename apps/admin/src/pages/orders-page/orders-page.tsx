@@ -1,5 +1,5 @@
-import { Screen } from '@/shared/components'
+import { Page } from '@/shared/components'
 
 export function OrdersPage() {
-  return <Screen heading="Orders" />
+  return <Page heading="Orders" />
 }

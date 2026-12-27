@@ -1,0 +1,43 @@
+.shell {
+  --side-width: 236px;
+  --content-padding: 24px 16px;
+  --content-gap: 20px;
+  --title-size: 26px;
+  --title-line-height: 32px;
+
+  min-height: 100dvh;
+
+  @media (width >= 1024px) {
+    --content-padding: 28px 32px;
+
+    display: grid;
+    grid-template-columns: var(--side-width) minmax(0, 1fr);
+  }
+}
+
+.side {
+  display: none;
+
+  @media (width >= 1024px) {
+    position: sticky;
+    top: 0;
+    display: block;
+    align-self: start;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--content-gap);
+  padding: var(--content-padding);
+  overflow-wrap: anywhere;
+
+  & h1 {
+    --heading-size: var(--title-size);
+    --heading-line-height: var(--title-line-height);
+  }
+}

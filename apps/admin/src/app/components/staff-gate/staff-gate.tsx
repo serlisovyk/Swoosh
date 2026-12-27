@@ -1,7 +1,8 @@
 import { Outlet, useLoaderData, useRevalidator } from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
-import { NoAccess } from '@/features/auth'
+import { LogOutButton, NoAccess } from '@/features/auth'
 import { Screen } from '@/shared/components'
+import { Shell } from '@/shared/layout'
 import { STAFF_ROLES, type StaffAccess } from '@/shared/session'
 
 export function StaffGate() {
@@ -20,5 +21,9 @@ export function StaffGate() {
 
   if (!isStaff) return <NoAccess email={user.email} />
 
-  return <Outlet />
+  return (
+    <Shell user={user} logOutButton={<LogOutButton />}>
+      <Outlet />
+    </Shell>
+  )
 }

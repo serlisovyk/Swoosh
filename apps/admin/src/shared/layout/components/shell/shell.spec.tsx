@@ -1,0 +1,74 @@
+import {
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { cleanup, screen, within } from '@testing-library/react'
+import {
+  createUserAnswer,
+  installPopoverStubs,
+  renderPanel,
+  stubApi,
+} from '@/tests/utils'
+
+async function findMenu() {
+  return within(await screen.findByRole('navigation', { name: 'Sections' }))
+}
+
+async function findSideColumn() {
+  return within(await screen.findByRole('complementary'))
+}
+
+describe('Shell', () => {
+  beforeAll(installPopoverStubs)
+
+  afterEach(() => {
+    cleanup()
+    jest.restoreAllMocks()
+  })
+
+  test('marks the open section in the menu', async () => {
+    stubApi().answer.mockReturnValue(createUserAnswer('ADMIN'))
+
+    renderPanel('/orders')
+
+    const menu = await findMenu()
+    const links = menu.getAllByRole('link')
+
+    expect(
+      links.map((link) => [link.textContent, link.getAttribute('href')]),
+    ).toEqual([['Orders', '/orders']])
+    expect(links[0]?.getAttribute('aria-current')).toBe('page')
+    expect(menu.getByText('Sales')).toBeDefined()
+  })
+
+  test.each([
+    ['ADMIN', 'Administrator'],
+    ['MANAGER', 'Manager'],
+  ])('names the %s and their role', async (role, label) => {
+    stubApi().answer.mockReturnValue(createUserAnswer(role))
+
+    renderPanel('/orders')
+
+    const column = await findSideColumn()
+
+    expect(column.getByRole('img', { name: 'Swoosh Store' })).toBeDefined()
+    expect(column.getByText('Jane Doe')).toBeDefined()
+    expect(column.getByText(label)).toBeDefined()
+    expect(column.getByRole('button', { name: 'Log out' })).toBeDefined()
+    expect(column.queryByText('jane@example.com')).toBeNull()
+  })
+
+  test('shows the email of a person without a name', async () => {
+    stubApi().answer.mockReturnValue(createUserAnswer('ADMIN', null))
+
+    renderPanel('/orders')
+
+    const column = await findSideColumn()
+
+    expect(column.getByText('jane@example.com')).toBeDefined()
+  })
+})
