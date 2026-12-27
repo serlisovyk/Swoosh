@@ -1,6 +1,5 @@
 import type { ApolloClient } from '@apollo/client'
-import { toast } from '@swoosh/ui'
-import { toApiFailure } from '@/shared/apollo'
+import { showFailure, toApiFailure } from '@/shared/apollo'
 import { FavoriteProductIdsDocument } from '@/shared/graphql/generated'
 import type { FavoriteChange } from '../../types'
 
@@ -43,7 +42,7 @@ async function sendChoices({ client, productId, send }: FavoriteChange) {
       isChosen = Boolean(choices.get(productId))
     }
   } catch (error) {
-    toast.error(toApiFailure(error).message)
+    showFailure(toApiFailure(error))
 
     if (isSaved !== undefined) showFavorite(client, productId, isSaved)
   }

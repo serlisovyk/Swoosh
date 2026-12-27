@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react'
 import { toast } from '@swoosh/ui'
-import { toApiFailure } from '@/shared/apollo'
+import { showFailure, toApiFailure } from '@/shared/apollo'
 import {
   DeleteReviewDocument,
   MyReviewDocument,
@@ -21,7 +21,7 @@ export function useDeleteReviewMutation(productId: string) {
     try {
       await sendDeletion({ variables: { id } })
     } catch (error) {
-      toast.error(toApiFailure(error).message)
+      showFailure(toApiFailure(error))
 
       return
     }

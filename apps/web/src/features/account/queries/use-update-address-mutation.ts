@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react'
 import { toast } from '@swoosh/ui'
-import { toApiFailure } from '@/shared/apollo'
+import { showFailure, toApiFailure } from '@/shared/apollo'
 import {
   MyAddressDocument,
   UpdateAddressDocument,
@@ -39,7 +39,7 @@ export function useUpdateAddressMutation() {
     const failure = await sendInput(EMPTY_ADDRESS)
 
     if (failure) {
-      toast.error(failure.message)
+      showFailure(failure)
 
       return failure
     }
