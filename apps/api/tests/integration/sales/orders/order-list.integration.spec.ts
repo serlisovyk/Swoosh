@@ -37,6 +37,24 @@ function listed(...ids: string[]): object {
   }
 }
 
+function counted(
+  processing: number,
+  completed: number,
+  cancelled: number,
+): object {
+  return {
+    data: {
+      adminOrders: {
+        statusCounts: [
+          { status: 'PROCESSING', count: processing },
+          { status: 'COMPLETED', count: completed },
+          { status: 'CANCELLED', count: cancelled },
+        ],
+      },
+    },
+  }
+}
+
 describe('the list of orders of the admin panel', () => {
   let app: INestApplication
   let database: DatabaseService
@@ -253,6 +271,46 @@ describe('the list of orders of the admin panel', () => {
       expect(body).toMatchObject({
         data: { adminOrders: { total: 2, items: [{ id: first }] } },
       })
+    })
+  })
+
+  describe('counts by status', () => {
+    beforeEach(async () => {
+      await order()
+      const completed = await order()
+      const cancelled = await order({ email: 'other@example.com' })
+      const courier = await order()
+
+      await change(completed, `status = 'COMPLETED'`)
+      await change(cancelled, `status = 'CANCELLED'`)
+      await change(courier, `delivery_method = 'COURIER'`)
+    })
+
+    test('counts every status', async () => {
+      expect(await ask()).toMatchObject(counted(2, 1, 1))
+    })
+
+    test('ignores the chosen status', async () => {
+      const body = await ask({ status: 'COMPLETED' })
+
+      expect(body).toMatchObject(counted(2, 1, 1))
+      expect(body).toMatchObject({ data: { adminOrders: { total: 1 } } })
+    })
+
+    test('follows the search', async () => {
+      const input = { search: 'jane@', status: 'CANCELLED' }
+
+      expect(await ask(input)).toMatchObject(counted(2, 1, 0))
+    })
+
+    test('follows the filters', async () => {
+      const input = { deliveryMethod: 'COURIER', status: 'COMPLETED' }
+
+      expect(await ask(input)).toMatchObject(counted(1, 0, 0))
+    })
+
+    test('gives zero of each when nothing is found', async () => {
+      expect(await ask({ search: 'nobody' })).toMatchObject(counted(0, 0, 0))
     })
   })
 

@@ -66,7 +66,7 @@ export class OrdersResolver {
   adminOrders(
     @Args('input', { description: 'The page to read and what to look for' })
     input: AdminOrdersInput,
-  ): Promise<Page<OrderDetails>> {
+  ): Promise<OrderDetailsPage> {
     return this.orderHistoryService.findPage(input)
   }
 

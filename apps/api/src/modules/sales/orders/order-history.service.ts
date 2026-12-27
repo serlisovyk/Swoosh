@@ -13,9 +13,15 @@ import type {
   AdminOrder,
   Order,
   OrderDetails,
+  OrderDetailsPage,
   OrderStatusAuthor,
 } from './orders.models'
-import { toOrder, toOrderDetails, toOrdersWithItems } from './orders.utils'
+import {
+  toOrder,
+  toOrderDetails,
+  toOrdersWithItems,
+  toStatusCounts,
+} from './orders.utils'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
 import type { OrderRow, OrderTotals, OrderWithItems } from './orders.types'
 
@@ -64,13 +70,17 @@ export class OrderHistoryService {
     return toOrder(order)
   }
 
-  async findPage(input: AdminOrdersInput): Promise<Page<OrderDetails>> {
-    const { items: rows, total } = await this.ordersRepository.findPage(
-      input,
-      toPageWindow(input),
-    )
+  async findPage(input: AdminOrdersInput): Promise<OrderDetailsPage> {
+    const { status, ...filter } = input
 
-    return { items: await this.loadDetails(rows), total }
+    const [{ items: rows, total }, counts] = await Promise.all([
+      this.ordersRepository.findPage(input, toPageWindow(input)),
+      this.ordersRepository.countByStatus(filter),
+    ])
+
+    const items = await this.loadDetails(rows)
+
+    return { items, total, statusCounts: toStatusCounts(counts) }
   }
 
   async findById(id: string): Promise<AdminOrder> {

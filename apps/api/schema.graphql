@@ -1434,6 +1434,11 @@ type OrderDetailsPage {
   """The orders of this page"""
   items: [OrderDetails!]!
 
+  """
+  Every status with its count under the search and the filters; the chosen status does not narrow them
+  """
+  statusCounts: [OrderStatusCount!]!
+
   """How many items all pages hold"""
   total: Int!
 }
@@ -1562,6 +1567,14 @@ type OrderStatusAuthor {
 
   """The name; null when none was given"""
   name: String
+}
+
+type OrderStatusCount {
+  """How many orders have this status"""
+  count: Int!
+
+  """A status"""
+  status: OrderStatus!
 }
 
 input OrderStatusInput {

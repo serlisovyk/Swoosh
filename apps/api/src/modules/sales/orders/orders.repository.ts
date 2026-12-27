@@ -22,6 +22,7 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
+import type { OrderStatusCount } from './orders.models'
 import {
   isOwnedBy,
   toListFilter,
@@ -35,6 +36,7 @@ import {
 } from './orders.enums'
 import type {
   NewOrderRow,
+  OrderFilter,
   OrderListQuery,
   OrderItemRow,
   OrderLine,
@@ -58,6 +60,14 @@ export class OrdersRepository {
     window: PageWindow,
   ): Promise<Page<OrderRow>> {
     return this.findPageWhere(toListFilter(filter), window, toListOrder(sort))
+  }
+
+  countByStatus(filter: OrderFilter): Promise<OrderStatusCount[]> {
+    return this.databaseService.db
+      .select({ status: orders.status, count: count() })
+      .from(orders)
+      .where(toListFilter(filter))
+      .groupBy(orders.status)
   }
 
   findById(id: string): Promise<OrderRow[]> {

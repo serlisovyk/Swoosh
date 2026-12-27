@@ -94,6 +94,7 @@ export const ORDER_BY_REQUEST = `query ($input: OrderRequestInput!) {
 export const ADMIN_ORDER_LIST = `query ($input: AdminOrdersInput!) {
   adminOrders(input: $input) {
     total
+    statusCounts { status count }
     items { id total }
   }
 }`

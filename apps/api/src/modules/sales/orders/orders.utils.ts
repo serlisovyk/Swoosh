@@ -13,7 +13,7 @@ import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
-import type { Order, OrderDetails } from './orders.models'
+import type { Order, OrderDetails, OrderStatusCount } from './orders.models'
 import {
   ORDER_SORT,
   ORDER_STATUS,
@@ -128,6 +128,17 @@ function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
 
 function toOrderItem(item: OrderItemRow) {
   return { ...item, sum: item.price * item.quantity }
+}
+
+export function toStatusCounts(counts: OrderStatusCount[]): OrderStatusCount[] {
+  const countByStatus = new Map(
+    counts.map(({ status, count }) => [status, count]),
+  )
+
+  return Object.values(ORDER_STATUS).map((status) => ({
+    status,
+    count: countByStatus.get(status) ?? 0,
+  }))
 }
 
 export function findStatusSources(target: OrderStatus): OrderStatus[] {

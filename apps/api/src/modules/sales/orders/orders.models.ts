@@ -183,7 +183,22 @@ export class OrderDetails extends OmitType(Order, ['items'] as const) {
 }
 
 @ObjectType()
+export class OrderStatusCount {
+  @Field(() => ORDER_STATUS, { description: 'A status' })
+  status!: OrderStatus
+
+  @Field(() => Int, { description: 'How many orders have this status' })
+  count!: number
+}
+
+@ObjectType()
 export class OrderDetailsPage extends PageModel {
+  @Field(() => [OrderStatusCount], {
+    description:
+      'Every status with its count under the search and the filters; the chosen status does not narrow them',
+  })
+  statusCounts!: OrderStatusCount[]
+
   @Field(() => [OrderDetails], { description: 'The orders of this page' })
   items!: OrderDetails[]
 }
