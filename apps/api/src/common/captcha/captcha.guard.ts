@@ -5,15 +5,12 @@ import {
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { GqlExecutionContext } from '@nestjs/graphql'
+import { CAPTCHA_TOKEN_HEADER } from '@swoosh/shared'
 import { getEnv, type AppEnv } from '@/common/config'
 import type { GraphqlContext } from '@/shared/types'
 import { CaptchaException } from './captcha.exception'
 import { isTokenAccepted } from './captcha.utils'
-import {
-  CAPTCHA_TOKEN_HEADER,
-  SITEVERIFY_TIMEOUT_MS,
-  SITEVERIFY_URL,
-} from './captcha.constants'
+import { SITEVERIFY_TIMEOUT_MS, SITEVERIFY_URL } from './captcha.constants'
 
 @Injectable()
 export class CaptchaGuard implements CanActivate {
