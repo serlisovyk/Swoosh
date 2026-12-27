@@ -27,5 +27,7 @@ export {
   Tabs,
   Toaster,
   Select,
+  Table,
 } from './components'
 export { toast } from './utils'
+export type { TableColumn, TableSort } from './types'

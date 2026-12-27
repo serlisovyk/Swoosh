@@ -78,3 +78,14 @@ export type {
   RangeValue,
 } from './range-slider.types'
 export type { SelectOptionProps, SelectProps } from './select.types'
+export type {
+  SortDirection,
+  TableCellProps,
+  TableColumn,
+  TableColumnHeaderProps,
+  TableProps,
+  TableRowData,
+  TableRowProps,
+  TableSkeletonProps,
+  TableSort,
+} from './table.types'

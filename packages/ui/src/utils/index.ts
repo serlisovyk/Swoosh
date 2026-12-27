@@ -21,3 +21,4 @@ export {
   getOpeningIndex,
   toggleValue,
 } from './select'
+export { getNextSort } from './table'

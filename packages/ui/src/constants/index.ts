@@ -14,3 +14,4 @@ export {
 export { MAX_TOASTS, SUCCESS_DURATION, TOAST_TYPE } from './toast.constants'
 export { HANDLES_TOGETHER_PERCENT } from './range-slider.constants'
 export { SELECT_PAGE_STEP, SELECT_SEARCH_PAUSE } from './select.constants'
+export { SKELETON_ROWS, SORT_DIRECTION, SORT_ICONS } from './table.constants'
