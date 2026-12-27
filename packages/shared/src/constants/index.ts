@@ -45,6 +45,7 @@ export {
   SLUG_PATTERN,
   HEX_COLOR_PATTERN,
 } from './field-limits'
+export { INNER_ADDRESS_PATTERN } from './address.constants'
 export { CENTS_IN_DOLLAR } from './format.constants'
 export {
   SHOP_NAME,

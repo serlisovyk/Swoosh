@@ -61,4 +61,5 @@ export {
   readApiFailure,
   formatPrice,
   formatDate,
+  isInnerAddress,
 } from './utils'

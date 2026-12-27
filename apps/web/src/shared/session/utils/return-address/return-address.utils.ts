@@ -1,14 +1,11 @@
+import { isInnerAddress } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
-import {
-  PAGES_WITHOUT_RETURN,
-  RETURN_ADDRESS_PARAMETER,
-  RETURN_ADDRESS_PATTERN,
-} from '../../constants'
+import { PAGES_WITHOUT_RETURN, RETURN_ADDRESS_PARAMETER } from '../../constants'
 
 export function readReturnAddress(searchParams: URLSearchParams) {
   const address = searchParams.get(RETURN_ADDRESS_PARAMETER) ?? ''
 
-  if (!RETURN_ADDRESS_PATTERN.test(address)) return ROUTES.ACCOUNT
+  if (!isInnerAddress(address)) return ROUTES.ACCOUNT
 
   const leadsBack = PAGES_WITHOUT_RETURN.some((page) =>
     address.startsWith(page),
