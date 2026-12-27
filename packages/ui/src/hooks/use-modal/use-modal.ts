@@ -7,22 +7,19 @@ export function useModal(isOpen: boolean, onClose: () => void) {
   useEffect(() => {
     const dialog = dialogRef.current
 
-    if (!dialog) return
-
-    if (!isOpen) {
-      dialog.close()
-
-      return
-    }
-
-    if (dialog.open) return
+    if (!dialog || !isOpen) return
 
     saveScrollbarWidth()
     dialog.showModal()
+
+    return () => dialog.close()
   }, [isOpen])
 
-  const handleClose = (event: SyntheticEvent<HTMLDialogElement>) => {
-    if (event.target === event.currentTarget && isOpen) onClose()
+  const handleClose = ({
+    target,
+    currentTarget: dialog,
+  }: SyntheticEvent<HTMLDialogElement>) => {
+    if (target === dialog && !dialog.open && isOpen) onClose()
   }
 
   const handleCloseClick = () => dialogRef.current?.close()

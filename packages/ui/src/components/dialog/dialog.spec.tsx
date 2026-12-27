@@ -1,3 +1,4 @@
+import { Activity } from 'react'
 import { beforeAll, describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
@@ -73,6 +74,33 @@ describe('Dialog', () => {
     )
 
     expect(screen.queryByRole('dialog')).toBeNull()
+    expect(handleClose).not.toHaveBeenCalled()
+  })
+
+  test('closes with a page that is hidden, and tells about it', () => {
+    const handleClose = jest.fn()
+    const dialog = (
+      <Dialog title="Size guide" isOpen onClose={handleClose}>
+        <p>Measure your foot</p>
+      </Dialog>
+    )
+    const { rerender } = render(<Activity mode="visible">{dialog}</Activity>)
+
+    rerender(<Activity mode="hidden">{dialog}</Activity>)
+
+    const element = screen.getByRole<HTMLDialogElement>('dialog', {
+      hidden: true,
+    })
+
+    expect(element.open).toBe(false)
+    expect(handleClose).toHaveBeenCalledTimes(1)
+  })
+
+  test('stays open when the browser reports an earlier closing', () => {
+    const handleClose = renderOpenDialog()
+
+    fireEvent(screen.getByRole('dialog'), new Event('close'))
+
     expect(handleClose).not.toHaveBeenCalled()
   })
 

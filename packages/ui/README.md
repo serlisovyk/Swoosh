@@ -19,9 +19,9 @@ and keeps its size, its name and the focus. Clicks do nothing meanwhile. `Skelet
 placeholder; its `className` gives it a size.
 
 `Dialog` and `Drawer` are opened by their `isOpen`. `onClose` is called when a person closes one: by
-the cross, by Esc or, in a browser with `closedby`, by the backdrop. Their content stays in the page
-while they are closed. jsdom has no `showModal`: the tests of the package add it with
-`installDialogStubs`.
+the cross, by Esc or, in a browser with `closedby`, by the backdrop. It is also called when Next
+hides the page with an open one. Their content stays in the page while they are closed. jsdom has no
+`showModal`: the tests of the package add it with `installDialogStubs`.
 
 `Tabs` opens its first tab and keeps the content of every tab in the page. `Accordion` is made of
 `<details>`, so it works without JavaScript and several of its sections can be open. jsdom has no
