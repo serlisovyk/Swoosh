@@ -1,7 +1,5 @@
 export type {
   AccountOrderProps,
-  DetailedOrder,
-  ListedOrder,
   OrderAddress,
   OrderDetailsViewProps,
   OrderHistoryItemProps,
