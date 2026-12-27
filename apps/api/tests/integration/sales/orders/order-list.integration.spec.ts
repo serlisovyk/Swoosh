@@ -82,6 +82,31 @@ describe('the list of orders of the admin panel', () => {
     await query(`update orders set ${assignments} where id = $1`, [id])
   }
 
+  async function addLine(
+    orderId: string,
+    productName: string,
+    price: number,
+  ): Promise<void> {
+    await query(
+      `insert into order_items (order_id, position, product_id, name, slug,
+         color, size, price, quantity)
+       select $1, 1, id, name, slug, 'White', 42, $3, 1
+       from products where name = $2`,
+      [orderId, productName, price],
+    )
+  }
+
+  async function placeThree(): Promise<[string, string, string]> {
+    const first = await order()
+    const second = await order()
+    const third = await order()
+
+    await change(first, `created_at = now() + interval '2 hours'`)
+    await change(second, `created_at = now() + interval '1 hour'`)
+
+    return [first, second, third]
+  }
+
   function ask(input: object = {}, cookie = admin): Promise<unknown> {
     const variables = { input: { ...PAGE, ...input } }
 
@@ -150,16 +175,91 @@ describe('the list of orders of the admin panel', () => {
         paymentStatus: null,
         paymentMethod: null,
         deliveryMethod: null,
+        sort: null,
       }
 
       expect(await ask(input)).toMatchObject(listed(unpaid, paid, card, cash))
     })
   })
 
+  describe('sorting', () => {
+    test('is by date without sort', async () => {
+      const [first, second, third] = await placeThree()
+
+      expect(await ask()).toMatchObject(listed(first, second, third))
+    })
+
+    test('goes by number in both directions', async () => {
+      const [first, second, third] = await placeThree()
+
+      await change(third, `created_at = now() + interval '90 minutes'`)
+
+      expect(await ask({ sort: 'NUMBER_ASC' })).toMatchObject(
+        listed(first, second, third),
+      )
+      expect(await ask({ sort: 'NUMBER_DESC' })).toMatchObject(
+        listed(third, second, first),
+      )
+    })
+
+    test('goes by the total the order shows, in both directions', async () => {
+      const plain = await order()
+      const [discounted, delivered, twoLines] = await placeThree()
+
+      await query('update order_items set quantity = 2 where order_id = $1', [
+        discounted,
+      ])
+      await change(discounted, 'promo_discount = 6000')
+      await change(delivered, 'delivery_price = 1500')
+      await addLine(twoLines, 'Forum', 2000)
+
+      const ascending = [
+        { id: plain, total: 9000 },
+        { id: delivered, total: 10_500 },
+        { id: twoLines, total: 11_000 },
+        { id: discounted, total: 12_000 },
+      ]
+
+      expect(await ask({ sort: 'TOTAL_ASC' })).toMatchObject({
+        data: { adminOrders: { items: ascending } },
+      })
+      expect(await ask({ sort: 'TOTAL_DESC' })).toMatchObject({
+        data: { adminOrders: { items: ascending.toReversed() } },
+      })
+    })
+
+    test.each(['TOTAL_ASC', 'TOTAL_DESC'])(
+      'puts orders of one total by number, the newest first, with %s',
+      async (sort) => {
+        const [first, second, third] = await placeThree()
+
+        expect(await ask({ sort })).toMatchObject(listed(third, second, first))
+      },
+    )
+
+    test('gives one page of the sorted and filtered orders', async () => {
+      const [first, second] = await placeThree()
+
+      await change(first, 'delivery_price = 100')
+      await change(second, `delivery_method = 'COURIER'`)
+
+      const body = await ask({
+        deliveryMethod: 'PICKUP',
+        sort: 'TOTAL_ASC',
+        page: 2,
+        pageSize: 1,
+      })
+
+      expect(body).toMatchObject({
+        data: { adminOrders: { total: 2, items: [{ id: first }] } },
+      })
+    })
+  })
+
   test('refuses a buyer who asks to filter and sort', async () => {
     const cookie = await registerCustomer(app, 'buyer@example.com', 'secret123')
 
-    const body = await ask({ paymentMethod: 'CASH' }, cookie)
+    const body = await ask({ sort: 'TOTAL_ASC', search: 'jane' }, cookie)
 
     expect(body).toMatchObject(refusal('FORBIDDEN'))
   })

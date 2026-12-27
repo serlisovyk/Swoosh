@@ -20,11 +20,37 @@ export const PAYMENT_STATUS = {
   REFUND_FAILED: 'REFUND_FAILED',
 } as const
 
+export const ORDER_SORT = {
+  NUMBER_ASC: 'NUMBER_ASC',
+  NUMBER_DESC: 'NUMBER_DESC',
+  TOTAL_ASC: 'TOTAL_ASC',
+  TOTAL_DESC: 'TOTAL_DESC',
+} as const
+
 export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
 
 export type PaymentMethod = (typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD]
 
 export type PaymentStatus = (typeof PAYMENT_STATUS)[keyof typeof PAYMENT_STATUS]
+
+export type OrderSort = (typeof ORDER_SORT)[keyof typeof ORDER_SORT]
+
+registerEnumType(ORDER_SORT, {
+  name: 'OrderSort',
+  description: 'The order of a list of orders',
+  valuesMap: {
+    NUMBER_ASC: { description: 'By number, the oldest first' },
+    NUMBER_DESC: { description: 'By number, the newest first' },
+    TOTAL_ASC: {
+      description:
+        'The smallest total first; orders of one total by number, the newest first',
+    },
+    TOTAL_DESC: {
+      description:
+        'The biggest total first; orders of one total by number, the newest first',
+    },
+  },
+})
 
 registerEnumType(PAYMENT_STATUS, {
   name: 'PaymentStatus',

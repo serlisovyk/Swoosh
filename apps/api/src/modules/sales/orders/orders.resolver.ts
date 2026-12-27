@@ -61,7 +61,7 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => OrderDetailsPage, {
     description:
-      'All orders, the newest first; for the manager and the administrator',
+      'All orders, the newest first unless sorted; for the manager and the administrator',
   })
   adminOrders(
     @Args('input', { description: 'The page to read and what to look for' })

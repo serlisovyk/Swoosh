@@ -1,7 +1,12 @@
 import type { DeliveryMethod } from '@/modules/sales/delivery'
 import type { AppliedPromoCode } from '@/modules/sales/promo-codes'
 import type { orderItems, orders } from './orders.tables'
-import type { OrderStatus, PaymentMethod, PaymentStatus } from './orders.enums'
+import type {
+  OrderSort,
+  OrderStatus,
+  PaymentMethod,
+  PaymentStatus,
+} from './orders.enums'
 
 export type OrderRow = typeof orders.$inferSelect
 
@@ -59,4 +64,8 @@ export interface OrderFilter {
   paymentStatus?: PaymentStatus | null
   paymentMethod?: PaymentMethod | null
   deliveryMethod?: DeliveryMethod | null
+}
+
+export interface OrderListQuery extends OrderFilter {
+  sort?: OrderSort | null
 }

@@ -1,10 +1,25 @@
-import { and, eq, ilike, isNull, or, sql, type SQL } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  isNull,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm'
 import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
 import type { Order, OrderDetails } from './orders.models'
-import { ORDER_STATUS, type OrderStatus } from './orders.enums'
+import {
+  ORDER_SORT,
+  ORDER_STATUS,
+  type OrderSort,
+  type OrderStatus,
+} from './orders.enums'
 import {
   ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS_TRANSITIONS,
@@ -44,6 +59,22 @@ export function toOrderTotal(): SQL {
   const linesSum = sql`(select sum(${orderItems.price} * ${orderItems.quantity}) from ${orderItems} where ${orderItems.orderId} = ${orders.id})`
 
   return sql`${linesSum} - ${orders.promoDiscount} + ${orders.deliveryPrice}`
+}
+
+export function toListOrder(sort?: OrderSort | null): SQL[] {
+  if (!sort) return [desc(orders.createdAt), desc(orders.id)]
+
+  const total = toOrderTotal()
+  const newestFirst = desc(orders.number)
+
+  const orderBySort = {
+    [ORDER_SORT.NUMBER_ASC]: [asc(orders.number)],
+    [ORDER_SORT.NUMBER_DESC]: [newestFirst],
+    [ORDER_SORT.TOTAL_ASC]: [asc(total), newestFirst],
+    [ORDER_SORT.TOTAL_DESC]: [desc(total), newestFirst],
+  }
+
+  return orderBySort[sort]
 }
 
 export function toOrder({ order, items }: OrderWithItems): Order {

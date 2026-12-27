@@ -33,9 +33,11 @@ import {
 import { DELIVERY_METHOD, type DeliveryMethod } from '@/modules/sales/delivery'
 import { trimText } from '@/shared/utils'
 import {
+  ORDER_SORT,
   ORDER_STATUS,
   PAYMENT_METHOD,
   PAYMENT_STATUS,
+  type OrderSort,
   type OrderStatus,
   type PaymentMethod,
   type PaymentStatus,
@@ -208,6 +210,14 @@ export class AdminOrdersInput extends PaginationInput {
   @IsOptional()
   @IsEnum(DELIVERY_METHOD)
   deliveryMethod?: DeliveryMethod | null
+
+  @Field(() => ORDER_SORT, {
+    nullable: true,
+    description: 'The order of the list; null for the newest first',
+  })
+  @IsOptional()
+  @IsEnum(ORDER_SORT)
+  sort?: OrderSort | null
 
   @Field(() => String, {
     nullable: true,

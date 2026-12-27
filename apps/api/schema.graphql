@@ -139,6 +139,9 @@ input AdminOrdersInput {
   """
   search: String
 
+  """The order of the list; null for the newest first"""
+  sort: OrderSort
+
   """Only orders of this status; null for all"""
   status: OrderStatus
 }
@@ -1522,6 +1525,25 @@ type OrderShop {
   name: String!
 }
 
+"""The order of a list of orders"""
+enum OrderSort {
+  """By number, the oldest first"""
+  NUMBER_ASC
+
+  """By number, the newest first"""
+  NUMBER_DESC
+
+  """
+  The smallest total first; orders of one total by number, the newest first
+  """
+  TOTAL_ASC
+
+  """
+  The biggest total first; orders of one total by number, the newest first
+  """
+  TOTAL_DESC
+}
+
 """How far an order is"""
 enum OrderStatus {
   """Cancelled, the pairs are back in stock"""
@@ -2109,7 +2131,9 @@ type Query {
     id: ID!
   ): AdminOrder!
 
-  """All orders, the newest first; for the manager and the administrator"""
+  """
+  All orders, the newest first unless sorted; for the manager and the administrator
+  """
   adminOrders(
     """The page to read and what to look for"""
     input: AdminOrdersInput!

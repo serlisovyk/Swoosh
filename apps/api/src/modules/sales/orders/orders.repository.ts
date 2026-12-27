@@ -3,7 +3,6 @@ import {
   and,
   asc,
   count,
-  desc,
   eq,
   gte,
   inArray,
@@ -23,7 +22,12 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
-import { isOwnedBy, toListFilter, toOrderTotal } from './orders.utils'
+import {
+  isOwnedBy,
+  toListFilter,
+  toListOrder,
+  toOrderTotal,
+} from './orders.utils'
 import {
   ORDER_STATUS,
   PAYMENT_STATUS,
@@ -31,7 +35,7 @@ import {
 } from './orders.enums'
 import type {
   NewOrderRow,
-  OrderFilter,
+  OrderListQuery,
   OrderItemRow,
   OrderLine,
   OrderRow,
@@ -49,8 +53,11 @@ export class OrdersRepository {
     return this.findPageWhere(isOwnedBy(user), window)
   }
 
-  findPage(filter: OrderFilter, window: PageWindow): Promise<Page<OrderRow>> {
-    return this.findPageWhere(toListFilter(filter), window)
+  findPage(
+    { sort, ...filter }: OrderListQuery,
+    window: PageWindow,
+  ): Promise<Page<OrderRow>> {
+    return this.findPageWhere(toListFilter(filter), window, toListOrder(sort))
   }
 
   findById(id: string): Promise<OrderRow[]> {
@@ -237,13 +244,14 @@ export class OrdersRepository {
   private async findPageWhere(
     filter: SQL | undefined,
     { limit, offset }: PageWindow,
+    order = toListOrder(),
   ): Promise<Page<OrderRow>> {
     const [items, total] = await Promise.all([
       this.databaseService.db
         .select()
         .from(orders)
         .where(filter)
-        .orderBy(desc(orders.createdAt), desc(orders.id))
+        .orderBy(...order)
         .limit(limit)
         .offset(offset),
       this.databaseService.db.$count(orders, filter),
