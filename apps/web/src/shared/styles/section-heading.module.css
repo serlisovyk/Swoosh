@@ -1,0 +1,6 @@
+h2.sectionHeading {
+  @media (width >= 1200px) {
+    --heading-size: 28px;
+    --heading-line-height: 32px;
+  }
+}

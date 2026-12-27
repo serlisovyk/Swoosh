@@ -3,11 +3,14 @@ import { DELETED_DATA } from '../../constants'
 import { DeleteAccountForm } from './delete-account-form'
 import formStyles from '../../styles/form.module.css'
 import styles from './delete-account-screen.module.css'
+import headingStyles from '@/shared/styles/section-heading.module.css'
 
 export function DeleteAccountScreen() {
   return (
     <div className={formStyles.screen}>
-      <Heading level={2}>Delete account</Heading>
+      <Heading level={2} className={headingStyles.sectionHeading}>
+        Delete account
+      </Heading>
       <div className={formStyles.panel}>
         <p className={formStyles.text}>This cannot be undone.</p>
         <dl className={styles.consequences}>

@@ -36,6 +36,7 @@
 }
 
 .content {
+  composes: sectionHeading from '@/shared/styles/section-heading.module.css';
   align-self: center;
 
   @media (width >= 768px) {

@@ -10,6 +10,7 @@ import { AddressForm } from './address-form'
 import { EmptyAddress } from './empty-address'
 import { SavedAddress } from './saved-address'
 import styles from '../../styles/form.module.css'
+import headingStyles from '@/shared/styles/section-heading.module.css'
 
 export function AddressScreen() {
   const { address, isLoading, errorMessage, retry } = useMyAddressQuery()
@@ -44,7 +45,12 @@ export function AddressScreen() {
 
   return (
     <div className={styles.screen}>
-      <Heading level={2} ref={headingRef} tabIndex={-1}>
+      <Heading
+        level={2}
+        className={headingStyles.sectionHeading}
+        ref={headingRef}
+        tabIndex={-1}
+      >
         {title}
       </Heading>
       {isOpen && <AddressForm address={address} onClose={showAddress} />}
