@@ -15,6 +15,7 @@ if (!container) {
 }
 
 const { apiUrl } = readEnv()
+
 const client = createApiClient(apiUrl, () => void router.revalidate())
 const router = createBrowserRouter(createRoutes(client))
 
