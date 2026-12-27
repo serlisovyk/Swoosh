@@ -77,8 +77,9 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `apps/admin/src/app`       | The app, its routes, the check of access, error screen  |
 | `apps/admin/src/pages`     | One folder per page                                     |
-| `apps/admin/src/features`  | Features: `auth`                                        |
+| `apps/admin/src/features`  | Features: `auth`, `orders`                              |
 | `apps/admin/src/shared`    | Apollo client, config, session, shell with the menu     |
+| `.../shared/list`          | What lists share: the address, tabs, search, pages      |
 | `apps/admin/src/tests`     | What the tests of the panel share                       |
 | `packages/shared`          | `@swoosh/shared`: contacts, formats, labels, API errors |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |

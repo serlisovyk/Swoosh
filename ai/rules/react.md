@@ -81,6 +81,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 ## Data in the admin panel
 
 - The root `loader` asks who is here before a page opens: `loadStaffAccess` of `@/shared/session`.
+- `RouterProvider` has `useTransitions={false}`. In a transition `useQuery`, with variables taken
+  from the address, goes back and forth between the old and the new ones and asks the API each time.
 - A change goes through `useMutation` inside a hook in `queries/` of its feature, as in the
   storefront.
 

@@ -2,8 +2,8 @@
 
 The admin panel of Swoosh Store: React and Vite, with React Compiler, React Router and Apollo
 Client. A manager or an administrator signs in; a buyer is told that they have no access. The menu
-lists the sections that are built, on a narrow screen behind a button. So far that is the orders,
-whose page has only its title.
+lists the sections that are built, on a narrow screen behind a button. So far that is the orders: a
+table with tabs by status, a search, filters, sorting and pages, all kept in the address.
 
 The session is the one of the storefront, so logging out here logs out there too.
 
