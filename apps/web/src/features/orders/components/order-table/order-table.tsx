@@ -1,9 +1,10 @@
-import { formatDeliveryPrice, formatPrice } from '@swoosh/shared'
 import {
   DELIVERY_METHOD_LABELS,
+  formatDeliveryPrice,
+  formatPrice,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,
-} from '../../constants'
+} from '@swoosh/shared'
 import type { OrderTableProps } from '../../types'
 import { OrderItemRow } from './order-item-row'
 import styles from './order-table.module.css'

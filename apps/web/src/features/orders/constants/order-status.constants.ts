@@ -1,8 +1,8 @@
 import { OrderStatus } from '@/shared/graphql/generated'
-import type { OrderStatusLook } from '../types'
+import type { OrderStatusVariant } from '../types'
 
-export const ORDER_STATUS_LOOKS: Record<OrderStatus, OrderStatusLook> = {
-  [OrderStatus.PROCESSING]: { LABEL: 'Processing', VARIANT: 'orangeOutline' },
-  [OrderStatus.COMPLETED]: { LABEL: 'Completed', VARIANT: 'greenOutline' },
-  [OrderStatus.CANCELLED]: { LABEL: 'Cancelled', VARIANT: 'redOutline' },
+export const ORDER_STATUS_VARIANTS: Record<OrderStatus, OrderStatusVariant> = {
+  [OrderStatus.PROCESSING]: 'orangeOutline',
+  [OrderStatus.COMPLETED]: 'greenOutline',
+  [OrderStatus.CANCELLED]: 'redOutline',
 }

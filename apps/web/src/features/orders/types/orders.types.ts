@@ -16,6 +16,8 @@ export type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
 
 export type DetailedOrder = OrderPageFieldsFragment
 
+export type OrderStatusVariant = ComponentProps<typeof Badge>['variant']
+
 export type PaymentState = (typeof PAYMENT_STATE)[keyof typeof PAYMENT_STATE]
 
 export interface OrderTableItem {
@@ -52,11 +54,6 @@ export interface OrderTableProps {
 
 export interface OrderItemRowProps {
   item: OrderTableItem
-}
-
-export interface OrderStatusLook {
-  LABEL: string
-  VARIANT: ComponentProps<typeof Badge>['variant']
 }
 
 export interface OrderStatusBadgeProps {

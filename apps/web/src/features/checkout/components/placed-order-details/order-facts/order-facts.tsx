@@ -1,5 +1,4 @@
-import { formatDate, formatPrice } from '@swoosh/shared'
-import { PAYMENT_METHOD_LABELS } from '@/features/orders'
+import { formatDate, formatPrice, PAYMENT_METHOD_LABELS } from '@swoosh/shared'
 import type { PlacedOrderProps } from '../../../types'
 import styles from './order-facts.module.css'
 

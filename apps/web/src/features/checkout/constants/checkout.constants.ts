@@ -1,5 +1,4 @@
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import { PAYMENT_METHOD_LABELS } from '@/features/orders'
+import { FIELD_ERROR_CODE, PAYMENT_METHOD_LABELS } from '@swoosh/shared'
 import { API_FAILURE_CODE, type ApiFailure } from '@/shared/apollo'
 import { PaymentMethod } from '@/shared/graphql/generated'
 import type { AddressValues } from '../types'

@@ -1,9 +1,12 @@
+import { ORDER_STATUS_LABELS } from '@swoosh/shared'
 import { Badge } from '@swoosh/ui'
-import { ORDER_STATUS_LOOKS } from '../../constants'
+import { ORDER_STATUS_VARIANTS } from '../../constants'
 import type { OrderStatusBadgeProps } from '../../types'
 
 export function OrderStatusBadge({ status }: OrderStatusBadgeProps) {
-  const { LABEL, VARIANT } = ORDER_STATUS_LOOKS[status]
-
-  return <Badge variant={VARIANT}>{LABEL}</Badge>
+  return (
+    <Badge variant={ORDER_STATUS_VARIANTS[status]}>
+      {ORDER_STATUS_LABELS[status]}
+    </Badge>
+  )
 }

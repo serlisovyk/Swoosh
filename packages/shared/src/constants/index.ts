@@ -51,6 +51,12 @@ export { WEB_PROTOCOL } from './env.constants'
 export { CENTS_IN_DOLLAR } from './format.constants'
 export { PAGE_NUMBER_MAX } from './page.constants'
 export {
+  ORDER_STATUS_LABELS,
+  DELIVERY_METHOD_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS,
+} from './order.constants'
+export {
   SHOP_NAME,
   SHOP_PHONE,
   SHOP_EMAIL,

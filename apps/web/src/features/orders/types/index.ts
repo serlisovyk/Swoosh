@@ -8,7 +8,7 @@ export type {
   OrderPaymentProps,
   OrderRecipientProps,
   OrderStatusBadgeProps,
-  OrderStatusLook,
+  OrderStatusVariant,
   OrderTableContent,
   OrderTableItem,
   OrderTableProps,
