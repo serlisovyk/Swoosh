@@ -65,6 +65,15 @@ describe('ShopContacts', () => {
     expect(panel.getByRole('link', { name: 'Instagram' })).toBeDefined()
   })
 
+  test('asks for the map of a shop at once', async () => {
+    await renderShops()
+
+    const map = screen.getByRole('img', { name: 'Street map' })
+
+    expect(map.getAttribute('loading')).toBe('eager')
+    expect(map.getAttribute('fetchpriority')).toBe('high')
+  })
+
   test('leads from the map of a shop to its address outside', async () => {
     await renderShops()
 

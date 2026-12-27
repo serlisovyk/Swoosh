@@ -15,6 +15,7 @@ export function ProductPhoto({
 
   const largest = photo?.sizes.at(-1)
   const loading = isEager ? 'eager' : 'lazy'
+  const fetchPriority = isEager ? 'high' : 'auto'
 
   if (!photo || !largest) {
     return <span className={styles.frame}>No photo</span>
@@ -28,6 +29,7 @@ export function ProductPhoto({
         alt={photo.alt}
         fill
         loading={loading}
+        fetchPriority={fetchPriority}
         sizes={sizes}
         loader={({ width }) => pickPhotoUrl(photo.sizes, width) ?? largest.url}
       />

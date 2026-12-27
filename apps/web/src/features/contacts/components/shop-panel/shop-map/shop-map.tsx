@@ -23,6 +23,8 @@ export function ShopMap({ shop }: ShopProps) {
         alt="Street map"
         width={900}
         height={508}
+        loading="eager"
+        fetchPriority="high"
       />
       <span className={styles.marker}>
         <span className={styles.pin}>

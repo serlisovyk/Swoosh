@@ -27,6 +27,18 @@ describe('ProductPhoto', () => {
     expect(screen.getByRole('img').getAttribute('sizes')).toBe('100vw')
   })
 
+  test.each([
+    [true, 'eager', 'high'],
+    [false, 'lazy', 'auto'],
+  ])('asks early for an eager photo: %s', (isEager, loading, priority) => {
+    render(<ProductPhoto photos={RUNNER.photos} isEager={isEager} />)
+
+    const image = screen.getByRole('img')
+
+    expect(image.getAttribute('loading')).toBe(loading)
+    expect(image.getAttribute('fetchpriority')).toBe(priority)
+  })
+
   test('takes the first photo that has copies', () => {
     const pending = RUNNER.photos.map((photo) => ({
       ...photo,
