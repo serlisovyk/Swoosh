@@ -58,6 +58,20 @@ describe('createRoutes', () => {
     expect(getAddress(router)).toBe('/orders')
   })
 
+  test('says inside the shell that a page is not found', async () => {
+    stubApi().answer.mockReturnValue(createUserAnswer('ADMIN'))
+    const { router } = renderPanel('/nothing')
+
+    expect(await findHeading('Page not found')).toBeDefined()
+    expect(document.title).toBe('Page not found | Swoosh Store')
+    expect(screen.getByRole('navigation', { name: 'Sections' })).toBeDefined()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Go to the start' }))
+
+    expect(await findHeading('Orders')).toBeDefined()
+    expect(getAddress(router)).toBe('/orders')
+  })
+
   test('sends a person who is not signed in to the sign-in and back', async () => {
     stubApi().answer.mockReturnValue(createRefusal('UNAUTHORIZED'))
 
