@@ -13,6 +13,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: SHOP_NAME,
+  description:
+    'An online sneaker shop: original pairs, by courier or free to pick up in one of our shops.',
   icons: { icon: 'data:,' },
 }
 
