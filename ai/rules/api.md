@@ -97,7 +97,8 @@ A request goes one way: resolver or controller, service, repository.
 - Work that calls a slow or unreliable service, such as an email or a photo, is a job: the request
   only puts it into the queue with `jobsService.add(name, data)`.
 - A job that belongs to a change of data is added inside the same transaction, passed as the third
-  argument: a rollback removes the job too.
+  argument: a rollback removes the job too. Many jobs of one name go in with one query, by
+  `addMany`.
 - A feature registers its handler from its own module with `jobsService.register`, in a constructor:
   the queue starts when all modules exist. The name is a constant of the feature.
 - The data is a class checked by class-validator when the job runs. It holds ids, not copies of
@@ -192,7 +193,7 @@ A request goes one way: resolver or controller, service, repository.
   except for the rating, see Layers.
 - Inside a transaction every query goes through it: a second connection of the pool may not come.
 - A transaction that locks several things takes them in one order: the cart, the order, its payment,
-  the sizes by id, the promo code, the email of a new account.
+  the sizes by id, the promo code, the user or the email of a new account, the one-time token.
 - Money is whole cents, an `integer` everywhere. A discount is computed, not stored; an order keeps
   what its promo code took off, as a `bigint`.
 
