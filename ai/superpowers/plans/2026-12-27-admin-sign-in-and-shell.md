@@ -36,13 +36,17 @@ In a throwaway folder, with the versions above:
 
 `packages/shared`, `apps/web` and one constant of `apps/api`. The storefront behaves as before.
 
-| `@swoosh/shared` gets                                                          | From                              |
-| ------------------------------------------------------------------------------ | --------------------------------- |
-| `API_FAILURE_CODE`, `ApiFailure`, `ApiFailureCode`                             | `shared/apollo` of the storefront |
-| `createApiFailure(code: ApiFailureCode): ApiFailure`                           | `createFailure` there             |
-| `readApiFailure(extensions: Record<string, unknown> \| undefined): ApiFailure` | the rest of `toApiFailure`        |
-| `isInnerAddress(address: string): boolean`                                     | `RETURN_ADDRESS_PATTERN`          |
-| `CAPTCHA_TOKEN_HEADER`                                                         | the storefront and the API        |
+| `@swoosh/shared` gets                                                          | From                                  |
+| ------------------------------------------------------------------------------ | ------------------------------------- |
+| `API_FAILURE_CODE`, `ApiFailure`, `ApiFailureCode`                             | `shared/apollo` of the storefront     |
+| `createApiFailure(code: ApiFailureCode): ApiFailure`                           | `createFailure` there                 |
+| `readApiFailure(extensions: Record<string, unknown> \| undefined): ApiFailure` | the rest of `toApiFailure`            |
+| `isInnerAddress(address: string): boolean`                                     | `RETURN_ADDRESS_PATTERN`              |
+| `CAPTCHA_TOKEN_HEADER`                                                         | the storefront and the API            |
+| `readPageNumber(value: string \| null, lastPage: number): number`              | `shared/utils` of the storefront      |
+| `PAGE_NUMBER_MAX`                                                              | catalog, blog, orders and the API     |
+| `readVariable(name: string, value: string \| undefined): string`               | `shared/config/env` of the storefront |
+| `readOrigin(name: string, value: string \| undefined): string`                 | there too                             |
 
 1. `readApiFailure`, with its texts. Tests, moved from `api-failure.utils.spec.ts`: each code gives
    its message; an unknown code and `undefined` give `INTERNAL`; `fields` and `retryAfter` are kept;
@@ -55,7 +59,14 @@ In a throwaway folder, with the versions above:
    `/\evil.example`, `https://evil.example` and an address with a line break are not.
    `readReturnAddress` of the storefront uses it.
 4. `CAPTCHA_TOKEN_HEADER`: the two constants become one. Check `pnpm test:integration`.
-5. `ai/map.md`: the row of `packages/shared`.
+5. `readPageNumber` with its tests, and one limit of 10 000 pages, `PAGE_NUMBER_MAX`, for the
+   catalog, the blog, the orders and `PaginationInput` of the API. The catalog keeps its own reading
+   of the page: a number past the limit opens the first page there. The limit of the favorites is
+   counted from their number and stays.
+6. `readVariable` and `readOrigin`. Tests: a missing or empty value is named; an http and an https
+   address give their origin; any other value is refused without being printed. `readHeaderValue`
+   stays in the storefront: only its server sends a secret.
+7. `ai/map.md`: the row of `packages/shared`.
 
 ## Task 2: sign-in
 
