@@ -2,6 +2,7 @@ import type { Config } from 'jest'
 
 const jestConfig: Config = {
   roots: ['<rootDir>/tests'],
+  maxWorkers: '50%',
   setupFiles: ['<rootDir>/jest.setup.ts'],
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
