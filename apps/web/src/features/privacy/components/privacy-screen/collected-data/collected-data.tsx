@@ -21,7 +21,8 @@ export function CollectedData() {
         <li>
           Orders, with an account or without one: your name, email, phone and
           comment, the delivery address or the chosen shop, the pairs, the
-          prices, the promo code, how you pay and how far the order is.
+          prices, the promo code, how you pay and how far the order is, and a
+          note the staff may add.
         </li>
         <li>
           Reviews: your rating, text, photos and the name of your account.
