@@ -11,7 +11,7 @@ import { SentTitle } from './sent-title'
 import styles from './review-window.module.css'
 
 export function ReviewWindow(props: ReviewWindowProps) {
-  const { review, isOpen, onClose } = props
+  const { review, isOpen } = props
 
   const {
     photos,
@@ -21,6 +21,7 @@ export function ReviewWindow(props: ReviewWindowProps) {
     isSending,
     isSent,
     markChanged,
+    closeWindow,
     requestClose,
     keepWriting,
     discard,
@@ -44,7 +45,7 @@ export function ReviewWindow(props: ReviewWindowProps) {
       <Dialog
         title={isSent ? <SentTitle /> : title}
         isOpen={isOpen}
-        onClose={onClose}
+        onClose={closeWindow}
         onCloseRequest={requestClose}
       >
         {isSent ? (

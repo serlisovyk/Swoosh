@@ -89,6 +89,7 @@ export interface ReviewWindowProps extends ProductIdProps {
   review: OwnReviewCardFragment | undefined
   isOpen: boolean
   onClose: () => void
+  onFinish: () => void
   onTaken: () => Promise<void>
 }
 

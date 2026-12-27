@@ -27,6 +27,7 @@ function renderWindow(
 
   const handlers = {
     onClose: jest.fn(),
+    onFinish: jest.fn(),
     onTaken: jest.fn<() => Promise<void>>(() => Promise.resolve()),
   }
 

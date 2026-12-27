@@ -1,3 +1,4 @@
+import { Activity } from 'react'
 import {
   afterEach,
   beforeAll,
@@ -75,6 +76,16 @@ function renderOwnReview(review: OwnReviewCardFragment = OWN_REVIEW) {
   })
 
   return renderMyReview(LOGGED_IN, api)
+}
+
+async function openEmptyForm() {
+  fireEvent.click(await screen.findByRole('button', { name: 'Leave a review' }))
+}
+
+function write(text: string) {
+  const field = screen.getByRole('textbox', { name: 'Review' })
+
+  fireEvent.change(field, { target: { value: text } })
 }
 
 function confirmDelete() {
@@ -185,7 +196,72 @@ describe('MyReview', () => {
     )
 
     expect(await screen.findByText('Waits for the check')).toBeTruthy()
-    expect(screen.getByRole('dialog', { name: 'Review sent' })).toBeTruthy()
+
+    const sent = screen.getByRole('dialog', { name: 'Review sent' })
+    const [cross] = within(sent).getAllByRole('button', { name: 'Close' })
+
+    if (cross) fireEvent.click(cross)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }))
+
+    expect(
+      screen.getByRole('dialog', { name: 'Edit your review' }),
+    ).toBeTruthy()
+  })
+
+  test('keeps what was typed when its page is hidden and shown again', async () => {
+    const api = createApiClient()
+    api.answer.mockReturnValue(answerMyReview(true, null))
+
+    const wrapper = createSessionWrapper(LOGGED_IN, api)
+    const page = <MyReview productId="1" />
+    const { rerender } = render(<Activity mode="visible">{page}</Activity>, {
+      wrapper,
+    })
+
+    await openEmptyForm()
+    write('Fits well.')
+
+    rerender(<Activity mode="hidden">{page}</Activity>)
+    rerender(<Activity mode="visible">{page}</Activity>)
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Leave a review' }))
+
+    expect(screen.getByDisplayValue('Fits well.')).toBeTruthy()
+  })
+
+  test('starts an empty form after the review of a draft was deleted', async () => {
+    renderOwnReview()
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }))
+    write('Fits very well.')
+    screen.getByRole<HTMLDialogElement>('dialog').close()
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+    confirmDelete()
+
+    await openEmptyForm()
+
+    expect(screen.getByRole('dialog', { name: 'Leave a review' })).toBeTruthy()
+    expect(screen.queryByDisplayValue('Fits very well.')).toBeNull()
+  })
+
+  test('starts an empty form after the last one was discarded', async () => {
+    const api = createApiClient()
+    api.answer.mockReturnValue(answerMyReview(true, null))
+
+    renderMyReview(LOGGED_IN, api)
+
+    await openEmptyForm()
+    write('Fits well.')
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+    fireEvent.click(screen.getByRole('button', { name: 'Discard' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Leave a review' }))
+
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(screen.queryByDisplayValue('Fits well.')).toBeNull()
   })
 
   test('shows the review that was written elsewhere meanwhile', async () => {

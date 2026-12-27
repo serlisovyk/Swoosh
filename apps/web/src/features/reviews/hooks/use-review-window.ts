@@ -10,6 +10,7 @@ export function useReviewWindow({
   productId,
   review,
   onClose,
+  onFinish,
   onTaken,
 }: ReviewWindowProps) {
   const [isChanged, setIsChanged] = useState(false)
@@ -31,6 +32,12 @@ export function useReviewWindow({
 
   const markChanged = () => setIsChanged(true)
 
+  function closeWindow() {
+    if (!isChanged) onFinish()
+
+    onClose()
+  }
+
   function requestClose() {
     if (isSending) return
 
@@ -40,11 +47,12 @@ export function useReviewWindow({
       return
     }
 
-    onClose()
+    closeWindow()
   }
 
   function discard() {
     keepWriting()
+    onFinish()
     onClose()
   }
 
@@ -80,7 +88,10 @@ export function useReviewWindow({
 
     setIsSending(false)
 
-    if (!failure) setIsSent(true)
+    if (!failure) {
+      setIsSent(true)
+      onFinish()
+    }
 
     return failure
   }
@@ -93,6 +104,7 @@ export function useReviewWindow({
     isSending,
     isSent,
     markChanged,
+    closeWindow,
     requestClose,
     keepWriting,
     discard,

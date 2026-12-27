@@ -11,6 +11,7 @@ import styles from './buyer-review.module.css'
 
 export function BuyerReview({ productId }: ProductIdProps) {
   const [formKey, setFormKey] = useState(0)
+  const [draftReviewId, setDraftReviewId] = useState<string | null>()
 
   const { isOpen, open, close } = useOpen()
 
@@ -20,13 +21,20 @@ export function BuyerReview({ productId }: ProductIdProps) {
 
   if (!myReview) return
 
+  const reviewId = myReview.review?.id ?? null
+
+  const finish = () => setDraftReviewId(undefined)
+
   function openWindow() {
-    setFormKey(formKey + 1)
+    if (draftReviewId !== reviewId) setFormKey(formKey + 1)
+
+    setDraftReviewId(reviewId)
     open()
   }
 
   async function showTakenReview() {
     await refetch().catch(() => {})
+    finish()
     close()
     toast.error('You have already reviewed this product.')
   }
@@ -45,6 +53,7 @@ export function BuyerReview({ productId }: ProductIdProps) {
           review={myReview.review ?? undefined}
           isOpen={isOpen}
           onClose={close}
+          onFinish={finish}
           onTaken={showTakenReview}
         />
       )}

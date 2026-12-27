@@ -78,6 +78,7 @@ function renderWindow(review?: OwnReviewCardFragment) {
       review={review}
       isOpen
       onClose={jest.fn()}
+      onFinish={jest.fn()}
       onTaken={jest.fn<() => Promise<void>>()}
     />,
     { wrapper: createApiWrapper(api.client) },
