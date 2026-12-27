@@ -204,6 +204,8 @@ describe('filtering of the catalog', () => {
     [{ categoryIds: Array(51).fill(UNKNOWN_ID) }, { categoryIds: 'TOO_LONG' }],
     [{ genders: Array(51).fill('MEN') }, { genders: 'TOO_LONG' }],
     [{ sizes: Array(51).fill(42) }, { sizes: 'TOO_LONG' }],
+    [{ sizes: [42, 14.5] }, { sizes: 'INVALID' }],
+    [{ sizes: [42, 60.5] }, { sizes: 'INVALID' }],
     [{ colors: Array(51).fill('Red') }, { colors: 'TOO_LONG' }],
     [{ materials: Array(51).fill('Suede') }, { materials: 'TOO_LONG' }],
     [{ colors: ['a'.repeat(101)] }, { colors: 'TOO_LONG' }],

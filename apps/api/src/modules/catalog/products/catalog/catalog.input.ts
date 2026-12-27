@@ -12,7 +12,13 @@ import {
   MaxLength,
   Min,
 } from 'class-validator'
-import { FAVORITES_MAX, NAME_MAX_LENGTH, PRICE_MAX } from '@swoosh/shared'
+import {
+  FAVORITES_MAX,
+  NAME_MAX_LENGTH,
+  PRICE_MAX,
+  SIZE_MAX,
+  SIZE_MIN,
+} from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { trimText } from '@/shared/utils'
 import { PRODUCT_GENDER, type ProductGender } from '../products.enums'
@@ -57,6 +63,8 @@ export class ProductsInput extends PaginationInput {
   @IsOptional()
   @ArrayMaxSize(FILTER_VALUES_MAX)
   @IsNumber({}, { each: true })
+  @Min(SIZE_MIN, { each: true })
+  @Max(SIZE_MAX, { each: true })
   sizes?: number[] | null
 
   @Field(() => [String], {
