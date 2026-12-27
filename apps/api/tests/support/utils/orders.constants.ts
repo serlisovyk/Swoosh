@@ -90,3 +90,10 @@ export const UNKNOWN_ORDER_ID = '00000000-0000-4000-8000-000000000000'
 export const ORDER_BY_REQUEST = `query ($input: OrderRequestInput!) {
   orderByRequest(input: $input) { ${ORDER_FIELDS} }
 }`
+
+export const ADMIN_ORDER_LIST = `query ($input: AdminOrdersInput!) {
+  adminOrders(input: $input) {
+    total
+    items { id }
+  }
+}`

@@ -11,6 +11,7 @@ import {
   PAYMENT_STATUSES_BARRING,
 } from './orders.constants'
 import type {
+  OrderFilter,
   OrderItemRow,
   OrderLine,
   OrderRow,
@@ -127,7 +128,35 @@ export function isOwnedBy({
   return or(isOwn, isGuestOrder)
 }
 
-export function isFoundBy(search: string): SQL | undefined {
+export function toListFilter({
+  status,
+  search,
+  paymentStatus,
+  paymentMethod,
+  deliveryMethod,
+}: OrderFilter): SQL | undefined {
+  const byStatus = status ? eq(orders.status, status) : undefined
+  const bySearch = search ? isFoundBy(search) : undefined
+  const byPaymentStatus = paymentStatus
+    ? eq(orders.paymentStatus, paymentStatus)
+    : undefined
+  const byPaymentMethod = paymentMethod
+    ? eq(orders.paymentMethod, paymentMethod)
+    : undefined
+  const byDeliveryMethod = deliveryMethod
+    ? eq(orders.deliveryMethod, deliveryMethod)
+    : undefined
+
+  return and(
+    byStatus,
+    bySearch,
+    byPaymentStatus,
+    byPaymentMethod,
+    byDeliveryMethod,
+  )
+}
+
+function isFoundBy(search: string): SQL | undefined {
   const pattern = toContainsPattern(search)
   const fullName = sql`${orders.firstName} || ' ' || ${orders.lastName}`
 

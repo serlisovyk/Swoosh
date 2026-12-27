@@ -35,8 +35,10 @@ import { trimText } from '@/shared/utils'
 import {
   ORDER_STATUS,
   PAYMENT_METHOD,
+  PAYMENT_STATUS,
   type OrderStatus,
   type PaymentMethod,
+  type PaymentStatus,
 } from './orders.enums'
 import { ORDER_TOKEN_MAX_LENGTH } from './orders.constants'
 
@@ -181,6 +183,31 @@ export class AdminOrdersInput extends PaginationInput {
   @IsOptional()
   @IsEnum(ORDER_STATUS)
   status?: OrderStatus | null
+
+  @Field(() => PAYMENT_STATUS, {
+    nullable: true,
+    description:
+      'Only orders whose online payment is in this state; null for all',
+  })
+  @IsOptional()
+  @IsEnum(PAYMENT_STATUS)
+  paymentStatus?: PaymentStatus | null
+
+  @Field(() => PAYMENT_METHOD, {
+    nullable: true,
+    description: 'Only orders paid in this way; null for all',
+  })
+  @IsOptional()
+  @IsEnum(PAYMENT_METHOD)
+  paymentMethod?: PaymentMethod | null
+
+  @Field(() => DELIVERY_METHOD, {
+    nullable: true,
+    description: 'Only orders delivered in this way; null for all',
+  })
+  @IsOptional()
+  @IsEnum(DELIVERY_METHOD)
+  deliveryMethod?: DeliveryMethod | null
 
   @Field(() => String, {
     nullable: true,

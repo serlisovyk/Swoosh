@@ -119,11 +119,20 @@ type AdminOrder {
 }
 
 input AdminOrdersInput {
+  """Only orders delivered in this way; null for all"""
+  deliveryMethod: DeliveryMethod
+
   """The number of the page, from 1"""
   page: Int! = 1
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """Only orders paid in this way; null for all"""
+  paymentMethod: PaymentMethod
+
+  """Only orders whose online payment is in this state; null for all"""
+  paymentStatus: PaymentStatus
 
   """
   A part of the email, the phone or the full name, or the whole number; null for all

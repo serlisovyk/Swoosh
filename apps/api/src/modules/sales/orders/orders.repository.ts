@@ -23,7 +23,7 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
-import { isFoundBy, isOwnedBy, toOrderTotal } from './orders.utils'
+import { isOwnedBy, toListFilter, toOrderTotal } from './orders.utils'
 import {
   ORDER_STATUS,
   PAYMENT_STATUS,
@@ -49,14 +49,8 @@ export class OrdersRepository {
     return this.findPageWhere(isOwnedBy(user), window)
   }
 
-  findPage(
-    { status, search }: OrderFilter,
-    window: PageWindow,
-  ): Promise<Page<OrderRow>> {
-    const byStatus = status ? eq(orders.status, status) : undefined
-    const bySearch = search ? isFoundBy(search) : undefined
-
-    return this.findPageWhere(and(byStatus, bySearch), window)
+  findPage(filter: OrderFilter, window: PageWindow): Promise<Page<OrderRow>> {
+    return this.findPageWhere(toListFilter(filter), window)
   }
 
   findById(id: string): Promise<OrderRow[]> {
