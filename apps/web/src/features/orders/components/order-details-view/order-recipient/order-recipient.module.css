@@ -34,7 +34,7 @@
 .label {
   --label-gap: 10px;
   --label-padding: 20px 30px;
-  --label-background: #f9f9f9;
+  --label-background: #fafafa;
 
   display: flex;
   flex: none;
@@ -44,7 +44,7 @@
   font-size: var(--font-size-extra-small);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-extra-small);
-  color: var(--color-light-orange);
+  color: var(--color-burnt-orange);
   text-transform: uppercase;
   background-color: var(--label-background);
 }
