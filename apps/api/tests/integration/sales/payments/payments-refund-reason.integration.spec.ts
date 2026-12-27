@@ -24,6 +24,7 @@ import {
 import {
   createOrderProducts,
   removeSalesData,
+  selectRows,
 } from '@tests/support/utils/orders.utils'
 import { REFUND_ORDER_WITH_INPUT } from '@tests/support/utils/payments.constants'
 import type {
@@ -85,10 +86,23 @@ describe('the reason of a cancellation by a refund', () => {
     return askAs(app, admin, ADMIN_ORDER_CANCELLATION, { id })
   }
 
+  function findCanceledLetters(): Promise<unknown[]> {
+    return selectRows(
+      app,
+      `select data->>'text' as text from pgboss.job
+       where name = 'send-email' and data->>'subject' like '%canceled'`,
+    )
+  }
+
   test('is kept by the order it cancels', async () => {
     const placed = await placePaidOrder(app, stripe, size)
 
     await refund(placed, { reason: `  ${CANCELLATION_REASON}  ` })
+
+    expect(await findCanceledLetters()).toEqual([
+      { text: expect.stringContaining(`Reason: ${CANCELLATION_REASON}`) },
+    ])
+
     await waitForRefunds(app)
 
     expect(await find(placed)).toEqual(

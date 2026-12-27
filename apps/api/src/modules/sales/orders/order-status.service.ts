@@ -103,7 +103,7 @@ export class OrderStatusService {
     transaction: Transaction,
   ): Promise<void> {
     const { email, accessToken, number, status } = order
-    const { paymentStatus, statusChangedBy } = order
+    const { paymentStatus, statusChangedBy, cancellationReason } = order
 
     const isPaymentOverdue =
       status === ORDER_STATUS.CANCELLED &&
@@ -116,6 +116,7 @@ export class OrderStatusService {
       number,
       status: ORDER_STATUS_LABELS[status],
       isPaymentOverdue,
+      reason: cancellationReason,
     }
 
     await this.emailService.sendOrderStatus(letter, transaction)

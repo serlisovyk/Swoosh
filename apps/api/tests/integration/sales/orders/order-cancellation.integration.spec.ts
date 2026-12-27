@@ -32,7 +32,13 @@ import {
   removeSalesData,
   selectRows,
 } from '@tests/support/utils/orders.utils'
-import { forgetLetters } from '@tests/support/utils/payments.utils'
+import { OVERDUE_AGE } from '@tests/support/utils/payments.constants'
+import {
+  ageOrders,
+  forgetLetters,
+  placeOnlineOrder,
+  runPaymentsCheck,
+} from '@tests/support/utils/payments.utils'
 import { findId } from '@tests/support/utils/products.utils'
 import { toSelection } from '@tests/support/utils/schema.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
@@ -41,6 +47,10 @@ const PAGE = { page: 1, pageSize: 20 }
 
 function cancellation(status: string, reason: string | null): object {
   return { data: { adminOrder: { status, cancellationReason: reason } } }
+}
+
+function findLetterWith(text: string): object[] {
+  return [{ text: expect.stringContaining(text) }]
 }
 
 describe('the reason of a cancellation', () => {
@@ -102,7 +112,7 @@ describe('the reason of a cancellation', () => {
     )
   }
 
-  test('is kept trimmed, with its line breaks', async () => {
+  test('is kept trimmed, with its line breaks, and told in the letter', async () => {
     const id = await order()
 
     await cancel(id, `  ${CANCELLATION_REASON}\nSorry.  `)
@@ -110,6 +120,7 @@ describe('the reason of a cancellation', () => {
     const reason = `${CANCELLATION_REASON}\nSorry.`
 
     expect(await find(id)).toEqual(cancellation('CANCELLED', reason))
+    expect(await findLetters()).toEqual(findLetterWith(`Reason: ${reason}`))
   })
 
   test.each([
@@ -173,6 +184,21 @@ describe('the reason of a cancellation', () => {
       refusal('VALIDATION_FAILED', { status: 'INVALID' }),
     )
     expect(await find(id)).toEqual(cancellation('COMPLETED', null))
+  })
+
+  test('is not given when the shop cancels an unpaid order', async () => {
+    const placed = await placeOnlineOrder(app, size, {
+      expectedTotal: REDUCED_PRICE,
+    })
+    await ageOrders(app, OVERDUE_AGE)
+    await forgetLetters(app)
+
+    await runPaymentsCheck(app)
+
+    expect(await find(placed.id)).toEqual(cancellation('CANCELLED', null))
+    expect(await findLetters()).toEqual([
+      { text: expect.not.stringContaining('Reason') },
+    ])
   })
 
   test('is shown to the buyer of the order', async () => {

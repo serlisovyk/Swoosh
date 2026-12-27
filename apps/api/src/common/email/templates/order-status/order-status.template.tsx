@@ -2,11 +2,13 @@ import { Button, Link, Text } from 'react-email'
 import { PAYMENT_WAIT_HOURS, SHOP_NAME } from '@swoosh/shared'
 import type { OrderStatusTemplateProps } from '../../email.types'
 import { BUTTON_STYLE, LayoutTemplate } from '../layout'
+import { REASON_STYLE } from './order-status.styles'
 
 export function OrderStatusTemplate({
   number,
   status,
   isPaymentOverdue,
+  reason,
   orderUrl,
   shopUrl,
 }: OrderStatusTemplateProps) {
@@ -20,6 +22,7 @@ export function OrderStatusTemplate({
           We did not receive the payment within {PAYMENT_WAIT_HOURS} hours.
         </Text>
       )}
+      {reason && <pre style={REASON_STYLE}>Reason: {reason}</pre>}
 
       <Button href={orderUrl} style={BUTTON_STYLE}>
         View order
