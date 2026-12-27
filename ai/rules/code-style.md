@@ -63,8 +63,9 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - No `any`, no `as` to silence the compiler, no `@ts-ignore`. Unknown data is `unknown` and is
   narrowed by a check. `as const` is fine.
 - `interface` for the shape of an object, `type` for unions and derived types.
-- An object shape in a signature has a name; it is not written inline. A type with something added
-  is an `interface` that extends it, not `Type & { … }`.
+- An object shape in a signature or a field has a name; it is not written inline, also inside
+  `Promise<…>`. The `params` of a page come from its route: `RoutePageProps<'ARTICLE'>['params']`. A
+  type with something added is an `interface` that extends it, not `Type & { … }`.
 - No `enum`: an `as const` object and a union type derived from it. Its keys are UPPER_SNAKE_CASE,
   as its name: `TOAST_TYPE.SUCCESS`, not `TOAST_TYPE.success`. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.

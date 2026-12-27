@@ -30,6 +30,10 @@ export interface OrderTableItem {
   sum: number
 }
 
+export interface OrderShop {
+  name: string
+}
+
 export interface OrderTableContent {
   items: OrderTableItem[]
   subtotal: number
@@ -38,7 +42,7 @@ export interface OrderTableContent {
   promoDiscount: number
   deliveryPrice: number
   deliveryMethod: DeliveryMethod
-  shop: { name: string } | null
+  shop: OrderShop | null
   paymentMethod: PaymentMethod
   paymentStatus?: PaymentStatus | null
   total: number

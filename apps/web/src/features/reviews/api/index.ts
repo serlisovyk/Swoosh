@@ -1,1 +1,1 @@
-export { getFirstReviews } from './reviews.api'
+export { getFirstReviews } from './reviews'

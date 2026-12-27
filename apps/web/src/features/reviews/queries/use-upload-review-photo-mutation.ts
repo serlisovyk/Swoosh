@@ -4,7 +4,7 @@ import {
   CreateReviewUploadDocument,
   FinishReviewUploadDocument,
 } from '@/shared/graphql/generated'
-import { putFile } from '../api/review-photos.api'
+import { putFile } from '../api/review-photos'
 import { PHOTO_NOT_STORED_MESSAGE, PHOTO_UPLOAD_MESSAGES } from '../constants'
 import type { PhotoUpload } from '../types'
 

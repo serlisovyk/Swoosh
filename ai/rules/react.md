@@ -88,8 +88,10 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   `toApiFailure` of `@/shared/apollo` and names what it returns: `{ logOut, isLoggingOut }`. A
   component never calls `useQuery` or `useMutation` itself.
 - A request past GraphQL, such as a file sent to the storage, is a function in `api/` too, not in
-  `utils/`. A hook imports it from its file, `../api/review-photos.api`: `api/index.ts` leads to
-  code of the server.
+  `utils/`. A hook imports it from its folder, `../api/review-photos`: `api/index.ts` leads to code
+  of the server.
+- When `api/` has several requests, each lies in its own folder with its test and an `index.ts`:
+  `api/articles/articles.api.ts`. A single request lies in `api/` itself.
 - A page that reads `params`, `searchParams` or cookies does it under `Suspense`. `notFound()` in a
   streamed page answers with status 200, not 404.
 
@@ -147,8 +149,10 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   lines long. A screen lies in its feature, the shell of the page in `shared/layout`.
 - Secrets and server-only code never reach a client component. A variable starting with
   `NEXT_PUBLIC_` is public.
-- Images go through `next/image`, inner links through Next's `Link`. A photo of the API gets a
-  `loader` that picks one of its ready copies, so nothing is compressed twice.
+- Images go through `next/image`, inner links through Next's `Link`. A link that may lead inside or
+  outside, as in the text of an article, is one `Link` too, with `target` added for an outside page.
+  A photo of the API gets a `loader` that picks one of its ready copies, so nothing is compressed
+  twice.
 
 ## `@swoosh/ui`
 

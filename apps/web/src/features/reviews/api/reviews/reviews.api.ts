@@ -5,7 +5,7 @@ import {
   FIRST_REVIEWS_REQUEST,
   REVIEWS_CACHE_LIFE,
   REVIEWS_PAGE_SIZE,
-} from '../constants'
+} from '../../constants'
 
 async function readFirstReviews(productId: string) {
   'use cache'
