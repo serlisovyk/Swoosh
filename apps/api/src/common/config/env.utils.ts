@@ -8,13 +8,6 @@ import {
   URL_PROTOCOLS,
 } from './config.constants'
 
-export function isResendNeeded({
-  NODE_ENV: nodeEnv,
-  RESEND_API_KEY: apiKey,
-}: Pick<EnvSchema, 'NODE_ENV' | 'RESEND_API_KEY'>): boolean {
-  return nodeEnv === NODE_ENV.PRODUCTION || apiKey !== undefined
-}
-
 export function isAnotherBucket(
   value: unknown,
   { object }: ValidationArguments,

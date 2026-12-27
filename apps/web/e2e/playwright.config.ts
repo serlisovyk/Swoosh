@@ -10,7 +10,6 @@ const LIGHTHOUSE_TIMEOUT_MS = 600_000
 
 delete process.env.TELEGRAM_BOT_TOKEN
 delete process.env.TELEGRAM_CHAT_ID
-delete process.env.RESEND_API_KEY
 delete process.env.STRIPE_SECRET_KEY
 delete process.env.STRIPE_WEBHOOK_SECRET
 
@@ -56,6 +55,9 @@ export default defineConfig({
         WEB_SERVER_SECRET,
         TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
         MANAGER_EMAIL: 'manager@example.com',
+        RESEND_API_KEY: 're_not_a_real_key',
+        RESEND_BASE_URL: 'http://127.0.0.1:1',
+        EMAIL_FROM: 'shop@example.com',
         S3_ENDPOINT: 'http://127.0.0.1:8334',
         S3_REGION: 'us-east-1',
         S3_BUCKET: 'swoosh-test',

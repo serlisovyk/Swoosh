@@ -12,8 +12,6 @@ coverage/
 test-results/
 playwright-report/
 
-.emails/
-
 *.tsbuildinfo
 next-env.d.ts
 

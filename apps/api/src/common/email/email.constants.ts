@@ -23,8 +23,6 @@ export const EMAIL_CHANGE_PATH = '/confirm-email-change'
 
 export const EMAIL_JOB = 'send-email'
 
-export const EMAIL_FILES_DIRECTORY = '.emails'
-
 export const PAYMENT_LETTER = { PAID: 'PAID', REFUNDED: 'REFUNDED' } as const
 
 export const PAYMENT_LETTER_SUBJECTS = {

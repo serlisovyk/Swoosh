@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { createElement } from 'react'
 import { render, toPlainText } from 'react-email'
@@ -17,7 +17,6 @@ import { OrderStatusTemplate } from './templates/order-status'
 import { PasswordResetTemplate } from './templates/password-reset'
 import { WelcomeTemplate } from './templates/welcome'
 import { EmailJobData } from './email.input'
-import { saveEmailToFile } from './email.utils'
 import {
   CONTACT_REQUEST_SUBJECT,
   EMAIL_CHANGE_PATH,
@@ -43,15 +42,14 @@ import type {
   OrderRecipient,
   OrderStatusRecipient,
   PasswordResetRecipient,
-  ResendSender,
   WelcomeRecipient,
 } from './email.types'
 
 @Injectable()
 export class EmailService {
-  private readonly logger = new Logger(EmailService.name)
+  private readonly resend: Resend
 
-  private readonly sender: ResendSender | undefined
+  private readonly sender: string
 
   private readonly shopUrl: string
 
@@ -66,10 +64,8 @@ export class EmailService {
     this.shopUrl = getEnv(configService, 'app.webUrl')
     this.managerEmail = managerEmail
 
-    this.sender = resend && {
-      client: new Resend(resend.apiKey),
-      from: resend.from,
-    }
+    this.resend = new Resend(resend.apiKey)
+    this.sender = resend.from
 
     jobsService.register({
       name: EMAIL_JOB,
@@ -229,19 +225,10 @@ export class EmailService {
   }
 
   private async deliver(data: EmailJobData, jobId: string): Promise<void> {
-    if (!this.sender) {
-      const path = await saveEmailToFile(data, jobId)
-
-      this.logger.log(`Email written to ${path}`)
-
-      return
-    }
-
-    const { client, from } = this.sender
     const { to, replyTo, subject, html, text } = data
 
-    const { error } = await client.emails.send(
-      { from, to, replyTo, subject, html, text },
+    const { error } = await this.resend.emails.send(
+      { from: this.sender, to, replyTo, subject, html, text },
       { idempotencyKey: jobId },
     )
 

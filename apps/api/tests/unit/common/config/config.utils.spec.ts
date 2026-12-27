@@ -10,6 +10,8 @@ const VALID_ENV = {
   LOG_LEVEL: 'log',
   TURNSTILE_SECRET_KEY: 'a-secret',
   MANAGER_EMAIL: 'manager@example.com',
+  RESEND_API_KEY: 're_key',
+  EMAIL_FROM: 'Swoosh Store <shop@example.com>',
   S3_REGION: 'auto',
   S3_BUCKET: 'swoosh',
   S3_PRIVATE_BUCKET: 'swoosh-private',
@@ -38,7 +40,10 @@ describe('validateEnv', () => {
       database: { url: VALID_ENV.DATABASE_URL },
       captcha: { secretKey: 'a-secret' },
       throttler: {},
-      email: { managerEmail: 'manager@example.com' },
+      email: {
+        managerEmail: 'manager@example.com',
+        resend: { apiKey: 're_key', from: 'Swoosh Store <shop@example.com>' },
+      },
       storage: {
         region: 'auto',
         bucket: 'swoosh',
@@ -54,8 +59,6 @@ describe('validateEnv', () => {
     const env = validateEnv({
       ...VALID_ENV,
       NODE_ENV: 'production',
-      RESEND_API_KEY: 're_key',
-      EMAIL_FROM: 'shop@example.com',
       STRIPE_SECRET_KEY: 'sk_test_fake',
       STRIPE_WEBHOOK_SECRET: 'whsec_fake',
     })
@@ -161,44 +164,10 @@ describe('validateEnv', () => {
     expect(() => validateEnv(env)).toThrow('TURNSTILE_SECRET_KEY: ')
   })
 
-  test('sends through Resend with a key and a sender', () => {
-    const env = validateEnv({
-      ...VALID_ENV,
-      RESEND_API_KEY: 're_key',
-      EMAIL_FROM: 'Swoosh Store <shop@example.com>',
-    })
+  test.each(['RESEND_API_KEY', 'EMAIL_FROM'])('rejects an empty %s', (name) => {
+    const env = { ...VALID_ENV, [name]: '' }
 
-    expect(env.email.resend).toEqual({
-      apiKey: 're_key',
-      from: 'Swoosh Store <shop@example.com>',
-    })
-  })
-
-  test.each(['RESEND_API_KEY', 'EMAIL_FROM'])(
-    'does not start production without %s',
-    (name) => {
-      const env = {
-        ...VALID_ENV,
-        NODE_ENV: 'production',
-        RESEND_API_KEY: 're_key',
-        EMAIL_FROM: 'shop@example.com',
-        [name]: undefined,
-      }
-
-      expect(() => validateEnv(env)).toThrow(`${name}: `)
-    },
-  )
-
-  test('wants a sender for a key in development too', () => {
-    const env = { ...VALID_ENV, RESEND_API_KEY: 're_key' }
-
-    expect(() => validateEnv(env)).toThrow('EMAIL_FROM: ')
-  })
-
-  test('rejects an empty API key', () => {
-    const env = { ...VALID_ENV, RESEND_API_KEY: '' }
-
-    expect(() => validateEnv(env)).toThrow('RESEND_API_KEY: ')
+    expect(() => validateEnv(env)).toThrow(`${name}: must not be empty`)
   })
 
   test('accepts the short protocol of a database address', () => {
@@ -331,12 +300,7 @@ describe('validateEnv', () => {
   )
 
   test('wants the keys of Stripe in production', () => {
-    const env = {
-      ...VALID_ENV,
-      NODE_ENV: 'production',
-      RESEND_API_KEY: 're_key',
-      EMAIL_FROM: 'shop@example.com',
-    }
+    const env = { ...VALID_ENV, NODE_ENV: 'production' }
 
     expect(() => validateEnv(env)).toThrow(
       /STRIPE_SECRET_KEY: [\s\S]*STRIPE_WEBHOOK_SECRET: /,

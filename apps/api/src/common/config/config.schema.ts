@@ -14,7 +14,6 @@ import {
 } from 'class-validator'
 import {
   isAnotherBucket,
-  isResendNeeded,
   isStripeNeeded,
   isTelegramNeeded,
   toBaseUrl,
@@ -77,11 +76,9 @@ export class EnvSchema {
   @IsEmail({}, { message: 'must be an email address' })
   MANAGER_EMAIL!: string
 
-  @ValidateIf(isResendNeeded)
   @IsNotEmpty({ message: EMPTY_MESSAGE })
-  RESEND_API_KEY?: string
+  RESEND_API_KEY!: string
 
-  @ValidateIf(isResendNeeded)
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   EMAIL_FROM!: string
 

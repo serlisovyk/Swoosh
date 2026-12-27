@@ -1,6 +1,3 @@
-import { readFile, rm } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
-import { Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import {
   afterEach,
@@ -10,8 +7,8 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import type { AppEnv, EmailConfig } from '@/common/config'
-import { EMAIL_FILES_DIRECTORY, EmailService } from '@/common/email'
+import type { AppEnv } from '@/common/config'
+import { EmailService } from '@/common/email'
 import { JobsService, type JobDefinition } from '@/common/jobs'
 
 const UNUSED_DATABASE_URL = 'postgresql://swoosh:swoosh@127.0.0.1:1/swoosh'
@@ -50,13 +47,12 @@ interface QueuedEmail {
 }
 
 async function queueEmail(
-  config: Partial<EmailConfig>,
   send = (emailService: EmailService) => emailService.sendWelcome(RECIPIENT),
 ): Promise<QueuedEmail> {
   const configService = new ConfigService<AppEnv, true>({
     app: { webUrl: 'http://localhost:3100' },
     database: { url: UNUSED_DATABASE_URL },
-    email: { managerEmail: MANAGER_EMAIL, ...config },
+    email: { managerEmail: MANAGER_EMAIL, resend: RESEND },
   })
   const jobsService = new JobsService(configService)
   const register = jest.spyOn(jobsService, 'register')
@@ -83,7 +79,7 @@ describe('EmailService', () => {
   afterEach(() => void jest.restoreAllMocks())
 
   test('queues the welcome letter', async () => {
-    const { data } = await queueEmail({})
+    const { data } = await queueEmail()
 
     expect(data).toEqual({
       to: 'john@example.com',
@@ -96,7 +92,7 @@ describe('EmailService', () => {
   })
 
   test('queues the letter with a link to a new password', async () => {
-    const { data } = await queueEmail({}, (emailService) =>
+    const { data } = await queueEmail((emailService) =>
       emailService.sendPasswordReset({ to: RECIPIENT.to, token: 'a-token' }),
     )
 
@@ -110,7 +106,7 @@ describe('EmailService', () => {
   })
 
   test('queues a contact request for the manager, to answer its author', async () => {
-    const { data } = await queueEmail({}, (emailService) =>
+    const { data } = await queueEmail((emailService) =>
       emailService.sendContactRequest(CONTACT_REQUEST),
     )
 
@@ -124,7 +120,7 @@ describe('EmailService', () => {
   })
 
   test('queues an individual order for the manager, to answer its author', async () => {
-    const { data } = await queueEmail({}, (emailService) =>
+    const { data } = await queueEmail((emailService) =>
       emailService.sendIndividualOrder(INDIVIDUAL_ORDER),
     )
 
@@ -140,9 +136,8 @@ describe('EmailService', () => {
   test('adds no header and no recipient from what was typed', async () => {
     resend.mockImplementation(async () => Response.json({ id: 'an-id' }))
 
-    const { definition, data } = await queueEmail(
-      { resend: RESEND },
-      (emailService) => emailService.sendContactRequest(CONTACT_REQUEST),
+    const { definition, data } = await queueEmail((emailService) =>
+      emailService.sendContactRequest(CONTACT_REQUEST),
     )
 
     await definition.handle(data, JOB_ID)
@@ -160,31 +155,10 @@ describe('EmailService', () => {
     })
   })
 
-  test('writes the letter to files without an API key', async () => {
-    const log = jest.spyOn(Logger.prototype, 'log')
-
-    const { definition, data } = await queueEmail({})
-
-    await definition.handle(data, JOB_ID)
-
-    const [message] = log.mock.lastCall ?? []
-    const path = String(message).replace('Email written to ', '')
-    const textPath = path.replace(/\.html$/, '.txt')
-
-    expect(path).toContain(join(EMAIL_FILES_DIRECTORY, ''))
-    expect(await readFile(path, 'utf8')).toContain('Hello, John!')
-    expect(await readFile(textPath, 'utf8')).toContain('SWOOSH STORE')
-    expect(String(message)).not.toContain('john')
-    expect(resend).not.toHaveBeenCalled()
-
-    await rm(path)
-    await rm(textPath)
-  })
-
   test('sends every try of a letter with the same key', async () => {
     resend.mockImplementation(async () => Response.json({ id: 'an-id' }))
 
-    const { definition, data } = await queueEmail({ resend: RESEND })
+    const { definition, data } = await queueEmail()
 
     await definition.handle(data, JOB_ID)
     await definition.handle(data, JOB_ID)
@@ -205,7 +179,7 @@ describe('EmailService', () => {
   test('gives Resend the reply address of the letter', async () => {
     resend.mockImplementation(async () => Response.json({ id: 'an-id' }))
 
-    const { definition, data } = await queueEmail({ resend: RESEND })
+    const { definition, data } = await queueEmail()
 
     await definition.handle({ ...data, replyTo: 'jane@example.com' }, JOB_ID)
 
@@ -215,22 +189,6 @@ describe('EmailService', () => {
       to: 'john@example.com',
       reply_to: 'jane@example.com',
     })
-  })
-
-  test('writes the reply address to the text file of the letter', async () => {
-    const { definition, data } = await queueEmail({})
-
-    await definition.handle({ ...data, replyTo: 'jane@example.com' }, JOB_ID)
-
-    const path = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.html`)
-    const textPath = resolve(EMAIL_FILES_DIRECTORY, `${JOB_ID}.txt`)
-
-    expect(await readFile(textPath, 'utf8')).toMatch(
-      /^Reply-To: jane@example\.com\n\nSWOOSH STORE/,
-    )
-
-    await rm(path)
-    await rm(textPath)
   })
 
   test('fails the job when Resend refuses, without naming the recipient', async () => {
@@ -245,7 +203,7 @@ describe('EmailService', () => {
       ),
     )
 
-    const { definition, data } = await queueEmail({ resend: RESEND })
+    const { definition, data } = await queueEmail()
 
     await expect(definition.handle(data, JOB_ID)).rejects.toThrow(
       /^Resend did not accept the letter: validation_error, status 403$/,
@@ -255,7 +213,7 @@ describe('EmailService', () => {
   test('fails the job when Resend does not answer', async () => {
     resend.mockRejectedValue(new TypeError('fetch failed'))
 
-    const { definition, data } = await queueEmail({ resend: RESEND })
+    const { definition, data } = await queueEmail()
 
     await expect(definition.handle(data, JOB_ID)).rejects.toThrow(
       'application_error, status none',

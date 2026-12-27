@@ -33,7 +33,7 @@ export interface ResendConfig {
 
 export interface EmailConfig {
   managerEmail: string
-  resend?: ResendConfig
+  resend: ResendConfig
 }
 
 export interface StorageConfig {

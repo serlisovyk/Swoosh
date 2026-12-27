@@ -18,7 +18,6 @@ globalThis.fetch = async (input, init) => {
   throw new Error(message)
 }
 
-delete process.env.RESEND_API_KEY
 delete process.env.TELEGRAM_BOT_TOKEN
 delete process.env.TELEGRAM_CHAT_ID
 
@@ -33,6 +32,8 @@ Object.assign(process.env, {
   WEB_SERVER_SECRET: 'a-secret-of-the-web-server',
   TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
   MANAGER_EMAIL: 'manager@example.com',
+  RESEND_API_KEY: 're_not_a_real_key',
+  EMAIL_FROM: 'shop@example.com',
   STRIPE_SECRET_KEY: 'sk_test_fake_for_tests',
   STRIPE_WEBHOOK_SECRET: 'whsec_fake_for_tests',
   S3_ENDPOINT: 'http://127.0.0.1:8334',

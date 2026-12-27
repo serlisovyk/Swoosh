@@ -54,15 +54,10 @@ export function toThrottlerConfig(env: EnvSchema): ThrottlerConfig {
 }
 
 export function toEmailConfig(env: EnvSchema): EmailConfig {
-  const {
-    MANAGER_EMAIL: managerEmail,
-    RESEND_API_KEY: apiKey,
-    EMAIL_FROM: from,
-  } = env
-
-  if (!apiKey) return { managerEmail }
-
-  return { managerEmail, resend: { apiKey, from } }
+  return {
+    managerEmail: env.MANAGER_EMAIL,
+    resend: { apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM },
+  }
 }
 
 export function toStorageConfig(env: EnvSchema): StorageConfig {

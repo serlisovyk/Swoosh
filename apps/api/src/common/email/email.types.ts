@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react'
-import type { Resend } from 'resend'
 import type { ORDER_ACCOUNT, PAYMENT_LETTER } from './email.constants'
 
 export type OrderAccount = (typeof ORDER_ACCOUNT)[keyof typeof ORDER_ACCOUNT]
@@ -11,11 +10,6 @@ export interface Email {
   replyTo?: string
   subject: string
   content: ReactElement
-}
-
-export interface ResendSender {
-  client: Resend
-  from: string
 }
 
 export interface WelcomeRecipient {
