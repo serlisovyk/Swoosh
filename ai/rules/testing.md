@@ -33,12 +33,15 @@ on the built apps.
 
 - Only the main paths, not every screen, state or error of a field: those belong to the tests above.
 - A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails. The
-  orange buttons are left out: the design keeps their contrast.
+  orange buttons and the outlined badges are left out: the design keeps their contrast.
 - A step asserts what it changes for a person, not only that the click passed.
 - No retries and no waiting for a time.
 - The data is what `apps/api/src/scripts/test-data` creates, anew for each run.
-- The API keeps its limits. The server of the storefront is not counted; the browser has the general
-  limit of one address.
+- The API keeps its limits. The server of the storefront is not counted. A test that goes over the
+  limit of an operation when repeated comes from an address of its own: the test API counts one
+  proxy, and the test sends `x-forwarded-for`.
+- What is outside the shop and needs a key, as Stripe does, is a small server in `e2e/support` that
+  the API is told to ask instead.
 - A file is `<name>.e2e.spec.ts`; Jest does not read it.
 
 ## Lighthouse

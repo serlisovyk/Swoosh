@@ -69,12 +69,18 @@ updated apart, so a change of the schema that breaks the published storefront go
 
 ## Browser tests
 
-Playwright walks one path in Chromium, on a desktop and on a phone: the home page, the search, a
-filter, a product and its size. axe checks the home page, the found products and the product page.
-Then Lighthouse opens the home page, the catalog and a product page three times each, as a phone.
-Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run; speed below
-it only warns. All of it lies in `e2e/`. Once, download the browser; then, with Docker running,
-start the containers and the tests from the root:
+Playwright walks through the shop in Chromium, on a desktop and on a phone:
+
+- the home page, the search, a filter, a product and its size;
+- the order of a guest, picked up in a shop and paid on receipt;
+- the order of a signed-in buyer with a promo code and a courier, then its page in the account;
+- an online payment, made at once and made after going back from it.
+
+axe checks the home page, the found products, the product page, the cart, the checkout and the page
+of an order. Then Lighthouse opens the home page, the catalog and a product page three times each,
+as a phone. Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run;
+speed below it only warns. All of it lies in `e2e/`. Once, download the browser; then, with Docker
+running, start the containers and the tests from the root:
 
 ```bash
 pnpm --filter @swoosh/web exec playwright install chromium
@@ -83,9 +89,11 @@ pnpm test:e2e
 ```
 
 No `.env` is needed: the settings are in `e2e/playwright.config.ts`. The command builds the API and
-the storefront and starts them on ports 4110 and 3110, both of which have to be free. The API gets
+the storefront and starts them on ports 4110 and 3110. A server of the tests stands in for Stripe on
+port 4120: no account and no key of Stripe is needed. All three ports have to be free. The API gets
 the database `swoosh_e2e` of the test container, made anew each time, and the test buckets of the
-storage. Afterwards `apps/web/.next` holds the build of the tests: build again before `pnpm start`.
+storage. The test keys of the captcha still load from Cloudflare, so the run needs the network.
+Afterwards `apps/web/.next` holds the build of the tests: build again before `pnpm start`.
 
 `pnpm test:e2e --project=lighthouse` runs Lighthouse alone. Its reports, one HTML file for a run of
 a page, are in `apps/web/test-results/lighthouse`; CI keeps them with each run as the artifact

@@ -24,6 +24,8 @@ ways. The storefront follows its Figma design almost one to one.
 - Two colors leave the design since 2026-12-26, when axe began to read the pages in a browser. The
   orange `Badge` is darker, `#c94a00`, and its white text has 4.7 to 1. The grey of small texts is
   `#707070`, 4.6 to 1 on the light grey of a wide product card.
+- The label of the delivery address on the page of an order writes in `#c94a00` on `#fafafa`, 4.5 to
+  1, in place of the design's orange on `#f9f9f9`.
 - The menu of the catalog in the storefront writes in the design's orange on white, 2.9 to 1: the
   word Catalog and the burger while it is open, and the link of the open page.
 - The border of an empty field, checkbox and radio and the outline of an empty star in `RatingInput`
