@@ -68,7 +68,6 @@ src/
   tests/        what the tests share
 e2e/            browser tests and Lighthouse
 public/         logo, icons, the picture of a link, pictures of pages, `llms.txt`
-codegen.ts      how the types of the requests are made
 ```
 
 A feature holds its own `api`, `components`, `hooks`, `utils` and tests.

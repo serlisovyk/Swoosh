@@ -5,7 +5,7 @@
     "codegen": {
       "inputs": [
         "package.json",
-        "codegen.ts",
+        "$TURBO_ROOT$/codegen.config.ts",
         "src/**/*.graphql",
         "$TURBO_ROOT$/apps/api/schema.graphql"
       ],

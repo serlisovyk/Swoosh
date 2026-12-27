@@ -9,5 +9,5 @@
       "@ui/*": ["../../packages/ui/src/*"]
     }
   },
-  "include": ["src", "*.config.ts", "codegen.ts", "jest.*.ts"]
+  "include": ["src", "*.config.ts", "jest.*.ts"]
 }

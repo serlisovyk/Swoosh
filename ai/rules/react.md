@@ -74,8 +74,9 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   `src/shared/graphql/generated.ts`. That file is not kept in git and is never edited.
 - An enum of the schema comes from the same file as an object with a type of the same name:
   `CartItemState.OUT_OF_STOCK`, not `'OUT_OF_STOCK'`.
-- A new scalar of the schema gets its type in `codegen.ts`: without it the generator fails.
-- Both apps have the generator, each for its own requests.
+- A new scalar of the schema gets its type in `codegen.config.ts` of the root: without it the
+  generator fails.
+- Both apps run the generator with that one file, each for its own requests.
 
 ## Data in the admin panel
 

@@ -12,6 +12,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
+| `codegen.config.ts`        | Types of the requests, for both apps, from the schema   |
 | `.github/workflows/ci.yml` | `pnpm verify`, database and browser tests, on each push |
 | `.../workflows/audit.yml`  | Vulnerable packages: every push and weekly              |
 | `.../workflows/codeql.yml` | CodeQL on `main`: every push there and weekly           |
@@ -66,7 +67,6 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
 | `deploy/terraform`         | R2, Turnstile and DNS of Cloudflare, in Terraform       |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
-| `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/vercel.json`     | The region and the branch that Vercel publishes         |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
 | `apps/web/src/features`    | Home, catalog, product, cart, blog, sitemap etc.        |
@@ -75,7 +75,6 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/e2e`             | Playwright and Lighthouse, ports 4110, 3110 and 4120    |
 | `apps/web/public`          | Logo, icons, link picture, `llms.txt`, page pictures    |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
-| `apps/admin/codegen.ts`    | Types of the requests, from the schema of the API       |
 | `apps/admin/src/app`       | The app, its routes, the check of access, error screen  |
 | `apps/admin/src/pages`     | One folder per page                                     |
 | `apps/admin/src/features`  | Features: `auth`                                        |
