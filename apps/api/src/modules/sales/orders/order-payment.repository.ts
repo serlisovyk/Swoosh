@@ -30,6 +30,22 @@ export class OrderPaymentRepository {
     return found.map(({ id }) => id)
   }
 
+  async findRefundingIds(before: Date, limit: number): Promise<string[]> {
+    const isDue = and(
+      eq(orders.paymentStatus, PAYMENT_STATUS.REFUNDING),
+      lte(orders.paymentStatusCheckedAt, before),
+    )
+
+    const found = await this.databaseService.db
+      .select({ id: orders.id })
+      .from(orders)
+      .where(isDue)
+      .orderBy(asc(orders.paymentStatusCheckedAt), asc(orders.id))
+      .limit(limit)
+
+    return found.map(({ id }) => id)
+  }
+
   async savePaymentStatus(
     id: string,
     paymentStatus: PaymentStatus,
@@ -37,10 +53,17 @@ export class OrderPaymentRepository {
   ): Promise<OrderRow | undefined> {
     const [order] = await transaction
       .update(orders)
-      .set({ paymentStatus })
+      .set({ paymentStatus, paymentStatusCheckedAt: new Date() })
       .where(eq(orders.id, id))
       .returning()
 
     return order
+  }
+
+  async savePaymentStatusCheck(id: string): Promise<void> {
+    await this.databaseService.db
+      .update(orders)
+      .set({ paymentStatusCheckedAt: new Date() })
+      .where(eq(orders.id, id))
   }
 }

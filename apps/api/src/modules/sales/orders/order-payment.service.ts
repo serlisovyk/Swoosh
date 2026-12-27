@@ -37,6 +37,14 @@ export class OrderPaymentService {
     return this.orderPaymentRepository.findUnpaidIds(createdBefore, limit)
   }
 
+  findRefundingIds(before: Date, limit: number): Promise<string[]> {
+    return this.orderPaymentRepository.findRefundingIds(before, limit)
+  }
+
+  savePaymentStatusCheck(id: string): Promise<void> {
+    return this.orderPaymentRepository.savePaymentStatusCheck(id)
+  }
+
   lock(id: string, transaction: Transaction): Promise<OrderRow | undefined> {
     return this.ordersRepository.lockById(id, transaction)
   }

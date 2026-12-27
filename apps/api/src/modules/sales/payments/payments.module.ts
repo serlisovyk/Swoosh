@@ -5,6 +5,7 @@ import { PaymentsController } from './payments.controller'
 import { PaymentChecksService } from './payment-checks.service'
 import { PaymentEventsService } from './payment-events.service'
 import { PaymentsService } from './payments.service'
+import { RefundChecksService } from './refund-checks.service'
 import { RefundsService } from './refunds.service'
 import { PaymentsRepository } from './payments.repository'
 import { StripeService } from './stripe'
@@ -18,6 +19,7 @@ import { StripeService } from './stripe'
     PaymentEventsService,
     PaymentChecksService,
     RefundsService,
+    RefundChecksService,
     PaymentsRepository,
     StripeService,
   ],

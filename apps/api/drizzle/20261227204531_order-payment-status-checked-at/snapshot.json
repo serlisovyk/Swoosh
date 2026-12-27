@@ -1,0 +1,98 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9f7a84a3-37f0-4a0c-ba5d-89c59067733f",
+  "prevIds": [
+    "151b2813-d260-4c0d-a7f5-c62d9c17af7c"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "orders",
+        "payment_status_checked_at"
+      ],
+      "writes": [
+        "s|col|public.orders.payment_status_checked_at",
+        "n|col|public.orders.payment_status_checked_at",
+        "e|col|public.orders.payment_status_checked_at"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "orders",
+        "orders_payment_status_index"
+      ],
+      "writes": [
+        "s|idx|public.orders_payment_status_index",
+        "n|idx|public.orders_payment_status_index",
+        "e|idx|public.orders_payment_status_index",
+        "n|rel|public.orders_payment_status_index"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.orders.payment_status",
+        "n|col|public.orders.payment_status_checked_at"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "payment_status_checked_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "orders_payment_status_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "payment_status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "payment_status_checked_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

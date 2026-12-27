@@ -16,6 +16,10 @@ export const CHECK_PAYMENTS_CRON = '*/5 * * * *'
 
 export const REFUND_JOB = 'refund-payment'
 
+export const CHECK_REFUNDS_JOB = 'check-refunds'
+
+export const CHECK_REFUNDS_CRON = '*/5 * * * *'
+
 export const SUCCESS_PATH = '/payment/success'
 
 export const CANCEL_PATH = '/payment/cancelled'

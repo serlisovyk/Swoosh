@@ -43,6 +43,11 @@ export const orders = pgTable(
     status: orderStatus().notNull().default(ORDER_STATUS.PROCESSING),
     paymentMethod: paymentMethod('payment_method').notNull(),
     paymentStatus: paymentStatus('payment_status'),
+    paymentStatusCheckedAt: timestamp('payment_status_checked_at', {
+      withTimezone: true,
+    })
+      .notNull()
+      .defaultNow(),
     deliveryMethod: deliveryMethod('delivery_method').notNull(),
     firstName: text('first_name').notNull(),
     lastName: text('last_name').notNull(),
@@ -76,6 +81,10 @@ export const orders = pgTable(
     index('orders_user_id_index').on(table.userId),
     index('orders_email_index').on(table.email),
     index('orders_status_index').on(table.status),
+    index('orders_payment_status_index').on(
+      table.paymentStatus,
+      table.paymentStatusCheckedAt,
+    ),
     index('orders_created_at_index').on(table.createdAt, table.id),
     index('orders_promo_code_id_index').on(table.promoCodeId),
     index('orders_status_changed_by_index').on(table.statusChangedBy),

@@ -62,6 +62,7 @@ const order: OrderRow = {
   note: 'Call before noon',
   noteVersion: 2,
   cancellationReason: 'The pair has run out',
+  paymentStatusCheckedAt: new Date('2026-12-27T10:00:00Z'),
 }
 
 const saved = { order, items: [] }

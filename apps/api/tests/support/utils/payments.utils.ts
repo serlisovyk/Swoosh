@@ -300,6 +300,13 @@ export function endPages(app: INestApplication): Promise<void> {
   )
 }
 
+export function ageRefunds(app: INestApplication): Promise<void> {
+  return runQuery(
+    app,
+    "update orders set payment_status_checked_at = now() - interval '10 min'",
+  )
+}
+
 export function forgetSessions(app: INestApplication): void {
   jest
     .spyOn(app.get(StripeService), 'retrieveSession')
@@ -314,4 +321,10 @@ export async function runPaymentsCheck(app: INestApplication): Promise<void> {
   await app.get(JobsService).add('check-payments', {})
 
   await waitForAllJobs(app.get(DatabaseService), 'check-payments')
+}
+
+export async function runRefundsCheck(app: INestApplication): Promise<void> {
+  await app.get(JobsService).add('check-refunds', {})
+
+  await waitForAllJobs(app.get(DatabaseService), 'check-refunds')
 }

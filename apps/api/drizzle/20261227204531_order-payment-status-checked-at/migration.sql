@@ -1,0 +1,2 @@
+ALTER TABLE "orders" ADD COLUMN "payment_status_checked_at" timestamp with time zone DEFAULT now() NOT NULL;
+CREATE INDEX "orders_payment_status_index" ON "orders" ("payment_status","payment_status_checked_at");

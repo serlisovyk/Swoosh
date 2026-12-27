@@ -38,7 +38,7 @@ export class PaymentsRepository {
 
   findPaid(
     orderId: string,
-    transaction: Transaction,
+    transaction?: Transaction,
   ): Promise<PaymentRow | undefined> {
     const isPaidOfOrder = and(
       eq(payments.orderId, orderId),
