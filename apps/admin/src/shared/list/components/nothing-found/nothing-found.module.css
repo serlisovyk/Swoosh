@@ -1,0 +1,11 @@
+.nothing {
+  --nothing-gap: 16px;
+
+  display: grid;
+  justify-items: center;
+  gap: var(--nothing-gap);
+}
+
+.message {
+  margin: 0;
+}

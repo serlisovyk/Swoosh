@@ -1,0 +1,45 @@
+.tabs {
+  --tabs-gap: 0 14px;
+  --tab-padding: 8px 0 10px;
+  --tab-bar: 2px;
+  --tab-font-size: var(--font-size-small);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tabs-gap);
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--border-width) solid var(--color-light-grey);
+  font-size: var(--tab-font-size);
+  line-height: var(--line-height-medium);
+  list-style: none;
+
+  @media (width >= 768px) {
+    --tabs-gap: 0 24px;
+    --tab-font-size: 14px;
+  }
+}
+
+.tab {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  display: inline-block;
+  padding: var(--tab-padding);
+  border-bottom: var(--tab-bar) solid transparent;
+  color: var(--color-dark-grey);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-dark-black);
+  }
+
+  &[aria-current] {
+    border-color: var(--color-light-orange);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-light-black);
+  }
+}
+
+.count {
+  font-weight: normal;
+  color: var(--color-grey);
+}

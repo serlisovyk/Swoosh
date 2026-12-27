@@ -1,0 +1,46 @@
+import type { ComponentPropsWithRef } from 'react'
+
+export type ListChanges = Record<string, string>
+
+export interface ChangeOptions {
+  isReplacing?: boolean
+}
+
+export interface LinkTab {
+  label: string
+  href: string
+  isCurrent: boolean
+  count: number | undefined
+}
+
+export interface LinkTabsProps {
+  'aria-label': string
+  tabs: LinkTab[]
+}
+
+export interface LinkTabItemProps {
+  tab: LinkTab
+}
+
+export interface SearchFieldProps extends Pick<
+  ComponentPropsWithRef<'input'>,
+  'ref' | 'placeholder' | 'className'
+> {
+  label: string
+  value: string
+  onSearch: (search: string) => void
+}
+
+export interface ListFooterProps {
+  page: number
+  pageSize: number
+  shownCount: number
+  total: number
+  getPageHref: (page: number) => string
+}
+
+export interface NothingFoundProps {
+  message: string
+  clearLabel: string
+  onClear: (() => void) | undefined
+}
