@@ -15,7 +15,8 @@ lies in `src/common` and `src/shared`.
 - Reviews with photos, checked by the staff before they are published
 - Favorites, and carts of guests and buyers
 - Promo codes: a percent or an amount, an end date, a minimum sum, a limit of uses
-- Orders of guests and buyers, pickup and a courier, statuses and history
+- Orders of guests and buyers, pickup and a courier, statuses and history; a list of them without
+  the data of buyers, open to anyone
 - Online payment through Stripe Checkout, refunds, a check of payments without a notification
 - Articles of the blog, contact requests, individual orders and newsletter subscriptions
 - Pictures uploaded straight to S3, with sizes in WebP
