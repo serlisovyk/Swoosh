@@ -4,7 +4,7 @@ import styles from './thank-you-card.module.css'
 
 export function ThankYouCard({ text }: ThankYouCardProps) {
   return (
-    <div className={styles.card}>
+    <div ref={(card) => card?.focus()} tabIndex={-1} className={styles.card}>
       <span className={styles.icon}>
         <Icon name="check" />
       </span>
