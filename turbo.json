@@ -22,6 +22,9 @@
         "API_URL",
         "NEXT_PUBLIC_API_URL",
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+        "VITE_API_URL",
+        "VITE_TURNSTILE_SITE_KEY",
+        "VITE_WEB_URL",
         "WEB_SERVER_SECRET",
         "WEB_URL"
       ],
@@ -41,6 +44,9 @@
     },
     "typecheck": {
       "dependsOn": ["^typecheck"]
+    },
+    "@swoosh/admin#typecheck": {
+      "dependsOn": ["^typecheck", "codegen"]
     },
     "@swoosh/web#typecheck": {
       "dependsOn": ["^typecheck", "build"],
@@ -71,6 +77,12 @@
     },
     "@swoosh/ui#dev": {
       "dependsOn": ["@swoosh/shared#build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@swoosh/admin#dev": {
+      "dependsOn": ["^build", "codegen"],
+      "with": ["codegen:watch"],
       "cache": false,
       "persistent": true
     },

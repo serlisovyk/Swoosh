@@ -6,20 +6,33 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "codegen": "graphql-codegen --config codegen.ts",
+    "codegen:watch": "graphql-codegen --config codegen.ts --watch",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js"
   },
   "dependencies": {
+    "@apollo/client": "catalog:",
+    "@swoosh/forms": "workspace:*",
     "@swoosh/shared": "workspace:*",
     "@swoosh/ui": "workspace:*",
+    "graphql": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "react-router": "^8.5.5",
+    "rxjs": "catalog:"
   },
   "devDependencies": {
     "@babel/core": "catalog:",
+    "@graphql-codegen/cli": "catalog:",
+    "@graphql-codegen/typed-document-node": "catalog:",
+    "@graphql-codegen/typescript-operations": "catalog:",
+    "@graphql-typed-document-node/core": "catalog:",
     "@jest/globals": "catalog:",
+    "@marsidev/react-turnstile": "catalog:",
+    "@parcel/watcher": "catalog:",
     "@rolldown/plugin-babel": "catalog:",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",

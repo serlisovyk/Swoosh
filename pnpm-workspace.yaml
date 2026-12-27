@@ -16,9 +16,15 @@ overrides:
   'htmlparser2@10>domutils': ^4.1.0
 
 catalog:
+  '@apollo/client': ^4.3.12
   '@babel/core': ^8.1.9
+  '@graphql-codegen/cli': ^8.0.0
+  '@graphql-codegen/typed-document-node': ^8.0.0
+  '@graphql-codegen/typescript-operations': ^7.0.5
+  '@graphql-typed-document-node/core': ^3.3.0
   '@jest/globals': ^30.5.2
   '@marsidev/react-turnstile': ^1.7.0
+  '@parcel/watcher': ^2.6.0
   '@rolldown/plugin-babel': ^0.3.2
   '@swc/cli': ^0.8.2
   '@swc/core': ^1.16.32
