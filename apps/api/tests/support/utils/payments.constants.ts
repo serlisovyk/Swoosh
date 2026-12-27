@@ -27,3 +27,7 @@ export const ONLINE_ORDER = {
   paymentMethod: 'ONLINE',
   expectedTotal: FULL_PRICE,
 }
+
+export const REFUND_ORDER_WITH_INPUT = `mutation ($id: ID!, $input: RefundOrderInput) {
+  refundOrder(id: $id, input: $input) { status paymentStatus }
+}`

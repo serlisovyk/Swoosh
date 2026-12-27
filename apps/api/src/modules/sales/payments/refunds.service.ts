@@ -4,8 +4,10 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common'
+import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
+import { ValidationException } from '@/common/validation'
 import {
   ORDER_NOT_FOUND_MESSAGE,
   ORDER_STATUS,
@@ -46,7 +48,11 @@ export class RefundsService {
     await this.jobsService.add(REFUND_JOB, { paymentId }, transaction)
   }
 
-  async refundOrder(orderId: string, authorId: string): Promise<void> {
+  async refundOrder(
+    orderId: string,
+    authorId: string,
+    reason?: string | null,
+  ): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
       const order = await this.orderPaymentService.lock(orderId, transaction)
 
@@ -61,7 +67,11 @@ export class RefundsService {
         throw new ConflictException('The order has no payment to return')
       }
 
-      await this.startRefund(order, authorId, transaction)
+      if (reason && order.status !== ORDER_STATUS.PROCESSING) {
+        throw new ValidationException({ reason: FIELD_ERROR_CODE.INVALID })
+      }
+
+      await this.startRefund(order, authorId, transaction, reason)
 
       await this.queue(payment.id, transaction)
     })
@@ -82,6 +92,7 @@ export class RefundsService {
     { id, status }: OrderRow,
     authorId: string,
     transaction: Transaction,
+    reason?: string | null,
   ): Promise<void> {
     await this.orderPaymentService.changePaymentStatus(
       id,
@@ -90,7 +101,7 @@ export class RefundsService {
     )
 
     if (status === ORDER_STATUS.PROCESSING) {
-      await this.orderPaymentService.cancel(id, authorId, transaction)
+      await this.orderPaymentService.cancel(id, authorId, transaction, reason)
     }
   }
 

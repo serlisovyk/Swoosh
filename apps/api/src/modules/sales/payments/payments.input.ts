@@ -6,7 +6,10 @@ import {
   IsUUID,
   MaxLength,
 } from 'class-validator'
-import { ORDER_TOKEN_MAX_LENGTH } from '@/modules/sales/orders'
+import {
+  CancellationReasonInput,
+  ORDER_TOKEN_MAX_LENGTH,
+} from '@/modules/sales/orders'
 
 @InputType()
 export class PayOrderInput {
@@ -39,6 +42,9 @@ export class PayOrderInput {
   @IsUUID()
   requestId?: string | null
 }
+
+@InputType()
+export class RefundOrderInput extends CancellationReasonInput {}
 
 export class RefundJobData {
   @IsUUID()

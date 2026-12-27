@@ -1165,6 +1165,9 @@ type Mutation {
   refundOrder(
     """The UUID of the record"""
     id: ID!
+
+    """Why the order is canceled; may be left out"""
+    input: RefundOrderInput
   ): AdminOrder!
 
   """
@@ -2478,6 +2481,13 @@ type RatingCount {
 
   """A rating, from 1 to 5 stars"""
   rating: Int!
+}
+
+input RefundOrderInput {
+  """
+  Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled
+  """
+  reason: String
 }
 
 input RequestEmailChangeInput {

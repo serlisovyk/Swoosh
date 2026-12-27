@@ -6,7 +6,7 @@ import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { AdminOrder, OrderHistoryService } from '@/modules/sales/orders'
 import { PaymentsService } from './payments.service'
 import { RefundsService } from './refunds.service'
-import { PayOrderInput } from './payments.input'
+import { PayOrderInput, RefundOrderInput } from './payments.input'
 import { PaymentLink } from './payments.models'
 import { PAY_ORDER_LIMIT } from './payments.constants'
 
@@ -26,8 +26,13 @@ export class PaymentsResolver {
   async refundOrder(
     @CurrentUser() user: User,
     @IdArg() id: string,
+    @Args('input', {
+      nullable: true,
+      description: 'Why the order is canceled; may be left out',
+    })
+    input?: RefundOrderInput,
   ): Promise<AdminOrder> {
-    await this.refundsService.refundOrder(id, user.id)
+    await this.refundsService.refundOrder(id, user.id, input?.reason)
 
     return this.orderHistoryService.findById(id)
   }

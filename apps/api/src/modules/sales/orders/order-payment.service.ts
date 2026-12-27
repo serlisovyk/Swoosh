@@ -73,8 +73,9 @@ export class OrderPaymentService {
     id: string,
     authorId: string | null,
     transaction: Transaction,
+    reason?: string | null,
   ): Promise<void> {
-    await this.orderStatusService.cancel(id, authorId, transaction)
+    await this.orderStatusService.cancel(id, authorId, transaction, reason)
   }
 
   private async findByProof(
