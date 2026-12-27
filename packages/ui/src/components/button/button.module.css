@@ -31,6 +31,7 @@
 
 .label {
   flex: 1;
+  align-content: center;
   padding: var(--button-padding);
 }
 
