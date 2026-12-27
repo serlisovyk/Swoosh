@@ -12,6 +12,7 @@ export type {
   SearchFormProps,
   SearchFormVariant,
 } from './search-form.types'
+export type { SliderHeaderProps } from './slider-header.types'
 export type {
   BreadcrumbItem,
   BreadcrumbsData,

@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { Heading, Slider } from '@swoosh/ui'
+import { Slider } from '@swoosh/ui'
+import { SliderHeader } from '@/shared/components'
 import type { ProductSliderProps } from '../../types'
 import { ProductCard } from '../product-card'
 import sectionStyles from '../../styles/slider-section.module.css'
@@ -26,16 +26,7 @@ export function ProductSlider({
         <Slider
           aria-label={heading}
           className={sliderClassName}
-          heading={
-            <div className={styles.header}>
-              <Heading level={2} isUppercase className={styles.heading}>
-                {heading}
-              </Heading>
-              <Link className={styles.viewAll} href={viewAllHref}>
-                View all
-              </Link>
-            </div>
-          }
+          heading={<SliderHeader heading={heading} viewAllHref={viewAllHref} />}
         >
           {products.map((product) => (
             <div key={product.id} className={styles.slide}>

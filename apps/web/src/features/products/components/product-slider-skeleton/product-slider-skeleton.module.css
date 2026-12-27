@@ -1,34 +1,12 @@
 .heading {
-  --heading-width: 200px;
-  --heading-height: 64px;
-  --heading-space: 32px;
-
-  width: var(--heading-width);
-  height: var(--heading-height);
-  margin-bottom: var(--heading-space);
-
-  @media (width >= 1200px) {
-    --heading-width: 300px;
-    --heading-height: 100px;
-    --heading-space: 60px;
-  }
+  composes: skeletonHeading from '@/shared/styles/card-slider.module.css';
 }
 
 .row {
-  --row-gap: 15px;
-
-  display: grid;
-  grid-auto-flow: column;
+  composes: skeletonRow from '@/shared/styles/card-slider.module.css';
   grid-auto-columns: calc((100% - var(--row-gap)) / 2);
-  gap: var(--row-gap);
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  list-style: none;
 
   @media (width >= 768px) {
-    --row-gap: 20px;
-
     grid-auto-columns: calc((100% - var(--row-gap) * 2) / 3);
   }
 }

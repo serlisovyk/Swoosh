@@ -3,21 +3,12 @@
 }
 
 .slider {
-  --card-gap: 15px;
-  --card-ring-room: calc(var(--focus-ring-width) * 2);
-  --slider-gap: calc(var(--card-gap) - var(--card-ring-room) * 2);
-  --slider-slide-width: calc((100% - var(--slider-gap)) / 2);
-  --slider-header-space: 32px;
+  composes: slider from '@/shared/styles/card-slider.module.css';
 
-  margin-inline: calc(var(--card-ring-room) * -1);
+  --slider-slide-width: calc((100% - var(--slider-gap)) / 2);
 
   @media (width >= 768px) {
-    --card-gap: 20px;
     --slider-slide-width: calc((100% - var(--slider-gap) * 2) / 3);
-  }
-
-  @media (width >= 1200px) {
-    --slider-header-space: 60px;
   }
 }
 
@@ -32,34 +23,6 @@
   }
 }
 
-.header {
-  --header-gap: 8px 40px;
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--header-gap);
-  padding-inline-start: var(--card-ring-room);
-}
-
-.heading {
-  --heading-width: 7em;
-
-  max-width: var(--heading-width);
-}
-
-.viewAll {
-  composes: focusRing from '@ui/styles/interaction.module.css';
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-large);
-  color: var(--color-graphite);
-  text-underline-offset: 4px;
-
-  @media (width >= 1200px) {
-    font-size: var(--font-size-medium);
-  }
-}
-
 .slide {
-  padding-inline: var(--card-ring-room);
+  composes: slide from '@/shared/styles/card-slider.module.css';
 }

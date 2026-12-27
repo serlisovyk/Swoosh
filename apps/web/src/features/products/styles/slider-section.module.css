@@ -1,9 +1,8 @@
 .section {
-  --section-padding: 32px;
+  composes: section from '@/shared/styles/card-slider.module.css';
+
   --wide-card-width: 258px;
   --wide-card-height: 440px;
-
-  padding-block: var(--section-padding);
 
   @media (width >= 768px) {
     --wide-card-width: 522px;
@@ -11,7 +10,6 @@
   }
 
   @media (width >= 1200px) {
-    --section-padding: 60px;
     --wide-card-width: 900px;
     --wide-card-height: 455px;
   }
