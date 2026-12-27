@@ -1,5 +1,16 @@
 import { expect, test } from '@playwright/test'
 
+test('keeps the footer away while the sign-in form is read', async ({
+  page,
+}) => {
+  await page.route('**/graphql', () => {})
+
+  await page.goto('/sign-in')
+
+  await expect(page.getByLabel('Loading the form')).toBeVisible()
+  await expect(page.getByRole('contentinfo')).not.toBeInViewport()
+})
+
 test.describe('a narrow screen', () => {
   test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
 

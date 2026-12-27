@@ -27,4 +27,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+
+  &:has(:is(section, ul)[aria-busy='true']) {
+    min-height: 100dvh;
+  }
 }
