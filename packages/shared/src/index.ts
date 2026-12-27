@@ -69,6 +69,7 @@ export {
   formatDeliveryPrice,
   formatDate,
   toAddressLine,
+  getCaptchaContext,
   isInnerAddress,
   readPageNumber,
   readOrigin,

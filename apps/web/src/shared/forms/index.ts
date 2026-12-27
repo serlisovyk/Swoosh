@@ -1,4 +1,3 @@
-export { getCaptchaContext } from './utils'
 export {
   checkMessage,
   checkName,

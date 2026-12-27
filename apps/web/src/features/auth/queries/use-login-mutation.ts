@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react'
+import { getCaptchaContext } from '@swoosh/shared'
 import { API_FAILURE_CODE, toApiFailure } from '@/shared/apollo'
-import { getCaptchaContext } from '@/shared/forms'
 import {
   CurrentUserDocument,
   LoginDocument,

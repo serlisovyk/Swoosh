@@ -1,6 +1,6 @@
 import { useMutation } from '@apollo/client/react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { API_FAILURE_CODE, CAPTCHA_TOKEN_HEADER } from '@swoosh/shared'
+import { API_FAILURE_CODE, getCaptchaContext } from '@swoosh/shared'
 import { toApiFailure } from '@/shared/apollo'
 import {
   CurrentUserDocument,
@@ -26,7 +26,7 @@ export function useLoginMutation() {
   })
 
   async function login(input: LoginInput, captchaToken: string) {
-    const context = { headers: { [CAPTCHA_TOKEN_HEADER]: captchaToken } }
+    const context = getCaptchaContext(captchaToken)
 
     try {
       await sendLogin({ variables: { input }, context })
