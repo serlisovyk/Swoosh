@@ -66,6 +66,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
+| `apps/web/vercel.json`     | The region and the branch that Vercel publishes         |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
 | `apps/web/src/features`    | Home, catalog, product, cart, blog, favorites etc.      |
 | `apps/web/src/shared`      | Layout, search, session, favorites, forms, styles etc.  |

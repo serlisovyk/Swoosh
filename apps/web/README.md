@@ -33,6 +33,22 @@ API has, the site works, but the API counts its calls in the limit of one addres
 No API has to run for `build`, `typecheck` and `test`. A page built without it reads its data at the
 first request.
 
+## Hosting
+
+The storefront is at https://swoosh.serlisovyk.dev, on Vercel, which builds it anew after a push of
+`main` that changes the app or a package it uses. The server of the API is planned (MY-949); until
+then the pages open without data. `vercel.json` keeps the functions in Frankfurt, near that server,
+and turns off the builds of other branches: at an address of `vercel.app` the API refuses the
+browser, and nobody can sign in. The rest is in the settings of the project there:
+
+- Root Directory `apps/web`, Node.js 24.x. With another version the install stops.
+- The four variables above. `WEB_SERVER_SECRET` has to be the same on the server of the API.
+- `ENABLE_EXPERIMENTAL_COREPACK=1`: Vercel then takes pnpm in the version of the root
+  `package.json`, not by the format of the lockfile.
+
+A changed variable or setting works from the next deployment on. The API and the storefront are
+updated apart, so a change of the schema that breaks the published storefront goes out in two steps.
+
 ## Browser tests
 
 Playwright walks one path in Chromium, on a desktop and on a phone: the home page, the search, a

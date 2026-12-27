@@ -4,6 +4,9 @@
 
 An online sneaker shop: a storefront, an admin panel and an API in one repository.
 
+The storefront: [swoosh.serlisovyk.dev](https://swoosh.serlisovyk.dev). It is a demo, not a real
+shop. The server of its API is planned (MY-949); until then the pages open without products.
+
 > The project is being rebuilt from scratch.
 
 ## Requirements

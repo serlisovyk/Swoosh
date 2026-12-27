@@ -1,7 +1,7 @@
 # The shop lives on subdomains of serlisovyk.dev
 
-Date: 2026-12-26 · Status: accepted; the storefront (MY-950), the API (MY-949) and the admin panel
-are not at their addresses yet
+Date: 2026-12-26 · Status: accepted; the API (MY-949) and the admin panel are not at their addresses
+yet
 
 ## Context
 
