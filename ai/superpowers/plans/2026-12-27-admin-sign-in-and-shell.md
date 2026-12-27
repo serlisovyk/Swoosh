@@ -70,6 +70,19 @@ In a throwaway folder, with the versions above:
 
 ## Task 2: sign-in
 
+### First: what moves to `@swoosh/ui`
+
+The panel needs both, and neither knows the shop. A visitor of the storefront sees no change.
+
+| `@swoosh/ui` gets | From                         |
+| ----------------- | ---------------------------- |
+| `LoadFailure`     | `shared/components` there    |
+| `useOpen`         | `shared/hooks` of storefront |
+
+`LoadFailure` gets a story and a test, with the check of accessibility, as its neighbours; the test
+of `useOpen` moves with it. The storefront imports both from `@swoosh/ui`, and the rule on `useOpen`
+in `ai/rules/react.md` names the package.
+
 ### Files in `apps/admin`
 
 | File                                              | What it does                                                |
@@ -119,7 +132,7 @@ loadSignIn(client: ApolloClient, request: Request): Promise<Response | null>
    - a manager and an administrator get the page; `/` leads to `/orders`;
    - `UNAUTHORIZED` at `/orders?page=2` opens `/sign-in?returnTo=%2Forders%3Fpage%3D2`;
    - a buyer sees "No access" with their email and "Log out", and no menu;
-   - the API is down: "The shop cannot be reached. Check the connection and retry." and "Retry",
+   - the API is down: "The shop cannot be reached. Check the connection and retry." and "Try again",
      which opens the page once the API answers. Nobody is sent to the sign-in;
    - an error while rendering shows "Something went wrong" and "Reload the page".
 4. **Sign-in:** the fields email and password, a link "Forgot password?" to
