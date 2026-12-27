@@ -2,10 +2,10 @@ import Link from 'next/link'
 import { formatDate } from '@swoosh/shared'
 import { Badge, Heading } from '@swoosh/ui'
 import { NewsletterCard } from '@/features/newsletter'
-import { PageBreadcrumbs } from '@/shared/components'
+import { JsonLd, PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { getArticle, getArticleTopics } from '../../api'
-import { getBlogHref, getTopicLinks } from '../../utils'
+import { getBlogHref, getTopicLinks, toArticleData } from '../../utils'
 import { ARTICLE_PHOTO_SIZES, BLOG_LINK, BLOG_TOPICS } from '../../constants'
 import type { ArticleScreenProps } from '../../types'
 import { ArticlePhoto } from '../article-photo'
@@ -35,6 +35,7 @@ export async function ArticleContent({ params }: ArticleScreenProps) {
 
   return (
     <>
+      <JsonLd data={toArticleData(article, slug)} />
       <PageBreadcrumbs links={[HOME_LINK, BLOG_LINK]} current={title} />
       <div className={styles.layout}>
         <article className={styles.article}>

@@ -1,4 +1,5 @@
 import type { ShownPhoto } from '@/features/products'
+import type { SCHEMA_CONTEXT } from '@/shared/constants'
 import type {
   ArticleCardFragment,
   ArticleQuery,
@@ -14,7 +15,9 @@ export type ArticleTopicCounts = ArticleTopicsQuery['articleTopics']
 
 export type ArticlesPage = Pick<ArticlesQuery['articles'], 'total' | 'items'>
 
-export type ArticlePhotos = NonNullable<ArticleQuery['article']>['photos']
+export type Article = NonNullable<ArticleQuery['article']>
+
+export type ArticlePhotos = Article['photos']
 
 export interface BlogTopic {
   slug: string
@@ -85,4 +88,20 @@ export interface ArticleScreenProps {
 
 export interface BlogScreenProps {
   searchParams: Promise<BlogSearchParams>
+}
+
+export interface ArticleData {
+  '@context': typeof SCHEMA_CONTEXT
+  '@type': 'BlogPosting'
+  headline: string
+  description: string
+  url: string
+  image: string[]
+  datePublished?: string
+  author: AuthorData
+}
+
+export interface AuthorData {
+  '@type': 'Organization'
+  name: string
 }

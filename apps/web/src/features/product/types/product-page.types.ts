@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from 'react'
+import type { SCHEMA_CONTEXT } from '@/shared/constants'
 import type { ProductQuery } from '@/shared/graphql/generated'
 import type { RoutePageProps } from '@/shared/types'
 
@@ -60,4 +61,28 @@ export interface SizeTableRow {
 export interface CharacteristicProps {
   label: string
   value: string | number | null
+}
+
+export interface ProductData {
+  '@context': typeof SCHEMA_CONTEXT
+  '@type': 'Product'
+  name: string
+  description: string
+  image: string[]
+  offers: OfferData
+  aggregateRating?: AggregateRatingData
+}
+
+export interface OfferData {
+  '@type': 'Offer'
+  url: string
+  price: string
+  priceCurrency: 'USD'
+  availability: string
+}
+
+export interface AggregateRatingData {
+  '@type': 'AggregateRating'
+  ratingValue: number | null
+  reviewCount: number
 }

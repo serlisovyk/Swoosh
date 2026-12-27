@@ -1,9 +1,9 @@
 import { FavoriteButton, ProductBadges } from '@/features/products'
-import { PageBreadcrumbs } from '@/shared/components'
+import { JsonLd, PageBreadcrumbs } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { HOME_LINK } from '@/shared/constants'
 import { getProduct } from '../../api'
-import { hasStock } from '../../utils'
+import { hasStock, toProductData } from '../../utils'
 import { CATALOG_LINK } from '../../constants'
 import type { ProductScreenProps } from '../../types'
 import { ProductDetails } from '../product-details'
@@ -37,6 +37,7 @@ export async function ProductContent({ params }: ProductScreenProps) {
 
   return (
     <>
+      {!isWithdrawn && <JsonLd data={toProductData(product, slug)} />}
       <PageBreadcrumbs links={links} current={name} />
       <article className={styles.product}>
         <div className={styles.media}>

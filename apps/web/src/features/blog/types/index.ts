@@ -1,5 +1,7 @@
 export type {
+  Article,
   ArticleCardProps,
+  ArticleData,
   ArticlePhotoProps,
   ArticlePhotos,
   ArticlePictureProps,
@@ -7,6 +9,7 @@ export type {
   ArticleTextProps,
   ArticleResultsProps,
   ArticleTopicCounts,
+  AuthorData,
   BlogAddress,
   BlogScreenProps,
   BlogSearchParams,

@@ -1,3 +1,4 @@
+export { toArticleData } from './article-data'
 export { getBlogHref, readBlogAddress, toArticlesInput } from './blog-address'
 export { startHeadingsAtTopLevel } from './heading-levels'
 export { createMarkdownComponents } from './markdown-components'

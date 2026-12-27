@@ -40,6 +40,14 @@ async function renderContent() {
   })
 }
 
+function readData() {
+  const scripts = document.querySelectorAll(
+    'script[type="application/ld+json"]',
+  )
+
+  return [...scripts].map((script) => script.innerHTML).join()
+}
+
 beforeAll(installDialogStubs)
 
 beforeEach(() => void getProduct.mockResolvedValue(RUNNER_PRODUCT))
@@ -144,6 +152,26 @@ describe('ProductContent', () => {
 
     expect(screen.getByText('No photo')).toBeTruthy()
     expect(screen.queryByRole('img')).toBeNull()
+  })
+
+  test('describes the product and the way to it to search engines', async () => {
+    await renderContent()
+
+    const data = readData()
+
+    expect(data).toContain('"@type":"Product"')
+    expect(data).toContain('"@type":"BreadcrumbList"')
+  })
+
+  test('offers no withdrawn product to search engines', async () => {
+    getProduct.mockResolvedValue({ ...RUNNER_PRODUCT, isWithdrawn: true })
+
+    await renderContent()
+
+    const data = readData()
+
+    expect(data).not.toContain('"@type":"Product"')
+    expect(data).toContain('"@type":"BreadcrumbList"')
   })
 
   test('says that the product could not be loaded', async () => {
