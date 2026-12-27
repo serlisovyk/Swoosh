@@ -40,6 +40,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Size
+        run: pnpm size
+
       - name: Types
         run: pnpm typecheck
 

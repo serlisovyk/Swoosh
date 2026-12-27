@@ -12,7 +12,8 @@
     "start": "next start --port 3100",
     "typecheck": "next typegen && tsc && tsc -p e2e",
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js",
-    "test:e2e": "playwright test -c e2e"
+    "test:e2e": "playwright test -c e2e",
+    "size": "size-limit"
   },
   "dependencies": {
     "@apollo/client": "^4.3.12",
@@ -38,6 +39,7 @@
     "@marsidev/react-turnstile": "catalog:",
     "@parcel/watcher": "^2.6.0",
     "@playwright/test": "~1.66.1",
+    "@size-limit/file": "^14.3.0",
     "@swc/core": "catalog:",
     "@swc/jest": "catalog:",
     "@testing-library/dom": "catalog:",
@@ -49,6 +51,7 @@
     "identity-obj-proxy": "catalog:",
     "jest": "catalog:",
     "jest-environment-jsdom": "catalog:",
+    "size-limit": "^14.3.0",
     "typescript": "catalog:"
   }
 }

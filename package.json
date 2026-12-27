@@ -12,10 +12,11 @@
     "test": "turbo run test",
     "test:integration": "turbo run test:integration",
     "test:e2e": "pnpm --filter @swoosh/web test:e2e",
+    "size": "pnpm --filter @swoosh/web size",
     "lint": "oxlint && stylelint \"**/*.css\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "verify": "pnpm format:check && pnpm typecheck && turbo run test build build-storybook && pnpm lint",
+    "verify": "pnpm format:check && pnpm typecheck && turbo run test build build-storybook && pnpm size && pnpm lint",
     "prepare": "husky"
   },
   "devEngines": {

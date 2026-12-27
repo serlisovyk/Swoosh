@@ -1,0 +1,14 @@
+[
+  {
+    "name": "JavaScript",
+    "path": ".next/static/**/*.js",
+    "gzip": true,
+    "limit": "460 kB"
+  },
+  {
+    "name": "CSS",
+    "path": ".next/static/**/*.css",
+    "gzip": true,
+    "limit": "33 kB"
+  }
+]
