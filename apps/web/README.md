@@ -1,33 +1,78 @@
 # @swoosh/web
 
-The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
-Modules. It reads the API with Apollo Client. It has the home page with its collections, banners and
-latest articles, the pages of the catalog and of a product with its reviews, which a buyer writes
-with photos, the cart with promo codes, the checkout with pickup from a shop or a courier and
-payment online or on receipt, the page of a placed order, the favorites, sign-in and registration,
-the account with the profile, the delivery address, the password and the deletion of the account,
-the history of orders and the page of an order, about the shop, delivery and payment, the privacy
-policy, the contacts with a form, the form of a custom order, the newsletter form in the footer, the
-blog with its articles, a 404 page and the screens of an error. Search engines and link previews get
-the metadata of each open page, data of schema.org, `/sitemap.xml`, `/robots.txt` and `/llms.txt`.
-The links of the letters open the pages of a new password, of the confirmation of an email and of an
-order.
+👟 The storefront of Swoosh Store, built with Next.js, Apollo Client and CSS Modules.
 
-## Pictures
+**[▶ Open the shop](https://swoosh.serlisovyk.dev)**
 
-`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They and
-`link-preview.jpg`, the picture in the preview of a link, are made of photos of
-[Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), licensed
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The pages of the catalog and the blog are rendered on the server and cached; the cart, the
+favorites, the account and every form talk to the [API](../api/README.md) from the browser. The
+layout follows a Figma design almost one to one, from a phone to a wide screen.
 
-- Images: Amazon.com.
-- Dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com),
-  Jasmine Collins and Jitendra Malik (UC Berkeley).
+## ✨ Features
 
-Changes: the background is removed, the shoes are turned and the pictures are converted to WebP and
-JPEG.
+- A home page with a slider, collections of products, banners and the latest articles
+- A catalog with search, sorting, pages and filters kept in the address, so a link opens the same
+  products
+- A product page with photos, colors, sizes, a size guide, similar products and reviews, which a
+  buyer writes with photos
+- A cart with promo codes, and favorites
+- Checkout with pickup from a shop or a courier, payment online or on receipt, and the page of the
+  placed order
+- An account with the profile, the delivery address, the password, its deletion and the history of
+  orders
+- Sign-in, registration, and the pages that the links of the letters open: a new password, the
+  confirmation of an email, an order
+- A blog, pages about the shop, delivery and payment, contacts, a custom order and privacy
+- A 404 page and screens of an error
+- Metadata of each open page, data of schema.org, `/sitemap.xml`, `/robots.txt` and `/llms.txt`
 
-## Environment
+## 🧰 Tech Stack
+
+- Next.js 16: App Router, Cache Components
+- React 19 with the React Compiler, TypeScript
+- Apollo Client, GraphQL Code Generator
+- `@swoosh/ui` and `@swoosh/forms`, CSS Modules
+- react-markdown, Cloudflare Turnstile
+- Jest, Testing Library, Playwright, axe, Lighthouse, size-limit
+- Vercel
+
+## 🏁 Quick Start
+
+After `pnpm install` in the root, create `.env` with the values of Environment Variables below, then
+run in the root:
+
+```bash
+pnpm dev --filter=@swoosh/web --filter=@swoosh/shared
+```
+
+The storefront opens at <http://localhost:3100>. It shows products once the [API](../api/README.md)
+runs with its demo data.
+
+## 📁 Project Structure
+
+```text
+src/
+  app/          routes, the root layout, icons, error screens, global styles; thin files
+  features/     one folder for each part of the shop: home, catalog, product, cart, checkout...
+  shared/
+    apollo/     the clients of the server and of the browser
+    components/ what several features show
+    config/     routes, metadata, environment variables
+    favorites/  the favorites of a visitor and of a buyer
+    forms/      fields and messages of the forms
+    graphql/    types of the requests, generated
+    layout/     header, footer, menu, search
+    session/    the signed-in user, guards of closed pages
+    ...         constants, hooks, styles, types, utils
+  tests/        what the tests share
+e2e/            browser tests and Lighthouse
+public/         logo, icons, the picture of a link, pictures of pages, `llms.txt`
+codegen.ts      how the types of the requests are made
+```
+
+A feature holds its own `api`, `components`, `hooks`, `utils` and tests.
+
+## ⚙️ Environment Variables
 
 Create `.env` next to `.env.example`, which describes every variable. For development:
 
@@ -52,7 +97,7 @@ limit of one address.
 No API has to run for `build`, `typecheck` and `test`. A page built without it reads its data at the
 first request.
 
-## Hosting
+## ☁️ Hosting
 
 The storefront is at https://swoosh.serlisovyk.dev, on Vercel, which builds it anew after a push of
 `main` that changes the app or a package it uses. The server of the API is planned (MY-949); until
@@ -69,7 +114,31 @@ browser, and nobody can sign in. The rest is in the settings of the project ther
 A changed variable or setting works from the next deployment on. The API and the storefront are
 updated apart, so a change of the schema that breaks the published storefront goes out in two steps.
 
-## Browser tests
+## 🚀 Scripts
+
+Run them here. The app loads the compiled `@swoosh/shared`; from the root,
+`pnpm dev --filter=@swoosh/web --filter=@swoosh/shared`, `pnpm build` and `pnpm test` compile it
+first.
+
+- `pnpm dev` starts the development server on http://localhost:3100.
+- `pnpm build` builds the app, and `pnpm start` serves that build on the same port.
+- `pnpm typecheck` and `pnpm test` check the package.
+- `pnpm size` compares the JavaScript and the CSS of the build, gzipped, with the limits of
+  `.size-limit.json`; run `pnpm build` first. Turborepo adds a cached build to the files that are
+  there, so after a change of the branch or `pnpm test:e2e` delete `.next` before the build.
+- `pnpm codegen` writes `src/shared/graphql/generated.ts` from the `.graphql` files and
+  [the schema of the API](../api/schema.graphql); no API has to run. `pnpm codegen:watch` writes it
+  again after each change.
+
+From the root, `dev`, `build`, `typecheck` and `test` run the generator themselves; run here, they
+do not. A change of the API reaches the types after `pnpm schema:write` in `apps/api`.
+
+Next would write an `AGENTS.md` of its own; `next.config.ts` turns that off, because the
+instructions live in the root.
+
+A taken port is an error: the server does not move to another one.
+
+## 🧪 Browser Tests
 
 Playwright walks through the shop in Chromium, on a desktop and on a phone:
 
@@ -104,26 +173,27 @@ a page, are in `apps/web/test-results/lighthouse`; CI keeps them with each run a
 A failed run leaves a report with screenshots and traces:
 `pnpm --filter @swoosh/web exec playwright show-report`.
 
-## Commands
+## 🧱 Architecture Notes
 
-Run them here. The app loads the compiled `@swoosh/shared`; from the root,
-`pnpm dev --filter=@swoosh/web --filter=@swoosh/shared`, `pnpm build` and `pnpm test` compile it
-first.
+- Public data is read in server components by small cached functions; personal data and every change
+  go from the browser straight to the API, so its limits and its cookie see the visitor and not the
+  server of the site.
+- Closed pages are guarded in the app, not in a proxy.
+- There is no state manager: Apollo Client holds the data of the API, the address holds the filters.
+- A route in `app` only passes its parameters to a screen of a feature.
 
-- `pnpm dev` starts the development server on http://localhost:3100.
-- `pnpm build` builds the app, and `pnpm start` serves that build on the same port.
-- `pnpm typecheck` and `pnpm test` check the package.
-- `pnpm size` compares the JavaScript and the CSS of the build, gzipped, with the limits of
-  `.size-limit.json`; run `pnpm build` first. Turborepo adds a cached build to the files that are
-  there, so after a change of the branch or `pnpm test:e2e` delete `.next` before the build.
-- `pnpm codegen` writes `src/shared/graphql/generated.ts` from the `.graphql` files and
-  [the schema of the API](../api/schema.graphql); no API has to run. `pnpm codegen:watch` writes it
-  again after each change.
+The reasons are in [`ai/decisions/`](../../ai/decisions/README.md).
 
-From the root, `dev`, `build`, `typecheck` and `test` run the generator themselves; run here, they
-do not. A change of the API reaches the types after `pnpm schema:write` in `apps/api`.
+## 📷 Pictures
 
-Next would write an `AGENTS.md` of its own; `next.config.ts` turns that off, because the
-instructions live in the root.
+`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They and
+`link-preview.jpg`, the picture in the preview of a link, are made of photos of
+[Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-A taken port is an error: the server does not move to another one.
+- Images: Amazon.com.
+- Dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com),
+  Jasmine Collins and Jitendra Malik (UC Berkeley).
+
+Changes: the background is removed, the shoes are turned and the pictures are converted to WebP and
+JPEG.
