@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { toApiFailure } from '@/shared/apollo'
 import { queryForCache, readOrNothing } from '@/shared/apollo/server'
 import { ProductDocument } from '@/shared/graphql/generated'
-import { NO_PRODUCT_CODES } from '../constants'
+import { NO_PRODUCT_CODES } from '../../constants'
 
 async function readProduct(slug: string) {
   'use cache'

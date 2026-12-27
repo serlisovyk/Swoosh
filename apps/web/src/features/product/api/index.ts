@@ -1,1 +1,1 @@
-export { getProduct } from './product.api'
+export { getProduct } from './product'
