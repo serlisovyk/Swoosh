@@ -26,6 +26,7 @@ export function HeaderSearch({ className }: HeaderSearchProps) {
         ref={panelRef}
         id={panelId}
         popover="auto"
+        tabIndex={-1}
         className={styles.panel}
         onToggle={handleToggle}
         onBlur={closeOnLeave}

@@ -29,6 +29,7 @@ export function CheckboxDropdown({ group, options }: CheckboxFilterProps) {
           ref={panelRef}
           id={panelId}
           popover="auto"
+          tabIndex={-1}
           className={styles.panel}
         >
           <CheckboxFilter group={group} options={options} />

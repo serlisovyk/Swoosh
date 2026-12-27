@@ -20,7 +20,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   its own.
 - What opens and closes takes its state from `useOpen` of `@/shared/hooks`, not from a `useState` of
   its own. A panel with the `popover` attribute takes its id, its `ref` and its closing from
-  `usePopover` there.
+  `usePopover` there, and has `tabIndex={-1}`: a press on a text inside it then leaves the focus in
+  the panel, which would close otherwise.
 - List keys are stable ids, not indexes.
 - The callback of a `map` in the markup gives one element at once. With a condition or a calculation
   in it, the item is a component of its own.

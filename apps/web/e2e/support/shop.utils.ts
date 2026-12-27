@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 export async function openSearch(page: Page, isMobile: boolean) {
   const opener = isMobile ? 'Catalog' : 'Open search'
@@ -13,17 +13,21 @@ export async function chooseColorFilter(
   isMobile: boolean,
   color: string,
 ) {
-  const checkbox = page.getByRole('checkbox', { name: color })
+  const group = page.getByRole('group', { name: 'Color' })
+  const checkbox = group.getByRole('checkbox', { name: color })
+  const option = group.getByText(color, { exact: true })
 
   if (!isMobile) {
     await page.getByRole('button', { name: /^Color/ }).click()
-    await checkbox.check()
+    await option.click()
+    await expect(checkbox).toBeChecked()
 
     return
   }
 
   await page.getByRole('button', { name: 'Show filters' }).click()
   await page.getByText(/^Color:/).click()
-  await checkbox.check()
+  await option.click()
+  await expect(checkbox).toBeChecked()
   await page.getByRole('button', { name: 'Show 1 product' }).click()
 }

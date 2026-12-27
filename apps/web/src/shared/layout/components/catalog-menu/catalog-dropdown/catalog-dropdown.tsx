@@ -19,7 +19,13 @@ export function CatalogDropdown({ categoryLinks }: CatalogMenuPartProps) {
         <Icon name="menu" />
         Catalog
       </button>
-      <div ref={panelRef} id={panelId} popover="auto" className={styles.panel}>
+      <div
+        ref={panelRef}
+        id={panelId}
+        popover="auto"
+        tabIndex={-1}
+        className={styles.panel}
+      >
         <div className={styles.columns}>
           <MenuLinks
             links={[ALL_PRODUCTS_LINK, ...categoryLinks]}
