@@ -22,6 +22,7 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
+import type { OrderNoteInput } from './orders.input'
 import type { OrderStatusCount } from './orders.models'
 import {
   isOwnedBy,
@@ -199,6 +200,19 @@ export class OrdersRepository {
       .where(eq(orders.id, id))
 
     return found.length > 0
+  }
+
+  async saveNote(
+    id: string,
+    { note, version }: OrderNoteInput,
+  ): Promise<boolean> {
+    const saved = await this.databaseService.db
+      .update(orders)
+      .set({ note, noteVersion: sql`${orders.noteVersion} + 1` })
+      .where(and(eq(orders.id, id), eq(orders.noteVersion, version)))
+      .returning({ id: orders.id })
+
+    return saved.length > 0
   }
 
   findItems(

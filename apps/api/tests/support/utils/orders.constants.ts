@@ -119,3 +119,11 @@ export const PERSONAL_ORDER = {
 }
 
 export const PERSONAL_PROMO_CODE = 'ZELDAONLY'
+
+export const CHANGE_ORDER_NOTE = `mutation ($id: ID!, $input: OrderNoteInput!) {
+  changeOrderNote(id: $id, input: $input) { id status note noteVersion }
+}`
+
+export const ADMIN_ORDER_NOTE = `query ($id: ID!) {
+  adminOrder(id: $id) { note noteVersion }
+}`

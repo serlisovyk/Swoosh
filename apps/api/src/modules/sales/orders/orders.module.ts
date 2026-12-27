@@ -6,6 +6,7 @@ import { CartModule } from '@/modules/sales/cart'
 import { PromoCodesModule } from '@/modules/sales/promo-codes'
 import { OrdersResolver } from './orders.resolver'
 import { OrderHistoryService } from './order-history.service'
+import { OrderNoteService } from './order-note.service'
 import { OrderPaymentService } from './order-payment.service'
 import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
@@ -24,6 +25,7 @@ import { OrdersRepository } from './orders.repository'
     OrdersService,
     OrderHistoryService,
     OrderStatusService,
+    OrderNoteService,
     OrderPaymentService,
     OrdersRepository,
   ],

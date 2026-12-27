@@ -77,6 +77,14 @@ type AdminOrder {
   """The last name of the recipient"""
   lastName: String!
 
+  """
+  What the staff noted about the order, never shown to the buyer; null when nothing
+  """
+  note: String
+
+  """Grows with each change of the note; changeOrderNote takes it"""
+  noteVersion: Int!
+
   """The number shown to people"""
   number: Int!
 
@@ -915,6 +923,17 @@ type Mutation {
   ): IndividualOrder!
 
   """
+  Saves, changes or removes the note of the staff on an order; for the manager and the administrator
+  """
+  changeOrderNote(
+    """The UUID of the record"""
+    id: ID!
+
+    """The note and the version that was read"""
+    input: OrderNoteInput!
+  ): AdminOrder!
+
+  """
   Completes or cancels an order in processing; for the manager and the administrator
   """
   changeOrderStatus(
@@ -1601,6 +1620,16 @@ type OrderItem {
 
   """The price times the quantity, in whole cents"""
   sum: Float!
+}
+
+input OrderNoteInput {
+  """The note of the staff, plain text; null removes it, left out keeps it"""
+  note: String
+
+  """
+  The version of the note that was read; a note changed since is not replaced
+  """
+  version: Int!
 }
 
 input OrderRequestInput {

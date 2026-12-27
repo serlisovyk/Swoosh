@@ -110,10 +110,12 @@ export class OrderHistoryService {
 
     const order = await this.loadFirstDetails([row])
 
-    const { statusChangedAt } = row
+    const { statusChangedAt, note, noteVersion } = row
     const statusChangedBy = await this.findAuthor(row.statusChangedBy)
 
-    return Object.assign(order, { statusChangedAt, statusChangedBy })
+    const staffFields = { statusChangedAt, statusChangedBy, note, noteVersion }
+
+    return Object.assign(order, staffFields)
   }
 
   private async findAuthor(

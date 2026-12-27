@@ -158,14 +158,15 @@ export function toOrdersWithItems(
 }
 
 function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
-  const { shopName, shopAddress, promoDiscount, deliveryPrice } = order
+  const { note, noteVersion, ...fields } = order
+  const { shopName, shopAddress, promoDiscount, deliveryPrice } = fields
 
   const shop =
     shopName && shopAddress ? { name: shopName, address: shopAddress } : null
 
   const sums = toOrderSums(items, promoDiscount, deliveryPrice)
 
-  return { ...order, ...sums, shop }
+  return { ...fields, ...sums, shop }
 }
 
 function toOrderItem(item: OrderItemRow) {

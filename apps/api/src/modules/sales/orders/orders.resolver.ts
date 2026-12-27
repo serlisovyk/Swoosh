@@ -9,6 +9,7 @@ import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { toVisitor } from '@/modules/sales/cart'
 import type { GraphqlContext } from '@/shared/types'
 import { OrderHistoryService } from './order-history.service'
+import { OrderNoteService } from './order-note.service'
 import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import {
@@ -16,6 +17,7 @@ import {
   GuestOrdersInput,
   MyOrdersInput,
   OrderInput,
+  OrderNoteInput,
   OrderRequestInput,
   OrderStatusInput,
   OrderTokenInput,
@@ -41,6 +43,7 @@ export class OrdersResolver {
     private readonly ordersService: OrdersService,
     private readonly orderHistoryService: OrderHistoryService,
     private readonly orderStatusService: OrderStatusService,
+    private readonly orderNoteService: OrderNoteService,
   ) {}
 
   @Query(() => OrdersPage, {
@@ -115,6 +118,21 @@ export class OrdersResolver {
     @Args('input', { description: 'The new status' }) input: OrderStatusInput,
   ): Promise<AdminOrder> {
     await this.orderStatusService.change(id, input, user.id)
+
+    return this.orderHistoryService.findById(id)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => AdminOrder, {
+    description:
+      'Saves, changes or removes the note of the staff on an order; for the manager and the administrator',
+  })
+  async changeOrderNote(
+    @IdArg() id: string,
+    @Args('input', { description: 'The note and the version that was read' })
+    input: OrderNoteInput,
+  ): Promise<AdminOrder> {
+    await this.orderNoteService.change(id, input)
 
     return this.orderHistoryService.findById(id)
   }

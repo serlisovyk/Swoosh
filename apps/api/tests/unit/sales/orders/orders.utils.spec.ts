@@ -1,5 +1,11 @@
 import { describe, expect, test } from '@jest/globals'
-import { findStatusSources, toPaymentStatus } from '@/modules/sales/orders'
+import {
+  findStatusSources,
+  toOrder,
+  toOrderDetails,
+  toPaymentStatus,
+  type OrderRow,
+} from '@/modules/sales/orders'
 
 describe('findStatusSources', () => {
   test.each([
@@ -20,5 +26,51 @@ describe('toPaymentStatus', () => {
     ['CARD_ON_RECEIPT' as const, 9000, null],
   ])('of a %s order of %d cents is %s', (method, total, status) => {
     expect(toPaymentStatus(method, total)).toBe(status)
+  })
+})
+
+const order: OrderRow = {
+  id: '00000000-0000-4000-8000-000000000001',
+  number: 10_001,
+  requestId: '00000000-0000-4000-8000-000000000002',
+  accessToken: 'token',
+  userId: null,
+  status: 'PROCESSING',
+  paymentMethod: 'CASH',
+  paymentStatus: null,
+  deliveryMethod: 'PICKUP',
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
+  phone: '12025550123',
+  comment: null,
+  shopName: 'Central',
+  shopAddress: '1 Main Street',
+  company: null,
+  region: null,
+  city: null,
+  street: null,
+  house: null,
+  postalCode: null,
+  promoCode: null,
+  promoCodeId: null,
+  promoDiscount: 0,
+  deliveryPrice: 0,
+  createdAt: new Date('2026-12-27T10:00:00Z'),
+  statusChangedAt: null,
+  statusChangedBy: null,
+  note: 'Call before noon',
+  noteVersion: 2,
+}
+
+const saved = { order, items: [] }
+
+describe('the note of the staff', () => {
+  test.each([
+    ['of a buyer', toOrder(saved)],
+    ['with its details', toOrderDetails(saved, new Map(), new Map())],
+  ])('is left out of the order %s', (_, result) => {
+    expect(result).not.toHaveProperty('note')
+    expect(result).not.toHaveProperty('noteVersion')
   })
 })

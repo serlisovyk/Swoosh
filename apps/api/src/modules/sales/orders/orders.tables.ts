@@ -68,6 +68,8 @@ export const orders = pgTable(
     statusChangedBy: uuid('status_changed_by').references(() => users.id, {
       onDelete: 'set null',
     }),
+    note: text(),
+    noteVersion: integer('note_version').notNull().default(1),
   },
   (table) => [
     index('orders_user_id_index').on(table.userId),

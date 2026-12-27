@@ -230,6 +230,18 @@ export class AdminOrder extends OrderDetails {
       'Who changed the status last; null when it never changed, the shop did it by itself or the account is removed',
   })
   statusChangedBy!: OrderStatusAuthor | null
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'What the staff noted about the order, never shown to the buyer; null when nothing',
+  })
+  note!: string | null
+
+  @Field(() => Int, {
+    description: 'Grows with each change of the note; changeOrderNote takes it',
+  })
+  noteVersion!: number
 }
 
 @ObjectType()
