@@ -6,6 +6,7 @@ import { Advantages } from '../advantages'
 import { HeroSlider } from '../hero-slider'
 import { LatestArticles } from '../latest-articles'
 import { ProductCollection } from '../product-collection'
+import { SeasonBanner } from '../season-banner'
 import styles from './home-screen.module.css'
 
 export function HomeScreen() {
@@ -20,6 +21,7 @@ export function HomeScreen() {
       </div>
       <ProductCollection collection={NEW_ARRIVALS} />
       <ProductCollection collection={BEST_SELLERS} />
+      <SeasonBanner />
       <LatestArticles />
       <ProductCollection collection={ON_SALE} />
     </>

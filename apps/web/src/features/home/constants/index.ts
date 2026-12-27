@@ -12,3 +12,4 @@ export {
   LATEST_ARTICLES_COUNT,
   LATEST_ARTICLES_HEADING,
 } from './latest-articles.constants'
+export { SEASON_BANNER } from './season-banner.constants'

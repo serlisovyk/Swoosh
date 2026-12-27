@@ -37,13 +37,16 @@ describe('HomeScreen', () => {
   })
 
   test('places the sections in the order of the design', () => {
-    render(<HomeScreen />)
+    const { container } = render(<HomeScreen />)
 
-    const collections = screen.getAllByTestId('collection')
+    const sections = container.querySelectorAll(
+      '[data-testid="collection"], section h2',
+    )
 
-    expect(collections.map((collection) => collection.textContent)).toEqual([
+    expect([...sections].map((section) => section.textContent)).toEqual([
       'New arrivals',
       'Best sellers',
+      'Hit of the season',
       'Latest articles',
       'On sale',
     ])

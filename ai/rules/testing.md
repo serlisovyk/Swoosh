@@ -32,7 +32,8 @@ Playwright, in `apps/web/e2e`, checks that the storefront, the API and the datab
 on the built apps.
 
 - Only the main paths, not every screen, state or error of a field: those belong to the tests above.
-- A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails.
+- A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails. The
+  orange buttons are left out: the design keeps their contrast.
 - A step asserts what it changes for a person, not only that the click passed.
 - No retries and no waiting for a time.
 - The data is what `apps/api/src/scripts/test-data` creates, anew for each run.
