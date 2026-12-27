@@ -1,4 +1,5 @@
 export { formatDateTime } from './format-date-time'
 export { readListHref } from './list-origin'
+export { toPairRows, toStatusChange, toSumLines } from './order-lines'
 export { findOption, readOrdersAddress, toOrdersInput } from './orders-address'
 export { toStatusTabs } from './status-tabs'

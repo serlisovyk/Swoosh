@@ -99,6 +99,26 @@ describe('OrderView', () => {
     expect(getBackLink().getAttribute('href')).toBe('/orders')
   })
 
+  test('asks again when opened again and shows what was read', async () => {
+    const api = stubOrderApi()
+    await openFromList('/orders')
+
+    fireEvent.click(getBackLink())
+    api.order.mockReturnValue(createOrderAnswer({ status: 'COMPLETED' }))
+
+    const row = await findRow('10214')
+
+    fireEvent.click(within(row).getByRole('link', { name: '10214' }))
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Order 10214' }),
+    ).toBeDefined()
+    expect(
+      await within(screen.getByRole('main')).findByText('Completed'),
+    ).toBeDefined()
+    expect(api.order).toHaveBeenCalledTimes(2)
+  })
+
   test('shows a skeleton under the way back first', async () => {
     const api = stubOrderApi()
     api.order.mockReturnValue(new Promise(() => {}))

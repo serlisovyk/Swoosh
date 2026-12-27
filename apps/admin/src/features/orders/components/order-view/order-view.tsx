@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import { Page } from '@/shared/components'
 import { useAdminOrderQuery } from '../../queries'
 import type { OrderViewProps } from '../../types'
 import { BackLink } from './back-link'
+import { OrderContent } from './order-content'
 import { OrderNotFound } from './order-not-found'
 import { OrderPending } from './order-pending'
 import styles from './order-view.module.css'
@@ -21,7 +21,7 @@ export function OrderView({ id }: OrderViewProps) {
   return (
     <div ref={viewRef} tabIndex={-1} className={styles.view}>
       <BackLink />
-      {order && <Page heading={`Order ${order.number}`} />}
+      {order && <OrderContent order={order} />}
       {!order && (
         <OrderPending errorMessage={errorMessage} onRetry={handleRetry} />
       )}

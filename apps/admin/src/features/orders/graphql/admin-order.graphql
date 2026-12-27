@@ -2,5 +2,53 @@ query AdminOrder($id: ID!) {
   adminOrder(id: $id) {
     id
     number
+    createdAt
+    status
+    statusChangedAt
+    statusChangedBy {
+      name
+      email
+    }
+    firstName
+    lastName
+    email
+    phone
+    comment
+    deliveryMethod
+    address {
+      company
+      street
+      house
+      city
+      region
+      postalCode
+    }
+    shop {
+      name
+      address
+    }
+    paymentMethod
+    paymentStatus
+    items {
+      name
+      slug
+      color
+      size
+      quantity
+      price
+      oldPrice
+      sum
+      photo {
+        sizes {
+          url
+        }
+      }
+    }
+    subtotal
+    discount
+    promoCode
+    promoDiscount
+    deliveryPrice
+    total
   }
 }

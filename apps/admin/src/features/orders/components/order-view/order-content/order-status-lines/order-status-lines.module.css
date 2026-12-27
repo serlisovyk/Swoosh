@@ -1,0 +1,24 @@
+.lines {
+  --lines-gap: 4px;
+  --current-gap: 4px 16px;
+
+  display: grid;
+  gap: var(--lines-gap);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+
+  & p {
+    margin: 0;
+  }
+}
+
+.current {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--current-gap);
+}
+
+.time,
+.change {
+  color: var(--color-grey);
+}

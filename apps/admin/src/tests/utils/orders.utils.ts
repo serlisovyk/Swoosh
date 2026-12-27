@@ -133,7 +133,7 @@ export function createAdminItem(name: string, overrides: OrderOverrides = {}) {
     ...createOrderItem(name),
     price: 13_900,
     oldPrice: null,
-    total: 13_900,
+    sum: 13_900,
     ...overrides,
   }
 }

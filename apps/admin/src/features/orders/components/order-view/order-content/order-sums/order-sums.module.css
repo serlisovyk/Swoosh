@@ -1,0 +1,25 @@
+.sums {
+  --sums-gap: 4px;
+  --line-gap: 16px;
+
+  display: grid;
+  gap: var(--sums-gap);
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--line-gap);
+
+  &:last-child {
+    font-size: var(--font-size-medium);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+.value {
+  margin: 0;
+}

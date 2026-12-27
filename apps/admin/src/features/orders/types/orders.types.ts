@@ -1,6 +1,7 @@
-import type { Ref } from 'react'
+import type { ReactNode, Ref } from 'react'
 import type { TableSort } from '@swoosh/ui'
 import type {
+  AdminOrderQuery,
   AdminOrdersInput,
   AdminOrdersQuery,
   DeliveryMethod,
@@ -14,6 +15,10 @@ import type { ListChanges } from '@/shared/list'
 export type OrdersData = AdminOrdersQuery['adminOrders']
 
 export type OrderRow = OrdersData['items'][number]
+
+export type OrderData = AdminOrderQuery['adminOrder']
+
+export type PairItem = OrderData['items'][number]
 
 export type PaymentLabels = Record<PaymentStatus | PaymentMethod, string>
 
@@ -30,9 +35,31 @@ export interface OrderViewProps {
   id: string
 }
 
+export interface PairRow extends PairItem {
+  id: string
+}
+
+export interface SumLine {
+  label: string
+  value: string
+}
+
+export interface OrderPartProps {
+  order: OrderData
+}
+
 export interface OrderPendingProps {
   errorMessage: string | undefined
   onRetry: () => Promise<void>
+}
+
+export interface OrderSectionProps {
+  title: string
+  children: ReactNode
+}
+
+export interface PairRowProps {
+  pair: PairRow
 }
 
 export interface FilterOption {
@@ -66,6 +93,14 @@ export interface OrdersAddress {
 
 export interface OrderCellProps {
   order: OrderRow
+}
+
+export interface StatusCellProps {
+  order: Pick<OrderRow, 'status'>
+}
+
+export interface PaymentCellProps {
+  order: Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
 }
 
 export interface PairPhotoProps {

@@ -1,0 +1,7 @@
+.pair {
+  --pair-gap: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--pair-gap);
+}

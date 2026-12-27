@@ -1,8 +1,8 @@
 import { ORDER_STATUS_LABELS } from '@swoosh/shared'
-import type { OrderCellProps } from '../../types'
+import type { StatusCellProps } from '../../types'
 import styles from './status-cell.module.css'
 
-export function StatusCell({ order }: OrderCellProps) {
+export function StatusCell({ order }: StatusCellProps) {
   const { status } = order
 
   return (
