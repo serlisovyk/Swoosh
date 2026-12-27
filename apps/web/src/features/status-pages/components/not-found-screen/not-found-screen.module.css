@@ -103,6 +103,13 @@
   color: var(--text-color);
 }
 
-.actions {
-  composes: actions from '@/features/status-pages/styles/status-page.module.css';
+.search {
+  justify-self: stretch;
+  max-width: var(--text-max-width);
+  width: 100%;
+  margin-inline: auto;
+
+  @media (width >= 1200px) {
+    margin-inline: 0;
+  }
 }

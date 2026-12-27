@@ -18,5 +18,10 @@
 }
 
 .actions {
-  composes: actions from '@/features/status-pages/styles/status-page.module.css';
+  --actions-gap: 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--actions-gap);
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Breadcrumbs, ButtonLink, Heading } from '@swoosh/ui'
+import { SearchForm } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { HOME_LINK } from '@/shared/constants'
 import styles from './not-found-screen.module.css'
@@ -26,16 +27,14 @@ export function NotFoundScreen() {
         <div className={styles.details}>
           <p className={styles.text}>
             The page you asked for was not found. It may have been removed, or
-            its address has changed.
+            its address has changed. Go to the home page or try the search.
           </p>
-          <div className={styles.actions}>
-            <ButtonLink as={Link} href={ROUTES.HOME} icon="arrow-right">
-              Home page
-            </ButtonLink>
-            <ButtonLink as={Link} href={ROUTES.CATALOG} variant="outline">
-              Catalog
-            </ButtonLink>
+          <div className={styles.search}>
+            <SearchForm variant="box" />
           </div>
+          <ButtonLink as={Link} href={ROUTES.HOME} icon="arrow-right">
+            Home page
+          </ButtonLink>
         </div>
       </div>
     </div>

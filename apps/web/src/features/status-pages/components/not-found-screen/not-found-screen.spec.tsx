@@ -1,6 +1,10 @@
 import { describe, expect, test } from '@jest/globals'
 import { render, screen, within } from '@testing-library/react'
-import { NotFoundScreen } from './not-found-screen'
+import { mockPathname } from '@/tests/utils'
+
+mockPathname()
+
+const { NotFoundScreen } = await import('./not-found-screen')
 
 describe('NotFoundScreen', () => {
   test('says that the page was not found', () => {
@@ -22,15 +26,23 @@ describe('NotFoundScreen', () => {
     expect(current.getAttribute('aria-current')).toBe('page')
   })
 
-  test.each([
-    ['Home page', '/'],
-    ['Catalog', '/catalog'],
-  ])('links "%s" to %s', (name, address) => {
+  test('searches the catalog', () => {
     render(<NotFoundScreen />)
 
-    const link = screen.getByRole('link', { name })
+    const field = screen.getByRole<HTMLInputElement>('searchbox', {
+      name: 'Search the catalog',
+    })
 
-    expect(link.getAttribute('href')).toBe(address)
+    expect(field.form?.getAttribute('action')).toBe('/catalog')
+  })
+
+  test('has one button, to the home page', () => {
+    render(<NotFoundScreen />)
+
+    const link = screen.getByRole('link', { name: 'Home page' })
+
+    expect(link.getAttribute('href')).toBe('/')
+    expect(screen.queryByRole('link', { name: 'Catalog' })).toBeNull()
   })
 
   test('hides the large digits from screen readers', () => {
