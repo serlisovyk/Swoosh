@@ -6,7 +6,7 @@ export {
   ON_SALE,
 } from './collections.constants'
 export { ADVANTAGES } from './advantages.constants'
-export { HERO_PICTURE_SIZE, HERO_SLIDES } from './hero-slides.constants'
+export { COLOR_SCENES, SCENE_PICTURE_SIZE } from './color-scenes.constants'
 export {
   LATEST_ARTICLE_SKELETON_KEYS,
   LATEST_ARTICLES_COUNT,

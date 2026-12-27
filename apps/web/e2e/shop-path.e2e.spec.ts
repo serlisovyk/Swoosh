@@ -12,7 +12,15 @@ test('leads from the home page to a pair of a chosen size', async ({
     await expect(page.getByRole('list', { name })).toBeVisible()
   }
 
-  await expectNoViolations(page)
+  for (const color of ['Pink', 'Black', 'Blue']) {
+    const picture = page.locator(`img[data-color="${color.toLowerCase()}"]`)
+
+    await page.getByRole('radio', { name: color, exact: true }).check()
+
+    await expect(picture).toHaveCSS('opacity', '1')
+
+    await expectNoViolations(page)
+  }
 
   const search = await openSearch(page, isMobile)
   await search.fill('runner')

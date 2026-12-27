@@ -1,0 +1,186 @@
+.scene {
+  --scene-duration: 0.45s;
+  --scene-background: #b9d3ee;
+
+  overflow: hidden;
+  color: var(--color-light-black);
+  background-color: var(--scene-background);
+
+  &:has([value='pink']:checked) {
+    --scene-background: #eec6b3;
+  }
+
+  &:has([value='black']:checked) {
+    --scene-background: var(--color-light-orange);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color var(--scene-duration);
+  }
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --scene-padding: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: var(--scene-padding);
+
+  @media (width >= 768px) {
+    --scene-height: 480px;
+
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    min-height: var(--scene-height);
+  }
+
+  @media (width >= 1200px) {
+    --scene-height: 600px;
+    --scene-padding: 48px;
+  }
+}
+
+.pictures {
+  --pictures-height: min(80vw, 360px);
+
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: center;
+  height: var(--pictures-height);
+
+  @media (width >= 768px) {
+    grid-area: 1 / 2;
+    height: auto;
+  }
+}
+
+.picture {
+  --picture-shift: 60px;
+  --picture-max-width: 430px;
+
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: 100%;
+  max-width: var(--picture-max-width);
+  height: auto;
+  opacity: 0;
+  transform: translateX(var(--picture-shift)) rotate(-4deg);
+
+  @media (width >= 768px) {
+    --picture-max-width: 760px;
+
+    justify-self: end;
+  }
+
+  .scene:has([value='blue']:checked) &[data-color='blue'],
+  .scene:has([value='pink']:checked) &[data-color='pink'],
+  .scene:has([value='black']:checked) &[data-color='black'] {
+    opacity: 1;
+    transform: rotate(-12deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity var(--scene-duration),
+      transform var(--scene-duration);
+  }
+}
+
+.about {
+  position: relative;
+  align-self: end;
+
+  @media (width >= 768px) {
+    grid-area: 1 / 1;
+  }
+}
+
+h2.title {
+  --title-font-size: 38px;
+
+  font-size: var(--title-font-size);
+  line-height: 1.04;
+  text-transform: uppercase;
+
+  @media (width >= 768px) {
+    --title-font-size: 48px;
+  }
+
+  @media (width >= 1200px) {
+    --title-font-size: 64px;
+  }
+}
+
+.text {
+  --text-margin: 12px 0 20px;
+  --text-max-width: 360px;
+
+  max-width: var(--text-max-width);
+  margin: var(--text-margin);
+  font-size: var(--font-size-medium);
+  line-height: var(--line-height-large);
+
+  @media (width >= 1200px) {
+    --text-margin: 20px 0 28px;
+  }
+}
+
+.swatches {
+  --swatches-gap: 8px;
+  --swatches-margin: 0 0 24px;
+
+  display: flex;
+  gap: var(--swatches-gap);
+  min-width: 0;
+  margin: var(--swatches-margin);
+  padding: 0;
+  border: 0;
+}
+
+.swatch {
+  composes: focusVisibleWithinRing from '@ui/styles/interaction.module.css';
+
+  --swatch-border: 2px;
+  --swatch-gap: 3px;
+
+  display: grid;
+  padding: var(--swatch-gap);
+  border: var(--swatch-border) solid transparent;
+  border-radius: 50%;
+
+  &:has(:checked) {
+    border-color: var(--color-light-black);
+  }
+}
+
+.choice {
+  --choice-size: 48px;
+  --choice-ring: 3px;
+
+  box-sizing: border-box;
+  width: var(--choice-size);
+  height: var(--choice-size);
+  margin: 0;
+  padding: var(--choice-ring);
+  border: var(--border-width) solid var(--color-light-black);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--choice-color) 0 0) content-box,
+    var(--color-white);
+  appearance: none;
+  outline: 0;
+  cursor: pointer;
+
+  &[value='blue'] {
+    --choice-color: #3f78c4;
+  }
+
+  &[value='pink'] {
+    --choice-color: #d9a48c;
+  }
+
+  &[value='black'] {
+    --choice-color: var(--color-light-black);
+  }
+}
