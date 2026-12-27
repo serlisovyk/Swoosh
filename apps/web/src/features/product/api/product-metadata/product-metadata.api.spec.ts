@@ -41,7 +41,7 @@ describe('getProductMetadata', () => {
     const metadata = await getProductMetadata(PARAMS)
 
     expect(metadata.openGraph).toMatchObject({
-      images: [{ url: '/about/sneakers-in-the-city.webp' }],
+      images: [{ url: '/link-preview.jpg' }],
     })
   })
 

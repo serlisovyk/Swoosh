@@ -22,10 +22,10 @@ describe('createPageMetadata', () => {
         description: 'How to reach the shop.',
         images: [
           {
-            url: '/about/sneakers-in-the-city.webp',
-            alt: 'Silver running sneakers on the feet of a person in a city street',
-            width: 1500,
-            height: 510,
+            url: '/link-preview.jpg',
+            alt: 'Swoosh Store: a blue running shoe on a dark background',
+            width: 1200,
+            height: 630,
           },
         ],
       },
