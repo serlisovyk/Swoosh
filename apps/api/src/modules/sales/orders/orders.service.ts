@@ -25,6 +25,7 @@ import {
 } from './order-input.utils'
 import { toOrderAccount, toOrderLetter } from './order-letter.utils'
 import { toOrder, toOrderSums } from './orders.utils'
+import type { OrderWithItems } from './orders.types'
 
 @Injectable()
 export class OrdersService {
@@ -66,10 +67,7 @@ export class OrdersService {
         transaction,
       )
 
-      const repeated = await this.ordersRepository.findByRequestId(
-        input.requestId,
-        transaction,
-      )
+      const repeated = await this.findRepeated(input.requestId, transaction)
 
       if (repeated) return toOrder(repeated)
 
@@ -79,6 +77,22 @@ export class OrdersService {
 
       return this.checkOut(visitor, input, shop, passwordHash, transaction)
     })
+  }
+
+  private async findRepeated(
+    requestId: string,
+    transaction: Transaction,
+  ): Promise<OrderWithItems | undefined> {
+    const [order] = await this.ordersRepository.findByRequest(
+      requestId,
+      transaction,
+    )
+
+    if (!order) return
+
+    const items = await this.ordersRepository.findItems([order.id], transaction)
+
+    return { order, items }
   }
 
   private async checkOut(

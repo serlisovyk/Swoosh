@@ -73,11 +73,13 @@ export class OrdersRepository {
       .where(and(eq(orders.id, id), isOwnedBy(user)))
   }
 
-  findByRequest(requestId: string): Promise<OrderRow[]> {
-    return this.databaseService.db
-      .select()
-      .from(orders)
-      .where(eq(orders.requestId, requestId))
+  findByRequest(
+    requestId: string,
+    transaction?: Transaction,
+  ): Promise<OrderRow[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor.select().from(orders).where(eq(orders.requestId, requestId))
   }
 
   async lockById(
@@ -232,26 +234,6 @@ export class OrdersRepository {
       .limit(1)
 
     return found.length > 0
-  }
-
-  async findByRequestId(
-    requestId: string,
-    transaction: Transaction,
-  ): Promise<OrderWithItems | undefined> {
-    const [order] = await transaction
-      .select()
-      .from(orders)
-      .where(eq(orders.requestId, requestId))
-
-    if (!order) return
-
-    const items = await transaction
-      .select()
-      .from(orderItems)
-      .where(eq(orderItems.orderId, order.id))
-      .orderBy(asc(orderItems.position))
-
-    return { order, items }
   }
 
   async insert(
