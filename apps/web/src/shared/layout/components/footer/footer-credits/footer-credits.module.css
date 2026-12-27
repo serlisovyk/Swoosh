@@ -1,0 +1,45 @@
+.credits {
+  composes: container from '@/shared/styles/container.module.css';
+
+  --credits-padding: 16px;
+  --credits-font-size: 12px;
+
+  display: grid;
+  justify-items: center;
+  padding-bottom: var(--credits-padding);
+  font-size: var(--credits-font-size);
+  line-height: var(--line-height-small);
+  color: var(--color-white-dimmed);
+  text-align: center;
+
+  @media (width >= 1200px) {
+    --credits-padding: 36px;
+  }
+}
+
+.author {
+  --author-gap: 4px;
+
+  display: flex;
+  gap: var(--author-gap);
+  align-items: center;
+}
+
+.source {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --source-size: 40px;
+
+  display: grid;
+  place-items: center;
+  width: var(--source-size);
+  height: var(--source-size);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-white) 14%, transparent);
+  }
+}
+
+.demo {
+  margin: 0;
+}

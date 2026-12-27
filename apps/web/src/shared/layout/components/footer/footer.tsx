@@ -6,6 +6,7 @@ import { ROUTES } from '@/shared/config'
 import type { FooterProps } from '../../types'
 import { NavLink } from '../nav-link'
 import { FooterContacts } from './footer-contacts'
+import { FooterCredits } from './footer-credits'
 import { FooterNavigation } from './footer-navigation'
 import { FooterSocial } from './footer-social'
 import styles from './footer.module.css'
@@ -53,6 +54,7 @@ export function Footer({ newsletterForm }: FooterProps) {
             Privacy policy
           </NavLink>
         </div>
+        <FooterCredits />
       </div>
     </footer>
   )

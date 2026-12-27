@@ -84,6 +84,7 @@ describe('Footer', () => {
     ['Facebook', 'https://www.facebook.com/'],
     ['Twitter', 'https://twitter.com/'],
     ['Privacy policy', '/privacy'],
+    ['Source code on GitHub', 'https://github.com/serlisovyk/Swoosh'],
     ['Swoosh Store', '/'],
   ])('links "%s" to %s', (name, address) => {
     render(<Footer />)
@@ -98,5 +99,16 @@ describe('Footer', () => {
 
     expect(screen.getByText('12 Central Street')).toBeDefined()
     expect(screen.getByText('45 Garden Street')).toBeDefined()
+  })
+
+  test('names the author and says that the shop is a demo', () => {
+    render(<Footer />)
+
+    expect(screen.getByText('Serhii Lisovyk · 2026')).toBeDefined()
+    expect(
+      screen.getByText(
+        'This is a demo project, not a real shop. Orders are not delivered and no money is taken.',
+      ),
+    ).toBeDefined()
   })
 })
