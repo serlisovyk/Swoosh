@@ -1,7 +1,9 @@
+import { Suspense } from 'react'
 import type { PageShellProps } from '../../types'
 import { CookieNotice } from '../cookie-notice'
 import { Footer } from '../footer'
 import { Header } from '../header'
+import { RouteFocus } from '../route-focus'
 import styles from './page-shell.module.css'
 
 export function PageShell({
@@ -23,6 +25,9 @@ export function PageShell({
         {children}
       </main>
       <Footer newsletterForm={newsletterForm} />
+      <Suspense>
+        <RouteFocus targetId={mainContentId} />
+      </Suspense>
     </div>
   )
 }

@@ -40,5 +40,6 @@ Plain CSS with CSS Modules. No Tailwind, preprocessor, CSS-in-JS or UI kit.
 ## States
 
 - States come from selectors and attributes: `:hover`, `:disabled`, `[aria-expanded='true']`.
-- `:focus-visible` always has a visible style.
+- `:focus-visible` always has a visible style. Only `main` has none: it is where the keyboard starts
+  on a new page, not something to press.
 - A transition names its properties, never `all`. Motion stops under `prefers-reduced-motion`.

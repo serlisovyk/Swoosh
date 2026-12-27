@@ -8,7 +8,11 @@ export type {
   DrawerCategoriesProps,
   MenuLinksProps,
 } from './catalog-menu.types'
-export type { HeaderProps, PageShellProps } from './page-shell.types'
+export type {
+  HeaderProps,
+  PageShellProps,
+  RouteFocusProps,
+} from './page-shell.types'
 export type { AccountLinkProps } from './account-link.types'
 export type { CartLinkProps } from './cart-link.types'
 export type { HeaderSearchProps } from './header-search.types'

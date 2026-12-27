@@ -6,5 +6,9 @@ export interface HeaderProps {
   cartLink?: ReactNode
 }
 
+export interface RouteFocusProps {
+  targetId: string
+}
+
 export interface PageShellProps
   extends PropsWithChildren, HeaderProps, FooterProps {}
