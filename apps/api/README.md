@@ -17,7 +17,8 @@ lies in `src/common` and `src/shared`.
 - Promo codes: a percent or an amount, an end date, a minimum sum, a limit of uses
 - Orders of guests and buyers, pickup and a courier, statuses and history; a list of them without
   the data of buyers, open to anyone
-- Online payment through Stripe Checkout, refunds, a check of payments without a notification
+- Online payment through Stripe Checkout, refunds, checks of payments and refunds without a
+  notification
 - Articles of the blog, contact requests, individual orders and newsletter subscriptions
 - Pictures uploaded straight to S3, with sizes in WebP
 - Letters, messages of a Telegram bot and cleanups as background jobs
@@ -259,7 +260,14 @@ In production the same five events go to `POST /payments/stripe/webhook`.
 
 Every 5 minutes the API asks Stripe about the payments that have no notification yet, so without
 `stripe listen` a paid order becomes `PAID` some minutes later. The same job cancels an `ONLINE`
-order that was not paid in 2 hours. Without the two keys it does nothing.
+order that was not paid in 2 hours.
+
+A second job, every 5 minutes too, asks about the orders that have been `REFUNDING` for 5 minutes
+and makes them `REFUNDED` or `REFUND_FAILED` when Stripe has the outcome. It only reads, it never
+makes a refund: see
+[the check of refunds](../../ai/superpowers/specs/2026-12-27-refund-checks-design.md).
+
+Without the two keys both jobs do nothing.
 
 ## 👤 Administrator
 
