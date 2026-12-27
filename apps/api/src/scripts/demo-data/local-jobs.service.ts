@@ -19,6 +19,12 @@ export class LocalJobsService {
     return Promise.resolve()
   }
 
+  addMany(name: string, items: object[]): Promise<void> {
+    this.added.push(...items.map((data) => ({ name, data })))
+
+    return Promise.resolve()
+  }
+
   async run(): Promise<void> {
     const jobs = this.added
 

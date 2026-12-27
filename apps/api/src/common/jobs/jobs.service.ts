@@ -59,6 +59,18 @@ export class JobsService
     await this.boss.send(name, data, options)
   }
 
+  async addMany(
+    name: string,
+    items: object[],
+    transaction: Transaction,
+  ): Promise<void> {
+    if (items.length === 0) return
+
+    const jobs = items.map((data) => ({ data }))
+
+    await this.boss.insert(name, jobs, { db: fromDrizzle(transaction, sql) })
+  }
+
   async onApplicationBootstrap(): Promise<void> {
     try {
       await this.boss.start()

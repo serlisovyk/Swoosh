@@ -39,6 +39,12 @@ describe('JobsService with the queue', () => {
       { name: 'send-letter', data: Letter, handle: sendLetter },
       { name: 'send-broken-letter', data: Letter, handle: sendLetter },
       { name: 'send-wrong-letter', data: Letter, handle: sendLetter },
+      {
+        name: 'send-many-letters',
+        data: Letter,
+        handle: sendLetter,
+        retry: { retryLimit: 5 },
+      },
     )
     jobsService = app.get(JobsService)
     database = app.get(DatabaseService)
@@ -133,6 +139,42 @@ describe('JobsService with the queue', () => {
     )
 
     expect(rows).toEqual([{ data: { subject: 'Saved' } }])
+  })
+
+  test('adds many jobs with the retries of their queue', async () => {
+    const letters = [{ subject: 'First' }, { subject: 'Second' }]
+
+    await database.db.transaction((tx) =>
+      jobsService.addMany('send-many-letters', letters, tx),
+    )
+
+    const { rows } = await database.db.$client.query(
+      `select data, retry_limit from pgboss.job
+       where name = 'send-many-letters' order by data->>'subject'`,
+    )
+
+    expect(rows).toEqual([
+      { data: { subject: 'First' }, retry_limit: 5 },
+      { data: { subject: 'Second' }, retry_limit: 5 },
+    ])
+  })
+
+  test('drops many jobs of a transaction that rolls back', async () => {
+    const letters = [{ subject: 'Lost 1' }, { subject: 'Lost 2' }]
+
+    const rolledBack = database.db.transaction(async (tx) => {
+      await jobsService.addMany('send-many-letters', letters, tx)
+
+      throw new Error('the photos were not saved')
+    })
+
+    await expect(rolledBack).rejects.toThrow('the photos were not saved')
+
+    const { rows } = await database.db.$client.query(
+      "select from pgboss.job where data->>'subject' like 'Lost%'",
+    )
+
+    expect(rows).toEqual([])
   })
 
   test('keeps one schedule when two servers register it', async () => {

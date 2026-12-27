@@ -68,9 +68,9 @@ export class PhotosService {
     await this.releaseFiles(removedFileIds, transaction, ownerId)
     await this.uploadsService.markUsed(addedFileIds, transaction, ownerId)
 
-    for (const { id } of [...removed, ...added]) {
-      await this.jobsService.add(sizesJob, { photoId: id }, transaction)
-    }
+    const jobs = [...removed, ...added].map(({ id }) => ({ photoId: id }))
+
+    await this.jobsService.addMany(sizesJob, jobs, transaction)
 
     return listed
   }
