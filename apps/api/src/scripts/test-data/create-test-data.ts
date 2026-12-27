@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { DatabaseService } from '@/common/database'
 import { DemoDataModule } from '../demo-data/demo-data.module'
+import { describeError } from '../describe-error.utils'
 import { seedDemoData } from '../demo-data/seed-demo-data'
 import {
   findTestDataRefusal,
@@ -47,7 +48,7 @@ async function createTestData(): Promise<void> {
 }
 
 void createTestData().catch((error: unknown) => {
-  logger.error(String(error))
+  logger.error(describeError(error))
 
   process.exitCode = 1
 })

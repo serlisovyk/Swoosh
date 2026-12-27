@@ -1,7 +1,6 @@
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { DrizzleQueryError } from 'drizzle-orm'
-import { ValidationException } from '@/common/validation'
+import { describeError } from '../describe-error.utils'
 import { DemoDataModule } from './demo-data.module'
 import { findRefusal } from './demo-guard.utils'
 import { downloadPhotos, readDownloadedPhoto } from './download-photos.utils'
@@ -59,14 +58,6 @@ async function createDemoData(): Promise<void> {
   } finally {
     await app.close()
   }
-}
-
-function describeError(error: unknown): string {
-  if (error instanceof ValidationException) return JSON.stringify(error.fields)
-
-  if (error instanceof DrizzleQueryError) return String(error.cause)
-
-  return String(error)
 }
 
 void createDemoData().catch((error: unknown) => {

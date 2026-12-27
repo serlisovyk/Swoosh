@@ -1,9 +1,9 @@
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { DrizzleQueryError } from 'drizzle-orm'
-import { createValidationPipe, ValidationException } from '@/common/validation'
+import { createValidationPipe } from '@/common/validation'
 import { NewUserInput, UsersService } from '@/modules/identity/users'
 import { CreateAdminModule } from './create-admin.module'
+import { describeError } from './describe-error.utils'
 
 const logger = new Logger('CreateAdmin')
 
@@ -30,14 +30,6 @@ async function createAdmin(): Promise<void> {
   } finally {
     await app.close()
   }
-}
-
-function describeError(error: unknown): string {
-  if (error instanceof ValidationException) return JSON.stringify(error.fields)
-
-  if (error instanceof DrizzleQueryError) return String(error.cause)
-
-  return String(error)
 }
 
 void createAdmin().catch((error: unknown) => {
