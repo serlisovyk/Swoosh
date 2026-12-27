@@ -12,7 +12,11 @@ test('keeps the footer away while the sign-in form is read', async ({
 })
 
 test.describe('a narrow screen', () => {
-  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
+  test.use({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: false,
+  })
 
   test('takes the small copy of a photo of a card', async ({ page }) => {
     await page.goto('/catalog?search=runner')
