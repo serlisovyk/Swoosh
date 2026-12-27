@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { SHOP_NAME } from '@swoosh/shared'
 import { Toaster } from '@swoosh/ui'
 import '@swoosh/ui/fonts.css'
@@ -8,7 +8,11 @@ import { CategoriesMenu } from '@/features/categories'
 import { NewsletterForm } from '@/features/newsletter'
 import { ApolloProvider } from '@/shared/apollo'
 import { readSiteEnv } from '@/shared/config'
-import { DEFAULT_LINK_IMAGE, SHOP_DESCRIPTION } from '@/shared/constants'
+import {
+  DEFAULT_LINK_IMAGE,
+  SHOP_DESCRIPTION,
+  THEME_COLOR,
+} from '@/shared/constants'
 import { PageShell } from '@/shared/layout'
 import { SessionProvider } from '@/shared/session/providers'
 import './globals.css'
@@ -22,8 +26,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [DEFAULT_LINK_IMAGE],
   },
-  icons: { icon: 'data:,' },
 }
+
+export const viewport: Viewport = { themeColor: THEME_COLOR }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
