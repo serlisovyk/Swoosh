@@ -73,7 +73,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/src/shared`      | Layout, search, session, favorites, forms, styles etc.  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
 | `apps/web/e2e`             | Playwright and Lighthouse, ports 4110, 3110 and 4120    |
-| `apps/web/public`          | Logo, social icons, pictures of home, about, contacts   |
+| `apps/web/public`          | Logo, icons, link picture, `llms.txt`, page pictures    |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |

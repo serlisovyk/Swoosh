@@ -9,13 +9,14 @@ the account with the profile, the delivery address, the password and the deletio
 the history of orders and the page of an order, about the shop, delivery and payment, the privacy
 policy, the contacts with a form, the form of a custom order, the newsletter form in the footer, the
 blog with its articles, a 404 page and the screens of an error. Search engines and link previews get
-the metadata of each open page, data of schema.org, `/sitemap.xml` and `/robots.txt`. The links of
-the letters open the pages of a new password, of the confirmation of an email and of an order.
+the metadata of each open page, data of schema.org, `/sitemap.xml`, `/robots.txt` and `/llms.txt`.
+The links of the letters open the pages of a new password, of the confirmation of an email and of an
+order.
 
-## Pictures of the home page
+## Pictures
 
-`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They are
-made of photos of
+`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They and
+`link-preview.jpg`, the picture in the preview of a link, are made of photos of
 [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), licensed
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -23,7 +24,8 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com),
   Jasmine Collins and Jitendra Malik (UC Berkeley).
 
-Changes: the background is removed, the shoes are turned and the pictures are converted to WebP.
+Changes: the background is removed, the shoes are turned and the pictures are converted to WebP and
+JPEG.
 
 ## Environment
 
@@ -111,6 +113,9 @@ first.
 - `pnpm dev` starts the development server on http://localhost:3100.
 - `pnpm build` builds the app, and `pnpm start` serves that build on the same port.
 - `pnpm typecheck` and `pnpm test` check the package.
+- `pnpm size` compares the JavaScript and the CSS of the build, gzipped, with the limits of
+  `.size-limit.json`; run `pnpm build` first. Turborepo adds a cached build to the files that are
+  there, so after a change of the branch or `pnpm test:e2e` delete `.next` before the build.
 - `pnpm codegen` writes `src/shared/graphql/generated.ts` from the `.graphql` files and
   [the schema of the API](../api/schema.graphql); no API has to run. `pnpm codegen:watch` writes it
   again after each change.
@@ -119,7 +124,6 @@ From the root, `dev`, `build`, `typecheck` and `test` run the generator themselv
 do not. A change of the API reaches the types after `pnpm schema:write` in `apps/api`.
 
 Next would write an `AGENTS.md` of its own; `next.config.ts` turns that off, because the
-instructions live in the root. The empty icon in `layout.tsx` keeps the browser from asking for a
-missing `/favicon.ico`.
+instructions live in the root.
 
 A taken port is an error: the server does not move to another one.
