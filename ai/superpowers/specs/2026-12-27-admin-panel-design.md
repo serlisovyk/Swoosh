@@ -208,7 +208,7 @@ sections take them from `shared`.
 - The screens are the same, with a bar on top: "You are looking around as a guest. Nothing can be
   changed, and buyers' details are hidden." In place of the name and the email a cell says "Hidden".
 - Buttons that change something are shown but do not work, and say why. The first ones come with
-  stage 5.
+  stage 6.
 - A guest searches orders by number only.
 - A person of the staff who is signed in never becomes a guest.
 - In later stages guests do not see the journal, notifications, staff, buyers, subscribers, and can
