@@ -1,0 +1,102 @@
+import { useRef } from 'react'
+import { Navigate } from 'react-router'
+import { Table } from '@swoosh/ui'
+import { LinkTabs, ListFooter } from '@/shared/list'
+import { useOrdersAddress, useOrdersPage } from '../../hooks'
+import { toStatusTabs } from '../../utils'
+import { ORDERS_PAGE_SIZE } from '../../constants'
+import { ORDER_COLUMNS } from '../../constants/order-columns.constants'
+import { OrderNotice } from './order-notice'
+import { OrderToolbar } from './order-toolbar'
+import styles from './order-list.module.css'
+
+export function OrderList() {
+  const searchRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLElement>(null)
+
+  const {
+    address,
+    page,
+    sort,
+    hasFilters,
+    getHref,
+    getPageHref,
+    change,
+    search,
+    changeSort,
+    clear,
+  } = useOrdersAddress()
+
+  const {
+    rows,
+    total,
+    statusCounts,
+    isLoading,
+    isEmpty,
+    lastPage,
+    isPastLastPage,
+    errorMessage,
+    retry,
+  } = useOrdersPage(address, page)
+
+  const tabs = toStatusTabs(statusCounts, address.status, getHref)
+
+  const hasNoOrders =
+    isEmpty && !hasFilters && tabs.every((tab) => tab.count === 0)
+  const hasNotice = Boolean(errorMessage) || isEmpty
+
+  function handleClear() {
+    searchRef.current?.focus()
+    clear()
+  }
+
+  async function handleRetry() {
+    listRef.current?.focus()
+    await retry()
+  }
+
+  return (
+    <div className={styles.list}>
+      <LinkTabs aria-label="Status" tabs={tabs} />
+      <OrderToolbar
+        address={address}
+        searchRef={searchRef}
+        onChange={change}
+        onSearch={search}
+      />
+      <section
+        ref={listRef}
+        aria-label="Results"
+        tabIndex={-1}
+        className={styles.results}
+      >
+        <Table
+          aria-label="Orders"
+          columns={ORDER_COLUMNS}
+          rows={rows}
+          sort={sort}
+          onSortChange={changeSort}
+          isLoading={isLoading}
+          notice={
+            hasNotice && (
+              <OrderNotice
+                errorMessage={errorMessage}
+                hasNoOrders={hasNoOrders}
+                onRetry={handleRetry}
+                onClear={hasFilters ? handleClear : undefined}
+              />
+            )
+          }
+        />
+      </section>
+      <ListFooter
+        page={page}
+        pageSize={ORDERS_PAGE_SIZE}
+        shownCount={isLoading ? 0 : rows.length}
+        total={total}
+        getPageHref={getPageHref}
+      />
+      {isPastLastPage && <Navigate to={getPageHref(lastPage)} replace />}
+    </div>
+  )
+}

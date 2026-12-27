@@ -5,7 +5,7 @@ import type { AppProps } from '../types'
 export function Providers({ client, router }: AppProps) {
   return (
     <ApolloProvider client={client}>
-      <RouterProvider router={router} />
+      <RouterProvider router={router} useTransitions={false} />
     </ApolloProvider>
   )
 }

@@ -1,0 +1,33 @@
+.line {
+  display: block;
+}
+
+.strong {
+  composes: line;
+  font-weight: var(--font-weight-medium);
+}
+
+.secondary {
+  composes: line;
+  color: var(--color-grey);
+}
+
+.payment {
+  @media (width >= 1200px) {
+    white-space: nowrap;
+  }
+}
+
+.failed {
+  composes: payment;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-red);
+}
+
+.date {
+  composes: secondary;
+
+  @media (width >= 1200px) {
+    white-space: nowrap;
+  }
+}

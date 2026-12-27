@@ -1,0 +1,35 @@
+.pairs {
+  --pairs-gap: 10px;
+  --photo-gap: 4px;
+  --photo-size: 48px;
+  --photo-radius: 6px;
+  --pairs-width: 240px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pairs-gap);
+
+  @media (width >= 1200px) {
+    min-width: var(--pairs-width);
+  }
+}
+
+.photos {
+  display: flex;
+  gap: var(--photo-gap);
+}
+
+.photo {
+  box-sizing: border-box;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border: var(--border-width) solid var(--color-light-grey);
+  border-radius: var(--photo-radius);
+  background-color: var(--color-frost);
+  object-fit: cover;
+}
+
+.names {
+  display: grid;
+}

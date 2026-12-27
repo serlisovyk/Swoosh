@@ -1,0 +1,24 @@
+.status {
+  --dot-size: 7px;
+  --dot-gap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dot-gap);
+
+  &::before {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background-color: var(--color-grey);
+    content: '';
+  }
+
+  &[data-status='PROCESSING']::before {
+    background-color: var(--color-burnt-orange);
+  }
+
+  &[data-status='COMPLETED']::before {
+    background-color: var(--color-green);
+  }
+}

@@ -1,4 +1,9 @@
-import { Outlet, useLoaderData, useRevalidator } from 'react-router'
+import {
+  Outlet,
+  ScrollRestoration,
+  useLoaderData,
+  useRevalidator,
+} from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
 import { LogOutButton, NoAccess } from '@/features/auth'
 import { Screen } from '@/shared/components'
@@ -24,6 +29,7 @@ export function StaffGate() {
   return (
     <Shell user={user} logOutButton={<LogOutButton />}>
       <Outlet />
+      <ScrollRestoration />
     </Shell>
   )
 }

@@ -1,0 +1,42 @@
+.toolbar {
+  --toolbar-gap: 12px;
+  --control-height: 46px;
+  --search-width: 340px;
+  --filter-width: 200px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--toolbar-gap);
+
+  @media (width >= 768px) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+  }
+
+  & input {
+    --input-height: var(--control-height);
+  }
+}
+
+.search {
+  @media (width >= 768px) {
+    flex: 1 1 var(--filter-width);
+    max-width: var(--search-width);
+  }
+}
+
+div.filter,
+div.sort {
+  --select-height: var(--control-height);
+
+  @media (width >= 768px) {
+    width: var(--filter-width);
+  }
+}
+
+div.sort {
+  @media (width >= 768px) {
+    display: none;
+  }
+}

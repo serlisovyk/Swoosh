@@ -129,7 +129,11 @@ describe('createRoutes', () => {
     await findHeading('Orders')
     await act(() => router.navigate('/orders?page=2'))
 
-    expect(api.request).toHaveBeenCalledTimes(1)
+    const askedWho = api.request.mock.calls.filter(
+      ([call]) => call.operationName === 'CurrentUser',
+    )
+
+    expect(askedWho).toHaveLength(1)
   })
 
   test('asks to sign in again once the session ends, and keeps the page', async () => {

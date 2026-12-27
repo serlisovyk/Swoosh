@@ -14,6 +14,7 @@ import { mockTurnstile } from '@/tests/utils/turnstile.utils'
 mockTurnstile()
 
 const {
+  createOrdersAnswer,
   createRefusal,
   createUserAnswer,
   installPopoverStubs,
@@ -26,9 +27,14 @@ const USER = createUserAnswer('ADMIN').data.me
 function stubSignIn(loginAnswer: ApiAnswer = { data: { login: USER } }) {
   const api = stubApi()
 
-  api.answer.mockImplementation((operationName) =>
-    operationName === 'Login' ? loginAnswer : createRefusal('UNAUTHORIZED'),
-  )
+  api.answer.mockImplementation((operationName) => {
+    if (operationName === 'Login') return loginAnswer
+
+    if (operationName === 'AdminOrders')
+      return createOrdersAnswer({ total: 100 })
+
+    return createRefusal('UNAUTHORIZED')
+  })
 
   return api
 }

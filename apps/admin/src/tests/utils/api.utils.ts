@@ -11,7 +11,13 @@ function isRequestBody(body: unknown): body is RequestBody {
 }
 
 export function stubApi() {
-  const answer = jest.fn<(operationName: string) => ApiAnswer>()
+  const answer =
+    jest.fn<
+      (
+        operationName: string,
+        variables: unknown,
+      ) => ApiAnswer | Promise<ApiAnswer>
+    >()
 
   const request = jest.fn<(call: ApiCall) => void>()
 
@@ -31,7 +37,7 @@ export function stubApi() {
       credentials: sent.credentials,
     })
 
-    const result = answer(operationName)
+    const result = await answer(operationName, variables)
 
     if (result instanceof Error) throw result
 

@@ -1,0 +1,33 @@
+import { SHOWN_PHOTOS } from '../../constants'
+import type { OrderCellProps } from '../../types'
+import { PairPhoto } from './pair-photo'
+import cellStyles from '../../styles/order-cell.module.css'
+import styles from './pairs-cell.module.css'
+
+export function PairsCell({ order }: OrderCellProps) {
+  const { items } = order
+
+  const shownItems = items.slice(0, SHOWN_PHOTOS)
+  const firstItem = items[0]
+  const pairCount = items.reduce((count, item) => count + item.quantity, 0)
+
+  return (
+    <div className={styles.pairs}>
+      <div className={styles.photos}>
+        {shownItems.map((item) => (
+          <PairPhoto
+            key={`${item.slug}-${item.color}-${item.size}`}
+            item={item}
+          />
+        ))}
+      </div>
+      <div className={styles.names}>
+        <span className={cellStyles.line}>{firstItem?.name}</span>
+        <span className={cellStyles.secondary}>{firstItem?.color}</span>
+        {pairCount > 1 && (
+          <span className={cellStyles.secondary}>and {pairCount - 1} more</span>
+        )}
+      </div>
+    </div>
+  )
+}

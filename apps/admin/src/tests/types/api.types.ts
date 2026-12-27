@@ -1,9 +1,19 @@
 export type ApiAnswer = Record<string, unknown> | Error
 
+export type OrderOverrides = Record<string, unknown>
+
 export interface ApiCall {
   url: string
   operationName: string
   variables: unknown
   headers: unknown
   credentials: string
+}
+
+export interface OrdersAnswerParts {
+  items?: Record<string, unknown>[]
+  total?: number
+  processing?: number
+  completed?: number
+  cancelled?: number
 }
