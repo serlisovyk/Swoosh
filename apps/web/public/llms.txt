@@ -1,0 +1,18 @@
+# Swoosh Store
+
+> An online sneaker shop: a catalog with filters and search, product pages with reviews, a cart with promo codes, checkout as a guest or with an account, and a blog. It is a portfolio project, not a real shop: orders are not delivered and no money is taken.
+
+## Pages
+
+- [Home](https://swoosh.serlisovyk.dev/): new arrivals, best sellers, offers and the latest articles
+- [Catalog](https://swoosh.serlisovyk.dev/catalog): all sneakers, with filters by category, size, price, color and material
+- [Sale](https://swoosh.serlisovyk.dev/catalog/sale): pairs at a lower price
+- [Blog](https://swoosh.serlisovyk.dev/blog): news, reviews and advice about sneakers
+- [Delivery and payment](https://swoosh.serlisovyk.dev/delivery): a courier or pickup in a shop, payment online or on receipt
+- [Custom order](https://swoosh.serlisovyk.dev/custom-order): a request for a pair that the catalog does not have
+- [About us](https://swoosh.serlisovyk.dev/about) and [contacts](https://swoosh.serlisovyk.dev/contacts)
+
+## Optional
+
+- [Source code](https://github.com/serlisovyk/Swoosh): the storefront, the API and the admin panel in one repository
+- [AGENTS.md](https://github.com/serlisovyk/Swoosh/blob/main/AGENTS.md): the rules AI agents follow when working in the repository
