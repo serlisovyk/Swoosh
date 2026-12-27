@@ -7,14 +7,21 @@ import { CartIconLink } from '@/features/cart'
 import { CategoriesMenu } from '@/features/categories'
 import { NewsletterForm } from '@/features/newsletter'
 import { ApolloProvider } from '@/shared/apollo'
+import { readSiteEnv } from '@/shared/config'
+import { DEFAULT_LINK_IMAGE, SHOP_DESCRIPTION } from '@/shared/constants'
 import { PageShell } from '@/shared/layout'
 import { SessionProvider } from '@/shared/session/providers'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: SHOP_NAME,
-  description:
-    'An online sneaker shop: original pairs, by courier or free to pick up in one of our shops.',
+  metadataBase: new URL(readSiteEnv().webUrl),
+  title: { default: SHOP_NAME, template: `%s | ${SHOP_NAME}` },
+  description: SHOP_DESCRIPTION,
+  openGraph: {
+    siteName: SHOP_NAME,
+    type: 'website',
+    images: [DEFAULT_LINK_IMAGE],
+  },
   icons: { icon: 'data:,' },
 }
 
