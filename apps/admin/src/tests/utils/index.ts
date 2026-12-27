@@ -2,11 +2,14 @@ export { createRefusal, createUserAnswer } from './answers.utils'
 export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
+  createAdminItem,
   createOrder,
+  createOrderAnswer,
   createOrderItem,
   createOrdersAnswer,
   findRow,
   getRows,
+  stubOrderApi,
   stubOrdersApi,
 } from './orders.utils'
 export { renderPanel } from './panel.utils'

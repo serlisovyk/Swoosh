@@ -1,0 +1,9 @@
+.view {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  --view-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--view-gap);
+}

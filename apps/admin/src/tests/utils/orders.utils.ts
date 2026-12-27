@@ -88,6 +88,82 @@ export function stubOrdersApi(answer: ApiAnswer = createOrdersAnswer()) {
   return { ...api, orders }
 }
 
+export function createAdminOrder(overrides: OrderOverrides = {}) {
+  return {
+    __typename: 'AdminOrder',
+    id: 'order-10214',
+    number: 10_214,
+    createdAt: new Date('2026-12-27T10:42:00').toISOString(),
+    status: 'PROCESSING',
+    statusChangedAt: null,
+    statusChangedBy: null,
+    firstName: 'Anna',
+    lastName: 'Smith',
+    email: 'anna@example.com',
+    phone: '5550100',
+    comment: null,
+    deliveryMethod: 'COURIER',
+    address: {
+      __typename: 'Address',
+      company: null,
+      street: 'Garden Street',
+      house: '8',
+      city: 'Springfield',
+      region: null,
+      postalCode: '00000',
+    },
+    shop: null,
+    paymentMethod: 'ONLINE',
+    paymentStatus: 'PAID',
+    items: [createAdminItem('Harbor Low')],
+    subtotal: 13_900,
+    discount: 0,
+    promoCode: null,
+    promoDiscount: 0,
+    deliveryPrice: 0,
+    total: 13_900,
+    note: null,
+    noteVersion: 1,
+    ...overrides,
+  }
+}
+
+export function createAdminItem(name: string, overrides: OrderOverrides = {}) {
+  return {
+    ...createOrderItem(name),
+    price: 13_900,
+    oldPrice: null,
+    total: 13_900,
+    ...overrides,
+  }
+}
+
+export function createOrderAnswer(overrides: OrderOverrides = {}) {
+  return { data: { adminOrder: createAdminOrder(overrides) } }
+}
+
+export function stubOrderApi(answer: ApiAnswer = createOrderAnswer()) {
+  const api = stubApi()
+
+  const orders = jest.fn<() => ApiAnswer>()
+  const order =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+  const changeNote =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+
+  orders.mockReturnValue(createOrdersAnswer())
+  order.mockReturnValue(answer)
+  api.answer.mockImplementation((operationName, variables) => {
+    if (operationName === 'CurrentUser') return createUserAnswer('ADMIN')
+    if (operationName === 'AdminOrder') return order(variables)
+    if (operationName === 'ChangeOrderNote') return changeNote(variables)
+
+    return orders()
+  })
+
+  return { ...api, orders, order, changeNote }
+}
+
 export function getRows() {
   const table = screen.getByRole('table', { name: 'Orders' })
   const [, ...rows] = within(table).getAllByRole('row')

@@ -1,0 +1,17 @@
+.back {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --back-gap: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--back-gap);
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-dark-black);
+  }
+}

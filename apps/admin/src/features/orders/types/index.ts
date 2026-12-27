@@ -1,8 +1,11 @@
 export type {
   DeliveryOption,
   FilterOption,
+  ListOrigin,
+  OrderViewProps,
   OrderCellProps,
   OrderNoticeProps,
+  OrderPendingProps,
   OrderRow,
   OrdersAddress,
   OrdersData,

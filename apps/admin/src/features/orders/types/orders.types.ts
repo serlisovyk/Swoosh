@@ -22,6 +22,19 @@ export type PaymentFilter = Pick<
   'paymentStatus' | 'paymentMethod'
 >
 
+export interface ListOrigin {
+  listQuery: string
+}
+
+export interface OrderViewProps {
+  id: string
+}
+
+export interface OrderPendingProps {
+  errorMessage: string | undefined
+  onRetry: () => Promise<void>
+}
+
 export interface FilterOption {
   value: string
   label: string

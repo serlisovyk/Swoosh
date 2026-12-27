@@ -1,0 +1,3 @@
+.heading {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}

@@ -1,0 +1,6 @@
+query AdminOrder($id: ID!) {
+  adminOrder(id: $id) {
+    id
+    number
+  }
+}
