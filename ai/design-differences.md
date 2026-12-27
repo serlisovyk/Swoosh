@@ -9,8 +9,8 @@ Where the storefront differs from its design on purpose. Reasons are in `ai/deci
 - The logo is drawn with one letter.
 - Icons come from Lucide, so they are not the drawn ones: the empty cart and favorites have no sad
   face.
-- Contrast: a darker orange badge and darker small grey text, as the decision on the UI package
-  says.
+- Contrast: a darker orange badge, darker small orange and grey texts, and `#fafafa` in place of
+  `#f9f9f9` behind them, as the decision on the UI package says.
 - Errors of a form stand under their fields, not in a list above it; no asterisk on optional fields.
 - States the design does not draw (loading, errors, not found, windows) use the same components.
 - The header menu holds what the shop has: its categories and collections.
