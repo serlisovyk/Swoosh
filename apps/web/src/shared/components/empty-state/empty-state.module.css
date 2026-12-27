@@ -1,7 +1,8 @@
 .empty {
   --empty-gap: 20px;
   --empty-padding: 40px 0;
-  --empty-icon-size: 64px;
+  --empty-icon-size: 96px;
+  --empty-icon-stroke: 1;
   --empty-text-width: 500px;
 
   display: flex;
@@ -16,10 +17,11 @@
   & svg {
     width: var(--empty-icon-size);
     height: var(--empty-icon-size);
+    stroke-width: var(--empty-icon-stroke);
   }
 }
 
-.empty .heading {
+h3.heading {
   --heading-line-height: 29px;
 
   font-size: var(--font-size-large);
