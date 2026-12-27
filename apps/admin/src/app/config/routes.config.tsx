@@ -4,7 +4,7 @@ import { Spinner } from '@swoosh/ui'
 import { OrdersPage } from '@/pages/orders-page'
 import { SignInPage } from '@/pages/sign-in-page'
 import { ROUTES } from '@/shared/config'
-import { loadStaffAccess } from '@/shared/session'
+import { loadSignIn, loadStaffAccess } from '@/shared/session'
 import { ErrorScreen } from '../components/error-screen'
 import { StaffGate } from '../components/staff-gate'
 
@@ -23,8 +23,10 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
     },
     {
       path: ROUTES.SIGN_IN,
+      loader: ({ request }) => loadSignIn(client, request),
       element: <SignInPage />,
       errorElement: <ErrorScreen />,
+      hydrateFallbackElement: <Spinner />,
     },
   ]
 }
