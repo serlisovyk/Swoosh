@@ -64,6 +64,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `deploy`                   | The API, nginx and PostgreSQL for a server              |
 | `.../*.dev.yml`            | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
+| `deploy/terraform`         | R2, Turnstile and DNS of Cloudflare, in Terraform       |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/vercel.json`     | The region and the branch that Vercel publishes         |

@@ -156,12 +156,13 @@ arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/
 keys above and public reading of `files/` in `swoosh` are in `deploy/seaweedfs.dev.json`. Nothing of
 `swoosh-private` is public: the API gives signed links to it.
 
-In production, with AWS S3 or Cloudflare R2, set by hand on the bucket:
+In production the bucket of `S3_BUCKET` needs the following. On Cloudflare R2 Terraform sets it, see
+[deploy](../../deploy/README.md#terraform); on AWS S3 it is set by hand.
 
 - CORS: the origins of `WEB_URL` and `ADMIN_URL`, the methods `GET` and `PUT`, the header
   `Content-Type`.
-- Public reading. AWS: a bucket policy that allows `s3:GetObject` for `files/*` to anyone, with
-  "Block public access" off for policies. R2: a custom domain of the bucket, which opens all of it.
+- Public reading. On R2 a custom domain opens the whole bucket. On AWS a bucket policy allows
+  `s3:GetObject` for `files/*` to anyone, with "Block public access" off for policies.
   `S3_PUBLIC_URL` is the address the files then have.
 - A lifecycle rule that removes objects under `uploads/` after a day.
 

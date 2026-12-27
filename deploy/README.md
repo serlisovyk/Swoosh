@@ -1,7 +1,8 @@
 # Deploy
 
 How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on one machine. The
-server itself arrives with MY-949.
+server itself arrives with MY-949. The settings of Cloudflare are here too, see
+[Terraform](#terraform).
 
 | File                          | What it is                                                                                   |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
@@ -121,3 +122,32 @@ with it: a migration that was applied stays.
 
 > **Never run `docker compose down -v` on the server.** `-v` deletes the volumes: the whole database
 > and the certificates.
+
+## Terraform
+
+`terraform/` describes what the shop has in Cloudflare: the R2 buckets with their CORS and lifecycle
+rules, the Turnstile widget and the DNS records. The server is not there yet (MY-953).
+
+| File            | What it is                                                           |
+| --------------- | -------------------------------------------------------------------- |
+| `cloudflare.tf` | The buckets, the widget and the records                              |
+| `variables.tf`  | The ids of the account and the zone                                  |
+| `backend.tf`    | Where the state lies: the R2 bucket `swoosh-terraform`, made by hand |
+| `versions.tf`   | The versions of Terraform and of the Cloudflare provider             |
+| `.env.example`  | Describes the keys; `.env` with the real values stays out of git     |
+
+Install Terraform 1.17 and create `.env` next to `.env.example`. Then, in Bash, in
+`deploy/terraform/`:
+
+```bash
+set -a; . <(tr -d '\r' < .env); set +a   # the keys, for this terminal only
+terraform init                            # once, and after a change of the versions
+terraform plan                            # what would change; changes nothing
+terraform apply                           # shows the plan again and asks before it changes anything
+```
+
+Read the whole plan before you answer `yes`. `-` removes and `-/+` removes and creates again:
+without the address of the files, for example, no photo of the shop opens. The buckets and the
+widget are guarded: Terraform refuses to remove them while their block is in the code.
+
+> **The state holds secrets.** Never copy `terraform.tfstate` or a saved plan into git or a chat.

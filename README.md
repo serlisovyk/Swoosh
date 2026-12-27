@@ -61,7 +61,8 @@ Lighthouse; it needs the containers and a browser of its own, see
 - [`packages/ui`](packages/ui/README.md): design tokens and components, Storybook
 - [`packages/forms`](packages/forms/README.md): forms built from a list of fields
 
-[`deploy`](deploy/README.md) runs the API, nginx and PostgreSQL together, as on a server.
+[`deploy`](deploy/README.md) runs the API, nginx and PostgreSQL together, as on a server, and
+describes the settings of Cloudflare in Terraform.
 
 ## Documents
 

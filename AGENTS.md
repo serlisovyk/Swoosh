@@ -38,6 +38,7 @@ still planned.
 | Server            | Docker Compose, nginx, certbot                       | in place |
 | Storefront host   | Vercel                                               | in place |
 | Task runner       | Turborepo                                            | in place |
+| Cloud settings    | Terraform: R2, Turnstile and DNS in Cloudflare       | in place |
 | CI                | GitHub Actions                                       | in place |
 | Security checks   | `pnpm audit` and CodeQL, in GitHub Actions           | in place |
 | Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place |
@@ -106,6 +107,8 @@ the only place that describes the tracker.
 - `pnpm test:e2e` passes when the change touches what the browser tests walk through or what
   Lighthouse checks; it needs `pnpm db:up` and the browser, see `apps/web/README.md`. CI always runs
   it.
+- `terraform fmt -check` and `terraform validate` pass in `deploy/terraform` when the change touches
+  it. They need no keys after `terraform init -backend=false`.
 - Between commits, one package and what depends on it:
   `pnpm turbo run typecheck test --filter=...@swoosh/shared`.
 
