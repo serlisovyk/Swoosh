@@ -1,5 +1,6 @@
 .contacts {
-  --contacts-gap: 6px;
+  --contacts-gap: 8px;
+  --contacts-link-room: 4px;
 
   display: flex;
   flex-direction: column;
@@ -9,6 +10,11 @@
   font-style: normal;
   line-height: var(--line-height-small);
   color: var(--color-white-dimmed);
+
+  & a {
+    margin-block: calc(var(--contacts-link-room) * -1);
+    padding-block: var(--contacts-link-room);
+  }
 
   @media (width >= 768px) {
     align-items: flex-start;
