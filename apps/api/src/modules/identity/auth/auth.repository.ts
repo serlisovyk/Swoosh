@@ -62,6 +62,18 @@ export class AuthRepository {
       })
   }
 
+  async findOneTimeTokenUserId(
+    tokenHash: string,
+    transaction: Transaction,
+  ): Promise<string | undefined> {
+    const [token] = await transaction
+      .select({ userId: oneTimeTokens.userId })
+      .from(oneTimeTokens)
+      .where(eq(oneTimeTokens.tokenHash, tokenHash))
+
+    return token?.userId
+  }
+
   async takeOneTimeToken(
     tokenHash: string,
     purpose: TokenPurpose,

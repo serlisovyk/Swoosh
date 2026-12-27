@@ -123,6 +123,10 @@ export class UsersService {
     return this.usersRepository.lockIdByEmail(email, strength, transaction)
   }
 
+  lockById(userId: string, transaction: Transaction): Promise<void> {
+    return this.usersRepository.lockById(userId, transaction)
+  }
+
   findPage({ search, ...input }: UsersInput): Promise<Page<User>> {
     return this.usersRepository.findPage(search, toPageWindow(input))
   }

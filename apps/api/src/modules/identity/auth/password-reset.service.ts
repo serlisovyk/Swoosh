@@ -35,9 +35,18 @@ export class PasswordResetService {
   }
 
   async resetPassword({ token, password }: ResetPasswordInput): Promise<void> {
+    const tokenHash = hashToken(token)
+
     await this.databaseService.db.transaction(async (transaction) => {
+      const ownerId = await this.authRepository.findOneTimeTokenUserId(
+        tokenHash,
+        transaction,
+      )
+
+      if (ownerId) await this.usersService.lockById(ownerId, transaction)
+
       const taken = await this.authRepository.takeOneTimeToken(
-        hashToken(token),
+        tokenHash,
         TOKEN_PURPOSE.PASSWORD_RESET,
         new Date(),
         transaction,

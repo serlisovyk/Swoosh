@@ -39,6 +39,8 @@ export class EmailConfirmationService {
     { token }: ConfirmEmailInput,
   ): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
+      await this.usersService.lockById(userId, transaction)
+
       const taken = await this.authRepository.takeOneTimeToken(
         hashToken(token),
         TOKEN_PURPOSE.EMAIL_CONFIRMATION,

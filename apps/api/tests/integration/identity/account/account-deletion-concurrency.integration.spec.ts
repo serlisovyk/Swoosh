@@ -29,12 +29,17 @@ import {
 } from '@tests/support/utils/account.constants'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
+import { sendQuery } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { addToCart, findSizeId } from '@tests/support/utils/cart.utils'
 import {
   startInTurnWhileLocked,
   startWhileUsersAreReadOnly,
 } from '@tests/support/utils/database.utils'
+import {
+  CONFIRM,
+  CONFIRMED,
+} from '@tests/support/utils/email-confirmation.constants'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import { waitForAllJobs } from '@tests/support/utils/jobs.utils'
 import {
@@ -47,9 +52,16 @@ import {
   selectRows,
   sendOrder,
 } from '@tests/support/utils/orders.utils'
+import {
+  BAD_TOKEN,
+  RESET,
+  RESET_DONE,
+  TOKEN,
+} from '@tests/support/utils/password-reset.constants'
 import { REFUND_ORDER } from '@tests/support/utils/payments.constants'
 import { fakeStripe } from '@tests/support/utils/payments.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
+import { insertToken } from '@tests/support/utils/tokens.utils'
 
 describe('deletion of an account', () => {
   let app: INestApplication
@@ -89,6 +101,13 @@ describe('deletion of an account', () => {
 
   function remove(as = buyer, input: object = INPUT): Promise<unknown> {
     return askAs(app, as, DELETE_ACCOUNT, { input })
+  }
+
+  async function keepToken(purpose: string): Promise<void> {
+    const token = { email: EMAIL, purpose, token: TOKEN, lifetime: '1 hour' }
+
+    await query('delete from one_time_tokens')
+    await insertToken(database, token)
   }
 
   function order(): Promise<string> {
@@ -140,6 +159,55 @@ describe('deletion of an account', () => {
         { value: refusal('VALIDATION_FAILED', { currentPassword: 'INVALID' }) },
       ])
       expect(await findBuyers(app)).toHaveLength(1)
+    })
+
+    test('keeps an account whose password is reset at that moment', async () => {
+      const input = { token: TOKEN, password: 'another-secret' }
+
+      await keepToken('PASSWORD_RESET')
+
+      const results = await startInTurnWhileLocked<unknown>(
+        database,
+        'lock table users in share mode',
+        () => sendQuery(app, RESET, { input }),
+        () => remove(),
+      )
+
+      expect(results).toMatchObject([
+        { value: RESET_DONE },
+        { value: refusal('VALIDATION_FAILED', { currentPassword: 'INVALID' }) },
+      ])
+      expect(await findBuyers(app)).toHaveLength(1)
+    })
+
+    test('resets no password of an account that is being deleted', async () => {
+      const input = { token: TOKEN, password: 'another-secret' }
+
+      await keepToken('PASSWORD_RESET')
+
+      const results = await startInTurnWhileLocked<unknown>(
+        database,
+        'lock table users in share mode',
+        () => remove(),
+        () => sendQuery(app, RESET, { input }),
+      )
+
+      expect(results).toMatchObject([{ value: DELETED }, { value: BAD_TOKEN }])
+    })
+
+    test('lets a confirmation of the email finish', async () => {
+      const input = { token: TOKEN }
+
+      await keepToken('EMAIL_CONFIRMATION')
+
+      const results = await startInTurnWhileLocked<unknown>(
+        database,
+        'lock table users in share mode',
+        () => askAs(app, buyer, CONFIRM, { input }),
+        () => remove(),
+      )
+
+      expect(results).toMatchObject([{ value: CONFIRMED }, { value: DELETED }])
     })
 
     test('lets an order that is being made finish', async () => {
