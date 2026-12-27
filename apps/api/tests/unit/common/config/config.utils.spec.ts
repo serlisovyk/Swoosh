@@ -299,6 +299,25 @@ describe('validateEnv', () => {
     },
   )
 
+  test('keeps the address of Stripe next to its keys', () => {
+    const env = validateEnv({
+      ...VALID_ENV,
+      ...STRIPE_KEYS,
+      STRIPE_API_URL: 'http://localhost:4120/',
+    })
+
+    expect(env.payments?.apiUrl).toBe('http://localhost:4120')
+  })
+
+  test.each(['', 'localhost:4120', 'ftp://stripe'])(
+    'rejects the address of Stripe "%s"',
+    (url) => {
+      const env = { ...VALID_ENV, ...STRIPE_KEYS, STRIPE_API_URL: url }
+
+      expect(() => validateEnv(env)).toThrow('STRIPE_API_URL: ')
+    },
+  )
+
   test('wants the keys of Stripe in production', () => {
     const env = { ...VALID_ENV, NODE_ENV: 'production' }
 

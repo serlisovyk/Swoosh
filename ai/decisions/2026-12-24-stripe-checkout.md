@@ -28,4 +28,6 @@ Rejected:
 
 - The page looks like Stripe, not like the shop.
 - In development the notifications reach the API through `stripe listen`.
+- The browser tests reach no Stripe and hold no keys: `STRIPE_API_URL` leads the API to a server of
+  our own that stands in for it.
 - Another payment service means a new module in place of `modules/sales/payments`, and a new record.

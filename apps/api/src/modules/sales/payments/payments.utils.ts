@@ -97,6 +97,23 @@ export function toSessionRequest(
   }
 }
 
+export function toStripeAddress(
+  apiUrl: string | undefined,
+): Stripe.StripeConfig {
+  if (!apiUrl) return {}
+
+  const { protocol, hostname, port } = new URL(apiUrl)
+
+  const isSecure = protocol === 'https:'
+  const defaultPort = isSecure ? 443 : 80
+
+  return {
+    protocol: isSecure ? 'https' : 'http',
+    host: hostname,
+    port: port || defaultPort,
+  }
+}
+
 export function toPaymentIntentId(
   intent: string | { id: string } | null,
 ): string | null {

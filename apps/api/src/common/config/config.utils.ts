@@ -75,10 +75,11 @@ export function toStorageConfig(env: EnvSchema): StorageConfig {
 export function toPaymentsConfig({
   STRIPE_SECRET_KEY: secretKey,
   STRIPE_WEBHOOK_SECRET: webhookSecret,
+  STRIPE_API_URL: apiUrl,
 }: EnvSchema): PaymentsConfig | undefined {
   if (!secretKey || !webhookSecret) return
 
-  return { secretKey, webhookSecret }
+  return { secretKey, webhookSecret, apiUrl }
 }
 
 export function toTelegramConfig({

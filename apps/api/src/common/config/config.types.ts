@@ -49,6 +49,7 @@ export interface StorageConfig {
 export interface PaymentsConfig {
   secretKey: string
   webhookSecret: string
+  apiUrl?: string
 }
 
 export interface TelegramConfig {

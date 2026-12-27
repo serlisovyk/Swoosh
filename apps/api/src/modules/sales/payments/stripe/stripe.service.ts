@@ -6,6 +6,7 @@ import {
 import { ConfigService } from '@nestjs/config'
 import { Stripe } from 'stripe'
 import { getEnv, type AppEnv } from '@/common/config'
+import { toStripeAddress } from '../payments.utils'
 import {
   INVALID_SIGNATURE_MESSAGE,
   NOT_SET_UP_MESSAGE,
@@ -25,7 +26,12 @@ export class StripeService {
   constructor(configService: ConfigService<AppEnv, true>) {
     const keys = getEnv(configService, 'payments')
 
-    this.client = keys && new Stripe(keys.secretKey, STRIPE_OPTIONS)
+    this.client =
+      keys &&
+      new Stripe(keys.secretKey, {
+        ...STRIPE_OPTIONS,
+        ...toStripeAddress(keys.apiUrl),
+      })
     this.webhookSecret = keys?.webhookSecret
   }
 

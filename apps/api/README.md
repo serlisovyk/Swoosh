@@ -112,14 +112,16 @@ variable every caller is counted.
 about individual orders.
 
 The two variables of Stripe are filled from your own account: see [Payments](#payments). Outside
-production leave both lines out to run without online payment.
+production leave both lines out to run without online payment. `STRIPE_API_URL` sends the calls to
+another address than the one of Stripe, as the browser tests of the storefront do with their
+stand-in.
 
 The two variables of Telegram are filled from your own bot: see [Telegram](#telegram). Leave both
 lines out, also in production, to have its messages in the log only.
 
-`S3_ENDPOINT` is left out for AWS S3, `WEB_SERVER_SECRET` may be left out. Every other variable is
-required. With a missing or wrong one the app does not start and lists each by name, without its
-value.
+`S3_ENDPOINT` is left out for AWS S3, `WEB_SERVER_SECRET` and `STRIPE_API_URL` may be left out.
+Every other variable is required. With a missing or wrong one the app does not start and lists each
+by name, without its value.
 
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.

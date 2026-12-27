@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { toRefundStatus } from '@/modules/sales/payments'
+import { toRefundStatus, toStripeAddress } from '@/modules/sales/payments'
 
 function refunds(...entries: [number, string][]) {
   return entries.map(([amount, status]) => ({ amount, status }))
@@ -47,5 +47,19 @@ describe('toRefundStatus', () => {
     ],
   ] as const)('with %s', (_name, made, current, status) => {
     expect(toRefundStatus(made, 100, current)).toBe(status)
+  })
+})
+
+describe('toStripeAddress', () => {
+  test('changes nothing without an address', () => {
+    expect(toStripeAddress(undefined)).toEqual({})
+  })
+
+  test.each([
+    ['http://localhost:4120', 'http', 'localhost', '4120'],
+    ['http://stripe.test', 'http', 'stripe.test', 80],
+    ['https://stripe.test', 'https', 'stripe.test', 443],
+  ])('splits %s for the SDK', (apiUrl, protocol, host, port) => {
+    expect(toStripeAddress(apiUrl)).toEqual({ protocol, host, port })
   })
 })

@@ -122,6 +122,11 @@ export class EnvSchema {
   })
   STRIPE_WEBHOOK_SECRET?: string
 
+  @Transform(({ value }) => toOptionalOrigin(value))
+  @IsOptional()
+  @IsNotEmpty({ message: URL_MESSAGE })
+  STRIPE_API_URL?: string
+
   @ValidateIf(isTelegramNeeded)
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   TELEGRAM_BOT_TOKEN?: string

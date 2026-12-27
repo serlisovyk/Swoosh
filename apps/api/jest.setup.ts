@@ -20,6 +20,7 @@ globalThis.fetch = async (input, init) => {
 
 delete process.env.TELEGRAM_BOT_TOKEN
 delete process.env.TELEGRAM_CHAT_ID
+delete process.env.STRIPE_API_URL
 
 Object.assign(process.env, {
   NODE_ENV: 'test',
