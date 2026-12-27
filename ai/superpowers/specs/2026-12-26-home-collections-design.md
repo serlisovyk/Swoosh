@@ -17,6 +17,7 @@ Under the advantages the home page shows pairs to start from, in three collectio
 
 ## Differences from the design
 
-- No banners, articles or text between and after the collections (MY-898).
+- What stands between and after the collections is in
+  [the lower part of the home page](2026-12-27-home-banners-design.md).
 - No heart and no bag on the cards.
 - The row is cut at the edge of the content column, not at the edge of the window.

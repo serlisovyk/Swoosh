@@ -1,16 +1,29 @@
 # @swoosh/web
 
 The storefront of Swoosh Store: Next with the App Router and the React Compiler, styled with CSS
-Modules. It reads the API with Apollo Client. It has the home page with its collections, the pages
-of the catalog and of a product with its reviews, which a buyer writes with photos, the cart with
-promo codes, the checkout with pickup from a shop or a courier and payment online or on receipt, the
-page of a placed order, the favorites, sign-in and registration, the account with the profile, the
-delivery address, the password and the deletion of the account, the history of orders and the page
-of an order, about the shop, delivery and payment, the privacy policy, the contacts with a form, the
-form of a custom order, the newsletter form in the footer, the blog with its articles, a 404 page
-and the screens of an error. Search engines and link previews get the metadata of each open page,
-data of schema.org, `/sitemap.xml` and `/robots.txt`. The links of the letters open the pages of a
-new password, of the confirmation of an email and of an order.
+Modules. It reads the API with Apollo Client. It has the home page with its collections, banners and
+latest articles, the pages of the catalog and of a product with its reviews, which a buyer writes
+with photos, the cart with promo codes, the checkout with pickup from a shop or a courier and
+payment online or on receipt, the page of a placed order, the favorites, sign-in and registration,
+the account with the profile, the delivery address, the password and the deletion of the account,
+the history of orders and the page of an order, about the shop, delivery and payment, the privacy
+policy, the contacts with a form, the form of a custom order, the newsletter form in the footer, the
+blog with its articles, a 404 page and the screens of an error. Search engines and link previews get
+the metadata of each open page, data of schema.org, `/sitemap.xml` and `/robots.txt`. The links of
+the letters open the pages of a new password, of the confirmation of an email and of an order.
+
+## Pictures of the home page
+
+`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They are
+made of photos of
+[Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- Images: Amazon.com.
+- Dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com),
+  Jasmine Collins and Jitendra Malik (UC Berkeley).
+
+Changes: the background is removed, the shoes are turned and the pictures are converted to WebP.
 
 ## Environment
 
