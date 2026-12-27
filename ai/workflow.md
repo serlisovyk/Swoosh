@@ -114,5 +114,7 @@ One session leads (`ai/prompts/orchestrator.md`), each task has its own agent
   `shared` or `ui`, it becomes a task of its own that comes first.
 - **Servers.** A port belongs to its app (`ai/map.md`). When the port is taken, use another one for
   the check; never stop a process you did not start. Stop your own servers when done.
+- **Containers.** `pnpm db:up` runs only in the main checkout. A container remembers the folder it
+  was created from and does not start again once that worktree is removed.
 - **Reviews and merges go one by one.** After each merge the remaining branches are rebased and
   checked again.
