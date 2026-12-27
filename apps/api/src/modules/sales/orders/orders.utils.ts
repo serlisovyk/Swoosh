@@ -2,7 +2,7 @@ import { and, eq, ilike, isNull, or, sql, type SQL } from 'drizzle-orm'
 import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
-import { orders } from './orders.tables'
+import { orderItems, orders } from './orders.tables'
 import type { Order, OrderDetails } from './orders.models'
 import { ORDER_STATUS, type OrderStatus } from './orders.enums'
 import {
@@ -37,6 +37,12 @@ export function toOrderSums(
   const total = subtotal - discount - promoDiscount + deliveryPrice
 
   return { subtotal, discount, total }
+}
+
+export function toOrderTotal(): SQL {
+  const linesSum = sql`(select sum(${orderItems.price} * ${orderItems.quantity}) from ${orderItems} where ${orderItems.orderId} = ${orders.id})`
+
+  return sql`${linesSum} - ${orders.promoDiscount} + ${orders.deliveryPrice}`
 }
 
 export function toOrder({ order, items }: OrderWithItems): Order {

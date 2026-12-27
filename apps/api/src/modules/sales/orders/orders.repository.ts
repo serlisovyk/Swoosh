@@ -23,7 +23,7 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
-import { isFoundBy, isOwnedBy } from './orders.utils'
+import { isFoundBy, isOwnedBy, toOrderTotal } from './orders.utils'
 import {
   ORDER_STATUS,
   PAYMENT_STATUS,
@@ -96,30 +96,17 @@ export class OrdersRepository {
   }
 
   async sumPlacedSince(since: Date): Promise<OrderTotals> {
-    const { db } = this.databaseService
-
-    const lines = db
-      .select({
-        sum: sql`sum(${orderItems.price} * ${orderItems.quantity})`.as('sum'),
-      })
-      .from(orderItems)
-      .where(eq(orderItems.orderId, orders.id))
-      .as('lines')
-
-    const orderTotal = sql`${lines.sum} - ${orders.promoDiscount} + ${orders.deliveryPrice}`
-
     const isPlaced = and(
       gte(orders.createdAt, since),
       ne(orders.status, ORDER_STATUS.CANCELLED),
     )
 
-    const [totals] = await db
+    const [totals] = await this.databaseService.db
       .select({
         count: count(),
-        total: sql`coalesce(sum(${orderTotal}), 0)`.mapWith(Number),
+        total: sql`coalesce(sum(${toOrderTotal()}), 0)`.mapWith(Number),
       })
       .from(orders)
-      .innerJoinLateral(lines, sql`true`)
       .where(isPlaced)
 
     return totals ?? { count: 0, total: 0 }
