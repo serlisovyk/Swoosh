@@ -1,10 +1,10 @@
 # Admin panel: design
 
-Date: 2026-12-27 · Status: draft, waits for the author
+Date: 2026-12-27 · Status: approved
 
 The whole panel in stages, and the first three stages in detail. Every later stage gets a spec of
 its own before its code. Marks: **[author]** is a decision the author made on 2026-12-27.
-**[proposed]** is Claude's call; approving this document confirms it.
+**[proposed]** was Claude's call; the author confirmed it by approving this document.
 
 ## Intent
 
