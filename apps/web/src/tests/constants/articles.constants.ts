@@ -43,6 +43,7 @@ export const TIPS_ARTICLE: NonNullable<ArticleQuery['article']> = {
   __typename: 'Article',
   id: '1',
   title: 'Keeping white soles white',
+  summary: 'How to clean the soles and keep them clean.',
   topic: ArticleTopic.TIPS,
   publishedAt: '2026-08-27T09:00:00.000Z',
   text: 'Take the laces out first.',

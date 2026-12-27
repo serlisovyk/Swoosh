@@ -2,6 +2,7 @@ query Article($slug: String!) {
   article(slug: $slug) {
     id
     title
+    summary
     topic
     publishedAt
     text

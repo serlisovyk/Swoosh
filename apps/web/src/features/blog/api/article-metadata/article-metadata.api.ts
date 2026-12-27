@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { ROUTES } from '@/shared/config'
+import { createPageMetadata, toLinkImage } from '@/shared/utils'
 import type { ArticleScreenProps } from '../../types'
 import { getArticle } from '../article'
 
@@ -11,5 +13,12 @@ export async function getArticleMetadata(
 
   if (!article) return {}
 
-  return { title: article.title }
+  const { title, summary, cover } = article
+
+  return createPageMetadata({
+    title,
+    description: summary,
+    path: ROUTES.ARTICLE(slug),
+    image: toLinkImage(cover),
+  })
 }
