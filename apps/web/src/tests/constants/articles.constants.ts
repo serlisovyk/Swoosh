@@ -34,6 +34,7 @@ export const TIPS_PREVIEW: ArticleCardFragment = {
   id: '1',
   slug: 'white-soles',
   title: 'Keeping white soles white',
+  summary: 'How to clean a white sole.',
   topic: ArticleTopic.TIPS,
   publishedAt: '2026-08-27T09:00:00.000Z',
   cover: ARTICLE_COVER,

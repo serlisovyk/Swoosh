@@ -18,8 +18,16 @@ describe('ArticleCard', () => {
     expect(screen.getByRole('heading', { level: 2 })).toBeTruthy()
     expect(screen.getByText('Tips')).toBeTruthy()
     expect(screen.getByText('August 27, 2026')).toBeTruthy()
+    expect(screen.queryByText('How to clean a white sole.')).toBeNull()
     expect(image.getAttribute('srcset')).toContain('cover-1920.webp')
     expect(image.getAttribute('srcset')).not.toContain('/_next/image')
+  })
+
+  test('is a level lower and tells its summary where asked', () => {
+    render(<ArticleCard article={TIPS_PREVIEW} headingLevel={3} hasSummary />)
+
+    expect(screen.getByRole('heading', { level: 3 })).toBeTruthy()
+    expect(screen.getByText('How to clean a white sole.')).toBeTruthy()
   })
 
   test('stands without a picture when the article has no cover', () => {

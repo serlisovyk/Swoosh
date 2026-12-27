@@ -2,6 +2,7 @@ fragment ArticleCard on ArticlePreview {
   id
   slug
   title
+  summary
   topic
   publishedAt
   cover {

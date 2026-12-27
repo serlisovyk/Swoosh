@@ -9,6 +9,8 @@ import type {
 } from '@/shared/graphql/generated'
 import type { RoutePageProps } from '@/shared/types'
 
+export type ArticleHeadingLevel = 2 | 3
+
 export type BlogSearchParams = Record<string, string | string[] | undefined>
 
 export type ArticleTopicCounts = ArticleTopicsQuery['articleTopics']
@@ -46,6 +48,8 @@ export interface ArticlePhotoProps {
 export interface ArticleCardProps {
   article: ArticleCardFragment
   isPhotoEager?: boolean
+  headingLevel?: ArticleHeadingLevel
+  hasSummary?: boolean
 }
 
 export interface ArticleResultsProps {
