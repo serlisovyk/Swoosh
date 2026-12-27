@@ -32,18 +32,6 @@ export function useSlider(slideCount: number) {
     return () => observer.disconnect()
   }, [slideCount])
 
-  function goTo(stop: number) {
-    const list = listRef.current
-
-    if (!list) return
-
-    const left = readSliderStops(list)[stop]
-
-    if (left === undefined) return
-
-    list.scrollTo({ left })
-  }
-
   function step(direction: StepDirection) {
     const list = listRef.current
 
@@ -51,8 +39,10 @@ export function useSlider(slideCount: number) {
 
     const stops = readSliderStops(list)
 
-    goTo(getSliderPosition(stops, list.scrollLeft) + direction)
+    const left = stops[getSliderPosition(stops, list.scrollLeft) + direction]
+
+    if (left !== undefined) list.scrollTo({ left })
   }
 
-  return { listRef, stopCount, position, measure, step, goTo }
+  return { listRef, stopCount, position, measure, step }
 }

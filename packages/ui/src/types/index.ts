@@ -45,7 +45,6 @@ export type {
   SliderArrowProps,
   SliderArrowsProps,
   SliderDashesProps,
-  SliderDotsProps,
   SliderProps,
 } from './slider.types'
 export type { BreadcrumbLink, BreadcrumbsProps } from './breadcrumbs.types'

@@ -59,10 +59,6 @@ const meta = preview.meta({
 
 export const FullWidth = meta.story()
 
-export const RoundControls = meta.story({
-  args: { variant: 'round', hasDashes: true, className: styles.storyRound },
-})
-
 export const Selection = meta.story({
   args: {
     'aria-label': 'Similar pairs',

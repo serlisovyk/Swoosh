@@ -6,13 +6,11 @@ import { joinClassNames } from '@ui/utils'
 import type { SliderProps } from '@ui/types'
 import { SliderArrows } from './slider-arrows'
 import { SliderDashes } from './slider-dashes'
-import { SliderDots } from './slider-dots'
 import styles from './slider.module.css'
 
 export function Slider({
   'aria-label': label,
   heading,
-  variant = 'line',
   hasArrows = true,
   hasDashes = false,
   className,
@@ -21,7 +19,7 @@ export function Slider({
   const listId = useId()
   const slides = Children.toArray(children)
 
-  const { listRef, stopCount, position, measure, step, goTo } = useSlider(
+  const { listRef, stopCount, position, measure, step } = useSlider(
     slides.length,
   )
 
@@ -29,19 +27,16 @@ export function Slider({
   const canMove = stopCount > 1
   const shouldShowArrows = hasArrows && canMove
   const shouldShowDashes = hasDashes && canMove
-  const isRound = variant === 'round'
-  const shouldShowHeaderArrows = shouldShowArrows && !isRound
-  const shouldShowHeader = Boolean(heading) || shouldShowHeaderArrows
+  const shouldShowHeader = Boolean(heading) || shouldShowArrows
 
   return (
     <div className={joinClassNames(styles.slider, className)}>
       {shouldShowHeader && (
         <div className={styles.header}>
           {heading && <div className={styles.heading}>{heading}</div>}
-          {shouldShowHeaderArrows && (
+          {shouldShowArrows && (
             <div className={styles.arrows}>
               <SliderArrows
-                isRound={isRound}
                 listId={listId}
                 stopCount={stopCount}
                 position={position}
@@ -65,31 +60,10 @@ export function Slider({
             <li className={styles.slide}>{slide}</li>
           ))}
         </ul>
-        {shouldShowDashes && isRound && (
-          <SliderDots
-            listId={listId}
-            stopCount={stopCount}
-            position={position}
-            onSelect={goTo}
-          />
-        )}
-        {shouldShowDashes && !isRound && (
+        {shouldShowDashes && (
           <SliderDashes stopCount={stopCount} position={position} />
         )}
       </div>
-      {isRound && (
-        <div className={styles.roundArrows}>
-          {shouldShowArrows && (
-            <SliderArrows
-              isRound={isRound}
-              listId={listId}
-              stopCount={stopCount}
-              position={position}
-              onStep={step}
-            />
-          )}
-        </div>
-      )}
     </div>
   )
 }
