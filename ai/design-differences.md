@@ -48,6 +48,7 @@ Where the storefront differs from its design on purpose. Reasons are in `ai/deci
 - Sign in takes an email, not a login, without "Remember me" and social networks; a name is
   optional.
 - A line of an order names its color and size, a date has no time, a recipient has the comment.
+- A canceled order tells its reason under the status.
 
 ## Blog and information pages
 
