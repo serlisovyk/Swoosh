@@ -2,6 +2,11 @@ import { beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { mockNextImage, stubResizeObserver } from '@/tests/utils'
 
+jest.unstable_mockModule('@/features/blog', () => ({
+  ArticleCard: () => null,
+  getArticles: jest.fn(),
+}))
+
 jest.unstable_mockModule('@/features/catalog', () => ({
   getProducts: jest.fn(),
 }))

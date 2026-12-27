@@ -1,0 +1,22 @@
+.slider {
+  composes: slider from '@/shared/styles/card-slider.module.css';
+
+  --slider-slide-width: min(
+    var(--article-card-width) + var(--card-ring-room) * 2,
+    100%
+  );
+
+  @media (width >= 1200px) {
+    --slider-slide-width: calc((100% - var(--slider-gap)) / 2);
+  }
+}
+
+.slide {
+  composes: slide from '@/shared/styles/card-slider.module.css';
+  display: grid;
+
+  & > article {
+    width: 100%;
+    min-height: var(--article-card-height);
+  }
+}

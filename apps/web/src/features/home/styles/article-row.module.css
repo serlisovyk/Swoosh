@@ -1,0 +1,14 @@
+.section {
+  composes: section from '@/shared/styles/card-slider.module.css';
+
+  --article-card-width: 295px;
+  --article-card-height: 387px;
+
+  @media (width >= 1200px) {
+    --article-card-height: 0px;
+  }
+}
+
+.content {
+  composes: container from '@/shared/styles/container.module.css';
+}

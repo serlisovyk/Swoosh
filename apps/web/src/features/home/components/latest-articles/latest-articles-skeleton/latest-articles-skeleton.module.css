@@ -1,0 +1,17 @@
+.heading {
+  composes: skeletonHeading from '@/shared/styles/card-slider.module.css';
+}
+
+.row {
+  composes: skeletonRow from '@/shared/styles/card-slider.module.css';
+  grid-auto-columns: min(var(--article-card-width), 100%);
+
+  @media (width >= 1200px) {
+    grid-auto-columns: calc((100% - var(--row-gap)) / 2);
+  }
+}
+
+.card {
+  composes: ratio from '@/features/blog/styles/card-ratio.module.css';
+  min-height: var(--article-card-height);
+}

@@ -10,6 +10,10 @@ jest.unstable_mockModule('../product-collection', () => ({
   ),
 }))
 
+jest.unstable_mockModule('../latest-articles', () => ({
+  LatestArticles: () => <p data-testid="collection">Latest articles</p>,
+}))
+
 await mockNextImage()
 
 const { HomeScreen } = await import('./home-screen')
@@ -32,7 +36,7 @@ describe('HomeScreen', () => {
     expect(screen.getByText('Original pairs only')).toBeTruthy()
   })
 
-  test('places the collections in the order of the design', () => {
+  test('places the sections in the order of the design', () => {
     render(<HomeScreen />)
 
     const collections = screen.getAllByTestId('collection')
@@ -40,6 +44,7 @@ describe('HomeScreen', () => {
     expect(collections.map((collection) => collection.textContent)).toEqual([
       'New arrivals',
       'Best sellers',
+      'Latest articles',
       'On sale',
     ])
   })

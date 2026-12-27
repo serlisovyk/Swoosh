@@ -4,6 +4,7 @@ import { visuallyHidden } from '@/shared/styles'
 import { BEST_SELLERS, NEW_ARRIVALS, ON_SALE } from '../../constants'
 import { Advantages } from '../advantages'
 import { HeroSlider } from '../hero-slider'
+import { LatestArticles } from '../latest-articles'
 import { ProductCollection } from '../product-collection'
 import styles from './home-screen.module.css'
 
@@ -19,6 +20,7 @@ export function HomeScreen() {
       </div>
       <ProductCollection collection={NEW_ARRIVALS} />
       <ProductCollection collection={BEST_SELLERS} />
+      <LatestArticles />
       <ProductCollection collection={ON_SALE} />
     </>
   )
