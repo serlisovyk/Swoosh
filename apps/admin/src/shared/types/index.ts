@@ -1,1 +1,1 @@
-export type { ScreenProps } from './screen.types'
+export type { PageProps, ScreenProps } from './screen.types'
