@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { SHOP_NAME } from '@swoosh/shared'
-import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { Heading } from '@swoosh/ui'
 import { Advantages } from '@/features/home'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { AboutOffer } from './about-offer'
 import { AboutStory } from './about-story'
@@ -12,7 +12,7 @@ export function AboutScreen() {
   return (
     <div className={styles.screen}>
       <div className={styles.content}>
-        <Breadcrumbs as={Link} links={[HOME_LINK]} current="About us" />
+        <PageBreadcrumbs links={[HOME_LINK]} current="About us" />
         <Heading level={1} isUppercase>
           <span>Online store</span>{' '}
           <span className={styles.line}>{SHOP_NAME}</span>

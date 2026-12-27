@@ -12,4 +12,10 @@ export type {
   SearchFormProps,
   SearchFormVariant,
 } from './search-form.types'
+export type {
+  BreadcrumbItem,
+  BreadcrumbsData,
+  JsonLdProps,
+  PageBreadcrumbsProps,
+} from './structured-data.types'
 export type { ThankYouCardProps } from './thank-you-card.types'

@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { SHOP_EMAIL, SHOP_NAME } from '@swoosh/shared'
-import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { Heading } from '@swoosh/ui'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { longText } from '@/shared/styles'
 import { BrowserStorage } from './browser-storage'
@@ -14,7 +14,7 @@ import styles from './privacy-screen.module.css'
 export function PrivacyScreen() {
   return (
     <div className={styles.screen}>
-      <Breadcrumbs as={Link} links={[HOME_LINK]} current="Privacy policy" />
+      <PageBreadcrumbs links={[HOME_LINK]} current="Privacy policy" />
       <Heading level={1}>Privacy policy</Heading>
       <div className={longText.text}>
         <div className={longText.note}>

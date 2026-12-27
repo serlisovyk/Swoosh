@@ -1,6 +1,5 @@
-import Link from 'next/link'
-import { Breadcrumbs } from '@swoosh/ui'
 import { FavoriteButton, ProductBadges } from '@/features/products'
+import { PageBreadcrumbs } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { HOME_LINK } from '@/shared/constants'
 import { getProduct } from '../../api'
@@ -38,7 +37,7 @@ export async function ProductContent({ params }: ProductScreenProps) {
 
   return (
     <>
-      <Breadcrumbs as={Link} links={links} current={name} />
+      <PageBreadcrumbs links={links} current={name} />
       <article className={styles.product}>
         <div className={styles.media}>
           <ProductGallery photos={readyPhotos} />

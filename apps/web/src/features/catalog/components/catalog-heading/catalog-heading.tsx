@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { Heading } from '@swoosh/ui'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { formatProductCount } from '../../utils'
 import { SEARCH_PAGE_NAME } from '../../constants'
@@ -23,7 +23,7 @@ export function CatalogHeading({
 
   return (
     <>
-      <Breadcrumbs as={Link} links={links} current={current} />
+      <PageBreadcrumbs links={links} current={current} />
       <div className={styles.title}>
         <Heading level={1}>{title}</Heading>
         {total !== undefined && (

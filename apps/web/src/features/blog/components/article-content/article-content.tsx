@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { formatDate } from '@swoosh/shared'
-import { Badge, Breadcrumbs, Heading } from '@swoosh/ui'
+import { Badge, Heading } from '@swoosh/ui'
 import { NewsletterCard } from '@/features/newsletter'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { getArticle, getArticleTopics } from '../../api'
 import { getBlogHref, getTopicLinks } from '../../utils'
@@ -34,7 +35,7 @@ export async function ArticleContent({ params }: ArticleScreenProps) {
 
   return (
     <>
-      <Breadcrumbs as={Link} links={[HOME_LINK, BLOG_LINK]} current={title} />
+      <PageBreadcrumbs links={[HOME_LINK, BLOG_LINK]} current={title} />
       <div className={styles.layout}>
         <article className={styles.article}>
           <Heading level={1}>{title}</Heading>

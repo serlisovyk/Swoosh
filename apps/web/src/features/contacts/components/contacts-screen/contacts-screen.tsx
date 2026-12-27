@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { Suspense } from 'react'
-import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { Heading } from '@swoosh/ui'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { ShopContacts } from '../shop-contacts'
 import { ContactSection } from './contact-section'
@@ -12,7 +12,7 @@ export function ContactsScreen() {
   return (
     <div className={styles.screen}>
       <div className={styles.title}>
-        <Breadcrumbs as={Link} links={[HOME_LINK]} current={title} />
+        <PageBreadcrumbs links={[HOME_LINK]} current={title} />
         <Heading level={1}>{title}</Heading>
       </div>
       <Suspense fallback={<p className={styles.loading}>Loading the shops…</p>}>

@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { Breadcrumbs, Heading } from '@swoosh/ui'
+import { Heading } from '@swoosh/ui'
+import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { CustomOrderPanel } from '../custom-order-panel'
 import { OrderConditions } from './order-conditions'
@@ -10,7 +10,7 @@ export function CustomOrderScreen() {
 
   return (
     <div className={styles.screen}>
-      <Breadcrumbs as={Link} links={[HOME_LINK]} current={title} />
+      <PageBreadcrumbs links={[HOME_LINK]} current={title} />
       <Heading level={1}>{title}</Heading>
       <p className={styles.intro}>
         Looking for a pair that you cannot find in our catalog? Tell us which
