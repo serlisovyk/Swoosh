@@ -49,6 +49,9 @@ tests. The pages are in `apps/web/e2e/pages.lighthouse.spec.ts`, the thresholds 
 - Accessibility and search below 90 fail the run. Before the launch the threshold becomes 100. It is
   not lowered to get a green run.
 - Speed only warns: the machines of CI are shared.
+- Lighthouse names itself in its user agent, as a robot does. Next then puts the title and the
+  description into `<head>` at once; a browser gets them later, in `<body>`, where Lighthouse does
+  not look.
 
 ## How
 
