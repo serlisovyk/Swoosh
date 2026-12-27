@@ -60,4 +60,5 @@ without being asked; the author confirms it.
 - [The shop lives on subdomains of serlisovyk.dev](2026-12-26-domain-and-addresses.md)
 - [The logo is one letter, not the two of the design](2026-12-27-single-letter-logo.md)
 - [The storefront sends security headers, without a policy for scripts](2026-12-27-security-headers.md)
+- [The first screen lets a visitor pick a color, not turn slides](2026-12-27-color-scene.md)
 - [Terraform describes Cloudflare, its state lies in R2](2026-12-27-terraform.md)

@@ -28,7 +28,7 @@ Where the storefront differs from its design on purpose. Reasons are in `ai/deci
 - Cards have no bag button, a size is needed first, and no dashes to switch photos.
 - A row of cards or articles is cut at the edge of the content column, not of the window.
 - The text about the shop is not folded.
-- The slides of the first screen keep arrows and a column of dots at every width.
+- The first screen is not a slider: a visitor picks a color, and the shoe and the background change.
 
 ## Catalog, search and product
 

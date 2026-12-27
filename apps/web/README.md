@@ -10,7 +10,8 @@ layout follows a Figma design almost one to one, from a phone to a wide screen.
 
 ## ✨ Features
 
-- A home page with a slider, collections of products, banners and the latest articles
+- A home page where a color changes the first screen, with collections of products, banners and the
+  latest articles
 - A catalog with search, sorting, pages and filters kept in the address, so a link opens the same
   products
 - A product page with photos, colors, sizes, a size guide, similar products and reviews, which a
@@ -189,10 +190,10 @@ The reasons are in [`ai/decisions/`](../../ai/decisions/README.md).
 
 ## 📷 Pictures
 
-`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They and
-`link-preview.jpg`, the picture in the preview of a link, are made of photos of
-[Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), licensed
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+`season-hit.webp`, `high-tops.webp` and `running.webp` of `public/home/` are temporary. They, the
+pictures of `public/hero/` and `link-preview.jpg`, the picture in the preview of a link, are made of
+photos of [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - Images: Amazon.com.
 - Dataset: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com),

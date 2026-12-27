@@ -11,7 +11,7 @@ restyled, and `@swoosh/ui` is a part of the portfolio.
 
 - Components are written in `@swoosh/ui` on top of what the browser offers, such as `<dialog>`.
 - A toast is our own component in `@swoosh/ui`, used by both front ends.
-- Sliders are built with CSS `scroll-snap`; we add only the arrows and the dots.
+- Sliders are built with CSS `scroll-snap`; we add only the arrows and the dashes.
 
 Rejected:
 
