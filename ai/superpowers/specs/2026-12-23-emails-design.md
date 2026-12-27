@@ -13,12 +13,11 @@ MY-840. What the shop's letters are and how they leave.
 - Every try carries the id of the job as its idempotency key, so Resend sends the letter once. It
   keeps a key for 24 hours, longer than the tries last.
 
-## Without an API key
+## In development
 
-Without `RESEND_API_KEY` the letter is written to `apps/api/.emails/` as `<job id>.html` and
-`<job id>.txt`, and the log names the file: nothing leaves the computer. This is how development and
-tests work. With the key the letter goes to its real recipient, also in development. Production does
-not start without the key and the sender address.
+A letter goes to its real recipient, as in production; the API does not start without the key and
+the sender address. To write to nobody, an account is made with a test address of Resend, see
+"Emails" in `apps/api/README.md`. Tests send nothing.
 
 ## The letter
 

@@ -74,7 +74,10 @@ WEB_SERVER_SECRET=<a long random string>
 
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
-MANAGER_EMAIL=manager@example.com
+MANAGER_EMAIL=delivered+manager@resend.dev
+
+RESEND_API_KEY=<API key of Resend>
+EMAIL_FROM=Swoosh Store <orders@<a domain verified in Resend>>
 
 S3_ENDPOINT=http://127.0.0.1:8334
 S3_REGION=us-east-1
@@ -103,8 +106,7 @@ same `WEB_SERVER_SECRET`, and its calls are not counted by the general limit, se
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md#limits). Without the
 variable every caller is counted.
 
-Without `RESEND_API_KEY` no letter leaves the computer: see [Emails](#emails). Production needs it
-and `EMAIL_FROM`.
+`RESEND_API_KEY` and `EMAIL_FROM` are filled from your own account: see [Emails](#emails).
 
 `MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form and
 about individual orders.
@@ -172,11 +174,18 @@ On AWS the access key also needs `s3:ListBucket` on the bucket: without it a mis
 
 ## Emails
 
-Letters leave as background jobs. Without `RESEND_API_KEY` each one is written to `.emails/` here as
-an HTML file and a text file, and the log names it: open the file in a browser. With the key
-[Resend](https://resend.com) sends it to its real recipient, also in development, and `EMAIL_FROM`
-must be an address of a domain verified there. The log of a refused letter has only the kind of the
-refusal; the reason is in the dashboard of Resend.
+Letters leave as background jobs through [Resend](https://resend.com), to their real recipients also
+in development. `RESEND_API_KEY` is a key with the right to send, `EMAIL_FROM` an address of a
+domain verified there.
+
+To write to nobody, sign up in the local shop with a test address of Resend,
+`delivered+<any name>@resend.dev`: the letter with its link is in the dashboard of Resend, under
+Emails. Resend refuses addresses of `example.com`, which the demo accounts have.
+
+The log of a refused letter has only the kind of the refusal; the reason is in the dashboard. The
+letter is tried again for about 15 hours.
+
+Without an account of Resend any made-up key lets the API start, and only the letters fail.
 
 ## Telegram
 
@@ -279,8 +288,9 @@ The image holds no settings and sets only `NODE_ENV=production`. To try it on th
 - every variable of [Environment](#environment) but `NODE_ENV`;
 - `DATABASE_URL=postgresql://swoosh:swoosh@postgres:5432/swoosh`: the address of the database of
   `pnpm db:up` inside its Docker network;
-- the variables of Resend and Stripe, which production requires. With made-up values the API starts,
-  but sends no letters and takes no payments.
+- the variables of Stripe, which production requires.
+
+With made-up values of Resend and Stripe the API starts, but sends no letters and takes no payments.
 
 ```bash
 docker run --rm --network swoosh_default --env-file .env.docker swoosh-api node node_modules/drizzle-kit/bin.js migrate
