@@ -75,7 +75,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/e2e`             | Playwright and Lighthouse, ports 4110, 3110 and 4120    |
 | `apps/web/public`          | Logo, icons, link picture, `llms.txt`, page pictures    |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
-| `packages/shared`          | `@swoosh/shared`: shop contacts, formats, API errors    |
+| `packages/shared`          | `@swoosh/shared`: contacts, formats, labels, API errors |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
 | `assets`                   | The demo of the root README                             |
