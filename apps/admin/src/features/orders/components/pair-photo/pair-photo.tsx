@@ -1,5 +1,5 @@
-import type { PairPhotoProps } from '../../../types'
-import styles from '../pairs-cell.module.css'
+import type { PairPhotoProps } from '../../types'
+import styles from './pair-photo.module.css'
 
 export function PairPhoto({ item }: PairPhotoProps) {
   const url = item.photo?.sizes[0]?.url
