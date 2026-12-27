@@ -19,7 +19,7 @@
   }
 }
 
-h3.heading {
+.empty .heading {
   --heading-line-height: 29px;
 
   font-size: var(--font-size-large);

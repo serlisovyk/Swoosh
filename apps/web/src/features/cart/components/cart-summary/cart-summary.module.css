@@ -16,3 +16,12 @@
   line-height: var(--line-height-small);
   color: var(--color-dark-red);
 }
+
+h2.heading {
+  --heading-line-height: 29px;
+
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--heading-line-height);
+  color: var(--color-dark-black);
+}

@@ -1,4 +1,5 @@
 export type { StorageName } from './browser-storage.types'
+export type { EmptyStateProps } from './empty-state.types'
 export type { LoadFailureProps } from './load-failure.types'
 export type {
   LinkImage,
