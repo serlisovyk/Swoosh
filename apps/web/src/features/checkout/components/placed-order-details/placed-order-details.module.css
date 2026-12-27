@@ -1,7 +1,6 @@
 .order {
   --order-width: 965px;
   --order-gap: 20px;
-  --thanks-background: #f9f9f9;
   --thanks-padding: 16px;
 
   display: flex;
@@ -21,7 +20,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-medium);
   text-align: center;
-  background-color: var(--thanks-background);
+  background-color: var(--color-snow);
 }
 
 h2.heading {

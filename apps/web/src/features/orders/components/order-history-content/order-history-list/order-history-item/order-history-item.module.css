@@ -74,12 +74,12 @@
   border: var(--history-border);
   font-size: var(--font-size-extra-small);
   font-weight: var(--font-weight-bold);
-  color: var(--color-light-orange);
+  color: var(--color-burnt-orange);
   text-decoration: none;
   text-transform: uppercase;
 
   &:hover {
-    background-color: var(--color-frost);
+    background-color: var(--color-snow);
   }
 
   @media (width >= 768px) {

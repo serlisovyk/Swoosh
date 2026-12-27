@@ -105,14 +105,13 @@
 }
 
 .note {
-  --note-background: #f9f9f9;
   --note-padding: 20px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--text-gap);
   padding: var(--note-padding);
-  background-color: var(--note-background);
+  background-color: var(--color-snow);
 
   @media (width >= 1200px) {
     --note-padding: 32px;

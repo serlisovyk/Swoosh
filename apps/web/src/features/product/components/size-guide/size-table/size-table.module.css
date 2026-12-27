@@ -1,7 +1,6 @@
 .table {
   --cell-height: 32px;
   --cell-padding: 4px;
-  --head-background: #f9f9f9;
 
   width: 100%;
   border-collapse: collapse;
@@ -16,7 +15,7 @@
   & th {
     font-weight: var(--font-weight-medium);
     color: var(--color-dark-black);
-    background-color: var(--head-background);
+    background-color: var(--color-snow);
   }
 }
 

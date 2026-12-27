@@ -17,7 +17,6 @@
 
   --add-gap: 20px;
   --circle-size: 60px;
-  --circle-background: #f9f9f9;
 
   display: flex;
   gap: var(--add-gap);
@@ -28,12 +27,12 @@
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-small);
-  color: var(--color-light-orange);
+  color: var(--color-burnt-orange);
   background: none;
   cursor: pointer;
 
   &:hover {
-    color: var(--color-dark-orange);
+    color: var(--color-dark-black);
   }
 }
 
@@ -43,5 +42,5 @@
   width: var(--circle-size);
   height: var(--circle-size);
   border-radius: 50%;
-  background-color: var(--circle-background);
+  background-color: var(--color-snow);
 }

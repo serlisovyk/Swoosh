@@ -1,14 +1,13 @@
 .payment {
   --payment-gap: 16px;
   --payment-padding: 16px;
-  --payment-background: #f9f9f9;
 
   display: grid;
   gap: var(--payment-gap);
   justify-items: center;
   padding: var(--payment-padding);
   text-align: center;
-  background-color: var(--payment-background);
+  background-color: var(--color-snow);
 }
 
 .notice {

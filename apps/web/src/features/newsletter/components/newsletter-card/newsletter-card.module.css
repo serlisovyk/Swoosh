@@ -1,5 +1,4 @@
 .card {
-  --card-background: #f9f9f9;
   --card-padding: 24px 20px;
   --card-gap: 12px;
 
@@ -7,7 +6,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--card-gap);
   padding: var(--card-padding);
-  background-color: var(--card-background);
+  background-color: var(--color-snow);
   text-align: center;
 }
 

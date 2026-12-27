@@ -38,11 +38,10 @@
 .drawer {
   --field-padding: 0 15px;
   --drawer-field-height: 70px;
-  --drawer-field-background: #f9f9f9;
 
   min-height: var(--drawer-field-height);
   border-bottom: var(--border-width) solid var(--color-light-grey);
-  background-color: var(--drawer-field-background);
+  background-color: var(--color-snow);
 }
 
 .drawer .submit {

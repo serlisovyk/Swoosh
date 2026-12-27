@@ -31,7 +31,6 @@ h1.number {
 
   --back-gap: 4px;
   --back-padding: 10px 16px;
-  --back-background: #f9f9f9;
 
   display: inline-flex;
   align-items: center;
@@ -43,7 +42,7 @@ h1.number {
   color: var(--color-dark-black);
   text-decoration: none;
   text-transform: uppercase;
-  background-color: var(--back-background);
+  background-color: var(--color-snow);
 
   &:hover {
     background-color: var(--color-frost);
