@@ -3,5 +3,6 @@ export {
   findCatalogSection,
   getCatalogHref,
   hasFilters,
+  isListVariant,
   readCatalogAddress,
 } from './catalog-address.utils'

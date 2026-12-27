@@ -3,6 +3,7 @@ export {
   findCatalogSection,
   getCatalogHref,
   hasFilters,
+  isListVariant,
   readCatalogAddress,
 } from './catalog-address'
 export { formatProductCount } from './product-count'

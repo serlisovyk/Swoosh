@@ -9,6 +9,7 @@ import { ROUTES } from '@/shared/config'
 import {
   CATALOG_SECTIONS,
   DEFAULT_PAGE_SIZE,
+  DEFAULT_SORT,
   FILTER_VALUES_MAX,
   MAX_PAGE,
   PAGE_NUMBER_PATTERN,
@@ -161,6 +162,22 @@ export function hasFilters(address: CatalogAddress) {
   appendFilters(searchParams, address)
 
   return searchParams.size > 0
+}
+
+export function isListVariant(address: CatalogAddress) {
+  const { section, search, category, sort, pageSize } = address
+
+  const isCategoryInSection =
+    category !== undefined && section.path !== ROUTES.CATALOG
+  const hasListFilters = hasFilters({ ...address, category: undefined })
+
+  return (
+    search !== undefined ||
+    isCategoryInSection ||
+    hasListFilters ||
+    sort !== DEFAULT_SORT ||
+    pageSize !== DEFAULT_PAGE_SIZE
+  )
 }
 
 export function changeAddress(
