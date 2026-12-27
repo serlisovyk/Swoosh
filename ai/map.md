@@ -85,7 +85,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `ai/rules/`                | What must hold in the code and the docs                 |
 | `ai/prompts/`              | First messages for agent sessions                       |
 | `ai/skills/`               | Playbooks; `.claude/skills/` only points to them        |
-| `ai/decisions/`            | Dated decisions with their reasons                      |
+| `ai/decisions/`            | Decisions with reasons; `ai/design-differences.md` too  |
 | `ai/superpowers/specs/`    | Designs                                                 |
 | `ai/superpowers/plans/`    | Plans of tasks                                          |
 
