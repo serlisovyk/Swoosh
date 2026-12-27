@@ -1,59 +1,78 @@
 # @swoosh/api
 
-The API of Swoosh Store: a Nest application in ES modules. It listens on the port from its
-environment, 4100 in development, and serves GraphQL at `/graphql`:
+👟 The GraphQL API of Swoosh Store, built with NestJS, PostgreSQL and Drizzle.
 
-```graphql
-{
-  system {
-    version
-    isDatabaseAvailable
-  }
-}
+It serves the storefront and already has the operations for the admin panel, which is a placeholder
+so far: the catalog, carts, orders with online payment, accounts, reviews, the blog and the forms of
+the site. A feature is a Nest module with its resolver, service and repository; what features share
+lies in `src/common` and `src/shared`.
+
+## ✨ Features
+
+- Accounts: registration, sessions in a cookie, email confirmation, password reset, a change of the
+  email, a deletion; the roles of a customer, a manager and an administrator
+- A catalog with categories, colors, sizes and stock, search, filters and similar products
+- Reviews with photos, checked by the staff before they are published
+- Favorites, and carts of guests and buyers
+- Promo codes: a percent or an amount, an end date, a minimum sum, a limit of uses
+- Orders of guests and buyers, pickup and a courier, statuses and history
+- Online payment through Stripe Checkout, refunds, a check of payments without a notification
+- Articles of the blog, contact requests, individual orders and newsletter subscriptions
+- Pictures uploaded straight to S3, with sizes in WebP
+- Letters, messages of a Telegram bot and cleanups as background jobs
+- Limits of calls, a captcha on registration, sign-in and checkout, one format of errors
+
+## 🧰 Tech Stack
+
+- Node.js 24, TypeScript, ES modules
+- NestJS 12 on Express, Apollo Server, class-validator
+- PostgreSQL 18, Drizzle, pg-boss
+- argon2, helmet, @nestjs/throttler, Cloudflare Turnstile
+- AWS SDK for S3, sharp
+- Stripe, Resend, React Email, Telegraf
+- Jest, SWC, Docker
+
+## 🏁 Quick Start
+
+After `pnpm install` in the root, create `.env` with the values of Environment Variables below. To
+start without accounts of your own, leave out the lines of Stripe and Telegram and make up a
+`RESEND_API_KEY`. Then run here:
+
+```bash
+pnpm db:up
+pnpm db:migrate
+pnpm --filter @swoosh/shared build
+pnpm dev
 ```
 
-`GET /` greets with the version of the API. Hosting checks the server with `GET /health`: 200 while
-the database answers, 503 when it does not. Neither needs a sign-in or has a limit of calls.
+The API answers at <http://localhost:4100>. A taken port is an error: the app does not move to
+another one. On Windows a program that listens on one address only, such as `127.0.0.1`, does not
+count as taking it, so both start.
 
-Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loads its scripts from
-`unpkg.com`. What a request may be, its limits, the captcha and what an error looks like:
-[the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md). Registration, login,
-the session cookie and who may call what:
-[accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md). Its removal by the
-owner: [deletion of an account](../../ai/superpowers/specs/2026-12-24-account-deletion-design.md). A
-forgotten password:
-[password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md). A new email:
-[change of the email](../../ai/superpowers/specs/2026-12-24-email-change-design.md). The profile,
-the address, the password and the users:
-[profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md). The proof that an
-email is the user's:
-[email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md). Pictures:
-[upload](../../ai/superpowers/specs/2026-12-23-uploads-design.md) and
-[photos of products](../../ai/superpowers/specs/2026-12-23-product-photos-design.md). The contact
-form: [contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md). Pickup
-and the courier: [delivery](../../ai/superpowers/specs/2026-12-23-delivery-design.md). Requests for
-a pair that the catalog does not have:
-[individual orders](../../ai/superpowers/specs/2026-12-23-individual-orders-design.md). Articles:
-[the blog](../../ai/superpowers/specs/2026-12-23-blog-design.md). Favorite products:
-[favorites](../../ai/superpowers/specs/2026-12-23-favorites-design.md). The cart:
-[cart](../../ai/superpowers/specs/2026-12-23-cart-design.md). The newsletter form:
-[newsletter](../../ai/superpowers/specs/2026-12-23-newsletter-design.md). Promo codes:
-[promo codes](../../ai/superpowers/specs/2026-12-23-promo-codes-design.md). Checkout:
-[orders](../../ai/superpowers/specs/2026-12-24-orders-design.md). Their history and statuses:
-[order statuses](../../ai/superpowers/specs/2026-12-24-order-statuses-design.md).
+## 📁 Project Structure
 
-A taken port is an error: the app does not move to another one. On Windows a program that listens on
-one address only, such as `127.0.0.1`, does not count as taking it, so both start.
+```text
+src/
+  common/        what Nest creates and features share: config, database, errors, jobs, email...
+  shared/        code without the container of Nest
+  modules/
+    identity/    accounts, sessions, users, the deletion of an account
+    catalog/     categories, products, reviews, favorites
+    sales/       carts, promo codes, delivery, orders, payments
+    forms/       contact requests, individual orders, the newsletter
+    platform/    uploads, photos, the version and the state of the server
+    blog/        articles
+    bot/         the answers of the Telegram bot
+  scripts/       commands run by hand
+tests/
+  unit/          tests without a database
+  integration/   tests with the database and the storage
+  support/       what the tests share
+drizzle/         SQL migrations
+schema.graphql   the GraphQL schema, written by `pnpm schema:write`
+```
 
-## Layout
-
-- `src/common`, `src/shared`: what every feature uses.
-- `src/modules`: the features, in the groups `identity`, `catalog`, `sales`, `forms` and `platform`;
-  the blog stands alone.
-- `src/scripts`: commands run by hand.
-- `tests`: `unit`, `integration` with the database, and `support`, what they share.
-
-## Environment
+## ⚙️ Environment Variables
 
 Create `.env` next to `.env.example`, which describes every variable. For development:
 
@@ -106,18 +125,18 @@ same `WEB_SERVER_SECRET`, and its calls are not counted by the general limit, se
 [the design](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md#limits). Without the
 variable every caller is counted.
 
-`RESEND_API_KEY` and `EMAIL_FROM` are filled from your own account: see [Emails](#emails).
+`RESEND_API_KEY` and `EMAIL_FROM` are filled from your own account: see [Emails](#-emails).
 
 `MANAGER_EMAIL` is the one address that gets the letters about requests from the contact form and
 about individual orders.
 
-The two variables of Stripe are filled from your own account: see [Payments](#payments). Outside
+The two variables of Stripe are filled from your own account: see [Payments](#-payments). Outside
 production leave both lines out to run without online payment. `STRIPE_API_URL` sends the calls to
 another address than the one of Stripe, as the browser tests of the storefront do with their
 stand-in.
 
-The two variables of Telegram are filled from your own bot: see [Telegram](#telegram). Leave both
-lines out, also in production, to have its messages in the log only.
+The two variables of Telegram are filled from your own bot: see [Telegram bot](#-telegram-bot).
+Leave both lines out, also in production, to have its messages in the log only.
 
 `S3_ENDPOINT` is left out for AWS S3, `WEB_SERVER_SECRET` and `STRIPE_API_URL` may be left out.
 Every other variable is required. With a missing or wrong one the app does not start and lists each
@@ -126,7 +145,7 @@ by name, without its value.
 Of an address only the origin is used. A browser lets only pages from `WEB_URL` and `ADMIN_URL` read
 the answers. The tests have their own values in `jest.setup.ts` and do not read `.env`.
 
-## Database
+## 🐘 Database
 
 PostgreSQL 18 runs in Docker from `deploy/docker-compose.dev.yml`, on port 5433 of this computer.
 Its data stays in a volume between runs. With `.env` in place, run here:
@@ -148,7 +167,7 @@ start, so its database user needs the right to create a schema.
 After a change of a table, `pnpm db:generate --name=<what-changes>` writes its SQL to `drizzle/`;
 read it and commit it. For SQL written by hand add `--custom`.
 
-## Files
+## 🪣 Files
 
 The browser sends a file straight to an S3 storage; the API only signs the link and checks what
 arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
@@ -175,7 +194,7 @@ rights on it.
 On AWS the access key also needs `s3:ListBucket` on the bucket: without it a missing object answers
 403 instead of 404.
 
-## Emails
+## 📧 Emails
 
 Letters leave as background jobs through [Resend](https://resend.com), to their real recipients also
 in development. `RESEND_API_KEY` is a key with the right to send, `EMAIL_FROM` an address of a
@@ -190,7 +209,7 @@ letter is tried again for about 15 hours.
 
 Without an account of Resend any made-up key lets the API start, and only the letters fail.
 
-## Telegram
+## 🤖 Telegram Bot
 
 A bot writes to one chat about the events of the shop: a registration, an order, its payment and
 refund, a question, an individual order and a review
@@ -219,7 +238,7 @@ tries again every minute.
 Without the two variables each message is only written to the log. The log of a failed message has
 the answer of Telegram, such as `401: Unauthorized` for a wrong token.
 
-## Payments
+## 💳 Payments
 
 An `ONLINE` order is paid on the page of
 [Stripe Checkout](https://docs.stripe.com/payments/checkout), in test mode only: no real money
@@ -241,7 +260,7 @@ Every 5 minutes the API asks Stripe about the payments that have no notification
 `stripe listen` a paid order becomes `PAID` some minutes later. The same job cancels an `ONLINE`
 order that was not paid in 2 hours. Without the two keys it does nothing.
 
-## Administrator
+## 👤 Administrator
 
 With the migrations applied and the project built by `pnpm build` in the root, run the command here
 with the email and the password of the first administrator in the environment. In a POSIX shell:
@@ -254,7 +273,7 @@ In PowerShell set `$env:ADMIN_EMAIL` and `$env:ADMIN_PASSWORD` first. The passwo
 characters and is stored only as an argon2 hash. The command also reads `.env`. When an
 administrator exists, it changes nothing.
 
-## Demo data
+## 👟 Demo Data
 
 `src/scripts/demo-data` is temporary: it fills the local shop while the site is built and is deleted
 once the real catalog is entered in the admin panel. Its photos are downloaded, not kept in git:
@@ -276,7 +295,7 @@ stays so: delete it in the admin panel first.
 The browser tests of the storefront put a few products of their own into an empty database with the
 same code, from `src/scripts/test-data`; that folder stays when the demo data is deleted.
 
-## Docker image
+## 🐳 Docker
 
 The `Dockerfile` here packs the API with its production packages, the migrations and the command of
 the first administrator. Build it in the root of the repository:
@@ -288,7 +307,7 @@ docker build -f apps/api/Dockerfile -t swoosh-api .
 The image holds no settings and sets only `NODE_ENV=production`. To try it on this computer, create
 `.env.docker` in the root, which git ignores:
 
-- every variable of [Environment](#environment) but `NODE_ENV`;
+- every variable of `.env` but `NODE_ENV`;
 - `DATABASE_URL=postgresql://swoosh:swoosh@postgres:5432/swoosh`: the address of the database of
   `pnpm db:up` inside its Docker network;
 - the variables of Stripe, which production requires.
@@ -309,16 +328,7 @@ A stopped API gives its running jobs up to 30 seconds to finish. Docker waits le
 then kills the container, hence `--stop-timeout`. While the database does not answer, a stop can
 take longer than that.
 
-## Logs
-
-Every answer has a number in `X-Request-Id`, and every line of that request carries it as
-`requestId`. A client may send its own number if it is a UUID. Each request gives one line: method,
-path without the query, status and time, never headers or bodies.
-
-In development the lines are colored text, otherwise JSON. `LOG_LEVEL` leaves out the lines below
-it; `silent` writes none. Passwords, tokens and cookies are censored by key in logged objects.
-
-## Commands
+## 🚀 Scripts
 
 Run them here. The app loads the compiled `@swoosh/shared`; from the root,
 `pnpm dev --filter=@swoosh/api...`, `pnpm build` and `pnpm test` compile it first.
@@ -331,3 +341,83 @@ Run them here. The app loads the compiled `@swoosh/shared`; from the root,
   needs neither `.env` nor a database. Run it after a change of the GraphQL schema and after a merge
   conflict in the file; `pnpm test` fails while the file is out of date. It needs the compiled
   `@swoosh/shared`, so on a fresh clone run `pnpm build` in the root first.
+
+## 🔌 API Endpoints
+
+Everything of the shop is one GraphQL endpoint; [`schema.graphql`](schema.graphql) describes every
+operation and field.
+
+```text
+POST /graphql                   the GraphQL API
+GET  /                          a greeting with the version
+GET  /health                    200 while the database answers, 503 when it does not
+POST /payments/stripe/webhook   notifications of Stripe
+```
+
+Outside production, open <http://localhost:4100/graphql> for GraphiQL, which loads its scripts from
+`unpkg.com`. The first query to try:
+
+```graphql
+{
+  system {
+    version
+    isDatabaseAvailable
+  }
+}
+```
+
+`GET /` and `GET /health` need no sign-in and have no limit of calls; hosting checks the server with
+the second.
+
+## ❌ Error Format
+
+Every GraphQL error has one shape:
+
+```json
+{
+  "errors": [
+    {
+      "message": "Validation failed",
+      "locations": [{ "line": 2, "column": 3 }],
+      "path": ["createContactRequest"],
+      "extensions": {
+        "code": "VALIDATION_FAILED",
+        "fields": { "name": "TOO_LONG", "email": "INVALID" }
+      }
+    }
+  ]
+}
+```
+
+A client reads `code`; `message` is for a developer. `fields` comes only with `VALIDATION_FAILED`,
+`retryAfter` with `TOO_MANY_REQUESTS`. All codes, the limits and the captcha are in the
+[design of errors](../../ai/superpowers/specs/2026-12-22-graphql-errors-design.md).
+
+## 📝 Logs
+
+Every answer has a number in `X-Request-Id`, and every line of that request carries it as
+`requestId`. A client may send its own number if it is a UUID. Each request gives one line: method,
+path without the query, status and time, never headers or bodies.
+
+In development the lines are colored text, otherwise JSON. `LOG_LEVEL` leaves out the lines below
+it; `silent` writes none. Passwords, tokens and cookies are censored by key in logged objects.
+
+## 🧱 Architecture Notes
+
+- The schema is built from the classes of Nest and committed. A unit test fails while the file is
+  out of date, and the front ends generate their types from it.
+- Every operation needs a sign-in unless it is marked `@Public()` or `@OptionalUser()`.
+- Letters, messages, sizes of photos and refunds are jobs of pg-boss in the same database: a failed
+  one is tried again.
+- The tests of the database run against a second PostgreSQL that lives in memory.
+
+How each part behaves, errors and edge cases included, is in its design:
+
+| Part     | Designs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accounts | [accounts and access](../../ai/superpowers/specs/2026-12-23-auth-design.md), [profile and users](../../ai/superpowers/specs/2026-12-23-profile-design.md), [email confirmation](../../ai/superpowers/specs/2026-12-23-email-confirmation-design.md), [password reset](../../ai/superpowers/specs/2026-12-23-password-reset-design.md), [change of the email](../../ai/superpowers/specs/2026-12-24-email-change-design.md), [deletion](../../ai/superpowers/specs/2026-12-24-account-deletion-design.md) |
+| Catalog  | [categories](../../ai/superpowers/specs/2026-12-23-categories-design.md), [products](../../ai/superpowers/specs/2026-12-23-products-design.md), [catalog](../../ai/superpowers/specs/2026-12-23-catalog-design.md), [photos](../../ai/superpowers/specs/2026-12-23-product-photos-design.md), [favorites](../../ai/superpowers/specs/2026-12-23-favorites-design.md)                                                                                                                                     |
+| Reviews  | [reviews](../../ai/superpowers/specs/2026-12-24-reviews-design.md), [photos](../../ai/superpowers/specs/2026-12-24-review-photos-design.md), [ratings](../../ai/superpowers/specs/2026-12-24-ratings-design.md)                                                                                                                                                                                                                                                                                          |
+| Sales    | [cart](../../ai/superpowers/specs/2026-12-23-cart-design.md), [promo codes](../../ai/superpowers/specs/2026-12-23-promo-codes-design.md), [delivery](../../ai/superpowers/specs/2026-12-23-delivery-design.md), [orders](../../ai/superpowers/specs/2026-12-24-orders-design.md), [order statuses](../../ai/superpowers/specs/2026-12-24-order-statuses-design.md), [payments](../../ai/superpowers/specs/2026-12-24-payments-design.md)                                                                 |
+| Forms    | [contact requests](../../ai/superpowers/specs/2026-12-23-contact-requests-design.md), [individual orders](../../ai/superpowers/specs/2026-12-23-individual-orders-design.md), [newsletter](../../ai/superpowers/specs/2026-12-23-newsletter-design.md)                                                                                                                                                                                                                                                   |
+| Other    | [blog](../../ai/superpowers/specs/2026-12-23-blog-design.md), [uploads](../../ai/superpowers/specs/2026-12-23-uploads-design.md), [emails](../../ai/superpowers/specs/2026-12-23-emails-design.md), [Telegram bot](../../ai/superpowers/specs/2026-12-26-telegram-design.md)                                                                                                                                                                                                                             |
