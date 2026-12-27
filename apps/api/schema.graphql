@@ -712,6 +712,91 @@ input FavoritesInput {
   pageSize: Int! = 20
 }
 
+type GuestOrder {
+  """When the order was placed"""
+  createdAt: DateTime!
+
+  """How the order reaches the buyer"""
+  deliveryMethod: DeliveryMethod!
+
+  """The price of the delivery in whole cents"""
+  deliveryPrice: Int!
+
+  """What the sale prices took off, in whole cents"""
+  discount: Float!
+
+  """The UUID of the order"""
+  id: ID!
+
+  """What was ordered, with the prices of that time"""
+  items: [OrderDetailsItem!]!
+
+  """The number shown to people"""
+  number: Int!
+
+  """How the buyer chose to pay"""
+  paymentMethod: PaymentMethod!
+
+  """The state of the online payment; null when nothing is paid online"""
+  paymentStatus: PaymentStatus
+
+  """What the promo code took off, in whole cents"""
+  promoDiscount: Float!
+
+  """The shop to pick the order up in; null for a courier"""
+  shop: OrderShop
+
+  """How far the order is"""
+  status: OrderStatus!
+
+  """
+  What the items cost without the sale and the promo code, in whole cents
+  """
+  subtotal: Float!
+
+  """What the buyer pays, delivery included, in whole cents"""
+  total: Float!
+}
+
+input GuestOrdersInput {
+  """Only orders delivered in this way; null for all"""
+  deliveryMethod: DeliveryMethod
+
+  """The whole number of one order; null for all"""
+  number: Int
+
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+
+  """Only orders paid in this way; null for all"""
+  paymentMethod: PaymentMethod
+
+  """Only orders whose online payment is in this state; null for all"""
+  paymentStatus: PaymentStatus
+
+  """The order of the list; null for the newest first"""
+  sort: OrderSort
+
+  """Only orders of this status; null for all"""
+  status: OrderStatus
+}
+
+type GuestOrdersPage {
+  """The orders of this page"""
+  items: [GuestOrder!]!
+
+  """
+  Every status with its count under the search and the filters; the chosen status does not narrow them
+  """
+  statusCounts: [OrderStatusCount!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
 type IndividualOrder {
   """When the request was sent"""
   createdAt: DateTime!
@@ -2225,6 +2310,14 @@ type Query {
     """Which page"""
     input: FavoritesInput!
   ): CatalogPage!
+
+  """
+  All orders without the data of buyers, the newest first unless sorted; open to anyone
+  """
+  guestOrders(
+    """The page to read and what to look for"""
+    input: GuestOrdersInput!
+  ): GuestOrdersPage!
 
   """
   The requests for individual orders, the newest first; for managers and administrators

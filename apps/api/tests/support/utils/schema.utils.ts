@@ -1,6 +1,11 @@
 import { GraphQLSchemaHost } from '@nestjs/graphql'
 import { jest } from '@jest/globals'
-import { printSchema } from 'graphql'
+import {
+  getNamedType,
+  isObjectType,
+  printSchema,
+  type GraphQLType,
+} from 'graphql'
 import { createApp } from '@/app.factory'
 import { JobsService } from '@/common/jobs'
 
@@ -22,4 +27,16 @@ export async function printApiSchema(): Promise<string> {
 
     jest.restoreAllMocks()
   }
+}
+
+export function toSelection(type: GraphQLType | undefined): string {
+  const named = getNamedType(type)
+
+  if (!isObjectType(named)) return ''
+
+  const fields = Object.values(named.getFields()).map(
+    (field) => `${field.name}${toSelection(field.type)}`,
+  )
+
+  return ` { ${fields.join(' ')} }`
 }

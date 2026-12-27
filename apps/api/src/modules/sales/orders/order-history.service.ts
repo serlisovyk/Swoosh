@@ -5,18 +5,21 @@ import { UsersService, type User } from '@/modules/identity/users'
 import { OrdersRepository } from './orders.repository'
 import type {
   AdminOrdersInput,
+  GuestOrdersInput,
   MyOrdersInput,
   OrderRequestInput,
   OrderTokenInput,
 } from './orders.input'
 import type {
   AdminOrder,
+  GuestOrdersPage,
   Order,
   OrderDetails,
   OrderDetailsPage,
   OrderStatusAuthor,
 } from './orders.models'
 import {
+  toGuestOrder,
   toOrder,
   toOrderDetails,
   toOrdersWithItems,
@@ -70,7 +73,15 @@ export class OrderHistoryService {
     return toOrder(order)
   }
 
-  async findPage(input: AdminOrdersInput): Promise<OrderDetailsPage> {
+  async findPageForGuest(input: GuestOrdersInput): Promise<GuestOrdersPage> {
+    const { items, total, statusCounts } = await this.findPage(input)
+
+    return { items: items.map(toGuestOrder), total, statusCounts }
+  }
+
+  async findPage(
+    input: AdminOrdersInput | GuestOrdersInput,
+  ): Promise<OrderDetailsPage> {
     const { status, ...filter } = input
 
     const [{ items: rows, total }, counts] = await Promise.all([

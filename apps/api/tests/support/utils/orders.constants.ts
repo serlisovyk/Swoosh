@@ -98,3 +98,24 @@ export const ADMIN_ORDER_LIST = `query ($input: AdminOrdersInput!) {
     items { id total items { name photo { alt sizes { width height } } } }
   }
 }`
+
+export const PERSONAL_ORDER = {
+  ...COURIER_ORDER,
+  firstName: 'Zelda',
+  lastName: 'Quillfeather',
+  email: 'zelda@example.org',
+  phone: '12027700999',
+  comment: 'Ring the blue doorbell',
+  shopId: undefined,
+  paymentMethod: 'CASH',
+  address: {
+    company: 'Umbrella Works',
+    region: 'Vermontshire',
+    city: 'Brookhollow',
+    street: 'Larkspur Lane',
+    house: 'Flat 77 by the mill',
+    postalCode: 'QX-90817',
+  },
+}
+
+export const PERSONAL_PROMO_CODE = 'ZELDAONLY'

@@ -13,6 +13,7 @@ import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import {
   AdminOrdersInput,
+  GuestOrdersInput,
   MyOrdersInput,
   OrderInput,
   OrderRequestInput,
@@ -21,12 +22,14 @@ import {
 } from './orders.input'
 import {
   AdminOrder,
+  GuestOrdersPage,
   Order,
   OrderDetails,
   OrderDetailsPage,
   OrdersPage,
 } from './orders.models'
 import {
+  GUEST_ORDERS_LIMIT,
   ORDER_BY_REQUEST_LIMIT,
   ORDER_BY_TOKEN_LIMIT,
 } from './orders.constants'
@@ -68,6 +71,19 @@ export class OrdersResolver {
     input: AdminOrdersInput,
   ): Promise<OrderDetailsPage> {
     return this.orderHistoryService.findPage(input)
+  }
+
+  @Public()
+  @Throttle({ default: GUEST_ORDERS_LIMIT })
+  @Query(() => GuestOrdersPage, {
+    description:
+      'All orders without the data of buyers, the newest first unless sorted; open to anyone',
+  })
+  guestOrders(
+    @Args('input', { description: 'The page to read and what to look for' })
+    input: GuestOrdersInput,
+  ): Promise<GuestOrdersPage> {
+    return this.orderHistoryService.findPageForGuest(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

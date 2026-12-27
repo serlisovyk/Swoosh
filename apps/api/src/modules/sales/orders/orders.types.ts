@@ -61,6 +61,7 @@ export interface OrderProof {
 export interface OrderFilter {
   status?: OrderStatus | null
   search?: string | null
+  number?: number | null
   paymentStatus?: PaymentStatus | null
   paymentMethod?: PaymentMethod | null
   deliveryMethod?: DeliveryMethod | null

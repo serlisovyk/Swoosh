@@ -1,4 +1,12 @@
-import { Field, Float, ID, InputType, PickType } from '@nestjs/graphql'
+import {
+  Field,
+  Float,
+  ID,
+  InputType,
+  Int,
+  OmitType,
+  PickType,
+} from '@nestjs/graphql'
 import { Transform, Type } from 'class-transformer'
 import {
   IsEnum,
@@ -42,7 +50,7 @@ import {
   type PaymentMethod,
   type PaymentStatus,
 } from './orders.enums'
-import { ORDER_TOKEN_MAX_LENGTH } from './orders.constants'
+import { ORDER_NUMBER_MAX, ORDER_TOKEN_MAX_LENGTH } from './orders.constants'
 
 @InputType()
 export class OrderAddressInput {
@@ -228,4 +236,19 @@ export class AdminOrdersInput extends PaginationInput {
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)
   search?: string | null
+}
+
+@InputType()
+export class GuestOrdersInput extends OmitType(AdminOrdersInput, [
+  'search',
+] as const) {
+  @Field(() => Int, {
+    nullable: true,
+    description: 'The whole number of one order; null for all',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(ORDER_NUMBER_MAX)
+  number?: number | null
 }

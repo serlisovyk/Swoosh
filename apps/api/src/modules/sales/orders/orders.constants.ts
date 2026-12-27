@@ -10,6 +10,8 @@ export const FIRST_ORDER_NUMBER = 10_001
 
 export const ORDER_TOKEN_MAX_LENGTH = 64
 
+export const ORDER_NUMBER_MAX = 2_147_483_647
+
 export const ORDER_NUMBER_SEARCH_PATTERN = /^\d{1,9}$/
 
 export const ORDER_STATUS_TRANSITIONS = {
@@ -49,3 +51,5 @@ export const PAYMENT_LABELS = {
 export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
 
 export const ORDER_BY_REQUEST_LIMIT = { limit: 30, ttl: minutes(1) }
+
+export const GUEST_ORDERS_LIMIT = { limit: 30, ttl: minutes(1) }

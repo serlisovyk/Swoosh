@@ -231,3 +231,29 @@ export class AdminOrder extends OrderDetails {
   })
   statusChangedBy!: OrderStatusAuthor | null
 }
+
+@ObjectType()
+export class GuestOrder extends PickType(OrderDetails, [
+  'id',
+  'number',
+  'createdAt',
+  'status',
+  'paymentMethod',
+  'paymentStatus',
+  'deliveryMethod',
+  'shop',
+  'items',
+  'subtotal',
+  'discount',
+  'promoDiscount',
+  'deliveryPrice',
+  'total',
+] as const) {}
+
+@ObjectType()
+export class GuestOrdersPage extends OmitType(OrderDetailsPage, [
+  'items',
+] as const) {
+  @Field(() => [GuestOrder], { description: 'The orders of this page' })
+  items!: GuestOrder[]
+}

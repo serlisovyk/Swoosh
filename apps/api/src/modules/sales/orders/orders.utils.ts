@@ -14,7 +14,12 @@ import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
-import type { Order, OrderDetails, OrderStatusCount } from './orders.models'
+import type {
+  GuestOrder,
+  Order,
+  OrderDetails,
+  OrderStatusCount,
+} from './orders.models'
 import {
   ORDER_SORT,
   ORDER_STATUS,
@@ -106,6 +111,40 @@ export function toOrderDetails(
   return { ...toOrderFields(order, items), items: lines, address }
 }
 
+export function toGuestOrder({
+  id,
+  number,
+  createdAt,
+  status,
+  paymentMethod,
+  paymentStatus,
+  deliveryMethod,
+  shop,
+  items,
+  subtotal,
+  discount,
+  promoDiscount,
+  deliveryPrice,
+  total,
+}: OrderDetails): GuestOrder {
+  return {
+    id,
+    number,
+    createdAt,
+    status,
+    paymentMethod,
+    paymentStatus,
+    deliveryMethod,
+    shop,
+    items,
+    subtotal,
+    discount,
+    promoDiscount,
+    deliveryPrice,
+    total,
+  }
+}
+
 export function toOrdersWithItems(
   rows: OrderRow[],
   items: OrderItemRow[],
@@ -176,12 +215,14 @@ export function isOwnedBy({
 export function toListFilter({
   status,
   search,
+  number,
   paymentStatus,
   paymentMethod,
   deliveryMethod,
 }: OrderFilter): SQL | undefined {
   const byStatus = status ? eq(orders.status, status) : undefined
   const bySearch = search ? isFoundBy(search) : undefined
+  const byNumber = number ? eq(orders.number, number) : undefined
   const byPaymentStatus = paymentStatus
     ? eq(orders.paymentStatus, paymentStatus)
     : undefined
@@ -195,6 +236,7 @@ export function toListFilter({
   return and(
     byStatus,
     bySearch,
+    byNumber,
     byPaymentStatus,
     byPaymentMethod,
     byDeliveryMethod,
