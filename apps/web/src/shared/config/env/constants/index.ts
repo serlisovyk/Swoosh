@@ -1,1 +1,1 @@
-export { HEADER_VALUE_PATTERN, WEB_PROTOCOL } from './env.constants'
+export { HEADER_VALUE_PATTERN } from './env.constants'

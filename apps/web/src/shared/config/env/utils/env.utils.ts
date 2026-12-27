@@ -1,10 +1,5 @@
-import { HEADER_VALUE_PATTERN, WEB_PROTOCOL } from '../constants'
-
-export function readVariable(name: string, value: string | undefined): string {
-  if (!value) throw new Error(`Environment variable ${name} is not set`)
-
-  return value
-}
+import { readVariable } from '@swoosh/shared'
+import { HEADER_VALUE_PATTERN } from '../constants'
 
 export function readHeaderValue(
   name: string,
@@ -19,20 +14,4 @@ export function readHeaderValue(
   }
 
   return text
-}
-
-export function readOrigin(name: string, value: string | undefined): string {
-  const text = readVariable(name, value)
-
-  const address = URL.canParse(text) ? new URL(text) : undefined
-
-  const webProtocols: string[] = Object.values(WEB_PROTOCOL)
-
-  if (!address || !webProtocols.includes(address.protocol)) {
-    throw new Error(
-      `Environment variable ${name} is not an http or https address`,
-    )
-  }
-
-  return address.origin
 }

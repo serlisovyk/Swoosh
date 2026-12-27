@@ -1,4 +1,5 @@
-import { readHeaderValue, readOrigin, readVariable } from '../utils'
+import { readOrigin, readVariable } from '@swoosh/shared'
+import { readHeaderValue } from '../utils'
 
 export function readPublicEnv() {
   return {

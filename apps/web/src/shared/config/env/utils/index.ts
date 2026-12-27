@@ -1,1 +1,1 @@
-export { readHeaderValue, readOrigin, readVariable } from './env.utils'
+export { readHeaderValue } from './env.utils'

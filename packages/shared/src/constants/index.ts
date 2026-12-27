@@ -47,6 +47,7 @@ export {
 } from './field-limits'
 export { INNER_ADDRESS_PATTERN } from './address.constants'
 export { CAPTCHA_TOKEN_HEADER } from './captcha.constants'
+export { WEB_PROTOCOL } from './env.constants'
 export { CENTS_IN_DOLLAR } from './format.constants'
 export { PAGE_NUMBER_MAX } from './page.constants'
 export {

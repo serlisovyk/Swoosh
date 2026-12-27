@@ -65,4 +65,6 @@ export {
   formatDate,
   isInnerAddress,
   readPageNumber,
+  readOrigin,
+  readVariable,
 } from './utils'
