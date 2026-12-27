@@ -21,6 +21,9 @@ Every page of the storefront has them. The look follows the Figma design at 360,
 - Three columns of links: open from 768, three closed sections below it.
 - A title and a line of the newsletter; the form is not there yet.
 - A bottom line with the year, the shop and the privacy policy.
+- Under it, on every page: "Serhii Lisovyk · 2026" with the icon of GitHub, which leads to the
+  repository, and below "This is a demo project, not a real shop. Orders are not delivered and no
+  money is taken." The design does not have this part.
 
 ## Current section
 
