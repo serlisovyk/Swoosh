@@ -234,6 +234,24 @@ describe('SignInScreen', () => {
     await waitFor(() => expect(document.activeElement).toBe(getEmail()))
   })
 
+  test('says that the buyer is unknown after a sign-in and asks again', async () => {
+    const page = await renderForm('/sign-in?returnTo=%2Fcart')
+    page.answer.mockReturnValueOnce(LOGGED_IN_ANSWER)
+    page.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
+    page.answer.mockReturnValue(JANE_ANSWER)
+
+    submit()
+
+    const alert = await screen.findByRole('alert')
+
+    expect(alert.textContent).toContain('cannot be reached')
+    expect(replace).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+
+    await waitFor(() => expect(replace.mock.calls).toEqual([['/cart']]))
+  })
+
   test('has the form when the shop cannot be reached', async () => {
     window.history.replaceState(null, '', '/sign-in')
 
