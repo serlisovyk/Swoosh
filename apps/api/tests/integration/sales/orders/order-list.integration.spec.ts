@@ -10,6 +10,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { ProductPhotosRepository } from '@/modules/catalog/products/photos'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
@@ -75,6 +76,8 @@ describe('the list of orders of the admin panel', () => {
     acceptEveryCall()
 
     await removeSalesData(app)
+    await query('delete from product_photos')
+    await query('delete from files')
     await query('update product_sizes set stock = 50')
   })
 
@@ -98,6 +101,27 @@ describe('the list of orders of the admin panel', () => {
 
   async function change(id: string, assignments: string): Promise<void> {
     await query(`update orders set ${assignments} where id = $1`, [id])
+  }
+
+  async function addPhotos(): Promise<void> {
+    const sizes = [{ targetWidth: 360, width: 360, height: 240 }]
+
+    await query(
+      `with file as (
+         insert into files (key, content_type, size, state)
+         select key, 'image/png', 1, 'USED'
+         from unnest(array['a', 'b', 'c']) key
+         returning id, key
+       )
+       insert into product_photos (product_id, file_id, alt, position, state,
+         sizes)
+       select products.id, file.id, file.key,
+         array_position(array['a', 'b', 'c'], file.key),
+         case file.key when 'a' then 'PENDING' else 'READY' end::photo_state,
+         $1::jsonb
+       from products, file where products.name = 'Air Max'`,
+      [JSON.stringify(sizes)],
+    )
   }
 
   async function addLine(
@@ -311,6 +335,46 @@ describe('the list of orders of the admin panel', () => {
 
     test('gives zero of each when nothing is found', async () => {
       expect(await ask({ search: 'nobody' })).toMatchObject(counted(0, 0, 0))
+    })
+  })
+
+  describe('photos', () => {
+    test('gives each pair the first ready photo, or null', async () => {
+      await addPhotos()
+      const id = await order()
+      await addLine(id, 'Forum', 1000)
+
+      const photo = { alt: 'b', sizes: [{ width: 360, height: 240 }] }
+
+      expect(await ask()).toMatchObject({
+        data: {
+          adminOrders: {
+            items: [
+              {
+                items: [
+                  { name: 'Air Max', photo },
+                  { name: 'Forum', photo: null },
+                ],
+              },
+            ],
+          },
+        },
+      })
+    })
+
+    test('reads the photos of a page with one query', async () => {
+      await addPhotos()
+      await order()
+      await order()
+
+      const find = jest.spyOn(
+        app.get(ProductPhotosRepository),
+        'findByProductIds',
+      )
+
+      await ask()
+
+      expect(find).toHaveBeenCalledTimes(1)
     })
   })
 

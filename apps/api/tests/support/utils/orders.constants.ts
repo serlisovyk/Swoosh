@@ -95,6 +95,6 @@ export const ADMIN_ORDER_LIST = `query ($input: AdminOrdersInput!) {
   adminOrders(input: $input) {
     total
     statusCounts { status count }
-    items { id total }
+    items { id total items { name photo { alt sizes { width height } } } }
   }
 }`

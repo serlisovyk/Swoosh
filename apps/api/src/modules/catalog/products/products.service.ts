@@ -15,9 +15,10 @@ import type {
   StockInput,
   UpdateProductInput,
 } from './products.input'
-import type { Product, ProductSize } from './products.models'
+import type { Product, ProductPhoto, ProductSize } from './products.models'
 import {
   findLeftOutSizeIds,
+  findMainPhoto,
   toChangedSizes,
   toReturnedSizes,
   toProducts,
@@ -65,6 +66,14 @@ export class ProductsService {
     const photos = await this.productPhotosService.findByProductIds(productIds)
 
     return toSizesWithProducts(rows, photos)
+  }
+
+  async findMainPhotos(
+    productIds: string[],
+  ): Promise<Map<string, ProductPhoto | null>> {
+    const photos = await this.productPhotosService.findByProductIds(productIds)
+
+    return new Map(productIds.map((id) => [id, findMainPhoto(photos, id)]))
   }
 
   async findSlugsOnSale(productIds: string[]): Promise<Map<string, string>> {

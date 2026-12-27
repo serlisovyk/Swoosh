@@ -1411,6 +1411,9 @@ type OrderDetailsItem {
   """
   oldPrice: Int
 
+  """The main photo of the product now; null when it has none"""
+  photo: CatalogPhoto
+
   """The price of a pair when the order was placed, in whole cents"""
   price: Int!
 

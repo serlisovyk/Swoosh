@@ -8,6 +8,7 @@ import {
   PickType,
 } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
+import { CatalogPhoto } from '@/modules/catalog/products'
 import { Address, User } from '@/modules/identity/users'
 import { CartItem } from '@/modules/sales/cart'
 import {
@@ -148,6 +149,12 @@ export class OrderDetailsItem extends OrderItem {
       'The slug of the product now; null when it is no longer on sale',
   })
   productSlug!: string | null
+
+  @Field(() => CatalogPhoto, {
+    nullable: true,
+    description: 'The main photo of the product now; null when it has none',
+  })
+  photo!: CatalogPhoto | null
 }
 
 @ObjectType()

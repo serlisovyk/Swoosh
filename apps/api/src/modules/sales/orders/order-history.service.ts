@@ -123,9 +123,12 @@ export class OrderHistoryService {
       items.map(({ productId }) => productId),
     )
 
-    const slugs = await this.productsService.findSlugsOnSale(productIds)
+    const [slugs, photos] = await Promise.all([
+      this.productsService.findSlugsOnSale(productIds),
+      this.productsService.findMainPhotos(productIds),
+    ])
 
-    return orders.map((order) => toOrderDetails(order, slugs))
+    return orders.map((order) => toOrderDetails(order, slugs, photos))
   }
 
   private async loadFirstDetails(rows: OrderRow[]): Promise<OrderDetails> {

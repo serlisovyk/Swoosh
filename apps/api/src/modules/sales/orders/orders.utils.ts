@@ -9,6 +9,7 @@ import {
   sql,
   type SQL,
 } from 'drizzle-orm'
+import type { CatalogPhoto } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
@@ -86,10 +87,12 @@ export function toOrder({ order, items }: OrderWithItems): Order {
 export function toOrderDetails(
   { order, items }: OrderWithItems,
   slugByProductId: Map<string, string>,
+  photoByProductId: Map<string, CatalogPhoto | null>,
 ): OrderDetails {
   const lines = items.map((item) => ({
     ...toOrderItem(item),
     productSlug: slugByProductId.get(item.productId) ?? null,
+    photo: photoByProductId.get(item.productId) ?? null,
   }))
 
   const { company, region, city, street, house, postalCode } = order
