@@ -1,3 +1,4 @@
+export type { AddressParts } from './address.types'
 export type {
   ErrorCode,
   ErrorExtensions,

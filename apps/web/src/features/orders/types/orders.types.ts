@@ -16,8 +16,6 @@ export type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
 
 export type DetailedOrder = OrderPageFieldsFragment
 
-export type OrderAddress = NonNullable<DetailedOrder['address']>
-
 export type PaymentState = (typeof PAYMENT_STATE)[keyof typeof PAYMENT_STATE]
 
 export interface OrderTableItem {

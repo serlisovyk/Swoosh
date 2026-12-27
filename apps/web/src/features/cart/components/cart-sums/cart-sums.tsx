@@ -1,5 +1,4 @@
-import { formatPrice } from '@swoosh/shared'
-import { formatDeliveryPrice } from '../../utils'
+import { formatDeliveryPrice, formatPrice } from '@swoosh/shared'
 import type { CartSumsProps } from '../../types'
 import styles from './cart-sums.module.css'
 

@@ -1,4 +1,4 @@
-import { formatPrice } from '@swoosh/shared'
+import { formatDeliveryPrice, formatPrice } from '@swoosh/shared'
 import {
   DELIVERY_METHOD_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -60,7 +60,7 @@ export function OrderTable({ order }: OrderTableProps) {
         )}
         <tr>
           <th scope="row">Delivery:</th>
-          <td>{deliveryPrice > 0 ? formatPrice(deliveryPrice) : 'Free'}</td>
+          <td>{formatDeliveryPrice(deliveryPrice)}</td>
         </tr>
         <tr>
           <th scope="row">Delivery method:</th>

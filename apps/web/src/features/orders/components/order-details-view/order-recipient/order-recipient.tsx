@@ -1,6 +1,6 @@
+import { toAddressLine } from '@swoosh/shared'
 import { Icon } from '@swoosh/ui'
 import { visuallyHidden } from '@/shared/styles'
-import { toAddressLine } from '../../../utils'
 import type { OrderRecipientProps } from '../../../types'
 import styles from './order-recipient.module.css'
 

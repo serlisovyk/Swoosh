@@ -1,5 +1,5 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
-import { formatDeliveryPrice } from '@/features/cart'
+import { formatDeliveryPrice } from '@swoosh/shared'
 import {
   DeliveryMethod,
   PaymentMethod,

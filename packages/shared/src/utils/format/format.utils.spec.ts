@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { formatDate, formatPrice } from './format.utils'
+import { formatDate, formatDeliveryPrice, formatPrice } from './format.utils'
 
 describe('formatPrice', () => {
   test.each([
@@ -12,6 +12,16 @@ describe('formatPrice', () => {
     [100000000, '$1,000,000'],
   ])('shows %i cents as %s', (cents, price) => {
     expect(formatPrice(cents)).toBe(price)
+  })
+})
+
+describe('formatDeliveryPrice', () => {
+  test('shows a zero price as free', () => {
+    expect(formatDeliveryPrice(0)).toBe('Free')
+  })
+
+  test('shows another price as any price', () => {
+    expect(formatDeliveryPrice(1250)).toBe('$12.50')
   })
 })
 

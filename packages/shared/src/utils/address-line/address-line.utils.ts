@@ -1,6 +1,6 @@
-import type { OrderAddress } from '../../types'
+import type { AddressParts } from '../../types'
 
-export function toAddressLine(address: OrderAddress) {
+export function toAddressLine(address: AddressParts): string {
   const { company, street, house, city, region, postalCode } = address
 
   return [company, street, house, city, region, postalCode]

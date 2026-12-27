@@ -1,1 +1,1 @@
-export { formatPrice, formatDate } from './format.utils'
+export { formatPrice, formatDeliveryPrice, formatDate } from './format.utils'
