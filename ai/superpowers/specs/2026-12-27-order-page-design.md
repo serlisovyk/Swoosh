@@ -1,10 +1,10 @@
 # Admin panel, stage 5: page of an order
 
-Date: 2026-12-27 · Status: waits for the author
+Date: 2026-12-27 · Status: approved
 
 Three tasks, in this order: MY-981 (API), MY-982 (page), MY-983 (print). The whole panel:
 [its design](2026-12-27-admin-panel-design.md). Marks: **[author]** is a decision the author made on
-2026-12-27, **[proposed]** is Claude's call that this document asks to confirm.
+2026-12-27, **[proposed]** was Claude's call; the author confirmed it by approving this document.
 
 ## Intent
 
