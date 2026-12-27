@@ -152,17 +152,20 @@ loadSignIn(client: ApolloClient, request: Request): Promise<Response | null>
 
 ## Task 3: shell
 
-| File in `apps/admin/src` | What it does                                                            |
-| ------------------------ | ----------------------------------------------------------------------- |
-| `shared/layout/`         | `Shell`, `SideMenu`, `TopBar` with `Drawer`, `UserPanel`                |
-| `shared/components/`     | `AppLink`: the link of the router with `href`, for `as` of `@swoosh/ui` |
-| `pages/not-found-page`   | "Page not found" inside the shell, with a link to the start             |
+| File in `apps/admin/src`    | What it does                                                              |
+| --------------------------- | ------------------------------------------------------------------------- |
+| `shared/layout/`            | `Shell`, `SideMenu` with `UserPanel`, `TopBar` with `Drawer`, `Logo`      |
+| `shared/components/`        | `AppLink`, the link of the router for `as`; `Page`, a title and a heading |
+| `pages/not-found-page`      | "Page not found" inside the shell, with a link to the start               |
+| `app/components/staff-gate` | Puts the page of a member of the staff into `Shell`                       |
 
 - `Shell` takes `user`, `logOutButton` and `children`: `shared` may not import a feature.
 - The menu is a constant: groups with a title and links with `label`, `href` and `icon`. Now it is
   "Sales" with "Orders". A list of roles is added to a link with the first section that a manager
   may not open: today there is none.
-- The logo is a file in `public`. Take it after MY-967, which redraws it.
+- The links of the menu are `NavLink` of React Router, which marks the open section itself.
+- `Screen` stays for what opens outside the shell and draws its title through `Page`.
+- The logo is a copy of the one of the storefront, in `public`.
 
 1. **Menu:** tests: "Orders" is there, and is the current page at `/orders`; the name, or the email
    when there is none; "Administrator" or "Manager"; "Log out".
