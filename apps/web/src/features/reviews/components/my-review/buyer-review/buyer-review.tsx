@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Skeleton, toast } from '@swoosh/ui'
-import { useOpen } from '@/shared/hooks'
+import { Skeleton, toast, useOpen } from '@swoosh/ui'
 import { useMyReviewQuery } from '../../../queries'
 import type { ProductIdProps } from '../../../types'
 import { ReviewWindow } from '../../review-window'

@@ -1,7 +1,6 @@
 'use client'
 
-import { Dialog } from '@swoosh/ui'
-import { useOpen } from '@/shared/hooks'
+import { Dialog, useOpen } from '@swoosh/ui'
 import { SizeTable } from './size-table'
 import styles from './size-guide.module.css'
 

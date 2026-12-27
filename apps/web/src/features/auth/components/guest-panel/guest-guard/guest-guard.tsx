@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, type PropsWithChildren } from 'react'
-import { LoadFailure } from '@/shared/components'
+import { LoadFailure } from '@swoosh/ui'
 import { readReturnAddress, useSession } from '@/shared/session'
 import { AuthSkeleton } from '../../auth-skeleton'
 import styles from './guest-guard.module.css'

@@ -1,8 +1,7 @@
 'use client'
 
-import { Drawer, Icon } from '@swoosh/ui'
+import { Drawer, Icon, useOpen } from '@swoosh/ui'
 import { SearchForm } from '@/shared/components'
-import { useOpen } from '@/shared/hooks'
 import { useAccountLink } from '../../../hooks'
 import {
   ALL_PRODUCTS_LINK,

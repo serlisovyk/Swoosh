@@ -1,7 +1,6 @@
 export { ConsentLabel } from './consent-label'
 export { EmptyState } from './empty-state'
 export { JsonLd } from './json-ld'
-export { LoadFailure } from './load-failure'
 export { PageBreadcrumbs } from './page-breadcrumbs'
 export { PrivacyNote } from './privacy-note'
 export { QuestionDialog } from './question-dialog'

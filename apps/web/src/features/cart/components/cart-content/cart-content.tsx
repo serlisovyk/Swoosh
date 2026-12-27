@@ -1,6 +1,6 @@
 'use client'
 
-import { LoadFailure } from '@/shared/components'
+import { LoadFailure } from '@swoosh/ui'
 import { useCartQuery } from '../../queries'
 import { CartLines } from '../cart-lines'
 import { CartSkeleton } from '../cart-skeleton'

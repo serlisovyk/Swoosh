@@ -1,9 +1,8 @@
 'use client'
 
 import { formatDate } from '@swoosh/shared'
-import { Button, Heading, Rating } from '@swoosh/ui'
+import { Button, Heading, Rating, useOpen } from '@swoosh/ui'
 import { QuestionDialog } from '@/shared/components'
-import { useOpen } from '@/shared/hooks'
 import { useDeleteReviewMutation } from '../../../queries'
 import { REVIEW_STATE_TEXTS } from '../../../constants'
 import type { OwnReviewProps } from '../../../types'

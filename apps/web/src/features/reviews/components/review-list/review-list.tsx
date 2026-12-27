@@ -1,8 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Pagination, Select } from '@swoosh/ui'
-import { LoadFailure } from '@/shared/components'
+import { Pagination, Select, LoadFailure } from '@swoosh/ui'
 import { useReviewsQuery } from '../../queries'
 import {
   FIRST_REVIEWS_REQUEST,

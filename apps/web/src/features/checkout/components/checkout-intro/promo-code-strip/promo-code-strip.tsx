@@ -1,7 +1,7 @@
 'use client'
 
+import { useOpen } from '@swoosh/ui'
 import { CartPromoCode, PromoCodeForm, useCartQuery } from '@/features/cart'
-import { useOpen } from '@/shared/hooks'
 import styles from './promo-code-strip.module.css'
 
 export function PromoCodeStrip() {

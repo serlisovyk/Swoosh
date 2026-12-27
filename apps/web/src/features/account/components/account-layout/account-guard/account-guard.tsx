@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, type PropsWithChildren } from 'react'
-import { LoadFailure } from '@/shared/components'
+import { LoadFailure } from '@swoosh/ui'
 import { getSignInAddress, useSession } from '@/shared/session'
 import { AccountSkeleton } from '../../account-skeleton'
 

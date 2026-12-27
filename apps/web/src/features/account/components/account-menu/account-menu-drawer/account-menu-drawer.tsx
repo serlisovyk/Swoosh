@@ -1,7 +1,6 @@
 'use client'
 
-import { Drawer, Icon } from '@swoosh/ui'
-import { useOpen } from '@/shared/hooks'
+import { Drawer, Icon, useOpen } from '@swoosh/ui'
 import { AccountMenuList } from '../../account-menu-list'
 import styles from './account-menu-drawer.module.css'
 

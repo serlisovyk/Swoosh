@@ -1,7 +1,7 @@
 'use client'
 
+import { useOpen } from '@swoosh/ui'
 import { AddToCart } from '@/features/cart'
-import { useOpen } from '@/shared/hooks'
 import { useProductChoice } from '../../hooks'
 import { hasStock } from '../../utils'
 import type { ProductChoiceProps, ProductSize } from '../../types'

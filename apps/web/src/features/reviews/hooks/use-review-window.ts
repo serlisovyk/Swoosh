@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import { useOpen } from '@/shared/hooks'
+import { useOpen } from '@swoosh/ui'
 import { useSendReviewMutation } from '../queries'
 import { PHOTOS_NOT_SENT } from '../constants'
 import type { ReviewValues, ReviewWindowProps } from '../types'

@@ -1,9 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { Heading } from '@swoosh/ui'
-import { LoadFailure } from '@/shared/components'
-import { useOpen } from '@/shared/hooks'
+import { Heading, LoadFailure, useOpen } from '@swoosh/ui'
 import { useMyAddressQuery, useUpdateAddressMutation } from '../../queries'
 import { AccountSkeleton } from '../account-skeleton'
 import { AddressForm } from './address-form'

@@ -28,6 +28,8 @@ export {
   Toaster,
   Select,
   Table,
+  LoadFailure,
 } from './components'
+export { useOpen } from './hooks/use-open'
 export { toast } from './utils'
 export type { TableColumn, TableSort } from './types'

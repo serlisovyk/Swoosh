@@ -1,8 +1,8 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { LoadFailure } from '@swoosh/ui'
 import { OrderNotFound, OrderSkeleton } from '@/features/orders'
-import { LoadFailure } from '@/shared/components'
 import { useOrderByRequestQuery } from '../../queries'
 import { ORDER_PARAMETER } from '../../constants'
 import { PlacedOrderDetails } from '../placed-order-details'

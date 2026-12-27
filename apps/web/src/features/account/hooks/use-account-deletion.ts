@@ -1,10 +1,10 @@
 import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef } from 'react'
 import { useApolloClient } from '@apollo/client/react'
+import { useOpen } from '@swoosh/ui'
 import { endSession } from '@/shared/apollo'
 import { ROUTES } from '@/shared/config'
 import type { DeleteAccountInput } from '@/shared/graphql/generated'
-import { useOpen } from '@/shared/hooks'
 import { useDeleteAccountMutation } from '../queries'
 
 export function useAccountDeletion() {

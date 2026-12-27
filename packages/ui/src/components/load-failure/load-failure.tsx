@@ -1,5 +1,5 @@
-import { Button } from '@swoosh/ui'
-import type { LoadFailureProps } from '../../types'
+import { Button } from '@ui/components/button'
+import type { LoadFailureProps } from '@ui/types'
 import styles from './load-failure.module.css'
 
 export function LoadFailure({ message, onRetry }: LoadFailureProps) {

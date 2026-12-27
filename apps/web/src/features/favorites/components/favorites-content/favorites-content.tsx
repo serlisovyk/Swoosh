@@ -2,8 +2,8 @@
 
 import { useSearchParams } from 'next/navigation'
 import { readPageNumber } from '@swoosh/shared'
+import { LoadFailure } from '@swoosh/ui'
 import { ProductGridSkeleton } from '@/features/products'
-import { LoadFailure } from '@/shared/components'
 import { useFavorites } from '@/shared/favorites'
 import { useSession } from '@/shared/session'
 import { LAST_POSSIBLE_PAGE } from '../../constants'

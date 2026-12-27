@@ -2,8 +2,7 @@
 
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Breadcrumbs } from '@swoosh/ui'
-import { LoadFailure } from '@/shared/components'
+import { Breadcrumbs, LoadFailure } from '@swoosh/ui'
 import { HOME_LINK } from '@/shared/constants'
 import { useOrderByTokenQuery } from '../../queries'
 import { ORDER_TOKEN_PARAMETER } from '../../constants'

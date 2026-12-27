@@ -1,5 +1,5 @@
+import { LoadFailure } from '@swoosh/ui'
 import { getDelivery } from '@/features/delivery'
-import { LoadFailure } from '@/shared/components'
 import { CheckoutContent } from '../checkout-content'
 
 export async function CheckoutDelivery() {

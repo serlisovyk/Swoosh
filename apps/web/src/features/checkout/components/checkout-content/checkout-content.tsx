@@ -1,10 +1,10 @@
 'use client'
 
 import { redirect, usePathname, useRouter } from 'next/navigation'
+import { LoadFailure } from '@swoosh/ui'
 import { useMyAddressQuery } from '@/features/account'
 import { useCartQuery } from '@/features/cart'
 import { OrderSkeleton } from '@/features/orders'
-import { LoadFailure } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { useVisitFlag } from '@/shared/hooks'
 import { useSession } from '@/shared/session'

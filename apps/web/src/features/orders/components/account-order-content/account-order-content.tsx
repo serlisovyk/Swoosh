@@ -1,7 +1,7 @@
 'use client'
 
 import { use } from 'react'
-import { LoadFailure } from '@/shared/components'
+import { LoadFailure } from '@swoosh/ui'
 import { useMyOrderQuery } from '../../queries'
 import type { AccountOrderProps } from '../../types'
 import { OrderDetailsView } from '../order-details-view'
