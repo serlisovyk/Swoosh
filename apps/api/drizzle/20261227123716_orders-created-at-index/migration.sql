@@ -1,0 +1,1 @@
+CREATE INDEX "orders_created_at_index" ON "orders" ("created_at","id");

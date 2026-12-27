@@ -73,6 +73,7 @@ export const orders = pgTable(
     index('orders_user_id_index').on(table.userId),
     index('orders_email_index').on(table.email),
     index('orders_status_index').on(table.status),
+    index('orders_created_at_index').on(table.createdAt, table.id),
     index('orders_promo_code_id_index').on(table.promoCodeId),
     index('orders_status_changed_by_index').on(table.statusChangedBy),
   ],
