@@ -15,8 +15,8 @@ The photos of the products are of Amazon Berkeley Objects:
 [authors and license](apps/api/src/scripts/demo-data/data/ATTRIBUTION.md).
 
 It is a portfolio project, not a real shop. The server of its API is planned (MY-949): until then
-the storefront above opens without products. The admin panel is one placeholder page so far; the API
-already has the operations for it.
+the storefront above opens without products. The admin panel only signs the staff in so far; the API
+already has the operations for the rest.
 
 ## ✨ Features
 
@@ -58,8 +58,9 @@ the version of Node.js does not fit.
    pnpm install
    ```
 
-2. Create `apps/api/.env` and `apps/web/.env`. The READMEs of the [API](apps/api/README.md) and of
-   the [storefront](apps/web/README.md) list the values under Environment Variables. The API and the
+2. Create `apps/api/.env`, `apps/web/.env` and `apps/admin/.env`. The READMEs of the
+   [API](apps/api/README.md), of the [storefront](apps/web/README.md) and of the
+   [admin panel](apps/admin/README.md) list the values under Environment Variables. The API and the
    storefront need the same `WEB_SERVER_SECRET`. To start without accounts of your own, leave out
    the lines of Stripe and Telegram and make up a `RESEND_API_KEY`: then the shop has no online
    payment, and its letters are not sent.
@@ -97,7 +98,7 @@ The second filter picks up a change in `shared` too.
 apps/
   api/        the GraphQL API: NestJS, Drizzle, background jobs
   web/        the storefront: Next.js
-  admin/      the admin panel: React and Vite, a placeholder so far
+  admin/      the admin panel: React and Vite, so far the sign-in
 packages/
   ui/         design tokens and components, Storybook
   forms/      forms built from a list of fields

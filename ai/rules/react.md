@@ -75,7 +75,13 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 - An enum of the schema comes from the same file as an object with a type of the same name:
   `CartItemState.OUT_OF_STOCK`, not `'OUT_OF_STOCK'`.
 - A new scalar of the schema gets its type in `codegen.ts`: without it the generator fails.
-- Only the storefront has the generator; the admin panel gets it with its first request.
+- Both apps have the generator, each for its own requests.
+
+## Data in the admin panel
+
+- The root `loader` asks who is here before a page opens: `loadStaffAccess` of `@/shared/session`.
+- A change goes through `useMutation` inside a hook in `queries/` of its feature, as in the
+  storefront.
 
 ## Data in the storefront
 

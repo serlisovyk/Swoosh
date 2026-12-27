@@ -1,15 +1,34 @@
 # @swoosh/admin
 
-The admin panel of Swoosh Store: React and Vite, with React Compiler. So far it is one placeholder
-page with the shop name.
+The admin panel of Swoosh Store: React and Vite, with React Compiler, React Router and Apollo
+Client. A manager or an administrator signs in; a buyer is told that they have no access. The
+sections of the shop are not built yet: the page of the orders has only its title.
+
+The session is the one of the storefront, so logging out here logs out there too.
+
+## Environment Variables
+
+Create `.env` here, or set the variables in the shell. `.env.example` has the same list.
+
+```env
+VITE_API_URL=http://localhost:4100
+VITE_WEB_URL=http://localhost:3100
+VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+```
+
+The key above is the public test key of Cloudflare Turnstile; the API needs the test secret key that
+matches it. All three are written into the build. The API lets the panel read its answers from the
+address that it has as `ADMIN_URL`.
 
 ## Commands
 
-Run them here. The app loads the compiled `@swoosh/shared`; from the root,
-`pnpm dev --filter=@swoosh/admin --filter=@swoosh/shared`, `pnpm build` and `pnpm test` compile it
-first.
+Run them here. The app loads the compiled `@swoosh/shared` and the types of the requests; from the
+root, `pnpm dev --filter=@swoosh/admin --filter=@swoosh/shared`, `pnpm build` and `pnpm test` make
+both first.
 
-- `pnpm dev` serves the app at <http://localhost:5200> and reloads it on change.
+- `pnpm dev` serves the app at <http://localhost:5200> and reloads it on change. Run from the root,
+  it also writes the types again when a request changes.
+- `pnpm codegen` writes the types of the requests from the schema of the API.
 - `pnpm build` compiles to `dist`.
 - `pnpm preview` serves the build at the same address.
 - `pnpm typecheck` and `pnpm test` check the app.

@@ -75,6 +75,12 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/e2e`             | Playwright and Lighthouse, ports 4110, 3110 and 4120    |
 | `apps/web/public`          | Logo, icons, link picture, `llms.txt`, page pictures    |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
+| `apps/admin/codegen.ts`    | Types of the requests, from the schema of the API       |
+| `apps/admin/src/app`       | The app, its routes, the check of access, error screen  |
+| `apps/admin/src/pages`     | One folder per page                                     |
+| `apps/admin/src/features`  | Features: `auth`                                        |
+| `apps/admin/src/shared`    | Apollo client, config, session, what features share     |
+| `apps/admin/src/tests`     | What the tests of the panel share                       |
 | `packages/shared`          | `@swoosh/shared`: contacts, formats, labels, API errors |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |

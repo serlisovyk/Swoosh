@@ -26,6 +26,7 @@ still planned.
 | API               | Nest 12, ES modules                                  | in place |
 | Storefront        | Next 16, App Router                                  | in place |
 | Admin panel       | React 19 and Vite                                    | in place |
+| Admin routes      | React Router 8, routes as an object                  | in place |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | in place |
 | Icons             | `lucide-react`, used only inside `@swoosh/ui`        | in place |
 | Font              | IBM Plex Sans, files in `@swoosh/ui`                 | in place |

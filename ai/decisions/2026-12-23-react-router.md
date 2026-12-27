@@ -1,6 +1,6 @@
 # React Router in the admin panel
 
-Date: 2026-12-23 · Status: accepted, not built
+Date: 2026-12-23 · Status: accepted, built
 
 ## Context
 
@@ -10,7 +10,7 @@ storefront has the router of Next.
 ## Decision
 
 React Router, with the routes described as an object in `createBrowserRouter`. Its framework mode is
-not used. The task that adds it picks the version with the author.
+not used. The version is 8, the choice of the author.
 
 Rejected:
 

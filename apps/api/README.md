@@ -2,8 +2,8 @@
 
 👟 The GraphQL API of Swoosh Store, built with NestJS, PostgreSQL and Drizzle.
 
-It serves the storefront and already has the operations for the admin panel, which is a placeholder
-so far: the catalog, carts, orders with online payment, accounts, reviews, the blog and the forms of
+It serves the storefront and already has the operations for the admin panel, which so far has only a
+sign-in: the catalog, carts, orders with online payment, accounts, reviews, the blog, the forms of
 the site. A feature is a Nest module with its resolver, service and repository; what features share
 lies in `src/common` and `src/shared`.
 
