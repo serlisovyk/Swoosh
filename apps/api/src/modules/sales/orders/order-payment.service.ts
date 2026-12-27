@@ -8,6 +8,7 @@ import {
 import { TelegramService } from '@/common/telegram'
 import type { User } from '@/modules/identity/users'
 import { OrderStatusService } from './order-status.service'
+import { OrderPaymentRepository } from './order-payment.repository'
 import { OrdersRepository } from './orders.repository'
 import { toOrderSums } from './orders.utils'
 import { PAYMENT_STATUS, type PaymentStatus } from './orders.enums'
@@ -18,6 +19,7 @@ import type { OrderProof, OrderRow } from './orders.types'
 export class OrderPaymentService {
   constructor(
     private readonly ordersRepository: OrdersRepository,
+    private readonly orderPaymentRepository: OrderPaymentRepository,
     private readonly orderStatusService: OrderStatusService,
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
@@ -32,7 +34,7 @@ export class OrderPaymentService {
   }
 
   findUnpaidIds(createdBefore: Date, limit: number): Promise<string[]> {
-    return this.ordersRepository.findUnpaidIds(createdBefore, limit)
+    return this.orderPaymentRepository.findUnpaidIds(createdBefore, limit)
   }
 
   lock(id: string, transaction: Transaction): Promise<OrderRow | undefined> {
@@ -52,7 +54,7 @@ export class OrderPaymentService {
     status: PaymentStatus,
     transaction: Transaction,
   ): Promise<void> {
-    const order = await this.ordersRepository.savePaymentStatus(
+    const order = await this.orderPaymentRepository.savePaymentStatus(
       id,
       status,
       transaction,

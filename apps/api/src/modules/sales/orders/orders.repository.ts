@@ -7,7 +7,6 @@ import {
   gte,
   inArray,
   isNull,
-  lte,
   ne,
   notInArray,
   or,
@@ -30,11 +29,7 @@ import {
   toListOrder,
   toOrderTotal,
 } from './orders.utils'
-import {
-  ORDER_STATUS,
-  PAYMENT_STATUS,
-  type PaymentStatus,
-} from './orders.enums'
+import { ORDER_STATUS } from './orders.enums'
 import type {
   NewOrderRow,
   OrderFilter,
@@ -124,23 +119,6 @@ export class OrdersRepository {
     return totals ?? { count: 0, total: 0 }
   }
 
-  async findUnpaidIds(createdBefore: Date, limit: number): Promise<string[]> {
-    const isUnpaidInTime = and(
-      eq(orders.status, ORDER_STATUS.PROCESSING),
-      eq(orders.paymentStatus, PAYMENT_STATUS.UNPAID),
-      lte(orders.createdAt, createdBefore),
-    )
-
-    const found = await this.databaseService.db
-      .select({ id: orders.id })
-      .from(orders)
-      .where(isUnpaidInTime)
-      .orderBy(asc(orders.createdAt), asc(orders.id))
-      .limit(limit)
-
-    return found.map(({ id }) => id)
-  }
-
   async lockByUserId(userId: string, transaction: Transaction): Promise<void> {
     await transaction
       .select({ id: orders.id })
@@ -148,20 +126,6 @@ export class OrdersRepository {
       .where(eq(orders.userId, userId))
       .orderBy(orders.id)
       .for('no key update')
-  }
-
-  async savePaymentStatus(
-    id: string,
-    paymentStatus: PaymentStatus,
-    transaction: Transaction,
-  ): Promise<OrderRow | undefined> {
-    const [order] = await transaction
-      .update(orders)
-      .set({ paymentStatus })
-      .where(eq(orders.id, id))
-      .returning()
-
-    return order
   }
 
   findByToken(token: string): Promise<OrderRow[]> {

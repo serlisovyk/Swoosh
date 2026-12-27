@@ -10,6 +10,7 @@ import { OrderNoteService } from './order-note.service'
 import { OrderPaymentService } from './order-payment.service'
 import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
+import { OrderPaymentRepository } from './order-payment.repository'
 import { OrdersRepository } from './orders.repository'
 
 @Module({
@@ -28,6 +29,7 @@ import { OrdersRepository } from './orders.repository'
     OrderNoteService,
     OrderPaymentService,
     OrdersRepository,
+    OrderPaymentRepository,
   ],
   exports: [
     OrdersService,
