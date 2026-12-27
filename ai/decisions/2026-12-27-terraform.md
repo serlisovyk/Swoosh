@@ -27,8 +27,8 @@ Rejected:
 
 - What Terraform describes is changed in the code, not in the dashboard: the next `apply` takes a
   click back.
-- `prevent_destroy` guards the buckets and the widget, but not when their block is removed from the
-  code. A plan is read as a whole before `apply`.
+- `prevent_destroy` guards the buckets, the address of the files and the widget, but not when their
+  block is removed from the code. A plan is read as a whole before `apply`.
 - R2 keeps no earlier versions of the state: if it is lost, everything is imported again.
 - The bucket of the state is made by hand and is not described: Terraform needs it to start.
 - CORS and lifecycle rules can not be imported. `apply` writes them over what the bucket has.

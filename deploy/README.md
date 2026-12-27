@@ -126,7 +126,7 @@ with it: a migration that was applied stays.
 ## Terraform
 
 `terraform/` describes what the shop has in Cloudflare: the R2 buckets with their CORS and lifecycle
-rules, the Turnstile widget and the DNS records. The server is not there yet (MY-953).
+rules, the Turnstile widget and the DNS records. The server is not there yet (MY-963).
 
 | File            | What it is                                                           |
 | --------------- | -------------------------------------------------------------------- |
@@ -147,7 +147,8 @@ terraform apply                           # shows the plan again and asks before
 ```
 
 Read the whole plan before you answer `yes`. `-` removes and `-/+` removes and creates again:
-without the address of the files, for example, no photo of the shop opens. The buckets and the
-widget are guarded: Terraform refuses to remove them while their block is in the code.
+without the records of Resend, for example, letters are not accepted. The buckets, the address of
+the files and the widget are guarded: Terraform refuses to remove them while their block is in the
+code.
 
 > **The state holds secrets.** Never copy `terraform.tfstate` or a saved plan into git or a chat.
