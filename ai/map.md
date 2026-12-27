@@ -69,7 +69,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/codegen.ts`      | Types of the requests, from the schema of the API       |
 | `apps/web/vercel.json`     | The region and the branch that Vercel publishes         |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |
-| `apps/web/src/features`    | Home, catalog, product, cart, blog, favorites etc.      |
+| `apps/web/src/features`    | Home, catalog, product, cart, blog, sitemap etc.        |
 | `apps/web/src/shared`      | Layout, search, session, favorites, forms, styles etc.  |
 | `apps/web/src/tests`       | What the tests of the storefront share                  |
 | `apps/web/e2e`             | Playwright and Lighthouse, ports 4110 and 3110          |

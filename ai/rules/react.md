@@ -51,8 +51,12 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   `createContext` gives lies in `context/<name>.context.ts`, its provider in `components/`, the hook
   that reads it in `hooks/`.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
-- A page that search engines must not show exports `HIDDEN_PAGE_METADATA` of `shared/config` as its
-  `metadata`.
+- A page that search engines show has a title, a description and one address from
+  `createPageMetadata` of `@/shared/utils`, breadcrumbs as `PageBreadcrumbs` of
+  `@/shared/components`, and its path in the sitemap of `features/sitemap`.
+- Any other page has `metadata` of `HIDDEN_PAGE_METADATA` of `shared/config` and its own `title`,
+  the words of its heading. The account keeps the first in its layout; each of its pages adds the
+  title.
 - A page of the App Router takes its props as `RoutePageProps<'CATALOG_SECTION'>` of
   `@/shared/types`. The path with its `[parameter]` is in `ROUTE_PATTERNS`, in a file of its own
   next to `ROUTES`.

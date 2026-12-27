@@ -8,8 +8,9 @@ page of a placed order, the favorites, sign-in and registration, the account wit
 delivery address, the password and the deletion of the account, the history of orders and the page
 of an order, about the shop, delivery and payment, the privacy policy, the contacts with a form, the
 form of a custom order, the newsletter form in the footer, the blog with its articles, a 404 page
-and the screens of an error. The links of the letters open the pages of a new password, of the
-confirmation of an email and of an order.
+and the screens of an error. Search engines and link previews get the metadata of each open page,
+data of schema.org, `/sitemap.xml` and `/robots.txt`. The links of the letters open the pages of a
+new password, of the confirmation of an email and of an order.
 
 ## Environment
 
@@ -45,7 +46,8 @@ and turns off the builds of other branches: at an address of `vercel.app` the AP
 browser, and nobody can sign in. The rest is in the settings of the project there:
 
 - Root Directory `apps/web`, Node.js 24.x. With another version the install stops.
-- The four variables above. `WEB_SERVER_SECRET` has to be the same on the server of the API.
+- The five variables above. `WEB_URL` is `https://swoosh.serlisovyk.dev`, and `WEB_SERVER_SECRET`
+  has to be the same on the server of the API.
 - `ENABLE_EXPERIMENTAL_COREPACK=1`: Vercel then takes pnpm in the version of the root
   `package.json`, not by the format of the lockfile.
 
