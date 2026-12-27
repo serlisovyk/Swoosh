@@ -20,4 +20,8 @@ export interface UserPanelProps {
   logOutButton: ReactNode
 }
 
+export interface SideMenuProps extends UserPanelProps {
+  onFollow?: () => void
+}
+
 export interface ShellProps extends UserPanelProps, PropsWithChildren {}

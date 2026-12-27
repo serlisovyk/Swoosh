@@ -6,9 +6,10 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { cleanup, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import {
   createUserAnswer,
+  installDialogStubs,
   installPopoverStubs,
   renderPanel,
   stubApi,
@@ -23,6 +24,8 @@ async function findSideColumn() {
 }
 
 describe('Shell', () => {
+  beforeAll(installDialogStubs)
+
   beforeAll(installPopoverStubs)
 
   afterEach(() => {
@@ -70,5 +73,27 @@ describe('Shell', () => {
     const column = await findSideColumn()
 
     expect(column.getByText('jane@example.com')).toBeDefined()
+  })
+
+  test('opens the menu by its button and closes it after a link', async () => {
+    stubApi().answer.mockReturnValue(createUserAnswer('ADMIN'))
+
+    renderPanel('/orders')
+
+    const button = await screen.findByRole('button', { name: 'Open menu' })
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.click(button)
+
+    const drawer = within(screen.getByRole('dialog', { name: 'Menu' }))
+
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+    expect(drawer.getByRole('button', { name: 'Log out' })).toBeDefined()
+
+    fireEvent.click(drawer.getByRole('link', { name: 'Orders' }))
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(button.getAttribute('aria-expanded')).toBe('false')
   })
 })

@@ -1,1 +1,6 @@
-export type { MenuGroup, ShellProps, UserPanelProps } from './layout.types'
+export type {
+  MenuGroup,
+  ShellProps,
+  SideMenuProps,
+  UserPanelProps,
+} from './layout.types'

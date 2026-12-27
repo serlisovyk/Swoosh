@@ -1,0 +1,18 @@
+.topBar {
+  --bar-gap: 8px;
+  --bar-padding: 4px 8px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--bar-gap);
+  padding: var(--bar-padding);
+  border-bottom: var(--border-width) solid var(--color-light-grey);
+
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+
+.topBar .button {
+  --icon-button-size: 48px;
+}

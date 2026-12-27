@@ -1,12 +1,12 @@
 import { NavLink } from 'react-router'
 import { Icon } from '@swoosh/ui'
 import { MENU_GROUPS } from '../../constants'
-import type { UserPanelProps } from '../../types'
+import type { SideMenuProps } from '../../types'
 import { Logo } from '../logo'
 import { UserPanel } from './user-panel'
 import styles from './side-menu.module.css'
 
-export function SideMenu(props: UserPanelProps) {
+export function SideMenu({ onFollow, ...userPanel }: SideMenuProps) {
   return (
     <div className={styles.menu}>
       <div className={styles.logo}>
@@ -19,7 +19,7 @@ export function SideMenu(props: UserPanelProps) {
             <ul className={styles.links}>
               {links.map(({ label, href, icon }) => (
                 <li key={href}>
-                  <NavLink to={href} className={styles.link}>
+                  <NavLink to={href} className={styles.link} onClick={onFollow}>
                     <Icon name={icon} />
                     {label}
                   </NavLink>
@@ -29,7 +29,7 @@ export function SideMenu(props: UserPanelProps) {
           </div>
         ))}
       </nav>
-      <UserPanel {...props} />
+      <UserPanel {...userPanel} />
     </div>
   )
 }

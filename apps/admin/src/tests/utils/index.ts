@@ -1,5 +1,6 @@
 export { createRefusal, createUserAnswer } from './answers.utils'
 export { stubApi } from './api.utils'
+export { installDialogStubs } from './dialog.utils'
 export { renderPanel } from './panel.utils'
 export { installPopoverStubs } from './popover.utils'
 export { mockTurnstile } from './turnstile.utils'
