@@ -1,0 +1,100 @@
+.story {
+  --story-gutter: 15px;
+  --story-content-width: 1360px;
+  --story-gap: 18px;
+  --story-space: 32px;
+
+  display: grid;
+  grid-template-columns: var(--story-gutter) minmax(0, 1fr) var(--story-gutter);
+  grid-template-areas:
+    '. title .'
+    '. intro .'
+    '. details .'
+    '. picture picture'
+    '. button .';
+  gap: var(--story-gap) 0;
+  padding-block: var(--story-space);
+
+  @media (width >= 768px) {
+    --story-gutter: 25px;
+
+    grid-template:
+      '. title picture picture' auto
+      '. intro picture picture' 1fr
+      '. details details .' auto
+      '. button button .' auto
+      / var(--story-gutter) minmax(0, 1fr) minmax(0, 1fr) var(--story-gutter);
+  }
+
+  @media (width >= 1200px) {
+    --story-gutter: max(25px, (100% - var(--story-content-width)) / 2);
+    --story-gap: 24px;
+    --story-space: 60px;
+
+    grid-template:
+      '. title picture picture' 1fr
+      '. intro picture picture' auto
+      '. details picture picture' auto
+      '. button picture picture' 1fr
+      / var(--story-gutter) minmax(0, 640px) minmax(0, 1fr) 0;
+  }
+}
+
+h2.title {
+  grid-area: title;
+  align-self: end;
+  color: var(--color-dark-black);
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+}
+
+.lead {
+  composes: titleLine from '@/shared/styles/title-line.module.css';
+}
+
+.intro,
+.details {
+  --text-font-size: 15px;
+
+  margin: 0;
+  font-size: var(--text-font-size);
+  line-height: var(--line-height-large);
+
+  @media (width >= 1200px) {
+    --text-font-size: var(--font-size-medium);
+  }
+}
+
+.intro {
+  grid-area: intro;
+}
+
+.details {
+  grid-area: details;
+}
+
+.subtitle {
+  display: block;
+}
+
+.picture {
+  --picture-max-width: 812px;
+
+  grid-area: picture;
+  place-self: center end;
+  width: 100%;
+  max-width: var(--picture-max-width);
+  height: auto;
+}
+
+.button {
+  grid-area: button;
+  justify-self: center;
+
+  @media (width >= 768px) {
+    place-self: start;
+  }
+}

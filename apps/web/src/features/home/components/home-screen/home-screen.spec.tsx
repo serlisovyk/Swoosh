@@ -51,6 +51,7 @@ describe('HomeScreen', () => {
       'On sale',
       'High-tops that hold the ankle',
       'Running pairs for every distance',
+      'Online store Swoosh Store',
     ])
   })
 })

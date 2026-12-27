@@ -34,7 +34,7 @@ export function AboutOffer() {
       </div>
       <Image
         className={styles.picture}
-        src="/hero/new-arrivals.webp"
+        src="/home/in-hand.webp"
         alt="A hand holding a red, white and black high-top sneaker"
         width={812}
         height={600}

@@ -8,6 +8,7 @@ import { HeroSlider } from '../hero-slider'
 import { LatestArticles } from '../latest-articles'
 import { ProductCollection } from '../product-collection'
 import { SeasonBanner } from '../season-banner'
+import { ShopStory } from '../shop-story'
 import styles from './home-screen.module.css'
 
 export function HomeScreen() {
@@ -26,6 +27,7 @@ export function HomeScreen() {
       <LatestArticles />
       <ProductCollection collection={ON_SALE} />
       <CategoryBanners />
+      <ShopStory />
     </>
   )
 }
