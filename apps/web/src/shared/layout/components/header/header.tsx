@@ -34,7 +34,7 @@ export function Header({ catalogMenu, cartLink }: HeaderProps) {
       <div className={styles.mainRow}>
         <div className={styles.bar}>
           <Link href={ROUTES.HOME} className={styles.logo}>
-            <Image src="/logo.svg" alt={SHOP_NAME} width={57} height={20} />
+            <Image src="/logo.svg" alt={SHOP_NAME} width={42} height={27} />
           </Link>
           <nav aria-label="Catalog" className={styles.catalog}>
             <ul className={styles.catalogLinks}>

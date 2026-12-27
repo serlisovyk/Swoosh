@@ -61,7 +61,7 @@
   --header-height: 70px;
   --menu-place-width: 72px;
   --phone-icon-width: 48px;
-  --logo-place-width: 87px;
+  --logo-place-width: 72px;
 
   display: grid;
   grid-template-columns: var(--menu-place-width) minmax(0, 1fr) auto;

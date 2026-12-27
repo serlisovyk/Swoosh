@@ -59,17 +59,17 @@
 }
 
 .logoPicture {
-  --logo-width: 147px;
+  --logo-width: 128px;
 
   width: var(--logo-width);
   height: auto;
 
   @media (width >= 768px) {
-    --logo-width: 185px;
+    --logo-width: 162px;
   }
 
   @media (width >= 1200px) {
-    --logo-width: 214px;
+    --logo-width: 187px;
   }
 }
 

@@ -20,7 +20,7 @@ export function Footer({ newsletterForm }: FooterProps) {
             <Image
               src="/logo-footer.svg"
               alt={SHOP_NAME}
-              width={214}
+              width={187}
               height={44}
               className={styles.logoPicture}
             />
