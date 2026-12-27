@@ -28,3 +28,9 @@ apps/web/src/shared/graphql/generated.ts
 .superpowers/
 
 apps/api/.demo-photos/
+
+.terraform/
+
+*.tfstate
+*.tfstate.*
+*.tfplan
