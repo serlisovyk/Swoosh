@@ -42,6 +42,10 @@ resource "cloudflare_r2_custom_domain" "files" {
   domain      = "swoosh-files.serlisovyk.dev"
   enabled     = true
   min_tls     = "1.2"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "cloudflare_r2_bucket_cors" "api" {
