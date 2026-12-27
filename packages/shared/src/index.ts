@@ -63,4 +63,5 @@ export {
   formatPrice,
   formatDate,
   isInnerAddress,
+  readPageNumber,
 } from './utils'

@@ -1,11 +1,11 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
+import { readPageNumber } from '@swoosh/shared'
 import { ProductGridSkeleton } from '@/features/products'
 import { LoadFailure } from '@/shared/components'
 import { useFavorites } from '@/shared/favorites'
 import { useSession } from '@/shared/session'
-import { readPageNumber } from '@/shared/utils'
 import { LAST_POSSIBLE_PAGE } from '../../constants'
 import { EmptyFavorites } from '../empty-favorites'
 import { GuestFavorites } from '../guest-favorites'

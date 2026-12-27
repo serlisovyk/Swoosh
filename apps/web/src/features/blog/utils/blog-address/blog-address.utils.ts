@@ -1,6 +1,6 @@
+import { readPageNumber } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 import { ArticleTopic } from '@/shared/graphql/generated'
-import { readPageNumber } from '@/shared/utils/page-address'
 import {
   ARTICLES_MAX_PAGE,
   ARTICLES_PAGE_SIZE,

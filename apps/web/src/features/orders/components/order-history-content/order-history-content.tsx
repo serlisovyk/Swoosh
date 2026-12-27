@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { redirect, useSearchParams } from 'next/navigation'
+import { readPageNumber } from '@swoosh/shared'
 import { Pagination } from '@swoosh/ui'
 import { LoadFailure } from '@/shared/components'
-import { readPageNumber } from '@/shared/utils'
 import { useMyOrdersQuery } from '../../queries'
 import { getOrdersHref } from '../../utils'
 import { LAST_POSSIBLE_PAGE, ORDERS_PAGE_SIZE } from '../../constants'
