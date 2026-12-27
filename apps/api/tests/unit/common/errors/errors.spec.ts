@@ -9,6 +9,8 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import { DrizzleQueryError } from 'drizzle-orm'
+import { formatError } from '@/common/errors/errors.utils'
 import type { ProbeApp } from '@tests/support/probe/probe-app.types'
 import { createProbeApp } from '@tests/support/probe/probe-app.utils'
 import { PROBE_SECRET } from '@tests/support/probe/probe.constants'
@@ -141,6 +143,23 @@ describe('errors of the GraphQL API', () => {
     expect(text).not.toContain(message)
     expect(text).not.toContain('stack')
     expect(log.mock.calls).toEqual([[message, expect.stringContaining('at ')]])
+  })
+
+  test('logs a failed query and why, not what was sent with it', () => {
+    const failed = new DrizzleQueryError(
+      'update "orders" set "note" = $1',
+      ['Call before noon'],
+      new Error('Connection terminated'),
+    )
+
+    formatError({ message: failed.message }, failed)
+
+    expect(log.mock.calls).toEqual([
+      [
+        'Failed query: update "orders" set "note" = $1',
+        expect.stringContaining('Connection terminated'),
+      ],
+    ])
   })
 
   test('leaves the errors of plain HTTP to Nest', async () => {
