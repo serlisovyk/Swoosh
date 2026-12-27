@@ -105,6 +105,8 @@ tested on a real one, never on a stub.
   with 30 seconds for a test: a spec sets no limit of its own.
 - The files run one after another on one database. A file calls `resetDatabase` before its tests: it
   empties the database and applies the migrations.
+- A file does not give back all of its memory, so Jest starts the process anew when it holds over 1
+  GB (`--workerIdleMemoryLimit`). `--runInBand` would switch that off.
 - `createTestApp` starts the whole app and `sendQuery` sends a GraphQL request to it. Close the app
   in `afterAll`.
 - No test calls an address on the internet. A registration checks the captcha, so `acceptCaptcha`
