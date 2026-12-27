@@ -1,9 +1,12 @@
 import { describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { ErrorScreen } from './error-screen'
+
+jest.unstable_mockModule('next/link', () => ({ default: () => undefined }))
+
+const { ErrorScreen } = await import('./error-screen')
 
 describe('ErrorScreen', () => {
-  test('says that something went wrong and links home', () => {
+  test('says that something went wrong and links home past the router', () => {
     render(<ErrorScreen onRetry={jest.fn()} />)
 
     const heading = screen.getByRole('heading', { level: 1 })

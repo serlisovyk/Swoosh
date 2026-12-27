@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { Button, ButtonLink, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import type { ErrorScreenProps } from '../../types'
@@ -15,7 +14,7 @@ export function ErrorScreen({ onRetry }: ErrorScreenProps) {
       </p>
       <div className={styles.actions}>
         <Button onClick={() => onRetry()}>Try again</Button>
-        <ButtonLink as={Link} href={ROUTES.HOME} variant="outline">
+        <ButtonLink href={ROUTES.HOME} variant="outline">
           Home page
         </ButtonLink>
       </div>
