@@ -23,6 +23,7 @@ export async function RecentArticles() {
         <Slider
           aria-label={LATEST_ARTICLES_HEADING}
           className={styles.slider}
+          hasDashes
           heading={
             <SliderHeader
               heading={LATEST_ARTICLES_HEADING}

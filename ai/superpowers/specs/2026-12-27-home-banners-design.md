@@ -24,5 +24,4 @@ the pair of banners and the text about the shop.
 
 - The banner names no model and no price: the catalog changes. No white sign stands behind the shoe.
 - The text about the shop is not folded, as in the design: the whole story is on "About us".
-- No line of the position under the articles: the dashes of the slider lie over its slides.
 - The row of articles is cut at the edge of the content column, not at the edge of the window.

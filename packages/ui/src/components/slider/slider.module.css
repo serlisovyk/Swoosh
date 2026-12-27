@@ -5,6 +5,12 @@
   --slider-round-size: 56px;
   --slider-round-margin: 24px 0 0;
   --slider-round-align: center;
+  --slider-dashes-position: absolute;
+  --slider-dashes-margin: 0;
+  --slider-dash-width: 39px;
+  --slider-dash-gap: 9px;
+  --slider-dash-color: var(--color-silver);
+  --slider-dash-current-color: var(--color-graphite);
 
   @media (width >= 1200px) {
     --slider-header-space: 40px;
@@ -189,14 +195,13 @@
 }
 
 .dashes {
-  --slider-dash-width: 39px;
   --slider-dash-height: 3px;
-  --slider-dash-gap: 9px;
   --slider-dash-offset: 12px;
 
-  position: absolute;
+  position: var(--slider-dashes-position);
   inset: auto var(--slider-dash-offset) var(--slider-dash-offset);
   display: flex;
+  margin: var(--slider-dashes-margin);
   gap: var(--slider-dash-gap);
   justify-content: center;
   pointer-events: none;
@@ -205,10 +210,10 @@
 .dash {
   flex: 0 1 var(--slider-dash-width);
   height: var(--slider-dash-height);
-  background-color: var(--color-silver);
+  background-color: var(--slider-dash-color);
 
   &[data-current] {
-    background-color: var(--color-graphite);
+    background-color: var(--slider-dash-current-color);
   }
 }
 
