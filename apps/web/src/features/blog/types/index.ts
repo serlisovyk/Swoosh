@@ -8,6 +8,7 @@ export type {
   ArticleScreenProps,
   ArticleTextProps,
   ArticleResultsProps,
+  ArticlesPage,
   ArticleTopicCounts,
   AuthorData,
   BlogAddress,

@@ -35,4 +35,5 @@ export const ROUTES = {
   CONTACTS: '/contacts',
   CUSTOM_ORDER: '/custom-order',
   PRIVACY: '/privacy',
+  SITEMAP: '/sitemap.xml',
 } as const
