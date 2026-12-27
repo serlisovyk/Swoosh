@@ -25,7 +25,7 @@ export function CookieNotice() {
           <p className={styles.text}>
             We use only the cookies that the site needs to work.{' '}
             <NavLink href={ROUTES.PRIVACY} className={styles.link}>
-              Learn more
+              Read our privacy policy
             </NavLink>
           </p>
         </div>

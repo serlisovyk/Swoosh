@@ -46,6 +46,10 @@
   }
 }
 
+.link {
+  composes: navLink from '@/shared/layout/styles/nav-link.module.css';
+}
+
 .text {
   --text-max-width: 850px;
   --text-line-height: 21px;
@@ -55,11 +59,10 @@
   font-size: var(--font-size-small);
   line-height: var(--text-line-height);
   color: var(--color-light-black);
-}
 
-.link {
-  composes: navLink from '@/shared/layout/styles/nav-link.module.css';
-  text-decoration: underline;
+  & .link {
+    text-decoration: underline;
+  }
 }
 
 .button {

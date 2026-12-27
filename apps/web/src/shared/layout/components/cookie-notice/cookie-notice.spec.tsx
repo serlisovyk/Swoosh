@@ -24,7 +24,7 @@ describe('CookieNotice', () => {
   test('is shown to a first visitor with a link to the privacy policy', () => {
     render(<CookieNotice />)
 
-    const link = screen.getByRole('link', { name: 'Learn more' })
+    const link = screen.getByRole('link', { name: 'Read our privacy policy' })
 
     expect(queryNotice()).not.toBeNull()
     expect(link.getAttribute('href')).toBe('/privacy')
