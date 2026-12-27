@@ -20,7 +20,7 @@ export type OrderLine = Omit<NewOrderItemRow, 'orderId'>
 
 export type OrderStatusChange = Pick<
   NewOrderRow,
-  'status' | 'statusChangedAt' | 'statusChangedBy'
+  'status' | 'statusChangedAt' | 'statusChangedBy' | 'cancellationReason'
 >
 
 export interface OrderWithItems {

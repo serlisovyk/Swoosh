@@ -108,7 +108,14 @@ export function toOrderDetails(
     ? { company, region, city, street, house, postalCode }
     : null
 
-  return { ...toOrderFields(order, items), items: lines, address }
+  const { cancellationReason } = order
+
+  return {
+    ...toOrderFields(order, items),
+    items: lines,
+    address,
+    cancellationReason,
+  }
 }
 
 export function toGuestOrder({
@@ -158,7 +165,7 @@ export function toOrdersWithItems(
 }
 
 function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
-  const { note, noteVersion, ...fields } = order
+  const { note, noteVersion, cancellationReason, ...fields } = order
   const { shopName, shopAddress, promoDiscount, deliveryPrice } = fields
 
   const shop =

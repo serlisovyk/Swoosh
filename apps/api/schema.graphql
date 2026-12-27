@@ -47,6 +47,11 @@ type AdminOrder {
   """Where the courier goes; null for a pickup"""
   address: Address
 
+  """
+  Why the order was canceled, as the staff wrote it; null when no reason was given or the order is not canceled
+  """
+  cancellationReason: String
+
   """What the buyer wrote to the shop; null when nothing"""
   comment: String
 
@@ -1440,6 +1445,11 @@ type OrderDetails {
   """Where the courier goes; null for a pickup"""
   address: Address
 
+  """
+  Why the order was canceled, as the staff wrote it; null when no reason was given or the order is not canceled
+  """
+  cancellationReason: String
+
   """What the buyer wrote to the shop; null when nothing"""
   comment: String
 
@@ -1695,6 +1705,11 @@ type OrderStatusCount {
 }
 
 input OrderStatusInput {
+  """
+  Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled
+  """
+  reason: String
+
   """The new status"""
   status: OrderStatus!
 }

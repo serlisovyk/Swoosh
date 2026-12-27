@@ -70,6 +70,7 @@ export const orders = pgTable(
     }),
     note: text(),
     noteVersion: integer('note_version').notNull().default(1),
+    cancellationReason: text('cancellation_reason'),
   },
   (table) => [
     index('orders_user_id_index').on(table.userId),

@@ -127,3 +127,9 @@ export const CHANGE_ORDER_NOTE = `mutation ($id: ID!, $input: OrderNoteInput!) {
 export const ADMIN_ORDER_NOTE = `query ($id: ID!) {
   adminOrder(id: $id) { note noteVersion }
 }`
+
+export const ADMIN_ORDER_CANCELLATION = `query ($id: ID!) {
+  adminOrder(id: $id) { status cancellationReason }
+}`
+
+export const CANCELLATION_REASON = 'The white pair in size 42 has run out.'

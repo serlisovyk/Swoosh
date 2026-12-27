@@ -27,14 +27,19 @@ export class OrderStatusService {
 
   async change(
     id: string,
-    { status }: OrderStatusInput,
+    { status, reason }: OrderStatusInput,
     authorId: string,
   ): Promise<void> {
+    const isCancellation = status === ORDER_STATUS.CANCELLED
+
+    if (reason && !isCancellation) {
+      throw new ValidationException({ reason: FIELD_ERROR_CODE.INVALID })
+    }
+
     await this.databaseService.db.transaction(async (transaction) => {
-      const isChanged =
-        status === ORDER_STATUS.CANCELLED
-          ? await this.cancel(id, authorId, transaction)
-          : Boolean(await this.move(id, status, authorId, transaction))
+      const isChanged = isCancellation
+        ? await this.cancel(id, authorId, transaction, reason)
+        : Boolean(await this.move(id, status, authorId, transaction))
 
       if (!isChanged) await this.refuse(id, transaction)
     })
@@ -44,12 +49,14 @@ export class OrderStatusService {
     id: string,
     authorId: string | null,
     transaction: Transaction,
+    reason?: string | null,
   ): Promise<boolean> {
     const order = await this.move(
       id,
       ORDER_STATUS.CANCELLED,
       authorId,
       transaction,
+      reason,
     )
 
     if (!order) return false
@@ -70,11 +77,13 @@ export class OrderStatusService {
     status: OrderStatus,
     authorId: string | null,
     transaction: Transaction,
+    cancellationReason?: string | null,
   ): Promise<OrderRow | undefined> {
     const change = {
       status,
       statusChangedAt: new Date(),
       statusChangedBy: authorId,
+      cancellationReason,
     }
 
     const order = await this.ordersRepository.changeStatus(

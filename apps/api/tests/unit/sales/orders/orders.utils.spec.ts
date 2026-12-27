@@ -61,6 +61,7 @@ const order: OrderRow = {
   statusChangedBy: null,
   note: 'Call before noon',
   noteVersion: 2,
+  cancellationReason: 'The pair has run out',
 }
 
 const saved = { order, items: [] }
@@ -72,5 +73,17 @@ describe('the note of the staff', () => {
   ])('is left out of the order %s', (_, result) => {
     expect(result).not.toHaveProperty('note')
     expect(result).not.toHaveProperty('noteVersion')
+  })
+})
+
+describe('the reason of a cancellation', () => {
+  test('is given with the details of an order', () => {
+    const details = toOrderDetails(saved, new Map(), new Map())
+
+    expect(details.cancellationReason).toBe('The pair has run out')
+  })
+
+  test('is left out of the short order', () => {
+    expect(toOrder(saved)).not.toHaveProperty('cancellationReason')
   })
 })

@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "151b2813-d260-4c0d-a7f5-c62d9c17af7c",
+  "prevIds": [
+    "f5b7f3d1-9809-42f8-937c-7dc6a1701f78"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "orders",
+        "cancellation_reason"
+      ],
+      "writes": [
+        "s|col|public.orders.cancellation_reason",
+        "n|col|public.orders.cancellation_reason",
+        "e|col|public.orders.cancellation_reason"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "cancellation_reason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

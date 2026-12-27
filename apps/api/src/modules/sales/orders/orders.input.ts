@@ -23,6 +23,7 @@ import {
   ValidateNested,
 } from 'class-validator'
 import {
+  CANCELLATION_REASON_MAX_LENGTH,
   EMAIL_MAX_LENGTH,
   MESSAGE_MAX_LENGTH,
   NAME_PART_MAX_LENGTH,
@@ -178,8 +179,18 @@ export class OrderTokenInput {
   token!: string
 }
 
+@InputType({ isAbstract: true })
+export class CancellationReasonInput {
+  @TextField(CANCELLATION_REASON_MAX_LENGTH, {
+    isOptional: true,
+    description:
+      'Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled',
+  })
+  reason?: string | null
+}
+
 @InputType()
-export class OrderStatusInput {
+export class OrderStatusInput extends CancellationReasonInput {
   @Field(() => ORDER_STATUS, { description: 'The new status' })
   @IsEnum(ORDER_STATUS)
   status!: OrderStatus
