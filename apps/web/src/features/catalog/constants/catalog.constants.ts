@@ -25,8 +25,6 @@ export const DEFAULT_SORT: CatalogSort = 'newest'
 
 export const SEARCH_SORT: CatalogSort = 'relevance'
 
-export const MAX_PAGE = 10_000
-
 export const PAGE_SIZES = [9, 12, DEFAULT_PAGE_SIZE, 24]
 
 export const EMPTY_CATALOG_PAGE: CatalogPage = { total: 0, items: [] }

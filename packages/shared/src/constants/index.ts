@@ -48,6 +48,7 @@ export {
 export { INNER_ADDRESS_PATTERN } from './address.constants'
 export { CAPTCHA_TOKEN_HEADER } from './captcha.constants'
 export { CENTS_IN_DOLLAR } from './format.constants'
+export { PAGE_NUMBER_MAX } from './page.constants'
 export {
   SHOP_NAME,
   SHOP_PHONE,

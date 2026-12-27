@@ -4,8 +4,6 @@ export const ORDER_TOKEN_PARAMETER = 'token'
 
 export const ORDERS_PAGE_SIZE = 10
 
-export const LAST_POSSIBLE_PAGE = 10_000
-
 export const SKELETON_BOX_KEYS = ['first', 'second', 'third']
 
 export const MISSING_ORDER_CODES: string[] = [

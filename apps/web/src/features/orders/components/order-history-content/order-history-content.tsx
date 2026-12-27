@@ -2,12 +2,12 @@
 
 import Link from 'next/link'
 import { redirect, useSearchParams } from 'next/navigation'
-import { readPageNumber } from '@swoosh/shared'
+import { PAGE_NUMBER_MAX, readPageNumber } from '@swoosh/shared'
 import { Pagination } from '@swoosh/ui'
 import { LoadFailure } from '@/shared/components'
 import { useMyOrdersQuery } from '../../queries'
 import { getOrdersHref } from '../../utils'
-import { LAST_POSSIBLE_PAGE, ORDERS_PAGE_SIZE } from '../../constants'
+import { ORDERS_PAGE_SIZE } from '../../constants'
 import { OrderSkeleton } from '../order-skeleton'
 import { EmptyOrderHistory } from './empty-order-history'
 import { OrderHistoryList } from './order-history-list'
@@ -15,7 +15,7 @@ import { OrderHistoryList } from './order-history-list'
 export function OrderHistoryContent() {
   const searchParams = useSearchParams()
 
-  const page = readPageNumber(searchParams.get('page'), LAST_POSSIBLE_PAGE)
+  const page = readPageNumber(searchParams.get('page'), PAGE_NUMBER_MAX)
 
   const { ordersPage, isLoading, errorMessage, retry } = useMyOrdersQuery(page)
 

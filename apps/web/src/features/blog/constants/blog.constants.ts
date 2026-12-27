@@ -13,8 +13,6 @@ export const ARTICLES_PAGE_SIZE = 10
 
 export const EAGER_ARTICLES = 2
 
-export const ARTICLES_MAX_PAGE = 10_000
-
 export const EXTERNAL_ADDRESS_PATTERN = /^(https?:)?\/\//i
 
 export const NO_ARTICLE_CODES: string[] = [

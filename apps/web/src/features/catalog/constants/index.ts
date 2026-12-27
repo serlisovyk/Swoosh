@@ -16,7 +16,6 @@ export {
   SEARCH_SORT,
   SEARCH_SORT_OPTIONS,
   EMPTY_CATALOG_PAGE,
-  MAX_PAGE,
   PAGE_NUMBER_PATTERN,
   PAGE_SIZES,
 } from './catalog.constants'

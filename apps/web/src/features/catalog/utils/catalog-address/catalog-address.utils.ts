@@ -1,6 +1,7 @@
 import {
   CENTS_IN_DOLLAR,
   NAME_MAX_LENGTH,
+  PAGE_NUMBER_MAX,
   PRICE_MAX,
   SIZE_MAX,
   SIZE_MIN,
@@ -11,7 +12,6 @@ import {
   DEFAULT_PAGE_SIZE,
   DEFAULT_SORT,
   FILTER_VALUES_MAX,
-  MAX_PAGE,
   PAGE_NUMBER_PATTERN,
   PAGE_SIZES,
   PRICE_FILTER_PATTERN,
@@ -50,7 +50,7 @@ function readPage(value: string | undefined) {
 
   const page = Number(value)
 
-  if (page > MAX_PAGE) return 1
+  if (page > PAGE_NUMBER_MAX) return 1
 
   return page
 }
