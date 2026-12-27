@@ -1,6 +1,10 @@
 export type { StorageName } from './browser-storage.types'
 export type { LoadFailureProps } from './load-failure.types'
-export type { LinkImage, PageMetadataInput } from './page-metadata.types'
+export type {
+  LinkImage,
+  LinkPhoto,
+  PageMetadataInput,
+} from './page-metadata.types'
 export type { QuestionDialogProps } from './question-dialog.types'
 export type { RoutePageProps } from './route-page-props.types'
 export type {

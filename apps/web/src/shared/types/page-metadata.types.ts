@@ -14,3 +14,13 @@ export interface PageMetadataInput {
   image?: LinkImage | undefined
   linkDescription?: string
 }
+
+export interface LinkPhoto {
+  alt: string
+  sizes: LinkPhotoCopy[]
+}
+
+export interface LinkPhotoCopy {
+  url: string
+  width: number
+}
