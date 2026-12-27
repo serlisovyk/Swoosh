@@ -57,7 +57,7 @@ export default defineConfig({
         ADMIN_URL: 'http://localhost:5200',
         DATABASE_URL: 'postgresql://swoosh:swoosh@127.0.0.1:5434/swoosh_e2e',
         LOG_LEVEL: 'error',
-        TRUST_PROXY: '0',
+        TRUST_PROXY: '1',
         WEB_SERVER_SECRET,
         STRIPE_SECRET_KEY: 'sk_test_of_the_browser_tests',
         STRIPE_WEBHOOK_SECRET,
