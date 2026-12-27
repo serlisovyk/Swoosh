@@ -6,3 +6,13 @@ export interface SeasonBannerContent {
   note: string
   picture: string
 }
+
+export interface CategoryBannerContent {
+  title: string
+  href: string
+  picture: string
+}
+
+export interface CategoryBannerProps {
+  banner: CategoryBannerContent
+}

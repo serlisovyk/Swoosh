@@ -13,3 +13,8 @@ export {
   LATEST_ARTICLES_HEADING,
 } from './latest-articles.constants'
 export { SEASON_BANNER } from './season-banner.constants'
+export {
+  CATEGORY_BANNER_LABEL,
+  CATEGORY_BANNER_SIZE,
+  CATEGORY_BANNERS,
+} from './category-banners.constants'

@@ -49,6 +49,8 @@ describe('HomeScreen', () => {
       'Hit of the season',
       'Latest articles',
       'On sale',
+      'High-tops that hold the ankle',
+      'Running pairs for every distance',
     ])
   })
 })

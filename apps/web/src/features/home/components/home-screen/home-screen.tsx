@@ -3,6 +3,7 @@ import { Heading } from '@swoosh/ui'
 import { visuallyHidden } from '@/shared/styles'
 import { BEST_SELLERS, NEW_ARRIVALS, ON_SALE } from '../../constants'
 import { Advantages } from '../advantages'
+import { CategoryBanners } from '../category-banners'
 import { HeroSlider } from '../hero-slider'
 import { LatestArticles } from '../latest-articles'
 import { ProductCollection } from '../product-collection'
@@ -24,6 +25,7 @@ export function HomeScreen() {
       <SeasonBanner />
       <LatestArticles />
       <ProductCollection collection={ON_SALE} />
+      <CategoryBanners />
     </>
   )
 }
