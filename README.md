@@ -4,7 +4,7 @@
 
 **[▶ Open the shop](https://swoosh.serlisovyk.dev)**
 
-![Swoosh Store: the home page, the men's skateboarding shoes, a product with a chosen size and the cart](assets/demo.gif)
+![Swoosh Store: the home page with a color to pick, the men's skateboarding shoes, a product with a chosen size and the cart](assets/demo.gif)
 
 Swoosh is a pnpm monorepo in strict TypeScript: a NestJS GraphQL API on PostgreSQL, a Next.js
 storefront built almost one to one from a Figma design, and packages with the components, the forms
