@@ -12,6 +12,7 @@ import type {
 } from './orders.input'
 import type {
   AdminOrder,
+  GuestOrder,
   GuestOrdersPage,
   Order,
   OrderDetails,
@@ -77,6 +78,14 @@ export class OrderHistoryService {
     const { items, total, statusCounts } = await this.findPage(input)
 
     return { items: items.map(toGuestOrder), total, statusCounts }
+  }
+
+  async findForGuest(id: string): Promise<GuestOrder> {
+    const rows = await this.ordersRepository.findById(id)
+
+    const order = await this.loadFirstDetails(rows)
+
+    return toGuestOrder(order)
   }
 
   async findPage(

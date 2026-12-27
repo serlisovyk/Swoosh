@@ -2311,6 +2311,12 @@ type Query {
     input: FavoritesInput!
   ): CatalogPage!
 
+  """One order without the data of the buyer; open to anyone"""
+  guestOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): GuestOrder!
+
   """
   All orders without the data of buyers, the newest first unless sorted; open to anyone
   """

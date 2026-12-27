@@ -22,6 +22,7 @@ import {
 } from './orders.input'
 import {
   AdminOrder,
+  GuestOrder,
   GuestOrdersPage,
   Order,
   OrderDetails,
@@ -84,6 +85,15 @@ export class OrdersResolver {
     input: GuestOrdersInput,
   ): Promise<GuestOrdersPage> {
     return this.orderHistoryService.findPageForGuest(input)
+  }
+
+  @Public()
+  @Throttle({ default: GUEST_ORDERS_LIMIT })
+  @Query(() => GuestOrder, {
+    description: 'One order without the data of the buyer; open to anyone',
+  })
+  guestOrder(@IdArg() id: string): Promise<GuestOrder> {
+    return this.orderHistoryService.findForGuest(id)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
