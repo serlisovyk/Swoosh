@@ -1,11 +1,16 @@
 import { resolve } from 'node:path'
 import type { NextConfig } from 'next'
-import { readPublicEnv, readServerEnv } from './src/shared/config/env'
+import {
+  readPublicEnv,
+  readServerEnv,
+  readSiteEnv,
+} from './src/shared/config/env'
 
 const REPOSITORY_ROOT = resolve(import.meta.dirname, '../..')
 
 readPublicEnv()
 readServerEnv()
+readSiteEnv()
 
 const nextConfig: NextConfig = {
   reactCompiler: true,

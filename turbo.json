@@ -22,7 +22,8 @@
         "API_URL",
         "NEXT_PUBLIC_API_URL",
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
-        "WEB_SERVER_SECRET"
+        "WEB_SERVER_SECRET",
+        "WEB_URL"
       ],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
@@ -47,7 +48,8 @@
         "API_URL",
         "NEXT_PUBLIC_API_URL",
         "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
-        "WEB_SERVER_SECRET"
+        "WEB_SERVER_SECRET",
+        "WEB_URL"
       ]
     },
     "test": {

@@ -78,6 +78,7 @@ export default defineConfig({
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
         API_URL,
         WEB_SERVER_SECRET,
+        WEB_URL,
       },
       timeout: BUILD_TIMEOUT_MS,
     },

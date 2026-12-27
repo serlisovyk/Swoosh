@@ -19,3 +19,7 @@ export function readServerEnv() {
     ),
   }
 }
+
+export function readSiteEnv() {
+  return { webUrl: readOrigin('WEB_URL', process.env.WEB_URL) }
+}

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
-import { readPublicEnv, readServerEnv } from './env.config'
+import { readPublicEnv, readServerEnv, readSiteEnv } from './env.config'
 
 function setEnv(values: Record<string, string>) {
   jest.replaceProperty(process, 'env', {
@@ -89,6 +89,32 @@ describe('readServerEnv', () => {
 
     expect(() => readServerEnv()).toThrow(
       /^Environment variable WEB_SERVER_SECRET has a character that a header cannot carry$/,
+    )
+  })
+})
+
+describe('readSiteEnv', () => {
+  test('gives the origin of the site', () => {
+    setEnv({ WEB_URL: 'https://example.com/shop/' })
+
+    const env = readSiteEnv()
+
+    expect(env).toEqual({ webUrl: 'https://example.com' })
+  })
+
+  test('names WEB_URL when it is missing', () => {
+    setEnv({ WEB_URL: '' })
+
+    expect(() => readSiteEnv()).toThrow(
+      'Environment variable WEB_URL is not set',
+    )
+  })
+
+  test('refuses an address that is not of the web, without printing it', () => {
+    setEnv({ WEB_URL: 'example.com' })
+
+    expect(() => readSiteEnv()).toThrow(
+      /^Environment variable WEB_URL is not an http or https address$/,
     )
   })
 })

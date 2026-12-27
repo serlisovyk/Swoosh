@@ -1,1 +1,1 @@
-export { readPublicEnv, readServerEnv } from './config'
+export { readPublicEnv, readServerEnv, readSiteEnv } from './config'

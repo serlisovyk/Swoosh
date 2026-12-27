@@ -23,12 +23,15 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 API_URL=http://localhost:4100
 
 WEB_SERVER_SECRET=<the same string as WEB_SERVER_SECRET of the API>
+
+WEB_URL=http://localhost:3100
 ```
 
-All four are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it. The
-two `NEXT_PUBLIC_` variables are written into the build. The key above is the test key of
-Cloudflare, which always passes; the API then needs its test secret. With another secret than the
-API has, the site works, but the API counts its calls in the limit of one address.
+All five are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it. The
+two `NEXT_PUBLIC_` variables and `WEB_URL`, the address of the site itself, are written into the
+build. The key above is the test key of Cloudflare, which always passes; the API then needs its test
+secret. With another secret than the API has, the site works, but the API counts its calls in the
+limit of one address.
 
 No API has to run for `build`, `typecheck` and `test`. A page built without it reads its data at the
 first request.
