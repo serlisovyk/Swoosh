@@ -34,6 +34,8 @@ on the built apps.
 - Only the main paths, not every screen, state or error of a field: those belong to the tests above.
 - A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails. The
   orange buttons and the outlined badges are left out: the design keeps their contrast.
+- What only a browser shows, such as where the focus goes or which copy of a photo is loaded, has a
+  small test of its own.
 - A step asserts what it changes for a person, not only that the click passed.
 - No retries and no waiting for a time.
 - The data is what `apps/api/src/scripts/test-data` creates, anew for each run.
@@ -50,8 +52,10 @@ The project `lighthouse` of the same Playwright runs `@lhci/cli` on the servers 
 tests. The pages are in `apps/web/e2e/pages.lighthouse.spec.ts`, the thresholds in
 `apps/web/e2e/lighthouserc.json`.
 
-- Accessibility and search below 90 fail the run. Before the launch the threshold becomes 100. It is
-  not lowered to get a green run.
+- Accessibility and search below 100 fail the run. The threshold is not lowered to get a green run.
+- The audit `color-contrast` is left out: the orange button keeps the contrast of the design, and an
+  audit cannot make an exception for one element. axe checks the contrast with that exception, on
+  the home page, the found products and the product page among others.
 - Speed only warns: the machines of CI are shared.
 - Lighthouse names itself in its user agent, as a robot does. Next then puts the title and the
   description into `<head>` at once; a browser gets them later, in `<body>`, where Lighthouse does

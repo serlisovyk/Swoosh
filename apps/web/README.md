@@ -147,6 +147,9 @@ Playwright walks through the shop in Chromium, on a desktop and on a phone:
 - the order of a signed-in buyer with a promo code and a courier, then its page in the account;
 - an online payment, made at once and made after going back from it.
 
+Small tests beside these paths check what only a browser shows: the focus after a link, the footer
+while a page reads its data, the copy of a photo that a phone takes.
+
 axe checks the home page, the found products, the product page, the cart, the checkout and the page
 of an order. Then Lighthouse opens the home page, the catalog and a product page three times each,
 as a phone. Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run;
