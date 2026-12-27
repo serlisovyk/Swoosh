@@ -16,6 +16,7 @@ fragment OrderPageFields on OrderDetails {
   number
   createdAt
   status
+  cancellationReason
   paymentMethod
   paymentStatus
   deliveryMethod

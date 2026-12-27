@@ -49,6 +49,7 @@ export const PICKUP_ORDER: OrderPageFieldsFragment = {
   email: 'jane@example.com',
   phone: '12025550123',
   comment: null,
+  cancellationReason: null,
   address: null,
 }
 

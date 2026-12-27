@@ -66,3 +66,12 @@ h1.number {
     color: var(--color-dark-black);
   }
 }
+
+.reason {
+  width: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

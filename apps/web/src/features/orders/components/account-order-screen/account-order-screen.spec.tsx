@@ -120,6 +120,26 @@ describe('AccountOrderScreen', () => {
     expect(getRecipient().getByText('Call before the delivery.')).toBeDefined()
   })
 
+  test('tells why the order was canceled', async () => {
+    await renderOrder({
+      ...PICKUP_ORDER,
+      status: 'CANCELLED',
+      cancellationReason: 'The white pair has run out.',
+    })
+
+    const reason = await screen.findByText(/^Reason:/)
+
+    expect(reason.textContent).toBe('Reason: The white pair has run out.')
+  })
+
+  test('shows no reason when a canceled order has none', async () => {
+    await renderOrder({ ...PICKUP_ORDER, status: 'CANCELLED' })
+
+    await screen.findByRole('table')
+
+    expect(screen.queryByText(/^Reason/)).toBeNull()
+  })
+
   test('pays an order of the account by its id', async () => {
     const api = await renderOrder(UNPAID_ORDER)
     api.answer.mockReturnValueOnce(PAYMENT_LINK_ANSWER)
