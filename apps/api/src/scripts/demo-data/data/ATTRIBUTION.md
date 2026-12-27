@@ -11,4 +11,4 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Changes: the shop resizes the photos and converts them to WebP. Some of them may be cropped.
 
 The names and descriptions of the products are invented and are not those of the photographed shoes.
-The photos are not kept in this repository.
+The photos are not kept in this repository; the demo in `assets/` shows some of them.

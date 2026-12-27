@@ -78,6 +78,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `packages/shared`          | `@swoosh/shared`: shop contacts, formats, error codes   |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
+| `assets`                   | The demo of the root README                             |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |
 | `ai/task-template.md`      | Structure of a task in the tracker                      |
