@@ -28,8 +28,10 @@ for an existing helper, component or constant before planning a new one.
 - A plan is needed for anything beyond a small change in one file:
   `ai/superpowers/plans/<date>-<slug>.md`. It names the files, the order of work, the tests and how
   the result is checked, and it is shorter than the code it describes.
-- A spec in `ai/superpowers/specs/` is needed when behavior appears or changes and no spec covers
-  it: what a person sees or an API client gets, including empty data and errors.
+- A spec, `ai/superpowers/specs/<date>-<slug>-design.md`, is needed when behavior appears or
+  changes: what a person sees or an API client gets, including empty data and errors.
+- **Tasks do not share these files.** The design of a whole part or stage gives the direction; the
+  spec of a task links to it and says the details of that task. A plan without a spec says why.
 - **Simplest first.** Before the plan look at how the author's other projects next to this one do
   the same: Atrium for the structure and style, FlavorFit-Backend for GraphQL. If the plan needs
   more than they do, it says why, and what the simpler way would lose.
