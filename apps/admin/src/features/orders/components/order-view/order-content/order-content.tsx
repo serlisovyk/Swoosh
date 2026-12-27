@@ -3,6 +3,7 @@ import type { OrderPartProps } from '../../../types'
 import { OrderSection } from '../../order-section'
 import { OrderCustomer } from './order-customer'
 import { OrderDelivery } from './order-delivery'
+import { OrderNote } from './order-note'
 import { OrderPairs } from './order-pairs'
 import { OrderPayment } from './order-payment'
 import { OrderStatusLines } from './order-status-lines'
@@ -29,6 +30,7 @@ export function OrderContent({ order }: OrderPartProps) {
           <OrderPayment order={order} />
           <OrderCustomer order={order} />
           <OrderDelivery order={order} />
+          <OrderNote order={order} />
         </div>
       </div>
     </Page>

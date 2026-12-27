@@ -50,5 +50,15 @@ query AdminOrder($id: ID!) {
     promoDiscount
     deliveryPrice
     total
+    note
+    noteVersion
+  }
+}
+
+mutation ChangeOrderNote($id: ID!, $input: OrderNoteInput!) {
+  changeOrderNote(id: $id, input: $input) {
+    id
+    note
+    noteVersion
   }
 }

@@ -1,0 +1,51 @@
+.note {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  --note-gap: 8px;
+  --note-padding: 12px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--note-gap);
+
+  & p {
+    margin: 0;
+  }
+}
+
+.theirs {
+  display: grid;
+  gap: var(--note-gap);
+  padding: var(--note-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+}
+
+.warning {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-red);
+}
+
+.warning,
+.text {
+  display: block;
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.actions {
+  --actions-gap: 8px 16px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--actions-gap);
+}
+
+.hint {
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}

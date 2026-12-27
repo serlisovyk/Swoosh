@@ -39,6 +39,16 @@ export interface PairRow extends PairItem {
   id: string
 }
 
+export interface NoteDraft {
+  text: string
+  version: number
+}
+
+export interface NoteAnswer {
+  version: number
+  isSaved: boolean
+}
+
 export interface SumLine {
   label: string
   value: string

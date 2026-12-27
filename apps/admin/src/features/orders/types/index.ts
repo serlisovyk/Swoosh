@@ -2,6 +2,8 @@ export type {
   DeliveryOption,
   FilterOption,
   ListOrigin,
+  NoteAnswer,
+  NoteDraft,
   OrderViewProps,
   OrderCellProps,
   OrderData,
