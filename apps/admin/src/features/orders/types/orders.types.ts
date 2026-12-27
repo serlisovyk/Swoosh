@@ -1,0 +1,74 @@
+import type { Ref } from 'react'
+import type { TableSort } from '@swoosh/ui'
+import type {
+  AdminOrdersInput,
+  AdminOrdersQuery,
+  DeliveryMethod,
+  OrderSort,
+  OrderStatus,
+  PaymentMethod,
+  PaymentStatus,
+} from '@/shared/graphql/generated'
+import type { ListChanges } from '@/shared/list'
+
+export type OrdersData = AdminOrdersQuery['adminOrders']
+
+export type OrderRow = OrdersData['items'][number]
+
+export type PaymentLabels = Record<PaymentStatus | PaymentMethod, string>
+
+export type PaymentFilter = Pick<
+  AdminOrdersInput,
+  'paymentStatus' | 'paymentMethod'
+>
+
+export interface FilterOption {
+  value: string
+  label: string
+}
+
+export interface StatusOption extends FilterOption {
+  status: OrderStatus | undefined
+}
+
+export interface PaymentOption extends FilterOption {
+  filter: PaymentFilter
+}
+
+export interface DeliveryOption extends FilterOption {
+  deliveryMethod: DeliveryMethod | undefined
+}
+
+export interface SortOption extends FilterOption, TableSort {
+  sort: OrderSort
+}
+
+export interface OrdersAddress {
+  status: string
+  search: string
+  payment: string
+  delivery: string
+  sort: string
+}
+
+export interface OrderCellProps {
+  order: OrderRow
+}
+
+export interface PairPhotoProps {
+  item: OrderRow['items'][number]
+}
+
+export interface OrderToolbarProps {
+  address: OrdersAddress
+  searchRef: Ref<HTMLInputElement>
+  onChange: (changes: ListChanges) => void
+  onSearch: (search: string) => void
+}
+
+export interface OrderNoticeProps {
+  errorMessage: string | undefined
+  hasNoOrders: boolean
+  onRetry: () => Promise<void>
+  onClear: (() => void) | undefined
+}

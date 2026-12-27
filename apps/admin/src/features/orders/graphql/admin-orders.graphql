@@ -1,0 +1,34 @@
+query AdminOrders($input: AdminOrdersInput!) {
+  adminOrders(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      number
+      createdAt
+      firstName
+      lastName
+      email
+      deliveryMethod
+      paymentMethod
+      paymentStatus
+      status
+      total
+      items {
+        name
+        slug
+        color
+        size
+        quantity
+        photo {
+          sizes {
+            url
+          }
+        }
+      }
+    }
+  }
+}
