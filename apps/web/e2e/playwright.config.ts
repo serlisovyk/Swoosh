@@ -2,16 +2,17 @@ import { defineConfig, devices } from '@playwright/test'
 
 const API_PORT = '4110'
 const WEB_PORT = '3110'
+const STAND_IN_PORT = '4120'
 const API_URL = `http://localhost:${API_PORT}`
 const WEB_URL = `http://localhost:${WEB_PORT}`
+const STAND_IN_URL = `http://localhost:${STAND_IN_PORT}`
 const WEB_SERVER_SECRET = 'a-secret-of-the-browser-tests'
+const STRIPE_WEBHOOK_SECRET = 'whsec_of_the_browser_tests'
 const BUILD_TIMEOUT_MS = 300_000
 const LIGHTHOUSE_TIMEOUT_MS = 600_000
 
 delete process.env.TELEGRAM_BOT_TOKEN
 delete process.env.TELEGRAM_CHAT_ID
-delete process.env.STRIPE_SECRET_KEY
-delete process.env.STRIPE_WEBHOOK_SECRET
 
 export default defineConfig({
   testDir: '.',
@@ -40,6 +41,11 @@ export default defineConfig({
   ],
   webServer: [
     {
+      command: 'node support/stripe-stand-in.ts',
+      url: `${STAND_IN_URL}/v1/refunds`,
+      env: { STAND_IN_PORT, API_URL, STRIPE_WEBHOOK_SECRET },
+    },
+    {
       command:
         'pnpm -w exec turbo run build --filter=@swoosh/api && node dist/scripts/test-data/create-test-data.js && node dist/main.js',
       cwd: '../../api',
@@ -53,6 +59,9 @@ export default defineConfig({
         LOG_LEVEL: 'error',
         TRUST_PROXY: '0',
         WEB_SERVER_SECRET,
+        STRIPE_SECRET_KEY: 'sk_test_of_the_browser_tests',
+        STRIPE_WEBHOOK_SECRET,
+        STRIPE_API_URL: STAND_IN_URL,
         TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
         MANAGER_EMAIL: 'manager@example.com',
         RESEND_API_KEY: 're_not_a_real_key',
