@@ -55,6 +55,15 @@ export class ReviewPhotosRepository {
     return photo
   }
 
+  async deleteByReviewIds(
+    reviewIds: string[],
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
+      .delete(reviewPhotos)
+      .where(inArray(reviewPhotos.reviewId, reviewIds))
+  }
+
   async removeLeftOut(
     reviewId: string,
     fileIds: string[],

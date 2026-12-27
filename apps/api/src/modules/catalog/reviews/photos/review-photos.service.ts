@@ -73,4 +73,25 @@ export class ReviewPhotosService {
 
     await this.reviewPhotosRepository.save(rows, transaction)
   }
+
+  async discard(
+    reviewIds: string[],
+    authorId: string,
+    transaction: Transaction,
+  ): Promise<void> {
+    const saved = await this.reviewPhotosRepository.findByReviewIds(
+      reviewIds,
+      transaction,
+    )
+
+    await this.photosService.exchangeFiles(
+      PHOTO_SIZES_JOB,
+      saved,
+      [],
+      transaction,
+      authorId,
+    )
+
+    await this.reviewPhotosRepository.deleteByReviewIds(reviewIds, transaction)
+  }
 }

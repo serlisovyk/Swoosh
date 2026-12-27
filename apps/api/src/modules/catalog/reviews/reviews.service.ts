@@ -189,9 +189,7 @@ export class ReviewsService {
       transaction,
     )
 
-    for (const reviewId of reviewIds) {
-      await this.reviewPhotosService.save(reviewId, userId, [], transaction)
-    }
+    await this.reviewPhotosService.discard(reviewIds, userId, transaction)
   }
 
   async findPage({

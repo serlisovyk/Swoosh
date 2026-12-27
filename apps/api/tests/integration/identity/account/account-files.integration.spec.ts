@@ -206,6 +206,30 @@ describe('files of a deleted account', () => {
     expect(await findStoredFiles()).toEqual([])
   })
 
+  test('removes the photos of every review of the account', async () => {
+    const otherId = await createProduct(app, admin, categoryId, {
+      slug: 'air-force',
+    })
+
+    await insertOrder(app, BUYER, otherId)
+    await writeWith(await send())
+    await createReview(app, buyer, otherId, {
+      photoIds: [await sendReviewPhoto(app, buyer, otherId)],
+    })
+    await waitForAllJobs(database, JOB)
+
+    const photoIds = await findIds('review_photos')
+
+    expect(photoIds).toHaveLength(2)
+
+    await remove()
+    await waitForAllJobs(database, JOB)
+    await runCleanup()
+
+    expect(await countSizes(photoIds)).toBe(0)
+    expect(await findStoredFiles()).toEqual([])
+  })
+
   test('leaves nothing of a photo whose sizes are being made', async () => {
     await writeWith(await send())
 
