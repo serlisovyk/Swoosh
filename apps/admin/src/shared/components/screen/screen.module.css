@@ -1,0 +1,17 @@
+.screen {
+  --screen-width: 400px;
+  --screen-padding: 24px;
+  --screen-gap: 24px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--screen-gap);
+  max-width: var(--screen-width);
+  margin: 0 auto;
+  padding: var(--screen-padding);
+  overflow-wrap: anywhere;
+}
+
+h1.heading {
+  text-align: center;
+}
