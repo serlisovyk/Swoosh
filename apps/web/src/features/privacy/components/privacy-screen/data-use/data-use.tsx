@@ -20,6 +20,10 @@ export function DataUse() {
           accounts to do their work.
         </li>
         <li>
+          Visitors of the admin panel see what was ordered and for how much,
+          never who ordered it.
+        </li>
+        <li>
           We do not sell your data, and there are no advertising or analytics
           tools on the site.
         </li>

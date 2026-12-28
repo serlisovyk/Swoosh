@@ -31,6 +31,16 @@ describe('PrivacyScreen', () => {
     ])
   })
 
+  test('says what visitors of the admin panel see', () => {
+    render(<PrivacyScreen />)
+
+    expect(
+      screen.getByText(
+        'Visitors of the admin panel see what was ordered and for how much, never who ordered it.',
+      ),
+    ).toBeDefined()
+  })
+
   test('gives the email of the shop to write to', () => {
     render(<PrivacyScreen />)
 
