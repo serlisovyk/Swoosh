@@ -5,6 +5,7 @@ export type {
   OrderAccount,
   OrderRecipient,
   PaymentLetter,
+  LetterShop,
   ContactRequestDetails,
   IndividualOrderDetails,
   OrderTemplateProps,

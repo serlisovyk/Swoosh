@@ -7,11 +7,12 @@ import { ProductsService } from '@/modules/catalog/products'
 import { PromoCodesService } from '@/modules/sales/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
+import { toSentShop } from './order-letter.utils'
 import { toStatusGuard } from './orders.utils'
 import { ORDER_STATUS, PAYMENT_STATUS, type OrderStatus } from './orders.enums'
 import {
+  DELIVERY_STATUS_LABELS,
   ORDER_NOT_FOUND_MESSAGE,
-  ORDER_STATUS_LABELS,
 } from './orders.constants'
 import type { OrderRow } from './orders.types'
 
@@ -102,7 +103,7 @@ export class OrderStatusService {
     order: OrderRow,
     transaction: Transaction,
   ): Promise<void> {
-    const { email, accessToken, number, status } = order
+    const { email, accessToken, number, status, deliveryMethod } = order
     const { paymentStatus, statusChangedBy, cancellationReason } = order
 
     const isPaymentOverdue =
@@ -114,7 +115,8 @@ export class OrderStatusService {
       to: email,
       token: accessToken,
       number,
-      status: ORDER_STATUS_LABELS[status],
+      status: DELIVERY_STATUS_LABELS[deliveryMethod][status],
+      shop: toSentShop(order),
       isPaymentOverdue,
       reason: cancellationReason,
     }

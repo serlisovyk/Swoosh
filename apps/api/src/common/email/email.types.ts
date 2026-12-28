@@ -99,11 +99,18 @@ export interface OrderRecipient extends OrderDetails {
   token: string
 }
 
+export interface LetterShop {
+  name: string
+  address: string
+  openingHours: string | undefined
+}
+
 export interface OrderStatusDetails {
   number: number
   status: string
   isPaymentOverdue: boolean
   reason: string | null
+  shop: LetterShop | undefined
 }
 
 export interface OrderStatusRecipient extends OrderStatusDetails {

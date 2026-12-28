@@ -5,6 +5,7 @@ import {
   toOrder,
   toOrderDetails,
   toPaymentStatus,
+  toSentShop,
   type OrderRow,
 } from '@/modules/sales/orders'
 
@@ -99,5 +100,37 @@ describe('the reason of a cancellation', () => {
 
   test('is left out of the short order', () => {
     expect(toOrder(saved)).not.toHaveProperty('cancellationReason')
+  })
+})
+
+describe('toSentShop', () => {
+  const sent: OrderRow = {
+    ...order,
+    status: 'SENT',
+    shopName: 'Swoosh Garden',
+    shopAddress: '45 Garden Street',
+  }
+
+  test('gives the saved shop with the hours of the shop of that name', () => {
+    expect(toSentShop(sent)).toEqual({
+      name: 'Swoosh Garden',
+      address: '45 Garden Street',
+      openingHours: 'Daily from 11 AM to 9 PM',
+    })
+  })
+
+  test('gives no hours of a shop that is gone', () => {
+    expect(toSentShop({ ...sent, shopName: 'Swoosh Old' })).toEqual({
+      name: 'Swoosh Old',
+      address: '45 Garden Street',
+      openingHours: undefined,
+    })
+  })
+
+  test.each([
+    ['an order that is not sent', { status: 'COMPLETED' as const }],
+    ['a courier order', { shopName: null, shopAddress: null }],
+  ])('gives no shop for %s', (_name, changes) => {
+    expect(toSentShop({ ...sent, ...changes })).toBeUndefined()
   })
 })

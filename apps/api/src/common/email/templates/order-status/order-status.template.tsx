@@ -9,6 +9,7 @@ export function OrderStatusTemplate({
   status,
   isPaymentOverdue,
   reason,
+  shop,
   orderUrl,
   shopUrl,
 }: OrderStatusTemplateProps) {
@@ -17,6 +18,12 @@ export function OrderStatusTemplate({
       <Text>
         Your order #{number} is now {status}.
       </Text>
+      {shop && (
+        <Text>
+          Store: {shop.name}, {shop.address}
+        </Text>
+      )}
+      {shop?.openingHours && <Text>{shop.openingHours}</Text>}
       {isPaymentOverdue && (
         <Text>
           We did not receive the payment within {PAYMENT_WAIT_HOURS} hours.

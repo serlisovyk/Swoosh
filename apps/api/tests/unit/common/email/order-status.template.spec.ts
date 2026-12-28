@@ -8,6 +8,7 @@ const PROPS = {
   status: 'canceled',
   isPaymentOverdue: false,
   reason: null,
+  shop: undefined,
   orderUrl: 'http://localhost:3100/order?token=a-token',
   shopUrl: 'http://localhost:3100',
 }
@@ -23,6 +24,24 @@ describe('OrderStatusTemplate', () => {
     expect(html).toContain('href="http://localhost:3100"')
     expect(text).not.toContain('We did not receive the payment')
     expect(text).not.toContain('Reason')
+    expect(text).not.toContain('Store:')
+  })
+
+  test('says where and when a sent pickup order waits', async () => {
+    const shop = {
+      name: 'Swoosh Central',
+      address: '12 Central Street',
+      openingHours: 'Daily from 10 AM to 10 PM',
+    }
+
+    const html = await render(
+      createElement(OrderStatusTemplate, { ...PROPS, shop }),
+    )
+
+    const text = toPlainText(html, { wordwrap: false })
+
+    expect(text).toContain('Store: Swoosh Central, 12 Central Street')
+    expect(text).toContain('Daily from 10 AM to 10 PM')
   })
 
   test('gives the reason as it was typed, without running its markup', async () => {

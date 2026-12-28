@@ -22,5 +22,6 @@ export {
   toOrderDetails,
 } from './orders.utils'
 export { toPaymentStatus } from './order-input.utils'
+export { toSentShop } from './order-letter.utils'
 export { OrderStatusService } from './order-status.service'
 export { OrderInput, CancellationReasonInput } from './orders.input'

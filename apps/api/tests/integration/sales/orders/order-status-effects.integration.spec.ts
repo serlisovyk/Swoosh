@@ -21,6 +21,7 @@ import {
 import { startWhileLocked } from '@tests/support/utils/database.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
+  ADDRESS,
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
   LOCK_ORDERS,
@@ -40,6 +41,13 @@ import { applyCode } from '@tests/support/utils/promo-codes.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const DISCOUNTED_PRICE = FULL_PRICE - Math.round(FULL_PRICE / 10)
+
+const TO_THE_DOOR = {
+  deliveryMethod: 'COURIER',
+  shopId: undefined,
+  address: ADDRESS,
+  expectedTotal: FULL_PRICE + 1000,
+}
 
 function changed(status: string): object {
   return { data: { changeOrderStatus: { status } } }
@@ -76,8 +84,8 @@ describe('changeOrderStatus', () => {
     await database.db.$client.query(text)
   }
 
-  function order(): Promise<string> {
-    const input = { ...PICKUP_ORDER, expectedTotal: FULL_PRICE }
+  function order(changes: object = {}): Promise<string> {
+    const input = { ...PICKUP_ORDER, expectedTotal: FULL_PRICE, ...changes }
 
     return placeOrder(app, size, input)
   }
@@ -141,7 +149,7 @@ describe('changeOrderStatus', () => {
   }
 
   test.each([
-    ['SENT', 'on its way'],
+    ['SENT', 'ready for pickup'],
     ['COMPLETED', 'completed'],
     ['CANCELLED', 'canceled'],
   ])('tells the buyer by email about %s', async (status, label) => {
@@ -159,6 +167,38 @@ describe('changeOrderStatus', () => {
     ])
     expect(await findLetterText()).toContain(`/order?token=${token}`)
   })
+
+  test.each([
+    [
+      'a pickup',
+      {},
+      'ready for pickup',
+      'Store: Swoosh Central, 12 Central Street',
+    ],
+    ['a courier', TO_THE_DOOR, 'on its way', 'View order'],
+  ])(
+    'sends one letter for each step of %s order',
+    async (_name, changes, label, line) => {
+      const id = await order(changes)
+      await query('delete from pgboss.job')
+
+      await change(id, 'SENT')
+      await change(id, 'SENT')
+
+      expect(await findLetters()).toEqual([
+        {
+          to: PICKUP_ORDER.email,
+          subject: expect.stringMatching(new RegExp(`^Order #\\d+: ${label}$`)),
+        },
+      ])
+      expect(await findLetterText()).toContain(`is now ${label}.`)
+      expect(await findLetterText()).toContain(line)
+
+      await change(id, 'COMPLETED')
+
+      expect(await findLetters()).toHaveLength(2)
+    },
+  )
 
   test('sends one letter for two cancellations at once', async () => {
     const id = await order()
