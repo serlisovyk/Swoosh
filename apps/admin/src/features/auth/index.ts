@@ -1,3 +1,5 @@
+export { GuestBar } from './components/guest-bar'
+export { GuestViewButton } from './components/guest-view-button'
 export { LogOutButton } from './components/log-out-button'
 export { LoginForm } from './components/login-form'
 export { NoAccess } from './components/no-access'

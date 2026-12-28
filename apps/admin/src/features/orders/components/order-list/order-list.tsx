@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
 import { LinkTabs, ListFooter } from '@/shared/list'
+import { useIsGuest } from '@/shared/session'
 import { useOrdersAddress, useOrdersPage } from '../../hooks'
 import { toStatusTabs } from '../../utils'
 import { ORDERS_PAGE_SIZE } from '../../constants'
@@ -13,6 +14,7 @@ import styles from './order-list.module.css'
 export function OrderList() {
   const searchRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLElement>(null)
+  const isGuest = useIsGuest()
 
   const {
     address,
@@ -37,7 +39,7 @@ export function OrderList() {
     isPastLastPage,
     errorMessage,
     retry,
-  } = useOrdersPage(address, page)
+  } = useOrdersPage(address, page, isGuest)
 
   const tabs = toStatusTabs(statusCounts, address.status, getHref)
 
@@ -61,6 +63,7 @@ export function OrderList() {
       <OrderToolbar
         address={address}
         searchRef={searchRef}
+        isGuest={isGuest}
         onChange={change}
         onSearch={search}
       />

@@ -5,6 +5,7 @@ import type {
   AdminOrdersInput,
   AdminOrdersQuery,
   DeliveryMethod,
+  GuestOrdersQuery,
   OrderSort,
   OrderStatus,
   PaymentMethod,
@@ -12,7 +13,9 @@ import type {
 } from '@/shared/graphql/generated'
 import type { ListChanges } from '@/shared/list'
 
-export type OrdersData = AdminOrdersQuery['adminOrders']
+export type OrdersData =
+  | AdminOrdersQuery['adminOrders']
+  | GuestOrdersQuery['guestOrders']
 
 export type OrderRow = OrdersData['items'][number]
 
@@ -26,6 +29,10 @@ export type PaymentFilter = Pick<
   AdminOrdersInput,
   'paymentStatus' | 'paymentMethod'
 >
+
+export interface BuyerData {
+  email: string
+}
 
 export interface ListOrigin {
   listQuery: string
@@ -120,6 +127,7 @@ export interface PairPhotoProps {
 export interface OrderToolbarProps {
   address: OrdersAddress
   searchRef: Ref<HTMLInputElement>
+  isGuest: boolean
   onChange: (changes: ListChanges) => void
   onSearch: (search: string) => void
 }

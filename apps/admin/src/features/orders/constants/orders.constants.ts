@@ -19,9 +19,13 @@ import type {
   StatusOption,
 } from '../types'
 
+export const HIDDEN_TEXT = 'Hidden'
+
 export const ORDERS_PAGE_SIZE = 20
 
 export const SHOWN_PHOTOS = 2
+
+export const ORDER_NUMBER_PATTERN = /^[1-9]\d{0,8}$/
 
 export const SKELETON_BOX_KEYS = ['status', 'pairs', 'sums']
 

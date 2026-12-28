@@ -11,17 +11,20 @@ import styles from './order-toolbar.module.css'
 export function OrderToolbar({
   address,
   searchRef,
+  isGuest,
   onChange,
   onSearch,
 }: OrderToolbarProps) {
   const { search, payment, delivery, sort } = address
+
+  const placeholder = isGuest ? 'Order number' : 'Number, name, email or phone'
 
   return (
     <div className={styles.toolbar}>
       <SearchField
         ref={searchRef}
         label="Search"
-        placeholder="Number, name, email or phone"
+        placeholder={placeholder}
         value={search}
         onSearch={onSearch}
         className={styles.search}

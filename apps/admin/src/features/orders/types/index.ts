@@ -1,4 +1,5 @@
 export type {
+  BuyerData,
   DeliveryOption,
   FilterOption,
   ListOrigin,

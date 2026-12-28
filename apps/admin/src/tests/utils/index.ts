@@ -2,6 +2,12 @@ export { createRefusal, createUserAnswer } from './answers.utils'
 export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
+  createGuestOrder,
+  createGuestOrdersAnswer,
+  forgetGuestView,
+  stubGuestApi,
+} from './guest.utils'
+export {
   createAdminItem,
   createOrder,
   createOrderAnswer,

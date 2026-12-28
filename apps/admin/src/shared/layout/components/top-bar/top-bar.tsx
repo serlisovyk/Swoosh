@@ -4,7 +4,7 @@ import { Logo } from '../logo'
 import { SideMenu } from '../side-menu'
 import styles from './top-bar.module.css'
 
-export function TopBar(props: UserPanelProps) {
+export function TopBar(props: Partial<UserPanelProps>) {
   const { isOpen, open, close } = useOpen()
 
   return (

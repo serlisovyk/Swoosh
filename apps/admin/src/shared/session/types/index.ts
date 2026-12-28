@@ -1,1 +1,1 @@
-export type { CurrentUser, StaffAccess } from './session.types'
+export type { CurrentUser, PanelContext, StaffAccess } from './session.types'

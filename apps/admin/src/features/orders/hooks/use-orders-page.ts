@@ -1,12 +1,25 @@
-import { useAdminOrdersQuery } from '../queries'
-import { toOrdersInput } from '../utils'
+import { useAdminOrdersQuery, useGuestOrdersQuery } from '../queries'
+import { toGuestOrdersInput, toOrdersInput } from '../utils'
 import { ORDERS_PAGE_SIZE } from '../constants'
 import type { OrdersAddress } from '../types'
 
-export function useOrdersPage(address: OrdersAddress, page: number) {
-  const { ordersPage, isLoading, errorMessage, retry } = useAdminOrdersQuery(
+export function useOrdersPage(
+  address: OrdersAddress,
+  page: number,
+  isGuest: boolean,
+) {
+  const staffOrders = useAdminOrdersQuery(
     toOrdersInput(address, page),
+    !isGuest,
   )
+  const guestOrders = useGuestOrdersQuery(
+    toGuestOrdersInput(address, page),
+    isGuest,
+  )
+
+  const { ordersPage, isLoading, errorMessage, retry } = isGuest
+    ? guestOrders
+    : staffOrders
 
   const rows = ordersPage?.items ?? []
   const total = ordersPage?.total ?? 0

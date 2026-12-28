@@ -5,13 +5,17 @@ import {
   useRevalidator,
 } from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
-import { LogOutButton, NoAccess } from '@/features/auth'
+import { GuestBar, LogOutButton, NoAccess } from '@/features/auth'
 import { Screen } from '@/shared/components'
 import { Shell } from '@/shared/layout'
-import { STAFF_ROLES, type StaffAccess } from '@/shared/session'
+import {
+  STAFF_ROLES,
+  type PanelContext,
+  type StaffAccess,
+} from '@/shared/session'
 
 export function StaffGate() {
-  const { user, failure } = useLoaderData<StaffAccess>()
+  const { user, isGuest = false, failure } = useLoaderData<StaffAccess>()
   const { revalidate } = useRevalidator()
 
   if (failure) {
@@ -22,13 +26,16 @@ export function StaffGate() {
     )
   }
 
-  const isStaff = STAFF_ROLES.includes(user.role)
+  if (user && !STAFF_ROLES.includes(user.role)) {
+    return <NoAccess email={user.email} />
+  }
 
-  if (!isStaff) return <NoAccess email={user.email} />
+  const context: PanelContext = { isGuest }
 
   return (
     <Shell user={user} logOutButton={<LogOutButton />}>
-      <Outlet />
+      {isGuest && <GuestBar />}
+      <Outlet context={context} />
       <ScrollRestoration />
     </Shell>
   )

@@ -6,7 +6,7 @@ import { Logo } from '../logo'
 import { UserPanel } from './user-panel'
 import styles from './side-menu.module.css'
 
-export function SideMenu({ onFollow, ...userPanel }: SideMenuProps) {
+export function SideMenu({ user, logOutButton, onFollow }: SideMenuProps) {
   return (
     <div className={styles.menu}>
       <div className={styles.logo}>
@@ -29,7 +29,7 @@ export function SideMenu({ onFollow, ...userPanel }: SideMenuProps) {
           </div>
         ))}
       </nav>
-      <UserPanel {...userPanel} />
+      {user && <UserPanel user={user} logOutButton={logOutButton} />}
     </div>
   )
 }

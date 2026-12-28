@@ -1,0 +1,31 @@
+query GuestOrders($input: GuestOrdersInput!) {
+  guestOrders(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      number
+      createdAt
+      deliveryMethod
+      paymentMethod
+      paymentStatus
+      status
+      total
+      items {
+        name
+        slug
+        color
+        size
+        quantity
+        photo {
+          sizes {
+            url
+          }
+        }
+      }
+    }
+  }
+}

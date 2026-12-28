@@ -1,0 +1,46 @@
+import { jest } from '@jest/globals'
+import { createApiClient } from '@/shared/apollo'
+import { leaveGuestView } from '@/shared/session'
+import type { ApiAnswer, OrderOverrides, OrdersAnswerParts } from '../types'
+import { createRefusal } from './answers.utils'
+import { stubApi } from './api.utils'
+import { createOrder, createOrdersAnswer } from './orders.utils'
+
+export function createGuestOrder(overrides: OrderOverrides = {}) {
+  const { firstName, lastName, email, ...order } = createOrder()
+
+  return { ...order, __typename: 'GuestOrder', ...overrides }
+}
+
+export function createGuestOrdersAnswer(parts: OrdersAnswerParts = {}) {
+  const { items = [createGuestOrder()] } = parts
+  const { data } = createOrdersAnswer({ ...parts, items })
+
+  const guestOrders = { ...data.adminOrders, __typename: 'GuestOrdersPage' }
+
+  return { data: { guestOrders } }
+}
+
+export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
+  const api = stubApi()
+
+  const orders = jest.fn<(variables: unknown) => ApiAnswer>()
+
+  orders.mockReturnValue(createGuestOrdersAnswer())
+  api.answer.mockImplementation((operationName, variables) => {
+    if (operationName === 'CurrentUser') return me
+    if (operationName === 'GuestOrders') return orders(variables)
+
+    return new Error(`A guest sent ${operationName}`)
+  })
+
+  function getOperationNames() {
+    return api.request.mock.calls.map(([call]) => call.operationName)
+  }
+
+  return { ...api, orders, getOperationNames }
+}
+
+export async function forgetGuestView() {
+  await leaveGuestView(createApiClient('http://localhost:4100', () => {}))
+}

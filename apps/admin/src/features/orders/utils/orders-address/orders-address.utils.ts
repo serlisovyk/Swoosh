@@ -1,7 +1,11 @@
-import type { AdminOrdersInput } from '@/shared/graphql/generated'
+import type {
+  AdminOrdersInput,
+  GuestOrdersInput,
+} from '@/shared/graphql/generated'
 import { readSearch } from '@/shared/list'
 import {
   DELIVERY_OPTIONS,
+  ORDER_NUMBER_PATTERN,
   ORDERS_PAGE_SIZE,
   PAYMENT_OPTIONS,
   SORT_OPTIONS,
@@ -57,4 +61,15 @@ export function toOrdersInput(
     ...(search && { search }),
     ...(deliveryMethod && { deliveryMethod }),
   }
+}
+
+export function toGuestOrdersInput(
+  address: OrdersAddress,
+  page: number,
+): GuestOrdersInput {
+  const { search, ...input } = toOrdersInput(address, page)
+
+  const isNumber = ORDER_NUMBER_PATTERN.test(search ?? '')
+
+  return { ...input, ...(isNumber && { number: Number(search) }) }
 }

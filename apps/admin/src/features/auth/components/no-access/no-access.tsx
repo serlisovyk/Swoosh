@@ -1,5 +1,6 @@
 import { Screen } from '@/shared/components'
 import type { NoAccessProps } from '../../types'
+import { GuestViewButton } from '../guest-view-button'
 import { LogOutButton } from '../log-out-button'
 
 export function NoAccess({ email }: NoAccessProps) {
@@ -10,6 +11,7 @@ export function NoAccess({ email }: NoAccessProps) {
         panel.
       </p>
       <LogOutButton />
+      <GuestViewButton />
     </Screen>
   )
 }
