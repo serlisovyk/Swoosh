@@ -996,7 +996,7 @@ type Mutation {
   ): AdminOrder!
 
   """
-  Completes or cancels an order in processing; for the manager and the administrator
+  Sends, completes or cancels an order that is not finished; for the manager and the administrator
   """
   changeOrderStatus(
     """The UUID of the record"""
@@ -1744,8 +1744,11 @@ enum OrderStatus {
   """The buyer got it"""
   COMPLETED
 
-  """Placed and not finished yet"""
+  """Placed and not sent yet"""
   PROCESSING
+
+  """Sent by courier or ready for pickup in the shop"""
+  SENT
 }
 
 type OrderStatusAuthor {

@@ -90,7 +90,7 @@ describe('changeOrderStatus', () => {
     return rows[0]?.status ?? ''
   }
 
-  test.each(['COMPLETED', 'CANCELLED'])(
+  test.each(['SENT', 'COMPLETED', 'CANCELLED'])(
     'moves a processed order to %s and says who did it',
     async (status) => {
       const id = await order()
@@ -109,7 +109,21 @@ describe('changeOrderStatus', () => {
     },
   )
 
+  test.each(['COMPLETED', 'CANCELLED'])(
+    'moves a sent order to %s',
+    async (status) => {
+      const id = await order()
+      await change(id, 'SENT')
+
+      expect(await change(id, status)).toMatchObject(changed(status))
+    },
+  )
+
   test.each([
+    ['SENT', 'SENT'],
+    ['SENT', 'PROCESSING'],
+    ['COMPLETED', 'SENT'],
+    ['CANCELLED', 'SENT'],
     ['CANCELLED', 'COMPLETED'],
     ['CANCELLED', 'PROCESSING'],
     ['CANCELLED', 'CANCELLED'],
@@ -133,6 +147,10 @@ describe('changeOrderStatus', () => {
   }
 
   test.each([
+    ['SENT', 'UNPAID'],
+    ['SENT', 'REFUNDING'],
+    ['SENT', 'REFUNDED'],
+    ['SENT', 'REFUND_FAILED'],
     ['COMPLETED', 'UNPAID'],
     ['COMPLETED', 'REFUNDING'],
     ['COMPLETED', 'REFUNDED'],
@@ -150,6 +168,7 @@ describe('changeOrderStatus', () => {
   })
 
   test.each([
+    ['SENT', 'PAID'],
     ['COMPLETED', 'PAID'],
     ['CANCELLED', 'UNPAID'],
     ['CANCELLED', 'REFUNDING'],
@@ -168,7 +187,7 @@ describe('changeOrderStatus', () => {
     expect(await change(id, 'PROCESSING')).toMatchObject(REFUSED)
   })
 
-  test.each(['COMPLETED', 'CANCELLED', 'PROCESSING'])(
+  test.each(['SENT', 'COMPLETED', 'CANCELLED', 'PROCESSING'])(
     'answers %s for an unknown order with NOT_FOUND',
     async (status) => {
       const body = await change(UNKNOWN_ORDER_ID, status)

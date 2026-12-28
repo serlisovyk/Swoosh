@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "26c0d5c2-e781-4755-ac06-aa18889d9988",
+  "prevIds": [
+    "9f7a84a3-37f0-4a0c-ba5d-89c59067733f"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "order_status"
+      ],
+      "writes": [
+        "s|enum|public.order_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"order_status\"]",
+      "set": {
+        "values": [
+          "PROCESSING",
+          "SENT",
+          "COMPLETED",
+          "CANCELLED"
+        ]
+      }
+    }
+  ]
+}

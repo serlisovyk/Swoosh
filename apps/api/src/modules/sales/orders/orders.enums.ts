@@ -2,6 +2,7 @@ import { registerEnumType } from '@nestjs/graphql'
 
 export const ORDER_STATUS = {
   PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
   COMPLETED: 'COMPLETED',
   CANCELLED: 'CANCELLED',
 } as const
@@ -68,7 +69,8 @@ registerEnumType(ORDER_STATUS, {
   name: 'OrderStatus',
   description: 'How far an order is',
   valuesMap: {
-    PROCESSING: { description: 'Placed and not finished yet' },
+    PROCESSING: { description: 'Placed and not sent yet' },
+    SENT: { description: 'Sent by courier or ready for pickup in the shop' },
     COMPLETED: { description: 'The buyer got it' },
     CANCELLED: { description: 'Cancelled, the pairs are back in stock' },
   },

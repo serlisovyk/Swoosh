@@ -1,5 +1,6 @@
 export const ORDER_STATUS_LABELS = {
   PROCESSING: 'Processing',
+  SENT: 'Sent',
   COMPLETED: 'Completed',
   CANCELLED: 'Cancelled',
 } as const

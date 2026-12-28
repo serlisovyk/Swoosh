@@ -9,8 +9,9 @@ import {
 
 describe('findStatusSources', () => {
   test.each([
-    ['COMPLETED' as const, ['PROCESSING']],
-    ['CANCELLED' as const, ['PROCESSING']],
+    ['SENT' as const, ['PROCESSING']],
+    ['COMPLETED' as const, ['PROCESSING', 'SENT']],
+    ['CANCELLED' as const, ['PROCESSING', 'SENT']],
     ['PROCESSING' as const, []],
   ])('lets an order reach %s from %j only', (status, sources) => {
     expect(findStatusSources(status)).toEqual(sources)

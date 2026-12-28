@@ -141,6 +141,7 @@ describe('changeOrderStatus', () => {
   }
 
   test.each([
+    ['SENT', 'on its way'],
     ['COMPLETED', 'completed'],
     ['CANCELLED', 'canceled'],
   ])('tells the buyer by email about %s', async (status, label) => {
@@ -209,6 +210,25 @@ describe('changeOrderStatus', () => {
 
     expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
     expect(await findUses()).toEqual([{ uses: 1 }])
+  })
+
+  test('keeps the pairs and the use of a sent order', async () => {
+    const id = await orderWithCode()
+
+    await change(id, 'SENT')
+
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK - 1 }])
+    expect(await findUses()).toEqual([{ uses: 1 }])
+  })
+
+  test('returns the pairs and the use of a canceled sent order', async () => {
+    const id = await orderWithCode()
+    await change(id, 'SENT')
+
+    await change(id, 'CANCELLED')
+
+    expect(await findStock(app, size)).toEqual([{ stock: STOCK }])
+    expect(await findUses()).toEqual([{ uses: 0 }])
   })
 
   test('returns the use also when the code was renamed', async () => {

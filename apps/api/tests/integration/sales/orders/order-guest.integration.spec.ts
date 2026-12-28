@@ -59,6 +59,7 @@ function listed(...ids: string[]): object {
 
 function counted(
   processing: number,
+  sent: number,
   completed: number,
   cancelled: number,
 ): object {
@@ -67,6 +68,7 @@ function counted(
       guestOrders: {
         statusCounts: [
           { status: 'PROCESSING', count: processing },
+          { status: 'SENT', count: sent },
           { status: 'COMPLETED', count: completed },
           { status: 'CANCELLED', count: cancelled },
         ],
@@ -288,7 +290,7 @@ describe('the orders that a guest of the admin panel sees', () => {
     const body = await ask({ number })
 
     expect(body).toMatchObject(listed(wanted))
-    expect(body).toMatchObject(counted(1, 0, 0))
+    expect(body).toMatchObject(counted(1, 0, 0, 0))
     expect(await ask({ number: Math.floor(number / 10) })).toMatchObject(
       listed(),
     )
@@ -313,12 +315,14 @@ describe('the orders that a guest of the admin panel sees', () => {
     await order()
     const completed = await order()
     const cancelled = await order()
+    const sent = await order()
+    await change(sent, `status = 'SENT'`)
     await change(completed, `status = 'COMPLETED'`)
     await change(cancelled, `status = 'CANCELLED'`)
 
     const body = await ask({ status: 'COMPLETED' })
 
-    expect(body).toMatchObject(counted(1, 1, 1))
+    expect(body).toMatchObject(counted(1, 1, 1, 1))
     expect(body).toMatchObject(listed(completed))
   })
 

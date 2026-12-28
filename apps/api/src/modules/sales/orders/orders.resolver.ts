@@ -110,7 +110,7 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Mutation(() => AdminOrder, {
     description:
-      'Completes or cancels an order in processing; for the manager and the administrator',
+      'Sends, completes or cancels an order that is not finished; for the manager and the administrator',
   })
   async changeOrderStatus(
     @CurrentUser() user: User,
