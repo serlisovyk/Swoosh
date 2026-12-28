@@ -1,4 +1,4 @@
-import { sessionStore } from '@/shared/utils'
+import { sessionStore } from '@swoosh/ui'
 import {
   ORDER_PAGE_ADDRESS_KEY,
   PAYMENT_RETURN_PARAMETER,

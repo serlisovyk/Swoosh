@@ -1,5 +1,5 @@
+import { sessionStore } from '@swoosh/ui'
 import type { PayOrderInput } from '@/shared/graphql/generated'
-import { sessionStore } from '@/shared/utils'
 import { PLANNED_PAYMENT_KEY } from '../../constants'
 
 export function planPayment(requestId: string) {

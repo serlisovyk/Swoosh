@@ -1,4 +1,4 @@
-import type { StorageName } from '../../types'
+import type { StorageName } from '@ui/types'
 
 function createStorage(name: StorageName) {
   function read(key: string) {

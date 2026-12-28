@@ -1,3 +1,4 @@
+export type { StorageName } from './browser-storage.types'
 export type {
   ButtonProps,
   ButtonLinkProps,

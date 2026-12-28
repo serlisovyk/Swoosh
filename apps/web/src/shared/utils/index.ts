@@ -1,5 +1,4 @@
 export { toAbsoluteUrl } from './absolute-url'
 export { toBreadcrumbsData } from './breadcrumbs-data'
-export { localStore, sessionStore } from './browser-storage'
 export { toLinkImage } from './link-image'
 export { createPageMetadata } from './page-metadata'

@@ -145,8 +145,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
   from `useVisitFlag` of `@/shared/hooks`.
 - What can be computed while rendering is not state. Props are not copied into state.
 - Fetching data is not an effect.
-- The storages of the browser are reached through `localStore` and `sessionStore` of
-  `@/shared/utils`, one utility for both: the browser may block them, and it does not throw.
+- The storages of the browser are reached through `localStore` and `sessionStore` of `@swoosh/ui`,
+  one utility for both apps: the browser may block them, and it does not throw.
 
 ## Server and client in the storefront
 

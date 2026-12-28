@@ -31,5 +31,5 @@ export {
   LoadFailure,
 } from './components'
 export { useOpen } from './hooks/use-open'
-export { toast } from './utils'
+export { localStore, sessionStore, toast } from './utils'
 export type { TableColumn, TableSort } from './types'

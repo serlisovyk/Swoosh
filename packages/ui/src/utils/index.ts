@@ -1,3 +1,4 @@
+export { localStore, sessionStore } from './browser-storage'
 export { joinClassNames } from './class-names'
 export { getControlAria, getControlPlaceholder, getErrorId } from './field'
 export { preventDefault } from './events'

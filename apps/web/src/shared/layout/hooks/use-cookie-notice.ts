@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import { localStore } from '@/shared/utils'
+import { localStore } from '@swoosh/ui'
 import { COOKIE_NOTICE_KEY } from '../constants'
 
 function subscribe() {

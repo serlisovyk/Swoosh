@@ -1,5 +1,5 @@
 import { FAVORITES_MAX } from '@swoosh/shared'
-import { localStore } from '@/shared/utils'
+import { localStore } from '@swoosh/ui'
 import {
   GUEST_FAVORITES_KEY,
   NO_FAVORITE_IDS,
