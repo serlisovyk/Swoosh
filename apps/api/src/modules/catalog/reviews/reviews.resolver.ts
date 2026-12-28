@@ -5,6 +5,7 @@ import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { Upload } from '@/modules/platform/uploads'
+import { ReviewModerationService } from './review-moderation.service'
 import { ReviewsService } from './reviews.service'
 import {
   AdminReviewsInput,
@@ -26,7 +27,10 @@ import { REVIEW_STATUS } from './reviews.enums'
 
 @Resolver()
 export class ReviewsResolver {
-  constructor(private readonly reviewsService: ReviewsService) {}
+  constructor(
+    private readonly reviewsService: ReviewsService,
+    private readonly reviewModerationService: ReviewModerationService,
+  ) {}
 
   @Public()
   @Query(() => ReviewsPage, {
@@ -122,7 +126,7 @@ export class ReviewsResolver {
     @Args('input', { description: 'The status and the page' })
     input: AdminReviewsInput,
   ): Promise<Page<AdminReview>> {
-    return this.reviewsService.findPage(input)
+    return this.reviewModerationService.findPage(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
@@ -136,7 +140,11 @@ export class ReviewsResolver {
       version,
     }: ReviewVersionInput,
   ): Promise<AdminReview> {
-    return this.reviewsService.moderate(id, version, REVIEW_STATUS.PUBLISHED)
+    return this.reviewModerationService.moderate(
+      id,
+      version,
+      REVIEW_STATUS.PUBLISHED,
+    )
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
@@ -150,6 +158,10 @@ export class ReviewsResolver {
       version,
     }: ReviewVersionInput,
   ): Promise<AdminReview> {
-    return this.reviewsService.moderate(id, version, REVIEW_STATUS.REJECTED)
+    return this.reviewModerationService.moderate(
+      id,
+      version,
+      REVIEW_STATUS.REJECTED,
+    )
   }
 }

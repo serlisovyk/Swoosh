@@ -4,6 +4,7 @@ import { ProductsService, type Product } from '@/modules/catalog/products'
 import {
   CreateReviewInput,
   REVIEW_STATUS,
+  ReviewModerationService,
   ReviewsService,
 } from '@/modules/catalog/reviews'
 import type { User } from '@/modules/identity/users'
@@ -70,7 +71,7 @@ async function publish(
   app: INestApplicationContext,
   id: string,
 ): Promise<void> {
-  const reviews = app.get(ReviewsService)
+  const reviews = app.get(ReviewModerationService)
 
   const { items } = await reviews.findPage({
     status: REVIEW_STATUS.PENDING,

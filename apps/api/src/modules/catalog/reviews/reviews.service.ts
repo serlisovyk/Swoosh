@@ -1,29 +1,25 @@
 import {
-  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { TelegramService } from '@/common/telegram'
-import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
+import { rethrowAsFieldErrors } from '@/common/validation'
 import { CatalogService, ProductsService } from '@/modules/catalog/products'
-import { UsersService, type User } from '@/modules/identity/users'
+import type { User } from '@/modules/identity/users'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
 import { OrdersService } from '@/modules/sales/orders'
 import { ReviewsRepository } from './reviews.repository'
 import type {
-  AdminReviewsInput,
   CreateReviewInput,
   ReviewInput,
   ReviewsInput,
   ReviewUploadInput,
 } from './reviews.input'
-import type { AdminReview, MyReview, OwnReview, Review } from './reviews.models'
-import { toAdminReviews, toOwnReviews, toReviews } from './reviews.utils'
-import type { ReviewStatus } from './reviews.enums'
+import type { MyReview, OwnReview, Review } from './reviews.models'
+import { toReviews } from './reviews.utils'
 import {
   FIELDS_BY_CONSTRAINT,
   REVIEW_NOT_FOUND_MESSAGE,
@@ -41,7 +37,6 @@ export class ReviewsService {
     private readonly catalogService: CatalogService,
     private readonly productsService: ProductsService,
     private readonly ordersService: OrdersService,
-    private readonly usersService: UsersService,
     private readonly telegramService: TelegramService,
   ) {}
 
@@ -192,42 +187,6 @@ export class ReviewsService {
     await this.reviewPhotosService.discard(reviewIds, userId, transaction)
   }
 
-  async findPage({
-    status,
-    ...input
-  }: AdminReviewsInput): Promise<Page<AdminReview>> {
-    const { items, total } = await this.reviewsRepository.findPage(
-      status,
-      toPageWindow(input),
-    )
-
-    return { items: await this.loadAdminReviews(items), total }
-  }
-
-  async moderate(
-    id: string,
-    version: number,
-    status: ReviewStatus,
-  ): Promise<AdminReview> {
-    const row = await this.reviewsRepository.setStatus(id, version, status)
-
-    const [review] = await this.loadAdminReviews(row ? [row] : [])
-
-    if (review) return review
-
-    const currentVersion = await this.reviewsRepository.findVersion(id)
-
-    if (currentVersion === undefined) {
-      throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
-    }
-
-    if (currentVersion !== version) {
-      throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
-    }
-
-    throw new ConflictException('The photos are not processed yet')
-  }
-
   private async queueReviewMessage(
     { productId, rating }: ReviewRow,
     transaction: Transaction,
@@ -248,20 +207,6 @@ export class ReviewsService {
     const photos = await this.reviewPhotosService.findByReviewIds([row.id])
 
     return { ...row, photos }
-  }
-
-  private async loadAdminReviews(rows: ReviewRow[]): Promise<AdminReview[]> {
-    const reviewIds = rows.map(({ id }) => id)
-    const userIds = rows.map(({ userId }) => userId)
-    const productIds = rows.map(({ productId }) => productId)
-
-    const [authors, products, photos] = await Promise.all([
-      this.usersService.findByIds(userIds),
-      this.productsService.findNames(productIds),
-      this.reviewPhotosService.findByReviewIds(reviewIds),
-    ])
-
-    return toAdminReviews(toOwnReviews(rows, photos), authors, products)
   }
 
   private async requireRightToReview(

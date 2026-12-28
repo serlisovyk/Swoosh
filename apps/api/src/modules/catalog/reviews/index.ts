@@ -1,5 +1,6 @@
 export { ReviewsModule } from './reviews.module'
 export { ReviewsService } from './reviews.service'
+export { ReviewModerationService } from './review-moderation.service'
 export { ReviewsRepository } from './reviews.repository'
 export { toShortName } from './reviews.utils'
 export { CreateReviewInput } from './reviews.input'
