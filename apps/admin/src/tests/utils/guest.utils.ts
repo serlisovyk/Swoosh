@@ -4,7 +4,11 @@ import { leaveGuestView } from '@/shared/session'
 import type { ApiAnswer, OrderOverrides, OrdersAnswerParts } from '../types'
 import { createRefusal } from './answers.utils'
 import { stubApi } from './api.utils'
-import { createOrder, createOrdersAnswer } from './orders.utils'
+import {
+  createAdminOrder,
+  createOrder,
+  createOrdersAnswer,
+} from './orders.utils'
 
 export function createGuestOrder(overrides: OrderOverrides = {}) {
   const { firstName, lastName, email, ...order } = createOrder()
@@ -21,15 +25,40 @@ export function createGuestOrdersAnswer(parts: OrdersAnswerParts = {}) {
   return { data: { guestOrders } }
 }
 
+export function createGuestOrderAnswer(overrides: OrderOverrides = {}) {
+  const {
+    firstName,
+    lastName,
+    email,
+    phone,
+    comment,
+    address,
+    promoCode,
+    note,
+    noteVersion,
+    statusChangedAt,
+    statusChangedBy,
+    ...order
+  } = createAdminOrder()
+
+  const guestOrder = { ...order, __typename: 'GuestOrder', ...overrides }
+
+  return { data: { guestOrder } }
+}
+
 export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
   const api = stubApi()
 
   const orders = jest.fn<(variables: unknown) => ApiAnswer>()
 
+  const order = jest.fn<(variables: unknown) => ApiAnswer>()
+
   orders.mockReturnValue(createGuestOrdersAnswer())
+  order.mockReturnValue(createGuestOrderAnswer())
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') return me
     if (operationName === 'GuestOrders') return orders(variables)
+    if (operationName === 'GuestOrder') return order(variables)
 
     return new Error(`A guest sent ${operationName}`)
   })
@@ -38,7 +67,7 @@ export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
     return api.request.mock.calls.map(([call]) => call.operationName)
   }
 
-  return { ...api, orders, getOperationNames }
+  return { ...api, orders, order, getOperationNames }
 }
 
 export async function forgetGuestView() {

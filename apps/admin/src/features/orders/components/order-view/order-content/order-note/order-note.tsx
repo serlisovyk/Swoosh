@@ -2,10 +2,10 @@ import { useId, useRef } from 'react'
 import { STAFF_NOTE_MAX_LENGTH } from '@swoosh/shared'
 import { Button, Textarea } from '@swoosh/ui'
 import { useOrderNote } from '../../../../hooks'
-import type { OrderPartProps } from '../../../../types'
+import type { OrderNoteProps } from '../../../../types'
 import styles from './order-note.module.css'
 
-export function OrderNote({ order }: OrderPartProps) {
+export function OrderNote({ order }: OrderNoteProps) {
   const noteRef = useRef<HTMLDivElement>(null)
   const hintId = useId()
   const { text, isChanged, isSaving, isReplaced, type, save } =

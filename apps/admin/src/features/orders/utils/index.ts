@@ -9,3 +9,4 @@ export {
 } from './orders-address'
 export { toStatusTabs } from './status-tabs'
 export { isStaffOrder } from './is-staff-order'
+export { readOrderFailure } from './order-failure'

@@ -3,6 +3,7 @@ export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
   createGuestOrder,
+  createGuestOrderAnswer,
   createGuestOrdersAnswer,
   forgetGuestView,
   stubGuestApi,

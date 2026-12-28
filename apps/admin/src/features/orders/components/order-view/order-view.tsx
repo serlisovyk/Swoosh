@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { useAdminOrderQuery } from '../../queries'
+import { useIsGuest } from '@/shared/session'
+import { useOrder } from '../../hooks'
 import type { OrderViewProps } from '../../types'
 import { BackLink } from './back-link'
 import { OrderContent } from './order-content'
@@ -9,7 +10,8 @@ import styles from './order-view.module.css'
 
 export function OrderView({ id }: OrderViewProps) {
   const viewRef = useRef<HTMLDivElement>(null)
-  const { order, isNotFound, errorMessage, retry } = useAdminOrderQuery(id)
+  const isGuest = useIsGuest()
+  const { order, isNotFound, errorMessage, retry } = useOrder(id, isGuest)
 
   async function handleRetry() {
     viewRef.current?.focus()

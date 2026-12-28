@@ -3,8 +3,9 @@ import {
   formatPrice,
   ORDER_STATUS_LABELS,
 } from '@swoosh/shared'
-import type { OrderData, PairRow, SumLine } from '../../types'
+import type { OrderData, PairRow, StaffOrderData, SumLine } from '../../types'
 import { formatDateTime } from '../format-date-time'
+import { isStaffOrder } from '../is-staff-order'
 
 export function toPairRows(items: OrderData['items']): PairRow[] {
   return items.map((item) => ({
@@ -19,14 +20,19 @@ function toDiscountLines(label: string, discount: number): SumLine[] {
   return [{ label, value: `-${formatPrice(discount)}` }]
 }
 
+function toPromoLabel(order: OrderData) {
+  if (!isStaffOrder(order)) return 'Promo code'
+
+  return `Promo code ${order.promoCode}`
+}
+
 export function toSumLines(order: OrderData): SumLine[] {
-  const { subtotal, discount, promoCode, promoDiscount, deliveryPrice, total } =
-    order
+  const { subtotal, discount, promoDiscount, deliveryPrice, total } = order
 
   return [
     { label: 'Subtotal', value: formatPrice(subtotal) },
     ...toDiscountLines('Sale', discount),
-    ...toDiscountLines(`Promo code ${promoCode}`, promoDiscount),
+    ...toDiscountLines(toPromoLabel(order), promoDiscount),
     { label: 'Delivery', value: formatDeliveryPrice(deliveryPrice) },
     { label: 'Total', value: formatPrice(total) },
   ]
@@ -35,7 +41,7 @@ export function toSumLines(order: OrderData): SumLine[] {
 export function toStatusChange(
   status: OrderData['status'],
   changedAt: string,
-  author: OrderData['statusChangedBy'],
+  author: StaffOrderData['statusChangedBy'],
 ): string {
   const change = `${ORDER_STATUS_LABELS[status]} ${formatDateTime(changedAt)}`
 

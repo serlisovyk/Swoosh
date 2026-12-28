@@ -1,10 +1,10 @@
-import { formatDateTime, toStatusChange } from '../../../../utils'
+import { formatDateTime, isStaffOrder, toStatusChange } from '../../../../utils'
 import type { OrderPartProps } from '../../../../types'
 import { StatusCell } from '../../../status-cell'
 import styles from './order-status-lines.module.css'
 
 export function OrderStatusLines({ order }: OrderPartProps) {
-  const { status, createdAt, statusChangedAt, statusChangedBy } = order
+  const { status, createdAt } = order
 
   return (
     <div className={styles.lines}>
@@ -12,9 +12,9 @@ export function OrderStatusLines({ order }: OrderPartProps) {
         <StatusCell order={order} />
         <span className={styles.time}>{formatDateTime(createdAt)}</span>
       </p>
-      {statusChangedAt && (
+      {isStaffOrder(order) && order.statusChangedAt && (
         <p className={styles.change}>
-          {toStatusChange(status, statusChangedAt, statusChangedBy)}
+          {toStatusChange(status, order.statusChangedAt, order.statusChangedBy)}
         </p>
       )}
     </div>

@@ -5,6 +5,7 @@ import type {
   AdminOrdersInput,
   AdminOrdersQuery,
   DeliveryMethod,
+  GuestOrderQuery,
   GuestOrdersQuery,
   OrderSort,
   OrderStatus,
@@ -19,9 +20,11 @@ export type OrdersData =
 
 export type OrderRow = OrdersData['items'][number]
 
-export type OrderData = AdminOrderQuery['adminOrder']
+export type StaffOrderData = AdminOrderQuery['adminOrder']
 
-export type PairItem = OrderData['items'][number]
+export type OrderData = StaffOrderData | GuestOrderQuery['guestOrder']
+
+export type PairItem = StaffOrderData['items'][number]
 
 export type PaymentLabels = Record<PaymentStatus | PaymentMethod, string>
 
@@ -63,6 +66,10 @@ export interface SumLine {
 
 export interface OrderPartProps {
   order: OrderData
+}
+
+export interface OrderNoteProps {
+  order: StaffOrderData
 }
 
 export interface OrderPendingProps {

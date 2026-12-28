@@ -8,6 +8,7 @@ export type {
   OrderViewProps,
   OrderCellProps,
   OrderData,
+  OrderNoteProps,
   OrderNoticeProps,
   OrderPartProps,
   OrderPendingProps,
@@ -26,5 +27,6 @@ export type {
   PaymentLabels,
   PaymentOption,
   SortOption,
+  StaffOrderData,
   StatusOption,
 } from './orders.types'

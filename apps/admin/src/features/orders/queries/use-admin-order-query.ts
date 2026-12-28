@@ -1,17 +1,16 @@
-import { useQuery } from '@apollo/client/react'
-import { toApiFailure } from '@/shared/apollo'
+import { skipToken, useQuery } from '@apollo/client/react'
 import { AdminOrderDocument } from '@/shared/graphql/generated'
-import { MISSING_ORDER_CODES } from '../constants'
+import { readOrderFailure } from '../utils'
 
-export function useAdminOrderQuery(id: string) {
-  const { data, error, refetch } = useQuery(AdminOrderDocument, {
-    fetchPolicy: 'cache-and-network',
-    variables: { id },
-  })
+export function useAdminOrderQuery(id: string, isStaff: boolean) {
+  const { data, error, refetch } = useQuery(
+    AdminOrderDocument,
+    isStaff
+      ? { fetchPolicy: 'cache-and-network', variables: { id } }
+      : skipToken,
+  )
 
-  const failure = error && toApiFailure(error)
-  const isNotFound =
-    failure !== undefined && MISSING_ORDER_CODES.includes(failure.code)
+  const { isNotFound, errorMessage } = readOrderFailure(error)
 
   async function retry() {
     await refetch().catch(() => {})
@@ -20,7 +19,7 @@ export function useAdminOrderQuery(id: string) {
   return {
     order: error ? undefined : data?.adminOrder,
     isNotFound,
-    errorMessage: failure?.message,
+    errorMessage,
     retry,
   }
 }

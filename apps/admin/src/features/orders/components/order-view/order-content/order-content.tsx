@@ -1,4 +1,5 @@
 import { Page } from '@/shared/components'
+import { isStaffOrder } from '../../../utils'
 import type { OrderPartProps } from '../../../types'
 import { OrderSection } from '../../order-section'
 import { OrderCustomer } from './order-customer'
@@ -11,7 +12,7 @@ import { OrderSums } from './order-sums'
 import styles from './order-content.module.css'
 
 export function OrderContent({ order }: OrderPartProps) {
-  const { number, comment } = order
+  const { number } = order
 
   return (
     <Page heading={`Order ${number}`}>
@@ -20,9 +21,9 @@ export function OrderContent({ order }: OrderPartProps) {
         <div className={styles.column}>
           <OrderPairs order={order} />
           <OrderSums order={order} />
-          {comment && (
+          {isStaffOrder(order) && order.comment && (
             <OrderSection title="Comment of the buyer">
-              <p className={styles.comment}>{comment}</p>
+              <p className={styles.comment}>{order.comment}</p>
             </OrderSection>
           )}
         </div>
@@ -30,7 +31,7 @@ export function OrderContent({ order }: OrderPartProps) {
           <OrderPayment order={order} />
           <OrderCustomer order={order} />
           <OrderDelivery order={order} />
-          <OrderNote order={order} />
+          {isStaffOrder(order) && <OrderNote order={order} />}
         </div>
       </div>
     </Page>

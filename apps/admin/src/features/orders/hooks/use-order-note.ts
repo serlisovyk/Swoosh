@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useChangeOrderNoteMutation } from '../queries'
-import type { NoteDraft, OrderData } from '../types'
+import type { NoteDraft, StaffOrderData } from '../types'
 
-export function useOrderNote({ id, note, noteVersion }: OrderData) {
+export function useOrderNote({ id, note, noteVersion }: StaffOrderData) {
   const { changeOrderNote, isSaving } = useChangeOrderNoteMutation(id)
 
   const [draft, setDraft] = useState<NoteDraft>()

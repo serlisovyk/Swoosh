@@ -1,0 +1,35 @@
+query GuestOrder($id: ID!) {
+  guestOrder(id: $id) {
+    id
+    number
+    createdAt
+    status
+    deliveryMethod
+    shop {
+      name
+      address
+    }
+    paymentMethod
+    paymentStatus
+    items {
+      name
+      slug
+      color
+      size
+      quantity
+      price
+      oldPrice
+      sum
+      photo {
+        sizes {
+          url
+        }
+      }
+    }
+    subtotal
+    discount
+    promoDiscount
+    deliveryPrice
+    total
+  }
+}
