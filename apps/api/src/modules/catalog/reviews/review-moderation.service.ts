@@ -9,10 +9,15 @@ import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/catalog/products'
 import { UsersService } from '@/modules/identity/users'
 import { ReviewsRepository } from './reviews.repository'
-import type { AdminReviewsInput } from './reviews.input'
-import type { AdminReview } from './reviews.models'
-import { toAdminReviews, toOwnReviews } from './reviews.utils'
-import type { ReviewStatus } from './reviews.enums'
+import type { AdminReviewsInput, GuestReviewsInput } from './reviews.input'
+import type { AdminReview, GuestReview } from './reviews.models'
+import {
+  toAdminReviews,
+  toGuestReviews,
+  toOwnReviews,
+  toReviews,
+} from './reviews.utils'
+import { REVIEW_STATUS, type ReviewStatus } from './reviews.enums'
 import { REVIEW_NOT_FOUND_MESSAGE } from './reviews.constants'
 import type { ReviewRow } from './reviews.types'
 import { ReviewPhotosService } from './photos'
@@ -36,6 +41,18 @@ export class ReviewModerationService {
     )
 
     return { items: await this.loadAdminReviews(items), total }
+  }
+
+  async findPageForGuest({
+    status,
+    ...input
+  }: GuestReviewsInput): Promise<Page<GuestReview>> {
+    const { items, total } = await this.reviewsRepository.findPage(
+      status,
+      toPageWindow(input),
+    )
+
+    return { items: await this.loadGuestReviews(items), total }
   }
 
   async moderate(
@@ -74,5 +91,22 @@ export class ReviewModerationService {
     ])
 
     return toAdminReviews(toOwnReviews(rows, photos), authors, products)
+  }
+
+  private async loadGuestReviews(rows: ReviewRow[]): Promise<GuestReview[]> {
+    const publishedRows = rows.filter(
+      ({ status }) => status === REVIEW_STATUS.PUBLISHED,
+    )
+    const publishedIds = publishedRows.map(({ id }) => id)
+    const productIds = rows.map(({ productId }) => productId)
+
+    const [products, photos] = await Promise.all([
+      this.productsService.findNames(productIds),
+      this.reviewPhotosService.findPublished(publishedIds),
+    ])
+
+    const publishedReviews = toReviews(publishedRows, photos)
+
+    return toGuestReviews(rows, publishedReviews, products)
   }
 }

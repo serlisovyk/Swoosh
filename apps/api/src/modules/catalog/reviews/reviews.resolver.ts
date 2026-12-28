@@ -1,5 +1,6 @@
 import { ParseUUIDPipe } from '@nestjs/common'
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
@@ -10,6 +11,7 @@ import { ReviewsService } from './reviews.service'
 import {
   AdminReviewsInput,
   CreateReviewInput,
+  GuestReviewsInput,
   ReviewInput,
   ReviewsInput,
   ReviewUploadInput,
@@ -18,12 +20,15 @@ import {
 import {
   AdminReview,
   AdminReviewsPage,
+  GuestReview,
+  GuestReviewsPage,
   MyReview,
   OwnReview,
   Review,
   ReviewsPage,
 } from './reviews.models'
 import { REVIEW_STATUS } from './reviews.enums'
+import { GUEST_REVIEWS_LIMIT } from './reviews.constants'
 
 @Resolver()
 export class ReviewsResolver {
@@ -127,6 +132,19 @@ export class ReviewsResolver {
     input: AdminReviewsInput,
   ): Promise<Page<AdminReview>> {
     return this.reviewModerationService.findPage(input)
+  }
+
+  @Public()
+  @Throttle({ default: GUEST_REVIEWS_LIMIT })
+  @Query(() => GuestReviewsPage, {
+    description:
+      'All reviews, with the text, the name and the photos of the published ones only; open to anyone',
+  })
+  guestReviews(
+    @Args('input', { description: 'The status and the page' })
+    input: GuestReviewsInput,
+  ): Promise<Page<GuestReview>> {
+    return this.reviewModerationService.findPageForGuest(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

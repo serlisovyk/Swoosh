@@ -810,6 +810,63 @@ type GuestOrdersPage {
   total: Int!
 }
 
+type GuestReview {
+  """When the review was first written"""
+  createdAt: DateTime!
+
+  """The UUID of the review"""
+  id: ID!
+
+  """The product that the review is of"""
+  product: ReviewedProduct!
+
+  """What the shop shows of the review; null unless the review is published"""
+  published: GuestReviewContent
+
+  """The rating of the product, from 1 to 5 stars"""
+  rating: Int!
+
+  """Where the review stands in the check of the staff"""
+  status: ReviewStatus!
+
+  """When the author last wrote or changed the review"""
+  updatedAt: DateTime!
+}
+
+type GuestReviewContent {
+  """
+  The first name and the initial of the last one, as the account had them when the review was last written; null without a name
+  """
+  authorName: String
+
+  """The processed photos, in the order of the author"""
+  photos: [ReviewPhoto!]!
+
+  """The text of the review, plain, with its line breaks"""
+  text: String!
+}
+
+input GuestReviewsInput {
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+
+  """Only reviews of this status; null or left out gives all"""
+  status: ReviewStatus
+}
+
+type GuestReviewsPage {
+  """
+  The reviews of this page, the last written or changed by the author first
+  """
+  items: [GuestReview!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
 type IndividualOrder {
   """When the request was sent"""
   createdAt: DateTime!
@@ -2371,6 +2428,14 @@ type Query {
     """The page to read and what to look for"""
     input: GuestOrdersInput!
   ): GuestOrdersPage!
+
+  """
+  All reviews, with the text, the name and the photos of the published ones only; open to anyone
+  """
+  guestReviews(
+    """The status and the page"""
+    input: GuestReviewsInput!
+  ): GuestReviewsPage!
 
   """
   The requests for individual orders, the newest first; for managers and administrators

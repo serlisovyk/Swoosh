@@ -1,4 +1,4 @@
-import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
+import { Field, ID, Int, ObjectType, PickType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
 import {
   PHOTO_STATE,
@@ -153,4 +153,37 @@ export class AdminReviewsPage extends PageModel {
       'The reviews of this page, the last written or changed by the author first',
   })
   items!: AdminReview[]
+}
+
+@ObjectType()
+export class GuestReviewContent extends PickType(Review, [
+  'text',
+  'authorName',
+  'photos',
+] as const) {}
+
+@ObjectType()
+export class GuestReview extends PickType(AdminReview, [
+  'id',
+  'rating',
+  'status',
+  'createdAt',
+  'updatedAt',
+  'product',
+] as const) {
+  @Field(() => GuestReviewContent, {
+    nullable: true,
+    description:
+      'What the shop shows of the review; null unless the review is published',
+  })
+  published!: GuestReviewContent | null
+}
+
+@ObjectType()
+export class GuestReviewsPage extends PageModel {
+  @Field(() => [GuestReview], {
+    description:
+      'The reviews of this page, the last written or changed by the author first',
+  })
+  items!: GuestReview[]
 }

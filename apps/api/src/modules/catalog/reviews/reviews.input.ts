@@ -93,6 +93,9 @@ export class AdminReviewsInput extends PaginationInput {
 }
 
 @InputType()
+export class GuestReviewsInput extends AdminReviewsInput {}
+
+@InputType()
 export class ReviewsInput extends PaginationInput {
   @Field(() => ID, { description: 'The UUID of the product' })
   @IsUUID()
