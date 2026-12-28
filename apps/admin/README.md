@@ -7,6 +7,10 @@ table with tabs by status, a search, filters, sorting and pages, all kept in the
 opens the page of the order: the pairs and the sums, the buyer, the delivery, the payment and a note
 of the staff. The way back leads to the same list.
 
+A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
+keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
+"Hidden" in place of the buyer, searches by number only and changes nothing.
+
 The session is the one of the storefront, so logging out here logs out there too.
 
 ## Environment Variables

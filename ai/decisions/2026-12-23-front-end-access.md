@@ -1,6 +1,7 @@
 # Closed pages are guarded in the app, not in a proxy
 
-Date: 2026-12-23 · Status: accepted; built in both
+Date: 2026-12-23 · Status: accepted; built in both; [the guest view](2026-12-28-guest-view.md)
+changes it
 
 ## Context
 

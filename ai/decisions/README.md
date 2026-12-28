@@ -62,3 +62,4 @@ without being asked; the author confirms it.
 - [The storefront sends security headers, without a policy for scripts](2026-12-27-security-headers.md)
 - [The first screen lets a visitor pick a color, not turn slides](2026-12-27-color-scene.md)
 - [Terraform describes Cloudflare, its state lies in R2](2026-12-27-terraform.md)
+- [A guest looks around the admin panel without an account](2026-12-28-guest-view.md)
