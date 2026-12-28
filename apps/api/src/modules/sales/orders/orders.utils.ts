@@ -199,6 +199,10 @@ export function findStatusSources(target: OrderStatus): OrderStatus[] {
   })
 }
 
+export function isCancellable(status: OrderStatus): boolean {
+  return findStatusSources(ORDER_STATUS.CANCELLED).includes(status)
+}
+
 export function toStatusGuard(target: OrderStatus): StatusGuard {
   return {
     sources: findStatusSources(target),

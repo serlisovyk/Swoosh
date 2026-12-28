@@ -1,6 +1,7 @@
 import { describe, expect, test } from '@jest/globals'
 import {
   findStatusSources,
+  isCancellable,
   toOrder,
   toOrderDetails,
   toPaymentStatus,
@@ -15,6 +16,17 @@ describe('findStatusSources', () => {
     ['PROCESSING' as const, []],
   ])('lets an order reach %s from %j only', (status, sources) => {
     expect(findStatusSources(status)).toEqual(sources)
+  })
+})
+
+describe('isCancellable', () => {
+  test.each([
+    ['PROCESSING' as const, true],
+    ['SENT' as const, true],
+    ['COMPLETED' as const, false],
+    ['CANCELLED' as const, false],
+  ])('of a %s order is %s', (status, expected) => {
+    expect(isCancellable(status)).toBe(expected)
   })
 })
 

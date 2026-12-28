@@ -9,8 +9,8 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import {
+  isCancellable,
   ORDER_NOT_FOUND_MESSAGE,
-  ORDER_STATUS,
   OrderPaymentService,
   PAYMENT_STATUS,
   type OrderRow,
@@ -67,7 +67,7 @@ export class RefundsService {
         throw new ConflictException('The order has no payment to return')
       }
 
-      if (reason && order.status !== ORDER_STATUS.PROCESSING) {
+      if (reason && !isCancellable(order.status)) {
         throw new ValidationException({ reason: FIELD_ERROR_CODE.INVALID })
       }
 
@@ -100,7 +100,7 @@ export class RefundsService {
       transaction,
     )
 
-    if (status === ORDER_STATUS.PROCESSING) {
+    if (isCancellable(status)) {
       await this.orderPaymentService.cancel(id, authorId, transaction, reason)
     }
   }

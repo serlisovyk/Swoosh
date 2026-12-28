@@ -113,6 +113,17 @@ describe('the reason of a cancellation by a refund', () => {
     )
   })
 
+  test('is kept by a sent order that it cancels', async () => {
+    const placed = await placePaidOrder(app, stripe, size)
+    await query("update orders set status = 'SENT'")
+
+    await refund(placed, { reason: CANCELLATION_REASON })
+
+    expect(await find(placed)).toEqual(
+      cancellation('CANCELLED', CANCELLATION_REASON),
+    )
+  })
+
   test.each([
     ['null', null],
     ['empty', {}],

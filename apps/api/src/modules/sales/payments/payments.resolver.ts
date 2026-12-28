@@ -21,7 +21,7 @@ export class PaymentsResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => AdminOrder, {
     description:
-      'Returns the money of an order paid online and cancels it if still in processing; for the administrator',
+      'Returns the money of an order paid online and cancels it if not completed yet; for the administrator',
   })
   async refundOrder(
     @CurrentUser() user: User,

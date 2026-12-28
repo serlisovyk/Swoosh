@@ -24,7 +24,9 @@ import {
 } from '@tests/support/utils/orders.constants'
 import {
   createOrderProducts,
+  insertPromoCode,
   removeSalesData,
+  selectRows,
 } from '@tests/support/utils/orders.utils'
 import type { FakeStripe } from '@tests/support/utils/payments.types'
 import {
@@ -94,6 +96,31 @@ describe('online payment', () => {
       )
       expect(stripe.created).toMatchObject([{ amount: FULL_PRICE }])
       expect(await findStock(app, size)).toEqual([{ stock: STOCK }])
+      expect(await findSubjects(app)).toEqual([
+        { subject: `Order #${placed.number}: canceled` },
+        { subject: `Order #${placed.number}: money returned` },
+      ])
+    })
+
+    test('returns the money and cancels a sent order', async () => {
+      const placed = await placePaidOrder(app, stripe, size)
+      await insertPromoCode(app, { max_uses: 1 })
+      await query('update promo_codes set uses = 1')
+      await query(
+        `update orders set status = 'SENT',
+          promo_code_id = (select id from promo_codes)`,
+      )
+
+      await refundOrder(app, placed.id, admin)
+      await waitForRefunds(app)
+
+      expect(await findPaymentState(app, placed)).toEqual(
+        paymentStateOf('CANCELLED', 'REFUNDED'),
+      )
+      expect(await findStock(app, size)).toEqual([{ stock: STOCK }])
+      expect(await selectRows(app, 'select uses from promo_codes')).toEqual([
+        { uses: 0 },
+      ])
       expect(await findSubjects(app)).toEqual([
         { subject: `Order #${placed.number}: canceled` },
         { subject: `Order #${placed.number}: money returned` },
