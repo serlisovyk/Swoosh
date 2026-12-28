@@ -23,6 +23,10 @@ export const Frost = meta.story({
   args: { variant: 'frost', children: 'Tips' },
 })
 
+export const BlueOutline = meta.story({
+  args: { variant: 'blueOutline', children: 'Sent' },
+})
+
 export const OrangeOutline = meta.story({
   args: { variant: 'orangeOutline', children: 'Processing' },
 })

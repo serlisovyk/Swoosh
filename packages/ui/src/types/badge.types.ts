@@ -6,6 +6,7 @@ export type BadgeVariant =
   | 'purple'
   | 'orange'
   | 'frost'
+  | 'blueOutline'
   | 'orangeOutline'
   | 'greenOutline'
   | 'redOutline'
