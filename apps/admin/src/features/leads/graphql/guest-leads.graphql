@@ -1,0 +1,24 @@
+fragment GuestLeadsPage on GuestRequestsPage {
+  total
+  statusCounts {
+    status
+    count
+  }
+  items {
+    id
+    createdAt
+    status
+  }
+}
+
+query GuestCustomOrders($input: GuestRequestsInput!) {
+  leads: guestIndividualOrders(input: $input) {
+    ...GuestLeadsPage
+  }
+}
+
+query GuestMessages($input: GuestRequestsInput!) {
+  leads: guestContactRequests(input: $input) {
+    ...GuestLeadsPage
+  }
+}

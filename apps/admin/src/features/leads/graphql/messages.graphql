@@ -1,3 +1,12 @@
+fragment MessageFields on ContactRequest {
+  id
+  createdAt
+  status
+  name
+  email
+  message
+}
+
 query Messages($input: ContactRequestsInput!) {
   leads: contactRequests(input: $input) {
     total
@@ -6,24 +15,14 @@ query Messages($input: ContactRequestsInput!) {
       count
     }
     items {
-      id
-      createdAt
-      status
-      name
-      email
-      message
+      ...MessageFields
     }
   }
 }
 
 query Message($id: ID!) {
   lead: contactRequest(id: $id) {
-    id
-    createdAt
-    status
-    name
-    email
-    message
+    ...MessageFields
     note
     noteVersion
   }

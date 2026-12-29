@@ -216,7 +216,8 @@ describe('LeadList', () => {
   })
 
   test('marks "Leads" in the menu', async () => {
-    stubLeadsApi()
+    const api = stubLeadsApi()
+    api.leads.mockReturnValue(createLeadsAnswer({ items: [createMessage()] }))
 
     renderPanel('/leads/messages')
 

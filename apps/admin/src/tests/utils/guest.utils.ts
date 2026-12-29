@@ -51,7 +51,11 @@ export function createGuestLeadsAnswer() {
   const { id, createdAt, status } = createCustomOrder()
   const items = [{ __typename: 'GuestRequest', id, createdAt, status }]
 
-  return createLeadsAnswer({ items })
+  const { data } = createLeadsAnswer({ items })
+
+  const leads = { ...data.leads, __typename: 'GuestRequestsPage' }
+
+  return { data: { leads } }
 }
 
 export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {

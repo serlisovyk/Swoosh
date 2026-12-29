@@ -1,3 +1,13 @@
+fragment CustomOrderFields on IndividualOrder {
+  id
+  createdAt
+  status
+  name
+  email
+  phone
+  message
+}
+
 query CustomOrders($input: IndividualOrdersInput!) {
   leads: individualOrders(input: $input) {
     total
@@ -6,26 +16,14 @@ query CustomOrders($input: IndividualOrdersInput!) {
       count
     }
     items {
-      id
-      createdAt
-      status
-      name
-      email
-      phone
-      message
+      ...CustomOrderFields
     }
   }
 }
 
 query CustomOrder($id: ID!) {
   lead: individualOrder(id: $id) {
-    id
-    createdAt
-    status
-    name
-    email
-    phone
-    message
+    ...CustomOrderFields
     note
     noteVersion
   }
