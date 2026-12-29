@@ -14,13 +14,19 @@ export async function insertRequest(
     email = ORDER.email,
     phone = ORDER.phone,
     status = 'NEW',
-    createdAt = new Date().toISOString(),
+    createdAt,
   }: NewRequestRow,
 ): Promise<string> {
   const database = app.get(DatabaseService)
 
   const message = ORDER.message
-  const columns = { name, email, message, status, created_at: createdAt }
+  const columns = {
+    name,
+    email,
+    message,
+    status,
+    ...(createdAt && { created_at: createdAt }),
+  }
   const row =
     table === 'individual_orders' ? { ...columns, phone } : { ...columns }
 
