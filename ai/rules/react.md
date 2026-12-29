@@ -133,6 +133,8 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 - The type of a field checks its value; anything more is its `check`, a function in `validation/` of
   the feature, and its texts are `messages`. What several features share, such as the consent field
   and the check of a name, is in `@/shared/forms`.
+- A text field that is made from another one, such as an address from a name, names it in `follows`:
+  it follows until the person edits it.
 - A new `key` gives back the present values without errors: `formKey` and `resetForm`.
 - The layout of a form comes through `className` of the form, its groups, fields and button. A rule
   that changes the `<form>` itself is written `form.form`, so it wins over the rule of the package.

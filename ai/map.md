@@ -54,7 +54,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../forms/newsletter`     | Addresses left in the newsletter form                   |
-| `.../platform/journal`     | Who changed orders, products, requests and reviews      |
+| `.../platform/journal`     | The journal: who changed what in the shop, and how      |
 | `.../notifications`        | Events for the staff and who has read them              |
 | `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
@@ -81,7 +81,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
 | `apps/admin/src/app`       | The app, its routes, the check of access, error screen  |
 | `apps/admin/src/pages`     | One folder per page                                     |
-| `apps/admin/src/features`  | `auth`, `journal`, `leads`, `orders`, `reviews`         |
+| `apps/admin/src/features`  | `auth` and one per section of the menu                  |
 | `apps/admin/src/shared`    | Apollo client, config, session, shell with the menu     |
 | `.../shared/list`          | What lists share: the address, tabs, search, pages      |
 | `.../shared/record`        | What the pages of an order and a request share          |

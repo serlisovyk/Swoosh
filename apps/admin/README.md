@@ -21,16 +21,21 @@ text, the contacts, the status, the note of the staff and its history; it can be
 the text, the photos and the author, and "Publish" and "Reject". A review that changed while it was
 read is shown anew and asked to be checked again.
 
-The journal is another section: who changed orders, products, requests and reviews, and what, with
-filters by person and by section, all kept in the address. A manager reads orders, requests and
-reviews, an administrator everything.
+"Categories" is for administrators: the list in the order of the site, moved up and down with two
+buttons, and a dialog that creates or changes one. The address follows the name of a new category
+until it is written by hand. A category with products is not deleted. The storefront shows a change
+within a few minutes.
+
+The journal is another section: who changed orders, products, requests, reviews and categories, and
+what, with filters by person and by section, all kept in the address. A manager reads orders,
+requests and reviews, an administrator everything.
 
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
-review that is not published a guest sees only the product, the stars and the dates. The journal and
-the history are for the staff.
+review that is not published a guest sees only the product, the stars and the dates. A guest sees
+the categories, which a manager does not. The journal and the history are for the staff.
 
 The session is the one of the storefront, so logging out here logs out there too.
 
@@ -66,5 +71,6 @@ A taken port is an error for `dev` and `preview`.
 ## Browser Tests
 
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
-placed on the storefront is sent and completed here, and a request sent there is handled. They build
-the panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
+placed on the storefront is sent and completed here, a request sent there is handled, and a category
+is made, moved and deleted. They build the panel and serve it on port 5210. How to run them:
+[the storefront](../web/README.md).
