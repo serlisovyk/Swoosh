@@ -38,7 +38,6 @@ export interface ProductSeed {
 export interface CategorySeed {
   name: string
   slug: string
-  position: number
   products: ProductSeed[]
 }
 

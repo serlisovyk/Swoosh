@@ -30,9 +30,9 @@ const UPDATE = `mutation ($id: ID!, $input: UpdateCategoryInput!) {
 
 const DELETE = 'mutation ($id: ID!) { deleteCategory(id: $id) }'
 
-const SNEAKERS = { name: 'Café sneakers', slug: 'sneakers', position: 1 }
+const SNEAKERS = { name: 'Café sneakers', slug: 'sneakers' }
 
-const BOOTS = { name: 'Boots', slug: 'boots', position: 2 }
+const BOOTS = { name: 'Boots', slug: 'boots' }
 
 describe('categories', () => {
   let app: INestApplication
@@ -74,7 +74,7 @@ describe('categories', () => {
   }
 
   async function findAll(): Promise<unknown> {
-    return sendQuery(app, '{ categories { name slug position } }')
+    return sendQuery(app, '{ categories { name slug } }')
   }
 
   async function insert(
@@ -163,13 +163,21 @@ describe('categories', () => {
 
   test('lets an administrator create, change and delete', async () => {
     expect(await ask(CREATE, { input: SNEAKERS })).toEqual({
-      data: { createCategory: { id: expect.any(String), ...SNEAKERS } },
+      data: {
+        createCategory: {
+          id: expect.any(String),
+          ...SNEAKERS,
+          position: 1,
+        },
+      },
     })
 
     const id = await create(BOOTS)
 
-    expect(await ask(UPDATE, { id, input: { position: 0 } })).toEqual({
-      data: { updateCategory: { ...BOOTS, position: 0 } },
+    expect(await ask(UPDATE, { id, input: { name: 'Winter' } })).toEqual({
+      data: {
+        updateCategory: { name: 'Winter', slug: 'boots', position: 2 },
+      },
     })
     expect(await ask(DELETE, { id })).toEqual({
       data: { deleteCategory: true },
@@ -181,8 +189,26 @@ describe('categories', () => {
     const id = await create(SNEAKERS)
 
     expect(await ask(UPDATE, { id, input: {} })).toEqual({
-      data: { updateCategory: SNEAKERS },
+      data: { updateCategory: { ...SNEAKERS, position: 1 } },
     })
+  })
+
+  test('puts a new category after the last one', async () => {
+    await insert('Running', 'running', 7)
+
+    expect(await ask(CREATE, { input: BOOTS })).toMatchObject({
+      data: { createCategory: { position: 8 } },
+    })
+  })
+
+  test('does not take a position in an input', async () => {
+    const input = { ...SNEAKERS, position: 1 }
+
+    const answer = await ask(CREATE, { input })
+
+    expect(JSON.stringify(answer)).toContain(
+      'Field \\"position\\" is not defined',
+    )
   })
 
   test('trims the name', async () => {
@@ -230,8 +256,6 @@ describe('categories', () => {
     ['a long name', { name: 'a'.repeat(101) }, { name: 'TOO_LONG' }],
     ['a wrong slug', { slug: 'Air Max' }, { slug: 'INVALID' }],
     ['a long slug', { slug: 'a'.repeat(101) }, { slug: 'TOO_LONG' }],
-    ['a negative position', { position: -1 }, { position: 'INVALID' }],
-    ['a large position', { position: 1001 }, { position: 'INVALID' }],
   ])('refuses %s', async (_, change, fields) => {
     const refused = refusal('VALIDATION_FAILED', fields)
 
@@ -247,7 +271,6 @@ describe('categories', () => {
   test.each([
     ['name', 'REQUIRED'],
     ['slug', 'REQUIRED'],
-    ['position', 'INVALID'],
   ])('refuses null as the new %s', async (field, error) => {
     const id = await create(SNEAKERS)
 
@@ -274,7 +297,7 @@ describe('categories', () => {
   })
 
   test.each([
-    ['changed', UPDATE, { input: { position: 1 } }],
+    ['changed', UPDATE, { input: { name: 'Winter' } }],
     ['deleted', DELETE, {}],
   ])(
     'says that there is no category to be %s',
@@ -301,7 +324,7 @@ describe('categories', () => {
 
     for (const [mutation, variables] of [
       [CREATE, { input: BOOTS }],
-      [UPDATE, { id, input: { position: 5 } }],
+      [UPDATE, { id, input: { name: 'Winter' } }],
       [DELETE, { id }],
     ] as const) {
       const response = await postQuery(app, mutation, variables, headers)

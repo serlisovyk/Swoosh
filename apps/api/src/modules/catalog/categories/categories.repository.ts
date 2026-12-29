@@ -15,11 +15,34 @@ export class CategoriesRepository {
   constructor(private readonly databaseService: DatabaseService) {}
 
   findAll(): Promise<Category[]> {
-    return this.databaseService.db
+    return this.selectInOrder().limit(CATEGORIES_LIMIT)
+  }
+
+  async lockAll(transaction: Transaction): Promise<Category[]> {
+    await transaction.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended('categories', 0))`,
+    )
+
+    await transaction
+      .select({ id: categories.id })
+      .from(categories)
+      .orderBy(asc(categories.id))
+      .for('no key update')
+
+    return this.selectInOrder(transaction)
+  }
+
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<Category | undefined> {
+    const [category] = await transaction
       .select()
       .from(categories)
-      .orderBy(asc(categories.position), sql`lower(${categories.name})`)
-      .limit(CATEGORIES_LIMIT)
+      .where(eq(categories.id, id))
+      .for('no key update')
+
+    return category
   }
 
   findByIds(ids: string[], transaction?: Transaction): Promise<Category[]> {
@@ -37,11 +60,11 @@ export class CategoriesRepository {
     return category
   }
 
-  async insert(row: NewCategoryRow): Promise<Category> {
-    const rows = await this.databaseService.db
-      .insert(categories)
-      .values(row)
-      .returning()
+  async insert(
+    row: NewCategoryRow,
+    transaction: Transaction,
+  ): Promise<Category> {
+    const rows = await transaction.insert(categories).values(row).returning()
 
     return requireInsertedRow(rows, 'category')
   }
@@ -49,8 +72,9 @@ export class CategoriesRepository {
   async update(
     id: string,
     changes: Partial<NewCategoryRow>,
+    transaction: Transaction,
   ): Promise<Category | undefined> {
-    const [category] = await this.databaseService.db
+    const [category] = await transaction
       .update(categories)
       .set({ ...changes, id })
       .where(eq(categories.id, id))
@@ -59,12 +83,33 @@ export class CategoriesRepository {
     return category
   }
 
-  async delete(id: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
+  async setPositions(ids: string[], transaction: Transaction): Promise<void> {
+    await transaction
+      .update(categories)
+      .set({
+        position: sql`array_position(${sql.param(ids)}::uuid[], ${categories.id})`,
+      })
+      .where(inArray(categories.id, ids))
+  }
+
+  async delete(
+    id: string,
+    transaction: Transaction,
+  ): Promise<Category | undefined> {
+    const [category] = await transaction
       .delete(categories)
       .where(eq(categories.id, id))
-      .returning({ id: categories.id })
+      .returning()
 
-    return deleted.length > 0
+    return category
+  }
+
+  private selectInOrder(transaction?: Transaction) {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor
+      .select()
+      .from(categories)
+      .orderBy(asc(categories.position), sql`lower(${categories.name})`)
   }
 }

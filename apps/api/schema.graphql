@@ -619,9 +619,6 @@ input CategoryInput {
   """The name of the category, unique in any case of letters"""
   name: String!
 
-  """The place in the list of categories: the lower, the earlier"""
-  position: Int!
-
   """
   The part of the address that names the category, unique: small Latin letters, digits and single hyphens
   """
@@ -1398,7 +1395,7 @@ type Mutation {
     input: ArticleInput!
   ): Article!
 
-  """Creates a category; for administrators"""
+  """Creates a category, the last of the list; for administrators"""
   createCategory(
     """The new category"""
     input: CategoryInput!
@@ -1548,6 +1545,19 @@ type Mutation {
     """The id of the event"""
     id: Int!
   ): Boolean!
+
+  """
+  Puts a category at this place of the list and numbers the rest again, and answers with the whole list; for administrators
+  """
+  moveCategory(
+    """The UUID of the record"""
+    id: ID!
+
+    """
+    The place in the list, counted from one; a place past the end is the last one
+    """
+    place: Int!
+  ): [Category!]!
 
   """
   A link to pay an unpaid online order; open to anyone who proves to know the order
@@ -3267,9 +3277,6 @@ input UpdateArticleInput {
 input UpdateCategoryInput {
   """The name of the category, unique in any case of letters"""
   name: String
-
-  """The place in the list of categories: the lower, the earlier"""
-  position: Int
 
   """
   The part of the address that names the category, unique: small Latin letters, digits and single hyphens

@@ -41,8 +41,8 @@ function validate(metatype: new () => object, value: object): Promise<unknown> {
 
 describe('the demo data', () => {
   test('passes the rules of categories and products', async () => {
-    const categories = CATEGORIES.map(({ name, slug, position }) =>
-      validate(CategoryInput, { name, slug, position }),
+    const categories = CATEGORIES.map(({ name, slug }) =>
+      validate(CategoryInput, { name, slug }),
     )
     const fields = products.map((product) =>
       validate(ProductInput, toProductFields(product, randomUUID())),

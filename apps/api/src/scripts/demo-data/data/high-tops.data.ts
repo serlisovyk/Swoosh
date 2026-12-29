@@ -3,7 +3,6 @@ import type { CategorySeed } from '../demo-data.types'
 export const HIGH_TOPS: CategorySeed = {
   name: 'High-Tops',
   slug: 'high-tops',
-  position: 3,
   products: [
     {
       name: 'Quarry High',

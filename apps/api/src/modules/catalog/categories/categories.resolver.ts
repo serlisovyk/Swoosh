@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { Args, Int, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
@@ -30,7 +30,7 @@ export class CategoriesResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Category, {
-    description: 'Creates a category; for administrators',
+    description: 'Creates a category, the last of the list; for administrators',
   })
   createCategory(
     @Args('input', { description: 'The new category' }) input: CategoryInput,
@@ -48,6 +48,23 @@ export class CategoriesResolver {
     input: UpdateCategoryInput,
   ): Promise<Category> {
     return this.categoriesService.update(id, input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => [Category], {
+    description:
+      'Puts a category at this place of the list and numbers the rest again, and answers with the whole list; for administrators',
+  })
+  moveCategory(
+    @IdArg() id: string,
+    @Args('place', {
+      type: () => Int,
+      description:
+        'The place in the list, counted from one; a place past the end is the last one',
+    })
+    place: number,
+  ): Promise<Category[]> {
+    return this.categoriesService.move(id, place)
   }
 
   @Roles(USER_ROLE.ADMIN)

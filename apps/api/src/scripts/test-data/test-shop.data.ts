@@ -5,7 +5,6 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
     {
       name: 'Running',
       slug: 'running',
-      position: 1,
       products: [
         {
           name: 'Meadow Runner',
@@ -36,7 +35,6 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
     {
       name: 'High-Tops',
       slug: 'high-tops',
-      position: 2,
       products: [
         {
           name: 'Cobalt High',

@@ -3,7 +3,6 @@ import type { CategorySeed } from '../demo-data.types'
 export const SKATEBOARDING: CategorySeed = {
   name: 'Skateboarding',
   slug: 'skateboarding',
-  position: 4,
   products: [
     {
       name: 'Orchard Deck',

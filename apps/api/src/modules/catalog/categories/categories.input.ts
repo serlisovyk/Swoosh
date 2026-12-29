@@ -2,24 +2,11 @@ import {
   ArgsType,
   Field,
   InputType,
-  Int,
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import {
-  IsInt,
-  IsNotEmpty,
-  Matches,
-  Max,
-  MaxLength,
-  Min,
-} from 'class-validator'
-import {
-  NAME_MAX_LENGTH,
-  POSITION_MAX,
-  SLUG_MAX_LENGTH,
-  SLUG_PATTERN,
-} from '@swoosh/shared'
+import { IsNotEmpty, Matches, MaxLength } from 'class-validator'
+import { NAME_MAX_LENGTH, SLUG_MAX_LENGTH, SLUG_PATTERN } from '@swoosh/shared'
 import { TextField } from '@/common/validation'
 
 @InputType()
@@ -37,14 +24,6 @@ export class CategoryInput {
   @Matches(SLUG_PATTERN)
   @MaxLength(SLUG_MAX_LENGTH)
   slug!: string
-
-  @Field(() => Int, {
-    description: 'The place in the list of categories: the lower, the earlier',
-  })
-  @IsInt()
-  @Min(0)
-  @Max(POSITION_MAX)
-  position!: number
 }
 
 @InputType()

@@ -22,8 +22,6 @@ export const REVIEW_RATING_MIN = 1
 export const REVIEW_RATING_MAX = 5
 export const REVIEW_PHOTOS_MAX = 5
 
-export const POSITION_MAX = 1000
-
 export const PRICE_MAX = 100_000_000
 
 export const PRODUCT_COLORS_MAX = 20

@@ -9,8 +9,8 @@ export async function seedCategories(
 ): Promise<Map<string, string>> {
   const categories = app.get(CategoriesService)
 
-  for (const { name, slug, position } of seeds) {
-    const input = await toInput(CategoryInput, { name, slug, position })
+  for (const { name, slug } of seeds) {
+    const input = await toInput(CategoryInput, { name, slug })
 
     await createMissing(() => categories.create(input))
   }
