@@ -1,6 +1,9 @@
 import type { INestApplication } from '@nestjs/common'
+import { jest } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { NotificationsService } from '@/modules/platform/notifications'
 import { askAs } from './account.utils'
+import { queryRows } from './database.utils'
 import {
   MARK_ALL_READ,
   MARK_READ,
@@ -8,6 +11,7 @@ import {
   UNREAD_COUNT,
 } from './notifications.constants'
 import type {
+  EventRow,
   NotificationReply,
   NotificationsReply,
   UnreadCountReply,
@@ -52,10 +56,31 @@ export function markAllRead(
   return askAs(app, cookie, MARK_ALL_READ, { upTo })
 }
 
+export function findEvents(app: INestApplication): Promise<EventRow[]> {
+  return queryRows<EventRow>(
+    app.get(DatabaseService),
+    `select event, subject_id as "subjectId", subject_name as "subjectName"
+     from notifications order by id`,
+  )
+}
+
 export async function forgetNotifications(
   app: INestApplication,
 ): Promise<void> {
   await app.get(DatabaseService).db.$client.query('delete from notifications')
+}
+
+export function failAfterNotification(app: INestApplication): void {
+  const service = app.get(NotificationsService)
+  const add = service.add.bind(service)
+
+  jest
+    .spyOn(service, 'add')
+    .mockImplementation(async (notification, transaction) => {
+      await add(notification, transaction)
+
+      throw new Error('the change was not saved')
+    })
 }
 
 function isNotifications(reply: unknown): reply is NotificationsReply {

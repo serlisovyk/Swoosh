@@ -16,3 +16,9 @@ export interface NotificationsReply {
 export interface UnreadCountReply {
   data: { unreadNotificationCount: number }
 }
+
+export interface EventRow {
+  event: string
+  subjectId: string
+  subjectName: string | null
+}

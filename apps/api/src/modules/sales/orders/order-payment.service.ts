@@ -8,6 +8,10 @@ import {
 import { TelegramService } from '@/common/telegram'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
+import {
+  NOTIFICATION_EVENT,
+  NotificationsService,
+} from '@/modules/platform/notifications'
 import { OrderStatusService } from './order-status.service'
 import { OrderPaymentRepository } from './order-payment.repository'
 import { OrdersRepository } from './orders.repository'
@@ -26,6 +30,7 @@ export class OrderPaymentService {
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
     private readonly journalService: JournalService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async findId(proof: OrderProof, user: User | undefined): Promise<string> {
@@ -90,6 +95,13 @@ export class OrderPaymentService {
     if (status === PAYMENT_STATUS.REFUNDED) {
       await this.tellOfPayment(order, PAYMENT_LETTER.REFUNDED, transaction)
     }
+
+    const isRefundNewlyFailed =
+      status === PAYMENT_STATUS.REFUND_FAILED && status !== before.paymentStatus
+
+    if (isRefundNewlyFailed) {
+      await this.tellOfFailedRefund(order, transaction)
+    }
   }
 
   async cancel(
@@ -112,6 +124,19 @@ export class OrderPaymentService {
     if (orderId && user) return this.ordersRepository.findOwned(orderId, user)
 
     return []
+  }
+
+  private tellOfFailedRefund(
+    { id, number }: OrderRow,
+    transaction: Transaction,
+  ): Promise<void> {
+    const notification = {
+      event: NOTIFICATION_EVENT.REFUND_FAILED,
+      subjectId: id,
+      subjectName: String(number),
+    }
+
+    return this.notificationsService.add(notification, transaction)
   }
 
   private async tellOfPayment(

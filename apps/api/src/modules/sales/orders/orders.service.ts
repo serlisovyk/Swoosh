@@ -8,6 +8,10 @@ import { ProductsService } from '@/modules/catalog/products'
 import { AuthService } from '@/modules/identity/auth'
 import { UsersService, type User } from '@/modules/identity/users'
 import {
+  NOTIFICATION_EVENT,
+  NotificationsService,
+} from '@/modules/platform/notifications'
+import {
   CART_ITEM_STATE,
   CartCheckoutService,
   CartJoinService,
@@ -38,6 +42,7 @@ export class OrdersService {
     private readonly authService: AuthService,
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
+    private readonly notificationsService: NotificationsService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -159,6 +164,14 @@ export class OrdersService {
     const message = { number, delivery, total: sums.total, hasNewAccount }
 
     await this.telegramService.sendOrder(message, transaction)
+
+    const notification = {
+      event: NOTIFICATION_EVENT.ORDER_PLACED,
+      subjectId: saved.order.id,
+      subjectName: String(number),
+    }
+
+    await this.notificationsService.add(notification, transaction)
 
     return toOrder(saved)
   }
