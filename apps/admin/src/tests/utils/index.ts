@@ -2,6 +2,17 @@ export { createRefusal, createUserAnswer } from './answers.utils'
 export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
+  ACTION_BUTTON_NAMES,
+  CASH_ORDER,
+  confirmDialog,
+  createOrderChangeAnswer,
+  getActionButtonNames,
+  getDialog,
+  openOrderPage,
+  pressButton,
+  STALE_ORDER_MESSAGE,
+} from './order-actions.utils'
+export {
   createGuestOrder,
   createGuestOrderAnswer,
   createGuestOrdersAnswer,

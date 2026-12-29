@@ -21,71 +21,29 @@ import {
 import { toast } from '@swoosh/ui'
 import {
   OrderStatus,
-  PaymentMethod,
   PaymentStatus,
   UserRole,
 } from '@/shared/graphql/generated'
 import { enterGuestView } from '@/shared/session'
-import type { ApiAnswer, OrderOverrides } from '@/tests/types'
+import type { ApiAnswer } from '@/tests/types'
 import {
+  ACTION_BUTTON_NAMES,
+  CASH_ORDER,
+  confirmDialog,
   createOrderAnswer,
+  createOrderChangeAnswer,
   createRefusal,
   forgetGuestView,
+  getActionButtonNames,
+  getDialog,
   installDialogStubs,
   installPopoverStubs,
+  openOrderPage,
+  pressButton,
   renderPanel,
+  STALE_ORDER_MESSAGE,
   stubGuestApi,
-  stubOrderApi,
 } from '@/tests/utils'
-
-const STALE_MESSAGE =
-  'The order has changed meanwhile, so nothing was done. Check it and try again.'
-
-const CASH_ORDER = { paymentMethod: PaymentMethod.CASH, paymentStatus: null }
-
-function createChangeAnswer(operation: string, overrides: OrderOverrides) {
-  const order = {
-    __typename: 'AdminOrder',
-    id: 'order-10214',
-    status: OrderStatus.COMPLETED,
-    statusChangedAt: new Date('2026-12-28T14:10:00').toISOString(),
-    statusChangedBy: null,
-    paymentStatus: null,
-    ...overrides,
-  }
-
-  return { data: { [operation]: order } }
-}
-
-async function openOrder(
-  overrides: OrderOverrides = CASH_ORDER,
-  role: UserRole = UserRole.ADMIN,
-) {
-  const api = stubOrderApi(createOrderAnswer(overrides), role)
-  renderPanel('/orders/order-10214')
-
-  await screen.findByRole('heading', { level: 1, name: 'Order 10214' })
-
-  return api
-}
-
-function getButtonNames() {
-  return screen
-    .queryAllByRole('button', { name: /^(Complete|Cancel|Refund)$/ })
-    .map((button) => button.textContent)
-}
-
-function press(name: string) {
-  fireEvent.click(screen.getByRole('button', { name }))
-}
-
-function getDialog(name: string) {
-  return screen.getByRole('dialog', { name })
-}
-
-function confirm(dialog: HTMLElement, name: string) {
-  fireEvent.click(within(dialog).getByRole('button', { name }))
-}
 
 describe('OrderActions', () => {
   beforeAll(installPopoverStubs)
@@ -114,19 +72,19 @@ describe('OrderActions', () => {
     ],
     [{ ...CASH_ORDER, status: OrderStatus.COMPLETED }, UserRole.ADMIN, []],
   ])('offers for %j to the %s: %j', async (overrides, role, names) => {
-    await openOrder(overrides, role)
+    await openOrderPage(overrides, role)
 
-    expect(getButtonNames()).toEqual(names)
+    expect(getActionButtonNames()).toEqual(names)
   })
 
   test('completes an order after a confirmation', async () => {
     const success = jest.spyOn(toast, 'success')
-    const api = await openOrder()
+    const api = await openOrderPage()
     api.changeStatus.mockReturnValue(
-      createChangeAnswer('changeOrderStatus', {}),
+      createOrderChangeAnswer('changeOrderStatus', {}),
     )
 
-    press('Complete')
+    pressButton('Complete')
 
     const dialog = getDialog('Complete order 10214?')
 
@@ -135,7 +93,7 @@ describe('OrderActions', () => {
     expect(within(dialog).queryByRole('textbox')).toBeNull()
     expect(api.changeStatus).not.toHaveBeenCalled()
 
-    confirm(dialog, 'Complete order')
+    confirmDialog(dialog, 'Complete order')
 
     await waitFor(() =>
       expect(success).toHaveBeenCalledWith('The order is completed'),
@@ -147,19 +105,19 @@ describe('OrderActions', () => {
     })
     expect(await screen.findByText('Completed')).toBeDefined()
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(getButtonNames()).toEqual([])
+    expect(getActionButtonNames()).toEqual([])
     expect(document.activeElement?.textContent).toContain('Completed')
   })
 
   test('cancels an order with a reason', async () => {
-    const api = await openOrder()
+    const api = await openOrderPage()
     api.changeStatus.mockReturnValue(
-      createChangeAnswer('changeOrderStatus', {
+      createOrderChangeAnswer('changeOrderStatus', {
         status: OrderStatus.CANCELLED,
       }),
     )
 
-    press('Cancel')
+    pressButton('Cancel')
 
     const dialog = getDialog('Cancel order 10214?')
     const reason = within(dialog).getByRole<HTMLTextAreaElement>('textbox', {
@@ -170,7 +128,7 @@ describe('OrderActions', () => {
     expect(within(dialog).getByText(/back in stock/)).toBeDefined()
 
     fireEvent.change(reason, { target: { value: '  Out of stock ' } })
-    confirm(dialog, 'Cancel order')
+    confirmDialog(dialog, 'Cancel order')
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
@@ -181,17 +139,17 @@ describe('OrderActions', () => {
   })
 
   test('changes nothing on the way back, and forgets the reason', async () => {
-    const api = await openOrder()
+    const api = await openOrderPage()
 
-    press('Cancel')
+    pressButton('Cancel')
     fireEvent.change(screen.getByRole('textbox', { name: /Reason/ }), {
       target: { value: 'Mistake' },
     })
-    confirm(getDialog('Cancel order 10214?'), 'Go back')
+    confirmDialog(getDialog('Cancel order 10214?'), 'Go back')
 
     expect(screen.queryByRole('dialog')).toBeNull()
 
-    press('Cancel')
+    pressButton('Cancel')
 
     expect(
       screen.getByRole<HTMLTextAreaElement>('textbox', { name: /Reason/ })
@@ -206,15 +164,18 @@ describe('OrderActions', () => {
   ])(
     'returns the money of a %s order',
     async (status, warning, isCancellation) => {
-      const api = await openOrder({ status, paymentStatus: PaymentStatus.PAID })
+      const api = await openOrderPage({
+        status,
+        paymentStatus: PaymentStatus.PAID,
+      })
       api.refund.mockReturnValue(
-        createChangeAnswer('refundOrder', {
+        createOrderChangeAnswer('refundOrder', {
           status: isCancellation ? OrderStatus.CANCELLED : status,
           paymentStatus: PaymentStatus.REFUNDING,
         }),
       )
 
-      press('Refund')
+      pressButton('Refund')
 
       const dialog = getDialog('Refund order 10214?')
 
@@ -224,7 +185,7 @@ describe('OrderActions', () => {
         isCancellation,
       )
 
-      confirm(dialog, 'Refund money')
+      confirmDialog(dialog, 'Refund money')
 
       expect(await screen.findByText('Refunding')).toBeDefined()
       expect(api.refund).toHaveBeenCalledWith({
@@ -235,32 +196,32 @@ describe('OrderActions', () => {
   )
 
   test('asks again for a return that is on its way', async () => {
-    await openOrder({
+    await openOrderPage({
       status: OrderStatus.CANCELLED,
       paymentStatus: PaymentStatus.REFUNDING,
     })
 
-    press('Refund')
+    pressButton('Refund')
 
     expect(screen.getByText(/not returned twice/)).toBeDefined()
   })
 
   test('sends once while the answer is awaited, and stays open', async () => {
     const pending = Promise.withResolvers<ApiAnswer>()
-    const api = await openOrder()
+    const api = await openOrderPage()
     api.changeStatus.mockReturnValue(pending.promise)
 
-    press('Complete')
+    pressButton('Complete')
 
     const dialog = getDialog('Complete order 10214?')
 
-    confirm(dialog, 'Complete order')
-    confirm(dialog, 'Complete order')
-    confirm(dialog, 'Go back')
+    confirmDialog(dialog, 'Complete order')
+    confirmDialog(dialog, 'Complete order')
+    confirmDialog(dialog, 'Go back')
 
     expect(getDialog('Complete order 10214?')).toBe(dialog)
 
-    pending.resolve(createChangeAnswer('changeOrderStatus', {}))
+    pending.resolve(createOrderChangeAnswer('changeOrderStatus', {}))
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
 
@@ -281,12 +242,12 @@ describe('OrderActions', () => {
           },
         ],
       },
-      STALE_MESSAGE,
+      STALE_ORDER_MESSAGE,
     ],
     [
       'nothing to return',
       createRefusal(API_FAILURE_CODE.CONFLICT),
-      STALE_MESSAGE,
+      STALE_ORDER_MESSAGE,
     ],
     [
       'no network',
@@ -295,20 +256,20 @@ describe('OrderActions', () => {
     ],
   ])('says why and reads the order anew: %s', async (_, refusal, message) => {
     const error = jest.spyOn(toast, 'error')
-    const api = await openOrder()
+    const api = await openOrderPage()
     api.changeStatus.mockReturnValue(refusal)
     api.order.mockReturnValue(
       createOrderAnswer({ ...CASH_ORDER, status: OrderStatus.COMPLETED }),
     )
 
-    press('Cancel')
-    confirm(getDialog('Cancel order 10214?'), 'Cancel order')
+    pressButton('Cancel')
+    confirmDialog(getDialog('Cancel order 10214?'), 'Cancel order')
 
     await waitFor(() => expect(error).toHaveBeenCalledWith(message))
 
     expect(await screen.findByText('Completed')).toBeDefined()
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(getButtonNames()).toEqual([])
+    expect(getActionButtonNames()).toEqual([])
   })
 
   test('shows a guest the buttons, turned off with the reason', async () => {
@@ -319,7 +280,7 @@ describe('OrderActions', () => {
     await screen.findByRole('heading', { level: 1, name: 'Order 10214' })
 
     const buttons = screen.getAllByRole<HTMLButtonElement>('button', {
-      name: /^(Complete|Cancel|Refund)$/,
+      name: ACTION_BUTTON_NAMES,
       description: 'A guest can not change an order.',
     })
 
