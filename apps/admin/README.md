@@ -11,14 +11,19 @@ The page of an order marks it as sent, or ready for pickup, completes and cancel
 administrator returns the money of an order paid online. Each action asks first and can not be
 undone. Under the sums stands the history of the order: its latest entries of the journal.
 
-The journal is the other section: who changed orders, products and requests, and what, with filters
-by person and by section, all kept in the address. A manager reads orders and requests, an
+"Leads" holds what visitors send through the forms: custom orders and messages of the contact form,
+each a list with tabs by status, a search and pages. A request opens on its own page with the whole
+text, the contacts, the status, the note of the staff and its history; it can be deleted for good.
+
+The journal is another section: who changed orders, products and requests, and what, with filters by
+person and by section, all kept in the address. A manager reads orders and requests, an
 administrator everything.
 
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
-are off. The journal and the history of an order are for the staff.
+are off. A request shows a guest only its date and status, and opens nothing. The journal and the
+history are for the staff.
 
 The session is the one of the storefront, so logging out here logs out there too.
 
@@ -54,5 +59,5 @@ A taken port is an error for `dev` and `preview`.
 ## Browser Tests
 
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
-placed on the storefront is sent and completed here. They build the panel and serve it on port 5210.
-How to run them: [the storefront](../web/README.md).
+placed on the storefront is sent and completed here, and a request sent there is handled. They build
+the panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
