@@ -142,4 +142,16 @@ describe('LeadView', () => {
 
     expect(await findRegion('Contacts')).toBeDefined()
   })
+
+  test('keeps an address of a sender from filling in the letter', async () => {
+    stubLeadApi(createCustomOrder({ email: 'a?bcc=x&y@example.com' }))
+
+    renderPanel(CUSTOM_ORDER)
+
+    const link = await screen.findByRole('link', {
+      name: 'a?bcc=x&y@example.com',
+    })
+
+    expect(link.getAttribute('href')).toBe('mailto:a%3Fbcc%3Dx%26y@example.com')
+  })
 })
