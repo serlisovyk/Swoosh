@@ -9,9 +9,11 @@
    sums are visible; the title has the number.
 2. `order-actions`: the "Print" button; the row of buttons is off paper.
 3. Off paper: the side menu, the top bar, the guest bar, the way back, the change of the status, the
-   history and the note on the page of an order, the toasts (`ui`).
+   history and the note on the page of an order, the dot of the status, the toasts, an open drawer
+   or dialog (`ui`).
 4. On paper: the logo (`Logo` exported by `shared/layout`), one column with payment, buyer and
-   delivery above the pairs.
+   delivery above the pairs. A column is a block on paper: in a grid Chrome puts what follows the
+   table over its last rows once the table head repeats.
 5. `ui` table: its wide layout on paper too, rows that do not break.
 6. `apps/admin/README.md`, `apps/web/README.md`.
 
