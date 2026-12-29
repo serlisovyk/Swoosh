@@ -1,0 +1,128 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "806804d7-94f4-4bcc-a2af-55a055584ef3",
+  "prevIds": [
+    "37184af7-604f-4291-ad9b-e63a3d2fdda4"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "published_at"
+      ],
+      "writes": [
+        "s|col|public.products.published_at",
+        "n|col|public.products.published_at",
+        "e|col|public.products.published_at"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "products",
+        "products_published_at_index"
+      ],
+      "writes": [
+        "s|idx|public.products_published_at_index",
+        "n|idx|public.products_published_at_index",
+        "e|idx|public.products_published_at_index",
+        "n|rel|public.products_published_at_index"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.published_at",
+        "n|col|public.products.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "products"
+      ],
+      "writes": [
+        "s|ck|public.products.products_published_at_check",
+        "n|ck|public.products.products_published_at_check",
+        "e|ck|public.products.products_published_at_check",
+        "n|con|public.products.products_published_at_check"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.is_withdrawn",
+        "n|col|public.products.published_at"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "products",
+        "name": "published_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "products",
+        "name": "products_published_at_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "published_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "products",
+        "name": "products_published_at_check",
+        "value": "\"is_withdrawn\" or \"published_at\" is not null",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

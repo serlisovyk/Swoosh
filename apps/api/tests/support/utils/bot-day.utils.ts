@@ -53,8 +53,9 @@ export async function seedDay(app: INestApplication): Promise<void> {
   const productId = await findId(
     app,
     `insert into products (name, slug, description, price, gender, category_id,
-       is_hit, is_new)
-     values ('Air Max', 'air-max', 'A pair', 10000, 'UNISEX', $1, false, false)
+       is_hit, is_new, published_at)
+     values ('Air Max', 'air-max', 'A pair', 10000, 'UNISEX', $1, false, false,
+       now())
      returning id`,
     await insertCategory(app, 'Running', 'running'),
   )

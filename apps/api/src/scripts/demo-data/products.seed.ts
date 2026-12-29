@@ -39,6 +39,8 @@ async function createProduct(
 
   if (!created) return false
 
+  await products.update(created.id, { isWithdrawn: false }, null)
+
   await saveStock(products, seed, created)
 
   const photos = await Promise.all(

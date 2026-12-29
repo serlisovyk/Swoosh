@@ -25,6 +25,7 @@ import {
   PRODUCT_CATEGORY_KEY,
   PRODUCT_OLD_PRICE_CHECK,
   PRODUCT_PRICE_CHECK,
+  PRODUCT_PUBLISHED_AT_CHECK,
   PRODUCT_SLUG_INDEX,
   SIZE_INDEX,
   STOCK_CHECK,
@@ -49,6 +50,7 @@ export const products = pgTable(
     isHit: boolean('is_hit').notNull(),
     isNew: boolean('is_new').notNull(),
     isWithdrawn: boolean('is_withdrawn').notNull().default(false),
+    publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -58,6 +60,7 @@ export const products = pgTable(
     index('products_category_id_index').on(table.categoryId),
     index('products_gender_index').on(table.gender),
     index('products_created_at_index').on(table.createdAt, table.id),
+    index('products_published_at_index').on(table.publishedAt, table.id),
     index('products_price_index').on(table.price, table.id),
     foreignKey({
       name: PRODUCT_CATEGORY_KEY,
@@ -66,6 +69,10 @@ export const products = pgTable(
     }),
     check(PRODUCT_PRICE_CHECK, sql`${table.price} > 0`),
     check(PRODUCT_OLD_PRICE_CHECK, sql`${table.oldPrice} > ${table.price}`),
+    check(
+      PRODUCT_PUBLISHED_AT_CHECK,
+      sql`${table.isWithdrawn} or ${table.publishedAt} is not null`,
+    ),
   ],
 )
 

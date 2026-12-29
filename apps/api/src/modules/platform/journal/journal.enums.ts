@@ -143,7 +143,10 @@ registerEnumType(JOURNAL_FIELD, {
     CATEGORY: { description: 'The name of the category of a product' },
     IS_HIT: { description: 'The mark of a hit' },
     IS_NEW: { description: 'The mark of a new product' },
-    IS_WITHDRAWN: { description: 'Whether a product is taken off sale' },
+    IS_WITHDRAWN: {
+      description:
+        'Whether a product is taken off sale; turns off also when a draft is published',
+    },
     DESCRIPTION: { description: 'The text about a product; not kept' },
     COLORS: { description: 'The colors and their sizes; not kept' },
     PHOTOS: { description: 'The photos and their texts; not kept' },

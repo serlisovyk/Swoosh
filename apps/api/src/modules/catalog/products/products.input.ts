@@ -181,7 +181,10 @@ export class ProductInput {
 
 @InputType({ isAbstract: true })
 class ProductChangesInput extends ProductInput {
-  @Field({ description: 'true takes the product off sale, false puts it back' })
+  @Field({
+    description:
+      'false puts the product on sale, a draft for the first time; true takes it off, and a draft stays a draft',
+  })
   @IsBoolean()
   isWithdrawn!: boolean
 
@@ -267,7 +270,7 @@ export class AdminProductsInput extends PaginationInput {
   @Field(() => Boolean, {
     nullable: true,
     description:
-      'true finds only products taken off sale, false only those on sale; null or left out finds both',
+      'true finds only products that are not on sale, drafts included, false only those on sale; null or left out finds both',
   })
   @IsOptional()
   @IsBoolean()

@@ -1,5 +1,14 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  notInArray,
+  sql,
+} from 'drizzle-orm'
 import {
   DatabaseService,
   type Transaction,
@@ -53,11 +62,11 @@ export class ProductsRepository {
       .where(inArray(products.id, ids))
   }
 
-  findBySlug(slug: string): Promise<ProductRow[]> {
+  findPublishedBySlug(slug: string): Promise<ProductRow[]> {
     return this.databaseService.db
       .select()
       .from(products)
-      .where(eq(products.slug, slug))
+      .where(and(eq(products.slug, slug), isNotNull(products.publishedAt)))
   }
 
   findSlugsOnSale(ids: string[]): Promise<ProductSlugRow[]> {
@@ -143,6 +152,15 @@ export class ProductsRepository {
       .update(products)
       .set({ ...changes, id })
       .where(eq(products.id, id))
+  }
+
+  async dateFirstSale(id: string, transaction: Transaction): Promise<void> {
+    const isNeverSold = and(eq(products.id, id), isNull(products.publishedAt))
+
+    await transaction
+      .update(products)
+      .set({ publishedAt: sql`now()` })
+      .where(isNeverSold)
   }
 
   async removeSizes(

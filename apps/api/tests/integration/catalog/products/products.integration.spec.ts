@@ -35,7 +35,7 @@ const SAVED_AIR_MAX = {
   ...AIR_MAX,
   id: expect.any(String),
   discountPercent: 25,
-  isWithdrawn: false,
+  isWithdrawn: true,
   category: { name: 'Sneakers', slug: 'sneakers' },
   colors: [
     {
@@ -159,10 +159,10 @@ describe('products', () => {
   })
 
   test('gives a product by its slug to a guest', async () => {
-    await create()
+    await createProduct(app, cookie, categoryId)
 
     expect(await sendQuery(app, PRODUCT, { slug: 'air-max' })).toEqual({
-      data: { product: SAVED_AIR_MAX },
+      data: { product: { ...SAVED_AIR_MAX, isWithdrawn: false } },
     })
   })
 

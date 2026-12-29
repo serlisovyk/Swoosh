@@ -49,7 +49,12 @@ export async function createProduct(
 
   await askAs(app, cookie, CREATE_PRODUCT, { input })
 
-  return findId(app, 'select id from products where slug = $1', input.slug)
+  return findId(
+    app,
+    `update products set is_withdrawn = false, published_at = now()
+     where slug = $1 returning id`,
+    input.slug,
+  )
 }
 
 export async function findId(

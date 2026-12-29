@@ -28,7 +28,8 @@ export class ProductsResolver {
 
   @Public()
   @Query(() => Product, {
-    description: 'A product, also one that is withdrawn from sale',
+    description:
+      'A product, also one that is withdrawn from sale; a draft is not found',
   })
   product(@Args() { slug }: ProductSlugArgs): Promise<Product> {
     return this.productsService.findBySlug(slug)
@@ -37,7 +38,7 @@ export class ProductsResolver {
   @Public()
   @Query(() => Product, {
     description:
-      'A product by its id, also one that is withdrawn from sale, for the admin panel; anyone may call it',
+      'A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it',
   })
   adminProduct(@IdArg() id: string): Promise<Product> {
     return this.productsService.findById(id)
@@ -46,7 +47,7 @@ export class ProductsResolver {
   @Public()
   @Query(() => ProductsPage, {
     description:
-      'Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it',
+      'Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; anyone may call it',
   })
   adminProducts(
     @Args('input', { description: 'Which products, in what order and page' })
@@ -57,7 +58,8 @@ export class ProductsResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Product, {
-    description: 'Creates a product with no stock; for administrators',
+    description:
+      'Creates a draft with no stock: no buyer finds it until it is published; for administrators',
   })
   createProduct(
     @CurrentUser() user: User,

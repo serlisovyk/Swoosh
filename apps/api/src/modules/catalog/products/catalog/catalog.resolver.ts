@@ -31,7 +31,7 @@ export class CatalogResolver {
   @Public()
   @Query(() => CatalogPage, {
     description:
-      'The cards of the listed products; unknown and withdrawn ones are skipped',
+      'The cards of the listed products; unknown ones, drafts and withdrawn ones are skipped',
   })
   productsByIds(
     @Args('input', { description: 'The ids and the page' })

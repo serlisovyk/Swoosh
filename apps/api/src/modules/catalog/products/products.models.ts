@@ -146,15 +146,24 @@ export class Product {
   @Field({ description: 'Whether the shop marks the product as new' })
   isNew!: boolean
 
-  @Field({ description: 'Whether the product is taken off sale' })
+  @Field({
+    description:
+      'Whether the product is not on sale: a draft, or taken off sale',
+  })
   isWithdrawn!: boolean
+
+  @Field(() => Date, {
+    nullable: true,
+    description: 'When the product first went on sale; null for a draft',
+  })
+  publishedAt!: Date | null
 }
 
 @ObjectType()
 export class ProductsPage extends PageModel {
   @Field(() => [Product], {
     description:
-      'The products of this page, withdrawn ones included, the newest first',
+      'The products of this page, drafts and withdrawn ones included, the newest first',
   })
   items!: Product[]
 }

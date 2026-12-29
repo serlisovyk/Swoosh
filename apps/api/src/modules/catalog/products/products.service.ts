@@ -23,6 +23,7 @@ import {
   toSizesWithProducts,
 } from './products.utils'
 import {
+  DRAFT_STATE,
   FIELDS_BY_CONSTRAINT,
   PRODUCT_NOT_FOUND_MESSAGE,
 } from './products.constants'
@@ -50,7 +51,7 @@ export class ProductsService {
   ) {}
 
   async findBySlug(slug: string): Promise<Product> {
-    const rows = await this.productsRepository.findBySlug(slug)
+    const rows = await this.productsRepository.findPublishedBySlug(slug)
 
     return this.loadFirstProduct(rows)
   }
@@ -146,7 +147,10 @@ export class ProductsService {
   ): Promise<Product> {
     const id = await this.databaseService.db
       .transaction(async (transaction) => {
-        const productId = await this.productsRepository.insert(row, transaction)
+        const productId = await this.productsRepository.insert(
+          { ...row, ...DRAFT_STATE },
+          transaction,
+        )
 
         await this.productColorsService.save(productId, colors, transaction)
 
@@ -177,6 +181,10 @@ export class ProductsService {
         )
 
         if (!before) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+
+        if (changes.isWithdrawn === false) {
+          await this.productsRepository.dateFirstSale(id, transaction)
+        }
 
         await this.productsRepository.update(id, changes, transaction)
 

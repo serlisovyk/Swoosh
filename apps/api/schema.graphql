@@ -1,5 +1,7 @@
 input AddFavoritesInput {
-  """The UUIDs of products; unknown and withdrawn ones are skipped"""
+  """
+  The UUIDs of products; unknown ones, drafts and withdrawn ones are skipped
+  """
   productIds: [ID!]!
 }
 
@@ -192,7 +194,7 @@ input AdminProductsInput {
   gender: ProductGender
 
   """
-  true finds only products taken off sale, false only those on sale; null or left out finds both
+  true finds only products that are not on sale, drafts included, false only those on sale; null or left out finds both
   """
   isWithdrawn: Boolean
 
@@ -1188,7 +1190,9 @@ enum JournalField {
   """The mark of a new product"""
   IS_NEW
 
-  """Whether a product is taken off sale"""
+  """
+  Whether a product is taken off sale; turns off also when a draft is published
+  """
   IS_WITHDRAWN
 
   """The material of a pair"""
@@ -1440,7 +1444,9 @@ type Mutation {
     input: OrderInput!
   ): Order!
 
-  """Creates a product with no stock; for administrators"""
+  """
+  Creates a draft with no stock: no buyer finds it until it is published; for administrators
+  """
   createProduct(
     """The new product"""
     input: ProductInput!
@@ -1491,7 +1497,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Deletes a category that has no products, withdrawn ones included; for administrators
+  Deletes a category that has no products, drafts and withdrawn ones included; for administrators
   """
   deleteCategory(
     """The UUID of the record"""
@@ -2397,7 +2403,7 @@ type Product {
   """Whether the shop marks the product as new"""
   isNew: Boolean!
 
-  """Whether the product is taken off sale"""
+  """Whether the product is not on sale: a draft, or taken off sale"""
   isWithdrawn: Boolean!
 
   """The material of the pair; null when not stated"""
@@ -2418,6 +2424,9 @@ type Product {
 
   """The price to pay for a pair, in whole cents"""
   price: Int!
+
+  """When the product first went on sale; null for a draft"""
+  publishedAt: DateTime
 
   """What the published reviews rate the product"""
   rating: ProductRating!
@@ -2647,7 +2656,9 @@ input ProductsInput {
 }
 
 type ProductsPage {
-  """The products of this page, withdrawn ones included, the newest first"""
+  """
+  The products of this page, drafts and withdrawn ones included, the newest first
+  """
   items: [Product!]!
 
   """How many items all pages hold"""
@@ -2797,7 +2808,7 @@ type Query {
   ): OrderDetailsPage!
 
   """
-  A product by its id, also one that is withdrawn from sale, for the admin panel; anyone may call it
+  A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it
   """
   adminProduct(
     """The UUID of the record"""
@@ -2805,7 +2816,7 @@ type Query {
   ): Product!
 
   """
-  Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it
+  Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; anyone may call it
   """
   adminProducts(
     """Which products, in what order and page"""
@@ -3002,7 +3013,7 @@ type Query {
     input: OrderTokenInput!
   ): OrderDetails!
 
-  """A product, also one that is withdrawn from sale"""
+  """A product, also one that is withdrawn from sale; a draft is not found"""
   product(
     """
     The part of the address that names the product, unique: small Latin letters, digits and single hyphens
@@ -3020,7 +3031,7 @@ type Query {
   ): CatalogPage!
 
   """
-  The cards of the listed products; unknown and withdrawn ones are skipped
+  The cards of the listed products; unknown ones, drafts and withdrawn ones are skipped
   """
   productsByIds(
     """The ids and the page"""
@@ -3333,7 +3344,9 @@ input UpdateProductInput {
   """Whether the shop marks the product as new"""
   isNew: Boolean
 
-  """true takes the product off sale, false puts it back"""
+  """
+  false puts the product on sale, a draft for the first time; true takes it off, and a draft stays a draft
+  """
   isWithdrawn: Boolean
 
   """The material of the pair; null when not stated"""

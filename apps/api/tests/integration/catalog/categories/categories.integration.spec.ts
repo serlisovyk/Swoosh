@@ -280,16 +280,18 @@ describe('categories', () => {
   })
 
   test.each([
-    ['a product', false],
-    ['a withdrawn product', true],
-  ])('refuses to delete a category with %s', async (_, isWithdrawn) => {
+    ['a product', false, new Date()],
+    ['a withdrawn product', true, new Date()],
+    ['a draft', true, null],
+  ])('refuses to delete a category with %s', async (_, isWithdrawn, date) => {
     const id = await create(SNEAKERS)
 
     await database.db.$client.query(
       `insert into products
-         (name, slug, description, price, gender, category_id, is_hit, is_new, is_withdrawn)
-       values ('Air Max', 'air-max', 'Shoes', 100, 'MEN', $1, false, false, $2)`,
-      [id, isWithdrawn],
+         (name, slug, description, price, gender, category_id, is_hit, is_new,
+         is_withdrawn, published_at)
+       values ('Air Max', 'air-max', 'Shoes', 100, 'MEN', $1, false, false, $2, $3)`,
+      [id, isWithdrawn, date],
     )
 
     expect(await ask(DELETE, { id })).toMatchObject(refusal('CONFLICT'))

@@ -42,5 +42,5 @@ export const AIR_MAX = {
 export const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 
 export const ADMIN_PRODUCT = `query ($id: ID!) {
-  adminProduct(id: $id) { ${PRODUCT_FIELDS} photos { alt state } }
+  adminProduct(id: $id) { ${PRODUCT_FIELDS} publishedAt photos { alt state } }
 }`

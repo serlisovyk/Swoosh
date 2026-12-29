@@ -73,7 +73,7 @@ export class CategoriesResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Boolean, {
     description:
-      'Deletes a category that has no products, withdrawn ones included; for administrators',
+      'Deletes a category that has no products, drafts and withdrawn ones included; for administrators',
   })
   async deleteCategory(
     @IdArg() id: string,

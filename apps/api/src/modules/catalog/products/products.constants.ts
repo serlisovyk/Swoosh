@@ -6,6 +6,8 @@ export const PRODUCT_PRICE_CHECK = 'products_price_check'
 
 export const PRODUCT_OLD_PRICE_CHECK = 'products_old_price_check'
 
+export const PRODUCT_PUBLISHED_AT_CHECK = 'products_published_at_check'
+
 export const PRODUCT_CATEGORY_KEY = 'products_category_id_categories_id_fkey'
 
 export const COLOR_NAME_INDEX = 'product_colors_name_unique'
@@ -29,6 +31,8 @@ export const MAX_DISCOUNT_PERCENT = 99
 export const SEARCH_SIMILARITY = 0.3
 
 export const LOW_STOCK_MAX = 10
+
+export const DRAFT_STATE = { isWithdrawn: true, publishedAt: null }
 
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   [PRODUCT_SLUG_INDEX, { slug: FIELD_ERROR_CODE.TAKEN }],
