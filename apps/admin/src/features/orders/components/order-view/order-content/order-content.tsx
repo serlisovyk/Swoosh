@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { OrderHistory } from '@/features/journal'
 import { Page } from '@/shared/components'
+import { RecordColumns, RecordHead, RecordSection } from '@/shared/record'
 import { isStaffOrder } from '../../../utils'
 import type { OrderPartProps } from '../../../types'
-import { OrderSection } from '../../order-section'
 import { OrderActions } from './order-actions'
 import { OrderCustomer } from './order-customer'
 import { OrderDelivery } from './order-delivery'
@@ -21,38 +21,42 @@ export function OrderContent({ order }: OrderPartProps) {
 
   return (
     <Page heading={`Order ${number}`}>
-      <div ref={stateRef} tabIndex={-1} className={styles.state}>
+      <RecordHead ref={stateRef}>
         <OrderStatusLines order={order} />
         <OrderActions
           order={order}
           onAnswer={() => stateRef.current?.focus()}
         />
-      </div>
-      <div className={styles.columns}>
-        <div className={styles.column}>
-          <OrderPairs order={order} />
-          <OrderSums order={order} />
-          {isStaffOrder(order) && order.comment && (
-            <OrderSection title="Comment of the buyer">
-              <p className={styles.comment}>{order.comment}</p>
-            </OrderSection>
-          )}
-          {isStaffOrder(order) && (
-            <OrderSection title="History">
-              <OrderHistory
-                key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
-                orderId={order.id}
-              />
-            </OrderSection>
-          )}
-        </div>
-        <div className={styles.column}>
-          <OrderPayment order={order} />
-          <OrderCustomer order={order} />
-          <OrderDelivery order={order} />
-          {isStaffOrder(order) && <OrderNote order={order} />}
-        </div>
-      </div>
+      </RecordHead>
+      <RecordColumns
+        main={
+          <>
+            <OrderPairs order={order} />
+            <OrderSums order={order} />
+            {isStaffOrder(order) && order.comment && (
+              <RecordSection title="Comment of the buyer">
+                <p className={styles.comment}>{order.comment}</p>
+              </RecordSection>
+            )}
+            {isStaffOrder(order) && (
+              <RecordSection title="History">
+                <OrderHistory
+                  key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
+                  orderId={order.id}
+                />
+              </RecordSection>
+            )}
+          </>
+        }
+        side={
+          <>
+            <OrderPayment order={order} />
+            <OrderCustomer order={order} />
+            <OrderDelivery order={order} />
+            {isStaffOrder(order) && <OrderNote order={order} />}
+          </>
+        }
+      />
     </Page>
   )
 }

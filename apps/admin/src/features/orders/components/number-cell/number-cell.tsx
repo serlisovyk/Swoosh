@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router'
 import { ROUTES } from '@/shared/config'
+import type { ListOrigin } from '@/shared/record'
 import { formatDateTime } from '@/shared/utils'
-import type { ListOrigin, OrderCellProps } from '../../types'
+import type { OrderCellProps } from '../../types'
 import styles from '../../styles/order-cell.module.css'
 
 export function NumberCell({ order }: OrderCellProps) {

@@ -1,0 +1,20 @@
+.columns {
+  --column-gap: 32px;
+  --block-gap: 24px;
+  --side-column-width: 280px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--block-gap) var(--column-gap);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 1fr) var(--side-column-width);
+  }
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--block-gap);
+}

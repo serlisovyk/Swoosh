@@ -1,4 +1,3 @@
-import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '../../types'
 
 function isListOrigin(state: unknown): state is ListOrigin {
@@ -10,8 +9,8 @@ function isListOrigin(state: unknown): state is ListOrigin {
   )
 }
 
-export function readListHref(state: unknown): string {
-  if (!isListOrigin(state)) return ROUTES.ORDERS
+export function readListHref(state: unknown, listPath: string): string {
+  if (!isListOrigin(state)) return listPath
 
-  return `${ROUTES.ORDERS}${state.listQuery}`
+  return `${listPath}${state.listQuery}`
 }

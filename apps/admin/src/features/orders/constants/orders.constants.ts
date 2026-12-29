@@ -1,9 +1,4 @@
-import {
-  API_FAILURE_CODE,
-  DELIVERY_METHOD_LABELS,
-  ORDER_STATUS_LABELS,
-  type ApiFailureCode,
-} from '@swoosh/shared'
+import { DELIVERY_METHOD_LABELS, ORDER_STATUS_LABELS } from '@swoosh/shared'
 import {
   DeliveryMethod,
   OrderSort,
@@ -27,13 +22,6 @@ export const ORDERS_PAGE_SIZE = 20
 export const SHOWN_PHOTOS = 2
 
 export const ORDER_NUMBER_PATTERN = /^[1-9]\d{0,8}$/
-
-export const SKELETON_BOX_KEYS = ['status', 'pairs', 'sums']
-
-export const MISSING_ORDER_CODES: ApiFailureCode[] = [
-  API_FAILURE_CODE.NOT_FOUND,
-  API_FAILURE_CODE.BAD_REQUEST,
-]
 
 export const NO_ORDER_FILTERS = { search: '', payment: '', delivery: '' }
 

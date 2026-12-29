@@ -1,7 +1,6 @@
 export type {
   BuyerData,
   DeliveryOption,
-  ListOrigin,
   OrderAction,
   OrderActionDialogProps,
   OrderActionsProps,
@@ -12,8 +11,6 @@ export type {
   OrderNoteProps,
   OrderPartProps,
   OrderPaymentInfo,
-  OrderPendingProps,
-  OrderSectionProps,
   OrderStatusInfo,
   PairRow,
   PairRowProps,

@@ -1,12 +1,10 @@
 import { useRef } from 'react'
+import { ROUTES } from '@/shared/config'
+import { RecordNotFound, RecordPending, RecordView } from '@/shared/record'
 import { useIsGuest } from '@/shared/session'
 import { useOrder } from '../../hooks'
 import type { OrderViewProps } from '../../types'
-import { BackLink } from './back-link'
 import { OrderContent } from './order-content'
-import { OrderNotFound } from './order-not-found'
-import { OrderPending } from './order-pending'
-import styles from './order-view.module.css'
 
 export function OrderView({ id }: OrderViewProps) {
   const viewRef = useRef<HTMLDivElement>(null)
@@ -18,15 +16,26 @@ export function OrderView({ id }: OrderViewProps) {
     await retry()
   }
 
-  if (isNotFound) return <OrderNotFound />
+  if (isNotFound) {
+    return (
+      <RecordNotFound
+        heading="Order not found"
+        href={ROUTES.ORDERS}
+        linkLabel="Go to orders"
+      />
+    )
+  }
 
   return (
-    <div ref={viewRef} tabIndex={-1} className={styles.view}>
-      <BackLink />
+    <RecordView ref={viewRef} listPath={ROUTES.ORDERS} label="Back to orders">
       {order && <OrderContent order={order} />}
       {!order && (
-        <OrderPending errorMessage={errorMessage} onRetry={handleRetry} />
+        <RecordPending
+          heading="Order"
+          errorMessage={errorMessage}
+          onRetry={handleRetry}
+        />
       )}
-    </div>
+    </RecordView>
   )
 }

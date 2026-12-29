@@ -1,9 +1,9 @@
 import { useId } from 'react'
 import { Heading } from '@swoosh/ui'
-import type { OrderSectionProps } from '../../types'
-import styles from './order-section.module.css'
+import type { RecordSectionProps } from '../../types'
+import styles from './record-section.module.css'
 
-export function OrderSection({ title, children }: OrderSectionProps) {
+export function RecordSection({ title, children }: RecordSectionProps) {
   const titleId = useId()
 
   return (

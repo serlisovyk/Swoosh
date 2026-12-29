@@ -1,8 +1,8 @@
 import { formatPrice } from '@swoosh/shared'
 import { PaymentMethod } from '@/shared/graphql/generated'
+import { RecordSection } from '@/shared/record'
 import { isOpenOrder } from '../../../../utils'
 import type { OrderPartProps } from '../../../../types'
-import { OrderSection } from '../../../order-section'
 import { PaymentCell } from '../../../payment-cell'
 
 export function OrderPayment({ order }: OrderPartProps) {
@@ -11,9 +11,9 @@ export function OrderPayment({ order }: OrderPartProps) {
   const isDue = isOpenOrder(order) && paymentMethod !== PaymentMethod.ONLINE
 
   return (
-    <OrderSection title="Payment">
+    <RecordSection title="Payment">
       <PaymentCell order={order} />
       {isDue && <p>To pay: {formatPrice(total)}</p>}
-    </OrderSection>
+    </RecordSection>
   )
 }

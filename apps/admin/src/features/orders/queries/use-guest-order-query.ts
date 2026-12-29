@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from '@apollo/client/react'
 import { GuestOrderDocument } from '@/shared/graphql/generated'
-import { readOrderFailure } from '../utils'
+import { readRecordFailure } from '@/shared/record'
 
 export function useGuestOrderQuery(id: string, isGuest: boolean) {
   const { data, error, refetch } = useQuery(
@@ -10,7 +10,7 @@ export function useGuestOrderQuery(id: string, isGuest: boolean) {
       : skipToken,
   )
 
-  const { isNotFound, errorMessage } = readOrderFailure(error)
+  const { isNotFound, errorMessage } = readRecordFailure(error)
 
   async function retry() {
     await refetch().catch(() => {})

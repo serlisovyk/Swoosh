@@ -1,1 +1,1 @@
-export { readActionFailure, readOrderFailure } from './order-failure.utils'
+export { readActionFailure } from './order-failure.utils'

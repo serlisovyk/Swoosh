@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react'
+import type { Ref } from 'react'
 import type { TableSort } from '@swoosh/ui'
 import type {
   AdminOrderQuery,
@@ -46,10 +46,6 @@ export interface BuyerData {
   email: string
 }
 
-export interface ListOrigin {
-  listQuery: string
-}
-
 export interface OrderViewProps {
   id: string
 }
@@ -80,16 +76,6 @@ export interface OrderActionDialogProps extends OrderActionsProps {
   action: OrderAction
   isOpen: boolean
   onClose: () => void
-}
-
-export interface OrderPendingProps {
-  errorMessage: string | undefined
-  onRetry: () => Promise<void>
-}
-
-export interface OrderSectionProps {
-  title: string
-  children: ReactNode
 }
 
 export interface PairRowProps {

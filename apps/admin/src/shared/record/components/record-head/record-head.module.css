@@ -1,0 +1,8 @@
+.head {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  --head-gap: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--head-gap);
+}
