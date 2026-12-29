@@ -1,0 +1,6 @@
+query JournalAuthors {
+  journalAuthors {
+    id
+    name
+  }
+}

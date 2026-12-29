@@ -1,5 +1,5 @@
 export { loadSignIn, loadStaffAccess } from './api'
 export { STAFF_ROLES } from './constants'
-export { useIsAdmin, useIsGuest } from './hooks'
+export { useIsAdmin, useIsGuest, useRole } from './hooks'
 export { enterGuestView, leaveGuestView, readReturnAddress } from './utils'
 export type { CurrentUser, PanelContext, StaffAccess } from './types'

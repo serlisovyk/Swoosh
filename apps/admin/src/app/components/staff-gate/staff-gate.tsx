@@ -31,9 +31,10 @@ export function StaffGate() {
     return <NoAccess email={user.email} />
   }
 
-  const isAdmin = user?.role === UserRole.ADMIN
+  const role = user?.role
+  const isAdmin = role === UserRole.ADMIN
 
-  const context: PanelContext = { isGuest, isAdmin }
+  const context: PanelContext = { isGuest, isAdmin, role }
 
   return (
     <Shell user={user} logOutButton={<LogOutButton />}>

@@ -43,7 +43,10 @@ describe('Shell', () => {
 
     expect(
       links.map((link) => [link.textContent, link.getAttribute('href')]),
-    ).toEqual([['Orders', '/orders']])
+    ).toEqual([
+      ['Orders', '/orders'],
+      ['Journal', '/journal'],
+    ])
     expect(links[0]?.getAttribute('aria-current')).toBe('page')
     expect(menu.getByText('Sales')).toBeDefined()
   })

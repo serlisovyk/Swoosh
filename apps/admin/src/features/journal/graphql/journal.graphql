@@ -1,0 +1,22 @@
+query Journal($input: JournalInput!) {
+  journal(input: $input) {
+    total
+    items {
+      id
+      createdAt
+      action
+      section
+      subjectId
+      subjectName
+      author {
+        name
+      }
+      changes {
+        field
+        detail
+        before
+        after
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+import {
+  GENDER_LABELS,
+  ORDER_STATUS_LABELS,
+  PAYMENT_STATUS_LABELS,
+} from '@swoosh/shared'
+import {
+  JournalAction,
+  JournalField,
+  JournalSection,
+  UserRole,
+} from '@/shared/graphql/generated'
+
+export const SHOP_AUTHOR = 'Shop'
+
+export const JOURNAL_PAGE_SIZE = 20
+export const ORDER_HISTORY_SIZE = 20
+export const UUID_PATTERN = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i
+
+export const NO_JOURNAL_FILTERS = { section: '', author: '' }
+
+export const JOURNAL_SECTIONS_BY_ROLE: Record<UserRole, JournalSection[]> = {
+  [UserRole.USER]: [],
+  [UserRole.MANAGER]: [JournalSection.ORDERS],
+  [UserRole.ADMIN]: Object.values(JournalSection),
+}
+
+export const SECTION_LABELS: Record<JournalSection, string> = {
+  [JournalSection.ORDERS]: 'Orders',
+  [JournalSection.PRODUCTS]: 'Products',
+}
+
+export const ACTION_LABELS: Record<JournalAction, string> = {
+  [JournalAction.ORDER_STATUS_CHANGED]: 'Status changed',
+  [JournalAction.ORDER_PAYMENT_CHANGED]: 'Payment changed',
+  [JournalAction.ORDER_NOTE_CHANGED]: 'Order changed',
+  [JournalAction.PRODUCT_CREATED]: 'Product created',
+  [JournalAction.PRODUCT_CHANGED]: 'Product changed',
+  [JournalAction.PRODUCT_STOCK_CHANGED]: 'Stock changed',
+}
+
+export const FIELD_LABELS: Record<JournalField, string> = {
+  [JournalField.STATUS]: 'Status',
+  [JournalField.CANCELLATION_REASON]: 'Cancellation reason',
+  [JournalField.PAYMENT_STATUS]: 'Payment',
+  [JournalField.NOTE]: 'Note',
+  [JournalField.NAME]: 'Name',
+  [JournalField.SLUG]: 'Address',
+  [JournalField.PRICE]: 'Price',
+  [JournalField.OLD_PRICE]: 'Old price',
+  [JournalField.MATERIAL]: 'Material',
+  [JournalField.GENDER]: 'Gender',
+  [JournalField.COUNTRY]: 'Country',
+  [JournalField.RELEASE_YEAR]: 'Release year',
+  [JournalField.CATEGORY]: 'Category',
+  [JournalField.IS_HIT]: 'Hit',
+  [JournalField.IS_NEW]: 'New',
+  [JournalField.IS_WITHDRAWN]: 'Taken off sale',
+  [JournalField.DESCRIPTION]: 'Description',
+  [JournalField.COLORS]: 'Colors',
+  [JournalField.PHOTOS]: 'Photos',
+  [JournalField.STOCK]: 'Stock',
+}
+
+export const FACT_WORDS: Partial<Record<JournalField, string>> = {
+  [JournalField.CANCELLATION_REASON]: 'given',
+}
+
+export const BOOLEAN_LABELS = { true: 'Yes', false: 'No' }
+
+export const VALUE_LABELS: Partial<
+  Record<JournalField, Record<string, string>>
+> = {
+  [JournalField.STATUS]: ORDER_STATUS_LABELS,
+  [JournalField.PAYMENT_STATUS]: PAYMENT_STATUS_LABELS,
+  [JournalField.GENDER]: GENDER_LABELS,
+  [JournalField.IS_HIT]: BOOLEAN_LABELS,
+  [JournalField.IS_NEW]: BOOLEAN_LABELS,
+  [JournalField.IS_WITHDRAWN]: BOOLEAN_LABELS,
+}
+
+export const PRICE_FIELDS: JournalField[] = [
+  JournalField.PRICE,
+  JournalField.OLD_PRICE,
+]

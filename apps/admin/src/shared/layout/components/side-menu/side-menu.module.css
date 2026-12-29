@@ -25,6 +25,11 @@
   padding: var(--item-padding);
 }
 
+.sections {
+  display: grid;
+  gap: var(--menu-gap);
+}
+
 .title {
   margin: var(--title-margin);
   padding: var(--item-padding);

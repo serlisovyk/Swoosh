@@ -1,0 +1,22 @@
+.toolbar {
+  --toolbar-gap: 12px;
+  --filter-width: 240px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--toolbar-gap);
+
+  @media (width >= 768px) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+  }
+}
+
+div.filter {
+  --select-height: 46px;
+
+  @media (width >= 768px) {
+    width: var(--filter-width);
+  }
+}

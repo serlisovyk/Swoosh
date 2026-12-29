@@ -1,0 +1,5 @@
+.time {
+  @media (width >= 768px) {
+    white-space: nowrap;
+  }
+}

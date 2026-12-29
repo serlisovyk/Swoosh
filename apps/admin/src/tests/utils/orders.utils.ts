@@ -4,6 +4,7 @@ import { UserRole } from '@/shared/graphql/generated'
 import type { ApiAnswer, OrderOverrides, OrdersAnswerParts } from '../types'
 import { createUserAnswer } from './answers.utils'
 import { stubApi } from './api.utils'
+import { AUTHOR_ID, createJournalAnswer } from './journal.utils'
 
 export function createOrder(overrides: OrderOverrides = {}) {
   return {
@@ -162,19 +163,29 @@ export function stubOrderApi(
   const refund =
     jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
+  const journal = jest.fn<(variables: unknown) => ApiAnswer>()
+  const authors = [
+    { __typename: 'JournalAuthor', id: AUTHOR_ID, name: 'Maria' },
+  ]
+
   orders.mockReturnValue(createOrdersAnswer())
   order.mockReturnValue(answer)
+  journal.mockReturnValue(createJournalAnswer([]))
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') return createUserAnswer(role)
     if (operationName === 'AdminOrder') return order(variables)
     if (operationName === 'ChangeOrderNote') return changeNote(variables)
     if (operationName === 'ChangeOrderStatus') return changeStatus(variables)
     if (operationName === 'RefundOrder') return refund(variables)
+    if (operationName === 'Journal') return journal(variables)
+    if (operationName === 'JournalAuthors') {
+      return { data: { journalAuthors: authors } }
+    }
 
     return orders()
   })
 
-  return { ...api, orders, order, changeNote, changeStatus, refund }
+  return { ...api, orders, order, changeNote, changeStatus, refund, journal }
 }
 
 export function getRows() {

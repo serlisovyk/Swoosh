@@ -8,6 +8,7 @@ export interface MenuLink {
   label: string
   href: string
   icon: MenuIcon
+  isStaffOnly?: boolean
 }
 
 export interface MenuGroup {

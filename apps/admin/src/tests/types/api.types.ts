@@ -2,6 +2,8 @@ export type ApiAnswer = Record<string, unknown> | Error
 
 export type OrderOverrides = Record<string, unknown>
 
+export type JournalOverrides = Record<string, unknown>
+
 export interface ApiCall {
   url: string
   operationName: string

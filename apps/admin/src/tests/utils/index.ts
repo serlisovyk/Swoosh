@@ -20,6 +20,12 @@ export {
   stubGuestApi,
 } from './guest.utils'
 export {
+  AUTHOR_ID,
+  createJournalAnswer,
+  createJournalChange,
+  createJournalEntry,
+} from './journal.utils'
+export {
   createAdminItem,
   createOrder,
   createOrderAnswer,
