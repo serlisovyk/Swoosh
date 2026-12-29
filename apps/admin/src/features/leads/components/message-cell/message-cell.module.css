@@ -1,9 +1,11 @@
 .message {
   --shown-lines: 2;
+  --message-width: 48ch;
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--shown-lines);
   line-clamp: var(--shown-lines);
   overflow: hidden;
+  max-width: var(--message-width);
 }

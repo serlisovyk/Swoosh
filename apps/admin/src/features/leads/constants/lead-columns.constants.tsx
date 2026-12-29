@@ -5,12 +5,15 @@ import { MessageCell } from '../components/message-cell'
 import { NameCell } from '../components/name-cell'
 import { StatusCell } from '../components/status-cell'
 import type { LeadRow } from '../types'
+import styles from '@/shared/list/styles/row-cell.module.css'
 
 export const LEAD_COLUMNS: TableColumn<LeadRow>[] = [
   {
     id: 'received',
     header: 'Received',
-    renderCell: (lead) => formatDateTime(lead.createdAt),
+    renderCell: (lead) => (
+      <span className={styles.date}>{formatDateTime(lead.createdAt)}</span>
+    ),
   },
   {
     id: 'name',
