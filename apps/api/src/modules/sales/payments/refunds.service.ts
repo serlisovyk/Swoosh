@@ -8,6 +8,7 @@ import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
+import type { User } from '@/modules/identity/users'
 import {
   isCancellable,
   ORDER_NOT_FOUND_MESSAGE,
@@ -50,7 +51,7 @@ export class RefundsService {
 
   async refundOrder(
     orderId: string,
-    authorId: string,
+    author: User,
     reason?: string | null,
   ): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
@@ -71,7 +72,7 @@ export class RefundsService {
         throw new ValidationException({ reason: FIELD_ERROR_CODE.INVALID })
       }
 
-      await this.startRefund(order, authorId, transaction, reason)
+      await this.startRefund(order, author, transaction, reason)
 
       await this.queue(payment.id, transaction)
     })
@@ -90,7 +91,7 @@ export class RefundsService {
 
   private async startRefund(
     { id, status }: OrderRow,
-    authorId: string,
+    author: User,
     transaction: Transaction,
     reason?: string | null,
   ): Promise<void> {
@@ -101,7 +102,7 @@ export class RefundsService {
     )
 
     if (isCancellable(status)) {
-      await this.orderPaymentService.cancel(id, authorId, transaction, reason)
+      await this.orderPaymentService.cancel(id, author, transaction, reason)
     }
   }
 

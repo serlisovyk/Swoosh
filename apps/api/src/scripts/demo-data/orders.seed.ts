@@ -66,7 +66,7 @@ export async function placeOrder(
   app: INestApplicationContext,
   request: OrderRequest,
 ): Promise<boolean> {
-  const { user, products, authorId, isCompleted } = request
+  const { user, products, author, isCompleted } = request
 
   if (products.length === 0) return false
 
@@ -78,7 +78,7 @@ export async function placeOrder(
   if (isCompleted && order.status === ORDER_STATUS.PROCESSING) {
     const status = { status: ORDER_STATUS.COMPLETED }
 
-    await app.get(OrderStatusService).change(order.id, status, authorId)
+    await app.get(OrderStatusService).change(order.id, status, author)
   }
 
   return !found

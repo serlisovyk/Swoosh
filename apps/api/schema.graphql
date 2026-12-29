@@ -938,6 +938,107 @@ type IndividualOrdersPage {
   total: Int!
 }
 
+"""What was done"""
+enum JournalAction {
+  """An order moved to another status"""
+  ORDER_STATUS_CHANGED
+}
+
+type JournalAuthor {
+  """The UUID of the account, removed or not"""
+  id: ID!
+
+  """The name of that time, the email when there was no name"""
+  name: String!
+
+  """The role of that time"""
+  role: UserRole!
+}
+
+type JournalChange {
+  """
+  The value after as text: a code, whole cents, true or a name; null when there is none, both null when only the fact is kept
+  """
+  after: String
+
+  """
+  The value before as text: a code, whole cents, true or a name; null when there was none, both null when only the fact is kept
+  """
+  before: String
+
+  """Which part of it changed; null when it has no parts"""
+  detail: String
+
+  """What changed"""
+  field: JournalField!
+}
+
+type JournalEntry {
+  """What was done"""
+  action: JournalAction!
+
+  """Who did it; null when the shop did it by itself"""
+  author: JournalAuthor
+
+  """What became different"""
+  changes: [JournalChange!]!
+
+  """When it was done"""
+  createdAt: DateTime!
+
+  """Grows with each entry"""
+  id: ID!
+
+  """The part of the shop"""
+  section: JournalSection!
+
+  """The UUID of the order or the product"""
+  subjectId: ID!
+
+  """The number of the order, or the name of the product at that time"""
+  subjectName: String!
+}
+
+"""What of the order or the product changed"""
+enum JournalField {
+  """A reason was given; its text stays with the order"""
+  CANCELLATION_REASON
+
+  """The status of an order, as OrderStatus"""
+  STATUS
+}
+
+input JournalInput {
+  """Only what the person of this UUID did; null for all"""
+  authorId: ID
+
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+
+  """Only entries of this section; null for all"""
+  section: JournalSection
+
+  """Only entries of the order or the product of this UUID; null for all"""
+  subjectId: ID
+}
+
+type JournalPage {
+  """The entries of this page"""
+  items: [JournalEntry!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
+"""The part of the shop an entry of the journal is about"""
+enum JournalSection {
+  ORDERS
+  PRODUCTS
+}
+
 input LoginInput {
   """An email address, kept in lower case"""
   email: String!
@@ -2452,6 +2553,14 @@ type Query {
     """Which status and which page"""
     input: IndividualOrdersInput!
   ): IndividualOrdersPage!
+
+  """
+  What the staff and the shop changed, the newest first; for the manager, who sees orders only, and the administrator
+  """
+  journal(
+    """The page to read and what to look for"""
+    input: JournalInput!
+  ): JournalPage!
 
   """The signed-in user"""
   me: User!

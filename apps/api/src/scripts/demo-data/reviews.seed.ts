@@ -124,7 +124,7 @@ async function seedAccountReviews(
   user: User,
   person: PersonSeed,
   seeds: AccountReview[],
-  authorId: string,
+  admin: User,
   readPicture: ReadPicture,
 ): Promise<number> {
   const reviews = app.get(ReviewsService)
@@ -153,7 +153,7 @@ async function seedAccountReviews(
     user,
     person,
     products: unordered,
-    authorId,
+    author: admin,
     isCompleted: true,
   })
 
@@ -167,7 +167,7 @@ async function seedAccountReviews(
 export async function seedReviews(
   app: INestApplicationContext,
   data: DemoData,
-  { adminId, reviewers }: DemoAccounts,
+  { admin, reviewers }: DemoAccounts,
 ): Promise<number> {
   const published = data.reviews.flatMap(({ product, reviews }) =>
     reviews.map((review, reviewer) => ({
@@ -196,7 +196,7 @@ export async function seedReviews(
       user,
       person,
       seeds,
-      adminId,
+      admin,
       data.readPicture,
     )
   }
@@ -207,7 +207,7 @@ export async function seedReviews(
 export async function seedCustomerOrders(
   app: INestApplicationContext,
   data: DemoData,
-  { adminId, customer }: DemoAccounts,
+  { admin, customer }: DemoAccounts,
 ): Promise<number> {
   const orders = [
     { names: data.customerCompletedProducts, isCompleted: true },
@@ -223,7 +223,7 @@ export async function seedCustomerOrders(
       user: customer,
       person: data.customer,
       products: [...found.values()],
-      authorId: adminId,
+      author: admin,
       isCompleted,
     })
 

@@ -1,0 +1,105 @@
+import { registerEnumType } from '@nestjs/graphql'
+
+export const JOURNAL_SECTION = {
+  ORDERS: 'ORDERS',
+  PRODUCTS: 'PRODUCTS',
+} as const
+
+export const JOURNAL_ACTION = {
+  ORDER_STATUS_CHANGED: 'ORDER_STATUS_CHANGED',
+  ORDER_PAYMENT_CHANGED: 'ORDER_PAYMENT_CHANGED',
+  ORDER_NOTE_CHANGED: 'ORDER_NOTE_CHANGED',
+  PRODUCT_CREATED: 'PRODUCT_CREATED',
+  PRODUCT_CHANGED: 'PRODUCT_CHANGED',
+  PRODUCT_STOCK_CHANGED: 'PRODUCT_STOCK_CHANGED',
+} as const
+
+export const JOURNAL_FIELD = {
+  STATUS: 'STATUS',
+  CANCELLATION_REASON: 'CANCELLATION_REASON',
+  PAYMENT_STATUS: 'PAYMENT_STATUS',
+  NOTE: 'NOTE',
+  NAME: 'NAME',
+  SLUG: 'SLUG',
+  PRICE: 'PRICE',
+  OLD_PRICE: 'OLD_PRICE',
+  MATERIAL: 'MATERIAL',
+  GENDER: 'GENDER',
+  COUNTRY: 'COUNTRY',
+  RELEASE_YEAR: 'RELEASE_YEAR',
+  CATEGORY: 'CATEGORY',
+  IS_HIT: 'IS_HIT',
+  IS_NEW: 'IS_NEW',
+  IS_WITHDRAWN: 'IS_WITHDRAWN',
+  DESCRIPTION: 'DESCRIPTION',
+  COLORS: 'COLORS',
+  PHOTOS: 'PHOTOS',
+  STOCK: 'STOCK',
+} as const
+
+export type JournalSection =
+  (typeof JOURNAL_SECTION)[keyof typeof JOURNAL_SECTION]
+
+export type JournalAction = (typeof JOURNAL_ACTION)[keyof typeof JOURNAL_ACTION]
+
+export type JournalField = (typeof JOURNAL_FIELD)[keyof typeof JOURNAL_FIELD]
+
+registerEnumType(JOURNAL_SECTION, {
+  name: 'JournalSection',
+  description: 'The part of the shop an entry of the journal is about',
+})
+
+registerEnumType(JOURNAL_ACTION, {
+  name: 'JournalAction',
+  description: 'What was done',
+  valuesMap: {
+    ORDER_STATUS_CHANGED: { description: 'An order moved to another status' },
+    ORDER_PAYMENT_CHANGED: {
+      description:
+        'The money of an order is being returned, is returned or could not be returned',
+    },
+    ORDER_NOTE_CHANGED: {
+      description: 'The note of the staff on an order was saved or removed',
+    },
+    PRODUCT_CREATED: { description: 'A product was made' },
+    PRODUCT_CHANGED: { description: 'The fields of a product were changed' },
+    PRODUCT_STOCK_CHANGED: {
+      description: 'The stock of sizes of one product was changed',
+    },
+  },
+})
+
+registerEnumType(JOURNAL_FIELD, {
+  name: 'JournalField',
+  description: 'What of the order or the product changed',
+  valuesMap: {
+    STATUS: { description: 'The status of an order, as OrderStatus' },
+    CANCELLATION_REASON: {
+      description: 'A reason was given; its text stays with the order',
+    },
+    PAYMENT_STATUS: {
+      description: 'The payment status of an order, as PaymentStatus',
+    },
+    NOTE: {
+      description: 'The note of the staff; its text stays with the order',
+    },
+    NAME: { description: 'The name of a product' },
+    SLUG: { description: 'The part of the address that names a product' },
+    PRICE: { description: 'The price of a pair, in whole cents' },
+    OLD_PRICE: { description: 'The price before the discount, in whole cents' },
+    MATERIAL: { description: 'The material of a pair' },
+    GENDER: { description: 'Whom a pair is made for, as ProductGender' },
+    COUNTRY: { description: 'The country where a pair is made' },
+    RELEASE_YEAR: { description: 'The year a model was released' },
+    CATEGORY: { description: 'The name of the category' },
+    IS_HIT: { description: 'The mark of a hit' },
+    IS_NEW: { description: 'The mark of a new product' },
+    IS_WITHDRAWN: { description: 'Whether a product is taken off sale' },
+    DESCRIPTION: { description: 'The text about a product; not kept' },
+    COLORS: { description: 'The colors and their sizes; not kept' },
+    PHOTOS: { description: 'The photos and their texts; not kept' },
+    STOCK: {
+      description: 'How many pairs of one size there are; detail names it',
+    },
+  },
+})

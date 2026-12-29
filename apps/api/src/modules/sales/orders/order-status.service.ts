@@ -4,9 +4,12 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/catalog/products'
+import type { User } from '@/modules/identity/users'
+import { JournalService } from '@/modules/platform/journal'
 import { PromoCodesService } from '@/modules/sales/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
+import { toStatusEntry } from './order-journal.utils'
 import { toSentShop } from './order-letter.utils'
 import { toStatusGuard } from './orders.utils'
 import { ORDER_STATUS, PAYMENT_STATUS, type OrderStatus } from './orders.enums'
@@ -23,13 +26,14 @@ export class OrderStatusService {
     private readonly productsService: ProductsService,
     private readonly promoCodesService: PromoCodesService,
     private readonly emailService: EmailService,
+    private readonly journalService: JournalService,
     private readonly databaseService: DatabaseService,
   ) {}
 
   async change(
     id: string,
     { status, reason }: OrderStatusInput,
-    authorId: string,
+    author: User,
   ): Promise<void> {
     const isCancellation = status === ORDER_STATUS.CANCELLED
 
@@ -39,8 +43,8 @@ export class OrderStatusService {
 
     await this.databaseService.db.transaction(async (transaction) => {
       const isChanged = isCancellation
-        ? await this.cancel(id, authorId, transaction, reason)
-        : Boolean(await this.move(id, status, authorId, transaction))
+        ? await this.cancel(id, author, transaction, reason)
+        : Boolean(await this.move(id, status, author, transaction))
 
       if (!isChanged) await this.refuse(id, transaction)
     })
@@ -48,14 +52,14 @@ export class OrderStatusService {
 
   async cancel(
     id: string,
-    authorId: string | null,
+    author: User | null,
     transaction: Transaction,
     reason?: string | null,
   ): Promise<boolean> {
     const order = await this.move(
       id,
       ORDER_STATUS.CANCELLED,
-      authorId,
+      author,
       transaction,
       reason,
     )
@@ -76,14 +80,18 @@ export class OrderStatusService {
   private async move(
     id: string,
     status: OrderStatus,
-    authorId: string | null,
+    author: User | null,
     transaction: Transaction,
     cancellationReason?: string | null,
   ): Promise<OrderRow | undefined> {
+    const before = await this.ordersRepository.lockById(id, transaction)
+
+    if (!before) return
+
     const change = {
       status,
       statusChangedAt: new Date(),
-      statusChangedBy: authorId,
+      statusChangedBy: author?.id ?? null,
       cancellationReason,
     }
 
@@ -94,7 +102,13 @@ export class OrderStatusService {
       transaction,
     )
 
-    if (order) await this.sendLetter(order, transaction)
+    if (!order) return
+
+    const entry = toStatusEntry(before, order)
+
+    await this.journalService.add(entry, author, transaction)
+
+    await this.sendLetter(order, transaction)
 
     return order
   }

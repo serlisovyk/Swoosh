@@ -117,7 +117,7 @@ export class OrdersResolver {
     @IdArg() id: string,
     @Args('input', { description: 'The new status' }) input: OrderStatusInput,
   ): Promise<AdminOrder> {
-    await this.orderStatusService.change(id, input, user.id)
+    await this.orderStatusService.change(id, input, user)
 
     return this.orderHistoryService.findById(id)
   }

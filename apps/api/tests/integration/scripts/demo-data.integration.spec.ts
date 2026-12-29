@@ -133,6 +133,8 @@ describe('seedDemoData', () => {
       expect.stringContaining('Telegram message'),
     )
 
+    await expect(read('select * from journal_entries')).resolves.toEqual([])
+
     const first = await readEverything()
 
     await expect(

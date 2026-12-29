@@ -32,7 +32,7 @@ export class PaymentsResolver {
     })
     input?: RefundOrderInput,
   ): Promise<AdminOrder> {
-    await this.refundsService.refundOrder(id, user.id, input?.reason)
+    await this.refundsService.refundOrder(id, user, input?.reason)
 
     return this.orderHistoryService.findById(id)
   }

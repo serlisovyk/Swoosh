@@ -81,11 +81,11 @@ export class OrderPaymentService {
 
   async cancel(
     id: string,
-    authorId: string | null,
+    author: User | null,
     transaction: Transaction,
     reason?: string | null,
   ): Promise<void> {
-    await this.orderStatusService.cancel(id, authorId, transaction, reason)
+    await this.orderStatusService.cancel(id, author, transaction, reason)
   }
 
   private async findByProof(

@@ -101,7 +101,7 @@ export interface PromoCodeSeed {
 }
 
 export interface DemoAccounts {
-  adminId: string
+  admin: User
   customer: User
   reviewers: User[]
 }
@@ -115,7 +115,7 @@ export interface OrderRequest {
   user: User
   person: PersonSeed
   products: Product[]
-  authorId: string
+  author: User
   isCompleted: boolean
 }
 

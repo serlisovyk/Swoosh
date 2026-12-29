@@ -1,0 +1,39 @@
+import { Injectable } from '@nestjs/common'
+import type { Transaction } from '@/common/database'
+import { toPageWindow, type Page } from '@/common/pagination'
+import type { User } from '@/modules/identity/users'
+import { JournalRepository } from './journal.repository'
+import type { JournalInput } from './journal.input'
+import type { JournalEntry } from './journal.models'
+import { toJournalEntry, toJournalFilter, toJournalRow } from './journal.utils'
+import { JOURNAL_SECTIONS_BY_ROLE } from './journal.constants'
+import type { NewJournalEntry } from './journal.types'
+
+@Injectable()
+export class JournalService {
+  constructor(private readonly journalRepository: JournalRepository) {}
+
+  add(
+    entry: NewJournalEntry,
+    author: User | null,
+    transaction: Transaction,
+  ): Promise<void> {
+    const row = toJournalRow(entry, author)
+
+    return this.journalRepository.insert([row], transaction)
+  }
+
+  async findPage(
+    input: JournalInput,
+    { role }: User,
+  ): Promise<Page<JournalEntry>> {
+    const filter = toJournalFilter(input, JOURNAL_SECTIONS_BY_ROLE[role])
+
+    const { items, total } = await this.journalRepository.findPage(
+      filter,
+      toPageWindow(input),
+    )
+
+    return { items: items.map(toJournalEntry), total }
+  }
+}

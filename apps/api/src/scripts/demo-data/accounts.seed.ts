@@ -59,7 +59,7 @@ export async function seedAccounts(
 ): Promise<DemoAccounts> {
   const users = app.get(UsersService)
 
-  const { id: adminId } = await ensureAccount(
+  const adminAccount = await ensureAccount(
     users,
     admin,
     USER_ROLE.ADMIN,
@@ -85,5 +85,9 @@ export async function seedAccounts(
     reviewerAccounts.push(account)
   }
 
-  return { adminId, customer: customerAccount, reviewers: reviewerAccounts }
+  return {
+    admin: adminAccount,
+    customer: customerAccount,
+    reviewers: reviewerAccounts,
+  }
 }
