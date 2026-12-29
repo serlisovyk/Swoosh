@@ -129,6 +129,7 @@ export class ProductsService {
 
   async findPage(input: AdminProductsInput): Promise<Page<Product>> {
     const { items, total } = await this.productsRepository.findPage(
+      input,
       toPageWindow(input),
     )
 

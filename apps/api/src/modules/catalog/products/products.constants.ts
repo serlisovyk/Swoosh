@@ -28,6 +28,8 @@ export const MAX_DISCOUNT_PERCENT = 99
 
 export const SEARCH_SIMILARITY = 0.3
 
+export const LOW_STOCK_MAX = 10
+
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   [PRODUCT_SLUG_INDEX, { slug: FIELD_ERROR_CODE.TAKEN }],
   [PRODUCT_OLD_PRICE_CHECK, { oldPrice: FIELD_ERROR_CODE.INVALID }],

@@ -8,7 +8,7 @@ import {
   PartialType,
   PickType,
 } from '@nestjs/graphql'
-import { Type } from 'class-transformer'
+import { Transform, Type } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -46,7 +46,13 @@ import {
 import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
-import { PRODUCT_GENDER, type ProductGender } from './products.enums'
+import { trimText } from '@/shared/utils'
+import {
+  PRODUCT_GENDER,
+  STOCK_LEVEL,
+  type ProductGender,
+  type StockLevel,
+} from './products.enums'
 
 @InputType()
 export class ColorInput {
@@ -221,7 +227,50 @@ export class StockInput {
 }
 
 @InputType()
-export class AdminProductsInput extends PaginationInput {}
+export class AdminProductsInput extends PaginationInput {
+  @Field(() => String, {
+    nullable: true,
+    description: 'A text looked for in the names; a typo may be forgiven',
+  })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @MaxLength(NAME_MAX_LENGTH)
+  search?: string | null
+
+  @Field(() => ID, {
+    nullable: true,
+    description: 'Only products of the category with this UUID; null for all',
+  })
+  @IsOptional()
+  @IsUUID()
+  categoryId?: string | null
+
+  @Field(() => PRODUCT_GENDER, {
+    nullable: true,
+    description:
+      'Only products of exactly this value: MEN and WOMEN do not find UNISEX; null for all',
+  })
+  @IsOptional()
+  @IsEnum(PRODUCT_GENDER)
+  gender?: ProductGender | null
+
+  @Field(() => STOCK_LEVEL, {
+    nullable: true,
+    description: 'Only products with this stock; null for all',
+  })
+  @IsOptional()
+  @IsEnum(STOCK_LEVEL)
+  stock?: StockLevel | null
+
+  @Field(() => Boolean, {
+    nullable: true,
+    description:
+      'true finds only products taken off sale, false only those on sale; null or left out finds both',
+  })
+  @IsOptional()
+  @IsBoolean()
+  isWithdrawn?: boolean | null
+}
 
 @ArgsType()
 export class ProductSlugArgs extends PickType(

@@ -7,6 +7,8 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { productColors, products, productSizes } from './products.tables'
+import type { AdminProductsInput } from './products.input'
+import { toListFilter } from './products-list.utils'
 import type {
   ColorSizeRow,
   ColorToSave,
@@ -65,15 +67,21 @@ export class ProductsRepository {
       .where(and(inArray(products.id, ids), eq(products.isWithdrawn, false)))
   }
 
-  async findPage({ limit, offset }: PageWindow): Promise<Page<ProductRow>> {
+  async findPage(
+    input: AdminProductsInput,
+    { limit, offset }: PageWindow,
+  ): Promise<Page<ProductRow>> {
+    const filter = toListFilter(input)
+
     const [items, total] = await Promise.all([
       this.databaseService.db
         .select()
         .from(products)
+        .where(filter)
         .orderBy(desc(products.createdAt), desc(products.id))
         .limit(limit)
         .offset(offset),
-      this.databaseService.db.$count(products),
+      this.databaseService.db.$count(products, filter),
     ])
 
     return { items, total }

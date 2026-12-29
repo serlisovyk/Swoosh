@@ -160,11 +160,30 @@ input AdminOrdersInput {
 }
 
 input AdminProductsInput {
+  """Only products of the category with this UUID; null for all"""
+  categoryId: ID
+
+  """
+  Only products of exactly this value: MEN and WOMEN do not find UNISEX; null for all
+  """
+  gender: ProductGender
+
+  """
+  true finds only products taken off sale, false only those on sale; null or left out finds both
+  """
+  isWithdrawn: Boolean
+
   """The number of the page, from 1"""
   page: Int! = 1
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """A text looked for in the names; a typo may be forgiven"""
+  search: String
+
+  """Only products with this stock; null for all"""
+  stock: StockLevel
 }
 
 type AdminReview {
@@ -3075,6 +3094,20 @@ input StockChangeInput {
 input StockInput {
   """The changes, each size once; all of them are stored or none"""
   changes: [StockChangeInput!]!
+}
+
+"""
+How many pairs of a product are left, of all its sizes and colors together
+"""
+enum StockLevel {
+  """1 or more, so LOW ones too"""
+  IN_STOCK
+
+  """From 1 to 10"""
+  LOW
+
+  """None"""
+  SOLD_OUT
 }
 
 type SystemInfo {
