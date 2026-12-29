@@ -4,12 +4,14 @@ import {
   PAYMENT_STATUS_LABELS,
   REQUEST_STATUS_LABELS,
 } from '@swoosh/shared'
+import { ROUTES } from '@/shared/config'
 import {
   JournalAction,
   JournalField,
   JournalSection,
   UserRole,
 } from '@/shared/graphql/generated'
+import type { RequestSubject } from '../types'
 
 export const SHOP_AUTHOR = 'Shop'
 
@@ -46,6 +48,25 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: 'Message changed',
   [JournalAction.CONTACT_REQUEST_DELETED]: 'Message deleted',
 }
+
+const CUSTOM_ORDER_SUBJECT = {
+  noun: 'Custom order',
+  toPath: ROUTES.CUSTOM_ORDER,
+}
+
+const MESSAGE_SUBJECT = { noun: 'Message', toPath: ROUTES.MESSAGE }
+
+export const REQUEST_SUBJECTS: Partial<Record<JournalAction, RequestSubject>> =
+  {
+    [JournalAction.INDIVIDUAL_ORDER_STATUS_CHANGED]: CUSTOM_ORDER_SUBJECT,
+    [JournalAction.INDIVIDUAL_ORDER_NOTE_CHANGED]: CUSTOM_ORDER_SUBJECT,
+    [JournalAction.INDIVIDUAL_ORDER_DELETED]: {
+      noun: CUSTOM_ORDER_SUBJECT.noun,
+    },
+    [JournalAction.CONTACT_REQUEST_STATUS_CHANGED]: MESSAGE_SUBJECT,
+    [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: MESSAGE_SUBJECT,
+    [JournalAction.CONTACT_REQUEST_DELETED]: { noun: MESSAGE_SUBJECT.noun },
+  }
 
 export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.STATUS]: 'Status',

@@ -20,6 +20,7 @@ import {
   JournalSection,
   UserRole,
 } from '@/shared/graphql/generated'
+import type { JournalOverrides } from '@/tests/types'
 import {
   AUTHOR_ID,
   createJournalAnswer,
@@ -47,6 +48,17 @@ function stubJournalApi(role?: UserRole) {
   api.journal.mockReturnValue(createJournalAnswer())
 
   return api
+}
+
+function createRequestEntry(overrides: JournalOverrides) {
+  const sentAt = new Date('2026-12-27T14:05:00').toISOString()
+
+  return createJournalEntry({
+    section: JournalSection.REQUESTS,
+    subjectId: 'request-1',
+    subjectName: `${sentAt.slice(0, 10)} ${sentAt.slice(11, 16)} UTC`,
+    ...overrides,
+  })
 }
 
 describe('JournalList', () => {
@@ -195,14 +207,42 @@ describe('JournalList', () => {
     )
   })
 
-  test('keeps a request as text and words its status', async () => {
+  test.each([
+    [
+      JournalAction.INDIVIDUAL_ORDER_STATUS_CHANGED,
+      'Custom order',
+      '/leads/custom-orders/request-1',
+    ],
+    [
+      JournalAction.CONTACT_REQUEST_NOTE_CHANGED,
+      'Message',
+      '/leads/messages/request-1',
+    ],
+  ])(
+    'names a request of %s in local time and links to it',
+    async (action, noun, href) => {
+      const api = stubJournalApi()
+      api.journal.mockReturnValue(
+        createJournalAnswer([createRequestEntry({ action })]),
+      )
+
+      renderPanel('/journal')
+
+      const row = within(await findRow(`${noun} of`))
+      const link = row.getByRole('link', {
+        name: /of Dec 27, 2026, 2:05\sPM$/,
+      })
+
+      expect(link.getAttribute('href')).toBe(href)
+    },
+  )
+
+  test('words the status of a request', async () => {
     const api = stubJournalApi()
     api.journal.mockReturnValue(
       createJournalAnswer([
-        createJournalEntry({
+        createRequestEntry({
           action: JournalAction.INDIVIDUAL_ORDER_STATUS_CHANGED,
-          section: JournalSection.REQUESTS,
-          subjectName: '2026-12-27 14:05 UTC',
           changes: [
             createJournalChange({ before: 'NEW', after: 'IN_PROGRESS' }),
           ],
@@ -212,21 +252,18 @@ describe('JournalList', () => {
 
     renderPanel('/journal')
 
-    const row = within(await findRow('2026-12-27 14:05 UTC'))
+    const row = within(await findRow('Custom order of'))
 
     expect(row.getByText('Custom order status changed')).toBeDefined()
     expect(row.getByText('Status: New → In progress')).toBeDefined()
-    expect(row.queryByRole('link')).toBeNull()
   })
 
-  test('says that a deletion changed nothing, without an empty list', async () => {
+  test('says that a deletion changed nothing, and links nowhere', async () => {
     const api = stubJournalApi()
     api.journal.mockReturnValue(
       createJournalAnswer([
-        createJournalEntry({
+        createRequestEntry({
           action: JournalAction.CONTACT_REQUEST_DELETED,
-          section: JournalSection.REQUESTS,
-          subjectName: '2026-12-27 14:05 UTC',
           changes: [],
         }),
       ]),
@@ -234,7 +271,7 @@ describe('JournalList', () => {
 
     renderPanel('/journal')
 
-    const row = within(await findRow('2026-12-27 14:05 UTC'))
+    const row = within(await findRow('Message of'))
 
     expect(row.getByText('Message deleted')).toBeDefined()
     expect(row.getByText('None')).toBeDefined()

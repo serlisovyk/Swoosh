@@ -9,6 +9,11 @@ export type JournalRowChange = Omit<JournalRow['changes'][number], '__typename'>
 
 export type FilterOptions = ComponentProps<typeof Select>['options']
 
+export interface RequestSubject {
+  noun: string
+  toPath?: (id: string) => string
+}
+
 export interface ShownAuthor {
   name: string
 }
