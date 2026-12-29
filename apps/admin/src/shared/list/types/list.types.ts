@@ -44,3 +44,13 @@ export interface NothingFoundProps {
   clearLabel: string
   onClear: (() => void) | undefined
 }
+
+export interface ListNoticeProps {
+  errorMessage: string | undefined
+  hasNoItems: boolean
+  emptyMessage: string
+  noMatchMessage: string
+  clearLabel: string
+  onRetry: () => Promise<void>
+  onClear: (() => void) | undefined
+}

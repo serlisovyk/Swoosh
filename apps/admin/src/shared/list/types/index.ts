@@ -5,6 +5,7 @@ export type {
   LinkTabsProps,
   ListChanges,
   ListFooterProps,
+  ListNoticeProps,
   NothingFoundProps,
   SearchFieldProps,
 } from './list.types'

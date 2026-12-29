@@ -158,10 +158,3 @@ export interface OrderToolbarProps {
   onChange: (changes: ListChanges) => void
   onSearch: (search: string) => void
 }
-
-export interface OrderNoticeProps {
-  errorMessage: string | undefined
-  hasNoOrders: boolean
-  onRetry: () => Promise<void>
-  onClear: (() => void) | undefined
-}

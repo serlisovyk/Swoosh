@@ -13,7 +13,6 @@ export type {
   OrderCellProps,
   OrderData,
   OrderNoteProps,
-  OrderNoticeProps,
   OrderPartProps,
   OrderPaymentInfo,
   OrderPendingProps,

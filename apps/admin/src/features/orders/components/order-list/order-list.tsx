@@ -1,13 +1,12 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
-import { LinkTabs, ListFooter } from '@/shared/list'
+import { LinkTabs, ListFooter, ListNotice } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
 import { useOrdersAddress, useOrdersPage } from '../../hooks'
 import { toStatusTabs } from '../../utils'
 import { ORDERS_PAGE_SIZE } from '../../constants'
 import { ORDER_COLUMNS } from '../../constants/order-columns.constants'
-import { OrderNotice } from './order-notice'
 import { OrderToolbar } from './order-toolbar'
 import styles from './order-list.module.css'
 
@@ -82,9 +81,12 @@ export function OrderList() {
           isLoading={isLoading}
           notice={
             hasNotice && (
-              <OrderNotice
+              <ListNotice
                 errorMessage={errorMessage}
-                hasNoOrders={hasNoOrders}
+                hasNoItems={hasNoOrders}
+                emptyMessage="No orders yet"
+                noMatchMessage="No orders match"
+                clearLabel="Clear search and filters"
                 onRetry={handleRetry}
                 onClear={hasFilters ? handleClear : undefined}
               />

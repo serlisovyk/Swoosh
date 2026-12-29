@@ -1,3 +1,4 @@
+import { readLastPage } from '@/shared/list'
 import { useAdminOrdersQuery, useGuestOrdersQuery } from '../queries'
 import { toGuestOrdersInput, toOrdersInput } from '../utils'
 import { ORDERS_PAGE_SIZE } from '../constants'
@@ -28,7 +29,7 @@ export function useOrdersPage(
   const isAnswered = !isLoading && ordersPage !== undefined
   const isEmpty = isAnswered && total === 0
 
-  const lastPage = Math.max(Math.ceil(total / ORDERS_PAGE_SIZE), 1)
+  const lastPage = readLastPage(total, ORDERS_PAGE_SIZE)
   const isPastLastPage = isAnswered && page > lastPage
 
   return {
