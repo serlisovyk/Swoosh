@@ -1,0 +1,5 @@
+mutation CreateCategory($input: CategoryInput!) {
+  createCategory(input: $input) {
+    ...CategoryFields
+  }
+}

@@ -5,11 +5,11 @@ import { toApiFailure } from '@/shared/apollo'
 import { useMoveCategoryMutation } from '../queries'
 import { focusMoveButton } from '../utils/move-focus'
 import { MOVE_STEPS } from '../constants'
-import type { CategoryRow, MoveDirection } from '../types'
+import type { CategoryRow, MoveDirection, ReloadCategories } from '../types'
 
 export function useCategoryMove(
   categories: CategoryRow[],
-  reload: () => Promise<void>,
+  reload: ReloadCategories,
 ) {
   const { moveCategory, isMoving } = useMoveCategoryMutation()
 

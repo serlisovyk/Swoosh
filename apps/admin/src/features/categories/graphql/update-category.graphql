@@ -1,0 +1,5 @@
+mutation UpdateCategory($id: ID!, $input: UpdateCategoryInput!) {
+  updateCategory(id: $id, input: $input) {
+    ...CategoryFields
+  }
+}

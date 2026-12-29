@@ -1,10 +1,11 @@
 import { useRef } from 'react'
-import { LoadFailure, Table } from '@swoosh/ui'
+import { Button, LoadFailure, Table } from '@swoosh/ui'
 import { useIsGuest } from '@/shared/session'
-import { useCategoryMove } from '../../hooks'
+import { useCategoryDialog, useCategoryMove } from '../../hooks'
 import { useCategoriesQuery } from '../../queries'
 import { createCategoryColumns } from '../../utils'
 import { GUEST_REASON_ID } from '../../constants'
+import { CategoryFormDialog } from '../category-form-dialog'
 import styles from './category-list.module.css'
 
 export function CategoryList() {
@@ -16,11 +17,14 @@ export function CategoryList() {
 
   const { announcement, isMoving, move } = useCategoryMove(categories, reload)
 
+  const form = useCategoryDialog()
+
   const columns = createCategoryColumns({
     categories,
     isGuest,
     isMoving,
     onMove: move,
+    onEdit: form.show,
   })
 
   const hasNotice = Boolean(errorMessage) || isEmpty
@@ -36,6 +40,15 @@ export function CategoryList() {
       {isGuest && (
         <p id={GUEST_REASON_ID}>A guest can not change a category.</p>
       )}
+      <Button
+        icon="plus"
+        className={styles.create}
+        disabled={isGuest}
+        aria-describedby={isGuest ? GUEST_REASON_ID : undefined}
+        onClick={() => form.show()}
+      >
+        New category
+      </Button>
       <section
         ref={listRef}
         aria-label="Results"
@@ -62,6 +75,12 @@ export function CategoryList() {
       <p aria-live="polite" className={styles.announcement}>
         {announcement}
       </p>
+      <CategoryFormDialog
+        category={form.category}
+        isOpen={form.isOpen}
+        reload={reload}
+        onClose={form.close}
+      />
     </div>
   )
 }

@@ -10,6 +10,10 @@
   }
 }
 
+.create {
+  justify-self: start;
+}
+
 .results {
   composes: focusRing from '@ui/styles/interaction.module.css';
 }

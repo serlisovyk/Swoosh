@@ -1,11 +1,15 @@
 import type { TableColumn } from '@swoosh/ui'
+import { CategoryActions } from '../../components/category-actions'
 import { CategoryName } from '../../components/category-name'
 import { CategoryOrder } from '../../components/category-order'
 import type { CategoryColumnsParts, CategoryRow } from '../../types'
 
 export function createCategoryColumns({
   categories,
-  ...order
+  isGuest,
+  isMoving,
+  onMove,
+  onEdit,
 }: CategoryColumnsParts): TableColumn<CategoryRow>[] {
   return [
     {
@@ -25,10 +29,23 @@ export function createCategoryColumns({
       header: 'Order',
       renderCell: (category) => (
         <CategoryOrder
-          {...order}
+          isGuest={isGuest}
+          isMoving={isMoving}
+          onMove={onMove}
           category={category}
           isFirst={category.id === categories[0]?.id}
           isLast={category.id === categories.at(-1)?.id}
+        />
+      ),
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      renderCell: (category) => (
+        <CategoryActions
+          category={category}
+          isGuest={isGuest}
+          onEdit={onEdit}
         />
       ),
     },

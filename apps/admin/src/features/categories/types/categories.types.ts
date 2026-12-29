@@ -10,6 +10,8 @@ export type MoveCategory = (
   direction: MoveDirection,
 ) => Promise<void>
 
+export type ReloadCategories = () => Promise<void>
+
 export interface MovedButton {
   id: string
   direction: MoveDirection
@@ -17,11 +19,31 @@ export interface MovedButton {
   count: number
 }
 
+export interface CategorySaveParts {
+  category: CategoryRow | undefined
+  reload: ReloadCategories
+  onSaved: () => void
+}
+
 export interface CategoryColumnsParts {
   categories: CategoryRow[]
   isGuest: boolean
   isMoving: boolean
   onMove: MoveCategory
+  onEdit: (category: CategoryRow) => void
+}
+
+export interface CategoryActionsProps {
+  category: CategoryRow
+  isGuest: boolean
+  onEdit: (category: CategoryRow) => void
+}
+
+export interface CategoryFormDialogProps {
+  category: CategoryRow | undefined
+  isOpen: boolean
+  reload: ReloadCategories
+  onClose: () => void
 }
 
 export interface CategoryNameProps {

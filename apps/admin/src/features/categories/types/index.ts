@@ -1,5 +1,9 @@
 export type {
+  CategoryActionsProps,
   CategoryColumnsParts,
+  CategoryFormDialogProps,
+  CategorySaveParts,
+  ReloadCategories,
   CategoryNameProps,
   CategoryOrderProps,
   CategoryRow,

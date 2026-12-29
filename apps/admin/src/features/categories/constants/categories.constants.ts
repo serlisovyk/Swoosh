@@ -1,4 +1,21 @@
+import { NAME_MAX_LENGTH, SLUG_MAX_LENGTH } from '@swoosh/shared'
+
 export const GUEST_REASON_ID = 'guest-category-reason'
+
+export const ADDRESS_WARNING = 'Links to the old address will stop working.'
+
+export const NAME_MESSAGES = {
+  REQUIRED: 'Enter a name.',
+  TOO_LONG: `A name has up to ${NAME_MAX_LENGTH} characters.`,
+  TAKEN: 'This name is taken',
+}
+
+export const ADDRESS_MESSAGES = {
+  REQUIRED: 'Enter an address.',
+  INVALID: 'Use small Latin letters, digits and single hyphens.',
+  TOO_LONG: `An address has up to ${SLUG_MAX_LENGTH} characters.`,
+  TAKEN: 'This address is taken',
+}
 
 export const MOVE_DIRECTION = { UP: 'UP', DOWN: 'DOWN' } as const
 
