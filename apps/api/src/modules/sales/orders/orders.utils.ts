@@ -20,7 +20,6 @@ import type {
   Order,
   OrderDetails,
   OrderShop,
-  OrderStatusCount,
 } from './orders.models'
 import {
   ORDER_SORT,
@@ -194,17 +193,6 @@ function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
 
 function toOrderItem(item: OrderItemRow) {
   return { ...item, sum: item.price * item.quantity }
-}
-
-export function toStatusCounts(counts: OrderStatusCount[]): OrderStatusCount[] {
-  const countByStatus = new Map(
-    counts.map(({ status, count }) => [status, count]),
-  )
-
-  return Object.values(ORDER_STATUS).map((status) => ({
-    status,
-    count: countByStatus.get(status) ?? 0,
-  }))
 }
 
 export function findStatusSources(target: OrderStatus): OrderStatus[] {

@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ProductsService } from '@/modules/catalog/products'
 import { UsersService, type User } from '@/modules/identity/users'
+import { toEveryStatusCount } from '@/shared/utils'
 import { OrdersRepository } from './orders.repository'
 import type {
   AdminOrdersInput,
@@ -24,8 +25,8 @@ import {
   toOrder,
   toOrderDetails,
   toOrdersWithItems,
-  toStatusCounts,
 } from './orders.utils'
+import { ORDER_STATUS } from './orders.enums'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
 import type { OrderRow, OrderTotals, OrderWithItems } from './orders.types'
 
@@ -100,7 +101,10 @@ export class OrderHistoryService {
 
     const items = await this.loadDetails(rows)
 
-    return { items, total, statusCounts: toStatusCounts(counts) }
+    const statuses = Object.values(ORDER_STATUS)
+    const statusCounts = toEveryStatusCount(statuses, counts)
+
+    return { items, total, statusCounts }
   }
 
   async findById(id: string): Promise<AdminOrder> {
