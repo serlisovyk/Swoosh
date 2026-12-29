@@ -21,7 +21,8 @@ export function DataUse() {
         </li>
         <li>
           Visitors of the admin panel see what was ordered and for how much,
-          never who ordered it.
+          never who ordered it. They see when a message or a request was sent
+          and how far it is, never who sent it.
         </li>
         <li>
           We do not sell your data, and there are no advertising or analytics

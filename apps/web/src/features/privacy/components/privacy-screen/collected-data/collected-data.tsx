@@ -32,11 +32,12 @@ export function CollectedData() {
           sent.
         </li>
         <li>
-          Messages from the contact form: your name, email and the message.
+          Messages from the contact form: your name, email and the message, how
+          far it is, and a note the staff may add.
         </li>
         <li>
           Custom order requests: your name, phone, email and message, if you
-          write one.
+          write one, how far the request is, and a note the staff may add.
         </li>
         <li>Newsletter: your email address and when you left it.</li>
       </ol>

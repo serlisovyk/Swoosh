@@ -36,9 +36,18 @@ describe('PrivacyScreen', () => {
 
     expect(
       screen.getByText(
-        'Visitors of the admin panel see what was ordered and for how much, never who ordered it.',
+        'Visitors of the admin panel see what was ordered and for how much, never who ordered it. They see when a message or a request was sent and how far it is, never who sent it.',
       ),
     ).toBeDefined()
+  })
+
+  test.each([
+    'Messages from the contact form: your name, email and the message, how far it is, and a note the staff may add.',
+    'Custom order requests: your name, phone, email and message, if you write one, how far the request is, and a note the staff may add.',
+  ])('says what the staff add to a request', (line) => {
+    render(<PrivacyScreen />)
+
+    expect(screen.getByText(line)).toBeDefined()
   })
 
   test('gives the email of the shop to write to', () => {
