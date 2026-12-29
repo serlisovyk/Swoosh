@@ -19,6 +19,7 @@ export function FormField<Values extends FieldValues>({
   const fieldProps = {
     ...form.register(field.name, {
       validate: (value, values) => checkField(field, value, values) ?? true,
+      onChange: () => form.passOnEdit(field.name),
     }),
     error: form.getError(field),
   }

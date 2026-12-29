@@ -3,6 +3,7 @@ import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import type {
   Control,
   DefaultValues,
+  FieldPath,
   FieldValues,
   UseFormRegister,
 } from 'react-hook-form'
@@ -50,6 +51,7 @@ export interface FormParts<Values extends FieldValues> {
   control: Control<Values>
   register: UseFormRegister<Values>
   getError: (field: FieldSchema<Values>) => string | undefined
+  passOnEdit: (name: FieldPath<Values>) => void
   end: FormEndProps
 }
 

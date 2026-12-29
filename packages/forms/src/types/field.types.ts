@@ -45,6 +45,7 @@ export interface FieldRules {
   check?: unknown
   messages?: CodeMessages
   visibleWhen?: unknown
+  follows?: unknown
   isAnyLength?: boolean
 }
 
@@ -56,6 +57,12 @@ export interface TextFieldSchema<
   placeholder?: string
   autoComplete?: string
   variant?: FieldVariant
+  follows?: FollowedField<Values>
+}
+
+export interface FollowedField<Values extends FieldValues> {
+  name: FieldPathByValue<Values, string | null | undefined>
+  toValue: (value: string) => string
 }
 
 export interface PasswordFieldSchema<

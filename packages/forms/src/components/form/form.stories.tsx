@@ -177,3 +177,22 @@ export const GroupsAndLines = meta.story({
     />
   ),
 })
+
+const followingFields: FormItem<StoryValues>[] = [
+  { type: FIELD_TYPE.TEXT, name: 'name', label: 'Name' },
+  {
+    type: FIELD_TYPE.TEXT,
+    name: 'comment',
+    label: 'Follows the name until you edit it',
+    follows: { name: 'name', toValue: (name) => name.toUpperCase() },
+  },
+]
+
+export const FollowingField = meta.story({
+  render: () => (
+    <Form fields={followingFields} submitLabel="Send" onSubmit={send} />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByLabelText('Name'), 'Jane')
+  },
+})

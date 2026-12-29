@@ -23,3 +23,8 @@ export interface StoryValues {
   shop: string
   consent: boolean
 }
+
+export interface PageValues {
+  title: string
+  address: string
+}

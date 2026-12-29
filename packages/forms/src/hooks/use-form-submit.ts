@@ -8,6 +8,7 @@ import {
   INVALID_CONTROL_SELECTOR,
 } from '../constants'
 import type { FieldSchema, FormProps } from '../types'
+import { useFollowedValues } from './use-followed-values'
 
 export function useFormSubmit<Values extends FieldValues>({
   fields,
@@ -26,12 +27,16 @@ export function useFormSubmit<Values extends FieldValues>({
     getFieldState,
     setError,
     resetField,
+    getValues,
+    setValue,
     formState,
   } = useForm<Values>({
     defaultValues,
     reValidateMode: 'onSubmit',
     shouldFocusError: false,
   })
+
+  const passOnEdit = useFollowedValues(fields, getValues, setValue)
 
   const formRef = useRef<HTMLFormElement>(null)
   const captchaRef = useRef<TurnstileInstance>(null)
@@ -107,7 +112,7 @@ export function useFormSubmit<Values extends FieldValues>({
     submitClassName,
   }
 
-  const parts = { control, register, getError, end }
+  const parts = { control, register, getError, passOnEdit, end }
 
   return { formRef, parts, submit }
 }
