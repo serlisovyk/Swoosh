@@ -35,6 +35,11 @@ The journal is another section: who changed orders, products, requests, reviews 
 what, with filters by person and by section, all kept in the address. A manager reads orders,
 requests and reviews, an administrator everything.
 
+A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
+signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
+failed refunds. An event opens what it names and becomes read. The number is asked for once a
+minute, only while the tab is visible. A guest has no bell.
+
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
@@ -77,6 +82,6 @@ A taken port is an error for `dev` and `preview`.
 ## Browser Tests
 
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
-placed on the storefront is sent and completed here, a request sent there is handled, a category is
-made, moved and deleted, and pairs are added to a product. They build the panel and serve it on
-port 5210. How to run them: [the storefront](../web/README.md).
+placed on the storefront is sent and completed here, a request sent there is handled and is told of
+by the bell, a category is made, moved and deleted, and pairs are added to a product. They build the
+panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).

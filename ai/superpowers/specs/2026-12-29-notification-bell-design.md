@@ -1,6 +1,6 @@
 # Notification bell of the panel (MY-997)
 
-Date: 2026-12-29 · Status: waits for the author
+Date: 2026-12-29 · Status: approved
 
 The second half of stage 11 of the [admin panel](2026-12-27-admin-panel-design.md). What an event
 is, who has read it and how long it lives is in the
