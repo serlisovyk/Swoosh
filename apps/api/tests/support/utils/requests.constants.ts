@@ -7,6 +7,7 @@ export const REQUEST_KINDS: RequestKind[] = [
     list: 'individualOrders',
     input: 'IndividualOrdersInput',
     changeStatus: 'changeIndividualOrderStatus',
+    namesFoundByPhone: ['first'],
   },
   {
     title: 'messages',
@@ -14,5 +15,6 @@ export const REQUEST_KINDS: RequestKind[] = [
     list: 'contactRequests',
     input: 'ContactRequestsInput',
     changeStatus: 'changeContactRequestStatus',
+    namesFoundByPhone: [],
   },
 ]

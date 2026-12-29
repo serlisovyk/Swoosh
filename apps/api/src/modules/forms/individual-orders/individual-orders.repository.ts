@@ -1,10 +1,19 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
+import { and, count, desc, eq, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
+import {
+  REQUEST_STATUS,
+  toSearchFilter,
+  toStatusFilter,
+  type RequestStatus,
+  type RequestStatusCount,
+} from '@/modules/forms/requests'
 import { individualOrders } from './individual-orders.tables'
-import type { IndividualOrderInput } from './individual-orders.input'
+import type {
+  IndividualOrderInput,
+  IndividualOrdersInput,
+} from './individual-orders.input'
 import type { IndividualOrder } from './individual-orders.models'
 
 @Injectable()
@@ -19,10 +28,13 @@ export class IndividualOrdersRepository {
   }
 
   async findPage(
-    status: RequestStatus | null | undefined,
+    { status, search }: IndividualOrdersInput,
     { limit, offset }: PageWindow,
   ): Promise<Page<IndividualOrder>> {
-    const filter = status ? eq(individualOrders.status, status) : undefined
+    const filter = and(
+      toStatusFilter(individualOrders.status, status),
+      this.toFoundBy(search),
+    )
 
     const [items, total] = await Promise.all([
       this.databaseService.db
@@ -36,6 +48,14 @@ export class IndividualOrdersRepository {
     ])
 
     return { items, total }
+  }
+
+  countByStatus(search?: string | null): Promise<RequestStatusCount[]> {
+    return this.databaseService.db
+      .select({ status: individualOrders.status, count: count() })
+      .from(individualOrders)
+      .where(this.toFoundBy(search))
+      .groupBy(individualOrders.status)
   }
 
   countNew(): Promise<number> {
@@ -64,5 +84,11 @@ export class IndividualOrdersRepository {
       .returning({ id: individualOrders.id })
 
     return deleted.length > 0
+  }
+
+  private toFoundBy(search?: string | null): SQL | undefined {
+    const { name, email, phone } = individualOrders
+
+    return toSearchFilter([name, email, phone], search)
   }
 }

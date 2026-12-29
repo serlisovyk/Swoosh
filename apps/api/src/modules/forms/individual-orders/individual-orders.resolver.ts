@@ -2,7 +2,6 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
-import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
@@ -43,9 +42,9 @@ export class IndividualOrdersResolver {
       'The requests for individual orders, the newest first; for managers and administrators',
   })
   individualOrders(
-    @Args('input', { description: 'Which status and which page' })
+    @Args('input', { description: 'What to look for and which page' })
     input: IndividualOrdersInput,
-  ): Promise<Page<IndividualOrder>> {
+  ): Promise<IndividualOrdersPage> {
     return this.individualOrdersService.findPage(input)
   }
 

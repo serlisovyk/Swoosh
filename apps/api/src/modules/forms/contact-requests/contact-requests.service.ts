@@ -1,15 +1,21 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
-import { toPageWindow, type Page } from '@/common/pagination'
+import { toPageWindow } from '@/common/pagination'
 import { TelegramService } from '@/common/telegram'
-import type { RequestStatusInput } from '@/modules/forms/requests'
+import {
+  toRequestStatusCounts,
+  type RequestStatusInput,
+} from '@/modules/forms/requests'
 import { ContactRequestsRepository } from './contact-requests.repository'
 import type {
   ContactRequestInput,
   ContactRequestsInput,
 } from './contact-requests.input'
-import type { ContactRequest } from './contact-requests.models'
+import type {
+  ContactRequest,
+  ContactRequestsPage,
+} from './contact-requests.models'
 import { CONTACT_REQUEST_NOT_FOUND_MESSAGE } from './contact-requests.constants'
 
 @Injectable()
@@ -31,11 +37,13 @@ export class ContactRequestsService {
     })
   }
 
-  findPage({
-    status,
-    ...input
-  }: ContactRequestsInput): Promise<Page<ContactRequest>> {
-    return this.contactRequestsRepository.findPage(status, toPageWindow(input))
+  async findPage(input: ContactRequestsInput): Promise<ContactRequestsPage> {
+    const [{ items, total }, counts] = await Promise.all([
+      this.contactRequestsRepository.findPage(input, toPageWindow(input)),
+      this.contactRequestsRepository.countByStatus(input.search),
+    ])
+
+    return { items, total, statusCounts: toRequestStatusCounts(counts) }
   }
 
   async changeStatus(

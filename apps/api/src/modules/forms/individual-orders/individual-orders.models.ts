@@ -1,6 +1,9 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
-import { PageModel } from '@/common/pagination'
-import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
+import {
+  REQUEST_STATUS,
+  RequestsPageModel,
+  type RequestStatus,
+} from '@/modules/forms/requests'
 
 @ObjectType()
 export class IndividualOrder {
@@ -32,7 +35,7 @@ export class IndividualOrder {
 }
 
 @ObjectType()
-export class IndividualOrdersPage extends PageModel {
+export class IndividualOrdersPage extends RequestsPageModel {
   @Field(() => [IndividualOrder], {
     description: 'The requests of this page, the newest first',
   })

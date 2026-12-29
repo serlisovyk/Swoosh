@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
+import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 import { askAs } from './account.utils'
 import { readIdByName } from './forms.utils'
 import { ORDER } from './individual-orders.constants'
@@ -64,4 +65,26 @@ export function changeRequestStatus(
   }`
 
   return askAs(app, cookie, query, { id, input: { status } })
+}
+
+export async function readStatusCounts(
+  app: INestApplication,
+  cookie: string,
+  { list, input }: RequestKind,
+  variables: object = {},
+): Promise<unknown> {
+  const query = `query ($input: ${input}!) {
+    ${list}(input: $input) { statusCounts { status count } }
+  }`
+
+  return askAs(app, cookie, query, { input: variables })
+}
+
+export function toExpectedCounts(
+  counts: Partial<Record<RequestStatus, number>>,
+): object[] {
+  return Object.values(REQUEST_STATUS).map((status) => ({
+    status,
+    count: counts[status] ?? 0,
+  }))
 }

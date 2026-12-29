@@ -1,6 +1,9 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
-import { PageModel } from '@/common/pagination'
-import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
+import {
+  REQUEST_STATUS,
+  RequestsPageModel,
+  type RequestStatus,
+} from '@/modules/forms/requests'
 
 @ObjectType()
 export class ContactRequest {
@@ -26,7 +29,7 @@ export class ContactRequest {
 }
 
 @ObjectType()
-export class ContactRequestsPage extends PageModel {
+export class ContactRequestsPage extends RequestsPageModel {
   @Field(() => [ContactRequest], {
     description: 'The messages of this page, the newest first',
   })

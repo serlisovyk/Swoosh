@@ -1,10 +1,18 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
+import { and, count, desc, eq, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import type { RequestStatus } from '@/modules/forms/requests'
+import {
+  toSearchFilter,
+  toStatusFilter,
+  type RequestStatus,
+  type RequestStatusCount,
+} from '@/modules/forms/requests'
 import { contactRequests } from './contact-requests.tables'
-import type { ContactRequestInput } from './contact-requests.input'
+import type {
+  ContactRequestInput,
+  ContactRequestsInput,
+} from './contact-requests.input'
 import type { ContactRequest } from './contact-requests.models'
 
 @Injectable()
@@ -19,10 +27,13 @@ export class ContactRequestsRepository {
   }
 
   async findPage(
-    status: RequestStatus | null | undefined,
+    { status, search }: ContactRequestsInput,
     { limit, offset }: PageWindow,
   ): Promise<Page<ContactRequest>> {
-    const filter = status ? eq(contactRequests.status, status) : undefined
+    const filter = and(
+      toStatusFilter(contactRequests.status, status),
+      this.toFoundBy(search),
+    )
 
     const [items, total] = await Promise.all([
       this.databaseService.db
@@ -36,6 +47,14 @@ export class ContactRequestsRepository {
     ])
 
     return { items, total }
+  }
+
+  countByStatus(search?: string | null): Promise<RequestStatusCount[]> {
+    return this.databaseService.db
+      .select({ status: contactRequests.status, count: count() })
+      .from(contactRequests)
+      .where(this.toFoundBy(search))
+      .groupBy(contactRequests.status)
   }
 
   async updateStatus(
@@ -58,5 +77,11 @@ export class ContactRequestsRepository {
       .returning({ id: contactRequests.id })
 
     return deleted.length > 0
+  }
+
+  private toFoundBy(search?: string | null): SQL | undefined {
+    const { name, email } = contactRequests
+
+    return toSearchFilter([name, email], search)
   }
 }

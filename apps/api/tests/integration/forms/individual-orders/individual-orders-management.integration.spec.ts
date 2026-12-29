@@ -237,7 +237,7 @@ describe('individual orders', () => {
         page(1, 'second'),
       )
       expect(await list(cookie, { status: null })).toMatchObject(
-        page(3, 'third', 'second', 'first'),
+        page(1, 'second'),
       )
     })
 

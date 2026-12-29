@@ -1,6 +1,9 @@
 import { Field, InputType } from '@nestjs/graphql'
-import { IsEnum, IsOptional } from 'class-validator'
+import { Transform } from 'class-transformer'
+import { IsEnum, IsOptional, MaxLength } from 'class-validator'
+import { EMAIL_MAX_LENGTH } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { trimText } from '@/shared/utils'
 import { REQUEST_STATUS, type RequestStatus } from './requests.enums'
 
 @InputType()
@@ -14,9 +17,19 @@ export class RequestStatusInput {
 export class RequestsInput extends PaginationInput {
   @Field(() => REQUEST_STATUS, {
     nullable: true,
-    description: 'Only requests with this status; all without it',
+    description: 'Only requests with this status; null gives all except SPAM',
   })
   @IsOptional()
   @IsEnum(REQUEST_STATUS)
   status?: RequestStatus | null
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'A part of the name or the email, for an individual order also of the phone; null for all',
+  })
+  @Transform(({ value }) => trimText(value))
+  @IsOptional()
+  @MaxLength(EMAIL_MAX_LENGTH)
+  search?: string | null
 }

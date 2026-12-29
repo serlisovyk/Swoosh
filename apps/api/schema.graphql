@@ -665,13 +665,23 @@ input ContactRequestsInput {
   """How many items a page holds"""
   pageSize: Int! = 20
 
-  """Only requests with this status; all without it"""
+  """
+  A part of the name or the email, for an individual order also of the phone; null for all
+  """
+  search: String
+
+  """Only requests with this status; null gives all except SPAM"""
   status: RequestStatus
 }
 
 type ContactRequestsPage {
   """The messages of this page, the newest first"""
   items: [ContactRequest!]!
+
+  """
+  Every status with its count under the search; the chosen status does not narrow them
+  """
+  statusCounts: [RequestStatusCount!]!
 
   """How many items all pages hold"""
   total: Int!
@@ -917,13 +927,23 @@ input IndividualOrdersInput {
   """How many items a page holds"""
   pageSize: Int! = 20
 
-  """Only requests with this status; all without it"""
+  """
+  A part of the name or the email, for an individual order also of the phone; null for all
+  """
+  search: String
+
+  """Only requests with this status; null gives all except SPAM"""
   status: RequestStatus
 }
 
 type IndividualOrdersPage {
   """The requests of this page, the newest first"""
   items: [IndividualOrder!]!
+
+  """
+  Every status with its count under the search; the chosen status does not narrow them
+  """
+  statusCounts: [RequestStatusCount!]!
 
   """How many items all pages hold"""
   total: Int!
@@ -2575,7 +2595,7 @@ type Query {
   The messages of the contact form, the newest first; for managers and administrators
   """
   contactRequests(
-    """Which status and which page"""
+    """What to look for and which page"""
     input: ContactRequestsInput!
   ): ContactRequestsPage!
 
@@ -2621,7 +2641,7 @@ type Query {
   The requests for individual orders, the newest first; for managers and administrators
   """
   individualOrders(
-    """Which status and which page"""
+    """What to look for and which page"""
     input: IndividualOrdersInput!
   ): IndividualOrdersPage!
 
@@ -2771,6 +2791,14 @@ enum RequestStatus {
   IN_PROGRESS
   NEW
   SPAM
+}
+
+type RequestStatusCount {
+  """How many requests have this status"""
+  count: Int!
+
+  """A status"""
+  status: RequestStatus!
 }
 
 input RequestStatusInput {

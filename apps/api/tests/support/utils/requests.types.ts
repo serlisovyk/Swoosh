@@ -4,6 +4,7 @@ export interface RequestKind {
   list: string
   input: string
   changeStatus: string
+  namesFoundByPhone: string[]
 }
 
 export interface NewRequestRow {

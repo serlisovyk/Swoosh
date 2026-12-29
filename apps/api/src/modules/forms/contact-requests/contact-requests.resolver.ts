@@ -2,7 +2,6 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
-import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
@@ -40,9 +39,9 @@ export class ContactRequestsResolver {
       'The messages of the contact form, the newest first; for managers and administrators',
   })
   contactRequests(
-    @Args('input', { description: 'Which status and which page' })
+    @Args('input', { description: 'What to look for and which page' })
     input: ContactRequestsInput,
-  ): Promise<Page<ContactRequest>> {
+  ): Promise<ContactRequestsPage> {
     return this.contactRequestsService.findPage(input)
   }
 

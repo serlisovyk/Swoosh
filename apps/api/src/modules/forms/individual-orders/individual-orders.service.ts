@@ -1,15 +1,21 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
-import { toPageWindow, type Page } from '@/common/pagination'
+import { toPageWindow } from '@/common/pagination'
 import { TelegramService } from '@/common/telegram'
-import type { RequestStatusInput } from '@/modules/forms/requests'
+import {
+  toRequestStatusCounts,
+  type RequestStatusInput,
+} from '@/modules/forms/requests'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
-import type { IndividualOrder } from './individual-orders.models'
+import type {
+  IndividualOrder,
+  IndividualOrdersPage,
+} from './individual-orders.models'
 import { INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE } from './individual-orders.constants'
 
 @Injectable()
@@ -31,11 +37,13 @@ export class IndividualOrdersService {
     })
   }
 
-  findPage({
-    status,
-    ...input
-  }: IndividualOrdersInput): Promise<Page<IndividualOrder>> {
-    return this.individualOrdersRepository.findPage(status, toPageWindow(input))
+  async findPage(input: IndividualOrdersInput): Promise<IndividualOrdersPage> {
+    const [{ items, total }, counts] = await Promise.all([
+      this.individualOrdersRepository.findPage(input, toPageWindow(input)),
+      this.individualOrdersRepository.countByStatus(input.search),
+    ])
+
+    return { items, total, statusCounts: toRequestStatusCounts(counts) }
   }
 
   countNew(): Promise<number> {
