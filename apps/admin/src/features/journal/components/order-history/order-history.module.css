@@ -1,0 +1,15 @@
+.history {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  justify-self: stretch;
+}
+
+.entries {
+  --entry-gap: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--entry-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

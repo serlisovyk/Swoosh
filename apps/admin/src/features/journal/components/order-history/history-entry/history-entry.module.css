@@ -1,0 +1,11 @@
+.entry {
+  overflow-wrap: anywhere;
+}
+
+.action {
+  font-weight: var(--font-weight-medium);
+}
+
+.origin {
+  color: var(--color-grey);
+}

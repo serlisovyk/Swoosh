@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { OrderHistory } from '@/features/journal'
 import { Page } from '@/shared/components'
 import { isStaffOrder } from '../../../utils'
 import type { OrderPartProps } from '../../../types'
@@ -34,6 +35,14 @@ export function OrderContent({ order }: OrderPartProps) {
           {isStaffOrder(order) && order.comment && (
             <OrderSection title="Comment of the buyer">
               <p className={styles.comment}>{order.comment}</p>
+            </OrderSection>
+          )}
+          {isStaffOrder(order) && (
+            <OrderSection title="History">
+              <OrderHistory
+                key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
+                orderId={order.id}
+              />
             </OrderSection>
           )}
         </div>
