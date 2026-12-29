@@ -19,4 +19,5 @@ export type {
   LeadStatusProps,
   LeadViewProps,
   StaffLeadRow,
+  NameCellProps,
 } from './leads.types'

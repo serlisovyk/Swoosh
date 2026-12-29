@@ -2,17 +2,17 @@ import { Link, useLocation } from 'react-router'
 import { HIDDEN_TEXT } from '@/shared/constants'
 import type { ListOrigin } from '@/shared/record'
 import { isStaffLead } from '../../utils'
-import { KINDS_BY_TYPENAME, LEAD_KINDS } from '../../constants'
-import type { LeadCellProps } from '../../types'
+import { LEAD_KINDS } from '../../constants'
+import type { NameCellProps } from '../../types'
 import styles from '@/shared/list/styles/row-cell.module.css'
 
-export function NameCell({ lead }: LeadCellProps) {
+export function NameCell({ kind, lead }: NameCellProps) {
   const { search } = useLocation()
 
   if (!isStaffLead(lead)) return HIDDEN_TEXT
 
-  const { __typename, id, name } = lead
-  const { toPath } = LEAD_KINDS[KINDS_BY_TYPENAME[__typename]]
+  const { id, name } = lead
+  const { toPath } = LEAD_KINDS[kind]
   const origin: ListOrigin = { listQuery: search }
 
   return (

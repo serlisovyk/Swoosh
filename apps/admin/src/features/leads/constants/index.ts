@@ -6,4 +6,4 @@ export {
   STATUS_CHOICES,
   STATUS_OPTIONS,
 } from './leads.constants'
-export { KINDS_BY_TYPENAME, LEAD_KINDS } from './lead-kinds.constants'
+export { LEAD_KINDS } from './lead-kinds.constants'

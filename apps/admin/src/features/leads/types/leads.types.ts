@@ -117,6 +117,10 @@ export interface LeadCellProps {
   lead: LeadRow
 }
 
+export interface NameCellProps extends LeadCellProps {
+  kind: LeadKind
+}
+
 export interface LeadViewProps {
   kind: LeadKind
   id: string

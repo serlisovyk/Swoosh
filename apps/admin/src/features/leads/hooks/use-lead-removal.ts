@@ -10,7 +10,7 @@ import { LEAD_KINDS } from '../constants'
 import type { LeadPartProps } from '../types'
 
 export function useLeadRemoval({ kind, lead }: LeadPartProps) {
-  const { __typename, id } = lead
+  const { id } = lead
   const client = useApolloClient()
   const navigate = useNavigate()
   const location = useLocation()
@@ -38,7 +38,7 @@ export function useLeadRemoval({ kind, lead }: LeadPartProps) {
       await navigate(readListHref(state, listPath), { replace: true })
     }
 
-    client.cache.evict({ id: client.cache.identify({ __typename, id }) })
+    client.cache.evict({ id: client.cache.identify(lead) })
     client.cache.gc()
   }
 

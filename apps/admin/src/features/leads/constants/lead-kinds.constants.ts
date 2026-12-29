@@ -52,8 +52,3 @@ export const LEAD_KINDS: Record<LeadKind, LeadKindSettings> = {
     guestListDocument: GuestMessagesDocument,
   },
 }
-
-export const KINDS_BY_TYPENAME = {
-  IndividualOrder: LEAD_KIND.CUSTOM_ORDER,
-  ContactRequest: LEAD_KIND.MESSAGE,
-}

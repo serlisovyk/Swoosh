@@ -11,8 +11,8 @@ import {
 } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
 import { useLeadsAddress, useLeadsPage } from '../../../hooks'
+import { createLeadColumns } from '../../../utils/lead-columns.utils'
 import { LEAD_KINDS, LEADS_PAGE_SIZE, STATUS_OPTIONS } from '../../../constants'
-import { LEAD_COLUMNS } from '../../../constants/lead-columns.constants'
 import type { LeadListProps } from '../../../types'
 import styles from '../lead-list.module.css'
 
@@ -83,7 +83,7 @@ export function LeadResults({ kind }: LeadListProps) {
       >
         <Table
           aria-label={tabLabel}
-          columns={LEAD_COLUMNS}
+          columns={createLeadColumns(kind)}
           rows={rows}
           isLoading={isLoading}
           notice={
