@@ -1,0 +1,14 @@
+query GuestCustomOrders($input: GuestRequestsInput!) {
+  leads: guestIndividualOrders(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      createdAt
+      status
+    }
+  }
+}

@@ -9,6 +9,7 @@ import {
   SearchField,
   toStatusTabs,
 } from '@/shared/list'
+import { useIsGuest } from '@/shared/session'
 import { useLeadsAddress, useLeadsPage } from '../../hooks'
 import { LEAD_KINDS, LEADS_PAGE_SIZE, STATUS_OPTIONS } from '../../constants'
 import { LEAD_COLUMNS } from '../../constants/lead-columns.constants'
@@ -19,6 +20,7 @@ import styles from './lead-list.module.css'
 export function LeadList({ kind }: LeadListProps) {
   const searchRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLElement>(null)
+  const isGuest = useIsGuest()
 
   const { address, page, getHref, getPageHref, search, clear } =
     useLeadsAddress()
@@ -33,7 +35,7 @@ export function LeadList({ kind }: LeadListProps) {
     isPastLastPage,
     errorMessage,
     retry,
-  } = useLeadsPage(kind, address, page)
+  } = useLeadsPage(kind, address, page, isGuest)
 
   const { tabLabel, searchPlaceholder, emptyMessage, noMatchMessage } =
     LEAD_KINDS[kind]
@@ -46,7 +48,7 @@ export function LeadList({ kind }: LeadListProps) {
     leftOutOfAll: RequestStatus.SPAM,
   })
 
-  const hasSearch = Boolean(address.search)
+  const hasSearch = !isGuest && Boolean(address.search)
   const hasNoLeads =
     isEmpty && !hasSearch && tabs.every((tab) => tab.count === 0)
   const hasNotice = Boolean(errorMessage) || isEmpty
@@ -65,14 +67,16 @@ export function LeadList({ kind }: LeadListProps) {
     <div className={styles.list}>
       <LeadKindTabs kind={kind} />
       <LinkTabs aria-label="Status" tabs={tabs} />
-      <SearchField
-        ref={searchRef}
-        label="Search"
-        placeholder={searchPlaceholder}
-        value={address.search}
-        onSearch={search}
-        className={styles.search}
-      />
+      {!isGuest && (
+        <SearchField
+          ref={searchRef}
+          label="Search"
+          placeholder={searchPlaceholder}
+          value={address.search}
+          onSearch={search}
+          className={styles.search}
+        />
+      )}
       <section
         ref={listRef}
         aria-label="Results"

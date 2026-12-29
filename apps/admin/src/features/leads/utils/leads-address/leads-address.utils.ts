@@ -1,6 +1,6 @@
 import { findOption, readChoice, readSearch } from '@/shared/list'
 import { LEADS_PAGE_SIZE, STATUS_OPTIONS } from '../../constants'
-import type { LeadsAddress, LeadsInput } from '../../types'
+import type { GuestLeadsInput, LeadsAddress, LeadsInput } from '../../types'
 
 export function readLeadsAddress(searchParams: URLSearchParams): LeadsAddress {
   return {
@@ -21,4 +21,13 @@ export function toLeadsInput(
     ...(chosenStatus && { status: chosenStatus }),
     ...(search && { search }),
   }
+}
+
+export function toGuestLeadsInput(
+  address: LeadsAddress,
+  page: number,
+): GuestLeadsInput {
+  const { search, ...input } = toLeadsInput(address, page)
+
+  return input
 }

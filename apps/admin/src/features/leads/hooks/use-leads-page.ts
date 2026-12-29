@@ -1,6 +1,6 @@
 import { readLastPage } from '@/shared/list'
-import { useLeadsQuery } from '../queries'
-import { toLeadsInput } from '../utils'
+import { useGuestLeadsQuery, useLeadsQuery } from '../queries'
+import { toGuestLeadsInput, toLeadsInput } from '../utils'
 import { LEADS_PAGE_SIZE } from '../constants'
 import type { LeadKind, LeadsAddress } from '../types'
 
@@ -8,11 +8,18 @@ export function useLeadsPage(
   kind: LeadKind,
   address: LeadsAddress,
   page: number,
+  isGuest: boolean,
 ) {
-  const { leadsPage, isLoading, errorMessage, retry } = useLeadsQuery(
+  const staffLeads = useLeadsQuery(kind, toLeadsInput(address, page), !isGuest)
+  const guestLeads = useGuestLeadsQuery(
     kind,
-    toLeadsInput(address, page),
+    toGuestLeadsInput(address, page),
+    isGuest,
   )
+
+  const { leadsPage, isLoading, errorMessage, retry } = isGuest
+    ? guestLeads
+    : staffLeads
 
   const rows = leadsPage?.items ?? []
   const total = leadsPage?.total ?? 0

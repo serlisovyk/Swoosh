@@ -1,4 +1,7 @@
 export type {
+  GuestLeadsInput,
+  GuestLeadsQuery,
+  StaffLeadRow,
   LeadCellProps,
   LeadKind,
   LeadKindSettings,
@@ -7,7 +10,6 @@ export type {
   LeadRow,
   LeadsAddress,
   LeadsData,
-  LeadSearchProps,
   LeadsInput,
   LeadsQuery,
   LeadStatusOption,

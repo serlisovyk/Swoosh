@@ -1,6 +1,8 @@
 import { ROUTES } from '@/shared/config'
 import {
   CustomOrdersDocument,
+  GuestCustomOrdersDocument,
+  GuestMessagesDocument,
   MessagesDocument,
 } from '@/shared/graphql/generated'
 import type { LeadKind, LeadKindSettings } from '../types'
@@ -15,6 +17,7 @@ export const LEAD_KINDS: Record<LeadKind, LeadKindSettings> = {
     emptyMessage: 'No custom orders yet',
     noMatchMessage: 'No custom orders match',
     listDocument: CustomOrdersDocument,
+    guestListDocument: GuestCustomOrdersDocument,
   },
   [LEAD_KIND.MESSAGE]: {
     tabLabel: 'Messages',
@@ -24,6 +27,7 @@ export const LEAD_KINDS: Record<LeadKind, LeadKindSettings> = {
     emptyMessage: 'No messages yet',
     noMatchMessage: 'No messages match',
     listDocument: MessagesDocument,
+    guestListDocument: GuestMessagesDocument,
   },
 }
 

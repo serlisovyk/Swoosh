@@ -1,0 +1,14 @@
+query GuestMessages($input: GuestRequestsInput!) {
+  leads: guestContactRequests(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      createdAt
+      status
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { leaveGuestView } from '@/shared/session'
 import type { ApiAnswer, OrderOverrides, OrdersAnswerParts } from '../types'
 import { createRefusal } from './answers.utils'
 import { stubApi } from './api.utils'
+import { createCustomOrder, createLeadsAnswer } from './leads.utils'
 import {
   createAdminOrder,
   createOrder,
@@ -46,6 +47,13 @@ export function createGuestOrderAnswer(overrides: OrderOverrides = {}) {
   return { data: { guestOrder } }
 }
 
+export function createGuestLeadsAnswer() {
+  const { id, createdAt, status } = createCustomOrder()
+  const items = [{ __typename: 'GuestRequest', id, createdAt, status }]
+
+  return createLeadsAnswer({ items })
+}
+
 export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
   const api = stubApi()
 
@@ -55,10 +63,16 @@ export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
 
   orders.mockReturnValue(createGuestOrdersAnswer())
   order.mockReturnValue(createGuestOrderAnswer())
+
+  const leads = jest.fn<(variables: unknown) => ApiAnswer>()
+
+  leads.mockReturnValue(createGuestLeadsAnswer())
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') return me
     if (operationName === 'GuestOrders') return orders(variables)
     if (operationName === 'GuestOrder') return order(variables)
+    if (operationName === 'GuestCustomOrders') return leads(variables)
+    if (operationName === 'GuestMessages') return leads(variables)
 
     return new Error(`A guest sent ${operationName}`)
   })
@@ -67,7 +81,7 @@ export function stubGuestApi(me: ApiAnswer = createRefusal('UNAUTHORIZED')) {
     return api.request.mock.calls.map(([call]) => call.operationName)
   }
 
-  return { ...api, orders, order, getOperationNames }
+  return { ...api, orders, order, leads, getOperationNames }
 }
 
 export async function forgetGuestView() {

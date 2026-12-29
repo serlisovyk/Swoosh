@@ -1,7 +1,9 @@
-import type { Ref } from 'react'
 import type { TypedDocumentNode } from '@graphql-typed-document-node/core'
 import type {
   CustomOrdersQuery,
+  GuestCustomOrdersQuery,
+  GuestMessagesQuery,
+  GuestRequestsInput,
   IndividualOrdersInput,
   MessagesQuery,
   RequestStatus,
@@ -13,9 +15,15 @@ export type LeadKind = (typeof LEAD_KIND)[keyof typeof LEAD_KIND]
 
 export type LeadsInput = IndividualOrdersInput
 
+export type GuestLeadsInput = GuestRequestsInput
+
 export type LeadsQuery = CustomOrdersQuery | MessagesQuery
 
-export type LeadsData = LeadsQuery['leads']
+export type GuestLeadsQuery = GuestCustomOrdersQuery | GuestMessagesQuery
+
+export type StaffLeadRow = LeadsQuery['leads']['items'][number]
+
+export type LeadsData = LeadsQuery['leads'] | GuestLeadsQuery['leads']
 
 export type LeadRow = LeadsData['items'][number]
 
@@ -27,6 +35,10 @@ export interface LeadsVariables {
   input: LeadsInput
 }
 
+export interface GuestLeadsVariables {
+  input: GuestRequestsInput
+}
+
 export interface LeadKindSettings {
   tabLabel: string
   listPath: string
@@ -35,6 +47,7 @@ export interface LeadKindSettings {
   emptyMessage: string
   noMatchMessage: string
   listDocument: TypedDocumentNode<LeadsQuery, LeadsVariables>
+  guestListDocument: TypedDocumentNode<GuestLeadsQuery, GuestLeadsVariables>
 }
 
 export interface LeadsAddress {
@@ -48,13 +61,6 @@ export interface LeadListProps {
 
 export interface LeadKindTabsProps {
   kind: LeadKind
-}
-
-export interface LeadSearchProps {
-  kind: LeadKind
-  value: string
-  searchRef: Ref<HTMLInputElement>
-  onSearch: (search: string) => void
 }
 
 export interface LeadCellProps {
