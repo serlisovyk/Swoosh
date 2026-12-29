@@ -10,11 +10,11 @@ export interface BackLinkProps {
 }
 
 export interface RecordViewProps extends BackLinkProps, PropsWithChildren {
-  ref: Ref<HTMLDivElement>
+  ref?: Ref<HTMLDivElement>
 }
 
 export interface RecordHeadProps extends PropsWithChildren {
-  ref: Ref<HTMLDivElement>
+  ref?: Ref<HTMLDivElement>
 }
 
 export interface RecordColumnsProps {

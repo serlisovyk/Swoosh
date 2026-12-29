@@ -57,6 +57,43 @@ export function createLeadsAnswer({
   return { data: { leads } }
 }
 
+export function createLeadAnswer(lead: Record<string, unknown>) {
+  return { data: { lead } }
+}
+
+export function stubLeadApi(
+  lead: Record<string, unknown> = createCustomOrder(),
+) {
+  const api = stubApi()
+
+  const read = jest.fn<(variables: unknown) => ApiAnswer>()
+
+  const change =
+    jest.fn<
+      (
+        operationName: string,
+        variables: unknown,
+      ) => ApiAnswer | Promise<ApiAnswer>
+    >()
+
+  const journal = jest.fn<(variables: unknown) => ApiAnswer>()
+
+  read.mockReturnValue(createLeadAnswer(lead))
+  journal.mockReturnValue(createJournalAnswer([]))
+  api.answer.mockImplementation((operationName, variables) => {
+    if (operationName === 'CurrentUser') return createUserAnswer('MANAGER')
+    if (operationName === 'Journal') return journal(variables)
+    if (operationName === 'CustomOrder') return read(variables)
+    if (operationName === 'Message') return read(variables)
+    if (operationName === 'CustomOrders') return createLeadsAnswer()
+    if (operationName === 'Messages') return createLeadsAnswer()
+
+    return change(operationName, variables)
+  })
+
+  return { ...api, read, change, journal }
+}
+
 export function stubLeadsApi(role = 'MANAGER') {
   const api = stubApi()
 

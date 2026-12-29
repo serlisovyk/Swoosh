@@ -1,0 +1,6 @@
+div.status {
+  --select-height: 46px;
+  --status-width: 220px;
+
+  width: var(--status-width);
+}

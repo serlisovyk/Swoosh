@@ -4,7 +4,11 @@ import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
 import type { NoteAnswer, NoteChange, NoteSender } from '../types'
 
-export function useNoteSave({ onSend, onReadVersion }: NoteSender) {
+export function useNoteSave({
+  onSend,
+  onReadVersion,
+  readFailure,
+}: NoteSender) {
   const [isSaving, setIsSaving] = useState(false)
 
   async function readTheirNote(): Promise<NoteAnswer | undefined> {
@@ -33,7 +37,7 @@ export function useNoteSave({ onSend, onReadVersion }: NoteSender) {
 
       if (fields?.version === FIELD_ERROR_CODE.CHANGED) return readTheirNote()
 
-      toast.error(message)
+      toast.error(readFailure?.(error) ?? message)
     }
   }
 

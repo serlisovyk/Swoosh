@@ -15,3 +15,35 @@ query Messages($input: ContactRequestsInput!) {
     }
   }
 }
+
+query Message($id: ID!) {
+  lead: contactRequest(id: $id) {
+    id
+    createdAt
+    status
+    name
+    email
+    message
+    note
+    noteVersion
+  }
+}
+
+mutation ChangeMessageStatus($id: ID!, $input: RequestStatusInput!) {
+  lead: changeContactRequestStatus(id: $id, input: $input) {
+    id
+    status
+  }
+}
+
+mutation ChangeMessageNote($id: ID!, $input: RequestNoteInput!) {
+  lead: changeContactRequestNote(id: $id, input: $input) {
+    id
+    note
+    noteVersion
+  }
+}
+
+mutation DeleteMessage($id: ID!) {
+  isDeleted: deleteContactRequest(id: $id)
+}

@@ -1,6 +1,14 @@
 import { ROUTES } from '@/shared/config'
 import {
+  ChangeCustomOrderNoteDocument,
+  ChangeCustomOrderStatusDocument,
+  ChangeMessageNoteDocument,
+  ChangeMessageStatusDocument,
+  CustomOrderDocument,
   CustomOrdersDocument,
+  DeleteCustomOrderDocument,
+  DeleteMessageDocument,
+  MessageDocument,
   GuestCustomOrdersDocument,
   GuestMessagesDocument,
   MessagesDocument,
@@ -11,6 +19,13 @@ import { LEAD_KIND } from './leads.constants'
 export const LEAD_KINDS: Record<LeadKind, LeadKindSettings> = {
   [LEAD_KIND.CUSTOM_ORDER]: {
     tabLabel: 'Custom orders',
+    heading: 'Custom order',
+    noun: 'custom order',
+    listName: 'custom orders',
+    document: CustomOrderDocument,
+    statusDocument: ChangeCustomOrderStatusDocument,
+    noteDocument: ChangeCustomOrderNoteDocument,
+    removalDocument: DeleteCustomOrderDocument,
     listPath: ROUTES.CUSTOM_ORDERS,
     toPath: ROUTES.CUSTOM_ORDER,
     searchPlaceholder: 'Name, email or phone',
@@ -21,6 +36,13 @@ export const LEAD_KINDS: Record<LeadKind, LeadKindSettings> = {
   },
   [LEAD_KIND.MESSAGE]: {
     tabLabel: 'Messages',
+    heading: 'Message',
+    noun: 'message',
+    listName: 'messages',
+    document: MessageDocument,
+    statusDocument: ChangeMessageStatusDocument,
+    noteDocument: ChangeMessageNoteDocument,
+    removalDocument: DeleteMessageDocument,
     listPath: ROUTES.MESSAGES,
     toPath: ROUTES.MESSAGE,
     searchPlaceholder: 'Name or email',

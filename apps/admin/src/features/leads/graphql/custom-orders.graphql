@@ -16,3 +16,36 @@ query CustomOrders($input: IndividualOrdersInput!) {
     }
   }
 }
+
+query CustomOrder($id: ID!) {
+  lead: individualOrder(id: $id) {
+    id
+    createdAt
+    status
+    name
+    email
+    phone
+    message
+    note
+    noteVersion
+  }
+}
+
+mutation ChangeCustomOrderStatus($id: ID!, $input: RequestStatusInput!) {
+  lead: changeIndividualOrderStatus(id: $id, input: $input) {
+    id
+    status
+  }
+}
+
+mutation ChangeCustomOrderNote($id: ID!, $input: RequestNoteInput!) {
+  lead: changeIndividualOrderNote(id: $id, input: $input) {
+    id
+    note
+    noteVersion
+  }
+}
+
+mutation DeleteCustomOrder($id: ID!) {
+  isDeleted: deleteIndividualOrder(id: $id)
+}

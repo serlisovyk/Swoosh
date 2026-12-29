@@ -16,6 +16,7 @@ export interface NoteAnswer {
 export interface NoteSender {
   onSend: (change: NoteChange) => Promise<number | undefined>
   onReadVersion: () => Promise<number | undefined>
+  readFailure?: (error: unknown) => string | undefined
 }
 
 export interface StaffNoteProps extends NoteSender {

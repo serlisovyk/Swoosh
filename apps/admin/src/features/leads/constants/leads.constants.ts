@@ -2,7 +2,7 @@ import { REQUEST_STATUS_LABELS } from '@swoosh/shared'
 import { RequestStatus } from '@/shared/graphql/generated'
 import { ALL_OPTION } from '@/shared/list'
 import type { StatusTone } from '@/shared/types'
-import type { LeadStatusOption } from '../types'
+import type { LeadStatusChoice, LeadStatusOption } from '../types'
 
 export const LEADS_PAGE_SIZE = 20
 
@@ -55,3 +55,7 @@ export const STATUS_OPTIONS: LeadStatusOption[] = [
     status: RequestStatus.ARCHIVED,
   },
 ]
+
+export const STATUS_CHOICES: LeadStatusChoice[] = STATUS_OPTIONS.flatMap(
+  ({ label, status }) => (status ? [{ value: status, label }] : []),
+)
