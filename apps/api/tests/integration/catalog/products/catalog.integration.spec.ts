@@ -238,6 +238,20 @@ describe('catalog', () => {
   })
 
   test.each([
+    ['NEWEST', ['first', 'second']],
+    ['OLDEST', ['second', 'first']],
+    ['RATING_DESC', ['first', 'second']],
+  ])('dates a product by its publication, %s', async (sort, slugs) => {
+    await create('first')
+    await create('second')
+
+    await change("published_at = now() + interval '1 hour'", 'first')
+
+    expect(await list({ sort })).toEqual(foundProducts(...slugs))
+    expect(await list({ sort: null })).toEqual(foundProducts('first', 'second'))
+  })
+
+  test.each([
     ['NEWEST', 'desc'],
     ['OLDEST', 'asc'],
     ['PRICE_ASC', 'asc'],
@@ -249,7 +263,9 @@ describe('catalog', () => {
         await create(slug)
       }
 
-      await database.db.$client.query('update products set created_at = now()')
+      await database.db.$client.query(
+        'update products set published_at = now()',
+      )
 
       const { rows } = await database.db.$client.query<{ slug: string }>(
         `select slug from products order by id ${direction}`,

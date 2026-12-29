@@ -14,8 +14,8 @@ registerEnumType(PRODUCT_SORT, {
   name: 'ProductSort',
   description: 'The order of the products in the catalog',
   valuesMap: {
-    NEWEST: { description: 'The last added to the shop first' },
-    OLDEST: { description: 'The first added to the shop first' },
+    NEWEST: { description: 'The last to go on sale first' },
+    OLDEST: { description: 'The first to go on sale first' },
     RATING_DESC: {
       description:
         'The best rated first, then the more reviewed; those without a review last',

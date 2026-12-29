@@ -22,11 +22,11 @@ export const GENDERS_BY_FILTER: Record<ProductGender, ProductGender[]> = {
   [PRODUCT_GENDER.UNISEX]: [PRODUCT_GENDER.UNISEX],
 }
 
-const NEWEST_FIRST = [desc(products.createdAt), desc(products.id)]
+const NEWEST_FIRST = [desc(products.publishedAt), desc(products.id)]
 
 export const ORDER_BY_SORT = {
   [PRODUCT_SORT.NEWEST]: NEWEST_FIRST,
-  [PRODUCT_SORT.OLDEST]: [asc(products.createdAt), asc(products.id)],
+  [PRODUCT_SORT.OLDEST]: [asc(products.publishedAt), asc(products.id)],
   [PRODUCT_SORT.PRICE_ASC]: [asc(products.price), asc(products.id)],
   [PRODUCT_SORT.PRICE_DESC]: [desc(products.price), desc(products.id)],
   [PRODUCT_SORT.RATING_DESC]: NEWEST_FIRST,

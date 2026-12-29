@@ -2578,10 +2578,10 @@ type ProductSize {
 
 """The order of the products in the catalog"""
 enum ProductSort {
-  """The last added to the shop first"""
+  """The last to go on sale first"""
   NEWEST
 
-  """The first added to the shop first"""
+  """The first to go on sale first"""
   OLDEST
   PRICE_ASC
   PRICE_DESC
