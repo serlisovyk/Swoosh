@@ -17,6 +17,10 @@
 
   &[open] {
     translate: 0;
+
+    @media print {
+      display: none;
+    }
   }
 
   @starting-style {

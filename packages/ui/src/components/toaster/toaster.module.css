@@ -16,6 +16,10 @@
     inset: auto var(--toaster-offset) var(--toaster-offset) auto;
     width: var(--toaster-width);
   }
+
+  @media print {
+    display: none;
+  }
 }
 
 .list {

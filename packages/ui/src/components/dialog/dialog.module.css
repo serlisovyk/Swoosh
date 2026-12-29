@@ -20,6 +20,10 @@
   &[open] {
     display: flex;
     opacity: 1;
+
+    @media print {
+      display: none;
+    }
   }
 
   @starting-style {
