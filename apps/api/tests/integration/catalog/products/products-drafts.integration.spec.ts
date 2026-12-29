@@ -21,6 +21,7 @@ import {
   UPDATE_PRODUCT,
 } from '@tests/support/utils/products.constants'
 import {
+  createProduct,
   findId,
   insertCategory,
   registerAdmin,
@@ -29,6 +30,10 @@ import {
 
 const PUBLISH = `mutation ($id: ID!) {
   updateProduct(id: $id, input: { isWithdrawn: false }) { publishedAt }
+}`
+
+const ADMIN_SLUGS = `query ($input: AdminProductsInput!) {
+  adminProducts(input: $input) { total items { slug } }
 }`
 
 describe('drafts of products', () => {
@@ -194,6 +199,31 @@ describe('drafts of products', () => {
     expect(await create()).toMatchObject(
       refusal('VALIDATION_FAILED', { slug: 'TAKEN' }),
     )
+  })
+
+  test.each([
+    ['only drafts', { isDraft: true }, ['air-max']],
+    ['no drafts', { isDraft: false }, ['withdrawn', 'sold']],
+    ['all not on sale', { isWithdrawn: true }, ['air-max', 'withdrawn']],
+    ['the withdrawn', { isWithdrawn: true, isDraft: false }, ['withdrawn']],
+  ])('lists %s for the staff', async (_, input, slugs) => {
+    await createProduct(app, cookie, categoryId, { slug: 'sold' })
+
+    const id = await createProduct(app, cookie, categoryId, {
+      slug: 'withdrawn',
+    })
+
+    await update(id, { isWithdrawn: true })
+    await create()
+
+    expect(await sendQuery(app, ADMIN_SLUGS, { input })).toEqual({
+      data: {
+        adminProducts: {
+          total: slugs.length,
+          items: slugs.map((slug) => ({ slug })),
+        },
+      },
+    })
   })
 
   test('the database refuses a product on sale without a date', async () => {

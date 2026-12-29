@@ -64,6 +64,15 @@ export class AdminProductsInput extends PaginationInput {
   @IsBoolean()
   isWithdrawn?: boolean | null
 
+  @Field(() => Boolean, {
+    nullable: true,
+    description:
+      'true finds only drafts, never on sale yet, false leaves them out; null or left out finds both',
+  })
+  @IsOptional()
+  @IsBoolean()
+  isDraft?: boolean | null
+
   @Field(() => ADMIN_PRODUCT_SORT, {
     nullable: true,
     description:

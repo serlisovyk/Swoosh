@@ -194,6 +194,11 @@ input AdminProductsInput {
   gender: ProductGender
 
   """
+  true finds only drafts, never on sale yet, false leaves them out; null or left out finds both
+  """
+  isDraft: Boolean
+
+  """
   true finds only products that are not on sale, drafts included, false only those on sale; null or left out finds both
   """
   isWithdrawn: Boolean

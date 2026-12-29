@@ -1,4 +1,15 @@
-import { and, asc, between, desc, eq, gt, sql, type SQL } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  between,
+  desc,
+  eq,
+  gt,
+  isNotNull,
+  isNull,
+  sql,
+  type SQL,
+} from 'drizzle-orm'
 import { productColors, products, productSizes } from './products.tables'
 import type { AdminProductsInput } from './products-list.input'
 import { isNamedLike, toNameSimilarity } from './products-search.utils'
@@ -15,6 +26,7 @@ export function toListFilter({
   gender,
   stock,
   isWithdrawn,
+  isDraft,
 }: AdminProductsInput): SQL | undefined {
   const bySearch = search ? isNamedLike(search) : undefined
   const byCategory = categoryId
@@ -29,7 +41,11 @@ export function toListFilter({
     ? eq(products.isWithdrawn, isWithdrawn)
     : undefined
 
-  return and(bySearch, byCategory, byGender, byStock, byWithdrawal)
+  const isDraftChosen = typeof isDraft === 'boolean'
+
+  const byDraft = isDraftChosen ? toDraftFilter(isDraft) : undefined
+
+  return and(bySearch, byCategory, byGender, byStock, byWithdrawal, byDraft)
 }
 
 export function toListOrder({ sort, search }: AdminProductsInput): SQL[] {
@@ -54,6 +70,12 @@ export function toListOrder({ sort, search }: AdminProductsInput): SQL[] {
   if (!search) return newestFirst
 
   return [desc(toNameSimilarity(search)), ...newestFirst]
+}
+
+function toDraftFilter(isDraft: boolean): SQL {
+  if (isDraft) return isNull(products.publishedAt)
+
+  return isNotNull(products.publishedAt)
 }
 
 function isAtStockLevel(level: StockLevel): SQL {

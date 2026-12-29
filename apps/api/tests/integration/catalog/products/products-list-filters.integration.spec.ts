@@ -184,6 +184,7 @@ describe('filters of the list of products', () => {
       gender: null,
       stock: null,
       isWithdrawn: null,
+      isDraft: null,
     }
 
     expect(await list(input)).toEqual(found(...ALL_NAMES))
