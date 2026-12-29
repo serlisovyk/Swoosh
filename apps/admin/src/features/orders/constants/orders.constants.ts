@@ -42,6 +42,11 @@ export const STATUS_OPTIONS: StatusOption[] = [
     status: OrderStatus.PROCESSING,
   },
   {
+    value: 'sent',
+    label: ORDER_STATUS_LABELS.SENT,
+    status: OrderStatus.SENT,
+  },
+  {
     value: 'completed',
     label: ORDER_STATUS_LABELS.COMPLETED,
     status: OrderStatus.COMPLETED,

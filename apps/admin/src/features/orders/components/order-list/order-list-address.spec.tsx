@@ -101,7 +101,7 @@ describe('OrderList and its address', () => {
   test('ignores what it does not know', async () => {
     const api = stubOrdersApi()
 
-    renderPanel('/orders?status=sent&payment=bitcoin&page=first')
+    renderPanel('/orders?status=shipped&payment=bitcoin&page=first')
 
     await findRow('10214')
 

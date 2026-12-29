@@ -48,11 +48,13 @@ export function createOrdersAnswer({
   items = [createOrder()],
   total = items.length,
   processing = total,
+  sent = 0,
   completed = 0,
   cancelled = 0,
 }: OrdersAnswerParts = {}) {
   const counts = [
     ['PROCESSING', processing],
+    ['SENT', sent],
     ['COMPLETED', completed],
     ['CANCELLED', cancelled],
   ]

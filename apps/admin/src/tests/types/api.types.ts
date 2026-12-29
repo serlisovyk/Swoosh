@@ -14,6 +14,7 @@ export interface OrdersAnswerParts {
   items?: Record<string, unknown>[]
   total?: number
   processing?: number
+  sent?: number
   completed?: number
   cancelled?: number
 }

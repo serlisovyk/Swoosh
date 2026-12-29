@@ -136,7 +136,8 @@ describe('OrderList', () => {
     stubOrdersApi(
       createOrdersAnswer({
         total: 214,
-        processing: 12,
+        processing: 8,
+        sent: 4,
         completed: 183,
         cancelled: 19,
       }),
@@ -150,7 +151,8 @@ describe('OrderList', () => {
       getTabs().map((tab) => [tab.textContent, tab.getAttribute('href')]),
     ).toEqual([
       ['All 214', '/orders?search=anna'],
-      ['Processing 12', '/orders?search=anna&status=processing'],
+      ['Processing 8', '/orders?search=anna&status=processing'],
+      ['Sent 4', '/orders?search=anna&status=sent'],
       ['Completed 183', '/orders?search=anna&status=completed'],
       ['Cancelled 19', '/orders?search=anna&status=cancelled'],
     ])
@@ -173,6 +175,7 @@ describe('OrderList', () => {
     expect(getTabs().map((tab) => tab.textContent)).toEqual([
       'All',
       'Processing',
+      'Sent',
       'Completed',
       'Cancelled',
     ])
@@ -271,7 +274,7 @@ describe('OrderList', () => {
     expect(screen.getByText('Something went wrong. Try again.').role).toBe(
       'alert',
     )
-    expect(getTabs()).toHaveLength(4)
+    expect(getTabs()).toHaveLength(5)
     expect(screen.getByRole('combobox', { name: 'Delivery' })).toBeDefined()
 
     api.orders.mockReturnValue(createOrdersAnswer())
