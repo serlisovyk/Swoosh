@@ -2,13 +2,10 @@ import { Injectable } from '@nestjs/common'
 import { desc, eq } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
+import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 import { individualOrders } from './individual-orders.tables'
 import type { IndividualOrderInput } from './individual-orders.input'
 import type { IndividualOrder } from './individual-orders.models'
-import {
-  INDIVIDUAL_ORDER_STATUS,
-  type IndividualOrderStatus,
-} from './individual-orders.enums'
 
 @Injectable()
 export class IndividualOrdersRepository {
@@ -22,7 +19,7 @@ export class IndividualOrdersRepository {
   }
 
   async findPage(
-    status: IndividualOrderStatus | null | undefined,
+    status: RequestStatus | null | undefined,
     { limit, offset }: PageWindow,
   ): Promise<Page<IndividualOrder>> {
     const filter = status ? eq(individualOrders.status, status) : undefined
@@ -42,14 +39,14 @@ export class IndividualOrdersRepository {
   }
 
   countNew(): Promise<number> {
-    const isNew = eq(individualOrders.status, INDIVIDUAL_ORDER_STATUS.NEW)
+    const isNew = eq(individualOrders.status, REQUEST_STATUS.NEW)
 
     return this.databaseService.db.$count(individualOrders, isNew)
   }
 
   async updateStatus(
     id: string,
-    status: IndividualOrderStatus,
+    status: RequestStatus,
   ): Promise<IndividualOrder | undefined> {
     const [order] = await this.databaseService.db
       .update(individualOrders)

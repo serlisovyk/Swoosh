@@ -4,11 +4,11 @@ import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
+import { RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { IndividualOrdersService } from './individual-orders.service'
 import {
   IndividualOrderInput,
-  IndividualOrderStatusInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
 import {
@@ -57,7 +57,7 @@ export class IndividualOrdersResolver {
   changeIndividualOrderStatus(
     @IdArg() id: string,
     @Args('input', { description: 'The new status' })
-    input: IndividualOrderStatusInput,
+    input: RequestStatusInput,
   ): Promise<IndividualOrder> {
     return this.individualOrdersService.changeStatus(id, input)
   }

@@ -3,10 +3,10 @@ import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { TelegramService } from '@/common/telegram'
+import type { RequestStatusInput } from '@/modules/forms/requests'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
-  IndividualOrderStatusInput,
   IndividualOrdersInput,
 } from './individual-orders.input'
 import type { IndividualOrder } from './individual-orders.models'
@@ -44,7 +44,7 @@ export class IndividualOrdersService {
 
   async changeStatus(
     id: string,
-    { status }: IndividualOrderStatusInput,
+    { status }: RequestStatusInput,
   ): Promise<IndividualOrder> {
     const order = await this.individualOrdersRepository.updateStatus(id, status)
 

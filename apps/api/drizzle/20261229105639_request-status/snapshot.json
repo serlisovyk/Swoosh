@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a350f577-c545-486c-b6e6-e251df272d91",
+  "prevIds": [
+    "8691cb86-0685-4eb6-aef2-c491d1a813b5"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "individual_order_status"
+      ],
+      "writes": [
+        "s|enum|public.individual_order_status",
+        "n|enum|public.individual_order_status",
+        "n|type|public.individual_order_status",
+        "s|enum|public.request_status",
+        "n|enum|public.request_status",
+        "n|type|public.request_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "enums\u0000[\"public\",\"individual_order_status\"]",
+      "set": {
+        "name": "request_status"
+      }
+    }
+  ]
+}

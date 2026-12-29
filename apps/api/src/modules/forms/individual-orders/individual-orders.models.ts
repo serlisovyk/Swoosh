@@ -1,9 +1,6 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
-import {
-  INDIVIDUAL_ORDER_STATUS,
-  type IndividualOrderStatus,
-} from './individual-orders.enums'
+import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 
 @ObjectType()
 export class IndividualOrder {
@@ -25,10 +22,10 @@ export class IndividualOrder {
   })
   message!: string | null
 
-  @Field(() => INDIVIDUAL_ORDER_STATUS, {
+  @Field(() => REQUEST_STATUS, {
     description: 'Where the work on the request stands',
   })
-  status!: IndividualOrderStatus
+  status!: RequestStatus
 
   @Field({ description: 'When the request was sent' })
   createdAt!: Date

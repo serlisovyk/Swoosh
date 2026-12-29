@@ -31,7 +31,7 @@ const LIST_IDS = `query {
   individualOrders(input: {}) { items { id } }
 }`
 
-const CHANGE_STATUS = `mutation ($id: ID!, $input: IndividualOrderStatusInput!) {
+const CHANGE_STATUS = `mutation ($id: ID!, $input: RequestStatusInput!) {
   changeIndividualOrderStatus(id: $id, input: $input) { name status }
 }`
 

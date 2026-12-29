@@ -1,0 +1,1 @@
+ALTER TYPE "individual_order_status" RENAME TO "request_status";

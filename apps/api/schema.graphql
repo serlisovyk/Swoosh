@@ -887,7 +887,7 @@ type IndividualOrder {
   phone: String!
 
   """Where the work on the request stands"""
-  status: IndividualOrderStatus!
+  status: RequestStatus!
 }
 
 input IndividualOrderInput {
@@ -904,21 +904,6 @@ input IndividualOrderInput {
   phone: String!
 }
 
-"""Where the work on a request for an individual order stands"""
-enum IndividualOrderStatus {
-  ARCHIVED
-  COMPLETED
-  CONTACTED
-  IN_PROGRESS
-  NEW
-  SPAM
-}
-
-input IndividualOrderStatusInput {
-  """The status to set"""
-  status: IndividualOrderStatus!
-}
-
 input IndividualOrdersInput {
   """The number of the page, from 1"""
   page: Int! = 1
@@ -927,7 +912,7 @@ input IndividualOrdersInput {
   pageSize: Int! = 20
 
   """Only requests with this status; all without it"""
-  status: IndividualOrderStatus
+  status: RequestStatus
 }
 
 type IndividualOrdersPage {
@@ -1153,7 +1138,7 @@ type Mutation {
     id: ID!
 
     """The new status"""
-    input: IndividualOrderStatusInput!
+    input: RequestStatusInput!
   ): IndividualOrder!
 
   """
@@ -2759,6 +2744,23 @@ input RequestEmailChangeInput {
 input RequestPasswordResetInput {
   """An email address, kept in lower case"""
   email: String!
+}
+
+"""
+Where the work on a request for an individual order or on a message of the contact form stands
+"""
+enum RequestStatus {
+  ARCHIVED
+  COMPLETED
+  CONTACTED
+  IN_PROGRESS
+  NEW
+  SPAM
+}
+
+input RequestStatusInput {
+  """The status to set"""
+  status: RequestStatus!
 }
 
 input ResetPasswordInput {

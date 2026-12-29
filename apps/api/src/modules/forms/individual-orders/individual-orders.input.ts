@@ -15,10 +15,7 @@ import {
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
-import {
-  INDIVIDUAL_ORDER_STATUS,
-  type IndividualOrderStatus,
-} from './individual-orders.enums'
+import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 
 @InputType()
 export class IndividualOrderInput {
@@ -47,19 +44,12 @@ export class IndividualOrderInput {
 }
 
 @InputType()
-export class IndividualOrderStatusInput {
-  @Field(() => INDIVIDUAL_ORDER_STATUS, { description: 'The status to set' })
-  @IsEnum(INDIVIDUAL_ORDER_STATUS)
-  status!: IndividualOrderStatus
-}
-
-@InputType()
 export class IndividualOrdersInput extends PaginationInput {
-  @Field(() => INDIVIDUAL_ORDER_STATUS, {
+  @Field(() => REQUEST_STATUS, {
     nullable: true,
     description: 'Only requests with this status; all without it',
   })
   @IsOptional()
-  @IsEnum(INDIVIDUAL_ORDER_STATUS)
-  status?: IndividualOrderStatus | null
+  @IsEnum(REQUEST_STATUS)
+  status?: RequestStatus | null
 }

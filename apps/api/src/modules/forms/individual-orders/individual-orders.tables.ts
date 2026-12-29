@@ -1,17 +1,6 @@
-import {
-  index,
-  pgEnum,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-} from 'drizzle-orm/pg-core'
-import { INDIVIDUAL_ORDER_STATUS } from './individual-orders.enums'
-
-export const individualOrderStatus = pgEnum(
-  'individual_order_status',
-  INDIVIDUAL_ORDER_STATUS,
-)
+import { index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { REQUEST_STATUS } from '@/modules/forms/requests/requests.enums'
+import { requestStatus } from '@/modules/forms/requests/requests.tables'
 
 export const individualOrders = pgTable(
   'individual_orders',
@@ -21,9 +10,7 @@ export const individualOrders = pgTable(
     phone: text().notNull(),
     email: text().notNull(),
     message: text(),
-    status: individualOrderStatus()
-      .notNull()
-      .default(INDIVIDUAL_ORDER_STATUS.NEW),
+    status: requestStatus().notNull().default(REQUEST_STATUS.NEW),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),
