@@ -1534,6 +1534,22 @@ type Mutation {
   logout: Boolean!
 
   """
+  Marks as read by the signed-in person every event up to this one; for managers and administrators
+  """
+  markAllNotificationsRead(
+    """The id of the newest event that was shown; later ones stay unread"""
+    upTo: Int!
+  ): Boolean!
+
+  """
+  Marks an event as read by the signed-in person, also when it is read already or no longer there; for managers and administrators
+  """
+  markNotificationRead(
+    """The id of the event"""
+    id: Int!
+  ): Boolean!
+
+  """
   A link to pay an unpaid online order; open to anyone who proves to know the order
   """
   payOrder(
@@ -1772,6 +1788,62 @@ input NewsletterSubscriptionsInput {
 type NewsletterSubscriptionsPage {
   """The subscriptions of this page, the newest first"""
   items: [NewsletterSubscription!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
+type Notification {
+  """When it happened"""
+  createdAt: DateTime!
+
+  """What happened"""
+  event: NotificationEvent!
+
+  """Grows with each event"""
+  id: Int!
+
+  """Whether the signed-in person has marked it as read"""
+  isRead: Boolean!
+
+  """The UUID of the order, the request or the review"""
+  subjectId: ID!
+
+  """
+  The number of the order, or the name of the product of a review; null for a request
+  """
+  subjectName: String
+}
+
+"""What happened that the staff is told about"""
+enum NotificationEvent {
+  """A message of the contact form was sent"""
+  CONTACT_REQUEST_SENT
+
+  """A request for an individual order was sent"""
+  INDIVIDUAL_ORDER_SENT
+
+  """An order was placed, paid or not"""
+  ORDER_PLACED
+
+  """The money of an order could not be returned"""
+  REFUND_FAILED
+
+  """A review was written, or a checked one was edited"""
+  REVIEW_PENDING
+}
+
+input NotificationsInput {
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+}
+
+type NotificationsPage {
+  """The events of this page"""
+  items: [Notification!]!
 
   """How many items all pages hold"""
   total: Int!
@@ -2874,6 +2946,14 @@ type Query {
   ): NewsletterSubscriptionsPage!
 
   """
+  What happened in the last 30 days, the newest first; for managers and administrators
+  """
+  notifications(
+    """The page to read"""
+    input: NotificationsInput!
+  ): NotificationsPage!
+
+  """
   The order placed with a requestId, without the data of the recipient; open to anyone
   """
   orderByRequest(
@@ -2926,6 +3006,11 @@ type Query {
 
   """The version of the API and the state of the database; for anyone"""
   system: SystemInfo!
+
+  """
+  How many events the signed-in person has not read, counted to 100; for managers and administrators
+  """
+  unreadNotificationCount: Int!
 
   """The accounts, the newest first; for administrators"""
   users(
