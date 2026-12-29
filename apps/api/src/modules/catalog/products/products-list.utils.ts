@@ -1,8 +1,12 @@
-import { and, between, eq, gt, sql, type SQL } from 'drizzle-orm'
+import { and, asc, between, desc, eq, gt, sql, type SQL } from 'drizzle-orm'
 import { productColors, products, productSizes } from './products.tables'
 import type { AdminProductsInput } from './products.input'
-import { isNamedLike } from './products-search.utils'
-import { STOCK_LEVEL, type StockLevel } from './products.enums'
+import { isNamedLike, toNameSimilarity } from './products-search.utils'
+import {
+  ADMIN_PRODUCT_SORT,
+  STOCK_LEVEL,
+  type StockLevel,
+} from './products.enums'
 import { LOW_STOCK_MAX } from './products.constants'
 
 export function toListFilter({
@@ -26,6 +30,30 @@ export function toListFilter({
     : undefined
 
   return and(bySearch, byCategory, byGender, byStock, byWithdrawal)
+}
+
+export function toListOrder({ sort, search }: AdminProductsInput): SQL[] {
+  const newestFirst = [desc(products.createdAt), desc(products.id)]
+
+  if (sort) {
+    const name = sql`lower(${products.name})`
+    const total = toTotalStock()
+
+    const orderBySort = {
+      [ADMIN_PRODUCT_SORT.NAME_ASC]: [asc(name), ...newestFirst],
+      [ADMIN_PRODUCT_SORT.NAME_DESC]: [desc(name), ...newestFirst],
+      [ADMIN_PRODUCT_SORT.PRICE_ASC]: [asc(products.price), ...newestFirst],
+      [ADMIN_PRODUCT_SORT.PRICE_DESC]: [desc(products.price), ...newestFirst],
+      [ADMIN_PRODUCT_SORT.STOCK_ASC]: [asc(total), ...newestFirst],
+      [ADMIN_PRODUCT_SORT.STOCK_DESC]: [desc(total), ...newestFirst],
+    }
+
+    return orderBySort[sort]
+  }
+
+  if (!search) return newestFirst
+
+  return [desc(toNameSimilarity(search)), ...newestFirst]
 }
 
 function isAtStockLevel(level: StockLevel): SQL {

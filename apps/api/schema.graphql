@@ -159,6 +159,29 @@ input AdminOrdersInput {
   status: OrderStatus
 }
 
+"""
+The order of the list of products for the staff; equal products go the newest first
+"""
+enum AdminProductSort {
+  """By name from A to Z, in any case of letters"""
+  NAME_ASC
+
+  """By name from Z to A, in any case of letters"""
+  NAME_DESC
+
+  """The lowest price to pay first"""
+  PRICE_ASC
+
+  """The highest price to pay first"""
+  PRICE_DESC
+
+  """The fewest pairs of all sizes and colors together first"""
+  STOCK_ASC
+
+  """The most pairs of all sizes and colors together first"""
+  STOCK_DESC
+}
+
 input AdminProductsInput {
   """Only products of the category with this UUID; null for all"""
   categoryId: ID
@@ -181,6 +204,11 @@ input AdminProductsInput {
 
   """A text looked for in the names; a typo may be forgiven"""
   search: String
+
+  """
+  The order; without it the newest first, or the most alike names first with a search
+  """
+  sort: AdminProductSort
 
   """Only products with this stock; null for all"""
   stock: StockLevel

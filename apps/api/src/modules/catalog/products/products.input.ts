@@ -48,8 +48,10 @@ import { TextField } from '@/common/validation'
 import { PhotoInput } from '@/modules/platform/photos'
 import { trimText } from '@/shared/utils'
 import {
+  ADMIN_PRODUCT_SORT,
   PRODUCT_GENDER,
   STOCK_LEVEL,
+  type AdminProductSort,
   type ProductGender,
   type StockLevel,
 } from './products.enums'
@@ -270,6 +272,15 @@ export class AdminProductsInput extends PaginationInput {
   @IsOptional()
   @IsBoolean()
   isWithdrawn?: boolean | null
+
+  @Field(() => ADMIN_PRODUCT_SORT, {
+    nullable: true,
+    description:
+      'The order; without it the newest first, or the most alike names first with a search',
+  })
+  @IsOptional()
+  @IsEnum(ADMIN_PRODUCT_SORT)
+  sort?: AdminProductSort | null
 }
 
 @ArgsType()
