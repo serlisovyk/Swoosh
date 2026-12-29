@@ -74,9 +74,31 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
     lastName: 'Doe',
     phone: '10000000002',
   },
-  reviewers: [],
+  reviewers: [
+    {
+      email: 'test-reviewer@example.com',
+      firstName: 'Ann',
+      lastName: 'Doe',
+      phone: '10000000003',
+    },
+  ],
   reviews: [],
-  pendingReviews: [],
+  pendingReviews: [
+    {
+      product: 'Meadow Runner',
+      reviewer: 0,
+      rating: 5,
+      text: 'Light on a long run.',
+      photoCount: 1,
+    },
+    {
+      product: 'Cobalt High',
+      reviewer: 0,
+      rating: 4,
+      text: 'Holds the ankle well.',
+      photoCount: 1,
+    },
+  ],
   customerCompletedProducts: [],
   customerOpenProducts: [],
   promoCode: { code: 'TEST10', percent: 10, isActive: true },
