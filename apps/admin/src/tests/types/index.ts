@@ -6,4 +6,6 @@ export type {
   LeadsAnswerParts,
   OrderOverrides,
   OrdersAnswerParts,
+  ReviewOverrides,
+  ReviewsAnswerParts,
 } from './api.types'

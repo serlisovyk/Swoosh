@@ -8,7 +8,10 @@ export const MENU_GROUPS: MenuGroup[] = [
   },
   {
     title: 'Requests',
-    links: [{ label: 'Leads', href: ROUTES.LEADS, icon: 'mail' }],
+    links: [
+      { label: 'Leads', href: ROUTES.LEADS, icon: 'mail' },
+      { label: 'Reviews', href: ROUTES.REVIEWS, icon: 'star' },
+    ],
   },
   {
     title: 'Team',

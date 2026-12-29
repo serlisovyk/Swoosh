@@ -2,6 +2,7 @@ export const ROUTES = {
   HOME: '/',
   ORDERS: '/orders',
   ORDER: (id: string) => `/orders/${id}`,
+  REVIEWS: '/reviews',
   JOURNAL: '/journal',
   LEADS: '/leads',
   CUSTOM_ORDERS: '/leads/custom-orders',

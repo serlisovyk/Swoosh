@@ -1,0 +1,19 @@
+.list {
+  --list-gap: 16px;
+  --list-width: 760px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--list-gap);
+}
+
+.results {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: grid;
+  grid-template-columns: minmax(0, var(--list-width));
+  gap: var(--list-gap);
+
+  & > p {
+    margin: 0;
+  }
+}

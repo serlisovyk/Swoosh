@@ -46,6 +46,7 @@ describe('Shell', () => {
     ).toEqual([
       ['Orders', '/orders'],
       ['Leads', '/leads'],
+      ['Reviews', '/reviews'],
       ['Journal', '/journal'],
     ])
     expect(links[0]?.getAttribute('aria-current')).toBe('page')

@@ -1,0 +1,21 @@
+query AdminReviews($input: AdminReviewsInput!) {
+  adminReviews(input: $input) {
+    total
+    items {
+      id
+      rating
+      text
+      status
+      version
+      createdAt
+      updatedAt
+      authorName
+      authorEmail
+      product {
+        id
+        name
+        slug
+      }
+    }
+  }
+}

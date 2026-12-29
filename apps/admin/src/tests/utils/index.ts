@@ -48,3 +48,9 @@ export {
   stubLeadApi,
   stubLeadsApi,
 } from './leads.utils'
+export {
+  createReview,
+  createReviewsAnswer,
+  findCard,
+  stubReviewsApi,
+} from './reviews.utils'
