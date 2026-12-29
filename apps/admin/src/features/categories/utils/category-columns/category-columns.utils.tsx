@@ -10,6 +10,7 @@ export function createCategoryColumns({
   isMoving,
   onMove,
   onEdit,
+  onDelete,
 }: CategoryColumnsParts): TableColumn<CategoryRow>[] {
   return [
     {
@@ -46,6 +47,7 @@ export function createCategoryColumns({
           category={category}
           isGuest={isGuest}
           onEdit={onEdit}
+          onDelete={onDelete}
         />
       ),
     },

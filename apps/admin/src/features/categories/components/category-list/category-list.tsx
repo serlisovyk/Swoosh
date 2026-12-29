@@ -1,11 +1,16 @@
 import { useRef } from 'react'
 import { Button, LoadFailure, Table } from '@swoosh/ui'
 import { useIsGuest } from '@/shared/session'
-import { useCategoryDialog, useCategoryMove } from '../../hooks'
+import {
+  useCategoryDialog,
+  useCategoryMove,
+  useCategoryRemoval,
+} from '../../hooks'
 import { useCategoriesQuery } from '../../queries'
 import { createCategoryColumns } from '../../utils'
-import { GUEST_REASON_ID } from '../../constants'
+import { CREATE_BUTTON_ID, GUEST_REASON_ID } from '../../constants'
 import { CategoryFormDialog } from '../category-form-dialog'
+import { CategoryRemoval } from '../category-removal'
 import styles from './category-list.module.css'
 
 export function CategoryList() {
@@ -19,12 +24,15 @@ export function CategoryList() {
 
   const form = useCategoryDialog()
 
+  const removal = useCategoryRemoval(categories, reload)
+
   const columns = createCategoryColumns({
     categories,
     isGuest,
     isMoving,
     onMove: move,
     onEdit: form.show,
+    onDelete: removal.ask,
   })
 
   const hasNotice = Boolean(errorMessage) || isEmpty
@@ -41,6 +49,7 @@ export function CategoryList() {
         <p id={GUEST_REASON_ID}>A guest can not change a category.</p>
       )}
       <Button
+        id={CREATE_BUTTON_ID}
         icon="plus"
         className={styles.create}
         disabled={isGuest}
@@ -81,6 +90,7 @@ export function CategoryList() {
         reload={reload}
         onClose={form.close}
       />
+      <CategoryRemoval removal={removal} />
     </div>
   )
 }

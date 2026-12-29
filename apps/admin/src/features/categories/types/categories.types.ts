@@ -1,4 +1,5 @@
 import type { CategoriesQuery } from '@/shared/graphql/generated'
+import type { useCategoryRemoval } from '../hooks/use-category-removal'
 import type { MOVE_DIRECTION } from '../constants'
 
 export type MoveDirection = (typeof MOVE_DIRECTION)[keyof typeof MOVE_DIRECTION]
@@ -31,12 +32,18 @@ export interface CategoryColumnsParts {
   isMoving: boolean
   onMove: MoveCategory
   onEdit: (category: CategoryRow) => void
+  onDelete: (category: CategoryRow) => void
 }
 
 export interface CategoryActionsProps {
   category: CategoryRow
   isGuest: boolean
   onEdit: (category: CategoryRow) => void
+  onDelete: (category: CategoryRow) => void
+}
+
+export interface CategoryRemovalProps {
+  removal: ReturnType<typeof useCategoryRemoval>
 }
 
 export interface CategoryFormDialogProps {

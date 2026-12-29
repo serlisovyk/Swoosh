@@ -2,6 +2,11 @@ import { NAME_MAX_LENGTH, SLUG_MAX_LENGTH } from '@swoosh/shared'
 
 export const GUEST_REASON_ID = 'guest-category-reason'
 
+export const CREATE_BUTTON_ID = 'category-create'
+
+export const IN_USE_MESSAGE =
+  'This category still has products, maybe ones taken off sale. Move them to another category first.'
+
 export const ADDRESS_WARNING = 'Links to the old address will stop working.'
 
 export const NAME_MESSAGES = {
