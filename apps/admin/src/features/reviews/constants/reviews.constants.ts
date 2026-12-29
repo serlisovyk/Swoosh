@@ -3,6 +3,8 @@ import type { DecisionTexts, ReviewDecision, ReviewTab } from '../types'
 
 export const NAMELESS_AUTHOR = 'Buyer'
 
+export const GUEST_REASON_ID = 'guest-review-reason'
+
 export const REVIEWS_PAGE_SIZE = 10
 
 export const LARGE_PHOTO_SIZES = '(width >= 1200px) 902px, 100vw'

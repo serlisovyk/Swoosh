@@ -2,7 +2,7 @@ import { jest } from '@jest/globals'
 import { screen } from '@testing-library/react'
 import { PhotoState, ReviewStatus, UserRole } from '@/shared/graphql/generated'
 import type { ApiAnswer, ReviewOverrides, ReviewsAnswerParts } from '../types'
-import { createUserAnswer } from './answers.utils'
+import { createRefusal, createUserAnswer } from './answers.utils'
 import { stubApi } from './api.utils'
 
 export function createReview(overrides: ReviewOverrides = {}) {
@@ -20,7 +20,7 @@ export function createReview(overrides: ReviewOverrides = {}) {
     authorName: 'Jane Doe',
     authorEmail: 'jane@example.com',
     product: {
-      __typename: 'ReviewedProduct',
+      __typename: 'ReviewedProduct' as const,
       id: 'product-1',
       name: 'Harbor Low',
       slug: 'harbor-low',
@@ -37,7 +37,7 @@ export function createReviewPhoto(
 ) {
   const widths = state === PhotoState.READY ? [360, 1080] : []
   const sizes = widths.map((width) => ({
-    __typename: 'PhotoSize',
+    __typename: 'PhotoSize' as const,
     width,
     url: `http://localhost:8334/${id}-${width}.webp?signature=${signature}`,
   }))
@@ -97,4 +97,46 @@ export function stubReviewsApi(role: UserRole = UserRole.MANAGER) {
 
 export function findCard(name: string) {
   return screen.findByRole('article', { name })
+}
+
+export function createGuestReview(overrides: ReviewOverrides = {}) {
+  const { text, version, authorName, authorEmail, photos, ...review } =
+    createReview()
+
+  return {
+    ...review,
+    __typename: 'GuestReview' as const,
+    published: null,
+    ...overrides,
+  }
+}
+
+export function createGuestReviewsAnswer(items = [createGuestReview()]) {
+  const guestReviews = {
+    __typename: 'GuestReviewsPage',
+    total: items.length,
+    items,
+  }
+
+  return { data: { guestReviews } }
+}
+
+export function stubGuestReviewsApi() {
+  const api = stubApi()
+
+  const reviews = jest.fn<(variables: unknown) => ApiAnswer>()
+
+  reviews.mockReturnValue(createGuestReviewsAnswer())
+  api.answer.mockImplementation((operationName, variables) => {
+    if (operationName === 'CurrentUser') return createRefusal('UNAUTHORIZED')
+    if (operationName === 'GuestReviews') return reviews(variables)
+
+    return new Error(`A guest sent ${operationName}`)
+  })
+
+  function getOperationNames() {
+    return api.request.mock.calls.map(([call]) => call.operationName)
+  }
+
+  return { ...api, reviews, getOperationNames }
 }

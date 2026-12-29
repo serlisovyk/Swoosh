@@ -5,6 +5,7 @@ export type {
   ReviewPhotosProps,
   DecisionOutcome,
   DecisionTexts,
+  GuestReview,
   ReloadReviews,
   ReviewActionButtonProps,
   ReviewActionsProps,

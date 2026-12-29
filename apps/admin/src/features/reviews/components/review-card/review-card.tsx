@@ -56,6 +56,7 @@ export function ReviewCard({
           </p>
         )}
       </div>
+      {!content && <p>The author and the text are hidden from a guest.</p>}
       {content && (
         <>
           <p className={styles.author}>

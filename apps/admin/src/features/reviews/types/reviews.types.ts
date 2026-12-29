@@ -1,6 +1,7 @@
 import type { MouseEvent, RefCallback } from 'react'
 import type {
   AdminReviewsQuery,
+  GuestReviewsQuery,
   PhotoState,
   ReviewStatus,
 } from '@/shared/graphql/generated'
@@ -15,7 +16,11 @@ export type ReviewDecision =
 export type DecisionOutcome =
   (typeof DECISION_OUTCOME)[keyof typeof DECISION_OUTCOME]
 
-export type ReloadReviews = () => Promise<StaffReview[] | undefined>
+export type ReloadReviews = () => Promise<
+  StaffReview[] | GuestReview[] | undefined
+>
+
+export type GuestReview = GuestReviewsQuery['guestReviews']['items'][number]
 
 export type ReviewProduct = StaffReview['product']
 

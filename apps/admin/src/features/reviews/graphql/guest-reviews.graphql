@@ -1,0 +1,27 @@
+query GuestReviews($input: GuestReviewsInput!) {
+  guestReviews(input: $input) {
+    total
+    items {
+      id
+      rating
+      status
+      createdAt
+      updatedAt
+      product {
+        id
+        name
+        slug
+      }
+      published {
+        text
+        authorName
+        photos {
+          sizes {
+            width
+            url
+          }
+        }
+      }
+    }
+  }
+}

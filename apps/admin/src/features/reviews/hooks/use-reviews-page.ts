@@ -1,15 +1,25 @@
 import { readLastPage } from '@/shared/list'
-import { useAdminReviewsQuery } from '../queries'
-import { toReviewsInput, toStaffCard } from '../utils'
+import { useAdminReviewsQuery, useGuestReviewsQuery } from '../queries'
+import { toGuestCard, toReviewsInput, toStaffCard } from '../utils'
 import { REVIEWS_PAGE_SIZE } from '../constants'
 import type { ReviewTab } from '../types'
 
-export function useReviewsPage(tab: ReviewTab, page: number) {
-  const { reviewsPage, isLoading, errorMessage, reload } = useAdminReviewsQuery(
-    toReviewsInput(tab, page),
-  )
+export function useReviewsPage(tab: ReviewTab, page: number, isGuest: boolean) {
+  const input = toReviewsInput(tab, page)
 
-  const reviews = reviewsPage?.items.map(toStaffCard) ?? []
+  const staffReviews = useAdminReviewsQuery(input, !isGuest)
+  const guestReviews = useGuestReviewsQuery(input, isGuest)
+
+  const { isLoading, errorMessage, reload } = isGuest
+    ? guestReviews
+    : staffReviews
+  const reviewsPage = isGuest
+    ? guestReviews.reviewsPage
+    : staffReviews.reviewsPage
+
+  const staffCards = staffReviews.reviewsPage?.items.map(toStaffCard)
+  const guestCards = guestReviews.reviewsPage?.items.map(toGuestCard)
+  const reviews = staffCards ?? guestCards ?? []
   const total = reviewsPage?.total ?? 0
 
   const isAnswered = !isLoading && reviewsPage !== undefined

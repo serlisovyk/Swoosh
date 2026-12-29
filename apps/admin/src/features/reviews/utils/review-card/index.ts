@@ -1,1 +1,1 @@
-export { toStaffCard } from './review-card.utils'
+export { toGuestCard, toStaffCard } from './review-card.utils'
