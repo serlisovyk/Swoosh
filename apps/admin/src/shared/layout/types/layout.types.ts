@@ -28,5 +28,6 @@ export interface SideMenuProps extends Partial<UserPanelProps> {
   onFollow?: () => void
 }
 
-export interface ShellProps
-  extends Partial<UserPanelProps>, PropsWithChildren {}
+export interface ShellProps extends Partial<UserPanelProps>, PropsWithChildren {
+  notificationBell?: ReactNode
+}

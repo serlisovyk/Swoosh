@@ -1,10 +1,13 @@
 import { jest } from '@jest/globals'
 import type { ApiAnswer, ApiCall } from '../types'
+import { createCountAnswer } from './answers.utils'
 
 interface RequestBody {
   operationName: string
   variables: unknown
 }
+
+const UNREAD_COUNT_OPERATION = 'UnreadNotificationCount'
 
 function isRequestBody(body: unknown): body is RequestBody {
   return typeof body === 'object' && body !== null && 'operationName' in body
@@ -20,6 +23,9 @@ export function stubApi() {
     >()
 
   const request = jest.fn<(call: ApiCall) => void>()
+  const unreadCount = jest.fn<() => ApiAnswer | Promise<ApiAnswer>>()
+
+  unreadCount.mockReturnValue(createCountAnswer(0))
 
   jest.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     const sent = new Request(input, init)
@@ -29,15 +35,21 @@ export function stubApi() {
 
     const { operationName, variables } = body
 
-    request({
-      url: sent.url,
-      operationName,
-      variables,
-      headers: Object.fromEntries(sent.headers),
-      credentials: sent.credentials,
-    })
+    const isBellPoll = operationName === UNREAD_COUNT_OPERATION
 
-    const result = await answer(operationName, variables)
+    if (!isBellPoll) {
+      request({
+        url: sent.url,
+        operationName,
+        variables,
+        headers: Object.fromEntries(sent.headers),
+        credentials: sent.credentials,
+      })
+    }
+
+    const result = isBellPoll
+      ? await unreadCount()
+      : await answer(operationName, variables)
 
     if (result instanceof Error) throw result
 
@@ -46,5 +58,5 @@ export function stubApi() {
     })
   })
 
-  return { answer, request }
+  return { answer, request, unreadCount }
 }

@@ -1,4 +1,8 @@
-export { createRefusal, createUserAnswer } from './answers.utils'
+export {
+  createCountAnswer,
+  createRefusal,
+  createUserAnswer,
+} from './answers.utils'
 export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
@@ -87,3 +91,4 @@ export {
   pressSave,
   type,
 } from './stock.utils'
+export { setTabHidden } from './visibility.utils'

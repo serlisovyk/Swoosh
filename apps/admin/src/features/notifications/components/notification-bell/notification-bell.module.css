@@ -1,0 +1,11 @@
+button.button {
+  --icon-button-size: 40px;
+
+  background-color: var(--color-frost);
+
+  @media (width < 1024px) {
+    --icon-button-size: 48px;
+
+    background-color: var(--color-white);
+  }
+}

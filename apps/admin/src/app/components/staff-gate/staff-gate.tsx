@@ -6,6 +6,7 @@ import {
 } from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
 import { GuestBar, LogOutButton, NoAccess } from '@/features/auth'
+import { NotificationBell } from '@/features/notifications'
 import { Screen } from '@/shared/components'
 import { UserRole } from '@/shared/graphql/generated'
 import { Shell } from '@/shared/layout'
@@ -37,7 +38,11 @@ export function StaffGate() {
   const context: PanelContext = { isGuest, isAdmin, role }
 
   return (
-    <Shell user={user} logOutButton={<LogOutButton />}>
+    <Shell
+      user={user}
+      logOutButton={<LogOutButton />}
+      notificationBell={!isGuest && <NotificationBell />}
+    >
       {isGuest && <GuestBar />}
       <Outlet context={context} />
       <ScrollRestoration />
