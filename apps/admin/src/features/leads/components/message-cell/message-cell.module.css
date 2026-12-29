@@ -1,0 +1,9 @@
+.message {
+  --shown-lines: 2;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--shown-lines);
+  line-clamp: var(--shown-lines);
+  overflow: hidden;
+}

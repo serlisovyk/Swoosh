@@ -1,0 +1,17 @@
+query Messages($input: ContactRequestsInput!) {
+  leads: contactRequests(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      createdAt
+      status
+      name
+      email
+      message
+    }
+  }
+}

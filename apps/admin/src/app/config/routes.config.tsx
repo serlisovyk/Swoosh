@@ -1,7 +1,9 @@
 import type { ApolloClient } from '@apollo/client'
 import { Navigate, type RouteObject } from 'react-router'
 import { Spinner } from '@swoosh/ui'
+import { LEAD_KIND } from '@/features/leads'
 import { JournalPage } from '@/pages/journal-page'
+import { LeadsPage } from '@/pages/leads-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrdersPage } from '@/pages/orders-page'
@@ -24,6 +26,18 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.ORDERS, element: <OrdersPage /> },
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
         { path: ROUTES.JOURNAL, element: <JournalPage /> },
+        {
+          path: ROUTES.LEADS,
+          element: <Navigate to={ROUTES.CUSTOM_ORDERS} replace />,
+        },
+        {
+          path: ROUTES.CUSTOM_ORDERS,
+          element: <LeadsPage kind={LEAD_KIND.CUSTOM_ORDER} />,
+        },
+        {
+          path: ROUTES.MESSAGES,
+          element: <LeadsPage kind={LEAD_KIND.MESSAGE} />,
+        },
         { path: '*', element: <NotFoundPage /> },
       ],
     },

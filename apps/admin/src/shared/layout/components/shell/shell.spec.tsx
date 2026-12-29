@@ -45,6 +45,7 @@ describe('Shell', () => {
       links.map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
       ['Orders', '/orders'],
+      ['Leads', '/leads'],
       ['Journal', '/journal'],
     ])
     expect(links[0]?.getAttribute('aria-current')).toBe('page')

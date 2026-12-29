@@ -11,4 +11,9 @@ export {
   toStatusTabs,
 } from './utils'
 export { ALL_OPTION } from './constants'
-export type { FilterOption, LinkTab, ListChanges } from './types'
+export type {
+  FilterOption,
+  LinkTab,
+  ListChanges,
+  StatusTabOption,
+} from './types'

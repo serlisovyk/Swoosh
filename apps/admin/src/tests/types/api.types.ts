@@ -4,6 +4,8 @@ export type OrderOverrides = Record<string, unknown>
 
 export type JournalOverrides = Record<string, unknown>
 
+export type LeadOverrides = Record<string, unknown>
+
 export interface ApiCall {
   url: string
   operationName: string
@@ -19,4 +21,10 @@ export interface OrdersAnswerParts {
   sent?: number
   completed?: number
   cancelled?: number
+}
+
+export interface LeadsAnswerParts {
+  items?: Record<string, unknown>[]
+  total?: number
+  counts?: Record<string, number>
 }

@@ -1,0 +1,18 @@
+query CustomOrders($input: IndividualOrdersInput!) {
+  leads: individualOrders(input: $input) {
+    total
+    statusCounts {
+      status
+      count
+    }
+    items {
+      id
+      createdAt
+      status
+      name
+      email
+      phone
+      message
+    }
+  }
+}
