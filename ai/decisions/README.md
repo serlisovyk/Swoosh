@@ -64,3 +64,4 @@ without being asked; the author confirms it.
 - [Terraform describes Cloudflare, its state lies in R2](2026-12-27-terraform.md)
 - [A guest looks around the admin panel without an account](2026-12-28-guest-view.md)
 - [The journal of the staff is written by the services](2026-12-29-staff-journal.md)
+- [Requests of the two forms share one set of statuses](2026-12-29-requests.md)

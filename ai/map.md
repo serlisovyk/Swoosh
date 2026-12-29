@@ -25,6 +25,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../common/database`      | The Drizzle client, its pool, the inserted row          |
 | `.../common/errors`        | The one format of an error                              |
 | `.../common/validation`    | The check of every input and `@TextField()`             |
+| `.../common/staff-note`    | The note of the staff on a record, with its version     |
 | `.../common/throttler`     | Limits of calls from one address, the usual ones        |
 | `.../common/captcha`       | `@Captcha()`, the Turnstile check                       |
 | `.../common/jobs`          | Background jobs and schedules, on pg-boss               |
@@ -49,10 +50,11 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../sales/orders`         | Checkout, the history of orders and their statuses      |
 | `.../sales/payments`       | Payment by Stripe Checkout, refunds, unpaid orders      |
 | `.../modules/forms`        | Group: what a visitor sends through a form              |
+| `.../forms/requests`       | What custom orders and contact messages share           |
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../forms/newsletter`     | Addresses left in the newsletter form                   |
-| `.../platform/journal`     | Who changed orders and products, and what               |
+| `.../platform/journal`     | Who changed orders, products and requests, and what     |
 | `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
