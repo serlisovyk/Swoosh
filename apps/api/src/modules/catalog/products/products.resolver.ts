@@ -35,6 +35,15 @@ export class ProductsResolver {
   }
 
   @Public()
+  @Query(() => Product, {
+    description:
+      'A product by its id, also one that is withdrawn from sale, for the admin panel; anyone may call it',
+  })
+  adminProduct(@IdArg() id: string): Promise<Product> {
+    return this.productsService.findById(id)
+  }
+
+  @Public()
   @Query(() => ProductsPage, {
     description:
       'Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it',

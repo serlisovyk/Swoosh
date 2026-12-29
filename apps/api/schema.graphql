@@ -2797,6 +2797,14 @@ type Query {
   ): OrderDetailsPage!
 
   """
+  A product by its id, also one that is withdrawn from sale, for the admin panel; anyone may call it
+  """
+  adminProduct(
+    """The UUID of the record"""
+    id: ID!
+  ): Product!
+
+  """
   Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it
   """
   adminProducts(

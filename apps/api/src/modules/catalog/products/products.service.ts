@@ -57,6 +57,12 @@ export class ProductsService {
     return this.loadFirstProduct(rows)
   }
 
+  async findById(id: string): Promise<Product> {
+    const rows = await this.productsRepository.findById(id)
+
+    return this.loadFirstProduct(rows)
+  }
+
   findNames(ids: string[], transaction?: Transaction): Promise<ProductName[]> {
     return this.productsRepository.findNames(ids, transaction)
   }
@@ -157,7 +163,7 @@ export class ProductsService {
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
-    return this.loadFirstProduct(await this.productsRepository.findById(id))
+    return this.findById(id)
   }
 
   async update(
@@ -190,7 +196,7 @@ export class ProductsService {
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
-    return this.loadFirstProduct(await this.productsRepository.findById(id))
+    return this.findById(id)
   }
 
   changeStock(
