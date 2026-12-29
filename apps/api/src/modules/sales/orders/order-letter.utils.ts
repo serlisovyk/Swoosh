@@ -1,11 +1,10 @@
-import { PICKUP_SHOPS } from '@swoosh/shared'
 import {
   ORDER_ACCOUNT,
   type OrderAccount,
   type OrderRecipient,
   type LetterShop,
 } from '@/common/email'
-import { toOrder } from './orders.utils'
+import { toOrder, toOrderShop } from './orders.utils'
 import { ORDER_STATUS, PAYMENT_STATUS } from './orders.enums'
 import { DELIVERY_LABELS, PAYMENT_LABELS } from './orders.constants'
 import type { OrderRow, OrderWithItems } from './orders.types'
@@ -16,22 +15,10 @@ export function toOrderAccount(userId: string | undefined): OrderAccount {
   return ORDER_ACCOUNT.TAKEN
 }
 
-export function toSentShop({
-  status,
-  shopName,
-  shopAddress,
-}: OrderRow): LetterShop | undefined {
-  if (status !== ORDER_STATUS.SENT) return
+export function toSentShop(order: OrderRow): LetterShop | undefined {
+  if (order.status !== ORDER_STATUS.SENT) return
 
-  if (!shopName || !shopAddress) return
-
-  const shop = PICKUP_SHOPS.find(({ name }) => name === shopName)
-
-  return {
-    name: shopName,
-    address: shopAddress,
-    openingHours: shop?.openingHours,
-  }
+  return toOrderShop(order)
 }
 
 export function toOrderLetter(

@@ -103,6 +103,31 @@ describe('the reason of a cancellation', () => {
   })
 })
 
+describe('the shop of an order', () => {
+  test.each([
+    ['Swoosh Garden', 'Daily from 11 AM to 9 PM'],
+    ['Swoosh Old', null],
+  ])('of the name %s has the hours %s', (shopName, openingHours) => {
+    const details = toOrderDetails(
+      { order: { ...order, shopName }, items: [] },
+      new Map(),
+      new Map(),
+    )
+
+    expect(details.shop).toEqual({
+      name: shopName,
+      address: '1 Main Street',
+      openingHours,
+    })
+  })
+
+  test('is left out of a courier order', () => {
+    const courierOrder = { ...order, shopName: null, shopAddress: null }
+
+    expect(toOrder({ order: courierOrder, items: [] }).shop).toBeNull()
+  })
+})
+
 describe('toSentShop', () => {
   const sent: OrderRow = {
     ...order,
@@ -123,7 +148,7 @@ describe('toSentShop', () => {
     expect(toSentShop({ ...sent, shopName: 'Swoosh Old' })).toEqual({
       name: 'Swoosh Old',
       address: '45 Garden Street',
-      openingHours: undefined,
+      openingHours: null,
     })
   })
 

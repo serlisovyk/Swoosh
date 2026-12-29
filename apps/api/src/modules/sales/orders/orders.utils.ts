@@ -9,6 +9,7 @@ import {
   sql,
   type SQL,
 } from 'drizzle-orm'
+import { PICKUP_SHOPS } from '@swoosh/shared'
 import type { CatalogPhoto } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
@@ -18,6 +19,7 @@ import type {
   GuestOrder,
   Order,
   OrderDetails,
+  OrderShop,
   OrderStatusCount,
 } from './orders.models'
 import {
@@ -81,6 +83,21 @@ export function toListOrder(sort?: OrderSort | null): SQL[] {
   }
 
   return orderBySort[sort]
+}
+
+export function toOrderShop({
+  shopName,
+  shopAddress,
+}: OrderRow): OrderShop | undefined {
+  if (!shopName || !shopAddress) return
+
+  const pickupShop = PICKUP_SHOPS.find(({ name }) => name === shopName)
+
+  return {
+    name: shopName,
+    address: shopAddress,
+    openingHours: pickupShop?.openingHours ?? null,
+  }
 }
 
 export function toOrder({ order, items }: OrderWithItems): Order {
@@ -166,10 +183,9 @@ export function toOrdersWithItems(
 
 function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
   const { note, noteVersion, cancellationReason, ...fields } = order
-  const { shopName, shopAddress, promoDiscount, deliveryPrice } = fields
+  const { promoDiscount, deliveryPrice } = fields
 
-  const shop =
-    shopName && shopAddress ? { name: shopName, address: shopAddress } : null
+  const shop = toOrderShop(order) ?? null
 
   const sums = toOrderSums(items, promoDiscount, deliveryPrice)
 

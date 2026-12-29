@@ -1715,6 +1715,11 @@ type OrderShop {
 
   """The name of the shop"""
   name: String!
+
+  """
+  The opening hours of the shop of this name; null when there is no such shop any more
+  """
+  openingHours: String
 }
 
 """The order of a list of orders"""

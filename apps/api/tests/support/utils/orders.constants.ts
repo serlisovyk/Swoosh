@@ -65,6 +65,10 @@ export const MY_ORDER = `query ($id: ID!) {
   myOrder(id: $id) { ${DETAILS_FIELDS} }
 }`
 
+export const MY_ORDER_HOURS = `query ($id: ID!) {
+  myOrder(id: $id) { shop { openingHours } }
+}`
+
 export const ORDER_BY_TOKEN = `query ($input: OrderTokenInput!) {
   orderByToken(input: $input) { ${DETAILS_FIELDS} }
 }`

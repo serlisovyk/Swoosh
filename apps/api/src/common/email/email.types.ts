@@ -102,7 +102,7 @@ export interface OrderRecipient extends OrderDetails {
 export interface LetterShop {
   name: string
   address: string
-  openingHours: string | undefined
+  openingHours: string | null
 }
 
 export interface OrderStatusDetails {

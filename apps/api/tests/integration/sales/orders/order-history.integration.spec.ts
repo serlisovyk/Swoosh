@@ -19,6 +19,7 @@ import {
   ADDRESS,
   COURIER_ORDER,
   MY_ORDER,
+  MY_ORDER_HOURS,
   MY_ORDERS,
   ORDER_BY_TOKEN,
   PICKUP_ORDER,
@@ -179,6 +180,25 @@ describe('order history', () => {
   })
 
   describe('myOrder', () => {
+    test('gives the hours of the shop of a pickup while it is there', async () => {
+      const cookie = await signUp()
+      const id = await order({}, cookie)
+
+      const askHours = () => askAs(app, cookie, MY_ORDER_HOURS, { id })
+
+      expect(await askHours()).toEqual({
+        data: {
+          myOrder: { shop: { openingHours: 'Daily from 10 AM to 10 PM' } },
+        },
+      })
+
+      await query(`update orders set shop_name = 'Swoosh Old'`)
+
+      expect(await askHours()).toEqual({
+        data: { myOrder: { shop: { openingHours: null } } },
+      })
+    })
+
     test('shows the whole order with contacts and address', async () => {
       const cookie = await signUp()
       const id = await placeOrder(

@@ -62,7 +62,14 @@ export class OrderItem extends PickType(CartItem, [
 export class OrderShop extends PickType(PickupShop, [
   'name',
   'address',
-] as const) {}
+] as const) {
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'The opening hours of the shop of this name; null when there is no such shop any more',
+  })
+  openingHours!: string | null
+}
 
 @ObjectType()
 export class Order {
