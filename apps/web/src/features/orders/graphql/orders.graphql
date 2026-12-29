@@ -24,6 +24,7 @@ fragment OrderPageFields on OrderDetails {
   shop {
     name
     address
+    openingHours
   }
   items {
     name

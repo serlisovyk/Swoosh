@@ -131,6 +131,27 @@ describe('AccountOrderScreen', () => {
     expect(placed.textContent).toContain(`Order status: ${label}`)
   })
 
+  test('gives the hours of the shop of a pickup', async () => {
+    await renderOrder(PICKUP_ORDER)
+
+    await screen.findByRole('table')
+
+    expect(getRecipient().getByText('Daily from 10 AM to 6 PM')).toBeDefined()
+  })
+
+  test('gives no hours of a shop that is gone', async () => {
+    const shop = { ...PICKUP_ORDER.shop, openingHours: null }
+
+    await renderOrder({ ...PICKUP_ORDER, shop })
+
+    await screen.findByRole('table')
+
+    expect(
+      getRecipient().getByText('Swoosh Harbor, 1 Harbor Street'),
+    ).toBeDefined()
+    expect(getRecipient().queryByText(/^Daily/)).toBeNull()
+  })
+
   test('tells why the order was canceled', async () => {
     await renderOrder({
       ...PICKUP_ORDER,

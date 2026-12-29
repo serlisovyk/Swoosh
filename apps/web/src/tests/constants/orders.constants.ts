@@ -26,6 +26,7 @@ export const PICKUP_ORDER: OrderPageFieldsFragment = {
     __typename: 'OrderShop',
     name: 'Swoosh Harbor',
     address: '1 Harbor Street',
+    openingHours: 'Daily from 10 AM to 6 PM',
   },
   items: [
     {

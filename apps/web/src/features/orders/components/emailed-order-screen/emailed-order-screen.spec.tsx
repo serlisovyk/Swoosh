@@ -57,6 +57,7 @@ describe('EmailedOrderScreen', () => {
     })
 
     expect(await screen.findByText('Ready for pickup')).toBeDefined()
+    expect(screen.getByText('Daily from 10 AM to 6 PM')).toBeDefined()
   })
 
   test.each([

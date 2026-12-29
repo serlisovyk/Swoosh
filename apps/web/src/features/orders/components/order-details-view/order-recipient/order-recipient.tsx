@@ -26,6 +26,9 @@ export function OrderRecipient({ order }: OrderRecipientProps) {
               {shop.name}, {shop.address}
             </dd>
           )}
+          {shop?.openingHours && (
+            <dd className={styles.value}>{shop.openingHours}</dd>
+          )}
           {address && (
             <dd className={styles.value}>{toAddressLine(address)}</dd>
           )}
