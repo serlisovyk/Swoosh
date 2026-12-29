@@ -1,5 +1,6 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
+import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 
 @ObjectType()
 export class ContactRequest {
@@ -14,6 +15,11 @@ export class ContactRequest {
 
   @Field({ description: 'The text of the message' })
   message!: string
+
+  @Field(() => REQUEST_STATUS, {
+    description: 'Where the work on the message stands',
+  })
+  status!: RequestStatus
 
   @Field({ description: 'When the message was sent' })
   createdAt!: Date

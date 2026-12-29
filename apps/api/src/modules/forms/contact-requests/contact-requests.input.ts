@@ -6,8 +6,8 @@ import {
   NAME_MAX_LENGTH,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
-import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
+import { RequestsInput } from '@/modules/forms/requests'
 
 @InputType()
 export class ContactRequestInput {
@@ -30,4 +30,4 @@ export class ContactRequestInput {
 }
 
 @InputType()
-export class ContactRequestsInput extends PaginationInput {}
+export class ContactRequestsInput extends RequestsInput {}

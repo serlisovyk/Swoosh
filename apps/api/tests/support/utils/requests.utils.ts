@@ -1,0 +1,67 @@
+import type { INestApplication } from '@nestjs/common'
+import { DatabaseService } from '@/common/database'
+import { askAs } from './account.utils'
+import { readIdByName } from './forms.utils'
+import { ORDER } from './individual-orders.constants'
+import type { NewRequestRow, RequestKind } from './requests.types'
+
+export async function insertRequest(
+  app: INestApplication,
+  { table }: RequestKind,
+  {
+    name,
+    email = ORDER.email,
+    phone = ORDER.phone,
+    status = 'NEW',
+  }: NewRequestRow,
+): Promise<string> {
+  const database = app.get(DatabaseService)
+
+  const columns = { name, email, message: ORDER.message, status }
+  const row =
+    table === 'individual_orders' ? { ...columns, phone } : { ...columns }
+
+  const names = Object.keys(row)
+  const places = names.map((_, index) => `$${index + 1}`)
+
+  await database.db.$client.query(
+    `insert into ${table} (${names.join()}) values (${places.join()})`,
+    Object.values(row),
+  )
+
+  return readIdByName(database, table, name)
+}
+
+export async function removeRequests(app: INestApplication): Promise<void> {
+  const { db } = app.get(DatabaseService)
+
+  await db.$client.query('delete from individual_orders')
+  await db.$client.query('delete from contact_requests')
+}
+
+export function listRequests(
+  app: INestApplication,
+  cookie: string,
+  { list, input }: RequestKind,
+  variables: object = {},
+): Promise<unknown> {
+  const query = `query ($input: ${input}!) {
+    ${list}(input: $input) { total items { name status } }
+  }`
+
+  return askAs(app, cookie, query, { input: variables })
+}
+
+export function changeRequestStatus(
+  app: INestApplication,
+  cookie: string,
+  { changeStatus }: RequestKind,
+  id: string,
+  status: string,
+): Promise<unknown> {
+  const query = `mutation ($id: ID!, $input: RequestStatusInput!) {
+    ${changeStatus}(id: $id, input: $input) { name status }
+  }`
+
+  return askAs(app, cookie, query, { id, input: { status } })
+}

@@ -642,6 +642,9 @@ type ContactRequest {
 
   """The name of the sender"""
   name: String!
+
+  """Where the work on the message stands"""
+  status: RequestStatus!
 }
 
 input ContactRequestInput {
@@ -661,6 +664,9 @@ input ContactRequestsInput {
 
   """How many items a page holds"""
   pageSize: Int! = 20
+
+  """Only requests with this status; all without it"""
+  status: RequestStatus
 }
 
 type ContactRequestsPage {
@@ -1131,6 +1137,15 @@ type Mutation {
     """The size and its new number of pairs"""
     input: CartItemQuantityInput!
   ): Cart!
+
+  """Sets the status of a message; for managers and administrators"""
+  changeContactRequestStatus(
+    """The UUID of the record"""
+    id: ID!
+
+    """The new status"""
+    input: RequestStatusInput!
+  ): ContactRequest!
 
   """Sets the status of a request; for managers and administrators"""
   changeIndividualOrderStatus(
@@ -2560,7 +2575,7 @@ type Query {
   The messages of the contact form, the newest first; for managers and administrators
   """
   contactRequests(
-    """Which page"""
+    """Which status and which page"""
     input: ContactRequestsInput!
   ): ContactRequestsPage!
 

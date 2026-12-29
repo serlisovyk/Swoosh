@@ -4,6 +4,7 @@ import { Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
+import { RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, USER_ROLE } from '@/modules/identity/users'
 import { ContactRequestsService } from './contact-requests.service'
 import {
@@ -39,9 +40,22 @@ export class ContactRequestsResolver {
       'The messages of the contact form, the newest first; for managers and administrators',
   })
   contactRequests(
-    @Args('input', { description: 'Which page' }) input: ContactRequestsInput,
+    @Args('input', { description: 'Which status and which page' })
+    input: ContactRequestsInput,
   ): Promise<Page<ContactRequest>> {
     return this.contactRequestsService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => ContactRequest, {
+    description:
+      'Sets the status of a message; for managers and administrators',
+  })
+  changeContactRequestStatus(
+    @IdArg() id: string,
+    @Args('input', { description: 'The new status' }) input: RequestStatusInput,
+  ): Promise<ContactRequest> {
+    return this.contactRequestsService.changeStatus(id, input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

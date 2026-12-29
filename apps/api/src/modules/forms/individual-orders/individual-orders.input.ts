@@ -1,11 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql'
-import {
-  IsEmail,
-  IsEnum,
-  IsNotEmpty,
-  IsOptional,
-  Matches,
-} from 'class-validator'
+import { IsEmail, IsNotEmpty, Matches } from 'class-validator'
 import {
   EMAIL_MAX_LENGTH,
   MESSAGE_MAX_LENGTH,
@@ -13,9 +7,8 @@ import {
   PHONE_PATTERN,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
-import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
-import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
+import { RequestsInput } from '@/modules/forms/requests'
 
 @InputType()
 export class IndividualOrderInput {
@@ -44,12 +37,4 @@ export class IndividualOrderInput {
 }
 
 @InputType()
-export class IndividualOrdersInput extends PaginationInput {
-  @Field(() => REQUEST_STATUS, {
-    nullable: true,
-    description: 'Only requests with this status; all without it',
-  })
-  @IsOptional()
-  @IsEnum(REQUEST_STATUS)
-  status?: RequestStatus | null
-}
+export class IndividualOrdersInput extends RequestsInput {}
