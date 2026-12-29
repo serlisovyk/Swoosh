@@ -7,8 +7,8 @@ import type { User } from '@/modules/identity/users'
 import { ProductColorsService } from './product-colors.service'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
+import type { AdminProductsInput } from './products-list.input'
 import type {
-  AdminProductsInput,
   ProductInput,
   StockChangeInput,
   StockInput,

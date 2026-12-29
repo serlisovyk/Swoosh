@@ -16,7 +16,7 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { productColors, products, productSizes } from './products.tables'
-import type { AdminProductsInput } from './products.input'
+import type { AdminProductsInput } from './products-list.input'
 import { toListFilter, toListOrder } from './products-list.utils'
 import type {
   ColorSizeRow,

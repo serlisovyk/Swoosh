@@ -1,6 +1,6 @@
 import { and, asc, between, desc, eq, gt, sql, type SQL } from 'drizzle-orm'
 import { productColors, products, productSizes } from './products.tables'
-import type { AdminProductsInput } from './products.input'
+import type { AdminProductsInput } from './products-list.input'
 import { isNamedLike, toNameSimilarity } from './products-search.utils'
 import {
   ADMIN_PRODUCT_SORT,

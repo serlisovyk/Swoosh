@@ -12,8 +12,8 @@ import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { ProductsService } from './products.service'
+import { AdminProductsInput } from './products-list.input'
 import {
-  AdminProductsInput,
   ProductInput,
   ProductSlugArgs,
   StockInput,
