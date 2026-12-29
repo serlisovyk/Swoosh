@@ -1,6 +1,5 @@
 export {
   CARD_PHOTO_SIZES,
-  GENDER_LABELS,
   WIDE_CARD_PHOTO_SIZES,
 } from './product-card.constants'
 export {

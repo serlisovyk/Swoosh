@@ -1,4 +1,4 @@
-import { GENDER_LABELS } from '@/features/products'
+import { GENDER_LABELS } from '@swoosh/shared'
 import type { ProductProps } from '../../types'
 import { Characteristic } from './characteristic'
 import styles from './product-characteristics.module.css'

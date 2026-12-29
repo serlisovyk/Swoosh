@@ -59,6 +59,7 @@ export {
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,
 } from './order.constants'
+export { GENDER_LABELS } from './product.constants'
 export {
   SHOP_NAME,
   SHOP_PHONE,

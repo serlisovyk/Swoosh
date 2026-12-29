@@ -1,10 +1,7 @@
 import Link from 'next/link'
+import { GENDER_LABELS } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
-import {
-  CARD_PHOTO_SIZES,
-  GENDER_LABELS,
-  WIDE_CARD_PHOTO_SIZES,
-} from '../../constants'
+import { CARD_PHOTO_SIZES, WIDE_CARD_PHOTO_SIZES } from '../../constants'
 import type { ProductCardProps } from '../../types'
 import { FavoriteButton } from '../favorite-button'
 import { ProductBadges } from '../product-badges'

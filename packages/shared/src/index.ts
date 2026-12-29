@@ -56,6 +56,7 @@ export {
   DELIVERY_METHOD_LABELS,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,
+  GENDER_LABELS,
 } from './constants'
 export type {
   ApiFailure,
