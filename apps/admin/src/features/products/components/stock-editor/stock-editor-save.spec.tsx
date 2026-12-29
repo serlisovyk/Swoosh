@@ -42,9 +42,9 @@ function createSavedAnswer(...sizes: [string, number][]) {
 }
 
 function createFreshAnswer(colors: ReturnType<typeof createColors>) {
-  const product = { __typename: 'Product', id: 'product-meadow', colors }
+  const adminProduct = { __typename: 'Product', id: 'product-meadow', colors }
 
-  return { data: { product } }
+  return { data: { adminProduct } }
 }
 
 describe('StockEditor saving', () => {
@@ -146,7 +146,7 @@ describe('StockEditor saving', () => {
         'Nothing was saved: a size does not have that many pairs',
       ),
     ).not.toHaveLength(0)
-    expect(api.stock).toHaveBeenCalledWith({ slug: 'meadow-runner' })
+    expect(api.stock).toHaveBeenCalledWith({ id: 'product-meadow' })
 
     const field = getField('Black, size 42')
 

@@ -26,7 +26,6 @@ export function createProduct(overrides: ProductOverrides = {}) {
   return {
     __typename: 'Product' as const,
     id: 'product-meadow',
-    slug: 'meadow-runner',
     name: 'Meadow Runner',
     gender: 'UNISEX',
     price: 9000,

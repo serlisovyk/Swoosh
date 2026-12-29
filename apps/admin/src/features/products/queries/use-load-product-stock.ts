@@ -4,11 +4,11 @@ import { ProductStockDocument } from '@/shared/graphql/generated'
 export function useLoadProductStock() {
   const client = useApolloClient()
 
-  async function loadProductStock(slug: string) {
+  async function loadProductStock(id: string) {
     try {
       await client.query({
         query: ProductStockDocument,
-        variables: { slug },
+        variables: { id },
         fetchPolicy: 'network-only',
       })
     } catch {

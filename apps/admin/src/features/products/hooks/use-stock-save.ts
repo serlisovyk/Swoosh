@@ -15,7 +15,7 @@ export function useStockSave(
   draft: StockDraftControls,
   { isSaving, onSavingChange }: SavingParts,
 ) {
-  const { id, slug, colors } = product
+  const { id, colors } = product
 
   const { changeStock } = useChangeStockMutation()
   const { loadProductStock } = useLoadProductStock()
@@ -33,7 +33,7 @@ export function useStockSave(
       return false
     }
 
-    const isRead = await loadProductStock(slug)
+    const isRead = await loadProductStock(id)
 
     flushSync(() => draft.markShort(isRead ? shortSizeIds : []))
     toast.error(hasGoneSize ? SIZE_GONE_MESSAGE : NOT_ENOUGH_MESSAGE)

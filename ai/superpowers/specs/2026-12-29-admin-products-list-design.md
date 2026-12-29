@@ -1,6 +1,6 @@
 # The list of products in the panel (MY-1000)
 
-Date: 2026-12-29 · Status: waits for the author
+Date: 2026-12-29 · Status: approved
 
 Stage 13 of the [admin panel](2026-12-27-admin-panel-design.md), on the API of
 [search and filters](2026-12-29-admin-products-search-design.md). The API does not change.
