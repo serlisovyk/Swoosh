@@ -14,6 +14,7 @@ import {
   within,
 } from '@testing-library/react'
 import { API_FAILURE_CODE } from '@swoosh/shared'
+import type { ApiAnswer } from '@/tests/types'
 import {
   createCustomOrder,
   createLeadsAnswer,
@@ -134,12 +135,16 @@ describe('LeadList', () => {
   })
 
   test('starts a change of kind from a clean list', async () => {
-    stubLeadsApi()
+    const api = stubLeadsApi()
 
     const { router } = renderPanel('/leads/custom-orders?search=jane')
 
     await findRow('Jane Doe')
-    fireEvent.click(getTab('Kind of request', /Messages/))
+    api.leads.mockReturnValue(Promise.withResolvers<ApiAnswer>().promise)
+    const tab = getTab('Kind of request', /Messages/)
+
+    tab.focus()
+    fireEvent.click(tab)
 
     await waitFor(() =>
       expect(router.state.location.pathname).toBe('/leads/messages'),
@@ -149,6 +154,8 @@ describe('LeadList', () => {
     expect(
       screen.getByRole<HTMLInputElement>('searchbox', { name: 'Search' }).value,
     ).toBe('')
+    expect(screen.queryByRole('link', { name: 'Jane Doe' })).toBeNull()
+    expect(document.activeElement).toBe(getTab('Kind of request', /Messages/))
   })
 
   test.each([
