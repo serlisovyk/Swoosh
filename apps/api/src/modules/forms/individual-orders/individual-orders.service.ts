@@ -46,6 +46,16 @@ export class IndividualOrdersService {
     return { items, total, statusCounts: toRequestStatusCounts(counts) }
   }
 
+  async findById(id: string): Promise<IndividualOrder> {
+    const request = await this.individualOrdersRepository.findById(id)
+
+    if (!request) {
+      throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
+    }
+
+    return request
+  }
+
   countNew(): Promise<number> {
     return this.individualOrdersRepository.countNew()
   }

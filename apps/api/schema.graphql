@@ -2591,6 +2591,12 @@ type Query {
     slug: String!
   ): Category!
 
+  """One message of the contact form; for managers and administrators"""
+  contactRequest(
+    """The UUID of the record"""
+    id: ID!
+  ): ContactRequest!
+
   """
   The messages of the contact form, the newest first; for managers and administrators
   """
@@ -2636,6 +2642,12 @@ type Query {
     """The status and the page"""
     input: GuestReviewsInput!
   ): GuestReviewsPage!
+
+  """One request for an individual order; for managers and administrators"""
+  individualOrder(
+    """The UUID of the record"""
+    id: ID!
+  ): IndividualOrder!
 
   """
   The requests for individual orders, the newest first; for managers and administrators

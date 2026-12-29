@@ -46,6 +46,15 @@ export class ContactRequestsResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => ContactRequest, {
+    description:
+      'One message of the contact form; for managers and administrators',
+  })
+  contactRequest(@IdArg() id: string): Promise<ContactRequest> {
+    return this.contactRequestsService.findById(id)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Mutation(() => ContactRequest, {
     description:
       'Sets the status of a message; for managers and administrators',

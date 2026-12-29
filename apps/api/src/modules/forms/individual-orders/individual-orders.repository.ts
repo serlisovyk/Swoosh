@@ -50,6 +50,15 @@ export class IndividualOrdersRepository {
     return { items, total }
   }
 
+  async findById(id: string): Promise<IndividualOrder | undefined> {
+    const [request] = await this.databaseService.db
+      .select()
+      .from(individualOrders)
+      .where(eq(individualOrders.id, id))
+
+    return request
+  }
+
   countByStatus(search?: string | null): Promise<RequestStatusCount[]> {
     return this.databaseService.db
       .select({ status: individualOrders.status, count: count() })

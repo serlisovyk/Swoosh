@@ -49,6 +49,15 @@ export class ContactRequestsRepository {
     return { items, total }
   }
 
+  async findById(id: string): Promise<ContactRequest | undefined> {
+    const [request] = await this.databaseService.db
+      .select()
+      .from(contactRequests)
+      .where(eq(contactRequests.id, id))
+
+    return request
+  }
+
   countByStatus(search?: string | null): Promise<RequestStatusCount[]> {
     return this.databaseService.db
       .select({ status: contactRequests.status, count: count() })

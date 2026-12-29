@@ -88,3 +88,16 @@ export function toExpectedCounts(
     count: counts[status] ?? 0,
   }))
 }
+
+export function readRequest(
+  app: INestApplication,
+  cookie: string,
+  { single }: RequestKind,
+  id: string,
+): Promise<unknown> {
+  const query = `query ($id: ID!) {
+    ${single}(id: $id) { id name email message status createdAt }
+  }`
+
+  return askAs(app, cookie, query, { id })
+}

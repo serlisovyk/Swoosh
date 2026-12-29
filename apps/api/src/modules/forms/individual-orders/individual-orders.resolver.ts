@@ -49,6 +49,15 @@ export class IndividualOrdersResolver {
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => IndividualOrder, {
+    description:
+      'One request for an individual order; for managers and administrators',
+  })
+  individualOrder(@IdArg() id: string): Promise<IndividualOrder> {
+    return this.individualOrdersService.findById(id)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Mutation(() => IndividualOrder, {
     description:
       'Sets the status of a request; for managers and administrators',

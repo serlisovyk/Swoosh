@@ -46,6 +46,14 @@ export class ContactRequestsService {
     return { items, total, statusCounts: toRequestStatusCounts(counts) }
   }
 
+  async findById(id: string): Promise<ContactRequest> {
+    const request = await this.contactRequestsRepository.findById(id)
+
+    if (!request) throw new NotFoundException(CONTACT_REQUEST_NOT_FOUND_MESSAGE)
+
+    return request
+  }
+
   async changeStatus(
     id: string,
     { status }: RequestStatusInput,
