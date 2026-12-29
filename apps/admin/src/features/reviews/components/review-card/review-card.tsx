@@ -2,8 +2,10 @@ import { useId } from 'react'
 import { Heading, Rating } from '@swoosh/ui'
 import { readEnv } from '@/shared/config'
 import { formatDateTime } from '@/shared/utils'
+import { NAMELESS_AUTHOR } from '../../constants'
 import type { ReviewCardProps } from '../../types'
 import { ReviewActions } from '../review-actions'
+import { ReviewPhotos } from '../review-photos'
 import styles from './review-card.module.css'
 
 export function ReviewCard({
@@ -12,9 +14,10 @@ export function ReviewCard({
   ...actions
 }: ReviewCardProps) {
   const { review } = actions
-  const { rating, createdAt, updatedAt, product, content } = review
+  const { rating, createdAt, updatedAt, product, content, photos } = review
 
   const headingId = useId()
+  const pendingNoteId = useId()
   const { webUrl } = readEnv()
 
   const isChangedSince = updatedAt !== createdAt
@@ -64,7 +67,15 @@ export function ReviewCard({
           <p className={styles.text}>{content.text}</p>
         </>
       )}
-      <ReviewActions {...actions} />
+      {photos.length > 0 && (
+        <ReviewPhotos
+          photos={photos}
+          author={content?.authorName ?? NAMELESS_AUTHOR}
+          pendingNoteId={pendingNoteId}
+          onReload={actions.reload}
+        />
+      )}
+      <ReviewActions {...actions} pendingNoteId={pendingNoteId} />
     </article>
   )
 }

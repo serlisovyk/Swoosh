@@ -5,6 +5,7 @@ export function toStaffCard({
   authorName,
   authorEmail,
   text,
+  photos,
   ...review
 }: StaffReview): ReviewCardData {
   const content = {
@@ -13,5 +14,11 @@ export function toStaffCard({
     text,
   }
 
-  return { ...review, content }
+  const cardPhotos = photos.map(({ fileId, state, sizes }) => ({
+    id: fileId,
+    state,
+    sizes,
+  }))
+
+  return { ...review, content, photos: cardPhotos }
 }

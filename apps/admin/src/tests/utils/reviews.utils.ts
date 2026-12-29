@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals'
 import { screen } from '@testing-library/react'
-import { ReviewStatus, UserRole } from '@/shared/graphql/generated'
+import { PhotoState, ReviewStatus, UserRole } from '@/shared/graphql/generated'
 import type { ApiAnswer, ReviewOverrides, ReviewsAnswerParts } from '../types'
 import { createUserAnswer } from './answers.utils'
 import { stubApi } from './api.utils'
@@ -25,8 +25,24 @@ export function createReview(overrides: ReviewOverrides = {}) {
       name: 'Harbor Low',
       slug: 'harbor-low',
     },
+    photos: [] as object[],
     ...overrides,
   }
+}
+
+export function createReviewPhoto(
+  id: string,
+  state: PhotoState = PhotoState.READY,
+  signature = 'first',
+) {
+  const widths = state === PhotoState.READY ? [360, 1080] : []
+  const sizes = widths.map((width) => ({
+    __typename: 'PhotoSize',
+    width,
+    url: `http://localhost:8334/${id}-${width}.webp?signature=${signature}`,
+  }))
+
+  return { __typename: 'OwnReviewPhoto', fileId: id, state, sizes }
 }
 
 export function createReviewsAnswer({

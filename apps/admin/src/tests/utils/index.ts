@@ -50,6 +50,7 @@ export {
 } from './leads.utils'
 export {
   createReview,
+  createReviewPhoto,
   createReviewsAnswer,
   findCard,
   stubReviewsApi,

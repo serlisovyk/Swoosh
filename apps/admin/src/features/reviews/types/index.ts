@@ -1,4 +1,8 @@
 export type {
+  CardPhoto,
+  PhotoCopy,
+  ReviewPhotoProps,
+  ReviewPhotosProps,
   DecisionOutcome,
   DecisionTexts,
   ReloadReviews,

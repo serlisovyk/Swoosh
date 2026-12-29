@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { PhotoState } from '@/shared/graphql/generated'
 import { useReviewDecision } from '../../hooks'
 import { DECISION_OUTCOME, DECISIONS_BY_STATUS } from '../../constants'
 import type { ReviewActionsProps, ReviewDecision } from '../../types'
@@ -7,12 +8,17 @@ import styles from './review-actions.module.css'
 
 export function ReviewActions({
   review,
+  pendingNoteId,
   reload,
   onSend,
   onGone,
   onChanged,
 }: ReviewActionsProps) {
   const { sentDecision, decide } = useReviewDecision(review, reload)
+
+  const hasPendingPhoto = review.photos.some(
+    (photo) => photo.state === PhotoState.PENDING,
+  )
 
   async function handlePress(
     event: MouseEvent<HTMLButtonElement>,
@@ -40,6 +46,8 @@ export function ReviewActions({
           key={decision}
           decision={decision}
           isSending={decision === sentDecision}
+          hasPendingPhoto={hasPendingPhoto}
+          pendingNoteId={pendingNoteId}
           onPress={(event) => void handlePress(event, decision)}
         />
       ))}

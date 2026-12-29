@@ -1,9 +1,11 @@
-import { ReviewStatus } from '@/shared/graphql/generated'
+import { PhotoState, ReviewStatus } from '@/shared/graphql/generated'
 import type { DecisionTexts, ReviewDecision, ReviewTab } from '../types'
 
 export const NAMELESS_AUTHOR = 'Buyer'
 
 export const REVIEWS_PAGE_SIZE = 10
+
+export const LARGE_PHOTO_SIZES = '(width >= 1200px) 902px, 100vw'
 
 export const REVIEW_DECISION = {
   PUBLISH: 'PUBLISH',
@@ -25,6 +27,12 @@ export const DECISIONS_BY_STATUS = {
   [ReviewStatus.PENDING]: [REVIEW_DECISION.PUBLISH, REVIEW_DECISION.REJECT],
   [ReviewStatus.PUBLISHED]: [REVIEW_DECISION.REJECT],
   [ReviewStatus.REJECTED]: [REVIEW_DECISION.PUBLISH],
+}
+
+export const UNREADY_PHOTO_TEXTS: Record<PhotoState, string> = {
+  [PhotoState.PENDING]: 'Processing',
+  [PhotoState.READY]: 'Not loaded',
+  [PhotoState.FAILED]: 'Failed',
 }
 
 export const SKELETON_CARD_KEYS = ['first', 'second', 'third']

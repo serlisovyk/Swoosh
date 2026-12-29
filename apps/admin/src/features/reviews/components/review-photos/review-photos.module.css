@@ -1,0 +1,23 @@
+.photos {
+  --photos-gap: 8px;
+
+  display: grid;
+  gap: var(--photos-gap);
+  justify-items: start;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--photos-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--photos-gap);
+  align-items: center;
+}

@@ -1,6 +1,7 @@
 import type { MouseEvent, RefCallback } from 'react'
 import type {
   AdminReviewsQuery,
+  PhotoState,
   ReviewStatus,
 } from '@/shared/graphql/generated'
 import type { FilterOption } from '@/shared/list'
@@ -23,6 +24,14 @@ export interface ReviewTab extends FilterOption {
   emptyMessage: string
 }
 
+export type PhotoCopy = StaffReview['photos'][number]['sizes'][number]
+
+export interface CardPhoto {
+  id: string
+  state: PhotoState
+  sizes: PhotoCopy[]
+}
+
 export interface ReviewContent {
   authorName: string
   authorEmail: string | undefined
@@ -38,6 +47,7 @@ export interface ReviewCardData {
   updatedAt: string
   product: ReviewProduct
   content: ReviewContent | undefined
+  photos: CardPhoto[]
 }
 
 export interface DecisionTexts {
@@ -45,8 +55,23 @@ export interface DecisionTexts {
   done: string
 }
 
+export interface ReviewPhotosProps {
+  photos: CardPhoto[]
+  author: string
+  pendingNoteId: string
+  onReload: ReloadReviews
+}
+
+export interface ReviewPhotoProps {
+  photo: CardPhoto
+  number: number
+  author: string
+  onReload: ReloadReviews
+}
+
 export interface ReviewActionsProps {
   review: ReviewCardData
+  pendingNoteId: string
   reload: ReloadReviews
   onSend: () => void
   onGone: (neighbour: Element | null | undefined) => void
@@ -56,10 +81,15 @@ export interface ReviewActionsProps {
 export interface ReviewActionButtonProps {
   decision: ReviewDecision
   isSending: boolean
+  hasPendingPhoto: boolean
+  pendingNoteId: string
   onPress: (event: MouseEvent<HTMLButtonElement>) => void
 }
 
-export interface ReviewCardProps extends ReviewActionsProps {
+export interface ReviewCardProps extends Omit<
+  ReviewActionsProps,
+  'pendingNoteId'
+> {
   isChanged: boolean
   changedRef: RefCallback<HTMLElement>
 }

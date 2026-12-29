@@ -11,6 +11,14 @@ query AdminReviews($input: AdminReviewsInput!) {
       updatedAt
       authorName
       authorEmail
+      photos {
+        fileId
+        state
+        sizes {
+          width
+          url
+        }
+      }
       product {
         id
         name
