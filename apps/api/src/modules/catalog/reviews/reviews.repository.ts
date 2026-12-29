@@ -48,13 +48,17 @@ export class ReviewsRepository {
     return this.databaseService.db.$count(reviews, isPending)
   }
 
-  async findVersion(id: string): Promise<number | undefined> {
-    const [review] = await this.databaseService.db
-      .select({ version: reviews.version })
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<ReviewRow | undefined> {
+    const [review] = await transaction
+      .select()
       .from(reviews)
       .where(eq(reviews.id, id))
+      .for('update')
 
-    return review?.version
+    return review
   }
 
   async findByAuthor(
@@ -100,10 +104,10 @@ export class ReviewsRepository {
 
   async setStatus(
     id: string,
-    version: number,
     status: ReviewStatus,
+    transaction: Transaction,
   ): Promise<ReviewRow | undefined> {
-    const pendingPhotos = this.databaseService.db
+    const pendingPhotos = transaction
       .select()
       .from(reviewPhotos)
       .where(
@@ -116,12 +120,10 @@ export class ReviewsRepository {
     const hasNothingUnseen =
       status === REVIEW_STATUS.PUBLISHED ? notExists(pendingPhotos) : undefined
 
-    const [review] = await this.databaseService.db
+    const [review] = await transaction
       .update(reviews)
       .set({ status })
-      .where(
-        and(eq(reviews.id, id), eq(reviews.version, version), hasNothingUnseen),
-      )
+      .where(and(eq(reviews.id, id), hasNothingUnseen))
       .returning()
 
     return review

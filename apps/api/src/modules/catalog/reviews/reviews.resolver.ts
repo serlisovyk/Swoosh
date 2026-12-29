@@ -153,6 +153,7 @@ export class ReviewsResolver {
       'Accepts a review for the shop, once no photo of it is pending; for managers and administrators',
   })
   publishReview(
+    @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', { description: 'The version that was read' }) {
       version,
@@ -162,6 +163,7 @@ export class ReviewsResolver {
       id,
       version,
       REVIEW_STATUS.PUBLISHED,
+      user,
     )
   }
 
@@ -171,6 +173,7 @@ export class ReviewsResolver {
       'Keeps a review out of the shop; for managers and administrators',
   })
   rejectReview(
+    @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', { description: 'The version that was read' }) {
       version,
@@ -180,6 +183,7 @@ export class ReviewsResolver {
       id,
       version,
       REVIEW_STATUS.REJECTED,
+      user,
     )
   }
 }

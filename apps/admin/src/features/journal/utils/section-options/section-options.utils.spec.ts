@@ -17,10 +17,15 @@ describe('toSectionOptions', () => {
         label: 'Requests',
         section: JournalSection.REQUESTS,
       },
+      {
+        value: 'reviews',
+        label: 'Reviews',
+        section: JournalSection.REVIEWS,
+      },
     ])
   })
 
-  test('offers a manager the sections of orders and requests', () => {
+  test('offers a manager the sections of orders, requests and reviews', () => {
     expect(toSectionOptions(UserRole.MANAGER)).toEqual([
       { value: '', label: 'All', section: undefined },
       { value: 'orders', label: 'Orders', section: JournalSection.ORDERS },
@@ -28,6 +33,11 @@ describe('toSectionOptions', () => {
         value: 'requests',
         label: 'Requests',
         section: JournalSection.REQUESTS,
+      },
+      {
+        value: 'reviews',
+        label: 'Reviews',
+        section: JournalSection.REVIEWS,
       },
     ])
   })

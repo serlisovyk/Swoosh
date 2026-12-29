@@ -1090,6 +1090,9 @@ enum JournalAction {
 
   """The stock of sizes of one product was changed"""
   PRODUCT_STOCK_CHANGED
+
+  """A review was published or rejected"""
+  REVIEW_STATUS_CHANGED
 }
 
 type JournalAuthor {
@@ -1140,16 +1143,16 @@ type JournalEntry {
   """The part of the shop"""
   section: JournalSection!
 
-  """The UUID of the order, the product or the request"""
+  """The UUID of the order, the product, the request or the review"""
   subjectId: ID!
 
   """
-  The number of the order, the name of the product at that time, or when the request was sent, such as 2026-12-27 14:05 UTC
+  The number of the order, the name of the product at that time, also for a review of it, or when the request was sent, such as 2026-12-27 14:05 UTC
   """
   subjectName: String!
 }
 
-"""What of the order, the product or the request changed"""
+"""What of the order, the product, the request or the review changed"""
 enum JournalField {
   """A reason was given; its text stays with the order"""
   CANCELLATION_REASON
@@ -1206,7 +1209,7 @@ enum JournalField {
   SLUG
 
   """
-  The status of an order, as OrderStatus, or of a request, as RequestStatus
+  The status of an order, as OrderStatus, of a request, as RequestStatus, or of a review, as ReviewStatus
   """
   STATUS
 
@@ -1246,6 +1249,7 @@ enum JournalSection {
   ORDERS
   PRODUCTS
   REQUESTS
+  REVIEWS
 }
 
 input LoginInput {
@@ -2823,7 +2827,7 @@ type Query {
   ): IndividualOrdersPage!
 
   """
-  What the staff and the shop changed, the newest first; for the manager, who sees orders and requests only, and the administrator
+  What the staff and the shop changed, the newest first; for the manager, who sees orders, requests and reviews only, and the administrator
   """
   journal(
     """The page to read and what to look for"""
@@ -2831,7 +2835,7 @@ type Query {
   ): JournalPage!
 
   """
-  Who has an entry in the journal, by name; for the manager, who gets the people of orders and requests only, and the administrator
+  Who has an entry in the journal, by name; for the manager, who gets the people of orders, requests and reviews only, and the administrator
   """
   journalAuthors: [JournalAuthor!]!
 

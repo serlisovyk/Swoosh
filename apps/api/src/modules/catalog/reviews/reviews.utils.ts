@@ -1,10 +1,16 @@
 import type { User } from '@/modules/identity/users'
+import {
+  JOURNAL_ACTION,
+  JOURNAL_FIELD,
+  type NewJournalEntry,
+} from '@/modules/platform/journal'
 import type {
   AdminReview,
   GuestReview,
   Review,
   ReviewedProduct,
 } from './reviews.models'
+import type { ReviewStatus } from './reviews.enums'
 import { WHITESPACE_PATTERN } from './reviews.constants'
 import type {
   PhotoOfReview,
@@ -97,4 +103,23 @@ export function toGuestReviews(
       }
     },
   )
+}
+
+export function toStatusEntry(
+  review: ReviewRow,
+  productName: string,
+  status: ReviewStatus,
+): NewJournalEntry {
+  const change = {
+    field: JOURNAL_FIELD.STATUS,
+    before: review.status,
+    after: status,
+  }
+
+  return {
+    action: JOURNAL_ACTION.REVIEW_STATUS_CHANGED,
+    subjectId: review.id,
+    subjectName: productName,
+    changes: [change],
+  }
 }

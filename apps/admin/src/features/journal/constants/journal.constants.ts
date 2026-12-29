@@ -9,6 +9,7 @@ import {
   JournalAction,
   JournalField,
   JournalSection,
+  ReviewStatus,
   UserRole,
 } from '@/shared/graphql/generated'
 import type { RequestSubject } from '../types'
@@ -23,7 +24,11 @@ export const NO_JOURNAL_FILTERS = { section: '', author: '' }
 
 export const JOURNAL_SECTIONS_BY_ROLE: Record<UserRole, JournalSection[]> = {
   [UserRole.USER]: [],
-  [UserRole.MANAGER]: [JournalSection.ORDERS, JournalSection.REQUESTS],
+  [UserRole.MANAGER]: [
+    JournalSection.ORDERS,
+    JournalSection.REQUESTS,
+    JournalSection.REVIEWS,
+  ],
   [UserRole.ADMIN]: Object.values(JournalSection),
 }
 
@@ -31,6 +36,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.ORDERS]: 'Orders',
   [JournalSection.PRODUCTS]: 'Products',
   [JournalSection.REQUESTS]: 'Requests',
+  [JournalSection.REVIEWS]: 'Reviews',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -47,6 +53,7 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.CONTACT_REQUEST_STATUS_CHANGED]: 'Message status changed',
   [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: 'Message changed',
   [JournalAction.CONTACT_REQUEST_DELETED]: 'Message deleted',
+  [JournalAction.REVIEW_STATUS_CHANGED]: 'Review status changed',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -97,15 +104,22 @@ export const FACT_WORDS: Partial<Record<JournalField, string>> = {
 
 export const BOOLEAN_LABELS = { true: 'Yes', false: 'No' }
 
-const ORDER_AND_REQUEST_STATUS_LABELS = {
+const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
+  [ReviewStatus.PENDING]: 'Pending',
+  [ReviewStatus.PUBLISHED]: 'Published',
+  [ReviewStatus.REJECTED]: 'Rejected',
+}
+
+const EVERY_STATUS_LABELS = {
   ...ORDER_STATUS_LABELS,
   ...REQUEST_STATUS_LABELS,
+  ...REVIEW_STATUS_LABELS,
 }
 
 export const VALUE_LABELS: Partial<
   Record<JournalField, Record<string, string>>
 > = {
-  [JournalField.STATUS]: ORDER_AND_REQUEST_STATUS_LABELS,
+  [JournalField.STATUS]: EVERY_STATUS_LABELS,
   [JournalField.PAYMENT_STATUS]: PAYMENT_STATUS_LABELS,
   [JournalField.GENDER]: GENDER_LABELS,
   [JournalField.IS_HIT]: BOOLEAN_LABELS,

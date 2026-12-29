@@ -70,6 +70,7 @@ async function uploadReviewPhotos(
 async function publish(
   app: INestApplicationContext,
   id: string,
+  admin: User,
 ): Promise<void> {
   const reviews = app.get(ReviewModerationService)
 
@@ -83,7 +84,7 @@ async function publish(
 
   if (!found) throw new Error(`No pending review ${id}`)
 
-  await reviews.moderate(id, found.version, REVIEW_STATUS.PUBLISHED)
+  await reviews.moderate(id, found.version, REVIEW_STATUS.PUBLISHED, admin)
 }
 
 async function createReview(
@@ -91,6 +92,7 @@ async function createReview(
   user: User,
   product: Product,
   seed: AccountReview,
+  admin: User,
   readPicture: ReadPicture,
 ): Promise<void> {
   const reviews = app.get(ReviewsService)
@@ -114,7 +116,7 @@ async function createReview(
   await app.get(LocalJobsService).run()
 
   if (seed.isPublished) {
-    await publish(app, id)
+    await publish(app, id, admin)
     await app.get(LocalJobsService).run()
   }
 }
@@ -158,7 +160,7 @@ async function seedAccountReviews(
   })
 
   for (const { seed, product } of missing) {
-    await createReview(app, user, product, seed, readPicture)
+    await createReview(app, user, product, seed, admin, readPicture)
   }
 
   return missing.length

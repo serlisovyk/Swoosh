@@ -1,0 +1,2 @@
+ALTER TYPE "journal_action" ADD VALUE 'REVIEW_STATUS_CHANGED';
+ALTER TYPE "journal_section" ADD VALUE 'REVIEWS';

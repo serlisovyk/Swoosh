@@ -258,6 +258,34 @@ describe('JournalList', () => {
     expect(row.getByText('Status: New → In progress')).toBeDefined()
   })
 
+  test('names a review by its product and words its statuses', async () => {
+    const api = stubJournalApi()
+    api.journal.mockReturnValue(
+      createJournalAnswer([
+        createJournalEntry({
+          action: JournalAction.REVIEW_STATUS_CHANGED,
+          section: JournalSection.REVIEWS,
+          subjectName: 'Harbor Low',
+          changes: [
+            createJournalChange({ before: 'PENDING', after: 'PUBLISHED' }),
+          ],
+        }),
+      ]),
+    )
+
+    renderPanel('/journal')
+
+    const row = within(await findRow('Harbor Low'))
+
+    expect(row.getByText('Review status changed')).toBeDefined()
+    expect(row.getByText('Status: Pending → Published')).toBeDefined()
+    expect(
+      row
+        .getByRole('link', { name: 'Review of Harbor Low' })
+        .getAttribute('href'),
+    ).toBe('/reviews?status=published')
+  })
+
   test('says that a deletion changed nothing, and links nowhere', async () => {
     const api = stubJournalApi()
     api.journal.mockReturnValue(
@@ -279,7 +307,7 @@ describe('JournalList', () => {
     expect(row.queryByRole('link')).toBeNull()
   })
 
-  test('offers a manager orders and requests, never products', async () => {
+  test('offers a manager no section of the products', async () => {
     const api = stubJournalApi(UserRole.MANAGER)
 
     renderPanel('/journal?section=products')
@@ -299,6 +327,7 @@ describe('JournalList', () => {
       'All',
       'Orders',
       'Requests',
+      'Reviews',
     ])
   })
 

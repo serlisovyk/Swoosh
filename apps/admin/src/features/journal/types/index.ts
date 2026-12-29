@@ -9,5 +9,6 @@ export type {
   RequestSubject,
   SubjectHistoryProps,
   SectionOption,
+  SubjectLink,
   ShownAuthor,
 } from './journal.types'

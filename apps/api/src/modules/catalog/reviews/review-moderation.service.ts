@@ -4,10 +4,12 @@ import {
   NotFoundException,
 } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/catalog/products'
-import { UsersService } from '@/modules/identity/users'
+import { UsersService, type User } from '@/modules/identity/users'
+import { JournalService } from '@/modules/platform/journal'
 import { ReviewsRepository } from './reviews.repository'
 import type { AdminReviewsInput, GuestReviewsInput } from './reviews.input'
 import type { AdminReview, GuestReview } from './reviews.models'
@@ -16,6 +18,7 @@ import {
   toGuestReviews,
   toOwnReviews,
   toReviews,
+  toStatusEntry,
 } from './reviews.utils'
 import { REVIEW_STATUS, type ReviewStatus } from './reviews.enums'
 import { REVIEW_NOT_FOUND_MESSAGE } from './reviews.constants'
@@ -29,6 +32,8 @@ export class ReviewModerationService {
     private readonly reviewPhotosService: ReviewPhotosService,
     private readonly productsService: ProductsService,
     private readonly usersService: UsersService,
+    private readonly journalService: JournalService,
+    private readonly databaseService: DatabaseService,
   ) {}
 
   async findPage({
@@ -59,24 +64,59 @@ export class ReviewModerationService {
     id: string,
     version: number,
     status: ReviewStatus,
+    author: User,
   ): Promise<AdminReview> {
-    const row = await this.reviewsRepository.setStatus(id, version, status)
+    const row = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const locked = await this.reviewsRepository.lockById(id, transaction)
 
-    const [review] = await this.loadAdminReviews(row ? [row] : [])
+        if (!locked) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
 
-    if (review) return review
+        if (locked.version !== version) {
+          throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+        }
 
-    const currentVersion = await this.reviewsRepository.findVersion(id)
+        const updated = await this.reviewsRepository.setStatus(
+          id,
+          status,
+          transaction,
+        )
 
-    if (currentVersion === undefined) {
-      throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
-    }
+        if (!updated) {
+          throw new ConflictException('The photos are not processed yet')
+        }
 
-    if (currentVersion !== version) {
-      throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
-    }
+        if (locked.status !== status) {
+          await this.recordStatus(locked, status, author, transaction)
+        }
 
-    throw new ConflictException('The photos are not processed yet')
+        return updated
+      },
+    )
+
+    const [review] = await this.loadAdminReviews([row])
+
+    if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+
+    return review
+  }
+
+  private async recordStatus(
+    review: ReviewRow,
+    status: ReviewStatus,
+    author: User,
+    transaction: Transaction,
+  ): Promise<void> {
+    const [product] = await this.productsService.findNames(
+      [review.productId],
+      transaction,
+    )
+
+    if (!product) return
+
+    const entry = toStatusEntry(review, product.name, status)
+
+    await this.journalService.add(entry, author, transaction)
   }
 
   private async loadAdminReviews(rows: ReviewRow[]): Promise<AdminReview[]> {

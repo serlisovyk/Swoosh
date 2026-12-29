@@ -4,6 +4,7 @@ export const JOURNAL_SECTION = {
   ORDERS: 'ORDERS',
   PRODUCTS: 'PRODUCTS',
   REQUESTS: 'REQUESTS',
+  REVIEWS: 'REVIEWS',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -19,6 +20,7 @@ export const JOURNAL_ACTION = {
   CONTACT_REQUEST_STATUS_CHANGED: 'CONTACT_REQUEST_STATUS_CHANGED',
   CONTACT_REQUEST_NOTE_CHANGED: 'CONTACT_REQUEST_NOTE_CHANGED',
   CONTACT_REQUEST_DELETED: 'CONTACT_REQUEST_DELETED',
+  REVIEW_STATUS_CHANGED: 'REVIEW_STATUS_CHANGED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -93,16 +95,20 @@ registerEnumType(JOURNAL_ACTION, {
     CONTACT_REQUEST_DELETED: {
       description: 'A message of the contact form was deleted',
     },
+    REVIEW_STATUS_CHANGED: {
+      description: 'A review was published or rejected',
+    },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
-  description: 'What of the order, the product or the request changed',
+  description:
+    'What of the order, the product, the request or the review changed',
   valuesMap: {
     STATUS: {
       description:
-        'The status of an order, as OrderStatus, or of a request, as RequestStatus',
+        'The status of an order, as OrderStatus, of a request, as RequestStatus, or of a review, as ReviewStatus',
     },
     CANCELLATION_REASON: {
       description: 'A reason was given; its text stays with the order',

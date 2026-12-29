@@ -18,6 +18,11 @@ export interface ShownAuthor {
   name: string
 }
 
+export interface SubjectLink {
+  label: string
+  href: string | undefined
+}
+
 export interface SectionOption extends FilterOption {
   section: JournalSection | undefined
 }
