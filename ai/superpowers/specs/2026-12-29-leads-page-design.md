@@ -1,6 +1,6 @@
 # The page "Leads" of the admin panel (MY-993)
 
-Date: 2026-12-29 · Status: proposed
+Date: 2026-12-29 · Status: approved
 
 What the [design of the requests](2026-12-29-requests-design.md) leaves open for the page. The API
 is the one of MY-992.
