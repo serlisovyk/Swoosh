@@ -12,7 +12,7 @@ import type {
   PaymentMethod,
   PaymentStatus,
 } from '@/shared/graphql/generated'
-import type { ListChanges } from '@/shared/list'
+import type { FilterOption, ListChanges } from '@/shared/list'
 import type { ORDER_ACTION } from '../constants'
 
 export type OrdersData =
@@ -104,11 +104,6 @@ export interface OrderSectionProps {
 
 export interface PairRowProps {
   pair: PairRow
-}
-
-export interface FilterOption {
-  value: string
-  label: string
 }
 
 export interface StatusOption extends FilterOption {

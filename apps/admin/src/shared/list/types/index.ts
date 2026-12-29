@@ -1,5 +1,6 @@
 export type {
   ChangeOptions,
+  FilterOption,
   LinkTab,
   LinkTabItemProps,
   LinkTabsProps,

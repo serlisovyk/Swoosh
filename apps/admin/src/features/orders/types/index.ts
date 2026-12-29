@@ -1,7 +1,6 @@
 export type {
   BuyerData,
   DeliveryOption,
-  FilterOption,
   ListOrigin,
   NoteAnswer,
   NoteDraft,

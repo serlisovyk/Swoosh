@@ -11,6 +11,7 @@ import {
   PaymentMethod,
   PaymentStatus,
 } from '@/shared/graphql/generated'
+import { ALL_OPTION } from '@/shared/list'
 import type {
   DeliveryOption,
   PaymentLabels,
@@ -34,8 +35,10 @@ export const MISSING_ORDER_CODES: ApiFailureCode[] = [
   API_FAILURE_CODE.BAD_REQUEST,
 ]
 
+export const NO_ORDER_FILTERS = { search: '', payment: '', delivery: '' }
+
 export const STATUS_OPTIONS: StatusOption[] = [
-  { value: '', label: 'All', status: undefined },
+  { ...ALL_OPTION, status: undefined },
   {
     value: 'processing',
     label: ORDER_STATUS_LABELS.PROCESSING,
@@ -70,7 +73,7 @@ export const PAYMENT_LABELS: PaymentLabels = {
 }
 
 export const PAYMENT_OPTIONS: PaymentOption[] = [
-  { value: '', label: 'All', filter: {} },
+  { ...ALL_OPTION, filter: {} },
   {
     value: 'paid',
     label: PAYMENT_LABELS.PAID,
@@ -109,7 +112,7 @@ export const PAYMENT_OPTIONS: PaymentOption[] = [
 ]
 
 export const DELIVERY_OPTIONS: DeliveryOption[] = [
-  { value: '', label: 'All', deliveryMethod: undefined },
+  { ...ALL_OPTION, deliveryMethod: undefined },
   {
     value: 'courier',
     label: DELIVERY_METHOD_LABELS.COURIER,

@@ -1,7 +1,7 @@
 import type { TableSort } from '@swoosh/ui'
-import { useListAddress } from '@/shared/list'
-import { findOption, readOrdersAddress } from '../utils'
-import { SORT_OPTIONS } from '../constants'
+import { findOption, useListAddress } from '@/shared/list'
+import { readOrdersAddress } from '../utils'
+import { NO_ORDER_FILTERS, SORT_OPTIONS } from '../constants'
 
 export function useOrdersAddress() {
   const { searchParams, page, getHref, getPageHref, change } = useListAddress()
@@ -27,7 +27,7 @@ export function useOrdersAddress() {
   }
 
   function clear() {
-    change({ search: '', payment: '', delivery: '' })
+    change(NO_ORDER_FILTERS)
   }
 
   return {

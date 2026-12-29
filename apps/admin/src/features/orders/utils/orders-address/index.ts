@@ -1,5 +1,4 @@
 export {
-  findOption,
   readOrdersAddress,
   toGuestOrdersInput,
   toOrdersInput,

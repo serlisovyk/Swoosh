@@ -2,7 +2,7 @@ import type {
   AdminOrdersInput,
   GuestOrdersInput,
 } from '@/shared/graphql/generated'
-import { readSearch } from '@/shared/list'
+import { findOption, readChoice, readSearch } from '@/shared/list'
 import {
   DELIVERY_OPTIONS,
   ORDER_NUMBER_PATTERN,
@@ -11,18 +11,7 @@ import {
   SORT_OPTIONS,
   STATUS_OPTIONS,
 } from '../../constants'
-import type { FilterOption, OrdersAddress } from '../../types'
-
-export function findOption<Option extends FilterOption>(
-  options: Option[],
-  value: string | null,
-) {
-  return options.find((option) => option.value === value)
-}
-
-function readChoice(options: FilterOption[], value: string | null) {
-  return findOption(options, value)?.value ?? ''
-}
+import type { OrdersAddress } from '../../types'
 
 export function readOrdersAddress(
   searchParams: URLSearchParams,

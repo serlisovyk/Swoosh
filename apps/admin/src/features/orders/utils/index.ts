@@ -1,7 +1,6 @@
 export { readListHref } from './list-origin'
 export { toPairRows, toStatusChange, toSumLines } from './order-lines'
 export {
-  findOption,
   readOrdersAddress,
   toGuestOrdersInput,
   toOrdersInput,

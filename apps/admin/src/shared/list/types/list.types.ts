@@ -6,6 +6,11 @@ export interface ChangeOptions {
   isReplacing?: boolean
 }
 
+export interface FilterOption {
+  value: string
+  label: string
+}
+
 export interface LinkTab {
   label: string
   href: string
