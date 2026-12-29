@@ -1,2 +1,2 @@
 export { JournalList } from './components/journal-list'
-export { OrderHistory } from './components/order-history'
+export { SubjectHistory } from './components/subject-history'

@@ -37,6 +37,6 @@ export interface JournalToolbarProps {
   onChange: (changes: ListChanges) => void
 }
 
-export interface OrderHistoryProps {
-  orderId: string
+export interface SubjectHistoryProps {
+  subjectId: string
 }

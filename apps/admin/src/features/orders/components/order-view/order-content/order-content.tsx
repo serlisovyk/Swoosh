@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { OrderHistory } from '@/features/journal'
+import { SubjectHistory } from '@/features/journal'
 import { Page } from '@/shared/components'
 import { RecordColumns, RecordHead, RecordSection } from '@/shared/record'
 import { isStaffOrder } from '../../../utils'
@@ -40,9 +40,9 @@ export function OrderContent({ order }: OrderPartProps) {
             )}
             {isStaffOrder(order) && (
               <RecordSection title="History">
-                <OrderHistory
+                <SubjectHistory
                   key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
-                  orderId={order.id}
+                  subjectId={order.id}
                 />
               </RecordSection>
             )}

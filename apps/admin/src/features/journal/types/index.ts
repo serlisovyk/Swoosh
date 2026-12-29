@@ -6,7 +6,7 @@ export type {
   JournalRow,
   JournalRowChange,
   JournalToolbarProps,
-  OrderHistoryProps,
+  SubjectHistoryProps,
   SectionOption,
   ShownAuthor,
 } from './journal.types'

@@ -1,17 +1,17 @@
 import { useRef } from 'react'
 import { LoadFailure, Spinner } from '@swoosh/ui'
 import { useJournalQuery } from '../../queries'
-import { ORDER_HISTORY_SIZE } from '../../constants'
-import type { OrderHistoryProps } from '../../types'
+import { HISTORY_SIZE } from '../../constants'
+import type { SubjectHistoryProps } from '../../types'
 import { HistoryEntry } from './history-entry'
-import styles from './order-history.module.css'
+import styles from './subject-history.module.css'
 
-export function OrderHistory({ orderId }: OrderHistoryProps) {
+export function SubjectHistory({ subjectId }: SubjectHistoryProps) {
   const historyRef = useRef<HTMLDivElement>(null)
   const { journalPage, errorMessage, retry } = useJournalQuery({
-    subjectId: orderId,
+    subjectId,
     page: 1,
-    pageSize: ORDER_HISTORY_SIZE,
+    pageSize: HISTORY_SIZE,
   })
 
   const entries = journalPage?.items

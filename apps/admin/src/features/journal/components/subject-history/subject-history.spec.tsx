@@ -46,7 +46,7 @@ function openOrder() {
   return renderPanel('/orders/order-10214')
 }
 
-describe('OrderHistory', () => {
+describe('SubjectHistory', () => {
   beforeAll(installDialogStubs)
 
   beforeAll(installPopoverStubs)
