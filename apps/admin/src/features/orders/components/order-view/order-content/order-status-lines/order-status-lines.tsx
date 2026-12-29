@@ -1,4 +1,5 @@
-import { formatDateTime, isStaffOrder, toStatusChange } from '../../../../utils'
+import { formatDateTime } from '@/shared/utils'
+import { isStaffOrder, toStatusChange } from '../../../../utils'
 import type { OrderPartProps } from '../../../../types'
 import { StatusCell } from '../../../status-cell'
 import styles from './order-status-lines.module.css'

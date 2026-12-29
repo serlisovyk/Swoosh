@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router'
 import { ROUTES } from '@/shared/config'
-import { formatDateTime } from '../../utils'
+import { formatDateTime } from '@/shared/utils'
 import type { ListOrigin, OrderCellProps } from '../../types'
 import styles from '../../styles/order-cell.module.css'
 

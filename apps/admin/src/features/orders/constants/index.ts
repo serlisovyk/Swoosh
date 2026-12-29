@@ -1,4 +1,3 @@
-export { DATE_TIME_FORMAT } from './date-time.constants'
 export {
   OPEN_ORDER_STATUSES,
   ORDER_ACTION,

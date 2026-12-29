@@ -3,6 +3,7 @@ import {
   formatPrice,
   ORDER_STATUS_LABELS_BY_DELIVERY,
 } from '@swoosh/shared'
+import { formatDateTime } from '@/shared/utils'
 import type {
   OrderData,
   OrderStatusInfo,
@@ -10,7 +11,6 @@ import type {
   StaffOrderData,
   SumLine,
 } from '../../types'
-import { formatDateTime } from '../format-date-time'
 import { isStaffOrder } from '../is-staff-order'
 
 export function toPairRows(items: OrderData['items']): PairRow[] {
