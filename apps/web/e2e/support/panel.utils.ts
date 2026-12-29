@@ -14,3 +14,13 @@ export async function signInToPanel(page: Page) {
 
   await page.getByRole('button', { name: 'Sign in' }).click()
 }
+
+export async function openPanelSection(
+  page: Page,
+  name: string,
+  isMobile: boolean,
+) {
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+
+  await page.getByRole('link', { name, exact: true }).click()
+}
