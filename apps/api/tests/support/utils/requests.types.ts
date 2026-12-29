@@ -2,6 +2,7 @@ export interface RequestKind {
   title: string
   table: string
   list: string
+  guestList: string
   single: string
   input: string
   changeStatus: string

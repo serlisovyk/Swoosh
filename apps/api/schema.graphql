@@ -834,6 +834,41 @@ type GuestOrdersPage {
   total: Int!
 }
 
+type GuestRequest {
+  """When the request was sent"""
+  createdAt: DateTime!
+
+  """The UUID of the request"""
+  id: ID!
+
+  """Where the work on the request stands"""
+  status: RequestStatus!
+}
+
+input GuestRequestsInput {
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+
+  """Only requests with this status; null gives all except SPAM"""
+  status: RequestStatus
+}
+
+type GuestRequestsPage {
+  """The requests of this page, the newest first"""
+  items: [GuestRequest!]!
+
+  """
+  Every status with its count under the search; the chosen status does not narrow them
+  """
+  statusCounts: [RequestStatusCount!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
 type GuestReview {
   """When the review was first written"""
   createdAt: DateTime!
@@ -2687,6 +2722,22 @@ type Query {
     """Which page"""
     input: FavoritesInput!
   ): CatalogPage!
+
+  """
+  The messages of the contact form without the data of their senders, the newest first; open to anyone
+  """
+  guestContactRequests(
+    """Which status and which page"""
+    input: GuestRequestsInput!
+  ): GuestRequestsPage!
+
+  """
+  The requests for individual orders without the data of their senders, the newest first; open to anyone
+  """
+  guestIndividualOrders(
+    """Which status and which page"""
+    input: GuestRequestsInput!
+  ): GuestRequestsPage!
 
   """One order without the data of the buyer; open to anyone"""
   guestOrder(

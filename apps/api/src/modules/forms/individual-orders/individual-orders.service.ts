@@ -6,9 +6,12 @@ import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
 import { TelegramService } from '@/common/telegram'
 import {
   toNoteEntry,
+  toGuestRequest,
   toRemovalEntry,
   toRequestStatusCounts,
   toStatusEntry,
+  type GuestRequestsInput,
+  type GuestRequestsPage,
   type RequestNoteInput,
   type RequestStatusInput,
 } from '@/modules/forms/requests'
@@ -52,6 +55,14 @@ export class IndividualOrdersService {
     ])
 
     return { items, total, statusCounts: toRequestStatusCounts(counts) }
+  }
+
+  async findPageForGuest(
+    input: GuestRequestsInput,
+  ): Promise<GuestRequestsPage> {
+    const { items, total, statusCounts } = await this.findPage(input)
+
+    return { items: items.map(toGuestRequest), total, statusCounts }
   }
 
   async findById(id: string): Promise<IndividualOrder> {

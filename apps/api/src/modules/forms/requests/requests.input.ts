@@ -1,4 +1,4 @@
-import { Field, InputType } from '@nestjs/graphql'
+import { Field, InputType, OmitType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import { IsEnum, IsOptional, MaxLength } from 'class-validator'
 import { EMAIL_MAX_LENGTH } from '@swoosh/shared'
@@ -37,3 +37,8 @@ export class RequestsInput extends PaginationInput {
 
 @InputType()
 export class RequestNoteInput extends StaffNoteInput {}
+
+@InputType()
+export class GuestRequestsInput extends OmitType(RequestsInput, [
+  'search',
+] as const) {}

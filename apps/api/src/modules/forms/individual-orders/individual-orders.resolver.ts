@@ -3,7 +3,13 @@ import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
-import { RequestNoteInput, RequestStatusInput } from '@/modules/forms/requests'
+import {
+  GUEST_REQUESTS_LIMIT,
+  GuestRequestsInput,
+  GuestRequestsPage,
+  RequestNoteInput,
+  RequestStatusInput,
+} from '@/modules/forms/requests'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { IndividualOrdersService } from './individual-orders.service'
 import {
@@ -34,6 +40,19 @@ export class IndividualOrdersResolver {
     await this.individualOrdersService.create(input)
 
     return true
+  }
+
+  @Public()
+  @Throttle({ default: GUEST_REQUESTS_LIMIT })
+  @Query(() => GuestRequestsPage, {
+    description:
+      'The requests for individual orders without the data of their senders, the newest first; open to anyone',
+  })
+  guestIndividualOrders(
+    @Args('input', { description: 'Which status and which page' })
+    input: GuestRequestsInput,
+  ): Promise<GuestRequestsPage> {
+    return this.individualOrdersService.findPageForGuest(input)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

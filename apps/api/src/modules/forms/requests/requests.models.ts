@@ -1,4 +1,4 @@
-import { Field, Int, ObjectType } from '@nestjs/graphql'
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
 import { REQUEST_STATUS, type RequestStatus } from './requests.enums'
 
@@ -34,4 +34,26 @@ export class RequestsPageModel extends PageModel {
       'Every status with its count under the search; the chosen status does not narrow them',
   })
   statusCounts!: RequestStatusCount[]
+}
+
+@ObjectType()
+export class GuestRequest {
+  @Field(() => ID, { description: 'The UUID of the request' })
+  id!: string
+
+  @Field({ description: 'When the request was sent' })
+  createdAt!: Date
+
+  @Field(() => REQUEST_STATUS, {
+    description: 'Where the work on the request stands',
+  })
+  status!: RequestStatus
+}
+
+@ObjectType()
+export class GuestRequestsPage extends RequestsPageModel {
+  @Field(() => [GuestRequest], {
+    description: 'The requests of this page, the newest first',
+  })
+  items!: GuestRequest[]
 }
