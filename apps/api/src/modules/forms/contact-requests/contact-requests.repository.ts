@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { and, count, desc, eq, sql, type SQL } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  requireInsertedRow,
+  type Transaction,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import {
   toSearchFilter,
@@ -22,8 +26,13 @@ export class ContactRequestsRepository {
   async insert(
     row: ContactRequestInput,
     transaction: Transaction,
-  ): Promise<void> {
-    await transaction.insert(contactRequests).values(row)
+  ): Promise<string> {
+    const rows = await transaction
+      .insert(contactRequests)
+      .values(row)
+      .returning({ id: contactRequests.id })
+
+    return requireInsertedRow(rows, 'contact request').id
   }
 
   async findPage(

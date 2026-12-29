@@ -17,6 +17,10 @@ import {
 } from '@/modules/forms/requests'
 import type { User } from '@/modules/identity/users'
 import { JOURNAL_ACTION, JournalService } from '@/modules/platform/journal'
+import {
+  NOTIFICATION_EVENT,
+  NotificationsService,
+} from '@/modules/platform/notifications'
 import { ContactRequestsRepository } from './contact-requests.repository'
 import type {
   ContactRequestInput,
@@ -36,15 +40,20 @@ export class ContactRequestsService {
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
     private readonly journalService: JournalService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async create(input: ContactRequestInput): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      await this.contactRequestsRepository.insert(input, transaction)
+      const id = await this.contactRequestsRepository.insert(input, transaction)
 
       await this.emailService.sendContactRequest(input, transaction)
 
       await this.telegramService.sendContactRequest(transaction)
+
+      const event = NOTIFICATION_EVENT.CONTACT_REQUEST_SENT
+
+      await this.notificationsService.add({ event, subjectId: id }, transaction)
     })
   }
 
@@ -146,6 +155,8 @@ export class ContactRequestsService {
       const entry = toRemovalEntry(action, request)
 
       await this.journalService.add(entry, author, transaction)
+
+      await this.notificationsService.removeBySubject(id, transaction)
     })
   }
 }

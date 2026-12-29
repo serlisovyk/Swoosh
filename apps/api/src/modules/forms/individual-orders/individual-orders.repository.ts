@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { and, count, desc, eq, sql, type SQL } from 'drizzle-orm'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  requireInsertedRow,
+  type Transaction,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import {
   REQUEST_STATUS,
@@ -23,8 +27,13 @@ export class IndividualOrdersRepository {
   async insert(
     row: IndividualOrderInput,
     transaction: Transaction,
-  ): Promise<void> {
-    await transaction.insert(individualOrders).values(row)
+  ): Promise<string> {
+    const rows = await transaction
+      .insert(individualOrders)
+      .values(row)
+      .returning({ id: individualOrders.id })
+
+    return requireInsertedRow(rows, 'individual order').id
   }
 
   async findPage(

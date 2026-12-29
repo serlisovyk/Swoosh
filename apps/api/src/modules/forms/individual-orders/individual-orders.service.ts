@@ -17,6 +17,10 @@ import {
 } from '@/modules/forms/requests'
 import type { User } from '@/modules/identity/users'
 import { JOURNAL_ACTION, JournalService } from '@/modules/platform/journal'
+import {
+  NOTIFICATION_EVENT,
+  NotificationsService,
+} from '@/modules/platform/notifications'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
@@ -36,15 +40,23 @@ export class IndividualOrdersService {
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
     private readonly journalService: JournalService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async create(input: IndividualOrderInput): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      await this.individualOrdersRepository.insert(input, transaction)
+      const id = await this.individualOrdersRepository.insert(
+        input,
+        transaction,
+      )
 
       await this.emailService.sendIndividualOrder(input, transaction)
 
       await this.telegramService.sendIndividualOrder(transaction)
+
+      const event = NOTIFICATION_EVENT.INDIVIDUAL_ORDER_SENT
+
+      await this.notificationsService.add({ event, subjectId: id }, transaction)
     })
   }
 
@@ -152,6 +164,8 @@ export class IndividualOrdersService {
       const entry = toRemovalEntry(action, request)
 
       await this.journalService.add(entry, author, transaction)
+
+      await this.notificationsService.removeBySubject(id, transaction)
     })
   }
 }
