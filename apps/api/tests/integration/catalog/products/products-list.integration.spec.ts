@@ -10,8 +10,9 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { askAs } from '@tests/support/utils/account.utils'
+import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
+import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
 import { resetDatabase } from '@tests/support/utils/database.utils'
 import {
   countQueries,
@@ -35,7 +36,7 @@ const ADMIN_PRODUCTS = `query ($input: AdminProductsInput!) {
   }
 }`
 
-describe('list of products for the administrator', () => {
+describe('list of products for the staff', () => {
   let app: INestApplication
   let database: DatabaseService
   let cookie: string
@@ -149,14 +150,31 @@ describe('list of products for the administrator', () => {
   })
 
   test.each([
-    ['a guest', '', 'UNAUTHORIZED'],
-    ['a user', 'USER', 'FORBIDDEN'],
-    ['a manager', 'MANAGER', 'FORBIDDEN'],
-  ])('does not show the list to %s', async (_, role, code) => {
+    ['a guest', ''],
+    ['a buyer', 'USER'],
+    ['a manager', 'MANAGER'],
+  ])('shows the list to %s', async (_, role) => {
+    await create('first')
+
     if (role) await setRole(app, role)
 
     expect(await list({}, role ? cookie : '')).toMatchObject({
-      errors: [{ extensions: { code } }],
+      data: { adminProducts: { total: 1, items: [{ slug: 'first' }] } },
+    })
+  })
+
+  test('shows the list after the session ended', async () => {
+    acceptCaptcha()
+
+    const ended = await registerCustomer(app, 'gone@example.com', 'secret123')
+
+    await database.db.$client.query(
+      'delete from sessions where user_id in (select id from users where email = $1)',
+      ['gone@example.com'],
+    )
+
+    expect(await list({}, ended)).toEqual({
+      data: { adminProducts: { total: 0, items: [] } },
     })
   })
 })

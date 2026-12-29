@@ -34,13 +34,14 @@ export class ProductsResolver {
     return this.productsService.findBySlug(slug)
   }
 
-  @Roles(USER_ROLE.ADMIN)
+  @Public()
   @Query(() => ProductsPage, {
     description:
-      'Every product, withdrawn ones included, the newest first; for administrators',
+      'Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it',
   })
   adminProducts(
-    @Args('input', { description: 'Which page' }) input: AdminProductsInput,
+    @Args('input', { description: 'Which products, in what order and page' })
+    input: AdminProductsInput,
   ): Promise<Page<Product>> {
     return this.productsService.findPage(input)
   }

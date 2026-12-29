@@ -2694,10 +2694,10 @@ type Query {
   ): OrderDetailsPage!
 
   """
-  Every product, withdrawn ones included, the newest first; for administrators
+  Every product, withdrawn ones included, with the exact stock, for the admin panel; anyone may call it
   """
   adminProducts(
-    """Which page"""
+    """Which products, in what order and page"""
     input: AdminProductsInput!
   ): ProductsPage!
 
