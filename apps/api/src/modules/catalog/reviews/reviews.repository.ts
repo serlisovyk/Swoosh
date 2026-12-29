@@ -133,14 +133,14 @@ export class ReviewsRepository {
     id: string,
     userId: string,
     transaction: Transaction,
-  ): Promise<boolean> {
-    const locked = await transaction
-      .select({ id: reviews.id })
+  ): Promise<ReviewRow | undefined> {
+    const [review] = await transaction
+      .select()
       .from(reviews)
       .where(and(eq(reviews.id, id), eq(reviews.userId, userId)))
       .for('update')
 
-    return locked.length > 0
+    return review
   }
 
   async lockIdsByAuthor(

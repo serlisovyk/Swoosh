@@ -9,6 +9,10 @@ import { TelegramService } from '@/common/telegram'
 import { rethrowAsFieldErrors } from '@/common/validation'
 import { CatalogService, ProductsService } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
+import {
+  NOTIFICATION_EVENT,
+  NotificationsService,
+} from '@/modules/platform/notifications'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
 import { OrdersService } from '@/modules/sales/orders'
 import { ReviewsRepository } from './reviews.repository'
@@ -20,6 +24,7 @@ import type {
 } from './reviews.input'
 import type { MyReview, OwnReview, Review } from './reviews.models'
 import { toReviews } from './reviews.utils'
+import { REVIEW_STATUS, type ReviewStatus } from './reviews.enums'
 import {
   FIELDS_BY_CONSTRAINT,
   REVIEW_NOT_FOUND_MESSAGE,
@@ -38,6 +43,7 @@ export class ReviewsService {
     private readonly productsService: ProductsService,
     private readonly ordersService: OrdersService,
     private readonly telegramService: TelegramService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async findPublishedPage({
@@ -118,7 +124,7 @@ export class ReviewsService {
           transaction,
         )
 
-        await this.queueReviewMessage(review, transaction)
+        await this.announceReview(review, transaction)
 
         return review
       })
@@ -138,6 +144,12 @@ export class ReviewsService {
 
     const updated = await this.databaseService.db.transaction(
       async (transaction) => {
+        const before = await this.reviewsRepository.lockOwn(
+          id,
+          userId,
+          transaction,
+        )
+
         const review = await this.reviewsRepository.updateOwn(
           id,
           userId,
@@ -151,7 +163,7 @@ export class ReviewsService {
           await this.reviewPhotosService.save(id, userId, photoIds, transaction)
         }
 
-        await this.queueReviewMessage(review, transaction)
+        await this.announceReview(review, transaction, before?.status)
 
         return review
       },
@@ -162,13 +174,13 @@ export class ReviewsService {
 
   async delete(userId: string, id: string): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      const isFound = await this.reviewsRepository.lockOwn(
+      const review = await this.reviewsRepository.lockOwn(
         id,
         userId,
         transaction,
       )
 
-      if (!isFound) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
+      if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
 
       await this.reviewPhotosService.save(id, userId, [], transaction)
       await this.reviewsRepository.delete(id, transaction)
@@ -187,9 +199,10 @@ export class ReviewsService {
     await this.reviewPhotosService.discard(reviewIds, userId, transaction)
   }
 
-  private async queueReviewMessage(
-    { productId, rating }: ReviewRow,
+  private async announceReview(
+    { id, productId, rating }: ReviewRow,
     transaction: Transaction,
+    statusBefore?: ReviewStatus,
   ): Promise<void> {
     const [product] = await this.productsService.findNames(
       [productId],
@@ -201,6 +214,16 @@ export class ReviewsService {
     const message = { productName: product.name, rating }
 
     await this.telegramService.sendReview(message, transaction)
+
+    if (statusBefore === REVIEW_STATUS.PENDING) return
+
+    const notification = {
+      event: NOTIFICATION_EVENT.REVIEW_PENDING,
+      subjectId: id,
+      subjectName: product.name,
+    }
+
+    await this.notificationsService.add(notification, transaction)
   }
 
   private async loadOwnReview(row: ReviewRow): Promise<OwnReview> {
