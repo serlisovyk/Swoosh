@@ -192,6 +192,7 @@ describe('OrderPayment', () => {
     { paymentStatus: null },
     { paymentStatus: 'REFUNDING' },
     { paymentStatus: 'REFUNDED' },
+    { status: 'SENT' },
     { status: 'CANCELLED' },
   ])('adds nothing to an order with %j', async (changes) => {
     await renderReturned(answerOrder(changes))
