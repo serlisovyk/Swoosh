@@ -11,6 +11,23 @@ export interface FilterOption {
   label: string
 }
 
+export interface StatusCount {
+  status: string
+  count: number
+}
+
+export interface StatusTabOption extends FilterOption {
+  status: string | undefined
+}
+
+export interface StatusTabsParts {
+  options: StatusTabOption[]
+  statusCounts: StatusCount[] | undefined
+  chosen: string
+  getHref: (changes: ListChanges) => string
+  leftOutOfAll?: string
+}
+
 export interface LinkTab {
   label: string
   href: string

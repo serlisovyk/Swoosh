@@ -1,11 +1,10 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
-import { LinkTabs, ListFooter, ListNotice } from '@/shared/list'
+import { LinkTabs, ListFooter, ListNotice, toStatusTabs } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
 import { useOrdersAddress, useOrdersPage } from '../../hooks'
-import { toStatusTabs } from '../../utils'
-import { ORDERS_PAGE_SIZE } from '../../constants'
+import { ORDERS_PAGE_SIZE, STATUS_OPTIONS } from '../../constants'
 import { ORDER_COLUMNS } from '../../constants/order-columns.constants'
 import { OrderToolbar } from './order-toolbar'
 import styles from './order-list.module.css'
@@ -40,7 +39,12 @@ export function OrderList() {
     retry,
   } = useOrdersPage(address, page, isGuest)
 
-  const tabs = toStatusTabs(statusCounts, address.status, getHref)
+  const tabs = toStatusTabs({
+    options: STATUS_OPTIONS,
+    statusCounts,
+    chosen: address.status,
+    getHref,
+  })
 
   const hasNoOrders =
     isEmpty && !hasFilters && tabs.every((tab) => tab.count === 0)

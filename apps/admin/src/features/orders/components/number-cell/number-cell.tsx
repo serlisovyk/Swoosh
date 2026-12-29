@@ -3,7 +3,7 @@ import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '@/shared/record'
 import { formatDateTime } from '@/shared/utils'
 import type { OrderCellProps } from '../../types'
-import styles from '../../styles/order-cell.module.css'
+import styles from '@/shared/list/styles/row-cell.module.css'
 
 export function NumberCell({ order }: OrderCellProps) {
   const { id, number, createdAt } = order

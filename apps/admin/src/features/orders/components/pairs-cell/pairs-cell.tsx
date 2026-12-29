@@ -1,8 +1,8 @@
 import { SHOWN_PHOTOS } from '../../constants'
 import type { OrderCellProps } from '../../types'
 import { PairPhoto } from '../pair-photo'
-import cellStyles from '../../styles/order-cell.module.css'
 import styles from './pairs-cell.module.css'
+import cellStyles from '@/shared/list/styles/row-cell.module.css'
 
 export function PairsCell({ order }: OrderCellProps) {
   const { items } = order

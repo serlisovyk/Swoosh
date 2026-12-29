@@ -1,7 +1,7 @@
 import type { PairRowProps } from '../../types'
 import { PairPhoto } from '../pair-photo'
-import cellStyles from '../../styles/order-cell.module.css'
 import styles from './pair-cell.module.css'
+import cellStyles from '@/shared/list/styles/row-cell.module.css'
 
 export function PairCell({ pair }: PairRowProps) {
   const { name, color, size } = pair

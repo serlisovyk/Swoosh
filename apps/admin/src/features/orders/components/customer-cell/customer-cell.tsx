@@ -1,7 +1,7 @@
+import { HIDDEN_TEXT } from '@/shared/constants'
 import { isStaffOrder } from '../../utils'
-import { HIDDEN_TEXT } from '../../constants'
 import type { OrderCellProps } from '../../types'
-import styles from '../../styles/order-cell.module.css'
+import styles from '@/shared/list/styles/row-cell.module.css'
 
 export function CustomerCell({ order }: OrderCellProps) {
   if (!isStaffOrder(order)) return HIDDEN_TEXT

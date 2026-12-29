@@ -9,4 +9,7 @@ export type {
   ListNoticeProps,
   NothingFoundProps,
   SearchFieldProps,
+  StatusCount,
+  StatusTabOption,
+  StatusTabsParts,
 } from './list.types'

@@ -1,8 +1,8 @@
 import { DELIVERY_METHOD_LABELS, toAddressLine } from '@swoosh/shared'
+import { HIDDEN_TEXT } from '@/shared/constants'
 import { DeliveryMethod } from '@/shared/graphql/generated'
 import { RecordSection } from '@/shared/record'
 import { isStaffOrder } from '../../../../utils'
-import { HIDDEN_TEXT } from '../../../../constants'
 import type { OrderPartProps } from '../../../../types'
 
 export function OrderDelivery({ order }: OrderPartProps) {

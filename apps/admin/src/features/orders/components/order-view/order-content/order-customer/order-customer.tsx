@@ -1,6 +1,6 @@
+import { HIDDEN_TEXT } from '@/shared/constants'
 import { RecordSection } from '@/shared/record'
 import { isStaffOrder } from '../../../../utils'
-import { HIDDEN_TEXT } from '../../../../constants'
 import type { OrderPartProps } from '../../../../types'
 import styles from './order-customer.module.css'
 

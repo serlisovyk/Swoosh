@@ -4,7 +4,6 @@ export {
   toGuestOrdersInput,
   toOrdersInput,
 } from './orders-address'
-export { toStatusTabs } from './status-tabs'
 export {
   isOpenOrder,
   toActionTexts,

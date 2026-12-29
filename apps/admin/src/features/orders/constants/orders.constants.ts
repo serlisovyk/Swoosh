@@ -7,6 +7,7 @@ import {
   PaymentStatus,
 } from '@/shared/graphql/generated'
 import { ALL_OPTION } from '@/shared/list'
+import type { StatusTone } from '@/shared/types'
 import type {
   DeliveryOption,
   PaymentLabels,
@@ -14,8 +15,6 @@ import type {
   SortOption,
   StatusOption,
 } from '../types'
-
-export const HIDDEN_TEXT = 'Hidden'
 
 export const ORDERS_PAGE_SIZE = 20
 
@@ -48,6 +47,13 @@ export const STATUS_OPTIONS: StatusOption[] = [
     status: OrderStatus.CANCELLED,
   },
 ]
+
+export const ORDER_STATUS_TONES: Record<OrderStatus, StatusTone> = {
+  [OrderStatus.PROCESSING]: 'orange',
+  [OrderStatus.SENT]: 'blue',
+  [OrderStatus.COMPLETED]: 'green',
+  [OrderStatus.CANCELLED]: 'grey',
+}
 
 export const PAYMENT_LABELS: PaymentLabels = {
   [PaymentStatus.PAID]: 'Paid online',

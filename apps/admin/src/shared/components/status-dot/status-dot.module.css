@@ -1,0 +1,32 @@
+.status {
+  --dot-size: 7px;
+  --dot-gap: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dot-gap);
+
+  &::before {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background-color: var(--color-grey);
+    content: '';
+  }
+
+  &[data-tone='orange']::before {
+    background-color: var(--color-burnt-orange);
+  }
+
+  &[data-tone='blue']::before {
+    background-color: var(--color-blue);
+  }
+
+  &[data-tone='green']::before {
+    background-color: var(--color-green);
+  }
+
+  &[data-tone='red']::before {
+    background-color: var(--color-dark-red);
+  }
+}
