@@ -1,8 +1,7 @@
 import { HIDDEN_TEXT } from '@/shared/constants'
-import { RecordSection } from '@/shared/record'
+import { RecordContacts, RecordSection } from '@/shared/record'
 import { isStaffOrder } from '../../../../utils'
 import type { OrderPartProps } from '../../../../types'
-import styles from './order-customer.module.css'
 
 export function OrderCustomer({ order }: OrderPartProps) {
   if (!isStaffOrder(order)) {
@@ -17,15 +16,11 @@ export function OrderCustomer({ order }: OrderPartProps) {
 
   return (
     <RecordSection title="Customer">
-      <p>
-        {firstName} {lastName}
-      </p>
-      <a href={`mailto:${email}`} className={styles.link}>
-        {email}
-      </a>
-      <a href={`tel:${phone}`} className={styles.link}>
-        {phone}
-      </a>
+      <RecordContacts
+        name={`${firstName} ${lastName}`}
+        email={email}
+        phone={phone}
+      />
     </RecordSection>
   )
 }

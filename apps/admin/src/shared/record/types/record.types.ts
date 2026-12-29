@@ -22,6 +22,12 @@ export interface RecordColumnsProps {
   side: ReactNode
 }
 
+export interface RecordContactsProps {
+  name: string
+  email: string
+  phone?: string | undefined
+}
+
 export interface RecordSectionProps extends PropsWithChildren {
   title: string
 }

@@ -1,7 +1,12 @@
 import { useRef } from 'react'
 import { SubjectHistory } from '@/features/journal'
 import { Page } from '@/shared/components'
-import { RecordColumns, RecordHead, RecordSection } from '@/shared/record'
+import {
+  RecordColumns,
+  RecordHead,
+  RecordSection,
+  RecordText,
+} from '@/shared/record'
 import { isStaffOrder } from '../../../utils'
 import type { OrderPartProps } from '../../../types'
 import { OrderActions } from './order-actions'
@@ -12,7 +17,6 @@ import { OrderPairs } from './order-pairs'
 import { OrderPayment } from './order-payment'
 import { OrderStatusLines } from './order-status-lines'
 import { OrderSums } from './order-sums'
-import styles from './order-content.module.css'
 
 export function OrderContent({ order }: OrderPartProps) {
   const stateRef = useRef<HTMLDivElement>(null)
@@ -35,7 +39,7 @@ export function OrderContent({ order }: OrderPartProps) {
             <OrderSums order={order} />
             {isStaffOrder(order) && order.comment && (
               <RecordSection title="Comment of the buyer">
-                <p className={styles.comment}>{order.comment}</p>
+                <RecordText>{order.comment}</RecordText>
               </RecordSection>
             )}
             {isStaffOrder(order) && (

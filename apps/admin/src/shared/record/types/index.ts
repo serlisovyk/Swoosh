@@ -2,6 +2,7 @@ export type {
   BackLinkProps,
   ListOrigin,
   RecordColumnsProps,
+  RecordContactsProps,
   RecordHeadProps,
   RecordNotFoundProps,
   RecordPendingProps,
