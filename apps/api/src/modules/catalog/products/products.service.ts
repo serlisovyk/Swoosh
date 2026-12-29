@@ -1,16 +1,14 @@
-import { randomUUID } from 'node:crypto'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
-import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
+import { rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesService } from '@/modules/catalog/categories'
 import type { User } from '@/modules/identity/users'
+import { ProductColorsService } from './product-colors.service'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 import type {
   AdminProductsInput,
-  ColorInput,
   ProductInput,
   StockChangeInput,
   StockInput,
@@ -18,7 +16,6 @@ import type {
 } from './products.input'
 import type { Product, ProductPhoto, ProductSize } from './products.models'
 import {
-  findLeftOutSizeIds,
   findMainPhoto,
   toChangedSizes,
   toReturnedSizes,
@@ -48,6 +45,7 @@ export class ProductsService {
     private readonly productPhotosService: ProductPhotosService,
     private readonly productRatingsRepository: ProductRatingsRepository,
     private readonly productsJournalService: ProductsJournalService,
+    private readonly productColorsService: ProductColorsService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -150,7 +148,7 @@ export class ProductsService {
       .transaction(async (transaction) => {
         const productId = await this.productsRepository.insert(row, transaction)
 
-        await this.saveColors(productId, colors, transaction)
+        await this.productColorsService.save(productId, colors, transaction)
 
         await this.productsJournalService.recordCreation(
           productId,
@@ -182,7 +180,9 @@ export class ProductsService {
 
         await this.productsRepository.update(id, changes, transaction)
 
-        if (colors) await this.saveColors(id, colors, transaction)
+        if (colors) {
+          await this.productColorsService.save(id, colors, transaction)
+        }
 
         if (photos) {
           await this.productPhotosService.save(id, photos, transaction)
@@ -229,50 +229,6 @@ export class ProductsService {
     await this.productsRepository.saveStocks(changedRows, transaction)
 
     return changedRows
-  }
-
-  private async saveColors(
-    productId: string,
-    colors: ColorInput[],
-    transaction: Transaction,
-  ): Promise<void> {
-    const savedRows = await this.productsRepository.findColorSizes(
-      [productId],
-      transaction,
-    )
-
-    const ownIds = savedRows.map(({ color }) => color.id)
-
-    const keptIds = colors.flatMap(({ id }) => (id ? [id] : []))
-
-    const isEachOwn = keptIds.every((id) => ownIds.includes(id))
-    const isEachOnce = new Set(keptIds).size === keptIds.length
-
-    if (!isEachOwn || !isEachOnce) {
-      throw new ValidationException({ colors: FIELD_ERROR_CODE.INVALID })
-    }
-
-    const colorsToSave = colors.map(({ id, name, hex, sizes }) => ({
-      id: id ?? randomUUID(),
-      name,
-      hex,
-      sizes,
-    }))
-
-    const removedStocks = await this.productsRepository.removeSizes(
-      findLeftOutSizeIds(savedRows, colorsToSave),
-      transaction,
-    )
-
-    if (removedStocks.some((stock) => stock > 0)) {
-      throw new ValidationException({ colors: FIELD_ERROR_CODE.INVALID })
-    }
-
-    await this.productsRepository.replaceColors(
-      productId,
-      colorsToSave,
-      transaction,
-    )
   }
 
   private async loadFirstProduct(rows: ProductRow[]): Promise<Product> {

@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common'
 import { CategoriesModule } from '@/modules/catalog/categories'
 import { PhotosModule } from '@/modules/platform/photos'
 import { ProductsResolver } from './products.resolver'
+import { ProductColorsService } from './product-colors.service'
 import { ProductsService } from './products.service'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
@@ -14,6 +15,7 @@ import { ProductPhotosService, ProductPhotosRepository } from './photos'
   providers: [
     ProductsResolver,
     ProductsService,
+    ProductColorsService,
     ProductsJournalService,
     ProductPhotosService,
     ProductsRepository,
