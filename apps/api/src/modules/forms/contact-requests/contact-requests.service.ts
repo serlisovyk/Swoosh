@@ -2,10 +2,13 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow } from '@/common/pagination'
+import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
 import { TelegramService } from '@/common/telegram'
 import {
+  toNoteEntry,
   toRequestStatusCounts,
   toStatusEntry,
+  type RequestNoteInput,
   type RequestStatusInput,
 } from '@/modules/forms/requests'
 import type { User } from '@/modules/identity/users'
@@ -84,6 +87,36 @@ export class ContactRequestsService {
 
       return Object.assign(before, { status })
     })
+  }
+
+  async changeNote(
+    id: string,
+    { note, version }: RequestNoteInput,
+    author: User,
+  ): Promise<ContactRequest> {
+    await this.databaseService.db.transaction(async (transaction) => {
+      const request = await this.contactRequestsRepository.lockById(
+        id,
+        transaction,
+      )
+
+      if (!request) {
+        throw new NotFoundException(CONTACT_REQUEST_NOT_FOUND_MESSAGE)
+      }
+
+      checkNoteVersion(request.noteVersion, version)
+
+      await this.contactRequestsRepository.saveNote(id, note, transaction)
+
+      if (!isNoteChanged(request.note, note)) return
+
+      const action = JOURNAL_ACTION.CONTACT_REQUEST_NOTE_CHANGED
+      const entry = toNoteEntry(action, request)
+
+      await this.journalService.add(entry, author, transaction)
+    })
+
+    return this.findById(id)
   }
 
   async delete(id: string): Promise<void> {

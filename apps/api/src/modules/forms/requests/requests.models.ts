@@ -2,6 +2,22 @@ import { Field, Int, ObjectType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
 import { REQUEST_STATUS, type RequestStatus } from './requests.enums'
 
+@ObjectType({ isAbstract: true })
+export class NotedRequestModel {
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'What the staff noted about the request, never shown to its sender; null when nothing',
+  })
+  note!: string | null
+
+  @Field(() => Int, {
+    description:
+      'Grows with each save of the note; a change of the note takes it',
+  })
+  noteVersion!: number
+}
+
 @ObjectType()
 export class RequestStatusCount {
   @Field(() => REQUEST_STATUS, { description: 'A status' })

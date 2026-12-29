@@ -3,7 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
-import { RequestStatusInput } from '@/modules/forms/requests'
+import { RequestNoteInput, RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { IndividualOrdersService } from './individual-orders.service'
 import {
@@ -69,6 +69,20 @@ export class IndividualOrdersResolver {
     input: RequestStatusInput,
   ): Promise<IndividualOrder> {
     return this.individualOrdersService.changeStatus(id, input, user)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => IndividualOrder, {
+    description:
+      'Saves, changes or removes the note of the staff on a request for an individual order; for managers and administrators',
+  })
+  changeIndividualOrderNote(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+    @Args('input', { description: 'The note and the version that was read' })
+    input: RequestNoteInput,
+  ): Promise<IndividualOrder> {
+    return this.individualOrdersService.changeNote(id, input, user)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

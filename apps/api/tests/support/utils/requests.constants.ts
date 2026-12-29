@@ -9,6 +9,8 @@ export const REQUEST_KINDS: RequestKind[] = [
     input: 'IndividualOrdersInput',
     changeStatus: 'changeIndividualOrderStatus',
     statusAction: 'INDIVIDUAL_ORDER_STATUS_CHANGED',
+    changeNote: 'changeIndividualOrderNote',
+    noteAction: 'INDIVIDUAL_ORDER_NOTE_CHANGED',
     namesFoundByPhone: ['first'],
   },
   {
@@ -19,6 +21,8 @@ export const REQUEST_KINDS: RequestKind[] = [
     input: 'ContactRequestsInput',
     changeStatus: 'changeContactRequestStatus',
     statusAction: 'CONTACT_REQUEST_STATUS_CHANGED',
+    changeNote: 'changeContactRequestNote',
+    noteAction: 'CONTACT_REQUEST_NOTE_CHANGED',
     namesFoundByPhone: [],
   },
 ]

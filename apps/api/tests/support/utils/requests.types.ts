@@ -6,6 +6,8 @@ export interface RequestKind {
   input: string
   changeStatus: string
   statusAction: string
+  changeNote: string
+  noteAction: string
   namesFoundByPhone: string[]
 }
 

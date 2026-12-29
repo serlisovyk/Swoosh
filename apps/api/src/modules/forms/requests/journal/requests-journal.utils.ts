@@ -20,6 +20,15 @@ export function toStatusEntry(
   return { ...toRequestSubject(request), action, changes: [change] }
 }
 
+export function toNoteEntry(
+  action: JournalAction,
+  request: JournaledRequest,
+): NewJournalEntry {
+  const note = { field: JOURNAL_FIELD.NOTE, before: null, after: null }
+
+  return { ...toRequestSubject(request), action, changes: [note] }
+}
+
 function toRequestSubject({ id, createdAt }: JournaledRequest) {
   const [date, time = ''] = createdAt.toISOString().split('T')
 

@@ -3,7 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
-import { RequestStatusInput } from '@/modules/forms/requests'
+import { RequestNoteInput, RequestStatusInput } from '@/modules/forms/requests'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { ContactRequestsService } from './contact-requests.service'
 import {
@@ -65,6 +65,20 @@ export class ContactRequestsResolver {
     @Args('input', { description: 'The new status' }) input: RequestStatusInput,
   ): Promise<ContactRequest> {
     return this.contactRequestsService.changeStatus(id, input, user)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Mutation(() => ContactRequest, {
+    description:
+      'Saves, changes or removes the note of the staff on a message of the contact form; for managers and administrators',
+  })
+  changeContactRequestNote(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+    @Args('input', { description: 'The note and the version that was read' })
+    input: RequestNoteInput,
+  ): Promise<ContactRequest> {
+    return this.contactRequestsService.changeNote(id, input, user)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

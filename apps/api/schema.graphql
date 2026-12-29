@@ -643,6 +643,14 @@ type ContactRequest {
   """The name of the sender"""
   name: String!
 
+  """
+  What the staff noted about the request, never shown to its sender; null when nothing
+  """
+  note: String
+
+  """Grows with each save of the note; a change of the note takes it"""
+  noteVersion: Int!
+
   """Where the work on the message stands"""
   status: RequestStatus!
 }
@@ -898,6 +906,14 @@ type IndividualOrder {
 
   """The name of the sender"""
   name: String!
+
+  """
+  What the staff noted about the request, never shown to its sender; null when nothing
+  """
+  note: String
+
+  """Grows with each save of the note; a change of the note takes it"""
+  noteVersion: Int!
 
   """The phone number, digits only"""
   phone: String!
@@ -1187,6 +1203,17 @@ type Mutation {
     input: CartItemQuantityInput!
   ): Cart!
 
+  """
+  Saves, changes or removes the note of the staff on a message of the contact form; for managers and administrators
+  """
+  changeContactRequestNote(
+    """The UUID of the record"""
+    id: ID!
+
+    """The note and the version that was read"""
+    input: RequestNoteInput!
+  ): ContactRequest!
+
   """Sets the status of a message; for managers and administrators"""
   changeContactRequestStatus(
     """The UUID of the record"""
@@ -1195,6 +1222,17 @@ type Mutation {
     """The new status"""
     input: RequestStatusInput!
   ): ContactRequest!
+
+  """
+  Saves, changes or removes the note of the staff on a request for an individual order; for managers and administrators
+  """
+  changeIndividualOrderNote(
+    """The UUID of the record"""
+    id: ID!
+
+    """The note and the version that was read"""
+    input: RequestNoteInput!
+  ): IndividualOrder!
 
   """Sets the status of a request; for managers and administrators"""
   changeIndividualOrderStatus(
@@ -2815,6 +2853,16 @@ input RequestEmailChangeInput {
 
   """An email address, kept in lower case"""
   email: String!
+}
+
+input RequestNoteInput {
+  """The note of the staff, plain text; null removes it, left out keeps it"""
+  note: String
+
+  """
+  The version of the note that was read; a note changed since is not replaced
+  """
+  version: Int!
 }
 
 input RequestPasswordResetInput {

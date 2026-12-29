@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, count, desc, eq, type SQL } from 'drizzle-orm'
+import { and, count, desc, eq, sql, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import {
@@ -87,6 +87,17 @@ export class ContactRequestsRepository {
     await transaction
       .update(contactRequests)
       .set({ status })
+      .where(eq(contactRequests.id, id))
+  }
+
+  async saveNote(
+    id: string,
+    note: string | null | undefined,
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
+      .update(contactRequests)
+      .set({ note, noteVersion: sql`${contactRequests.noteVersion} + 1` })
       .where(eq(contactRequests.id, id))
   }
 

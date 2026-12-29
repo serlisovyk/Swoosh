@@ -3,6 +3,7 @@ import { Transform } from 'class-transformer'
 import { IsEnum, IsOptional, MaxLength } from 'class-validator'
 import { EMAIL_MAX_LENGTH } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { StaffNoteInput } from '@/common/staff-note'
 import { trimText } from '@/shared/utils'
 import { REQUEST_STATUS, type RequestStatus } from './requests.enums'
 
@@ -33,3 +34,6 @@ export class RequestsInput extends PaginationInput {
   @MaxLength(EMAIL_MAX_LENGTH)
   search?: string | null
 }
+
+@InputType()
+export class RequestNoteInput extends StaffNoteInput {}

@@ -103,3 +103,17 @@ export function readRequest(
 
   return askAs(app, cookie, query, { id })
 }
+
+export function changeRequestNote(
+  app: INestApplication,
+  cookie: string,
+  { changeNote }: RequestKind,
+  id: string,
+  input: object,
+): Promise<unknown> {
+  const query = `mutation ($id: ID!, $input: RequestNoteInput!) {
+    ${changeNote}(id: $id, input: $input) { note noteVersion }
+  }`
+
+  return askAs(app, cookie, query, { id, input })
+}

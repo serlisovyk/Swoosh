@@ -1,12 +1,13 @@
 import { Field, ID, ObjectType } from '@nestjs/graphql'
 import {
+  NotedRequestModel,
   REQUEST_STATUS,
   RequestsPageModel,
   type RequestStatus,
 } from '@/modules/forms/requests'
 
 @ObjectType()
-export class ContactRequest {
+export class ContactRequest extends NotedRequestModel {
   @Field(() => ID, { description: 'The UUID of the message' })
   id!: string
 

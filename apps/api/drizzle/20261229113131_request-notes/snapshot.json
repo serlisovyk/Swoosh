@@ -1,0 +1,149 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "75fbff52-b2c5-4087-977a-559ed993e601",
+  "prevIds": [
+    "ac7d6fd7-6371-4824-9383-3a56779a8d44"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "contact_requests",
+        "note"
+      ],
+      "writes": [
+        "s|col|public.contact_requests.note",
+        "n|col|public.contact_requests.note",
+        "e|col|public.contact_requests.note"
+      ],
+      "reads": [
+        "n|tbl|public.contact_requests",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "contact_requests",
+        "note_version"
+      ],
+      "writes": [
+        "s|col|public.contact_requests.note_version",
+        "n|col|public.contact_requests.note_version",
+        "e|col|public.contact_requests.note_version"
+      ],
+      "reads": [
+        "n|tbl|public.contact_requests",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "individual_orders",
+        "note"
+      ],
+      "writes": [
+        "s|col|public.individual_orders.note",
+        "n|col|public.individual_orders.note",
+        "e|col|public.individual_orders.note"
+      ],
+      "reads": [
+        "n|tbl|public.individual_orders",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "individual_orders",
+        "note_version"
+      ],
+      "writes": [
+        "s|col|public.individual_orders.note_version",
+        "n|col|public.individual_orders.note_version",
+        "e|col|public.individual_orders.note_version"
+      ],
+      "reads": [
+        "n|tbl|public.individual_orders",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contact_requests",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contact_requests",
+        "name": "note_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "individual_orders",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "individual_orders",
+        "name": "note_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
