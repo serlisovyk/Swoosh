@@ -39,3 +39,5 @@ export interface ReviewsAnswerParts {
   items?: object[]
   total?: number
 }
+
+export type NotificationOverrides = Record<string, unknown>

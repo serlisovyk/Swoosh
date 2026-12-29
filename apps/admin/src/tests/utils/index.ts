@@ -92,3 +92,9 @@ export {
   type,
 } from './stock.utils'
 export { setTabHidden } from './visibility.utils'
+export {
+  createNotification,
+  createNotificationsAnswer,
+  openNotifications,
+  stubNotificationsApi,
+} from './notifications.utils'

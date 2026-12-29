@@ -1,0 +1,48 @@
+.link {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --item-padding: 10px 8px 10px 24px;
+  --item-gap: 2px;
+  --item-radius: 6px;
+  --dot-size: 7px;
+  --dot-offset: 8px;
+
+  position: relative;
+  display: grid;
+  gap: var(--item-gap);
+  padding: var(--item-padding);
+  border-radius: var(--item-radius);
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+
+  &[data-unread] {
+    font-weight: var(--font-weight-medium);
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: var(--dot-offset);
+      width: var(--dot-size);
+      height: var(--dot-size);
+      border-radius: 50%;
+      background-color: var(--color-light-orange);
+      content: '';
+      translate: 0 -50%;
+    }
+  }
+}
+
+.hidden {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.time {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-small);
+  color: var(--color-dark-grey);
+}

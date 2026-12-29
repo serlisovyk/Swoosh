@@ -1,0 +1,24 @@
+fragment NotificationFields on Notification {
+  id
+  createdAt
+  event
+  subjectId
+  subjectName
+  isRead
+}
+
+query Notifications($input: NotificationsInput!) {
+  notifications(input: $input) {
+    items {
+      ...NotificationFields
+    }
+  }
+}
+
+mutation MarkNotificationRead($id: Int!) {
+  markNotificationRead(id: $id)
+}
+
+mutation MarkAllNotificationsRead($upTo: Int!) {
+  markAllNotificationsRead(upTo: $upTo)
+}

@@ -5,6 +5,7 @@ export type {
   JournalOverrides,
   LeadOverrides,
   LeadsAnswerParts,
+  NotificationOverrides,
   OrderOverrides,
   OrdersAnswerParts,
   ProductOverrides,

@@ -1,0 +1,25 @@
+.list {
+  --list-gap: 12px;
+
+  display: grid;
+  gap: var(--list-gap);
+}
+
+.markAll {
+  justify-self: end;
+}
+
+.items {
+  --item-gap: 2px;
+
+  display: grid;
+  gap: var(--item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+  text-align: center;
+}

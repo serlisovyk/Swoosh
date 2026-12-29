@@ -6,7 +6,7 @@ import { UNREAD_POLL_INTERVAL_MS } from '../constants'
 export function useUnreadCountQuery() {
   const isHidden = useDocumentHidden()
 
-  const { data, previousData } = useQuery(
+  const { data, previousData, refetch } = useQuery(
     UnreadNotificationCountDocument,
     isHidden
       ? skipToken
@@ -18,5 +18,12 @@ export function useUnreadCountQuery() {
 
   const shownData = data ?? previousData
 
-  return { unreadCount: shownData?.unreadNotificationCount ?? 0 }
+  async function reloadUnreadCount() {
+    await refetch().catch(() => {})
+  }
+
+  return {
+    unreadCount: shownData?.unreadNotificationCount ?? 0,
+    reloadUnreadCount,
+  }
 }
