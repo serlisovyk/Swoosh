@@ -1,6 +1,6 @@
 # Printing an order (MY-983)
 
-Date: 2026-12-29 · Status: built, not yet approved
+Date: 2026-12-29 · Status: approved
 
 Adds "Print" to the [page of an order](2026-12-27-admin-order-page-design.md). The sheet goes into
 the parcel, so the buyer reads it. The browser makes the paper or the PDF: no library, no new route.
