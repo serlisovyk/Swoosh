@@ -1,5 +1,3 @@
-import { sql, type SQL } from 'drizzle-orm'
-import { products } from '../products.tables'
 import { findReadyPhotos, toProductRating } from '../products.utils'
 import type { ProductGender } from '../products.enums'
 import { CATEGORY_MISSING_MESSAGE } from '../products.constants'
@@ -59,8 +57,4 @@ export function toOfferedGenders(onSale: ProductGender[]): ProductGender[] {
   return OFFERED_GENDERS.filter((offered) =>
     GENDERS_BY_FILTER[offered].some((gender) => onSale.includes(gender)),
   )
-}
-
-export function toNameSimilarity(search: string): SQL {
-  return sql`word_similarity(${search}, ${products.name})`
 }

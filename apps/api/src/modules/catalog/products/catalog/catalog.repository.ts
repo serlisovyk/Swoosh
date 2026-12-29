@@ -21,16 +21,15 @@ import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ProductRatingsRepository } from '../product-ratings.repository'
 import { productColors, products, productSizes } from '../products.tables'
+import { isNamedLike, toNameSimilarity } from '../products-search.utils'
 import type { ProductGender } from '../products.enums'
 import type { ProductRow } from '../products.types'
 import type { ProductsInput } from './catalog.input'
-import { toNameSimilarity } from './catalog.utils'
 import { PRODUCT_SORT } from './catalog.enums'
 import {
   FILTER_OPTIONS_MAX,
   GENDERS_BY_FILTER,
   ORDER_BY_SORT,
-  SEARCH_SIMILARITY,
 } from './catalog.constants'
 import type { ColorOfCatalogProduct, PriceRange } from './catalog.types'
 
@@ -265,7 +264,7 @@ export class CatalogRepository {
     }
 
     if (search) {
-      conditions.push(gte(toNameSimilarity(search), SEARCH_SIMILARITY))
+      conditions.push(isNamedLike(search))
     }
 
     return and(...conditions, this.toColorSizeFilter(input))
