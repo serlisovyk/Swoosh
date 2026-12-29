@@ -16,6 +16,7 @@ export type {
   OrderPartProps,
   OrderPendingProps,
   OrderSectionProps,
+  OrderStatusInfo,
   PairRow,
   PairRowProps,
   PaymentCellProps,

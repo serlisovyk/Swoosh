@@ -1,9 +1,15 @@
 import {
   formatDeliveryPrice,
   formatPrice,
-  ORDER_STATUS_LABELS,
+  ORDER_STATUS_LABELS_BY_DELIVERY,
 } from '@swoosh/shared'
-import type { OrderData, PairRow, StaffOrderData, SumLine } from '../../types'
+import type {
+  OrderData,
+  OrderStatusInfo,
+  PairRow,
+  StaffOrderData,
+  SumLine,
+} from '../../types'
 import { formatDateTime } from '../format-date-time'
 import { isStaffOrder } from '../is-staff-order'
 
@@ -39,11 +45,12 @@ export function toSumLines(order: OrderData): SumLine[] {
 }
 
 export function toStatusChange(
-  status: OrderData['status'],
+  { status, deliveryMethod }: OrderStatusInfo,
   changedAt: string,
   author: StaffOrderData['statusChangedBy'],
 ): string {
-  const change = `${ORDER_STATUS_LABELS[status]} ${formatDateTime(changedAt)}`
+  const label = ORDER_STATUS_LABELS_BY_DELIVERY[deliveryMethod][status]
+  const change = `${label} ${formatDateTime(changedAt)}`
 
   if (!author) return change
 

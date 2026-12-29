@@ -7,6 +7,7 @@ import {
   test,
 } from '@jest/globals'
 import { cleanup, screen, within } from '@testing-library/react'
+import { DeliveryMethod, OrderStatus } from '@/shared/graphql/generated'
 import type { OrderOverrides } from '@/tests/types'
 import {
   createAdminItem,
@@ -85,6 +86,22 @@ describe('OrderContent', () => {
     )
 
     expect(main.getByText(line)).toBeDefined()
+  })
+
+  test('names a sent pickup order ready for pickup', async () => {
+    const main = within(
+      await openOrder({
+        deliveryMethod: DeliveryMethod.PICKUP,
+        status: OrderStatus.SENT,
+        statusChangedAt: new Date('2026-12-28T14:10:00').toISOString(),
+      }),
+    )
+
+    expect(main.getByText('Ready for pickup')).toBeDefined()
+    expect(
+      main.getByText(/^Ready for pickup Dec 28, 2026, 2:10\sPM$/),
+    ).toBeDefined()
+    expect(main.queryByText(/^Sent/)).toBeNull()
   })
 
   test('shows the pairs with their prices and sums', async () => {

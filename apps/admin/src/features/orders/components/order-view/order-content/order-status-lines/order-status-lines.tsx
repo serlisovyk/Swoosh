@@ -4,7 +4,7 @@ import { StatusCell } from '../../../status-cell'
 import styles from './order-status-lines.module.css'
 
 export function OrderStatusLines({ order }: OrderPartProps) {
-  const { status, createdAt } = order
+  const { createdAt } = order
 
   return (
     <div className={styles.lines}>
@@ -14,7 +14,7 @@ export function OrderStatusLines({ order }: OrderPartProps) {
       </p>
       {isStaffOrder(order) && order.statusChangedAt && (
         <p className={styles.change}>
-          {toStatusChange(status, order.statusChangedAt, order.statusChangedBy)}
+          {toStatusChange(order, order.statusChangedAt, order.statusChangedBy)}
         </p>
       )}
     </div>

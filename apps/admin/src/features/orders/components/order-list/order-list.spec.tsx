@@ -14,6 +14,7 @@ import {
   waitFor,
   within,
 } from '@testing-library/react'
+import { DeliveryMethod, OrderStatus } from '@/shared/graphql/generated'
 import {
   createOrder,
   createOrderItem,
@@ -93,6 +94,20 @@ describe('OrderList', () => {
 
     expect(within(row).getByText('and 2 more')).toBeDefined()
     expect(row.querySelector('img')).toBeNull()
+  })
+
+  test.each([
+    [DeliveryMethod.COURIER, 'Sent'],
+    [DeliveryMethod.PICKUP, 'Ready for pickup'],
+  ])('names a sent %s order "%s"', async (deliveryMethod, label) => {
+    const order = createOrder({ deliveryMethod, status: OrderStatus.SENT })
+    stubOrdersApi(createOrdersAnswer({ items: [order] }))
+
+    renderPanel('/orders')
+
+    const row = await findRow('10214')
+
+    expect(within(row).getByText(label)).toBeDefined()
   })
 
   test.each([

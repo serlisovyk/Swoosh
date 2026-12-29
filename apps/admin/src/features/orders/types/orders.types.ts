@@ -25,6 +25,8 @@ export type StaffOrderData = AdminOrderQuery['adminOrder']
 
 export type OrderData = StaffOrderData | GuestOrderQuery['guestOrder']
 
+export type OrderStatusInfo = Pick<OrderData, 'status' | 'deliveryMethod'>
+
 export type PairItem = StaffOrderData['items'][number]
 
 export type OrderAction = (typeof ORDER_ACTION)[keyof typeof ORDER_ACTION]
@@ -134,7 +136,7 @@ export interface OrderCellProps {
 }
 
 export interface StatusCellProps {
-  order: Pick<OrderRow, 'status'>
+  order: OrderStatusInfo
 }
 
 export interface PaymentCellProps {
