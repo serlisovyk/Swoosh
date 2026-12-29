@@ -15,15 +15,20 @@ undone. Under the sums stands the history of the order: its latest entries of th
 each a list with tabs by status, a search and pages. A request opens on its own page with the whole
 text, the contacts, the status, the note of the staff and its history; it can be deleted for good.
 
-The journal is another section: who changed orders, products and requests, and what, with filters by
-person and by section, all kept in the address. A manager reads orders and requests, an
-administrator everything.
+"Reviews" has tabs for the pending, published and rejected ones, a card with the product, the stars,
+the text, the photos and the author, and "Publish" and "Reject". A review that changed while it was
+read is shown anew and asked to be checked again.
+
+The journal is another section: who changed orders, products, requests and reviews, and what, with
+filters by person and by section, all kept in the address. A manager reads orders, requests and
+reviews, an administrator everything.
 
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
-are off. A request shows a guest only its date and status, and opens nothing. The journal and the
-history are for the staff.
+and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
+review that is not published a guest sees only the product, the stars and the dates. The journal and
+the history are for the staff.
 
 The session is the one of the storefront, so logging out here logs out there too.
 

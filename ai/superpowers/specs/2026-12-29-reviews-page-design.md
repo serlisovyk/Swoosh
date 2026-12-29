@@ -1,6 +1,6 @@
 # Checking reviews in the panel (MY-995)
 
-Date: 2026-12-29 · Status: draft
+Date: 2026-12-29 · Status: approved
 
 The second half of stage 10 of the [admin panel](2026-12-27-admin-panel-design.md). The API of
 [reviews](2026-12-24-reviews-design.md), [their photos](2026-12-24-review-photos-design.md) and

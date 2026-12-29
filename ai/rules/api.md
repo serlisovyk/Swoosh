@@ -97,7 +97,7 @@ A request goes one way: resolver or controller, service, repository.
 - A change of the staff or of the shop writes to the journal with `JournalService`, inside the
   transaction of the change. A change without a difference writes nothing.
 - An entry holds no free text that may name a buyer: only the fact that it changed. A request is
-  named by when it was sent, never by its sender.
+  named by when it was sent, never by its sender, and a review by its product.
 - A new section or action gets its values in `journal.enums.ts`, `journal.constants.ts` and a
   migration.
 - A script writes no entries: the demo data puts `MutedJournalService` in place of the service.
