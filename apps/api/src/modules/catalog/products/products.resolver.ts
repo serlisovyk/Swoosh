@@ -7,10 +7,10 @@ import {
   ResolveField,
   Resolver,
 } from '@nestjs/graphql'
-import { Public } from '@/common/access'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { Roles, USER_ROLE } from '@/modules/identity/users'
+import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { ProductsService } from './products.service'
 import {
   AdminProductsInput,
@@ -50,9 +50,10 @@ export class ProductsResolver {
     description: 'Creates a product with no stock; for administrators',
   })
   createProduct(
+    @CurrentUser() user: User,
     @Args('input', { description: 'The new product' }) input: ProductInput,
   ): Promise<Product> {
-    return this.productsService.create(input)
+    return this.productsService.create(input, user)
   }
 
   @Roles(USER_ROLE.ADMIN)
@@ -60,11 +61,12 @@ export class ProductsResolver {
     description: 'Changes the sent fields of a product; for administrators',
   })
   updateProduct(
+    @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', { description: 'The fields to change' })
     input: UpdateProductInput,
   ): Promise<Product> {
-    return this.productsService.update(id, input)
+    return this.productsService.update(id, input, user)
   }
 
   @Roles(USER_ROLE.ADMIN)

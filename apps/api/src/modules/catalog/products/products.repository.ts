@@ -29,6 +29,19 @@ export class ProductsRepository {
       .where(eq(products.id, id))
   }
 
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<ProductRow | undefined> {
+    const [row] = await transaction
+      .select()
+      .from(products)
+      .where(eq(products.id, id))
+      .for('no key update')
+
+    return row
+  }
+
   findNames(ids: string[], transaction?: Transaction): Promise<ProductName[]> {
     const executor = transaction ?? this.databaseService.db
 
@@ -117,14 +130,11 @@ export class ProductsRepository {
     id: string,
     changes: Partial<NewProductRow>,
     transaction: Transaction,
-  ): Promise<boolean> {
-    const updated = await transaction
+  ): Promise<void> {
+    await transaction
       .update(products)
       .set({ ...changes, id })
       .where(eq(products.id, id))
-      .returning({ id: products.id })
-
-    return updated.length > 0
   }
 
   async removeSizes(

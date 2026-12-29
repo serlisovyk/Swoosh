@@ -5,6 +5,7 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
 import { CategoriesService } from '@/modules/catalog/categories'
+import type { User } from '@/modules/identity/users'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 import type {
@@ -36,6 +37,7 @@ import type {
   SizeWithProduct,
   TakenStock,
 } from './products.types'
+import { ProductsJournalService } from './journal'
 import { ProductPhotosService } from './photos'
 
 @Injectable()
@@ -45,6 +47,7 @@ export class ProductsService {
     private readonly categoriesService: CategoriesService,
     private readonly productPhotosService: ProductPhotosService,
     private readonly productRatingsRepository: ProductRatingsRepository,
+    private readonly productsJournalService: ProductsJournalService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -132,12 +135,22 @@ export class ProductsService {
     return { items: await this.loadProducts(items), total }
   }
 
-  async create({ colors, ...row }: ProductInput): Promise<Product> {
+  async create(
+    { colors, ...row }: ProductInput,
+    author: User | null,
+  ): Promise<Product> {
     const id = await this.databaseService.db
       .transaction(async (transaction) => {
         const productId = await this.productsRepository.insert(row, transaction)
 
         await this.saveColors(productId, colors, transaction)
+
+        await this.productsJournalService.recordCreation(
+          productId,
+          row,
+          author,
+          transaction,
+        )
 
         return productId
       })
@@ -149,22 +162,30 @@ export class ProductsService {
   async update(
     id: string,
     { colors, photos, ...changes }: UpdateProductInput,
+    author: User | null,
   ): Promise<Product> {
     await this.databaseService.db
       .transaction(async (transaction) => {
-        const isFound = await this.productsRepository.update(
+        const before = await this.productsJournalService.lockSnapshot(
           id,
-          changes,
           transaction,
         )
 
-        if (!isFound) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+        if (!before) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+
+        await this.productsRepository.update(id, changes, transaction)
 
         if (colors) await this.saveColors(id, colors, transaction)
 
         if (photos) {
           await this.productPhotosService.save(id, photos, transaction)
         }
+
+        await this.productsJournalService.recordChanges(
+          before,
+          author,
+          transaction,
+        )
       })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 

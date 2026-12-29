@@ -35,7 +35,7 @@ async function createProduct(
   const products = app.get(ProductsService)
   const input = await toInput(ProductInput, toProductFields(seed, categoryId))
 
-  const created = await createMissing(() => products.create(input))
+  const created = await createMissing(() => products.create(input, null))
 
   if (!created) return false
 
@@ -50,7 +50,7 @@ async function createProduct(
 
   const isWithdrawn = seed.isWithdrawn ?? false
 
-  await products.update(created.id, { photos, isWithdrawn })
+  await products.update(created.id, { photos, isWithdrawn }, null)
   await app.get(LocalJobsService).run()
 
   return true

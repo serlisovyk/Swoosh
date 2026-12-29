@@ -25,7 +25,12 @@ export async function readEntries(
 }
 
 function isJournal(reply: unknown): reply is JournalReply {
-  return typeof reply === 'object' && reply !== null && 'data' in reply
+  return (
+    typeof reply === 'object' &&
+    reply !== null &&
+    'data' in reply &&
+    reply.data !== null
+  )
 }
 
 export async function forgetJournal(app: INestApplication): Promise<void> {

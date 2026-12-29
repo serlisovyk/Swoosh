@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { asc, eq, inArray, sql } from 'drizzle-orm'
-import { DatabaseService, requireInsertedRow } from '@/common/database'
+import {
+  DatabaseService,
+  type Transaction,
+  requireInsertedRow,
+} from '@/common/database'
 import { categories } from './categories.tables'
 import type { Category } from './categories.models'
 import { CATEGORIES_LIMIT } from './categories.constants'
@@ -18,11 +22,10 @@ export class CategoriesRepository {
       .limit(CATEGORIES_LIMIT)
   }
 
-  findByIds(ids: string[]): Promise<Category[]> {
-    return this.databaseService.db
-      .select()
-      .from(categories)
-      .where(inArray(categories.id, ids))
+  findByIds(ids: string[], transaction?: Transaction): Promise<Category[]> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor.select().from(categories).where(inArray(categories.id, ids))
   }
 
   async findBySlug(slug: string): Promise<Category | undefined> {

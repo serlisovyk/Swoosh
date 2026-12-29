@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
+import type { Transaction } from '@/common/database'
 import { rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesRepository } from './categories.repository'
 import type { CategoryInput, UpdateCategoryInput } from './categories.input'
@@ -17,8 +18,8 @@ export class CategoriesService {
     return this.categoriesRepository.findAll()
   }
 
-  findByIds(ids: string[]): Promise<Category[]> {
-    return this.categoriesRepository.findByIds(ids)
+  findByIds(ids: string[], transaction?: Transaction): Promise<Category[]> {
+    return this.categoriesRepository.findByIds(ids, transaction)
   }
 
   async findBySlug(slug: string): Promise<Category> {
