@@ -127,9 +127,10 @@ export class PaymentEventsService {
     const isCancelled = order.status === ORDER_STATUS.CANCELLED
 
     await this.orderPaymentService.changePaymentStatus(
-      order.id,
+      order,
       isCancelled ? PAYMENT_STATUS.REFUNDING : PAYMENT_STATUS.PAID,
       transaction,
+      null,
     )
 
     if (isCancelled) {

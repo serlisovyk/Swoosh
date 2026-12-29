@@ -27,6 +27,23 @@ export function toStatusEntry(
   }
 }
 
+export function toPaymentEntry(
+  before: OrderRow,
+  after: OrderRow,
+): NewJournalEntry {
+  const payment = {
+    field: JOURNAL_FIELD.PAYMENT_STATUS,
+    before: before.paymentStatus,
+    after: after.paymentStatus,
+  }
+
+  return {
+    ...toOrderSubject(after),
+    action: JOURNAL_ACTION.ORDER_PAYMENT_CHANGED,
+    changes: [payment],
+  }
+}
+
 function toOrderSubject({ id, number }: OrderRow) {
   return { subjectId: id, subjectName: String(number) }
 }

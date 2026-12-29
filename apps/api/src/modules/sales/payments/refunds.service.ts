@@ -90,19 +90,25 @@ export class RefundsService {
   }
 
   private async startRefund(
-    { id, status }: OrderRow,
+    order: OrderRow,
     author: User,
     transaction: Transaction,
     reason?: string | null,
   ): Promise<void> {
     await this.orderPaymentService.changePaymentStatus(
-      id,
+      order,
       PAYMENT_STATUS.REFUNDING,
       transaction,
+      author,
     )
 
-    if (isCancellable(status)) {
-      await this.orderPaymentService.cancel(id, author, transaction, reason)
+    if (isCancellable(order.status)) {
+      await this.orderPaymentService.cancel(
+        order.id,
+        author,
+        transaction,
+        reason,
+      )
     }
   }
 
@@ -149,9 +155,10 @@ export class RefundsService {
       if (!status || status === order.paymentStatus) return
 
       await this.orderPaymentService.changePaymentStatus(
-        order.id,
+        order,
         status,
         transaction,
+        null,
       )
     })
   }

@@ -7,9 +7,11 @@ import {
 } from '@/common/email'
 import { TelegramService } from '@/common/telegram'
 import type { User } from '@/modules/identity/users'
+import { JournalService } from '@/modules/platform/journal'
 import { OrderStatusService } from './order-status.service'
 import { OrderPaymentRepository } from './order-payment.repository'
 import { OrdersRepository } from './orders.repository'
+import { toPaymentEntry } from './order-journal.utils'
 import { toOrderSums } from './orders.utils'
 import { PAYMENT_STATUS, type PaymentStatus } from './orders.enums'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
@@ -23,6 +25,7 @@ export class OrderPaymentService {
     private readonly orderStatusService: OrderStatusService,
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
+    private readonly journalService: JournalService,
   ) {}
 
   async findId(proof: OrderProof, user: User | undefined): Promise<string> {
@@ -58,17 +61,27 @@ export class OrderPaymentService {
   }
 
   async changePaymentStatus(
-    id: string,
+    before: OrderRow,
     status: PaymentStatus,
     transaction: Transaction,
+    author: User | null,
   ): Promise<void> {
     const order = await this.orderPaymentRepository.savePaymentStatus(
-      id,
+      before.id,
       status,
       transaction,
     )
 
     if (!order) return
+
+    const isJournaled =
+      status !== before.paymentStatus && status !== PAYMENT_STATUS.PAID
+
+    if (isJournaled) {
+      const entry = toPaymentEntry(before, order)
+
+      await this.journalService.add(entry, author, transaction)
+    }
 
     if (status === PAYMENT_STATUS.PAID) {
       await this.tellOfPayment(order, PAYMENT_LETTER.PAID, transaction)
