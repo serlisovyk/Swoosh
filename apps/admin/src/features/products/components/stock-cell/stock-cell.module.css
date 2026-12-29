@@ -1,0 +1,4 @@
+.soldOut {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-red);
+}

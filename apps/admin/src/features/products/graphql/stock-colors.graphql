@@ -1,0 +1,11 @@
+fragment StockColors on Product {
+  colors {
+    id
+    name
+    sizes {
+      id
+      size
+      stock
+    }
+  }
+}

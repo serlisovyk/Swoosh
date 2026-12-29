@@ -70,3 +70,12 @@ export {
   stubGuestReviewsApi,
   stubReviewsApi,
 } from './reviews.utils'
+export {
+  BOOTS_ID,
+  createColors,
+  createProduct,
+  createProductPhoto,
+  createProductsAnswer,
+  findProductRow,
+  stubProductsApi,
+} from './products.utils'

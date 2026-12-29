@@ -47,6 +47,7 @@ describe('Shell', () => {
       ['Orders', '/orders'],
       ['Leads', '/leads'],
       ['Reviews', '/reviews'],
+      ['Products', '/products'],
       ['Categories', '/categories'],
       ['Journal', '/journal'],
     ])

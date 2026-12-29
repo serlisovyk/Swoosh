@@ -23,6 +23,12 @@ export const MENU_GROUPS: MenuGroup[] = [
     title: 'Catalog',
     links: [
       {
+        label: 'Products',
+        href: ROUTES.PRODUCTS,
+        icon: 'package',
+        viewers: CATALOG_VIEWERS,
+      },
+      {
         label: 'Categories',
         href: ROUTES.CATEGORIES,
         icon: 'layers',

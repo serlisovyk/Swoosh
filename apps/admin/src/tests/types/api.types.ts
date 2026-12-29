@@ -8,6 +8,10 @@ export type LeadOverrides = Record<string, unknown>
 
 export type ReviewOverrides = Record<string, unknown>
 
+export type ProductOverrides = Record<string, unknown>
+
+export type ColorStocks = Record<string, Record<number, number>>
+
 export interface ApiCall {
   url: string
   operationName: string

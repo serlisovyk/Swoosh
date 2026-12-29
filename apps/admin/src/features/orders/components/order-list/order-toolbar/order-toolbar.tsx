@@ -6,7 +6,7 @@ import {
   SORT_OPTIONS,
 } from '../../../constants'
 import type { OrderToolbarProps } from '../../../types'
-import styles from './order-toolbar.module.css'
+import styles from '@/shared/list/styles/toolbar.module.css'
 
 export function OrderToolbar({
   address,

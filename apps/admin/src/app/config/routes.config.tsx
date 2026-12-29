@@ -9,6 +9,7 @@ import { LeadsPage } from '@/pages/leads-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrdersPage } from '@/pages/orders-page'
+import { ProductsPage } from '@/pages/products-page'
 import { ReviewsPage } from '@/pages/reviews-page'
 import { SignInPage } from '@/pages/sign-in-page'
 import { ROUTES } from '@/shared/config'
@@ -30,6 +31,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
         { path: ROUTES.REVIEWS, element: <ReviewsPage /> },
         { path: ROUTES.JOURNAL, element: <JournalPage /> },
+        { path: ROUTES.PRODUCTS, element: <ProductsPage /> },
         { path: ROUTES.CATEGORIES, element: <CategoriesPage /> },
         {
           path: ROUTES.LEADS,

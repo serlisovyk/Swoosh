@@ -1,0 +1,25 @@
+query AdminProducts($input: AdminProductsInput!) {
+  adminProducts(input: $input) {
+    total
+    items {
+      id
+      slug
+      name
+      gender
+      price
+      oldPrice
+      isWithdrawn
+      category {
+        id
+        name
+      }
+      photos {
+        fileId
+        sizes {
+          url
+        }
+      }
+      ...StockColors
+    }
+  }
+}

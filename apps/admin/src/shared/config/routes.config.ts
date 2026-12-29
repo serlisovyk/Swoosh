@@ -3,6 +3,7 @@ export const ROUTES = {
   ORDERS: '/orders',
   ORDER: (id: string) => `/orders/${id}`,
   REVIEWS: '/reviews',
+  PRODUCTS: '/products',
   CATEGORIES: '/categories',
   JOURNAL: '/journal',
   LEADS: '/leads',
