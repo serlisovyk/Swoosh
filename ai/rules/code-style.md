@@ -20,9 +20,10 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   `return` and is typed `string | undefined`. No nested ternaries, no `??` inside a ternary, no
   ternary that is itself returned: use a guard.
 - A long condition, a calculation or an awaited value gets a named `const` before the `return`.
-- A limit, a repeated value and a regular expression are named constants, not literals in the middle
-  of the code. A text of an error or a log used once is written in place; a subject of a letter and
-  an identifier, such as a key, a path or the name of a job, stay constants.
+- A limit, a repeated value, a regular expression and an object of fixed values, such as
+  `NO_ORDER_FILTERS`, are named constants, not literals in the middle of the code. A text of an
+  error or a log used once is written in place; a subject of a letter and an identifier, such as a
+  key, a path or the name of a job, stay constants.
 - **No comments in code**: TypeScript, TSX, CSS, tests and configuration files. Names and small
   functions say what the code does; a lasting reason goes to a rule, `ai/map.md` or a decision
   record. The exceptions are the version after a pinned action in a GitHub workflow, which update
@@ -65,7 +66,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - `interface` for the shape of an object, `type` for unions and derived types.
 - An object shape in a signature or a field has a name; it is not written inline, also inside
   `Promise<…>`. The `params` of a page come from its route: `RoutePageProps<'ARTICLE'>['params']`. A
-  type with something added is an `interface` that extends it, not `Type & { … }`.
+  type with something added is an `interface` that extends it, not `Type & { … }`. A part of a type
+  is named in the types file too: `OrderActionTarget`, not `Pick<OrderData, 'id'>` in the signature.
 - No `enum`: an `as const` object and a union type derived from it. Its keys are UPPER_SNAKE_CASE,
   as its name: `TOAST_TYPE.SUCCESS`, not `TOAST_TYPE.success`. A GraphQL enum is such an object
   passed to `registerEnumType`, with the object in `@Field(() => SIZE)`.

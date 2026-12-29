@@ -85,6 +85,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   from the address, goes back and forth between the old and the new ones and asks the API each time.
 - A change goes through `useMutation` inside a hook in `queries/` of its feature, as in the
   storefront.
+- What an object was at some time, such as the author of a journal entry, is asked for without its
+  `id`: by the `id` Apollo keeps one copy, and every entry would show the name read last.
 
 ## Data in the storefront
 

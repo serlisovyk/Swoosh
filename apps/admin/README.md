@@ -9,12 +9,16 @@ of the staff. The way back leads to the same list.
 
 The page of an order marks it as sent, or ready for pickup, completes and cancels it, and for an
 administrator returns the money of an order paid online. Each action asks first and can not be
-undone.
+undone. Under the sums stands the history of the order: its latest entries of the journal.
+
+The journal is the other section: who changed orders and products, and what, with filters by person
+and by section, all kept in the address. A role that reads one section, as a manager does, has no
+filter by it.
 
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
-are off.
+are off. The journal and the history of an order are for the staff.
 
 The session is the one of the storefront, so logging out here logs out there too.
 
