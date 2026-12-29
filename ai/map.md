@@ -52,6 +52,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../contact-requests`     | Questions from the contact form, a letter about each    |
 | `.../individual-orders`    | Requests for a pair that the catalog does not have      |
 | `.../forms/newsletter`     | Addresses left in the newsletter form                   |
+| `.../platform/journal`     | Who changed orders and products, and what               |
 | `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
