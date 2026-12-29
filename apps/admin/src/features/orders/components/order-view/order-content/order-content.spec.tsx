@@ -7,7 +7,12 @@ import {
   test,
 } from '@jest/globals'
 import { cleanup, screen, within } from '@testing-library/react'
-import { DeliveryMethod, OrderStatus } from '@/shared/graphql/generated'
+import {
+  DeliveryMethod,
+  OrderStatus,
+  PaymentMethod,
+  PaymentStatus,
+} from '@/shared/graphql/generated'
 import type { OrderOverrides } from '@/tests/types'
 import {
   createAdminItem,
@@ -220,12 +225,51 @@ describe('OrderContent', () => {
   })
 
   test.each([
-    ['ONLINE', 'PAID', 'PROCESSING', 'Paid online', null],
-    ['ONLINE', 'UNPAID', 'PROCESSING', 'Not paid', null],
-    ['ONLINE', 'REFUND_FAILED', 'CANCELLED', 'Refund failed', null],
-    ['CASH', null, 'PROCESSING', 'Cash', 'To pay: $139'],
-    ['CARD_ON_RECEIPT', null, 'PROCESSING', 'Card on receipt', 'To pay: $139'],
-    ['CASH', null, 'COMPLETED', 'Cash', null],
+    [
+      PaymentMethod.ONLINE,
+      PaymentStatus.PAID,
+      OrderStatus.PROCESSING,
+      'Paid online',
+      null,
+    ],
+    [
+      PaymentMethod.ONLINE,
+      PaymentStatus.UNPAID,
+      OrderStatus.PROCESSING,
+      'Not paid',
+      null,
+    ],
+    [
+      PaymentMethod.ONLINE,
+      PaymentStatus.REFUND_FAILED,
+      OrderStatus.CANCELLED,
+      'Refund failed',
+      null,
+    ],
+    [PaymentMethod.CASH, null, OrderStatus.PROCESSING, 'Cash', 'To pay: $139'],
+    [
+      PaymentMethod.CARD_ON_RECEIPT,
+      null,
+      OrderStatus.PROCESSING,
+      'Card on receipt',
+      'To pay: $139',
+    ],
+    [PaymentMethod.CASH, null, OrderStatus.SENT, 'Cash', 'To pay: $139'],
+    [
+      PaymentMethod.CARD_ON_RECEIPT,
+      null,
+      OrderStatus.SENT,
+      'Card on receipt',
+      'To pay: $139',
+    ],
+    [
+      PaymentMethod.ONLINE,
+      PaymentStatus.PAID,
+      OrderStatus.SENT,
+      'Paid online',
+      null,
+    ],
+    [PaymentMethod.CASH, null, OrderStatus.COMPLETED, 'Cash', null],
   ])(
     'shows the payment %s %s of an order %s',
     async (paymentMethod, paymentStatus, status, label, due) => {
