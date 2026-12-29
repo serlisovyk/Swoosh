@@ -17,4 +17,9 @@ export interface NewJournalEntry {
 
 export type JournalRow = typeof journalEntries.$inferSelect
 
+export type JournalAuthorColumns = Pick<
+  JournalRow,
+  'authorId' | 'authorName' | 'authorRole'
+>
+
 export type NewJournalRow = typeof journalEntries.$inferInsert

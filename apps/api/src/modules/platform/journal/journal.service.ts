@@ -4,8 +4,13 @@ import { toPageWindow, type Page } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { JournalRepository } from './journal.repository'
 import type { JournalInput } from './journal.input'
-import type { JournalEntry } from './journal.models'
-import { toJournalEntry, toJournalFilter, toJournalRow } from './journal.utils'
+import type { JournalAuthor, JournalEntry } from './journal.models'
+import {
+  toJournalAuthor,
+  toJournalEntry,
+  toJournalFilter,
+  toJournalRow,
+} from './journal.utils'
 import { JOURNAL_SECTIONS_BY_ROLE } from './journal.constants'
 import type { NewJournalEntry } from './journal.types'
 
@@ -29,6 +34,18 @@ export class JournalService {
     const rows = entries.map((entry) => toJournalRow(entry, author))
 
     return this.journalRepository.insert(rows, transaction)
+  }
+
+  async findAuthors({ role }: User): Promise<JournalAuthor[]> {
+    const rows = await this.journalRepository.findAuthors(
+      JOURNAL_SECTIONS_BY_ROLE[role],
+    )
+
+    const authors = rows.flatMap((row) => toJournalAuthor(row) ?? [])
+
+    return authors.toSorted((first, second) =>
+      first.name.localeCompare(second.name),
+    )
   }
 
   async findPage(

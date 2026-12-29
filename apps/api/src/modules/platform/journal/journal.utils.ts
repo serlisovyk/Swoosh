@@ -2,10 +2,11 @@ import { and, eq, inArray, type SQL } from 'drizzle-orm'
 import type { User } from '@/modules/identity/users'
 import { journalEntries } from './journal.tables'
 import type { JournalInput } from './journal.input'
-import type { JournalEntry } from './journal.models'
+import type { JournalAuthor, JournalEntry } from './journal.models'
 import type { JournalSection } from './journal.enums'
 import { SECTION_BY_ACTION } from './journal.constants'
 import type {
+  JournalAuthorColumns,
   JournalRow,
   NewJournalEntry,
   NewJournalRow,
@@ -24,16 +25,23 @@ export function toJournalRow(
   }
 }
 
+export function toJournalAuthor({
+  authorId,
+  authorName,
+  authorRole,
+}: JournalAuthorColumns): JournalAuthor | null {
+  if (!authorId || !authorName || !authorRole) return null
+
+  return { id: authorId, name: authorName, role: authorRole }
+}
+
 export function toJournalEntry({
   authorId,
   authorName,
   authorRole,
   ...entry
 }: JournalRow): JournalEntry {
-  const author =
-    authorId && authorName && authorRole
-      ? { id: authorId, name: authorName, role: authorRole }
-      : null
+  const author = toJournalAuthor({ authorId, authorName, authorRole })
 
   return { ...entry, author }
 }

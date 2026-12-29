@@ -4,11 +4,20 @@ import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { JournalService } from './journal.service'
 import { JournalInput } from './journal.input'
-import { JournalEntry, JournalPage } from './journal.models'
+import { JournalAuthor, JournalEntry, JournalPage } from './journal.models'
 
 @Resolver()
 export class JournalResolver {
   constructor(private readonly journalService: JournalService) {}
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Query(() => [JournalAuthor], {
+    description:
+      'Who has an entry in the journal, by name; for the manager, who gets the people of orders only, and the administrator',
+  })
+  journalAuthors(@CurrentUser() user: User): Promise<JournalAuthor[]> {
+    return this.journalService.findAuthors(user)
+  }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => JournalPage, {

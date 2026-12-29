@@ -940,8 +940,25 @@ type IndividualOrdersPage {
 
 """What was done"""
 enum JournalAction {
+  """The note of the staff on an order was saved or removed"""
+  ORDER_NOTE_CHANGED
+
+  """
+  The money of an order is being returned, is returned or could not be returned
+  """
+  ORDER_PAYMENT_CHANGED
+
   """An order moved to another status"""
   ORDER_STATUS_CHANGED
+
+  """The fields of a product were changed"""
+  PRODUCT_CHANGED
+
+  """A product was made"""
+  PRODUCT_CREATED
+
+  """The stock of sizes of one product was changed"""
+  PRODUCT_STOCK_CHANGED
 }
 
 type JournalAuthor {
@@ -1004,8 +1021,62 @@ enum JournalField {
   """A reason was given; its text stays with the order"""
   CANCELLATION_REASON
 
+  """The name of the category"""
+  CATEGORY
+
+  """The colors and their sizes; not kept"""
+  COLORS
+
+  """The country where a pair is made"""
+  COUNTRY
+
+  """The text about a product; not kept"""
+  DESCRIPTION
+
+  """Whom a pair is made for, as ProductGender"""
+  GENDER
+
+  """The mark of a hit"""
+  IS_HIT
+
+  """The mark of a new product"""
+  IS_NEW
+
+  """Whether a product is taken off sale"""
+  IS_WITHDRAWN
+
+  """The material of a pair"""
+  MATERIAL
+
+  """The name of a product"""
+  NAME
+
+  """The note of the staff; its text stays with the order"""
+  NOTE
+
+  """The price before the discount, in whole cents"""
+  OLD_PRICE
+
+  """The payment status of an order, as PaymentStatus"""
+  PAYMENT_STATUS
+
+  """The photos and their texts; not kept"""
+  PHOTOS
+
+  """The price of a pair, in whole cents"""
+  PRICE
+
+  """The year a model was released"""
+  RELEASE_YEAR
+
+  """The part of the address that names a product"""
+  SLUG
+
   """The status of an order, as OrderStatus"""
   STATUS
+
+  """How many pairs of one size there are; detail names it"""
+  STOCK
 }
 
 input JournalInput {
@@ -2561,6 +2632,11 @@ type Query {
     """The page to read and what to look for"""
     input: JournalInput!
   ): JournalPage!
+
+  """
+  Who has an entry in the journal, by name; for the manager, who gets the people of orders only, and the administrator
+  """
+  journalAuthors: [JournalAuthor!]!
 
   """The signed-in user"""
   me: User!

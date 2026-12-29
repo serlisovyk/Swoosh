@@ -1,9 +1,14 @@
 import { Injectable } from '@nestjs/common'
-import { desc, type SQL } from 'drizzle-orm'
+import { and, desc, inArray, isNotNull, type SQL } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
-import type { Page, PageWindow } from '@/common/pagination'
+import { MAX_PAGE_SIZE, type Page, type PageWindow } from '@/common/pagination'
 import { journalEntries } from './journal.tables'
-import type { JournalRow, NewJournalRow } from './journal.types'
+import type { JournalSection } from './journal.enums'
+import type {
+  JournalAuthorColumns,
+  JournalRow,
+  NewJournalRow,
+} from './journal.types'
 
 @Injectable()
 export class JournalRepository {
@@ -11,6 +16,17 @@ export class JournalRepository {
 
   async insert(rows: NewJournalRow[], transaction: Transaction): Promise<void> {
     await transaction.insert(journalEntries).values(rows)
+  }
+
+  findAuthors(sections: JournalSection[]): Promise<JournalAuthorColumns[]> {
+    const { authorId, authorName, authorRole, section, id } = journalEntries
+
+    return this.databaseService.db
+      .selectDistinctOn([authorId], { authorId, authorName, authorRole })
+      .from(journalEntries)
+      .where(and(inArray(section, sections), isNotNull(authorId)))
+      .orderBy(authorId, desc(id))
+      .limit(MAX_PAGE_SIZE)
   }
 
   async findPage(
