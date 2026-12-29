@@ -1,5 +1,5 @@
 import { ROUTES } from '@/shared/config'
-import { JournalSection } from '@/shared/graphql/generated'
+import { JournalAction, JournalSection } from '@/shared/graphql/generated'
 import { formatDateTime } from '@/shared/utils'
 import { REQUEST_SUBJECTS } from '../../constants'
 import type { JournalRow, SubjectLink } from '../../types'
@@ -34,5 +34,12 @@ export function toSubjectLink({
     }
   }
 
-  return { label: subjectName, href: undefined }
+  const isLinkedCategory =
+    section === JournalSection.CATEGORIES &&
+    action !== JournalAction.CATEGORY_DELETED
+
+  return {
+    label: subjectName,
+    href: isLinkedCategory ? ROUTES.CATEGORIES : undefined,
+  }
 }

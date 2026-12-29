@@ -1,0 +1,78 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "37184af7-604f-4291-ad9b-e63a3d2fdda4",
+  "prevIds": [
+    "22c13db6-512c-4936-b371-7dc8af2b758b"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_action"
+      ],
+      "writes": [
+        "s|enum|public.journal_action"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_section"
+      ],
+      "writes": [
+        "s|enum|public.journal_section"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_action\"]",
+      "set": {
+        "values": [
+          "ORDER_STATUS_CHANGED",
+          "ORDER_PAYMENT_CHANGED",
+          "ORDER_NOTE_CHANGED",
+          "PRODUCT_CREATED",
+          "PRODUCT_CHANGED",
+          "PRODUCT_STOCK_CHANGED",
+          "INDIVIDUAL_ORDER_STATUS_CHANGED",
+          "INDIVIDUAL_ORDER_NOTE_CHANGED",
+          "INDIVIDUAL_ORDER_DELETED",
+          "CONTACT_REQUEST_STATUS_CHANGED",
+          "CONTACT_REQUEST_NOTE_CHANGED",
+          "CONTACT_REQUEST_DELETED",
+          "REVIEW_STATUS_CHANGED",
+          "CATEGORY_CREATED",
+          "CATEGORY_CHANGED",
+          "CATEGORY_DELETED"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_section\"]",
+      "set": {
+        "values": [
+          "ORDERS",
+          "PRODUCTS",
+          "REQUESTS",
+          "REVIEWS",
+          "CATEGORIES"
+        ]
+      }
+    }
+  ]
+}

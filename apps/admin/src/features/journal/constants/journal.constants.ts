@@ -37,6 +37,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.PRODUCTS]: 'Products',
   [JournalSection.REQUESTS]: 'Requests',
   [JournalSection.REVIEWS]: 'Reviews',
+  [JournalSection.CATEGORIES]: 'Categories',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -54,6 +55,9 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: 'Message changed',
   [JournalAction.CONTACT_REQUEST_DELETED]: 'Message deleted',
   [JournalAction.REVIEW_STATUS_CHANGED]: 'Review status changed',
+  [JournalAction.CATEGORY_CREATED]: 'Category created',
+  [JournalAction.CATEGORY_CHANGED]: 'Category changed',
+  [JournalAction.CATEGORY_DELETED]: 'Category deleted',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -96,6 +100,7 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.COLORS]: 'Colors',
   [JournalField.PHOTOS]: 'Photos',
   [JournalField.STOCK]: 'Stock',
+  [JournalField.POSITION]: 'Place',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {

@@ -6,6 +6,11 @@ describe('toSectionOptions', () => {
   test('offers every section to an administrator', () => {
     expect(toSectionOptions(UserRole.ADMIN)).toEqual([
       { value: '', label: 'All', section: undefined },
+      {
+        value: 'categories',
+        label: 'Categories',
+        section: JournalSection.CATEGORIES,
+      },
       { value: 'orders', label: 'Orders', section: JournalSection.ORDERS },
       {
         value: 'products',

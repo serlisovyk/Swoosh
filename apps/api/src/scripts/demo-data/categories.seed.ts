@@ -12,7 +12,7 @@ export async function seedCategories(
   for (const { name, slug } of seeds) {
     const input = await toInput(CategoryInput, { name, slug })
 
-    await createMissing(() => categories.create(input))
+    await createMissing(() => categories.create(input, null))
   }
 
   const saved = await categories.findAll()

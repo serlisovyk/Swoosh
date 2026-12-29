@@ -5,6 +5,7 @@ export const JOURNAL_SECTION = {
   PRODUCTS: 'PRODUCTS',
   REQUESTS: 'REQUESTS',
   REVIEWS: 'REVIEWS',
+  CATEGORIES: 'CATEGORIES',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -21,6 +22,9 @@ export const JOURNAL_ACTION = {
   CONTACT_REQUEST_NOTE_CHANGED: 'CONTACT_REQUEST_NOTE_CHANGED',
   CONTACT_REQUEST_DELETED: 'CONTACT_REQUEST_DELETED',
   REVIEW_STATUS_CHANGED: 'REVIEW_STATUS_CHANGED',
+  CATEGORY_CREATED: 'CATEGORY_CREATED',
+  CATEGORY_CHANGED: 'CATEGORY_CHANGED',
+  CATEGORY_DELETED: 'CATEGORY_DELETED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -44,6 +48,7 @@ export const JOURNAL_FIELD = {
   COLORS: 'COLORS',
   PHOTOS: 'PHOTOS',
   STOCK: 'STOCK',
+  POSITION: 'POSITION',
 } as const
 
 export type JournalSection =
@@ -98,13 +103,18 @@ registerEnumType(JOURNAL_ACTION, {
     REVIEW_STATUS_CHANGED: {
       description: 'A review was published or rejected',
     },
+    CATEGORY_CREATED: { description: 'A category was made' },
+    CATEGORY_CHANGED: {
+      description: 'The name, the address or the place of a category changed',
+    },
+    CATEGORY_DELETED: { description: 'A category was deleted' },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request or the review changed',
+    'What of the order, the product, the request, the review or the category changed',
   valuesMap: {
     STATUS: {
       description:
@@ -120,15 +130,17 @@ registerEnumType(JOURNAL_FIELD, {
       description:
         'The note of the staff; its text stays with the order or the request',
     },
-    NAME: { description: 'The name of a product' },
-    SLUG: { description: 'The part of the address that names a product' },
+    NAME: { description: 'The name of a product or of a category' },
+    SLUG: {
+      description: 'The part of the address that names a product or a category',
+    },
     PRICE: { description: 'The price of a pair, in whole cents' },
     OLD_PRICE: { description: 'The price before the discount, in whole cents' },
     MATERIAL: { description: 'The material of a pair' },
     GENDER: { description: 'Whom a pair is made for, as ProductGender' },
     COUNTRY: { description: 'The country where a pair is made' },
     RELEASE_YEAR: { description: 'The year a model was released' },
-    CATEGORY: { description: 'The name of the category' },
+    CATEGORY: { description: 'The name of the category of a product' },
     IS_HIT: { description: 'The mark of a hit' },
     IS_NEW: { description: 'The mark of a new product' },
     IS_WITHDRAWN: { description: 'Whether a product is taken off sale' },
@@ -137,6 +149,9 @@ registerEnumType(JOURNAL_FIELD, {
     PHOTOS: { description: 'The photos and their texts; not kept' },
     STOCK: {
       description: 'How many pairs of one size there are; detail names it',
+    },
+    POSITION: {
+      description: 'The place of a category in the list, counted from one',
     },
   },
 })
