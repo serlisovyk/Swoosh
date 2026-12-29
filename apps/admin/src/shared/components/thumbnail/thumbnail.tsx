@@ -1,9 +1,7 @@
-import type { PairPhotoProps } from '../../types'
-import styles from './pair-photo.module.css'
+import type { ThumbnailProps } from '../../types'
+import styles from './thumbnail.module.css'
 
-export function PairPhoto({ item }: PairPhotoProps) {
-  const url = item.photo?.sizes[0]?.url
-
+export function Thumbnail({ url }: ThumbnailProps) {
   if (!url) return <span className={styles.photo} aria-hidden="true" />
 
   return (

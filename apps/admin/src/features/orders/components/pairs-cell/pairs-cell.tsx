@@ -1,6 +1,6 @@
+import { Thumbnail } from '@/shared/components'
 import { SHOWN_PHOTOS } from '../../constants'
 import type { OrderCellProps } from '../../types'
-import { PairPhoto } from '../pair-photo'
 import styles from './pairs-cell.module.css'
 import cellStyles from '@/shared/list/styles/row-cell.module.css'
 
@@ -15,9 +15,9 @@ export function PairsCell({ order }: OrderCellProps) {
     <div className={styles.pairs}>
       <div className={styles.photos}>
         {shownItems.map((item) => (
-          <PairPhoto
+          <Thumbnail
             key={`${item.slug}-${item.color}-${item.size}`}
-            item={item}
+            url={item.photo?.sizes[0]?.url}
           />
         ))}
       </div>

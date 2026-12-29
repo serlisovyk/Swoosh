@@ -1,7 +1,7 @@
 import { formatPrice } from '@swoosh/shared'
 import type { TableColumn } from '@swoosh/ui'
+import { PriceCell } from '@/shared/list'
 import { PairCell } from '../components/pair-cell'
-import { PriceCell } from '../components/price-cell'
 import type { PairRow } from '../types'
 
 export const PAIR_COLUMNS: TableColumn<PairRow>[] = [
@@ -14,7 +14,9 @@ export const PAIR_COLUMNS: TableColumn<PairRow>[] = [
     id: 'price',
     header: 'Price',
     isAlignedRight: true,
-    renderCell: (pair) => <PriceCell pair={pair} />,
+    renderCell: (pair) => (
+      <PriceCell price={pair.price} oldPrice={pair.oldPrice} />
+    ),
   },
   {
     id: 'quantity',

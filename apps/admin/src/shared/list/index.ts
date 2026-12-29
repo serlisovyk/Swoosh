@@ -2,6 +2,7 @@ export { LinkTabs } from './components/link-tabs'
 export { ListFooter } from './components/list-footer'
 export { ListNotice } from './components/list-notice'
 export { SearchField } from './components/search-field'
+export { PriceCell } from './components/price-cell'
 export { useListAddress } from './hooks'
 export {
   findOption,

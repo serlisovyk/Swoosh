@@ -11,6 +11,11 @@ export interface FilterOption {
   label: string
 }
 
+export interface PriceCellProps {
+  price: number
+  oldPrice: number | null
+}
+
 export interface StatusCount {
   status: string
   count: number
@@ -46,7 +51,7 @@ export interface LinkTabItemProps {
 
 export interface SearchFieldProps extends Pick<
   ComponentPropsWithRef<'input'>,
-  'ref' | 'placeholder' | 'className'
+  'ref' | 'placeholder' | 'className' | 'maxLength'
 > {
   label: string
   value: string

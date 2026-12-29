@@ -6,6 +6,7 @@ export type {
   LinkTabsProps,
   ListChanges,
   ListFooterProps,
+  PriceCellProps,
   ListNoticeProps,
   NothingFoundProps,
   SearchFieldProps,

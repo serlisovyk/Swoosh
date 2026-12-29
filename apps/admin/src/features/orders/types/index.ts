@@ -21,7 +21,6 @@ export type {
   OrdersAddress,
   OrdersData,
   OrderToolbarProps,
-  PairPhotoProps,
   PaymentFilter,
   PaymentLabels,
   PaymentOption,

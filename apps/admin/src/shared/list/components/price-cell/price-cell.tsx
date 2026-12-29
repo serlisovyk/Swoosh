@@ -1,10 +1,8 @@
 import { formatPrice } from '@swoosh/shared'
-import type { PairRowProps } from '../../types'
-import styles from '@/shared/list/styles/row-cell.module.css'
+import type { PriceCellProps } from '../../types'
+import styles from '../../styles/row-cell.module.css'
 
-export function PriceCell({ pair }: PairRowProps) {
-  const { price, oldPrice } = pair
-
+export function PriceCell({ price, oldPrice }: PriceCellProps) {
   return (
     <>
       <span className={styles.line}>{formatPrice(price)}</span>

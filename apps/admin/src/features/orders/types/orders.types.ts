@@ -118,10 +118,6 @@ export interface PaymentCellProps {
   order: Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
 }
 
-export interface PairPhotoProps {
-  item: OrderRow['items'][number]
-}
-
 export interface OrderToolbarProps {
   address: OrdersAddress
   searchRef: Ref<HTMLInputElement>

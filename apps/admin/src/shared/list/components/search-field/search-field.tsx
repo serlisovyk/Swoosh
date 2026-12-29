@@ -6,6 +6,7 @@ import type { SearchFieldProps } from '../../types'
 export function SearchField({
   value,
   onSearch,
+  maxLength = SEARCH_MAX_LENGTH,
   ...inputProps
 }: SearchFieldProps) {
   const { text, type } = useSearchDraft(value, onSearch)
@@ -15,7 +16,7 @@ export function SearchField({
       {...inputProps}
       type="search"
       autoComplete="off"
-      maxLength={SEARCH_MAX_LENGTH}
+      maxLength={maxLength}
       value={text}
       onChange={(event) => type(event.target.value)}
     />
