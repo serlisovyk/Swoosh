@@ -1,5 +1,8 @@
 import { ROUTES } from '@/shared/config'
+import { STAFF_ROLES } from '@/shared/session'
 import type { MenuGroup } from '../types'
+
+export const GUEST_VIEWER = 'GUEST'
 
 export const MENU_GROUPS: MenuGroup[] = [
   {
@@ -20,7 +23,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         label: 'Journal',
         href: ROUTES.JOURNAL,
         icon: 'layout-list',
-        isStaffOnly: true,
+        viewers: STAFF_ROLES,
       },
     ],
   },

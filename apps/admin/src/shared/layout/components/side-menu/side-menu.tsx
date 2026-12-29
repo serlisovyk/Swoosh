@@ -1,13 +1,14 @@
 import { NavLink } from 'react-router'
 import { Icon } from '@swoosh/ui'
 import { toMenuGroups } from '../../utils'
+import { GUEST_VIEWER } from '../../constants'
 import type { SideMenuProps } from '../../types'
 import { Logo } from '../logo'
 import { UserPanel } from './user-panel'
 import styles from './side-menu.module.css'
 
 export function SideMenu({ user, logOutButton, onFollow }: SideMenuProps) {
-  const groups = toMenuGroups(!user)
+  const groups = toMenuGroups(user?.role ?? GUEST_VIEWER)
 
   return (
     <div className={styles.menu}>

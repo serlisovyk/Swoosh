@@ -1,11 +1,10 @@
 import { MENU_GROUPS } from '../../constants'
+import type { MenuViewer } from '../../types'
 
-export function toMenuGroups(isGuest: boolean) {
-  if (!isGuest) return MENU_GROUPS
-
+export function toMenuGroups(viewer: MenuViewer) {
   const openGroups = MENU_GROUPS.map(({ title, links }) => ({
     title,
-    links: links.filter((link) => !link.isStaffOnly),
+    links: links.filter((link) => link.viewers?.includes(viewer) ?? true),
   }))
 
   return openGroups.filter(({ links }) => links.length > 0)
