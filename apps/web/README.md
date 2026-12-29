@@ -150,14 +150,15 @@ Playwright walks through the shop in Chromium, on a desktop and on a phone:
 Small tests beside these paths check what only a browser shows: the focus after a link, the footer
 while a page reads its data, the copy of a photo that a phone takes.
 
-An order placed on the storefront is also completed in the admin panel.
+An order placed on the storefront is also completed in the admin panel, and a custom order request
+sent there is handled and deleted in it.
 
 axe checks the home page, the found products, the product page, the cart, the checkout, the page of
-an order and, in the panel, the list of orders, an order and its confirmation. Then Lighthouse opens
-the home page, the catalog and a product page three times each, as a phone. Accessibility and search
-below the thresholds of `e2e/lighthouserc.json` fail the run; speed below it only warns. All of it
-lies in `e2e/`. Once, download the browser; then, with Docker running, start the containers and the
-tests from the root:
+an order and, in the panel, the list of orders, an order and its confirmation, the list of requests,
+a request and its deletion. Then Lighthouse opens the home page, the catalog and a product page
+three times each, as a phone. Accessibility and search below the thresholds of
+`e2e/lighthouserc.json` fail the run; speed below it only warns. All of it lies in `e2e/`. Once,
+download the browser; then, with Docker running, start the containers and the tests from the root:
 
 ```bash
 pnpm --filter @swoosh/web exec playwright install chromium
