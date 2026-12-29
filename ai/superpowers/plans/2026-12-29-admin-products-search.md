@@ -23,8 +23,8 @@ Spec: `ai/superpowers/specs/2026-12-29-admin-products-search-design.md`. Everyth
 - `products.enums.ts`: `STOCK_LEVEL` (`IN_STOCK`, `LOW`, `SOLD_OUT`), registered as `StockLevel`.
 - `products.constants.ts`: `LOW_STOCK_MAX = 10`.
 - `products.input.ts`: the fields of `AdminProductsInput`.
-- `products-list.utils.ts`: `toTotalStock(): SQL<number>`, a subquery over colors and sizes, 0
-  without them; `toListFilter(input): SQL | undefined`, made like the one of orders.
+- `products-list.utils.ts`: `toTotalStock(): SQL`, a subquery over colors and sizes, 0 without them;
+  `toListFilter(input): SQL | undefined`, made like the one of orders.
 - `products.repository.ts`: `findPage(input, window)` uses the filter for the page and the count.
 
 ## 3. Order

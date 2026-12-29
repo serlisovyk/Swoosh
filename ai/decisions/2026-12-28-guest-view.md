@@ -15,6 +15,8 @@ closed to guests, its changes and personal data are.
 - A guest reads through requests of their own, `guestOrders` and `guestOrder`. Their types have no
   personal fields, so a hidden value is never sent. The screens are those of the staff.
 - A later section with personal data gets such a request too. No change is ever open to a guest.
+- A section without personal data opens its own query to everyone, as
+  [products](../superpowers/specs/2026-12-29-admin-products-search-design.md) do.
 
 Rejected:
 

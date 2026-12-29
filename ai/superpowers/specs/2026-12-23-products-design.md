@@ -7,7 +7,7 @@ MY-849. What a client of `/graphql` gets.
 | Operation                  | Who    | Answer                     |
 | -------------------------- | ------ | -------------------------- |
 | `product(slug)`            | anyone | the `Product`              |
-| `adminProducts(input)`     | admin  | a page, withdrawn ones too |
+| `adminProducts(input)`     | anyone | a page, withdrawn ones too |
 | `createProduct(input)`     | admin  | the new `Product`          |
 | `updateProduct(id, input)` | admin  | the changed `Product`      |
 | `changeStock(input)`       | admin  | the changed `ProductSize`s |
@@ -82,10 +82,11 @@ A product is never deleted. With `isWithdrawn: true` it leaves the catalog but s
 `adminProducts` and in `product(slug)`, so a link to it from an order or a search engine still
 opens. It keeps its slug, its sizes and their stock. `false` puts it back.
 
-## The list of the administrator
+## The list of the admin panel
 
 Pages as in the list of users, the newest first. An empty shop gives `total: 0`. The number of
-database queries does not depend on the number of products.
+database queries does not depend on the number of products. Who reads it, its search, filters and
+orders: [search and filters](2026-12-29-admin-products-search-design.md).
 
 ## Categories
 
