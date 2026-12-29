@@ -1,9 +1,13 @@
 import { useState } from 'react'
-import { useChangeOrderNoteMutation } from '../queries'
-import type { NoteDraft, StaffOrderData } from '../types'
+import type { NoteDraft, StaffNoteProps } from '../types'
+import { useNoteSave } from './use-note-save'
 
-export function useOrderNote({ id, note, noteVersion }: StaffOrderData) {
-  const { changeOrderNote, isSaving } = useChangeOrderNoteMutation(id)
+export function useNoteDraft({
+  note,
+  noteVersion,
+  ...sender
+}: Omit<StaffNoteProps, 'hint'>) {
+  const { saveNote, isSaving } = useNoteSave(sender)
 
   const [draft, setDraft] = useState<NoteDraft>()
   const [isReplaced, setIsReplaced] = useState(false)
@@ -23,7 +27,7 @@ export function useOrderNote({ id, note, noteVersion }: StaffOrderData) {
 
   async function save() {
     const sentText = text.trim()
-    const answer = await changeOrderNote({ note: sentText || null, version })
+    const answer = await saveNote({ note: sentText || null, version })
 
     if (!answer) return false
 

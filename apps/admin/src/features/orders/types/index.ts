@@ -2,8 +2,6 @@ export type {
   BuyerData,
   DeliveryOption,
   ListOrigin,
-  NoteAnswer,
-  NoteDraft,
   OrderAction,
   OrderActionDialogProps,
   OrderActionsProps,
