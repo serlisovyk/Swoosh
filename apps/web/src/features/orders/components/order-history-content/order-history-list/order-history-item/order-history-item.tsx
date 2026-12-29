@@ -7,7 +7,7 @@ import { OrderStatusBadge } from '../../../order-status-badge'
 import styles from './order-history-item.module.css'
 
 export function OrderHistoryItem({ order }: OrderHistoryItemProps) {
-  const { id, number, createdAt, status, total } = order
+  const { id, number, createdAt, status, deliveryMethod, total } = order
 
   return (
     <li className={styles.order}>
@@ -23,7 +23,7 @@ export function OrderHistoryItem({ order }: OrderHistoryItemProps) {
         <div className={styles.fact}>
           <dt className={styles.term}>Status</dt>
           <dd className={styles.value}>
-            <OrderStatusBadge status={status} />
+            <OrderStatusBadge status={status} deliveryMethod={deliveryMethod} />
           </dd>
         </div>
         <div className={styles.fact}>

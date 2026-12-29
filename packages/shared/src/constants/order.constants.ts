@@ -5,6 +5,11 @@ export const ORDER_STATUS_LABELS = {
   CANCELLED: 'Cancelled',
 } as const
 
+export const ORDER_STATUS_LABELS_BY_DELIVERY = {
+  PICKUP: { ...ORDER_STATUS_LABELS, SENT: 'Ready for pickup' },
+  COURIER: ORDER_STATUS_LABELS,
+} as const
+
 export const DELIVERY_METHOD_LABELS = {
   PICKUP: 'Pickup',
   COURIER: 'Courier',

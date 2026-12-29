@@ -54,6 +54,7 @@ export { CENTS_IN_DOLLAR } from './format.constants'
 export { PAGE_NUMBER_MAX } from './page.constants'
 export {
   ORDER_STATUS_LABELS,
+  ORDER_STATUS_LABELS_BY_DELIVERY,
   DELIVERY_METHOD_LABELS,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,

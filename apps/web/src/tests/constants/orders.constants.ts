@@ -9,6 +9,7 @@ export const LISTED_ORDER: MyOrdersQuery['myOrders']['items'][number] = {
   number: 10011,
   createdAt: '2026-12-26T10:00:00.000Z',
   status: 'PROCESSING',
+  deliveryMethod: 'PICKUP',
   total: 15300,
 }
 

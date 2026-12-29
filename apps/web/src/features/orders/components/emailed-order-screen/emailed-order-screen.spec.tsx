@@ -51,6 +51,14 @@ describe('EmailedOrderScreen', () => {
     expect(localStorage.length + sessionStorage.length).toBe(0)
   })
 
+  test('says that a sent pickup is ready in the shop', async () => {
+    renderScreen({
+      data: { orderByToken: { ...PICKUP_ORDER, status: 'SENT' } },
+    })
+
+    expect(await screen.findByText('Ready for pickup')).toBeDefined()
+  })
+
   test.each([
     ['unknown', createRefusal('NOT_FOUND')],
     ['malformed', createRefusal('VALIDATION_FAILED', { token: 'INVALID' })],

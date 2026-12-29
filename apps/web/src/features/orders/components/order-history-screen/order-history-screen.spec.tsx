@@ -97,6 +97,25 @@ describe('OrderHistoryScreen', () => {
     expect(screen.queryByText(/without signing in/)).toBeNull()
   })
 
+  test('says where a sent order is by the way of delivery', async () => {
+    const sentOrder = { ...LISTED_ORDER, status: 'SENT' }
+    const courierOrder = {
+      ...sentOrder,
+      id: 'order-12',
+      number: 10012,
+      deliveryMethod: 'COURIER',
+    }
+
+    renderScreen(makePage([sentOrder, courierOrder]))
+
+    await waitFor(() => expect(getRows()).toHaveLength(2))
+
+    const [pickupRow, courierRow] = getRows()
+
+    expect(pickupRow?.textContent).toContain('StatusReady for pickupTotal')
+    expect(courierRow?.textContent).toContain('StatusSentTotal')
+  })
+
   test('reads the page of the address and links the others', async () => {
     window.history.replaceState(null, '', '/account/orders?page=2')
 

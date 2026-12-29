@@ -120,6 +120,17 @@ describe('AccountOrderScreen', () => {
     expect(getRecipient().getByText('Call before the delivery.')).toBeDefined()
   })
 
+  test.each([
+    ['pickup', PICKUP_ORDER, 'Ready for pickup'],
+    ['courier', COURIER_ORDER, 'Sent'],
+  ])('says where a sent %s order is', async (_case, order, label) => {
+    await renderOrder({ ...order, status: 'SENT' })
+
+    const placed = await screen.findByText(/^Placed on/)
+
+    expect(placed.textContent).toContain(`Order status: ${label}`)
+  })
+
   test('tells why the order was canceled', async () => {
     await renderOrder({
       ...PICKUP_ORDER,

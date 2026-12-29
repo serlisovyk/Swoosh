@@ -15,7 +15,8 @@ export function OrderDetailsView({
   proof,
   onRefresh,
 }: OrderDetailsViewProps) {
-  const { number, createdAt, status, cancellationReason } = order
+  const { number, createdAt, status, deliveryMethod, cancellationReason } =
+    order
 
   return (
     <div className={styles.order}>
@@ -31,7 +32,7 @@ export function OrderDetailsView({
         )}
         <p className={styles.placed}>
           Placed on <strong>{formatDate(createdAt)}</strong> Order status:{' '}
-          <OrderStatusBadge status={status} />
+          <OrderStatusBadge status={status} deliveryMethod={deliveryMethod} />
         </p>
         {cancellationReason && (
           <p className={styles.reason}>Reason: {cancellationReason}</p>

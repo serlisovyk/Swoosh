@@ -58,6 +58,7 @@ export interface OrderItemRowProps {
 
 export interface OrderStatusBadgeProps {
   status: OrderStatus
+  deliveryMethod: DeliveryMethod
 }
 
 export interface OrderHistoryListProps {
