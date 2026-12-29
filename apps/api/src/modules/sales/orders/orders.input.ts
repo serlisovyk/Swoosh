@@ -31,9 +31,9 @@ import {
   PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
   SLUG_MAX_LENGTH,
-  STAFF_NOTE_MAX_LENGTH,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
+import { StaffNoteInput } from '@/common/staff-note'
 import { TextField } from '@/common/validation'
 import {
   AddressField,
@@ -197,22 +197,7 @@ export class OrderStatusInput extends CancellationReasonInput {
 }
 
 @InputType()
-export class OrderNoteInput {
-  @TextField(STAFF_NOTE_MAX_LENGTH, {
-    isOptional: true,
-    description:
-      'The note of the staff, plain text; null removes it, left out keeps it',
-  })
-  note?: string | null
-
-  @Field(() => Int, {
-    description:
-      'The version of the note that was read; a note changed since is not replaced',
-  })
-  @IsInt()
-  @Min(1)
-  version!: number
-}
+export class OrderNoteInput extends StaffNoteInput {}
 
 @InputType()
 export class AdminOrdersInput extends PaginationInput {

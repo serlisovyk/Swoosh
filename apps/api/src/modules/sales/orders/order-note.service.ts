@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
-import { ValidationException } from '@/common/validation'
+import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
 import { OrdersRepository } from './orders.repository'
@@ -27,13 +26,11 @@ export class OrderNoteService {
 
       if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
 
-      if (order.noteVersion !== version) {
-        throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
-      }
+      checkNoteVersion(order.noteVersion, version)
 
       await this.ordersRepository.saveNote(id, note, transaction)
 
-      if (note === undefined || note === order.note) return
+      if (!isNoteChanged(order.note, note)) return
 
       await this.journalService.add(toNoteEntry(order), author, transaction)
     })
