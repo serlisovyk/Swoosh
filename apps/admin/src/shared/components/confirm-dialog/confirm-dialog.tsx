@@ -1,0 +1,38 @@
+import { Button, Dialog } from '@swoosh/ui'
+import type { ConfirmDialogProps } from '../../types'
+import styles from './confirm-dialog.module.css'
+
+export function ConfirmDialog({
+  title,
+  warning,
+  confirmLabel,
+  isOpen,
+  isSending,
+  onClose,
+  onCloseRequest,
+  onConfirm,
+  children,
+}: ConfirmDialogProps) {
+  return (
+    <Dialog
+      title={title}
+      isOpen={isOpen}
+      onClose={onClose}
+      onCloseRequest={onCloseRequest}
+    >
+      <div className={styles.content}>
+        <p>{warning}</p>
+        <p className={styles.final}>This can not be undone.</p>
+        {children}
+        <div className={styles.buttons}>
+          <Button variant="outline" onClick={onCloseRequest}>
+            Go back
+          </Button>
+          <Button isLoading={isSending} onClick={() => void onConfirm()}>
+            {confirmLabel}
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+  )
+}

@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CANCELLATION_REASON_MAX_LENGTH } from '@swoosh/shared'
-import { Button, Dialog, Textarea } from '@swoosh/ui'
+import { Textarea } from '@swoosh/ui'
+import { ConfirmDialog } from '@/shared/components'
 import { useOrderAction } from '../../../../../hooks'
 import {
   isOpenOrder,
@@ -45,38 +46,30 @@ export function OrderActionDialog({
   }
 
   return (
-    <Dialog
+    <ConfirmDialog
       title={toTitle(order.number)}
+      warning={toActionWarning(action, order)}
+      confirmLabel={confirmLabel}
       isOpen={isOpen}
+      isSending={isSending}
       onClose={handleClose}
       onCloseRequest={handleCloseRequest}
+      onConfirm={handleConfirm}
     >
-      <div className={styles.content}>
-        <p>{toActionWarning(action, order)}</p>
-        <p className={styles.final}>This can not be undone.</p>
-        {isCancellation && (
-          <div className={styles.reason}>
-            <Textarea
-              label="Reason of the cancellation"
-              value={reason}
-              maxLength={CANCELLATION_REASON_MAX_LENGTH}
-              aria-describedby={hintId}
-              onChange={(event) => setReason(event.target.value)}
-            />
-            <p id={hintId} className={styles.hint}>
-              Optional. The buyer reads it in the letter.
-            </p>
-          </div>
-        )}
-        <div className={styles.buttons}>
-          <Button variant="outline" onClick={handleCloseRequest}>
-            Go back
-          </Button>
-          <Button isLoading={isSending} onClick={() => void handleConfirm()}>
-            {confirmLabel}
-          </Button>
+      {isCancellation && (
+        <div className={styles.reason}>
+          <Textarea
+            label="Reason of the cancellation"
+            value={reason}
+            maxLength={CANCELLATION_REASON_MAX_LENGTH}
+            aria-describedby={hintId}
+            onChange={(event) => setReason(event.target.value)}
+          />
+          <p id={hintId} className={styles.hint}>
+            Optional. The buyer reads it in the letter.
+          </p>
         </div>
-      </div>
-    </Dialog>
+      )}
+    </ConfirmDialog>
   )
 }

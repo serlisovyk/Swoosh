@@ -1,0 +1,26 @@
+.content {
+  --content-gap: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--content-gap);
+
+  & p {
+    margin: 0;
+  }
+}
+
+.final {
+  font-weight: var(--font-weight-medium);
+}
+
+.buttons {
+  --buttons-gap: 12px;
+  --button-width: 220px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--button-width));
+  grid-auto-rows: 1fr;
+  justify-content: center;
+  gap: var(--buttons-gap);
+}
