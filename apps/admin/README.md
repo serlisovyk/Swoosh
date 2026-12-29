@@ -9,7 +9,9 @@ of the staff. The way back leads to the same list.
 
 The page of an order marks it as sent, or ready for pickup, completes and cancels it, and for an
 administrator returns the money of an order paid online. Each action asks first and can not be
-undone. Under the sums stands the history of the order: its latest entries of the journal.
+undone. Under the sums stands the history of the order: its latest entries of the journal. "Print"
+opens the print window of the browser, which also saves a PDF. The sheet is for the buyer, so the
+note of the staff, the history and who changed the status stay off it.
 
 "Leads" holds what visitors send through the forms: custom orders and messages of the contact form,
 each a list with tabs by status, a search and pages. A request opens on its own page with the whole

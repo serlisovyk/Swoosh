@@ -150,8 +150,9 @@ Playwright walks through the shop in Chromium, on a desktop and on a phone:
 Small tests beside these paths check what only a browser shows: the focus after a link, the footer
 while a page reads its data, the copy of a photo that a phone takes.
 
-An order placed on the storefront is also completed in the admin panel, a custom order request sent
-there is handled and deleted in it, and a waiting review is published.
+An order placed on the storefront is also completed in the admin panel and its sheet checked as it
+prints, a custom order request sent there is handled and deleted in it, and a waiting review is
+published.
 
 axe checks the home page, the found products, the product page, the cart, the checkout, the page of
 an order and, in the panel, the list of orders, an order and its confirmation, the list of requests,
