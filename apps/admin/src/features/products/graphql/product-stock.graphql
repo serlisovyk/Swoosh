@@ -1,0 +1,6 @@
+query ProductStock($slug: String!) {
+  product(slug: $slug) {
+    id
+    ...StockColors
+  }
+}

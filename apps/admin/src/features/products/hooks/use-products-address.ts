@@ -37,6 +37,7 @@ export function useProductsAddress() {
   return {
     address,
     page,
+    listQuery: searchParams.toString(),
     sort,
     hasFilters,
     getHref,

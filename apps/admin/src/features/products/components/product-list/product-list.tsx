@@ -2,9 +2,15 @@ import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
 import { LinkTabs, ListFooter, ListNotice } from '@/shared/list'
-import { useProductsAddress, useProductsPage } from '../../hooks'
+import {
+  useOpenRows,
+  useProductsAddress,
+  useProductsPage,
+  useSavingRows,
+} from '../../hooks'
+import { createProductColumns } from '../../utils/product-columns'
 import { PRODUCTS_PAGE_SIZE, STATE_OPTIONS } from '../../constants'
-import { PRODUCT_COLUMNS } from '../../constants/product-columns.constants'
+import { StockEditor } from '../stock-editor'
 import { ProductToolbar } from './product-toolbar'
 import styles from './product-list.module.css'
 
@@ -15,6 +21,7 @@ export function ProductList() {
   const {
     address,
     page,
+    listQuery,
     sort,
     hasFilters,
     getHref,
@@ -35,6 +42,11 @@ export function ProductList() {
     errorMessage,
     retry,
   } = useProductsPage(address, page)
+
+  const { openIds, toggle } = useOpenRows(listQuery)
+  const { savingIds, markSaving } = useSavingRows()
+
+  const columns = createProductColumns({ openIds, onToggle: toggle })
 
   const tabs = STATE_OPTIONS.map(({ value, label }) => ({
     label,
@@ -72,8 +84,17 @@ export function ProductList() {
       >
         <Table
           aria-label="Products"
-          columns={PRODUCT_COLUMNS}
+          columns={columns}
           rows={rows}
+          renderDetails={(product) =>
+            openIds.has(product.id) && (
+              <StockEditor
+                product={product}
+                isSaving={savingIds.has(product.id)}
+                onSavingChange={markSaving}
+              />
+            )
+          }
           sort={sort}
           onSortChange={changeSort}
           isLoading={isLoading}

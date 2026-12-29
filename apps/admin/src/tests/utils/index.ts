@@ -79,3 +79,11 @@ export {
   findProductRow,
   stubProductsApi,
 } from './products.utils'
+export {
+  getField,
+  getPreviews,
+  getStock,
+  openStock,
+  pressSave,
+  type,
+} from './stock.utils'

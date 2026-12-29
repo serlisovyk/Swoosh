@@ -1,0 +1,28 @@
+.editor {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --editor-gap: 16px;
+  --color-width: 300px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--editor-gap);
+  overflow-wrap: normal;
+}
+
+.hint {
+  color: var(--color-grey);
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--color-width), 100%), 1fr)
+  );
+  gap: var(--editor-gap);
+}
+
+.save {
+  align-self: flex-start;
+}

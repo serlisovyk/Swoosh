@@ -1,0 +1,6 @@
+mutation ChangeStock($input: StockInput!) {
+  changeStock(input: $input) {
+    id
+    stock
+  }
+}

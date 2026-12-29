@@ -11,3 +11,13 @@ export {
   STATE_TONES,
   STOCK_OPTIONS,
 } from './products.constants'
+export {
+  CHANGE_PATTERN,
+  MINUS_SIGN,
+  NOT_ENOUGH_MESSAGE,
+  REFUSED_FIELD_PATTERN,
+  SIZE_FIELD,
+  SIZE_GONE_MESSAGE,
+  STOCK_SAVED_MESSAGE,
+  STOCK_STEP,
+} from './stock.constants'

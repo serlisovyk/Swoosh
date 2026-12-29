@@ -6,3 +6,38 @@
   align-items: center;
   min-width: 0;
 }
+
+.toggle {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --toggle-gap: 4px;
+
+  display: inline-flex;
+  gap: var(--toggle-gap);
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-medium);
+  color: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  & svg {
+    flex: none;
+  }
+}
