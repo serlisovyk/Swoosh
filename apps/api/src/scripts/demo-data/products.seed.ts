@@ -23,7 +23,7 @@ async function saveStock(
     )
     .filter(({ change }) => change > 0)
 
-  if (changes.length > 0) await products.changeStock({ changes })
+  if (changes.length > 0) await products.changeStock({ changes }, null)
 }
 
 async function createProduct(

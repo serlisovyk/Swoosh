@@ -19,7 +19,10 @@ import {
   registerStaff,
 } from '@tests/support/utils/journal.utils'
 import { uploadPhoto } from '@tests/support/utils/photos.utils'
-import { UPDATE_PRODUCT } from '@tests/support/utils/products.constants'
+import {
+  CHANGE_STOCK,
+  UPDATE_PRODUCT,
+} from '@tests/support/utils/products.constants'
 import {
   createProduct,
   insertCategory,
@@ -30,6 +33,10 @@ import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 function value(field: string, before: string | null, after: string | null) {
   return { field, detail: null, before, after }
+}
+
+function stock(detail: string, before: string, after: string): object {
+  return { field: 'STOCK', detail, before, after }
 }
 
 describe('journal of products', () => {
@@ -160,6 +167,68 @@ describe('journal of products', () => {
       photos: [],
     })
     await update({})
+
+    expect(await readEntries(app, admin)).toEqual([])
+  })
+
+  async function findSizeIds(): Promise<string[]> {
+    const { rows } = await database.db.$client.query<{ id: string }>(
+      `select s.id from product_sizes s join product_colors c on c.id = color_id
+       order by c.product_id = $1 desc, c.name, s.size`,
+      [id],
+    )
+
+    return rows.map((row) => row.id)
+  }
+
+  function changeStock(changes: object[]): Promise<unknown> {
+    return askAs(app, admin, CHANGE_STOCK, { input: { changes } })
+  }
+
+  test('records the stock of each product with the sizes it names', async () => {
+    const forum = await createProduct(app, admin, categoryId, {
+      name: 'Forum',
+      slug: 'forum',
+      colors: [{ name: 'Green', hex: '#00ff00', sizes: [40] }],
+    })
+    await forgetJournal(app)
+    const [black, white, , green] = await findSizeIds()
+
+    await changeStock([
+      { sizeId: white, change: 5 },
+      { sizeId: black, change: 2 },
+      { sizeId: green, change: 1 },
+    ])
+
+    const entries = await readEntries(app, admin)
+
+    expect(entries).toHaveLength(2)
+    expect(entries).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          action: 'PRODUCT_STOCK_CHANGED',
+          subjectId: id,
+          subjectName: 'Air Max',
+          changes: [
+            stock('White, 42.5', '0', '5'),
+            stock('Black, 42', '0', '2'),
+          ],
+        }),
+        expect.objectContaining({
+          subjectId: forum,
+          changes: [stock('Green, 40', '0', '1')],
+        }),
+      ]),
+    )
+  })
+
+  test.each([
+    ['a change of 0', 0],
+    ['a refused change', -1],
+  ])('writes nothing for %s', async (_name, change) => {
+    const [sizeId] = await findSizeIds()
+
+    await changeStock([{ sizeId, change }])
 
     expect(await readEntries(app, admin)).toEqual([])
   })

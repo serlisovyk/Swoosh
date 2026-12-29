@@ -17,6 +17,7 @@ import {
   waitForLockWaits,
 } from '@tests/support/utils/database.utils'
 import {
+  CHANGE_STOCK,
   UNKNOWN_ID,
   UPDATE_PRODUCT,
 } from '@tests/support/utils/products.constants'
@@ -29,10 +30,6 @@ import {
   setRole,
 } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const CHANGE_STOCK = `mutation ($input: StockInput!) {
-  changeStock(input: $input) { id size stock }
-}`
 
 const WHITE_SIZES = Array.from({ length: 30 }, (_, index) => 15 + index)
 

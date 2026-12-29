@@ -75,10 +75,11 @@ export class ProductsResolver {
       'Adds to or takes off the stock of sizes and gives them back in the order sent; for administrators',
   })
   changeStock(
+    @CurrentUser() user: User,
     @Args('input', { description: 'The changes of the stock' })
     input: StockInput,
   ): Promise<ProductSize[]> {
-    return this.productsService.changeStock(input)
+    return this.productsService.changeStock(input, user)
   }
 
   @ResolveField(() => Int, {

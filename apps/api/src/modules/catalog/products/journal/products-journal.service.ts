@@ -4,9 +4,13 @@ import { CategoriesService } from '@/modules/catalog/categories'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
 import { ProductsRepository } from '../products.repository'
-import type { ProductInput } from '../products.input'
+import type { ProductInput, StockChangeInput } from '../products.input'
 import { ProductPhotosRepository } from '../photos'
-import { toCreationEntry, toChangeEntry } from './products-journal.utils'
+import {
+  toCreationEntry,
+  toChangeEntry,
+  toStockEntries,
+} from './products-journal.utils'
 import type { ProductSnapshot } from './products-journal.types'
 
 @Injectable()
@@ -49,6 +53,25 @@ export class ProductsJournalService {
       author,
       transaction,
     )
+  }
+
+  async recordStock(
+    changes: StockChangeInput[],
+    author: User | null,
+    transaction: Transaction,
+  ): Promise<void> {
+    const moved = changes.filter(({ change }) => change !== 0)
+
+    if (moved.length === 0) return
+
+    const sizes = await this.productsRepository.findSizes(
+      moved.map(({ sizeId }) => sizeId),
+      transaction,
+    )
+
+    const entries = toStockEntries(moved, sizes)
+
+    await this.journalService.addMany(entries, author, transaction)
   }
 
   async recordChanges(

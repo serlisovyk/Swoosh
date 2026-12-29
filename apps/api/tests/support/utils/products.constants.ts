@@ -17,6 +17,10 @@ export const UPDATE_PRODUCT = `mutation ($id: ID!, $input: UpdateProductInput!) 
   updateProduct(id: $id, input: $input) { ${PRODUCT_FIELDS} }
 }`
 
+export const CHANGE_STOCK = `mutation ($input: StockInput!) {
+  changeStock(input: $input) { id size stock }
+}`
+
 export const AIR_MAX = {
   name: 'Air Max',
   slug: 'air-max',

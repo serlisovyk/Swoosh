@@ -5,4 +5,8 @@ export class MutedJournalService {
   add(): Promise<void> {
     return Promise.resolve()
   }
+
+  addMany(): Promise<void> {
+    return Promise.resolve()
+  }
 }

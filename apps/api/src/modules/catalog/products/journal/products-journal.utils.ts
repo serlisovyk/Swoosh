@@ -5,10 +5,10 @@ import {
   type JournalChangeRecord,
   type NewJournalEntry,
 } from '@/modules/platform/journal'
-import type { ProductInput } from '../products.input'
-import type { ColorSizeRow, PhotoRow } from '../products.types'
+import type { ProductInput, StockChangeInput } from '../products.input'
+import type { ColorSizeRow, PhotoRow, ProductSizeRows } from '../products.types'
 import { JOURNAL_VALUE_COLUMNS } from './products-journal.constants'
-import type { ProductSnapshot } from './products-journal.types'
+import type { ProductSnapshot, SizeStockChange } from './products-journal.types'
 
 export function toCreationEntry(
   id: string,
@@ -45,6 +45,43 @@ export function toChangeEntry(
     subjectId: after.row.id,
     subjectName: after.row.name,
     changes,
+  }
+}
+
+export function toStockEntries(
+  changes: StockChangeInput[],
+  rows: ProductSizeRows[],
+): NewJournalEntry[] {
+  const rowBySizeId = new Map(rows.map((row) => [row.size.id, row]))
+
+  const stocks = changes.flatMap(({ sizeId, change }) => {
+    const row = rowBySizeId.get(sizeId)
+
+    if (!row) return []
+
+    return [{ ...row, change }]
+  })
+
+  const byProduct = Map.groupBy(stocks, ({ product }) => product.id)
+
+  return [...byProduct].map(([productId, sizes]) => ({
+    action: JOURNAL_ACTION.PRODUCT_STOCK_CHANGED,
+    subjectId: productId,
+    subjectName: sizes[0]?.product.name ?? '',
+    changes: sizes.map(toStockChange),
+  }))
+}
+
+function toStockChange({
+  color,
+  size,
+  change,
+}: SizeStockChange): JournalChangeRecord {
+  return {
+    field: JOURNAL_FIELD.STOCK,
+    detail: `${color.name}, ${size.size}`,
+    before: String(size.stock - change),
+    after: String(size.stock),
   }
 }
 

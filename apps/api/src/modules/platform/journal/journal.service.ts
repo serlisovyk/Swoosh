@@ -18,9 +18,17 @@ export class JournalService {
     author: User | null,
     transaction: Transaction,
   ): Promise<void> {
-    const row = toJournalRow(entry, author)
+    return this.addMany([entry], author, transaction)
+  }
 
-    return this.journalRepository.insert([row], transaction)
+  addMany(
+    entries: NewJournalEntry[],
+    author: User | null,
+    transaction: Transaction,
+  ): Promise<void> {
+    const rows = entries.map((entry) => toJournalRow(entry, author))
+
+    return this.journalRepository.insert(rows, transaction)
   }
 
   async findPage(

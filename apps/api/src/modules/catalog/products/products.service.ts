@@ -192,10 +192,21 @@ export class ProductsService {
     return this.loadFirstProduct(await this.productsRepository.findById(id))
   }
 
-  changeStock({ changes }: StockInput): Promise<ProductSize[]> {
-    return this.databaseService.db.transaction((transaction) =>
-      this.applyStockChanges(changes, transaction),
-    )
+  changeStock(
+    { changes }: StockInput,
+    author: User | null,
+  ): Promise<ProductSize[]> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const sizes = await this.applyStockChanges(changes, transaction)
+
+      await this.productsJournalService.recordStock(
+        changes,
+        author,
+        transaction,
+      )
+
+      return sizes
+    })
   }
 
   private async applyStockChanges(
