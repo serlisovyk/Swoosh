@@ -32,8 +32,8 @@ library.
 
 ## In a browser
 
-Playwright, in `apps/web/e2e`, checks that the storefront, the API and the database work together,
-on the built apps.
+Playwright, in `apps/web/e2e`, checks that the storefront, the admin panel, the API and the database
+work together, on the built apps. The tests of the panel lie there too: `panel-<topic>.e2e.spec.ts`.
 
 - Only the main paths, not every screen, state or error of a field: those belong to the tests above.
 - A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails. The

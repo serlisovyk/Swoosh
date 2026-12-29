@@ -150,11 +150,14 @@ Playwright walks through the shop in Chromium, on a desktop and on a phone:
 Small tests beside these paths check what only a browser shows: the focus after a link, the footer
 while a page reads its data, the copy of a photo that a phone takes.
 
-axe checks the home page, the found products, the product page, the cart, the checkout and the page
-of an order. Then Lighthouse opens the home page, the catalog and a product page three times each,
-as a phone. Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run;
-speed below it only warns. All of it lies in `e2e/`. Once, download the browser; then, with Docker
-running, start the containers and the tests from the root:
+An order placed on the storefront is also completed in the admin panel.
+
+axe checks the home page, the found products, the product page, the cart, the checkout, the page of
+an order and, in the panel, the list of orders, an order and its confirmation. Then Lighthouse opens
+the home page, the catalog and a product page three times each, as a phone. Accessibility and search
+below the thresholds of `e2e/lighthouserc.json` fail the run; speed below it only warns. All of it
+lies in `e2e/`. Once, download the browser; then, with Docker running, start the containers and the
+tests from the root:
 
 ```bash
 pnpm --filter @swoosh/web exec playwright install chromium
@@ -162,12 +165,13 @@ pnpm --filter @swoosh/api db:up
 pnpm test:e2e
 ```
 
-No `.env` is needed: the settings are in `e2e/playwright.config.ts`. The command builds the API and
-the storefront and starts them on ports 4110 and 3110. A server of the tests stands in for Stripe on
-port 4120: no account and no key of Stripe is needed. All three ports have to be free. The API gets
-the database `swoosh_e2e` of the test container, made anew each time, and the test buckets of the
-storage. The test keys of the captcha still load from Cloudflare, so the run needs the network.
-Afterwards `apps/web/.next` holds the build of the tests: build again before `pnpm start`.
+No `.env` is needed: the settings are in `e2e/playwright.config.ts`. The command builds the API, the
+storefront and the admin panel and starts them on ports 4110, 3110 and 5210. A server of the tests
+stands in for Stripe on port 4120: no account and no key of Stripe is needed. All four ports have to
+be free. The API gets the database `swoosh_e2e` of the test container, made anew each time, and the
+test buckets of the storage. The test keys of the captcha still load from Cloudflare, so the run
+needs the network. Afterwards `apps/web/.next` holds the build of the tests: build again before
+`pnpm start`.
 
 `pnpm test:e2e --project=lighthouse` runs Lighthouse alone. Its reports, one HTML file for a run of
 a page, are in `apps/web/test-results/lighthouse`; CI keeps them with each run as the artifact

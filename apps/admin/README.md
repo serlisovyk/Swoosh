@@ -7,9 +7,13 @@ table with tabs by status, a search, filters, sorting and pages, all kept in the
 opens the page of the order: the pairs and the sums, the buyer, the delivery, the payment and a note
 of the staff. The way back leads to the same list.
 
+The page of an order completes and cancels it, and for an administrator returns the money of an
+order paid online. Each action asks first and can not be undone.
+
 A visitor looks around without an account: "View as guest" on the sign-in or on "No access". The tab
 keeps the choice until "Leave", and a bar on top says so. A guest reads the same orders with
-"Hidden" in place of the buyer, searches by number only and changes nothing.
+"Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
+are off.
 
 The session is the one of the storefront, so logging out here logs out there too.
 
@@ -41,3 +45,9 @@ both first.
 - `pnpm typecheck` and `pnpm test` check the app.
 
 A taken port is an error for `dev` and `preview`.
+
+## Browser Tests
+
+The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
+placed on the storefront is completed here. They build the panel and serve it on port 5210. How to
+run them: [the storefront](../web/README.md).
