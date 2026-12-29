@@ -951,6 +951,28 @@ type IndividualOrdersPage {
 
 """What was done"""
 enum JournalAction {
+  """A message of the contact form was deleted"""
+  CONTACT_REQUEST_DELETED
+
+  """
+  The note of the staff on a message of the contact form was saved or removed
+  """
+  CONTACT_REQUEST_NOTE_CHANGED
+
+  """A message of the contact form moved to another status"""
+  CONTACT_REQUEST_STATUS_CHANGED
+
+  """A request for an individual order was deleted"""
+  INDIVIDUAL_ORDER_DELETED
+
+  """
+  The note of the staff on a request for an individual order was saved or removed
+  """
+  INDIVIDUAL_ORDER_NOTE_CHANGED
+
+  """A request for an individual order moved to another status"""
+  INDIVIDUAL_ORDER_STATUS_CHANGED
+
   """The note of the staff on an order was saved or removed"""
   ORDER_NOTE_CHANGED
 
@@ -1020,14 +1042,16 @@ type JournalEntry {
   """The part of the shop"""
   section: JournalSection!
 
-  """The UUID of the order or the product"""
+  """The UUID of the order, the product or the request"""
   subjectId: ID!
 
-  """The number of the order, or the name of the product at that time"""
+  """
+  The number of the order, the name of the product at that time, or when the request was sent, such as 2026-12-27 14:05 UTC
+  """
   subjectName: String!
 }
 
-"""What of the order or the product changed"""
+"""What of the order, the product or the request changed"""
 enum JournalField {
   """A reason was given; its text stays with the order"""
   CANCELLATION_REASON
@@ -1062,7 +1086,7 @@ enum JournalField {
   """The name of a product"""
   NAME
 
-  """The note of the staff; its text stays with the order"""
+  """The note of the staff; its text stays with the order or the request"""
   NOTE
 
   """The price before the discount, in whole cents"""
@@ -1083,7 +1107,9 @@ enum JournalField {
   """The part of the address that names a product"""
   SLUG
 
-  """The status of an order, as OrderStatus"""
+  """
+  The status of an order, as OrderStatus, or of a request, as RequestStatus
+  """
   STATUS
 
   """How many pairs of one size there are; detail names it"""
@@ -1103,7 +1129,9 @@ input JournalInput {
   """Only entries of this section; null for all"""
   section: JournalSection
 
-  """Only entries of the order or the product of this UUID; null for all"""
+  """
+  Only entries of the order, the product or the request of this UUID; null for all
+  """
   subjectId: ID
 }
 
@@ -1119,6 +1147,7 @@ type JournalPage {
 enum JournalSection {
   ORDERS
   PRODUCTS
+  REQUESTS
 }
 
 input LoginInput {
@@ -2658,7 +2687,7 @@ type Query {
   ): IndividualOrdersPage!
 
   """
-  What the staff and the shop changed, the newest first; for the manager, who sees orders only, and the administrator
+  What the staff and the shop changed, the newest first; for the manager, who sees orders and requests only, and the administrator
   """
   journal(
     """The page to read and what to look for"""
@@ -2666,7 +2695,7 @@ type Query {
   ): JournalPage!
 
   """
-  Who has an entry in the journal, by name; for the manager, who gets the people of orders only, and the administrator
+  Who has an entry in the journal, by name; for the manager, who gets the people of orders and requests only, and the administrator
   """
   journalAuthors: [JournalAuthor!]!
 

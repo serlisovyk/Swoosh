@@ -2,6 +2,7 @@ import {
   GENDER_LABELS,
   ORDER_STATUS_LABELS,
   PAYMENT_STATUS_LABELS,
+  REQUEST_STATUS_LABELS,
 } from '@swoosh/shared'
 import {
   JournalAction,
@@ -20,13 +21,14 @@ export const NO_JOURNAL_FILTERS = { section: '', author: '' }
 
 export const JOURNAL_SECTIONS_BY_ROLE: Record<UserRole, JournalSection[]> = {
   [UserRole.USER]: [],
-  [UserRole.MANAGER]: [JournalSection.ORDERS],
+  [UserRole.MANAGER]: [JournalSection.ORDERS, JournalSection.REQUESTS],
   [UserRole.ADMIN]: Object.values(JournalSection),
 }
 
 export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.ORDERS]: 'Orders',
   [JournalSection.PRODUCTS]: 'Products',
+  [JournalSection.REQUESTS]: 'Requests',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -36,6 +38,13 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.PRODUCT_CREATED]: 'Product created',
   [JournalAction.PRODUCT_CHANGED]: 'Product changed',
   [JournalAction.PRODUCT_STOCK_CHANGED]: 'Stock changed',
+  [JournalAction.INDIVIDUAL_ORDER_STATUS_CHANGED]:
+    'Custom order status changed',
+  [JournalAction.INDIVIDUAL_ORDER_NOTE_CHANGED]: 'Custom order changed',
+  [JournalAction.INDIVIDUAL_ORDER_DELETED]: 'Custom order deleted',
+  [JournalAction.CONTACT_REQUEST_STATUS_CHANGED]: 'Message status changed',
+  [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: 'Message changed',
+  [JournalAction.CONTACT_REQUEST_DELETED]: 'Message deleted',
 }
 
 export const FIELD_LABELS: Record<JournalField, string> = {
@@ -67,10 +76,15 @@ export const FACT_WORDS: Partial<Record<JournalField, string>> = {
 
 export const BOOLEAN_LABELS = { true: 'Yes', false: 'No' }
 
+const ORDER_AND_REQUEST_STATUS_LABELS = {
+  ...ORDER_STATUS_LABELS,
+  ...REQUEST_STATUS_LABELS,
+}
+
 export const VALUE_LABELS: Partial<
   Record<JournalField, Record<string, string>>
 > = {
-  [JournalField.STATUS]: ORDER_STATUS_LABELS,
+  [JournalField.STATUS]: ORDER_AND_REQUEST_STATUS_LABELS,
   [JournalField.PAYMENT_STATUS]: PAYMENT_STATUS_LABELS,
   [JournalField.GENDER]: GENDER_LABELS,
   [JournalField.IS_HIT]: BOOLEAN_LABELS,

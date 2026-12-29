@@ -1,10 +1,10 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
-import { Public } from '@/common/access'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { RequestStatusInput } from '@/modules/forms/requests'
-import { Roles, USER_ROLE } from '@/modules/identity/users'
+import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { IndividualOrdersService } from './individual-orders.service'
 import {
   IndividualOrderInput,
@@ -63,11 +63,12 @@ export class IndividualOrdersResolver {
       'Sets the status of a request; for managers and administrators',
   })
   changeIndividualOrderStatus(
+    @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', { description: 'The new status' })
     input: RequestStatusInput,
   ): Promise<IndividualOrder> {
-    return this.individualOrdersService.changeStatus(id, input)
+    return this.individualOrdersService.changeStatus(id, input, user)
   }
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)

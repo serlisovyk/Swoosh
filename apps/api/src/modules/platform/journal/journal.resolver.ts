@@ -13,7 +13,7 @@ export class JournalResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => [JournalAuthor], {
     description:
-      'Who has an entry in the journal, by name; for the manager, who gets the people of orders only, and the administrator',
+      'Who has an entry in the journal, by name; for the manager, who gets the people of orders and requests only, and the administrator',
   })
   journalAuthors(@CurrentUser() user: User): Promise<JournalAuthor[]> {
     return this.journalService.findAuthors(user)
@@ -22,7 +22,7 @@ export class JournalResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => JournalPage, {
     description:
-      'What the staff and the shop changed, the newest first; for the manager, who sees orders only, and the administrator',
+      'What the staff and the shop changed, the newest first; for the manager, who sees orders and requests only, and the administrator',
   })
   journal(
     @CurrentUser() user: User,

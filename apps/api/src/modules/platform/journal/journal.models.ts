@@ -64,12 +64,14 @@ export class JournalEntry {
   @Field(() => JOURNAL_ACTION, { description: 'What was done' })
   action!: JournalAction
 
-  @Field(() => ID, { description: 'The UUID of the order or the product' })
+  @Field(() => ID, {
+    description: 'The UUID of the order, the product or the request',
+  })
   subjectId!: string
 
   @Field({
     description:
-      'The number of the order, or the name of the product at that time',
+      'The number of the order, the name of the product at that time, or when the request was sent, such as 2026-12-27 14:05 UTC',
   })
   subjectName!: string
 

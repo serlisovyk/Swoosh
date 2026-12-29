@@ -73,17 +73,28 @@ export class IndividualOrdersRepository {
     return this.databaseService.db.$count(individualOrders, isNew)
   }
 
-  async updateStatus(
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<IndividualOrder | undefined> {
+    const [request] = await transaction
+      .select()
+      .from(individualOrders)
+      .where(eq(individualOrders.id, id))
+      .for('no key update')
+
+    return request
+  }
+
+  async saveStatus(
     id: string,
     status: RequestStatus,
-  ): Promise<IndividualOrder | undefined> {
-    const [order] = await this.databaseService.db
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
       .update(individualOrders)
       .set({ status })
       .where(eq(individualOrders.id, id))
-      .returning()
-
-    return order
   }
 
   async delete(id: string): Promise<boolean> {

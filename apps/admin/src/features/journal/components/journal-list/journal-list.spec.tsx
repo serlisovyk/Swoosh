@@ -32,10 +32,6 @@ import {
   stubOrderApi,
 } from '@/tests/utils'
 
-function getSelect(name: string) {
-  return screen.queryByRole('combobox', { name })
-}
-
 function choose(label: string, option: string) {
   fireEvent.click(screen.getByRole('combobox', { name: label }))
 
@@ -199,18 +195,51 @@ describe('JournalList', () => {
     )
   })
 
-  test('gives a manager no filter by section', async () => {
+  test('keeps a request as text and words its status', async () => {
+    const api = stubJournalApi()
+    api.journal.mockReturnValue(
+      createJournalAnswer([
+        createJournalEntry({
+          action: JournalAction.INDIVIDUAL_ORDER_STATUS_CHANGED,
+          section: JournalSection.REQUESTS,
+          subjectName: '2026-12-27 14:05 UTC',
+          changes: [
+            createJournalChange({ before: 'NEW', after: 'IN_PROGRESS' }),
+          ],
+        }),
+      ]),
+    )
+
+    renderPanel('/journal')
+
+    const row = within(await findRow('2026-12-27 14:05 UTC'))
+
+    expect(row.getByText('Custom order status changed')).toBeDefined()
+    expect(row.getByText('Status: New → In progress')).toBeDefined()
+    expect(row.queryByRole('link')).toBeNull()
+  })
+
+  test('offers a manager orders and requests, never products', async () => {
     const api = stubJournalApi(UserRole.MANAGER)
 
     renderPanel('/journal?section=products')
 
     await findRow('10214')
 
-    expect(getSelect('Person')).not.toBeNull()
-    expect(getSelect('Section')).toBeNull()
     expect(api.journal).toHaveBeenCalledWith({
       input: { page: 1, pageSize: 20 },
     })
+
+    fireEvent.click(screen.getByRole('combobox', { name: 'Section' }))
+
+    const list = screen.getByRole('listbox', { name: 'Section', hidden: true })
+    const options = within(list).getAllByRole('option', { hidden: true })
+
+    expect(options.map((option) => option.textContent)).toEqual([
+      'All',
+      'Orders',
+      'Requests',
+    ])
   })
 
   test('says that there are no entries yet', async () => {

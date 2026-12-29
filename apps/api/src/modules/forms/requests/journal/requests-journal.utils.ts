@@ -1,0 +1,27 @@
+import {
+  JOURNAL_FIELD,
+  type JournalAction,
+  type NewJournalEntry,
+} from '@/modules/platform/journal'
+import type { RequestStatus } from '../requests.enums'
+import type { JournaledRequest } from './requests-journal.types'
+
+export function toStatusEntry(
+  action: JournalAction,
+  request: JournaledRequest,
+  status: RequestStatus,
+): NewJournalEntry {
+  const change = {
+    field: JOURNAL_FIELD.STATUS,
+    before: request.status,
+    after: status,
+  }
+
+  return { ...toRequestSubject(request), action, changes: [change] }
+}
+
+function toRequestSubject({ id, createdAt }: JournaledRequest) {
+  const [date, time = ''] = createdAt.toISOString().split('T')
+
+  return { subjectId: id, subjectName: `${date} ${time.slice(0, 5)} UTC` }
+}

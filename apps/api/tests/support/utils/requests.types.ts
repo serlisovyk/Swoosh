@@ -5,6 +5,7 @@ export interface RequestKind {
   single: string
   input: string
   changeStatus: string
+  statusAction: string
   namesFoundByPhone: string[]
 }
 
@@ -13,4 +14,5 @@ export interface NewRequestRow {
   email?: string
   phone?: string
   status?: string
+  createdAt?: string
 }

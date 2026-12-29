@@ -66,17 +66,28 @@ export class ContactRequestsRepository {
       .groupBy(contactRequests.status)
   }
 
-  async updateStatus(
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<ContactRequest | undefined> {
+    const [request] = await transaction
+      .select()
+      .from(contactRequests)
+      .where(eq(contactRequests.id, id))
+      .for('no key update')
+
+    return request
+  }
+
+  async saveStatus(
     id: string,
     status: RequestStatus,
-  ): Promise<ContactRequest | undefined> {
-    const [request] = await this.databaseService.db
+    transaction: Transaction,
+  ): Promise<void> {
+    await transaction
       .update(contactRequests)
       .set({ status })
       .where(eq(contactRequests.id, id))
-      .returning()
-
-    return request
   }
 
   async delete(id: string): Promise<boolean> {

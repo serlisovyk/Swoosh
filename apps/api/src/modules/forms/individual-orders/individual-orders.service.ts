@@ -5,8 +5,11 @@ import { toPageWindow } from '@/common/pagination'
 import { TelegramService } from '@/common/telegram'
 import {
   toRequestStatusCounts,
+  toStatusEntry,
   type RequestStatusInput,
 } from '@/modules/forms/requests'
+import type { User } from '@/modules/identity/users'
+import { JOURNAL_ACTION, JournalService } from '@/modules/platform/journal'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
@@ -25,6 +28,7 @@ export class IndividualOrdersService {
     private readonly databaseService: DatabaseService,
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
+    private readonly journalService: JournalService,
   ) {}
 
   async create(input: IndividualOrderInput): Promise<void> {
@@ -60,17 +64,32 @@ export class IndividualOrdersService {
     return this.individualOrdersRepository.countNew()
   }
 
-  async changeStatus(
+  changeStatus(
     id: string,
     { status }: RequestStatusInput,
+    author: User,
   ): Promise<IndividualOrder> {
-    const order = await this.individualOrdersRepository.updateStatus(id, status)
+    return this.databaseService.db.transaction(async (transaction) => {
+      const before = await this.individualOrdersRepository.lockById(
+        id,
+        transaction,
+      )
 
-    if (!order) {
-      throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
-    }
+      if (!before) {
+        throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
+      }
 
-    return order
+      if (before.status === status) return before
+
+      await this.individualOrdersRepository.saveStatus(id, status, transaction)
+
+      const action = JOURNAL_ACTION.INDIVIDUAL_ORDER_STATUS_CHANGED
+      const entry = toStatusEntry(action, before, status)
+
+      await this.journalService.add(entry, author, transaction)
+
+      return Object.assign(before, { status })
+    })
   }
 
   async delete(id: string): Promise<void> {

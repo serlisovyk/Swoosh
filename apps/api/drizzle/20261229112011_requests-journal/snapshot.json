@@ -1,0 +1,72 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ac7d6fd7-6371-4824-9383-3a56779a8d44",
+  "prevIds": [
+    "8c5316e4-995a-43e2-8e97-1f247bf387a5"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_action"
+      ],
+      "writes": [
+        "s|enum|public.journal_action"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_section"
+      ],
+      "writes": [
+        "s|enum|public.journal_section"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_action\"]",
+      "set": {
+        "values": [
+          "ORDER_STATUS_CHANGED",
+          "ORDER_PAYMENT_CHANGED",
+          "ORDER_NOTE_CHANGED",
+          "PRODUCT_CREATED",
+          "PRODUCT_CHANGED",
+          "PRODUCT_STOCK_CHANGED",
+          "INDIVIDUAL_ORDER_STATUS_CHANGED",
+          "INDIVIDUAL_ORDER_NOTE_CHANGED",
+          "INDIVIDUAL_ORDER_DELETED",
+          "CONTACT_REQUEST_STATUS_CHANGED",
+          "CONTACT_REQUEST_NOTE_CHANGED",
+          "CONTACT_REQUEST_DELETED"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_section\"]",
+      "set": {
+        "values": [
+          "ORDERS",
+          "PRODUCTS",
+          "REQUESTS"
+        ]
+      }
+    }
+  ]
+}

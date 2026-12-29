@@ -60,6 +60,7 @@ export {
   PAYMENT_STATUS_LABELS,
 } from './order.constants'
 export { GENDER_LABELS } from './product.constants'
+export { REQUEST_STATUS_LABELS } from './request.constants'
 export {
   SHOP_NAME,
   SHOP_PHONE,

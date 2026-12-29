@@ -3,7 +3,7 @@ import { JournalSection, UserRole } from '@/shared/graphql/generated'
 import { toSectionOptions } from './section-options.utils'
 
 describe('toSectionOptions', () => {
-  test('offers the sections to a role that reads more than one', () => {
+  test('offers every section to an administrator', () => {
     expect(toSectionOptions(UserRole.ADMIN)).toEqual([
       { value: '', label: 'All', section: undefined },
       { value: 'orders', label: 'Orders', section: JournalSection.ORDERS },
@@ -12,13 +12,27 @@ describe('toSectionOptions', () => {
         label: 'Products',
         section: JournalSection.PRODUCTS,
       },
+      {
+        value: 'requests',
+        label: 'Requests',
+        section: JournalSection.REQUESTS,
+      },
     ])
   })
 
-  test.each([UserRole.MANAGER, UserRole.USER, undefined])(
-    'offers no filter to %s',
-    (role) => {
-      expect(toSectionOptions(role)).toEqual([])
-    },
-  )
+  test('offers a manager the sections of orders and requests', () => {
+    expect(toSectionOptions(UserRole.MANAGER)).toEqual([
+      { value: '', label: 'All', section: undefined },
+      { value: 'orders', label: 'Orders', section: JournalSection.ORDERS },
+      {
+        value: 'requests',
+        label: 'Requests',
+        section: JournalSection.REQUESTS,
+      },
+    ])
+  })
+
+  test.each([UserRole.USER, undefined])('offers no filter to %s', (role) => {
+    expect(toSectionOptions(role)).toEqual([])
+  })
 })

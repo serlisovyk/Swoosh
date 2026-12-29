@@ -3,6 +3,7 @@ import { registerEnumType } from '@nestjs/graphql'
 export const JOURNAL_SECTION = {
   ORDERS: 'ORDERS',
   PRODUCTS: 'PRODUCTS',
+  REQUESTS: 'REQUESTS',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -12,6 +13,12 @@ export const JOURNAL_ACTION = {
   PRODUCT_CREATED: 'PRODUCT_CREATED',
   PRODUCT_CHANGED: 'PRODUCT_CHANGED',
   PRODUCT_STOCK_CHANGED: 'PRODUCT_STOCK_CHANGED',
+  INDIVIDUAL_ORDER_STATUS_CHANGED: 'INDIVIDUAL_ORDER_STATUS_CHANGED',
+  INDIVIDUAL_ORDER_NOTE_CHANGED: 'INDIVIDUAL_ORDER_NOTE_CHANGED',
+  INDIVIDUAL_ORDER_DELETED: 'INDIVIDUAL_ORDER_DELETED',
+  CONTACT_REQUEST_STATUS_CHANGED: 'CONTACT_REQUEST_STATUS_CHANGED',
+  CONTACT_REQUEST_NOTE_CHANGED: 'CONTACT_REQUEST_NOTE_CHANGED',
+  CONTACT_REQUEST_DELETED: 'CONTACT_REQUEST_DELETED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -66,14 +73,37 @@ registerEnumType(JOURNAL_ACTION, {
     PRODUCT_STOCK_CHANGED: {
       description: 'The stock of sizes of one product was changed',
     },
+    INDIVIDUAL_ORDER_STATUS_CHANGED: {
+      description: 'A request for an individual order moved to another status',
+    },
+    INDIVIDUAL_ORDER_NOTE_CHANGED: {
+      description:
+        'The note of the staff on a request for an individual order was saved or removed',
+    },
+    INDIVIDUAL_ORDER_DELETED: {
+      description: 'A request for an individual order was deleted',
+    },
+    CONTACT_REQUEST_STATUS_CHANGED: {
+      description: 'A message of the contact form moved to another status',
+    },
+    CONTACT_REQUEST_NOTE_CHANGED: {
+      description:
+        'The note of the staff on a message of the contact form was saved or removed',
+    },
+    CONTACT_REQUEST_DELETED: {
+      description: 'A message of the contact form was deleted',
+    },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
-  description: 'What of the order or the product changed',
+  description: 'What of the order, the product or the request changed',
   valuesMap: {
-    STATUS: { description: 'The status of an order, as OrderStatus' },
+    STATUS: {
+      description:
+        'The status of an order, as OrderStatus, or of a request, as RequestStatus',
+    },
     CANCELLATION_REASON: {
       description: 'A reason was given; its text stays with the order',
     },
@@ -81,7 +111,8 @@ registerEnumType(JOURNAL_FIELD, {
       description: 'The payment status of an order, as PaymentStatus',
     },
     NOTE: {
-      description: 'The note of the staff; its text stays with the order',
+      description:
+        'The note of the staff; its text stays with the order or the request',
     },
     NAME: { description: 'The name of a product' },
     SLUG: { description: 'The part of the address that names a product' },
