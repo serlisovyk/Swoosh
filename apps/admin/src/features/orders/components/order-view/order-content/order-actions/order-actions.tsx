@@ -1,8 +1,8 @@
 import { useId, useState } from 'react'
 import { Button, useOpen } from '@swoosh/ui'
 import { useIsAdmin, useIsGuest } from '@/shared/session'
-import { toOrderActions } from '../../../../utils'
-import { ORDER_ACTION, ORDER_ACTION_TEXTS } from '../../../../constants'
+import { toActionTexts, toOrderActions } from '../../../../utils'
+import { ORDER_ACTION } from '../../../../constants'
 import type { OrderAction, OrderActionsProps } from '../../../../types'
 import { OrderActionDialog } from './order-action-dialog'
 import styles from './order-actions.module.css'
@@ -16,6 +16,7 @@ export function OrderActions({ order, onAnswer }: OrderActionsProps) {
   const [action, setAction] = useState<OrderAction>(ORDER_ACTION.COMPLETE)
 
   const actions = toOrderActions(order, isGuest || isAdmin)
+  const texts = toActionTexts(order.deliveryMethod)
   const hasActions = actions.length > 0
   const describedBy = isGuest ? reasonId : undefined
 
@@ -41,7 +42,7 @@ export function OrderActions({ order, onAnswer }: OrderActionsProps) {
               aria-describedby={describedBy}
               onClick={() => handlePress(offered)}
             >
-              {ORDER_ACTION_TEXTS[offered].label}
+              {texts[offered].label}
             </Button>
           ))}
         </div>

@@ -25,6 +25,10 @@ export type StaffOrderData = AdminOrderQuery['adminOrder']
 
 export type OrderData = StaffOrderData | GuestOrderQuery['guestOrder']
 
+export type OrderActionTarget = Pick<OrderData, 'id' | 'deliveryMethod'>
+
+export type OrderPaymentInfo = Pick<OrderData, 'status' | 'paymentStatus'>
+
 export type OrderStatusInfo = Pick<OrderData, 'status' | 'deliveryMethod'>
 
 export type PairItem = StaffOrderData['items'][number]

@@ -3,8 +3,12 @@ import { flushSync } from 'react-dom'
 import { CANCELLATION_REASON_MAX_LENGTH } from '@swoosh/shared'
 import { Button, Dialog, Textarea } from '@swoosh/ui'
 import { useOrderAction } from '../../../../../hooks'
-import { isOpenOrder, toActionWarning } from '../../../../../utils'
-import { ORDER_ACTION, ORDER_ACTION_TEXTS } from '../../../../../constants'
+import {
+  isOpenOrder,
+  toActionTexts,
+  toActionWarning,
+} from '../../../../../utils'
+import { ORDER_ACTION } from '../../../../../constants'
 import type { OrderActionDialogProps } from '../../../../../types'
 import styles from './order-action-dialog.module.css'
 
@@ -16,11 +20,11 @@ export function OrderActionDialog({
   onAnswer,
 }: OrderActionDialogProps) {
   const hintId = useId()
-  const { isSending, act } = useOrderAction(order.id)
+  const { isSending, act } = useOrderAction(order)
 
   const [reason, setReason] = useState('')
 
-  const { label, confirmLabel } = ORDER_ACTION_TEXTS[action]
+  const { toTitle, confirmLabel } = toActionTexts(order.deliveryMethod)[action]
   const isRefundOfOpen = action === ORDER_ACTION.REFUND && isOpenOrder(order)
   const isCancellation = action === ORDER_ACTION.CANCEL || isRefundOfOpen
 
@@ -42,7 +46,7 @@ export function OrderActionDialog({
 
   return (
     <Dialog
-      title={`${label} order ${order.number}?`}
+      title={toTitle(order.number)}
       isOpen={isOpen}
       onClose={handleClose}
       onCloseRequest={handleCloseRequest}

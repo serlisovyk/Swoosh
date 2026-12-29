@@ -6,15 +6,11 @@ import {
   useChangeOrderStatusMutation,
   useRefundOrderMutation,
 } from '../queries'
-import { readActionFailure } from '../utils'
-import {
-  ORDER_ACTION,
-  ORDER_ACTION_STATUSES,
-  ORDER_ACTION_TEXTS,
-} from '../constants'
-import type { OrderAction } from '../types'
+import { readActionFailure, toActionTexts } from '../utils'
+import { ORDER_ACTION, ORDER_ACTION_STATUSES } from '../constants'
+import type { OrderAction, OrderActionTarget } from '../types'
 
-export function useOrderAction(id: string) {
+export function useOrderAction({ id, deliveryMethod }: OrderActionTarget) {
   const client = useApolloClient()
   const { changeOrderStatus } = useChangeOrderStatusMutation(id)
   const { refundOrder } = useRefundOrderMutation(id)
@@ -44,7 +40,7 @@ export function useOrderAction(id: string) {
 
     try {
       await send(action, reason)
-      toast.success(ORDER_ACTION_TEXTS[action].done)
+      toast.success(toActionTexts(deliveryMethod)[action].done)
     } catch (error) {
       toast.error(readActionFailure(error))
       await readOrderAnew()

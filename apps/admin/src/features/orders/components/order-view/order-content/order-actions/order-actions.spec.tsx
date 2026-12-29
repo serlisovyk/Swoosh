@@ -20,6 +20,7 @@ import {
 } from '@swoosh/shared'
 import { toast } from '@swoosh/ui'
 import {
+  DeliveryMethod,
   OrderStatus,
   PaymentStatus,
   UserRole,
@@ -57,13 +58,22 @@ describe('OrderActions', () => {
   })
 
   test.each([
-    [CASH_ORDER, UserRole.ADMIN, ['Complete', 'Cancel']],
+    [CASH_ORDER, UserRole.ADMIN, ['Mark as sent', 'Complete', 'Cancel']],
     [
       { paymentStatus: PaymentStatus.PAID },
       UserRole.ADMIN,
-      ['Complete', 'Refund'],
+      ['Mark as sent', 'Complete', 'Refund'],
     ],
-    [{ paymentStatus: PaymentStatus.PAID }, UserRole.MANAGER, ['Complete']],
+    [
+      { paymentStatus: PaymentStatus.PAID },
+      UserRole.MANAGER,
+      ['Mark as sent', 'Complete'],
+    ],
+    [
+      { ...CASH_ORDER, deliveryMethod: DeliveryMethod.PICKUP },
+      UserRole.MANAGER,
+      ['Ready for pickup', 'Complete', 'Cancel'],
+    ],
     [{ paymentStatus: PaymentStatus.UNPAID }, UserRole.MANAGER, ['Cancel']],
     [
       { ...CASH_ORDER, status: OrderStatus.SENT },
@@ -287,6 +297,7 @@ describe('OrderActions', () => {
     expect(
       buttons.map((button) => [button.textContent, button.disabled]),
     ).toEqual([
+      ['Mark as sent', true],
       ['Complete', true],
       ['Refund', true],
     ])

@@ -1,23 +1,37 @@
 import { formatPrice } from '@swoosh/shared'
-import { PaymentStatus } from '@/shared/graphql/generated'
+import {
+  OrderStatus,
+  PaymentStatus,
+  type DeliveryMethod,
+} from '@/shared/graphql/generated'
 import {
   OPEN_ORDER_STATUSES,
   ORDER_ACTION,
+  ORDER_ACTION_TEXTS,
   REFUNDABLE_PAYMENT_STATUSES,
+  SEND_ACTION_TEXTS,
   UNRECEIVED_PAYMENT_STATUSES,
 } from '../../constants'
-import type { OrderAction, OrderData } from '../../types'
+import type { OrderAction, OrderData, OrderPaymentInfo } from '../../types'
 
-export function isOpenOrder({ status }: Pick<OrderData, 'status'>): boolean {
+export function isOpenOrder({ status }: OrderPaymentInfo): boolean {
   return OPEN_ORDER_STATUSES.includes(status)
 }
 
+export function toActionTexts(deliveryMethod: DeliveryMethod) {
+  return {
+    ...ORDER_ACTION_TEXTS,
+    [ORDER_ACTION.SEND]: SEND_ACTION_TEXTS[deliveryMethod],
+  }
+}
+
 export function toOrderActions(
-  order: Pick<OrderData, 'status' | 'paymentStatus'>,
+  order: OrderPaymentInfo,
   canRefund: boolean,
 ): OrderAction[] {
-  const { paymentStatus } = order
+  const { status, paymentStatus } = order
 
+  const isProcessing = status === OrderStatus.PROCESSING
   const isOpen = isOpenOrder(order)
   const isPaid = paymentStatus === PaymentStatus.PAID
   const isUnreceived =
@@ -26,6 +40,7 @@ export function toOrderActions(
     !!paymentStatus && REFUNDABLE_PAYMENT_STATUSES.includes(paymentStatus)
 
   const offered = [
+    { action: ORDER_ACTION.SEND, isOffered: isProcessing && !isUnreceived },
     { action: ORDER_ACTION.COMPLETE, isOffered: isOpen && !isUnreceived },
     { action: ORDER_ACTION.CANCEL, isOffered: isOpen && !isPaid },
     { action: ORDER_ACTION.REFUND, isOffered: canRefund && isRefundable },
@@ -37,6 +52,10 @@ export function toOrderActions(
 }
 
 export function toActionWarning(action: OrderAction, order: OrderData): string {
+  if (action === ORDER_ACTION.SEND) {
+    return SEND_ACTION_TEXTS[order.deliveryMethod].warning
+  }
+
   if (action === ORDER_ACTION.COMPLETE) {
     return 'The buyer gets a letter that the order is completed.'
   }

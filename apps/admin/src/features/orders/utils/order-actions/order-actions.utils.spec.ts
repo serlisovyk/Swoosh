@@ -5,15 +5,15 @@ import { toOrderActions } from './order-actions.utils'
 
 const { PROCESSING, SENT, COMPLETED, CANCELLED } = OrderStatus
 const { PAID, UNPAID, REFUNDING, REFUNDED, REFUND_FAILED } = PaymentStatus
-const { COMPLETE, CANCEL, REFUND } = ORDER_ACTION
+const { SEND, COMPLETE, CANCEL, REFUND } = ORDER_ACTION
 
 describe('toOrderActions', () => {
   test.each([
-    [PROCESSING, null, [COMPLETE, CANCEL]],
+    [PROCESSING, null, [SEND, COMPLETE, CANCEL]],
     [SENT, null, [COMPLETE, CANCEL]],
     [COMPLETED, null, []],
     [CANCELLED, null, []],
-    [PROCESSING, PAID, [COMPLETE, REFUND]],
+    [PROCESSING, PAID, [SEND, COMPLETE, REFUND]],
     [SENT, PAID, [COMPLETE, REFUND]],
     [COMPLETED, PAID, [REFUND]],
     [CANCELLED, PAID, [REFUND]],
@@ -31,6 +31,6 @@ describe('toOrderActions', () => {
   test('leaves out the refund for who may not make it', () => {
     const order = { status: PROCESSING, paymentStatus: PAID }
 
-    expect(toOrderActions(order, false)).toEqual([COMPLETE])
+    expect(toOrderActions(order, false)).toEqual([SEND, COMPLETE])
   })
 })

@@ -16,7 +16,8 @@ export const CASH_ORDER = {
   paymentStatus: null,
 }
 
-export const ACTION_BUTTON_NAMES = /^(Complete|Cancel|Refund)$/
+export const ACTION_BUTTON_NAMES =
+  /^(Mark as sent|Ready for pickup|Complete|Cancel|Refund)$/
 
 export function createOrderChangeAnswer(
   operation: string,
