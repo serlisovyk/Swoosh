@@ -16,10 +16,6 @@ export const SIZES_BY_GENDER: Record<ProductInput['gender'], number[]> = {
   UNISEX: [37, 38, 39, 40, 41, 42, 43, 44],
 }
 
-export const NOT_IN_SLUG_PATTERN = /[^a-z0-9]+/g
-
-export const SLUG_EDGE_PATTERN = /^-|-$/g
-
 export const PICTURE_ADDRESS_PATTERN = /\(picture:(\d+)\)/g
 
 export const COLORS = {

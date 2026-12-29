@@ -75,6 +75,7 @@ export {
   formatDate,
   toAddressLine,
   getCaptchaContext,
+  toSlug,
   isInnerAddress,
   readPageNumber,
   readOrigin,

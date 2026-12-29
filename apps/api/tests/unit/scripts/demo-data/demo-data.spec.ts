@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { describe, expect, test } from '@jest/globals'
+import { toSlug } from '@swoosh/shared'
 import { createValidationPipe } from '@/common/validation'
 import { ArticleInput } from '@/modules/blog'
 import { CategoryInput } from '@/modules/catalog/categories'
@@ -24,7 +25,6 @@ import {
   toArticleText,
   toPhotos,
   toProductFields,
-  toSlug,
 } from '@/scripts/demo-data/demo-data.utils'
 import { toPhotoPath } from '@/scripts/demo-data/download-photos.utils'
 

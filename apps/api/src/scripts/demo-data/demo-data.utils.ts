@@ -1,24 +1,16 @@
 import { createHash } from 'node:crypto'
+import { toSlug } from '@swoosh/shared'
 import {
   CENTS_PER_DOLLAR,
   COLORS,
-  NOT_IN_SLUG_PATTERN,
   PICTURE_ADDRESS_PATTERN,
   SIZES_BY_GENDER,
-  SLUG_EDGE_PATTERN,
   STOCK_SPREAD,
   VIEW_TEXTS,
   WELL_STOCKED_EXTRA,
   WELL_STOCKED_SIZE,
 } from './demo-data.constants'
 import type { CategorySeed, PhotoSeed, ProductSeed } from './demo-data.types'
-
-export function toSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(NOT_IN_SLUG_PATTERN, '-')
-    .replace(SLUG_EDGE_PATTERN, '')
-}
 
 export function toProductFields(product: ProductSeed, categoryId: string) {
   const { name, description, gender, price, oldPrice } = product

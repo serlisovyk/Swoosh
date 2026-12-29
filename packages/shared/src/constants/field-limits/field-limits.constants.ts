@@ -55,4 +55,9 @@ export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/
 export const PHONE_PATTERN = /^\d{1,20}$/
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+export const NOT_IN_SLUG_PATTERN = /[^a-z0-9]+/g
+
+export const SLUG_EDGE_PATTERN = /^-|-$/g
+
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i

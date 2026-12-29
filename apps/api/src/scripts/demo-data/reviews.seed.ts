@@ -1,4 +1,5 @@
 import { NotFoundException, type INestApplicationContext } from '@nestjs/common'
+import { toSlug } from '@swoosh/shared'
 import { MAX_PAGE_SIZE } from '@/common/pagination'
 import { ProductsService, type Product } from '@/modules/catalog/products'
 import {
@@ -10,7 +11,6 @@ import {
 import type { User } from '@/modules/identity/users'
 import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { LocalJobsService } from './local-jobs.service'
-import { toSlug } from './demo-data.utils'
 import { putPhoto, toInput } from './seed.utils'
 import type {
   AccountReview,

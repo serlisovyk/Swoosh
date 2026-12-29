@@ -1,7 +1,8 @@
 import type { INestApplicationContext } from '@nestjs/common'
+import { toSlug } from '@swoosh/shared'
 import { ArticleInput, BlogService } from '@/modules/blog'
 import { LocalJobsService } from './local-jobs.service'
-import { toAlt, toArticleText, toSlug } from './demo-data.utils'
+import { toAlt, toArticleText } from './demo-data.utils'
 import { createMissing, toInput, uploadPhoto } from './seed.utils'
 import type { ArticleSeed, DemoData } from './demo-data.types'
 

@@ -45,6 +45,8 @@ export {
   UNQUOTED_ASCII_PATTERN,
   PHONE_PATTERN,
   SLUG_PATTERN,
+  NOT_IN_SLUG_PATTERN,
+  SLUG_EDGE_PATTERN,
   HEX_COLOR_PATTERN,
 } from './field-limits'
 export { INNER_ADDRESS_PATTERN } from './address.constants'
