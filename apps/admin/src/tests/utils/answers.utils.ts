@@ -1,5 +1,5 @@
-export function createRefusal(code: string) {
-  return { errors: [{ message: 'Refused', extensions: { code } }] }
+export function createRefusal(code: string, fields?: Record<string, string>) {
+  return { errors: [{ message: 'Refused', extensions: { code, fields } }] }
 }
 
 export function createUserAnswer(

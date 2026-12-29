@@ -32,6 +32,7 @@ export function useReviewsPage(tab: ReviewTab, page: number) {
     lastPage,
     isPastLastPage,
     errorMessage,
+    reload,
     retry,
   }
 }

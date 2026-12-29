@@ -1,0 +1,7 @@
+.actions {
+  --actions-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--actions-gap);
+}

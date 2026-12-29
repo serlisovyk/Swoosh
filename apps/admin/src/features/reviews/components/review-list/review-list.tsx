@@ -2,7 +2,11 @@ import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
 import { LinkTabs, ListFooter } from '@/shared/list'
-import { useReviewsAddress, useReviewsPage } from '../../hooks'
+import {
+  useChangedReview,
+  useReviewsAddress,
+  useReviewsPage,
+} from '../../hooks'
 import { toReviewTabs } from '../../utils'
 import { REVIEWS_PAGE_SIZE } from '../../constants'
 import { ReviewCard } from '../review-card'
@@ -22,8 +26,27 @@ export function ReviewList() {
     lastPage,
     isPastLastPage,
     errorMessage,
+    reload,
     retry,
   } = useReviewsPage(tab, page)
+
+  const { changedId, focusChanged, showChanged, forgetChanged } =
+    useChangedReview(reload)
+
+  function handleGone(neighbour: Element | null | undefined) {
+    const list = listRef.current
+    const hasLeft =
+      document.activeElement !== document.body &&
+      !list?.contains(document.activeElement)
+
+    if (hasLeft) return
+
+    const isStillThere =
+      neighbour instanceof HTMLElement && neighbour.isConnected
+    const target = isStillThere ? neighbour : list
+
+    target?.focus()
+  }
 
   async function handleRetry() {
     listRef.current?.focus()
@@ -45,7 +68,16 @@ export function ReviewList() {
         {isFirstLoad && <ReviewSkeleton />}
         {isEmpty && <p>{tab.emptyMessage}</p>}
         {reviews.map((review) => (
-          <ReviewCard key={review.id} review={review} />
+          <ReviewCard
+            key={review.id}
+            review={review}
+            isChanged={review.id === changedId}
+            changedRef={focusChanged}
+            reload={reload}
+            onSend={() => forgetChanged(review.id)}
+            onGone={handleGone}
+            onChanged={() => showChanged(review.id)}
+          />
         ))}
       </section>
       <ListFooter

@@ -52,3 +52,8 @@
   line-height: var(--line-height-large);
   white-space: pre-line;
 }
+
+.changed {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-dark-black);
+}

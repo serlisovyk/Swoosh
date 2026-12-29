@@ -1,0 +1,7 @@
+mutation PublishReview($id: ID!, $input: ReviewVersionInput!) {
+  publishReview(id: $id, input: $input) {
+    id
+    status
+    version
+  }
+}

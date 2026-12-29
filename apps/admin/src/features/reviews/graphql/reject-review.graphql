@@ -1,0 +1,7 @@
+mutation RejectReview($id: ID!, $input: ReviewVersionInput!) {
+  rejectReview(id: $id, input: $input) {
+    id
+    status
+    version
+  }
+}

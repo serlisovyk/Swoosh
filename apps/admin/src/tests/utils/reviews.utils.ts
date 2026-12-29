@@ -38,20 +38,45 @@ export function createReviewsAnswer({
   return { data: { adminReviews } }
 }
 
+function createDecisionAnswer(operationName: string) {
+  const isPublished = operationName === 'PublishReview'
+  const review = {
+    __typename: 'AdminReview',
+    id: 'review-1',
+    status: isPublished ? ReviewStatus.PUBLISHED : ReviewStatus.REJECTED,
+    version: 1,
+  }
+  const field = isPublished ? 'publishReview' : 'rejectReview'
+
+  return { data: { [field]: review } }
+}
+
 export function stubReviewsApi(role: UserRole = UserRole.MANAGER) {
   const api = stubApi()
 
   const reviews =
     jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
+  const decide =
+    jest.fn<
+      (name: string, variables: unknown) => ApiAnswer | Promise<ApiAnswer>
+    >()
+
   reviews.mockReturnValue(createReviewsAnswer())
+  decide.mockImplementation(createDecisionAnswer)
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') return createUserAnswer(role)
+    if (operationName === 'PublishReview') {
+      return decide(operationName, variables)
+    }
+    if (operationName === 'RejectReview') {
+      return decide(operationName, variables)
+    }
 
     return reviews(variables)
   })
 
-  return { ...api, reviews }
+  return { ...api, reviews, decide }
 }
 
 export function findCard(name: string) {

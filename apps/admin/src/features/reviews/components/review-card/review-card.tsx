@@ -3,9 +3,15 @@ import { Heading, Rating } from '@swoosh/ui'
 import { readEnv } from '@/shared/config'
 import { formatDateTime } from '@/shared/utils'
 import type { ReviewCardProps } from '../../types'
+import { ReviewActions } from '../review-actions'
 import styles from './review-card.module.css'
 
-export function ReviewCard({ review }: ReviewCardProps) {
+export function ReviewCard({
+  isChanged,
+  changedRef,
+  ...actions
+}: ReviewCardProps) {
+  const { review } = actions
   const { rating, createdAt, updatedAt, product, content } = review
 
   const headingId = useId()
@@ -14,7 +20,17 @@ export function ReviewCard({ review }: ReviewCardProps) {
   const isChangedSince = updatedAt !== createdAt
 
   return (
-    <article tabIndex={-1} aria-labelledby={headingId} className={styles.card}>
+    <article
+      ref={isChanged ? changedRef : undefined}
+      tabIndex={-1}
+      aria-labelledby={headingId}
+      className={styles.card}
+    >
+      {isChanged && (
+        <p role="alert" className={styles.changed}>
+          This review changed while you read it. Check it again.
+        </p>
+      )}
       <Heading level={2} id={headingId} className={styles.product}>
         <a
           href={`${webUrl}/products/${product.slug}`}
@@ -48,6 +64,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
           <p className={styles.text}>{content.text}</p>
         </>
       )}
+      <ReviewActions {...actions} />
     </article>
   )
 }
