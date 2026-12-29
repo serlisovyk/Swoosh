@@ -23,6 +23,7 @@ import {
   registerStaff,
 } from '@tests/support/utils/journal.utils'
 import {
+  CHANGE_ORDER_NOTE,
   CHANGE_ORDER_STATUS,
   FULL_PRICE,
   PICKUP_ORDER,
@@ -219,6 +220,41 @@ describe('journal of orders', () => {
     const authorId = before?.author?.id
 
     expect(await readEntries(app, admin, { authorId })).toEqual([before])
+  })
+
+  function writeNote(id: string, input: object): Promise<unknown> {
+    return askAs(app, admin, CHANGE_ORDER_NOTE, { id, input })
+  }
+
+  test('records each change of a note, without its text', async () => {
+    const id = await order()
+
+    await writeNote(id, { note: 'Call Jane', version: 1 })
+    await writeNote(id, { note: 'Call at noon', version: 2 })
+    await writeNote(id, { note: null, version: 3 })
+
+    const entry = {
+      action: 'ORDER_NOTE_CHANGED',
+      subjectId: id,
+      author: { role: 'ADMIN' },
+      changes: [{ field: 'NOTE', detail: null, before: null, after: null }],
+    }
+
+    expect(await readEntries(app, admin)).toMatchObject([entry, entry, entry])
+  })
+
+  test.each([
+    ['saved unchanged', { note: 'Call first', version: 2 }],
+    ['left out', { version: 2 }],
+    ['of an old version', { note: 'Unseen', version: 1 }],
+  ])('writes nothing for a note %s', async (_name, input) => {
+    const id = await order()
+    await writeNote(id, { note: 'Call first', version: 1 })
+    await forgetJournal(app)
+
+    await writeNote(id, input)
+
+    expect(await readEntries(app, admin)).toEqual([])
   })
 
   test.each([

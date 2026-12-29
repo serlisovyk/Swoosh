@@ -1,23 +1,41 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { DatabaseService } from '@/common/database'
 import { ValidationException } from '@/common/validation'
+import type { User } from '@/modules/identity/users'
+import { JournalService } from '@/modules/platform/journal'
 import { OrdersRepository } from './orders.repository'
 import type { OrderNoteInput } from './orders.input'
+import { toNoteEntry } from './order-journal.utils'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
 
 @Injectable()
 export class OrderNoteService {
-  constructor(private readonly ordersRepository: OrdersRepository) {}
+  constructor(
+    private readonly ordersRepository: OrdersRepository,
+    private readonly journalService: JournalService,
+    private readonly databaseService: DatabaseService,
+  ) {}
 
-  async change(id: string, input: OrderNoteInput): Promise<void> {
-    const isSaved = await this.ordersRepository.saveNote(id, input)
+  change(
+    id: string,
+    { note, version }: OrderNoteInput,
+    author: User,
+  ): Promise<void> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const order = await this.ordersRepository.lockById(id, transaction)
 
-    if (isSaved) return
+      if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
 
-    const [order] = await this.ordersRepository.findById(id)
+      if (order.noteVersion !== version) {
+        throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+      }
 
-    if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
+      await this.ordersRepository.saveNote(id, note, transaction)
 
-    throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+      if (note === undefined || note === order.note) return
+
+      await this.journalService.add(toNoteEntry(order), author, transaction)
+    })
   }
 }

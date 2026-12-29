@@ -128,11 +128,12 @@ export class OrdersResolver {
       'Saves, changes or removes the note of the staff on an order; for the manager and the administrator',
   })
   async changeOrderNote(
+    @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', { description: 'The note and the version that was read' })
     input: OrderNoteInput,
   ): Promise<AdminOrder> {
-    await this.orderNoteService.change(id, input)
+    await this.orderNoteService.change(id, input, user)
 
     return this.orderHistoryService.findById(id)
   }

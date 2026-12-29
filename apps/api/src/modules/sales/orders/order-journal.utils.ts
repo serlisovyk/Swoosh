@@ -44,6 +44,14 @@ export function toPaymentEntry(
   }
 }
 
+export function toNoteEntry(order: OrderRow): NewJournalEntry {
+  return {
+    ...toOrderSubject(order),
+    action: JOURNAL_ACTION.ORDER_NOTE_CHANGED,
+    changes: [toFact(JOURNAL_FIELD.NOTE)],
+  }
+}
+
 function toOrderSubject({ id, number }: OrderRow) {
   return { subjectId: id, subjectName: String(number) }
 }
