@@ -79,8 +79,8 @@ Anything that can be saved, also without photos and without stock. **[proposed]*
 - A guest of the panel may open a draft and see it in the list, as it is with withdrawn products.
   **[proposed]** It means that anyone who asks the API sees drafts. A product has no personal data,
   and a guest should see how the shop is run. Hiding drafts would need a second query for guests.
-- `adminProduct` refuses an id that is no UUID with `VALIDATION_FAILED` and an unknown one with
-  `NOT_FOUND`.
+- `adminProduct` refuses an id that is no UUID with `BAD_REQUEST`, as every operation with an id,
+  and an unknown one with `NOT_FOUND`.
 - The journal writes a creation and a publication as it does today: "created", then "Taken off sale:
   Yes → No". No new kind of record. **[proposed]**
 
