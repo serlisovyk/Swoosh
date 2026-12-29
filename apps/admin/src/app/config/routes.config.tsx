@@ -2,6 +2,7 @@ import type { ApolloClient } from '@apollo/client'
 import { Navigate, type RouteObject } from 'react-router'
 import { Spinner } from '@swoosh/ui'
 import { LEAD_KIND } from '@/features/leads'
+import { CategoriesPage } from '@/pages/categories-page'
 import { JournalPage } from '@/pages/journal-page'
 import { LeadPage } from '@/pages/lead-page'
 import { LeadsPage } from '@/pages/leads-page'
@@ -29,6 +30,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
         { path: ROUTES.REVIEWS, element: <ReviewsPage /> },
         { path: ROUTES.JOURNAL, element: <JournalPage /> },
+        { path: ROUTES.CATEGORIES, element: <CategoriesPage /> },
         {
           path: ROUTES.LEADS,
           element: <Navigate to={ROUTES.CUSTOM_ORDERS} replace />,

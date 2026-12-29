@@ -1,0 +1,41 @@
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
+import { toast } from '@swoosh/ui'
+import { toApiFailure } from '@/shared/apollo'
+import { useMoveCategoryMutation } from '../queries'
+import { focusMoveButton } from '../utils/move-focus'
+import { MOVE_STEPS } from '../constants'
+import type { CategoryRow, MoveDirection } from '../types'
+
+export function useCategoryMove(
+  categories: CategoryRow[],
+  reload: () => Promise<void>,
+) {
+  const { moveCategory, isMoving } = useMoveCategoryMutation()
+
+  const [announcement, setAnnouncement] = useState('')
+
+  async function move(
+    { id, name }: CategoryRow,
+    direction: MoveDirection,
+  ): Promise<void> {
+    if (isMoving) return
+
+    const index = categories.findIndex((category) => category.id === id)
+
+    try {
+      const moved = await moveCategory(id, index + 1 + MOVE_STEPS[direction])
+
+      const place = moved.findIndex((category) => category.id === id) + 1
+      const count = moved.length
+
+      flushSync(() => setAnnouncement(`${name}, ${place} of ${count}`))
+      focusMoveButton({ id, direction, place, count })
+    } catch (error) {
+      toast.error(toApiFailure(error).message)
+      await reload()
+    }
+  }
+
+  return { announcement, isMoving, move }
+}

@@ -1,0 +1,38 @@
+import type { CategoriesQuery } from '@/shared/graphql/generated'
+import type { MOVE_DIRECTION } from '../constants'
+
+export type MoveDirection = (typeof MOVE_DIRECTION)[keyof typeof MOVE_DIRECTION]
+
+export type CategoryRow = CategoriesQuery['categories'][number]
+
+export type MoveCategory = (
+  category: CategoryRow,
+  direction: MoveDirection,
+) => Promise<void>
+
+export interface MovedButton {
+  id: string
+  direction: MoveDirection
+  place: number
+  count: number
+}
+
+export interface CategoryColumnsParts {
+  categories: CategoryRow[]
+  isGuest: boolean
+  isMoving: boolean
+  onMove: MoveCategory
+}
+
+export interface CategoryNameProps {
+  category: CategoryRow
+}
+
+export interface CategoryOrderProps {
+  category: CategoryRow
+  isFirst: boolean
+  isLast: boolean
+  isGuest: boolean
+  isMoving: boolean
+  onMove: MoveCategory
+}

@@ -1,0 +1,17 @@
+.buttons {
+  --buttons-gap: 4px;
+
+  display: flex;
+  gap: var(--buttons-gap);
+}
+
+button.button {
+  --icon-button-size: 40px;
+
+  border: var(--border-width) solid var(--color-light-grey);
+
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-disabled);
+    cursor: progress;
+  }
+}

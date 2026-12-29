@@ -2,6 +2,18 @@ export { createRefusal, createUserAnswer } from './answers.utils'
 export { stubApi } from './api.utils'
 export { installDialogStubs } from './dialog.utils'
 export {
+  BOOTS,
+  COURT,
+  RUNNING,
+  createCategoriesAnswer,
+  createCategory,
+  findCategoryRow,
+  getButtonByName,
+  getCategoryNames,
+  SHOP_CATEGORIES,
+  stubCategoriesApi,
+} from './categories.utils'
+export {
   ACTION_BUTTON_NAMES,
   CASH_ORDER,
   confirmDialog,

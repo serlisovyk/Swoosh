@@ -1,4 +1,5 @@
 import { ROUTES } from '@/shared/config'
+import { UserRole } from '@/shared/graphql/generated'
 import { STAFF_ROLES } from '@/shared/session'
 import type { MenuGroup } from '../types'
 
@@ -14,6 +15,17 @@ export const MENU_GROUPS: MenuGroup[] = [
     links: [
       { label: 'Leads', href: ROUTES.LEADS, icon: 'mail' },
       { label: 'Reviews', href: ROUTES.REVIEWS, icon: 'star' },
+    ],
+  },
+  {
+    title: 'Catalog',
+    links: [
+      {
+        label: 'Categories',
+        href: ROUTES.CATEGORIES,
+        icon: 'layers',
+        viewers: [UserRole.ADMIN, GUEST_VIEWER],
+      },
     ],
   },
   {
