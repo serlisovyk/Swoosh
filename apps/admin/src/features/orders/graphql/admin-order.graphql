@@ -62,3 +62,29 @@ mutation ChangeOrderNote($id: ID!, $input: OrderNoteInput!) {
     noteVersion
   }
 }
+
+mutation ChangeOrderStatus($id: ID!, $input: OrderStatusInput!) {
+  changeOrderStatus(id: $id, input: $input) {
+    id
+    status
+    statusChangedAt
+    statusChangedBy {
+      name
+      email
+    }
+    paymentStatus
+  }
+}
+
+mutation RefundOrder($id: ID!, $input: RefundOrderInput) {
+  refundOrder(id: $id, input: $input) {
+    id
+    status
+    statusChangedAt
+    statusChangedBy {
+      name
+      email
+    }
+    paymentStatus
+  }
+}

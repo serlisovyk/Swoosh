@@ -8,5 +8,6 @@ export {
   toOrdersInput,
 } from './orders-address'
 export { toStatusTabs } from './status-tabs'
+export { isOpenOrder, toActionWarning, toOrderActions } from './order-actions'
 export { isStaffOrder } from './is-staff-order'
-export { readOrderFailure } from './order-failure'
+export { readActionFailure, readOrderFailure } from './order-failure'

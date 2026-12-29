@@ -1,4 +1,6 @@
 export { useAdminOrderQuery } from './use-admin-order-query'
+export { useChangeOrderStatusMutation } from './use-change-order-status-mutation'
+export { useRefundOrderMutation } from './use-refund-order-mutation'
 export { useChangeOrderNoteMutation } from './use-change-order-note-mutation'
 export { useAdminOrdersQuery } from './use-admin-orders-query'
 export { useGuestOrderQuery } from './use-guest-order-query'

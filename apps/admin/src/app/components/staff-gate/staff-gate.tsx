@@ -7,6 +7,7 @@ import {
 import { LoadFailure } from '@swoosh/ui'
 import { GuestBar, LogOutButton, NoAccess } from '@/features/auth'
 import { Screen } from '@/shared/components'
+import { UserRole } from '@/shared/graphql/generated'
 import { Shell } from '@/shared/layout'
 import {
   STAFF_ROLES,
@@ -30,7 +31,9 @@ export function StaffGate() {
     return <NoAccess email={user.email} />
   }
 
-  const context: PanelContext = { isGuest }
+  const isAdmin = user?.role === UserRole.ADMIN
+
+  const context: PanelContext = { isGuest, isAdmin }
 
   return (
     <Shell user={user} logOutButton={<LogOutButton />}>

@@ -1,7 +1,9 @@
+import { useRef } from 'react'
 import { Page } from '@/shared/components'
 import { isStaffOrder } from '../../../utils'
 import type { OrderPartProps } from '../../../types'
 import { OrderSection } from '../../order-section'
+import { OrderActions } from './order-actions'
 import { OrderCustomer } from './order-customer'
 import { OrderDelivery } from './order-delivery'
 import { OrderNote } from './order-note'
@@ -12,11 +14,19 @@ import { OrderSums } from './order-sums'
 import styles from './order-content.module.css'
 
 export function OrderContent({ order }: OrderPartProps) {
+  const stateRef = useRef<HTMLDivElement>(null)
+
   const { number } = order
 
   return (
     <Page heading={`Order ${number}`}>
-      <OrderStatusLines order={order} />
+      <div ref={stateRef} tabIndex={-1} className={styles.state}>
+        <OrderStatusLines order={order} />
+        <OrderActions
+          order={order}
+          onAnswer={() => stateRef.current?.focus()}
+        />
+      </div>
       <div className={styles.columns}>
         <div className={styles.column}>
           <OrderPairs order={order} />

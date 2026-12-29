@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals'
 import { screen, within } from '@testing-library/react'
+import { UserRole } from '@/shared/graphql/generated'
 import type { ApiAnswer, OrderOverrides, OrdersAnswerParts } from '../types'
 import { createUserAnswer } from './answers.utils'
 import { stubApi } from './api.utils'
@@ -142,7 +143,10 @@ export function createOrderAnswer(overrides: OrderOverrides = {}) {
   return { data: { adminOrder: createAdminOrder(overrides) } }
 }
 
-export function stubOrderApi(answer: ApiAnswer = createOrderAnswer()) {
+export function stubOrderApi(
+  answer: ApiAnswer = createOrderAnswer(),
+  role: UserRole = UserRole.ADMIN,
+) {
   const api = stubApi()
 
   const orders = jest.fn<() => ApiAnswer>()
@@ -151,17 +155,24 @@ export function stubOrderApi(answer: ApiAnswer = createOrderAnswer()) {
   const changeNote =
     jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
+  const changeStatus =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+  const refund =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+
   orders.mockReturnValue(createOrdersAnswer())
   order.mockReturnValue(answer)
   api.answer.mockImplementation((operationName, variables) => {
-    if (operationName === 'CurrentUser') return createUserAnswer('ADMIN')
+    if (operationName === 'CurrentUser') return createUserAnswer(role)
     if (operationName === 'AdminOrder') return order(variables)
     if (operationName === 'ChangeOrderNote') return changeNote(variables)
+    if (operationName === 'ChangeOrderStatus') return changeStatus(variables)
+    if (operationName === 'RefundOrder') return refund(variables)
 
     return orders()
   })
 
-  return { ...api, orders, order, changeNote }
+  return { ...api, orders, order, changeNote, changeStatus, refund }
 }
 
 export function getRows() {

@@ -13,6 +13,7 @@ import type {
   PaymentStatus,
 } from '@/shared/graphql/generated'
 import type { ListChanges } from '@/shared/list'
+import type { ORDER_ACTION } from '../constants'
 
 export type OrdersData =
   | AdminOrdersQuery['adminOrders']
@@ -25,6 +26,8 @@ export type StaffOrderData = AdminOrderQuery['adminOrder']
 export type OrderData = StaffOrderData | GuestOrderQuery['guestOrder']
 
 export type PairItem = StaffOrderData['items'][number]
+
+export type OrderAction = (typeof ORDER_ACTION)[keyof typeof ORDER_ACTION]
 
 export type PaymentLabels = Record<PaymentStatus | PaymentMethod, string>
 
@@ -70,6 +73,17 @@ export interface OrderPartProps {
 
 export interface OrderNoteProps {
   order: StaffOrderData
+}
+
+export interface OrderActionsProps {
+  order: OrderData
+  onAnswer: () => void
+}
+
+export interface OrderActionDialogProps extends OrderActionsProps {
+  action: OrderAction
+  isOpen: boolean
+  onClose: () => void
 }
 
 export interface OrderPendingProps {

@@ -25,4 +25,5 @@ export interface UnknownVisitor {
 
 export interface PanelContext {
   isGuest: boolean
+  isAdmin: boolean
 }
