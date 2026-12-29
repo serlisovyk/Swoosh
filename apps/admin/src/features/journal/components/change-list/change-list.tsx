@@ -5,6 +5,8 @@ import styles from './change-list.module.css'
 export function ChangeList({ changes }: ChangeListProps) {
   const lines = toChangeLines(changes)
 
+  if (lines.length === 0) return 'None'
+
   return (
     <ul className={styles.changes}>
       {lines.map(({ id, text }) => (

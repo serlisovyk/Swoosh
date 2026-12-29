@@ -117,3 +117,14 @@ export function changeRequestNote(
 
   return askAs(app, cookie, query, { id, input })
 }
+
+export function removeRequest(
+  app: INestApplication,
+  cookie: string,
+  { remove }: RequestKind,
+  id: string,
+): Promise<unknown> {
+  return askAs(app, cookie, `mutation ($id: ID!) { ${remove}(id: $id) }`, {
+    id,
+  })
+}

@@ -219,6 +219,29 @@ describe('JournalList', () => {
     expect(row.queryByRole('link')).toBeNull()
   })
 
+  test('says that a deletion changed nothing, without an empty list', async () => {
+    const api = stubJournalApi()
+    api.journal.mockReturnValue(
+      createJournalAnswer([
+        createJournalEntry({
+          action: JournalAction.CONTACT_REQUEST_DELETED,
+          section: JournalSection.REQUESTS,
+          subjectName: '2026-12-27 14:05 UTC',
+          changes: [],
+        }),
+      ]),
+    )
+
+    renderPanel('/journal')
+
+    const row = within(await findRow('2026-12-27 14:05 UTC'))
+
+    expect(row.getByText('Message deleted')).toBeDefined()
+    expect(row.getByText('None')).toBeDefined()
+    expect(row.queryByRole('list')).toBeNull()
+    expect(row.queryByRole('link')).toBeNull()
+  })
+
   test('offers a manager orders and requests, never products', async () => {
     const api = stubJournalApi(UserRole.MANAGER)
 

@@ -6,6 +6,7 @@ import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
 import { TelegramService } from '@/common/telegram'
 import {
   toNoteEntry,
+  toRemovalEntry,
   toRequestStatusCounts,
   toStatusEntry,
   type RequestNoteInput,
@@ -125,11 +126,21 @@ export class IndividualOrdersService {
     return this.findById(id)
   }
 
-  async delete(id: string): Promise<void> {
-    const isDeleted = await this.individualOrdersRepository.delete(id)
+  delete(id: string, author: User): Promise<void> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const request = await this.individualOrdersRepository.delete(
+        id,
+        transaction,
+      )
 
-    if (!isDeleted) {
-      throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
-    }
+      if (!request) {
+        throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
+      }
+
+      const action = JOURNAL_ACTION.INDIVIDUAL_ORDER_DELETED
+      const entry = toRemovalEntry(action, request)
+
+      await this.journalService.add(entry, author, transaction)
+    })
   }
 }

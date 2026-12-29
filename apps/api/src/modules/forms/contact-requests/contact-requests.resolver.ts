@@ -86,8 +86,11 @@ export class ContactRequestsResolver {
     description:
       'Deletes a message of the contact form; for managers and administrators',
   })
-  async deleteContactRequest(@IdArg() id: string): Promise<boolean> {
-    await this.contactRequestsService.delete(id)
+  async deleteContactRequest(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+  ): Promise<boolean> {
+    await this.contactRequestsService.delete(id, user)
 
     return true
   }

@@ -11,6 +11,8 @@ export const REQUEST_KINDS: RequestKind[] = [
     statusAction: 'INDIVIDUAL_ORDER_STATUS_CHANGED',
     changeNote: 'changeIndividualOrderNote',
     noteAction: 'INDIVIDUAL_ORDER_NOTE_CHANGED',
+    remove: 'deleteIndividualOrder',
+    removalAction: 'INDIVIDUAL_ORDER_DELETED',
     namesFoundByPhone: ['first'],
   },
   {
@@ -23,6 +25,8 @@ export const REQUEST_KINDS: RequestKind[] = [
     statusAction: 'CONTACT_REQUEST_STATUS_CHANGED',
     changeNote: 'changeContactRequestNote',
     noteAction: 'CONTACT_REQUEST_NOTE_CHANGED',
+    remove: 'deleteContactRequest',
+    removalAction: 'CONTACT_REQUEST_DELETED',
     namesFoundByPhone: [],
   },
 ]

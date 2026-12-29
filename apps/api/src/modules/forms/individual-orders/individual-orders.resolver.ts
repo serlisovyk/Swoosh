@@ -89,8 +89,11 @@ export class IndividualOrdersResolver {
   @Mutation(() => Boolean, {
     description: 'Deletes a request; for managers and administrators',
   })
-  async deleteIndividualOrder(@IdArg() id: string): Promise<boolean> {
-    await this.individualOrdersService.delete(id)
+  async deleteIndividualOrder(
+    @CurrentUser() user: User,
+    @IdArg() id: string,
+  ): Promise<boolean> {
+    await this.individualOrdersService.delete(id, user)
 
     return true
   }

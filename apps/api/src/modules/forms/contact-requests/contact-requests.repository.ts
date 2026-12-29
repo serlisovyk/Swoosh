@@ -101,13 +101,16 @@ export class ContactRequestsRepository {
       .where(eq(contactRequests.id, id))
   }
 
-  async delete(id: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
+  async delete(
+    id: string,
+    transaction: Transaction,
+  ): Promise<ContactRequest | undefined> {
+    const [request] = await transaction
       .delete(contactRequests)
       .where(eq(contactRequests.id, id))
-      .returning({ id: contactRequests.id })
+      .returning()
 
-    return deleted.length > 0
+    return request
   }
 
   private toFoundBy(search?: string | null): SQL | undefined {

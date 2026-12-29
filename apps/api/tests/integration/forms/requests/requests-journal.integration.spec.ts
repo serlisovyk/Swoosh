@@ -19,11 +19,13 @@ import {
   readEntries,
   registerStaff,
 } from '@tests/support/utils/journal.utils'
+import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { REQUEST_KINDS } from '@tests/support/utils/requests.constants'
 import {
   changeRequestStatus,
   insertRequest,
   listRequests,
+  removeRequest,
   removeRequests,
 } from '@tests/support/utils/requests.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
@@ -115,6 +117,40 @@ describe.each(REQUEST_KINDS)('journal of $title', (kind) => {
     expect(await change(id, 'SPAM')).toMatchObject(refusal('INTERNAL'))
     expect(await listRequests(app, manager, kind)).toMatchObject({
       data: { [kind.list]: { items: [{ status: 'NEW' }] } },
+    })
+  })
+
+  test('records a removal, which names nobody', async () => {
+    const id = await insert()
+
+    await removeRequest(app, manager, kind, id)
+
+    expect(await askJournal(app, manager)).toEqual({
+      data: {
+        journal: { total: 1, items: [entry(id, kind.removalAction, [])] },
+      },
+    })
+  })
+
+  test('records nothing about a request that is not there', async () => {
+    expect(await removeRequest(app, manager, kind, UNKNOWN_ID)).toMatchObject(
+      refusal('NOT_FOUND'),
+    )
+    expect(await readEntries(app, manager)).toEqual([])
+  })
+
+  test('keeps the request when its removal can not be recorded', async () => {
+    const id = await insert()
+
+    jest
+      .spyOn(app.get(JournalService), 'add')
+      .mockRejectedValue(new Error('the journal was not written'))
+
+    expect(await removeRequest(app, manager, kind, id)).toMatchObject(
+      refusal('INTERNAL'),
+    )
+    expect(await listRequests(app, manager, kind)).toMatchObject({
+      data: { [kind.list]: { total: 1 } },
     })
   })
 })

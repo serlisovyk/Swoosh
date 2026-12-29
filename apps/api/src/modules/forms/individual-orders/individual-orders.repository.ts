@@ -108,13 +108,16 @@ export class IndividualOrdersRepository {
       .where(eq(individualOrders.id, id))
   }
 
-  async delete(id: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
+  async delete(
+    id: string,
+    transaction: Transaction,
+  ): Promise<IndividualOrder | undefined> {
+    const [request] = await transaction
       .delete(individualOrders)
       .where(eq(individualOrders.id, id))
-      .returning({ id: individualOrders.id })
+      .returning()
 
-    return deleted.length > 0
+    return request
   }
 
   private toFoundBy(search?: string | null): SQL | undefined {

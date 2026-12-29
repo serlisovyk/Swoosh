@@ -29,6 +29,13 @@ export function toNoteEntry(
   return { ...toRequestSubject(request), action, changes: [note] }
 }
 
+export function toRemovalEntry(
+  action: JournalAction,
+  request: JournaledRequest,
+): NewJournalEntry {
+  return { ...toRequestSubject(request), action, changes: [] }
+}
+
 function toRequestSubject({ id, createdAt }: JournaledRequest) {
   const [date, time = ''] = createdAt.toISOString().split('T')
 

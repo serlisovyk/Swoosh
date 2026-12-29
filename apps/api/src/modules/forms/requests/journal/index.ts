@@ -1,1 +1,5 @@
-export { toStatusEntry, toNoteEntry } from './requests-journal.utils'
+export {
+  toStatusEntry,
+  toNoteEntry,
+  toRemovalEntry,
+} from './requests-journal.utils'

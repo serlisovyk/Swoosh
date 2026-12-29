@@ -8,6 +8,8 @@ export interface RequestKind {
   statusAction: string
   changeNote: string
   noteAction: string
+  remove: string
+  removalAction: string
   namesFoundByPhone: string[]
 }
 
