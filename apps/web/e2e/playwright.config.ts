@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
+import { PANEL_PORT, PANEL_URL } from './support/panel.constants'
 
 const API_PORT = '4110'
 const WEB_PORT = '3110'
@@ -54,7 +55,7 @@ export default defineConfig({
         NODE_ENV: 'test',
         PORT: API_PORT,
         WEB_URL,
-        ADMIN_URL: 'http://localhost:5200',
+        ADMIN_URL: PANEL_URL,
         DATABASE_URL: 'postgresql://swoosh:swoosh@127.0.0.1:5434/swoosh_e2e',
         LOG_LEVEL: 'error',
         TRUST_PROXY: '1',
@@ -88,6 +89,17 @@ export default defineConfig({
         API_URL,
         WEB_SERVER_SECRET,
         WEB_URL,
+      },
+      timeout: BUILD_TIMEOUT_MS,
+    },
+    {
+      command: `pnpm -w exec turbo run build --filter=@swoosh/admin && pnpm exec vite preview --port ${PANEL_PORT}`,
+      cwd: '../../admin',
+      url: PANEL_URL,
+      env: {
+        VITE_API_URL: API_URL,
+        VITE_WEB_URL: WEB_URL,
+        VITE_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
       },
       timeout: BUILD_TIMEOUT_MS,
     },
