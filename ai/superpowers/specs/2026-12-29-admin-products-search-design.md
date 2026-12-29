@@ -1,6 +1,6 @@
 # Search and filters of products for the admin panel (MY-999)
 
-Date: 2026-12-29 · Status: waiting for the author
+Date: 2026-12-29 · Status: approved
 
 What a client of `/graphql` gets. It adds to [products](2026-12-23-products-design.md) and serves
 stage 13 of the [panel](2026-12-27-admin-panel-design.md). The page itself is MY-1000.
