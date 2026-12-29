@@ -11,6 +11,7 @@ export function Table<Row extends TableRowData>({
   'aria-label': label,
   columns,
   rows,
+  renderDetails,
   sort,
   onSortChange,
   isLoading = false,
@@ -42,7 +43,12 @@ export function Table<Row extends TableRowData>({
         <tbody className={styles.body}>
           {!hasNotice &&
             rows.map((row) => (
-              <TableRow key={row.id} row={row} columns={columns} />
+              <TableRow
+                key={row.id}
+                row={row}
+                columns={columns}
+                details={renderDetails?.(row)}
+              />
             ))}
           {isFirstLoad && <TableSkeleton columns={columns} />}
         </tbody>

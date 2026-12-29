@@ -87,6 +87,7 @@ export type {
   TableProps,
   TableRowData,
   TableRowProps,
+  TableDetailsProps,
   TableSkeletonProps,
   TableSort,
 } from './table.types'

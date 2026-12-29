@@ -113,6 +113,28 @@
   }
 }
 
+.detailsRow {
+  margin-top: calc(-1 * var(--table-card-gap));
+  border-top: 0;
+}
+
+.row:has(+ .detailsRow) .cell {
+  @media print, (width >= 768px) {
+    border-bottom: 0;
+  }
+}
+
+.details {
+  display: block;
+  min-width: 0;
+
+  @media print, (width >= 768px) {
+    display: table-cell;
+    padding: var(--table-cell-padding);
+    border-bottom: var(--border-width) solid var(--color-light-grey);
+  }
+}
+
 .breakable {
   overflow-wrap: anywhere;
 }

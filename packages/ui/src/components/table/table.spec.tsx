@@ -176,4 +176,19 @@ describe('Table', () => {
 
     expect(violations).toEqual([])
   })
+
+  test('draws the details of a row right under it', async () => {
+    const { container } = renderTable({
+      renderDetails: (pair) => pair.id === '1' && <p>Details of {pair.name}</p>,
+    })
+
+    const rows = getBodyRows()
+    const cell = screen.getByText('Details of Harbor Low').closest('td')
+
+    expect(rows).toHaveLength(3)
+    expect(rows[1]?.textContent).toBe('Details of Harbor Low')
+    expect(rows[2]?.textContent).toContain('Court High')
+    expect(cell?.colSpan).toBe(COLUMNS.length)
+    expect(await findViolations(container)).toEqual([])
+  })
 })

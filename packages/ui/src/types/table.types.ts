@@ -25,6 +25,7 @@ export interface TableProps<Row extends TableRowData> {
   'aria-label': string
   columns: TableColumn<Row>[]
   rows: Row[]
+  renderDetails?: (row: Row) => ReactNode
   sort?: TableSort | undefined
   onSortChange?: (sort: TableSort) => void
   isLoading?: boolean
@@ -41,6 +42,12 @@ export interface TableColumnHeaderProps<Row extends TableRowData> {
 export interface TableRowProps<Row extends TableRowData> {
   row: Row
   columns: TableColumn<Row>[]
+  details: ReactNode
+}
+
+export interface TableDetailsProps {
+  columnCount: number
+  children: ReactNode
 }
 
 export interface TableCellProps<Row extends TableRowData> {

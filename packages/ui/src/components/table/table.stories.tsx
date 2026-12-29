@@ -165,4 +165,11 @@ export const Failed = meta.story({
   },
 })
 
+export const OpenRow = meta.story({
+  args: {
+    renderDetails: (order) =>
+      order.id === '10213' && <p>Everything else about order {order.number}</p>,
+  },
+})
+
 export const LongText = meta.story({ args: { rows: longOrders } })
