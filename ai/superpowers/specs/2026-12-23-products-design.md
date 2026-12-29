@@ -2,6 +2,10 @@
 
 MY-849. What a client of `/graphql` gets.
 
+Changed by [a product by id and drafts](2026-12-29-product-draft-design.md): a new product is a
+draft rather than on sale at once, `product(slug)` does not find a draft, and `adminProduct(id)`
+gives any product.
+
 ## Operations
 
 | Operation                  | Who    | Answer                     |
