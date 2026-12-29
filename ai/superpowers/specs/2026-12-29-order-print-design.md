@@ -16,8 +16,8 @@ From the top: the logo, "Order 10214", the status and the time of the order, pay
 delivery, the pairs, the sums, the comment of the buyer.
 
 Not on it: the menu and the bars, "Back to orders", buttons, toasts, the note of the staff, the
-history, and the line that says who changed the status and when. Printing by the menu of the browser
-gives the same sheet.
+history, the line that says who changed the status and when, and an open menu or confirm window.
+Printing by the menu of the browser gives the same sheet.
 
 - A row of the pairs does not break between sheets, and the head of the table is on each sheet with
   rows.

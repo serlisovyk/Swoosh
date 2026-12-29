@@ -22,3 +22,9 @@
 .change {
   color: var(--color-grey);
 }
+
+.change {
+  @media print {
+    display: none;
+  }
+}

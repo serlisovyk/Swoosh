@@ -14,4 +14,8 @@
   &:hover {
     color: var(--color-dark-black);
   }
+
+  @media print {
+    display: none;
+  }
 }

@@ -17,6 +17,7 @@ import { OrderPairs } from './order-pairs'
 import { OrderPayment } from './order-payment'
 import { OrderStatusLines } from './order-status-lines'
 import { OrderSums } from './order-sums'
+import styles from './order-content.module.css'
 
 export function OrderContent({ order }: OrderPartProps) {
   const stateRef = useRef<HTMLDivElement>(null)
@@ -43,12 +44,14 @@ export function OrderContent({ order }: OrderPartProps) {
               </RecordSection>
             )}
             {isStaffOrder(order) && (
-              <RecordSection title="History">
-                <SubjectHistory
-                  key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
-                  subjectId={order.id}
-                />
-              </RecordSection>
+              <div className={styles.screenOnly}>
+                <RecordSection title="History">
+                  <SubjectHistory
+                    key={`${order.status} ${order.paymentStatus} ${order.noteVersion}`}
+                    subjectId={order.id}
+                  />
+                </RecordSection>
+              </div>
             )}
           </>
         }
@@ -57,7 +60,11 @@ export function OrderContent({ order }: OrderPartProps) {
             <OrderPayment order={order} />
             <OrderCustomer order={order} />
             <OrderDelivery order={order} />
-            {isStaffOrder(order) && <OrderNote order={order} />}
+            {isStaffOrder(order) && (
+              <div className={styles.screenOnly}>
+                <OrderNote order={order} />
+              </div>
+            )}
           </>
         }
       />

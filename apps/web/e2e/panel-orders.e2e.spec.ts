@@ -12,6 +12,7 @@ test.beforeEach(({ context }) => comeFromOwnAddress(context))
 
 test('sends and completes in the panel an order placed on the storefront', async ({
   page,
+  isMobile,
 }) => {
   await openCartWithPair(page, 'meadow-runner', '39')
   await page.getByRole('link', { name: 'Checkout' }).click()
@@ -79,6 +80,12 @@ test('sends and completes in the panel an order placed on the storefront', async
 
   await expectNoViolations(page)
 
+  await page.emulateMedia({ media: 'print' })
+
+  await expect(dialog).toBeHidden()
+
+  await page.emulateMedia({ media: 'screen' })
+
   await dialog.getByRole('button', { name: 'Complete order' }).click()
 
   await expect(dialog).toBeHidden()
@@ -86,6 +93,56 @@ test('sends and completes in the panel an order placed on the storefront', async
   await expect(
     page.getByRole('button', { name: 'Complete', exact: true }),
   ).toBeHidden()
+
+  await page
+    .getByRole('textbox', { name: 'Note of the staff' })
+    .fill('Call before the pickup.')
+  await page.getByRole('button', { name: 'Save' }).click()
+
+  const toasts = page.getByRole('region', { name: 'Notifications' })
+
+  await expect(toasts).toContainText('The note is saved')
+  await expect(page).toHaveTitle(`Order ${number} | Swoosh Store`)
+
+  await page.emulateMedia({ media: 'print' })
+
+  expect(await toasts.isHidden()).toBe(true)
+
+  const sheet = page.getByRole('main')
+
+  await expect(sheet.getByRole('img', { name: 'Swoosh Store' })).toBeVisible()
+  await expect(sheet.getByRole('region', { name: 'Customer' })).toContainText(
+    'john.doe@example.com',
+  )
+  await expect(sheet.getByRole('region', { name: 'Pickup' })).toBeVisible()
+  await expect(sheet.getByRole('table', { name: 'Pairs' })).toBeVisible()
+  await expect(sheet.getByRole('columnheader', { name: 'Sum' })).toBeVisible()
+  await expect(sheet.getByRole('term').last()).toHaveText('Total')
+
+  await expect(page.getByLabel('Note of the staff')).toBeHidden()
+  await expect(page.getByText('Buyers do not see it')).toBeHidden()
+  await expect(page.getByText('History')).toBeHidden()
+  await expect(page.getByText(/by John Doe/)).toBeHidden()
+  await expect(page.getByRole('navigation')).toBeHidden()
+  await expect(page.getByRole('button')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Back to orders' })).toBeHidden()
+
+  await page.emulateMedia({ media: 'screen' })
+
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Open menu' }).click()
+
+    const menu = page.getByRole('dialog', { name: 'Menu' })
+
+    await expect(menu).toBeVisible()
+
+    await page.emulateMedia({ media: 'print' })
+
+    await expect(menu).toBeHidden()
+
+    await page.emulateMedia({ media: 'screen' })
+    await page.keyboard.press('Escape')
+  }
 
   await page.getByRole('link', { name: 'Back to orders' }).click()
   await page.getByRole('link', { name: /^All \d+$/ }).click()

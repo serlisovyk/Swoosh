@@ -27,26 +27,27 @@ export function OrderActions({ order, onAnswer }: OrderActionsProps) {
 
   return (
     <>
-      {hasActions && (
-        <div className={styles.actions}>
-          {isGuest && (
-            <p id={reasonId} className={styles.reason}>
-              A guest can not change an order.
-            </p>
-          )}
-          {actions.map((offered) => (
-            <Button
-              key={offered}
-              variant="outline"
-              disabled={isGuest}
-              aria-describedby={describedBy}
-              onClick={() => handlePress(offered)}
-            >
-              {texts[offered].label}
-            </Button>
-          ))}
-        </div>
-      )}
+      <div className={styles.actions}>
+        {isGuest && hasActions && (
+          <p id={reasonId} className={styles.reason}>
+            A guest can not change an order.
+          </p>
+        )}
+        {actions.map((offered) => (
+          <Button
+            key={offered}
+            variant="outline"
+            disabled={isGuest}
+            aria-describedby={describedBy}
+            onClick={() => handlePress(offered)}
+          >
+            {texts[offered].label}
+          </Button>
+        ))}
+        <Button variant="outline" onClick={() => window.print()}>
+          Print
+        </Button>
+      </div>
       {!isGuest && (
         <OrderActionDialog
           order={order}

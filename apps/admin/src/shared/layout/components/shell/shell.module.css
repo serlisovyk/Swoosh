@@ -13,6 +13,11 @@
     display: grid;
     grid-template-columns: var(--side-width) minmax(0, 1fr);
   }
+
+  @media print {
+    display: block;
+    min-height: 0;
+  }
 }
 
 .side {
@@ -26,6 +31,10 @@
     height: 100dvh;
     overflow-y: auto;
   }
+
+  @media print {
+    display: none;
+  }
 }
 
 .content {
@@ -35,6 +44,10 @@
   gap: var(--content-gap);
   padding: var(--content-padding);
   overflow-wrap: anywhere;
+
+  @media print {
+    padding: 0;
+  }
 
   & h1 {
     --heading-size: var(--title-size);

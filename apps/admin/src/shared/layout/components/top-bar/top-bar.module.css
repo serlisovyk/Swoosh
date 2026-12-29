@@ -8,7 +8,7 @@
   padding: var(--bar-padding);
   border-bottom: var(--border-width) solid var(--color-light-grey);
 
-  @media (width >= 1024px) {
+  @media print, (width >= 1024px) {
     display: none;
   }
 }

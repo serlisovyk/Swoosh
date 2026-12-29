@@ -11,10 +11,28 @@
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 1fr) var(--side-column-width);
   }
+
+  @media print {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .column {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--block-gap);
+
+  &:last-child {
+    @media print {
+      order: -1;
+    }
+  }
+
+  @media print {
+    display: block;
+
+    & > :not(:first-child) {
+      margin-block-start: var(--block-gap);
+    }
+  }
 }

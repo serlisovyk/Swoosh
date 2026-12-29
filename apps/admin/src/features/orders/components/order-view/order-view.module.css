@@ -1,0 +1,7 @@
+.letterhead {
+  display: none;
+
+  @media print {
+    display: block;
+  }
+}

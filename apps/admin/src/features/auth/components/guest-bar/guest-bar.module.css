@@ -9,6 +9,10 @@
   gap: var(--bar-gap);
   padding: var(--bar-padding);
   background-color: var(--color-frost);
+
+  @media print {
+    display: none;
+  }
 }
 
 .text {

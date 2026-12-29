@@ -4,6 +4,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--actions-gap);
+
+  @media print {
+    display: none;
+  }
 }
 
 .reason {

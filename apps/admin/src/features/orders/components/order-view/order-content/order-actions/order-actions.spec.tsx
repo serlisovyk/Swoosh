@@ -87,6 +87,15 @@ describe('OrderActions', () => {
     expect(getActionButtonNames()).toEqual(names)
   })
 
+  test('opens the print window, also for a finished order', async () => {
+    const print = jest.spyOn(window, 'print').mockImplementation(() => {})
+    await openOrderPage({ status: OrderStatus.COMPLETED })
+
+    pressButton('Print')
+
+    expect(print).toHaveBeenCalledTimes(1)
+  })
+
   test('completes an order after a confirmation', async () => {
     const success = jest.spyOn(toast, 'success')
     const api = await openOrderPage()
@@ -302,5 +311,8 @@ describe('OrderActions', () => {
       ['Refund', true],
     ])
     expect(screen.getByText('A guest can not change an order.')).toBeDefined()
+    expect(
+      screen.getByRole<HTMLButtonElement>('button', { name: 'Print' }).disabled,
+    ).toBe(false)
   })
 })

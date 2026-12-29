@@ -1,10 +1,12 @@
 import { useRef } from 'react'
 import { ROUTES } from '@/shared/config'
+import { Logo } from '@/shared/layout'
 import { RecordNotFound, RecordPending, RecordView } from '@/shared/record'
 import { useIsGuest } from '@/shared/session'
 import { useOrder } from '../../hooks'
 import type { OrderViewProps } from '../../types'
 import { OrderContent } from './order-content'
+import styles from './order-view.module.css'
 
 export function OrderView({ id }: OrderViewProps) {
   const viewRef = useRef<HTMLDivElement>(null)
@@ -28,7 +30,14 @@ export function OrderView({ id }: OrderViewProps) {
 
   return (
     <RecordView ref={viewRef} listPath={ROUTES.ORDERS} label="Back to orders">
-      {order && <OrderContent order={order} />}
+      {order && (
+        <>
+          <div className={styles.letterhead}>
+            <Logo />
+          </div>
+          <OrderContent order={order} />
+        </>
+      )}
       {!order && (
         <RecordPending
           heading="Order"

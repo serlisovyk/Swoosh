@@ -12,6 +12,10 @@
     border-radius: 50%;
     background-color: var(--color-grey);
     content: '';
+
+    @media print {
+      display: none;
+    }
   }
 
   &[data-tone='orange']::before {
