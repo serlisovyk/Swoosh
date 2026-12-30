@@ -1,8 +1,9 @@
 'use client'
 
 import type { ChangeEvent, DragEvent } from 'react'
+import { IMAGE_TYPE } from '@swoosh/shared'
 import { visuallyHidden } from '@/shared/styles'
-import { REVIEW_PHOTO_HINT, REVIEW_PHOTO_TYPES } from '../../../constants'
+import { REVIEW_PHOTO_HINT } from '../../../constants'
 import type { PhotoPickerProps } from '../../../types'
 import { PhotoThumbnail } from './photo-thumbnail'
 import styles from './photo-picker.module.css'
@@ -36,7 +37,7 @@ export function PhotoPicker({
           <input
             type="file"
             multiple
-            accept={REVIEW_PHOTO_TYPES.join()}
+            accept={Object.values(IMAGE_TYPE).join()}
             className={visuallyHidden.hidden}
             onChange={handleChange}
           />

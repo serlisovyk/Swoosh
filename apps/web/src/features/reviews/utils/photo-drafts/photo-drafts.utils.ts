@@ -1,5 +1,6 @@
+import { checkPhotoFile } from '@swoosh/shared'
 import type { OwnReviewCardFragment } from '@/shared/graphql/generated'
-import { checkPhotoFile } from '../../validation'
+import { REVIEW_PHOTO_LIMIT } from '../../constants'
 import type { ReviewPhotoDraft, UnsentPhotoDraft } from '../../types'
 
 export function toPhotoDrafts(review: OwnReviewCardFragment | undefined) {
@@ -15,7 +16,7 @@ export function addPhotoFiles(photos: ReviewPhotoDraft[], files: File[]) {
   const refusals: string[] = []
 
   for (const [index, file] of files.entries()) {
-    const refusal = checkPhotoFile(file, nextPhotos.length)
+    const refusal = checkPhotoFile(file, nextPhotos.length, REVIEW_PHOTO_LIMIT)
 
     if (refusal) {
       refusals.push(`${file.name}: ${refusal}`)

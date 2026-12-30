@@ -4,6 +4,7 @@ export {
   PHOTO_UPLOAD_MESSAGES,
   PHOTOS_NOT_SENT,
   REVIEW_PHOTO_HINT,
+  REVIEW_PHOTO_LIMIT,
   REVIEW_PHOTO_TYPES,
 } from './review-photos.constants'
 export {
