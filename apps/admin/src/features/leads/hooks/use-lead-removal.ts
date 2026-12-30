@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useApolloClient } from '@apollo/client/react'
 import { useLocation, useNavigate } from 'react-router'
 import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
+import { useShownRef } from '@/shared/hooks'
 import { readListHref } from '@/shared/record'
 import { useDeleteLeadMutation } from '../queries'
 import { LEAD_KINDS } from '../constants'
@@ -17,15 +18,7 @@ export function useLeadRemoval({ kind, lead }: LeadPartProps) {
   const { deleteLead } = useDeleteLeadMutation({ kind, id })
 
   const [isSending, setIsSending] = useState(false)
-  const isShownRef = useRef(false)
-
-  useEffect(() => {
-    isShownRef.current = true
-
-    return () => {
-      isShownRef.current = false
-    }
-  }, [])
+  const isShownRef = useShownRef()
 
   const { noun, listPath } = LEAD_KINDS[kind]
 

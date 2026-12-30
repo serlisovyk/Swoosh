@@ -6,9 +6,11 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { cleanup, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, screen, waitFor } from '@testing-library/react'
+import { toast } from '@swoosh/ui'
 import { UserRole } from '@/shared/graphql/generated'
 import { enterGuestView } from '@/shared/session'
+import type { ApiAnswer } from '@/tests/types'
 import {
   chooseOption,
   createCategoriesAnswer,
@@ -98,6 +100,27 @@ describe('The page of a new product', () => {
     )
 
     expect(router.state.historyAction).toBe('REPLACE')
+  })
+
+  test('leaves a person where they went while the draft was created', async () => {
+    const api = stubProductPageApi()
+    const success = jest.spyOn(toast, 'success')
+    const answer = Promise.withResolvers<ApiAnswer>()
+    api.create.mockReturnValue(answer.promise)
+    const { router } = renderPanel('/products/new')
+    await findInput('Name')
+
+    fillProduct()
+    await pressPageButton('Create draft')
+    await act(async () => void router.navigate('/categories'))
+    await pressPageButton('Leave')
+    await act(async () => {
+      answer.resolve(createProductAnswer('createProduct'))
+    })
+
+    await waitFor(() => expect(success).toHaveBeenCalledWith('Draft created'))
+
+    expect(router.state.location.pathname).toBe('/categories')
   })
 
   test('shows what is missing at the fields and sends nothing', async () => {

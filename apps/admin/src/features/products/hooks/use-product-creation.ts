@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
 import { ROUTES } from '@/shared/config'
+import { useShownRef } from '@/shared/hooks'
 import { SESSION_ENDED_UNSAVED_MESSAGE } from '@/shared/unsaved-work'
 import { useCreateProductMutation } from '../queries'
 import { toFormRefusal } from '../utils/product-refusal'
@@ -16,15 +16,7 @@ export function useProductCreation(onCreated: () => void) {
   const navigate = useNavigate()
   const { createProduct } = useCreateProductMutation()
 
-  const isOpenRef = useRef(false)
-
-  useEffect(() => {
-    isOpenRef.current = true
-
-    return () => {
-      isOpenRef.current = false
-    }
-  }, [])
+  const isShownRef = useShownRef()
 
   async function create(values: ProductFormValues) {
     try {
@@ -34,7 +26,7 @@ export function useProductCreation(onCreated: () => void) {
 
       toast.success(DRAFT_CREATED_MESSAGE)
 
-      if (!isOpenRef.current) return
+      if (!isShownRef.current) return
 
       flushSync(onCreated)
       await navigate(ROUTES.PRODUCT(product.id), { replace: true })
