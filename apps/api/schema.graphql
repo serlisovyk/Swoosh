@@ -279,6 +279,28 @@ type AdminReviewsPage {
   total: Int!
 }
 
+type AdminSearch {
+  """
+  The first 5 messages of the contact form found by a part of the name or email, the newest first; SPAM is left out
+  """
+  contactRequests: ContactRequestsPage!
+
+  """
+  The first 5 requests found by a part of the name, email or phone, the newest first; SPAM is left out
+  """
+  individualOrders: IndividualOrdersPage!
+
+  """
+  The first 5 orders found by the whole number or a part of the name, email or phone, the newest first
+  """
+  orders: OrderDetailsPage!
+
+  """
+  The first 5 products found by the name, the most alike first, drafts and withdrawn ones included; a typo may be forgiven; null for a manager
+  """
+  products: ProductsPage
+}
+
 type AppliedPromoCode {
   """The code of the promo code"""
   code: String!
@@ -2833,6 +2855,14 @@ type Query {
     """The status and the page"""
     input: AdminReviewsInput!
   ): AdminReviewsPage!
+
+  """
+  One text looked for in orders, requests, messages and products; for the manager and the administrator
+  """
+  adminSearch(
+    """What to look for, from 2 to 100 characters"""
+    text: String!
+  ): AdminSearch!
 
   """A published article; a draft and a scheduled one are not found"""
   article(

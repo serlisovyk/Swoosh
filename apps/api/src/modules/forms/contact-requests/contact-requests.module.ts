@@ -9,5 +9,6 @@ import { ContactRequestsRepository } from './contact-requests.repository'
     ContactRequestsService,
     ContactRequestsRepository,
   ],
+  exports: [ContactRequestsService],
 })
 export class ContactRequestsModule {}

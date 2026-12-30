@@ -16,6 +16,7 @@ import { FormsModule } from '@/modules/forms'
 import { IdentityModule } from '@/modules/identity'
 import { PlatformModule } from '@/modules/platform'
 import { SalesModule } from '@/modules/sales'
+import { SearchModule } from '@/modules/search'
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { SalesModule } from '@/modules/sales'
     FormsModule,
     BlogModule,
     BotModule,
+    SearchModule,
   ],
 })
 export class AppModule {}
