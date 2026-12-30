@@ -55,9 +55,9 @@ A phone is stored as digits, so `+1 555` with a space finds nothing, as in the l
 
 ## Limits
 
-- `text`: trimmed, from 2 to 100 characters. A shorter one is `text: TOO_SHORT`, a longer one
-  `text: TOO_LONG`, both without a query to the database. Two, because there are names as short.
-  **[proposed]**
+- `text`: trimmed, from 2 to 100 characters. A shorter one is `text: TOO_SHORT`, an empty one or one
+  of spaces only `text: REQUIRED`, a longer one `text: TOO_LONG`, each without a query to the
+  database. Two, because there are names as short. **[proposed]**
 - The staff: the general 60 a minute, a count of its own for this query. A guest: 30 a minute, as
   for their orders. The window waits for a pause in typing. **[proposed]**
 - The groups are searched at the same time. If one fails, the whole answer fails, and the window
