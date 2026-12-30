@@ -1,7 +1,6 @@
 import { Field, InputType, Int } from '@nestjs/graphql'
 import { IsIn, IsInt, Max, Min } from 'class-validator'
-import { IMAGE_MAX_BYTES } from '@swoosh/shared'
-import { IMAGE_TYPE } from './uploads.constants'
+import { IMAGE_MAX_BYTES, IMAGE_TYPE } from '@swoosh/shared'
 
 @InputType()
 export class UploadInput {

@@ -8,9 +8,8 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { ARTICLE_PHOTOS_MAX } from '@swoosh/shared'
+import { ARTICLE_PHOTOS_MAX, IMAGE_TYPE } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
-import { IMAGE_TYPE } from '@/modules/platform/uploads'
 import { askAs } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
 import { sendQuery } from '@tests/support/utils/app.utils'

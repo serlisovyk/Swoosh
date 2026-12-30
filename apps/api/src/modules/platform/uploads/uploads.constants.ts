@@ -1,3 +1,4 @@
+import { IMAGE_TYPE } from '@swoosh/shared'
 import { days } from '@/shared/utils'
 
 export const UPLOAD_KEY_PREFIX = 'uploads'
@@ -17,12 +18,6 @@ export const OWNER_UNUSED_FILES_MAX = 10
 export const ABANDONED_AFTER_MS = days(1)
 
 export const ABANDONED_FILES_LIMIT = 1000
-
-export const IMAGE_TYPE = {
-  JPEG: 'image/jpeg',
-  PNG: 'image/png',
-  WEBP: 'image/webp',
-} as const
 
 export const IMAGE_SIGNATURES = [
   { type: IMAGE_TYPE.JPEG, pattern: /^ffd8ff/ },
