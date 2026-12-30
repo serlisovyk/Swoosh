@@ -98,3 +98,16 @@ export {
   openNotifications,
   stubNotificationsApi,
 } from './notifications.utils'
+export {
+  createProductAnswer,
+  findInput,
+  getInput,
+  pressPageButton,
+  stubProductPageApi,
+  typeInto,
+} from './product-page.utils'
+export {
+  createDetailsColor,
+  createProductDetails,
+} from './product-details.utils'
+export { chooseOption } from './select.utils'

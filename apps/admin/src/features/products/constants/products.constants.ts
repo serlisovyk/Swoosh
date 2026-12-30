@@ -31,16 +31,19 @@ export const NO_PRODUCT_FILTERS = {
 
 export const PRODUCT_STATE = {
   ON_SALE: 'ON_SALE',
+  DRAFT: 'DRAFT',
   WITHDRAWN: 'WITHDRAWN',
 } as const
 
 export const STATE_LABELS: Record<ProductState, string> = {
   [PRODUCT_STATE.ON_SALE]: 'On sale',
+  [PRODUCT_STATE.DRAFT]: 'Draft',
   [PRODUCT_STATE.WITHDRAWN]: 'Withdrawn',
 }
 
 export const STATE_TONES: Record<ProductState, StatusTone> = {
   [PRODUCT_STATE.ON_SALE]: 'green',
+  [PRODUCT_STATE.DRAFT]: 'orange',
   [PRODUCT_STATE.WITHDRAWN]: 'grey',
 }
 

@@ -50,3 +50,9 @@ export function formatSizeList(sizes: number[]): string {
 
   return `${leading.join(', ')} and ${last}`
 }
+
+export function formatStockReason(sizes: number[]): string {
+  const verb = sizes.length === 1 ? 'has' : 'have'
+
+  return `${formatSizeList(sizes)} ${verb} pairs in stock and can not be removed`
+}
