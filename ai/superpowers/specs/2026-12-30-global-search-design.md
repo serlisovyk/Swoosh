@@ -1,6 +1,6 @@
 # Search across the sections of the panel (MY-1006)
 
-Date: 2026-12-30 · Status: waits for the author
+Date: 2026-12-30 · Status: approved
 
 Stage 15 of the [admin panel](2026-12-27-admin-panel-design.md): what a client of `/graphql` gets.
 The window with Ctrl+K is MY-1007. **[author]** marks a decision of the author, **[proposed]** a
