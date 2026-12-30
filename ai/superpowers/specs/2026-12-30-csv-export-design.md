@@ -73,7 +73,8 @@ Old price, Material, Country, Release year.
   person whose Windows and browser differ imports the file through "Data, From Text/CSV".
 - A text that begins with `=`, `+`, `-`, `@`, a tab or a line break gets `'` in front: the name
   `=1+1` stays a text and is never run as a formula.
-- A phone is written `'+15550102030` by the same rule, or Excel would round a long number.
+- A phone gets the apostrophe always and keeps the digits as they are stored, `'15550102030`, or
+  Excel would round a long number. No `+` is added: a stored phone may have no code of a country.
 
 Rejected: a first line `sep=,`. Excel then may ignore the mark of UTF-8, and other programs show the
 line as data.
