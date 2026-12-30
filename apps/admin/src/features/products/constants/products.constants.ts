@@ -48,16 +48,19 @@ export const STATE_TONES: Record<ProductState, StatusTone> = {
 }
 
 export const STATE_OPTIONS: StateOption[] = [
-  { ...ALL_OPTION, isWithdrawn: undefined },
+  { ...ALL_OPTION, isWithdrawn: undefined, isDraft: undefined },
   {
     value: 'on-sale',
     label: STATE_LABELS[PRODUCT_STATE.ON_SALE],
     isWithdrawn: false,
+    isDraft: undefined,
   },
+  { value: 'drafts', label: 'Drafts', isWithdrawn: undefined, isDraft: true },
   {
     value: 'withdrawn',
     label: STATE_LABELS[PRODUCT_STATE.WITHDRAWN],
     isWithdrawn: true,
+    isDraft: false,
   },
 ]
 

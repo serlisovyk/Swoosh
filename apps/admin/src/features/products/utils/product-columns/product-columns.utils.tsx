@@ -1,6 +1,7 @@
 import { GENDER_LABELS } from '@swoosh/shared'
 import type { TableColumn } from '@swoosh/ui'
 import { PriceCell } from '@/shared/list'
+import { EditCell } from '../../components/edit-cell'
 import { NameCell } from '../../components/name-cell'
 import { StateCell } from '../../components/state-cell'
 import { StockCell } from '../../components/stock-cell'
@@ -55,6 +56,11 @@ export function createProductColumns({
       id: 'state',
       header: 'State',
       renderCell: (product) => <StateCell product={product} />,
+    },
+    {
+      id: 'edit',
+      header: 'Edit',
+      renderCell: (product) => <EditCell product={product} />,
     },
   ]
 }

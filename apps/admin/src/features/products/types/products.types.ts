@@ -48,6 +48,7 @@ export interface ProductsAddress {
 
 export interface StateOption extends FilterOption {
   isWithdrawn: boolean | undefined
+  isDraft: boolean | undefined
 }
 
 export interface GenderOption extends FilterOption {

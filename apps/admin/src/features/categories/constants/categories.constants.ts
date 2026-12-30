@@ -5,7 +5,7 @@ export const GUEST_REASON_ID = 'guest-category-reason'
 export const CREATE_BUTTON_ID = 'category-create'
 
 export const IN_USE_MESSAGE =
-  'This category still has products, maybe ones taken off sale. Move them to another category first.'
+  'This category still has products, maybe drafts or ones taken off sale. Move them to another category first.'
 
 export const NAME_MESSAGES = {
   REQUIRED: 'Enter a name.',

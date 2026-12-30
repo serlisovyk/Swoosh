@@ -11,6 +11,7 @@ import {
 import { createProductColumns } from '../../utils/product-columns'
 import { PRODUCTS_PAGE_SIZE, STATE_OPTIONS } from '../../constants'
 import { StockEditor } from '../stock-editor'
+import { CreateButton } from './create-button'
 import { ProductToolbar } from './product-toolbar'
 import styles from './product-list.module.css'
 
@@ -69,6 +70,7 @@ export function ProductList() {
 
   return (
     <div className={styles.list}>
+      <CreateButton />
       <LinkTabs aria-label="State" tabs={tabs} />
       <ProductToolbar
         address={address}

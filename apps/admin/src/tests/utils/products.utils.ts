@@ -31,6 +31,7 @@ export function createProduct(overrides: ProductOverrides = {}) {
     price: 9000,
     oldPrice: null,
     isWithdrawn: false,
+    publishedAt: '2026-12-01T10:00:00.000Z',
     category: RUNNING,
     photos: [createProductPhoto('meadow')],
     colors: createColors({ Black: { 41: 2, 42: 3 }, White: { 42: 0 } }),

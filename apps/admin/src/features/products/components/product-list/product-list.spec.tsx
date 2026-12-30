@@ -122,6 +122,7 @@ describe('ProductList', () => {
     expect(api.products).toHaveBeenLastCalledWith(
       toInput({
         isWithdrawn: true,
+        isDraft: false,
         search: 'mea',
         categoryId: BOOTS_ID,
         gender: 'MEN',
@@ -143,6 +144,7 @@ describe('ProductList', () => {
     ).toEqual([
       ['All', null],
       ['On sale', null],
+      ['Drafts', null],
       ['Withdrawn', 'page'],
     ])
   })
@@ -272,5 +274,56 @@ describe('ProductList', () => {
 
     expect(row.getByText('Running')).toBeDefined()
     expect(screen.queryByText(CLOSED_TEXT)).toBeNull()
+  })
+
+  test('asks for the drafts alone on their tab', async () => {
+    const api = stubProductsApi()
+    api.products.mockReturnValue(
+      createProductsAnswer([
+        createProduct({ isWithdrawn: true, publishedAt: null }),
+      ]),
+    )
+
+    renderPanel('/products?state=drafts')
+    const row = await findProductRow('Meadow Runner')
+
+    expect(api.products).toHaveBeenLastCalledWith(toInput({ isDraft: true }))
+    expect(row.getByText('Draft')).toBeDefined()
+  })
+
+  test('leads to a new product and to every listed one', async () => {
+    stubProductsApi()
+    const { router } = renderPanel('/products?state=on-sale')
+    const row = await findProductRow('Meadow Runner')
+
+    const create = screen.getByRole('link', { name: 'New product' })
+    const edit = row.getByRole('link', { name: 'Edit Meadow Runner' })
+
+    expect(create.getAttribute('href')).toBe('/products/new')
+    expect(edit.getAttribute('href')).toBe('/products/product-meadow')
+
+    fireEvent.click(edit)
+
+    await waitFor(() =>
+      expect(router.state.location.state).toEqual({
+        listQuery: '?state=on-sale',
+      }),
+    )
+  })
+
+  test('lets a guest only view', async () => {
+    enterGuestView()
+    stubProductsApi(null)
+
+    renderPanel('/products')
+    const row = await findProductRow('Meadow Runner')
+
+    const create = screen.getByRole<HTMLButtonElement>('button', {
+      name: 'New product',
+      description: 'A guest can not add a product.',
+    })
+
+    expect(create.disabled).toBe(true)
+    expect(row.getByRole('link', { name: 'View Meadow Runner' })).toBeDefined()
   })
 })

@@ -8,6 +8,7 @@ query AdminProducts($input: AdminProductsInput!) {
       price
       oldPrice
       isWithdrawn
+      publishedAt
       category {
         id
         name

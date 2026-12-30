@@ -37,7 +37,8 @@ export function toProductsInput(
 ): AdminProductsInput {
   const { search, category } = address
 
-  const isWithdrawn = findOption(STATE_OPTIONS, address.state)?.isWithdrawn
+  const { isWithdrawn, isDraft } =
+    findOption(STATE_OPTIONS, address.state) ?? {}
   const gender = findOption(GENDER_OPTIONS, address.gender)?.gender
   const stock = findOption(STOCK_OPTIONS, address.stock)?.stock
   const sort = findOption(SORT_OPTIONS, address.sort)?.sort
@@ -46,6 +47,7 @@ export function toProductsInput(
     page,
     pageSize: PRODUCTS_PAGE_SIZE,
     ...(isWithdrawn !== undefined && { isWithdrawn }),
+    ...(isDraft !== undefined && { isDraft }),
     ...(search && { search }),
     ...(category && { categoryId: category }),
     ...(gender && { gender }),

@@ -88,7 +88,7 @@ describe('JournalList', () => {
     expect(router.state.location.pathname).toBe('/orders/order-10214')
   })
 
-  test('keeps a product as text and signs the shop', async () => {
+  test('links to a product and signs the shop', async () => {
     const api = stubJournalApi()
     api.journal.mockReturnValue(
       createJournalAnswer([
@@ -114,7 +114,9 @@ describe('JournalList', () => {
 
     expect(row.getByText('Shop')).toBeDefined()
     expect(row.getByText('Price: $139 → $119')).toBeDefined()
-    expect(row.queryByRole('link')).toBeNull()
+    expect(
+      row.getByRole('link', { name: 'Harbor Low' }).getAttribute('href'),
+    ).toMatch(/^\/products\//)
   })
 
   test('shows the codes that the panel does not know as they are', async () => {

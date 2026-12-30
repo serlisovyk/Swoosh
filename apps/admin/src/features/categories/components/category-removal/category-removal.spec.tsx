@@ -121,7 +121,7 @@ describe('CategoryRemoval', () => {
 
     expect(
       await dialog.findByText(
-        'This category still has products, maybe ones taken off sale. Move them to another category first.',
+        'This category still has products, maybe drafts or ones taken off sale. Move them to another category first.',
       ),
     ).toBeDefined()
     expect(getCategoryNames()).toEqual(['Running', 'Boots', 'Court'])

@@ -34,6 +34,10 @@ export function toSubjectLink({
     }
   }
 
+  if (section === JournalSection.PRODUCTS) {
+    return { label: subjectName, href: ROUTES.PRODUCT(subjectId) }
+  }
+
   const isLinkedCategory =
     section === JournalSection.CATEGORIES &&
     action !== JournalAction.CATEGORY_DELETED
