@@ -1,10 +1,7 @@
 import { ArgsType } from '@nestjs/graphql'
 import { MinLength } from 'class-validator'
+import { SEARCH_TEXT_MAX_LENGTH, SEARCH_TEXT_MIN_LENGTH } from '@swoosh/shared'
 import { TextField } from '@/common/validation'
-import {
-  SEARCH_TEXT_MAX_LENGTH,
-  SEARCH_TEXT_MIN_LENGTH,
-} from './search.constants'
 
 @ArgsType()
 export class SearchArgs {
