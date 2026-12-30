@@ -20,6 +20,7 @@ export {
   isCancellable,
   toOrder,
   toOrderDetails,
+  toOrderNumber,
 } from './orders.utils'
 export { toPaymentStatus } from './order-input.utils'
 export { toSentShop } from './order-letter.utils'

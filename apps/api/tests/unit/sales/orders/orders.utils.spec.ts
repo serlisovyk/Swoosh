@@ -4,6 +4,7 @@ import {
   isCancellable,
   toOrder,
   toOrderDetails,
+  toOrderNumber,
   toPaymentStatus,
   toSentShop,
   type OrderRow,
@@ -29,6 +30,23 @@ describe('isCancellable', () => {
   ])('of a %s order is %s', (status, expected) => {
     expect(isCancellable(status)).toBe(expected)
   })
+})
+
+describe('toOrderNumber', () => {
+  test.each([
+    ['10001', 10_001],
+    ['0', 0],
+    ['999999999', 999_999_999],
+  ])('reads %s', (text, number) => {
+    expect(toOrderNumber(text)).toBe(number)
+  })
+
+  test.each(['1000000000', '#10001', '10 001', '-1', '1e3', 'Jane', ''])(
+    'reads nothing from "%s"',
+    (text) => {
+      expect(toOrderNumber(text)).toBeUndefined()
+    },
+  )
 })
 
 describe('toPaymentStatus', () => {

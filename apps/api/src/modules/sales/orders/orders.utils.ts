@@ -228,6 +228,12 @@ export function isOwnedBy({
   return or(isOwn, isGuestOrder)
 }
 
+export function toOrderNumber(search: string): number | undefined {
+  if (!ORDER_NUMBER_SEARCH_PATTERN.test(search)) return
+
+  return Number(search)
+}
+
 export function toListFilter({
   status,
   search,
@@ -263,8 +269,9 @@ function isFoundBy(search: string): SQL | undefined {
   const pattern = toContainsPattern(search)
   const fullName = sql`${orders.firstName} || ' ' || ${orders.lastName}`
 
-  const isNumber = ORDER_NUMBER_SEARCH_PATTERN.test(search)
-  const byNumber = isNumber ? eq(orders.number, Number(search)) : undefined
+  const number = toOrderNumber(search)
+  const isNumber = number !== undefined
+  const byNumber = isNumber ? eq(orders.number, number) : undefined
 
   return or(
     ilike(orders.email, pattern),
