@@ -13,7 +13,7 @@ export {
   PAYMENT_STATUS,
   type PaymentStatus,
 } from './orders.enums'
-export { AdminOrder, OrderDetailsPage } from './orders.models'
+export { AdminOrder, GuestOrdersPage, OrderDetailsPage } from './orders.models'
 export type { OrderRow, OrderTotals } from './orders.types'
 export {
   findStatusSources,

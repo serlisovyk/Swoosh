@@ -2,7 +2,7 @@ import { Field, ObjectType } from '@nestjs/graphql'
 import { ProductsPage } from '@/modules/catalog/products'
 import { ContactRequestsPage } from '@/modules/forms/contact-requests'
 import { IndividualOrdersPage } from '@/modules/forms/individual-orders'
-import { OrderDetailsPage } from '@/modules/sales/orders'
+import { GuestOrdersPage, OrderDetailsPage } from '@/modules/sales/orders'
 
 @ObjectType()
 export class AdminSearch {
@@ -30,4 +30,19 @@ export class AdminSearch {
       'The first 5 products found by the name, the most alike first, drafts and withdrawn ones included; a typo may be forgiven; null for a manager',
   })
   products!: ProductsPage | null
+}
+
+@ObjectType()
+export class GuestSearch {
+  @Field(() => GuestOrdersPage, {
+    description:
+      'The order with the whole number, without the data of the buyer; empty for any other text',
+  })
+  orders!: GuestOrdersPage
+
+  @Field(() => ProductsPage, {
+    description:
+      'The first 5 products found by the name, the most alike first, drafts and withdrawn ones included; a typo may be forgiven',
+  })
+  products!: ProductsPage
 }

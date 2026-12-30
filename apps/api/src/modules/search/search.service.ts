@@ -4,9 +4,13 @@ import { ProductsService, type Product } from '@/modules/catalog/products'
 import { ContactRequestsService } from '@/modules/forms/contact-requests'
 import { IndividualOrdersService } from '@/modules/forms/individual-orders'
 import { USER_ROLE, type UserRole } from '@/modules/identity/users'
-import { OrderHistoryService } from '@/modules/sales/orders'
-import type { AdminSearch } from './search.models'
-import { SEARCH_GROUP_PAGE } from './search.constants'
+import {
+  OrderHistoryService,
+  toOrderNumber,
+  type GuestOrdersPage,
+} from '@/modules/sales/orders'
+import type { AdminSearch, GuestSearch } from './search.models'
+import { NO_GUEST_ORDERS, SEARCH_GROUP_PAGE } from './search.constants'
 
 @Injectable()
 export class SearchService {
@@ -29,6 +33,26 @@ export class SearchService {
       ])
 
     return { orders, individualOrders, contactRequests, products }
+  }
+
+  async findForGuest(text: string): Promise<GuestSearch> {
+    const [orders, products] = await Promise.all([
+      this.findGuestOrders(text),
+      this.productsService.findPage({ ...SEARCH_GROUP_PAGE, search: text }),
+    ])
+
+    return { orders, products }
+  }
+
+  private async findGuestOrders(text: string): Promise<GuestOrdersPage> {
+    const number = toOrderNumber(text)
+
+    if (!number) return NO_GUEST_ORDERS
+
+    return this.orderHistoryService.findPageForGuest({
+      ...SEARCH_GROUP_PAGE,
+      number,
+    })
   }
 
   private async findProducts(

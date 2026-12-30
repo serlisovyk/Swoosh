@@ -999,6 +999,18 @@ type GuestReviewsPage {
   total: Int!
 }
 
+type GuestSearch {
+  """
+  The order with the whole number, without the data of the buyer; empty for any other text
+  """
+  orders: GuestOrdersPage!
+
+  """
+  The first 5 products found by the name, the most alike first, drafts and withdrawn ones included; a typo may be forgiven
+  """
+  products: ProductsPage!
+}
+
 type IndividualOrder {
   """When the request was sent"""
   createdAt: DateTime!
@@ -2964,6 +2976,14 @@ type Query {
     """The status and the page"""
     input: GuestReviewsInput!
   ): GuestReviewsPage!
+
+  """
+  One text looked for in orders, by the whole number only, and products; no data of buyers; open to anyone
+  """
+  guestSearch(
+    """What to look for, from 2 to 100 characters"""
+    text: String!
+  ): GuestSearch!
 
   """One request for an individual order; for managers and administrators"""
   individualOrder(
