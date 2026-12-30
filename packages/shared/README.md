@@ -2,8 +2,8 @@
 
 Constants and pure functions that more than one app uses: the shop name, the limits of form fields
 and pages, the formats of a phone and a slug, the errors of the API and their texts, the labels of
-an order and its address, how a price and a date are shown, the checks of an inner address and of an
-environment variable.
+an order and its address, how a price and a date are shown, the types of a photo and the check of
+its file, the checks of an inner address and of an environment variable.
 
 ```ts
 import { SHOP_NAME } from '@swoosh/shared'

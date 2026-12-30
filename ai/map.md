@@ -88,7 +88,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../shared/record`        | What the pages of an order and a request share          |
 | `.../shared/staff-note`    | The note of the staff on a record                       |
 | `apps/admin/src/tests`     | What the tests of the panel share                       |
-| `packages/shared`          | `@swoosh/shared`: contacts, formats, labels, API errors |
+| `packages/shared`          | `@swoosh/shared`: contacts, labels, errors, photo rules |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
 | `assets`                   | The demo of the root README                             |
