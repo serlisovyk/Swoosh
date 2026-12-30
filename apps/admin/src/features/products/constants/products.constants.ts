@@ -1,4 +1,4 @@
-import { GENDER_LABELS } from '@swoosh/shared'
+import { GENDER_LABELS, PRODUCT_STATE_LABELS } from '@swoosh/shared'
 import {
   AdminProductSort,
   ProductGender,
@@ -35,11 +35,7 @@ export const PRODUCT_STATE = {
   WITHDRAWN: 'WITHDRAWN',
 } as const
 
-export const STATE_LABELS: Record<ProductState, string> = {
-  [PRODUCT_STATE.ON_SALE]: 'On sale',
-  [PRODUCT_STATE.DRAFT]: 'Draft',
-  [PRODUCT_STATE.WITHDRAWN]: 'Withdrawn',
-}
+export const STATE_LABELS: Record<ProductState, string> = PRODUCT_STATE_LABELS
 
 export const STATE_TONES: Record<ProductState, StatusTone> = {
   [PRODUCT_STATE.ON_SALE]: 'green',
