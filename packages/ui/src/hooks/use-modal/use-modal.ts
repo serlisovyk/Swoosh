@@ -11,6 +11,7 @@ export function useModal(isOpen: boolean, onClose: () => void) {
 
     saveScrollbarWidth()
     dialog.showModal()
+    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
 
     return () => dialog.close()
   }, [isOpen])

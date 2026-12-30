@@ -96,6 +96,14 @@ export const LongContent = meta.story({
   },
 })
 
+export const FullScreenOnPhone = meta.story({
+  args: {
+    title: 'Search',
+    isFullScreenOnPhone: true,
+    children: <p>On a narrow screen the window takes all of it.</p>,
+  },
+})
+
 export const ClosedByRequest = meta.story({
   render: (args) => <GuardedDialogExample {...args} />,
 })

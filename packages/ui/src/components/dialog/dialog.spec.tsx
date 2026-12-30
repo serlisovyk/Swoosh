@@ -201,6 +201,30 @@ describe('Dialog', () => {
     expect([...dialog.classList]).toEqual(classNames)
   })
 
+  test('takes the whole screen of a phone when it is asked to', () => {
+    render(
+      <Dialog title="Search" isFullScreenOnPhone isOpen onClose={jest.fn()}>
+        <p>Type a name</p>
+      </Dialog>,
+    )
+
+    const dialog = screen.getByRole('dialog')
+
+    expect([...dialog.classList]).toEqual(['dialog', 'fullScreenOnPhone'])
+  })
+
+  test('puts the focus where its content asks', () => {
+    render(
+      <Dialog title="Search" isOpen onClose={jest.fn()}>
+        <input aria-label="Name" data-autofocus />
+      </Dialog>,
+    )
+
+    const field = screen.getByRole('textbox', { name: 'Name' })
+
+    expect(document.activeElement).toBe(field)
+  })
+
   test('has no accessibility violations', async () => {
     renderOpenDialog()
 

@@ -12,6 +12,7 @@ import styles from './dialog.module.css'
 export function Dialog({
   title,
   isWide = false,
+  isFullScreenOnPhone = false,
   isOpen,
   onClose,
   onCloseRequest,
@@ -41,6 +42,7 @@ export function Dialog({
       className={joinClassNames(
         styles.dialog,
         isWide ? styles.wide : undefined,
+        isFullScreenOnPhone ? styles.fullScreenOnPhone : undefined,
       )}
       aria-labelledby={titleId}
       onClose={handleClose}

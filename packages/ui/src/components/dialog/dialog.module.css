@@ -64,6 +64,15 @@
   --dialog-width: 902px;
 }
 
+.fullScreenOnPhone {
+  @media (width < 768px) {
+    --dialog-margin-block: 0px;
+    --dialog-margin-inline: 0px;
+
+    height: 100dvh;
+  }
+}
+
 .body {
   min-height: 0;
   margin: calc(var(--focus-ring-width) * -2);
