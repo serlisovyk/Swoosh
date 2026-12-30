@@ -1,6 +1,6 @@
 # Orders and products as CSV (MY-1008)
 
-Date: 2026-12-30 · Status: waits for the author
+Date: 2026-12-30 · Status: approved
 
 Stage 16 of the [admin panel](2026-12-27-admin-panel-design.md): what a client of `/graphql` gets.
 The button is MY-1009; the file of subscribers (MY-1016) follows the same rules. **[author]** marks
