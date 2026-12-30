@@ -57,6 +57,21 @@ export class OrdersRepository {
     return this.findPageWhere(toListFilter(filter), window, toListOrder(sort))
   }
 
+  count(filter: OrderFilter, transaction: Transaction): Promise<number> {
+    return transaction.$count(orders, toListFilter(filter))
+  }
+
+  findAll(
+    { sort, ...filter }: OrderListQuery,
+    transaction: Transaction,
+  ): Promise<OrderRow[]> {
+    return transaction
+      .select()
+      .from(orders)
+      .where(toListFilter(filter))
+      .orderBy(...toListOrder(sort))
+  }
+
   countByStatus(filter: OrderFilter): Promise<OrderStatusCount[]> {
     return this.databaseService.db
       .select({ status: orders.status, count: count() })

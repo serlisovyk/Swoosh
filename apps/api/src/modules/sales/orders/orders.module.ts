@@ -12,6 +12,7 @@ import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import { OrderPaymentRepository } from './order-payment.repository'
 import { OrdersRepository } from './orders.repository'
+import { OrderCsvService } from './csv'
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { OrdersRepository } from './orders.repository'
     OrdersResolver,
     OrdersService,
     OrderHistoryService,
+    OrderCsvService,
     OrderStatusService,
     OrderNoteService,
     OrderPaymentService,

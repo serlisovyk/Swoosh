@@ -133,6 +133,28 @@ type AdminOrder {
   total: Float!
 }
 
+input AdminOrdersCsvInput {
+  """Only orders delivered in this way; null for all"""
+  deliveryMethod: DeliveryMethod
+
+  """Only orders paid in this way; null for all"""
+  paymentMethod: PaymentMethod
+
+  """Only orders whose online payment is in this state; null for all"""
+  paymentStatus: PaymentStatus
+
+  """
+  A part of the email, the phone or the full name, or the whole number; null for all
+  """
+  search: String
+
+  """The order of the list; null for the newest first"""
+  sort: OrderSort
+
+  """Only orders of this status; null for all"""
+  status: OrderStatus
+}
+
 input AdminOrdersInput {
   """Only orders delivered in this way; null for all"""
   deliveryMethod: DeliveryMethod
@@ -782,6 +804,17 @@ input CreateReviewInput {
 
   """The text of the review, plain"""
   text: String!
+}
+
+"""
+What stands between the values of a CSV file, as the program that opens it expects
+"""
+enum CsvSeparator {
+  """A comma, and a point in fractions: 129.90"""
+  COMMA
+
+  """A semicolon, and a comma in fractions: 129,90"""
+  SEMICOLON
 }
 
 """
@@ -2848,6 +2881,17 @@ type Query {
     """The page to read and what to look for"""
     input: AdminOrdersInput!
   ): OrderDetailsPage!
+
+  """
+  The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for the manager and the administrator
+  """
+  adminOrdersCsv(
+    """What to look for, and in what order"""
+    input: AdminOrdersCsvInput!
+
+    """What to put between the values of the file"""
+    separator: CsvSeparator!
+  ): String!
 
   """
   A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it

@@ -2,17 +2,21 @@ import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, OptionalUser, Public } from '@/common/access'
 import { Captcha } from '@/common/captcha'
-import { IdArg } from '@/common/graphql'
+import { IdArg, SeparatorArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
+import {
+  FIVE_PER_FIVE_MINUTES_LIMIT,
+  FIVE_PER_MINUTE_LIMIT,
+} from '@/common/throttler'
 import { Roles, User, USER_ROLE } from '@/modules/identity/users'
 import { toVisitor } from '@/modules/sales/cart'
-import type { GraphqlContext } from '@/shared/types'
+import type { CsvSeparator, GraphqlContext } from '@/shared/types'
 import { OrderHistoryService } from './order-history.service'
 import { OrderNoteService } from './order-note.service'
 import { OrderStatusService } from './order-status.service'
 import { OrdersService } from './orders.service'
 import {
+  AdminOrdersCsvInput,
   AdminOrdersInput,
   GuestOrdersInput,
   MyOrdersInput,
@@ -36,6 +40,7 @@ import {
   ORDER_BY_REQUEST_LIMIT,
   ORDER_BY_TOKEN_LIMIT,
 } from './orders.constants'
+import { OrderCsvService } from './csv'
 
 @Resolver()
 export class OrdersResolver {
@@ -44,6 +49,7 @@ export class OrdersResolver {
     private readonly orderHistoryService: OrderHistoryService,
     private readonly orderStatusService: OrderStatusService,
     private readonly orderNoteService: OrderNoteService,
+    private readonly orderCsvService: OrderCsvService,
   ) {}
 
   @Query(() => OrdersPage, {
@@ -75,6 +81,21 @@ export class OrdersResolver {
     input: AdminOrdersInput,
   ): Promise<OrderDetailsPage> {
     return this.orderHistoryService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
+  @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
+  @Query(() => String, {
+    description:
+      'The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for the manager and the administrator',
+  })
+  adminOrdersCsv(
+    @CurrentUser() { id: userId }: User,
+    @Args('input', { description: 'What to look for, and in what order' })
+    input: AdminOrdersCsvInput,
+    @SeparatorArg() separator: CsvSeparator,
+  ): Promise<string> {
+    return this.orderCsvService.toCsv(input, separator, userId)
   }
 
   @Public()

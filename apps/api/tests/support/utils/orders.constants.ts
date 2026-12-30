@@ -137,3 +137,50 @@ export const ADMIN_ORDER_CANCELLATION = `query ($id: ID!) {
 }`
 
 export const CANCELLATION_REASON = 'The white pair in size 42 has run out.'
+
+export const ADMIN_ORDERS_CSV = `query ($input: AdminOrdersCsvInput!, $separator: CsvSeparator!) {
+  adminOrdersCsv(input: $input, separator: $separator)
+}`
+
+export const ORDERS_CSV_HEADINGS = [
+  'Number',
+  'Placed (UTC)',
+  'Status',
+  'Payment',
+  'Payment status',
+  'Delivery',
+  'First name',
+  'Last name',
+  'Email',
+  'Phone',
+  'Shop or address',
+  'Pairs',
+  'Number of pairs',
+  'Subtotal',
+  'Sale discount',
+  'Promo code',
+  'Promo discount',
+  'Delivery price',
+  'Total',
+  'Comment',
+].join(',')
+
+export const INSERT_PLAIN_ORDERS = `
+  insert into orders (
+    request_id, access_token, payment_method, delivery_method, first_name,
+    last_name, email, phone, shop_name, shop_address, promo_discount,
+    delivery_price
+  )
+  select gen_random_uuid(), gen_random_uuid()::text, 'CASH', 'PICKUP', 'Jane',
+    'Doe', 'jane@example.com', '12025550123', 'Central', '1 Main Street', 0, 0
+  from generate_series(1, $1::int)
+`
+
+export const INSERT_PLAIN_ITEMS = `
+  insert into order_items (
+    order_id, position, product_id, name, slug, color, size, price, quantity
+  )
+  select orders.id, 0, products.id, products.name, products.slug, 'White', 42,
+    9000, 1
+  from orders cross join (select * from products order by slug limit 1) products
+`

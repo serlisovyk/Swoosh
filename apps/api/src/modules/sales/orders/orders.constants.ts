@@ -65,6 +65,29 @@ export const PAYMENT_LABELS = {
   [PAYMENT_METHOD.CASH]: 'Cash',
 }
 
+export const ORDERS_CSV_HEADINGS = [
+  'Number',
+  'Placed (UTC)',
+  'Status',
+  'Payment',
+  'Payment status',
+  'Delivery',
+  'First name',
+  'Last name',
+  'Email',
+  'Phone',
+  'Shop or address',
+  'Pairs',
+  'Number of pairs',
+  'Subtotal',
+  'Sale discount',
+  'Promo code',
+  'Promo discount',
+  'Delivery price',
+  'Total',
+  'Comment',
+]
+
 export const ORDER_BY_TOKEN_LIMIT = { limit: 20, ttl: minutes(1) }
 
 export const ORDER_BY_REQUEST_LIMIT = { limit: 30, ttl: minutes(1) }

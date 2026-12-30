@@ -254,6 +254,12 @@ export class AdminOrdersInput extends PaginationInput {
 }
 
 @InputType()
+export class AdminOrdersCsvInput extends OmitType(AdminOrdersInput, [
+  'page',
+  'pageSize',
+] as const) {}
+
+@InputType()
 export class GuestOrdersInput extends OmitType(AdminOrdersInput, [
   'search',
 ] as const) {
