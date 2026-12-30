@@ -22,11 +22,22 @@ export interface FormRefusal {
   fields?: FieldErrors
 }
 
+export interface SubmitAction {
+  value: string
+  label: string
+  variant?: ComponentProps<typeof Button>['variant']
+}
+
+export interface FormSaved<Values extends FieldValues> {
+  savedValues: Values
+}
+
 export interface SubmitLook {
   submitLabel: string
   submitIcon?: ComponentProps<typeof Button>['icon']
   submitVariant?: ComponentProps<typeof Button>['variant']
   submitClassName?: string | undefined
+  submitActions?: SubmitAction[] | undefined
 }
 
 export interface FormProps<Values extends FieldValues> extends SubmitLook {
@@ -34,10 +45,13 @@ export interface FormProps<Values extends FieldValues> extends SubmitLook {
   onSubmit: (
     values: Values,
     captchaToken: string,
-  ) => Promise<FormRefusal | undefined>
+    action?: string,
+  ) => Promise<FormRefusal | FormSaved<Values> | undefined>
   defaultValues?: DefaultValues<Values>
   captchaSiteKey?: string
   disabled?: boolean | undefined
+  isBusy?: boolean | undefined
+  onDirtyChange?: ((isDirty: boolean) => void) | undefined
   className?: string | undefined
   'aria-label'?: string
 }
@@ -53,6 +67,8 @@ export interface FormEndProps extends SubmitLook {
   failureMessage: string | undefined
   isSubmitting: boolean
   isDisabled: boolean
+  isBusy: boolean
+  onAction: (action: string) => void
 }
 
 export interface FormParts<Values extends FieldValues> {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { getInput, mockTurnstile, press, type } from '../../tests/utils'
 import { PALETTE_FIELDS } from '../../tests/constants'
@@ -168,6 +168,45 @@ describe('A list of a form', () => {
     ]
 
     expect(controls.every(({ disabled }) => disabled)).toBe(true)
+  })
+
+  test('keeps what was typed in an item while the request ran', async () => {
+    const { onSubmit } = renderForm()
+    const answer = Promise.withResolvers<Awaited<ReturnType<Submit>>>()
+    onSubmit.mockReturnValue(answer.promise)
+
+    await press()
+    type(getInput('Color 2'), 'Brick')
+    await act(async () => answer.resolve({ savedValues: TWO_COLORS }))
+
+    expect(getNames()).toEqual(['Sand', 'Brick'])
+  })
+
+  test('adds and removes nothing while the request runs', async () => {
+    const { onSubmit } = renderForm()
+    const answer = Promise.withResolvers<Awaited<ReturnType<Submit>>>()
+    onSubmit.mockReturnValue(answer.promise)
+
+    await press()
+    pressAdd()
+    pressRemove('Sand')
+
+    expect(getNames()).toEqual(['Sand', 'Rust'])
+
+    await act(async () => answer.resolve({ savedValues: TWO_COLORS }))
+    pressAdd()
+
+    expect(getNames()).toHaveLength(3)
+  })
+
+  test('stays in the field of an item after a save', async () => {
+    const { onSubmit } = renderForm()
+    onSubmit.mockResolvedValue({ savedValues: TWO_COLORS })
+    getInput('Color 2').focus()
+
+    await press()
+
+    expect(document.activeElement).toBe(getInput('Color 2'))
   })
 
   test('has no accessibility violations', async () => {

@@ -25,6 +25,7 @@ export interface StoryValues {
 }
 
 export interface PageValues {
+  isHidden?: boolean
   title: string
   address: string
 }

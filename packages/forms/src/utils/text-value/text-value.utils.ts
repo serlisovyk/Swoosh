@@ -13,3 +13,10 @@ export function isTextValue<
 >(value: unknown): value is PathValue<Values, Name> {
   return typeof value === 'string'
 }
+
+export function isSingleValue<
+  Values extends FieldValues,
+  Name extends FieldPath<Values>,
+>(value: unknown): value is PathValue<Values, Name> {
+  return typeof value === 'string' || typeof value === 'boolean'
+}

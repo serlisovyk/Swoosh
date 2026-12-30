@@ -12,6 +12,9 @@ export function FormEnd({
   failureMessage,
   isSubmitting,
   isDisabled,
+  isBusy,
+  submitActions = [],
+  onAction,
   submitLabel,
   submitIcon,
   submitVariant,
@@ -23,12 +26,24 @@ export function FormEnd({
     <>
       {captchaSiteKey && <Captcha ref={captchaRef} siteKey={captchaSiteKey} />}
       {failureMessage && <FormFailure>{failureMessage}</FormFailure>}
+      {submitActions.map(({ value, label, variant }) => (
+        <Button
+          key={value}
+          variant={variant}
+          className={submitClassName}
+          isLoading={isSubmitting || isBusy}
+          disabled={isDisabled || !isHydrated}
+          onClick={() => onAction(value)}
+        >
+          {label}
+        </Button>
+      ))}
       <Button
         type="submit"
         icon={submitIcon}
         variant={submitVariant}
         className={submitClassName}
-        isLoading={isSubmitting}
+        isLoading={isSubmitting || isBusy}
         disabled={isDisabled || !isHydrated}
       >
         {submitLabel}

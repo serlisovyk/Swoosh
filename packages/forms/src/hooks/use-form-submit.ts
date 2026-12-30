@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import { flushSync } from 'react-dom'
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
-import { useForm, type FieldValues } from 'react-hook-form'
-import { getFieldMessage, listFields } from '../utils'
+import { get, useForm, type FieldValues } from 'react-hook-form'
+import { getFieldMessage, isSingleValue, listFields } from '../utils'
 import {
   CAPTCHA_PENDING_MESSAGE,
   FIELD_TYPE,
@@ -15,6 +16,9 @@ export function useFormSubmit<Values extends FieldValues>({
   defaultValues,
   captchaSiteKey,
   disabled: isDisabled = false,
+  isBusy = false,
+  onDirtyChange,
+  submitActions,
   submitLabel,
   submitIcon,
   submitVariant,
@@ -28,6 +32,7 @@ export function useFormSubmit<Values extends FieldValues>({
     getFieldState,
     setError,
     resetField,
+    reset,
     getValues,
     setValue,
     formState,
@@ -46,6 +51,10 @@ export function useFormSubmit<Values extends FieldValues>({
 
   const { isSubmitting, submitCount } = formState
 
+  const isDirty = onDirtyChange ? formState.isDirty : false
+
+  useEffect(() => onDirtyChange?.(isDirty), [isDirty, onDirtyChange])
+
   useEffect(() => {
     if (isSubmitting) return
 
@@ -54,7 +63,33 @@ export function useFormSubmit<Values extends FieldValues>({
       ?.focus()
   }, [isSubmitting, submitCount])
 
-  async function send(values: Values) {
+  function takeSaved(sentValues: Values, savedValues: Values) {
+    const latestValues = getValues()
+
+    const focusedName = formRef.current?.contains(document.activeElement)
+      ? document.activeElement?.getAttribute('name')
+      : undefined
+
+    flushSync(() => reset(savedValues))
+
+    for (const { name } of listFields(fields, latestValues)) {
+      const latest: unknown = get(latestValues, name)
+
+      if (latest === get(sentValues, name)) continue
+
+      if (isSingleValue<Values, typeof name>(latest)) {
+        setValue(name, latest, { shouldDirty: true })
+      }
+    }
+
+    if (focusedName) {
+      formRef.current
+        ?.querySelector<HTMLElement>(`[name="${focusedName}"]`)
+        ?.focus()
+    }
+  }
+
+  async function send(values: Values, action?: string) {
     const captchaToken = captchaRef.current?.getResponse()
 
     if (captchaSiteKey && !captchaToken) {
@@ -63,7 +98,7 @@ export function useFormSubmit<Values extends FieldValues>({
       return
     }
 
-    const refusal = await onSubmit(values, captchaToken ?? '')
+    const answer = await onSubmit(values, captchaToken ?? '', action)
 
     const inputs = listFields(fields, values)
 
@@ -71,7 +106,14 @@ export function useFormSubmit<Values extends FieldValues>({
       if (type === FIELD_TYPE.PASSWORD) resetField(name)
     }
 
-    if (!refusal) return
+    if (!answer) return
+
+    if ('savedValues' in answer) {
+      takeSaved(values, answer.savedValues)
+      return
+    }
+
+    const refusal = answer
 
     captchaRef.current?.reset()
 
@@ -93,7 +135,12 @@ export function useFormSubmit<Values extends FieldValues>({
 
   function submit(event: SyntheticEvent<HTMLFormElement>) {
     setFailureMessage(undefined)
-    void handleSubmit(send)(event)
+    void handleSubmit((values) => send(values))(event)
+  }
+
+  function submitAs(action: string) {
+    setFailureMessage(undefined)
+    void handleSubmit((values) => send(values, action))()
   }
 
   function getError(field: FieldSchema<Values>) {
@@ -108,6 +155,9 @@ export function useFormSubmit<Values extends FieldValues>({
     failureMessage,
     isSubmitting,
     isDisabled,
+    isBusy,
+    submitActions,
+    onAction: submitAs,
     submitLabel,
     submitIcon,
     submitVariant,

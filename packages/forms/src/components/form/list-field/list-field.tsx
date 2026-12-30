@@ -16,7 +16,7 @@ export function ListField<Values extends FieldValues>({
 }: ListFieldProps<Values>) {
   const { name, addLabel, maxItems, className, itemClassName } = list
 
-  const { control, isDisabled } = form
+  const { control, isDisabled, end } = form
 
   const listRef = useRef<HTMLDivElement>(null)
 
@@ -29,7 +29,15 @@ export function ListField<Values extends FieldValues>({
 
   const isFull = maxItems !== undefined && items.length >= maxItems
 
+  function handleAdd() {
+    if (end.isSubmitting) return
+
+    append(list.createItem(items))
+  }
+
   function handleRemove(index: number) {
+    if (end.isSubmitting) return
+
     flushSync(() => remove(index))
 
     const rows = listRef.current?.querySelectorAll(LIST_ROW_SELECTOR)
@@ -62,7 +70,7 @@ export function ListField<Values extends FieldValues>({
         icon="plus"
         className={styles.add}
         disabled={isDisabled || isFull}
-        onClick={() => append(list.createItem(items))}
+        onClick={handleAdd}
       >
         {addLabel}
       </Button>
