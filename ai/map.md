@@ -87,6 +87,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../shared/list`          | What lists share: the address, tabs, search, pages      |
 | `.../shared/record`        | What the pages of an order and a request share          |
 | `.../shared/staff-note`    | The note of the staff on a record                       |
+| `.../shared/unsaved-work`  | What keeps unsaved changes of a page                    |
 | `apps/admin/src/tests`     | What the tests of the panel share                       |
 | `packages/shared`          | `@swoosh/shared`: contacts, labels, errors, photo rules |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |

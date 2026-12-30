@@ -26,6 +26,13 @@ sizes together and state, with tabs by state, a search, filters, sorting and pag
 opens the stock of each color and size under it. There pairs are added or taken off, never set to a
 total, and "Save stock" sends every changed size at once, so a purchase made meanwhile is not lost.
 
+"New product" and "Edit" open a product on a page of its own: name, address, description, price,
+colors with their sizes and details, with the stock below. A new product is a draft, which buyers do
+not see until it is published; a published one can be taken off sale and put back. Only the changed
+fields are saved, and a product that was changed meanwhile is not overwritten without a question.
+Leaving with unsaved changes asks first, and a session that ends keeps the page until a sign-in in
+another tab.
+
 "Categories" is for administrators: the list in the order of the site, moved up and down with two
 buttons, and a dialog that creates or changes one. The address follows the name of a new category
 until it is written by hand. A category with products is not deleted. The storefront shows a change
@@ -83,5 +90,6 @@ A taken port is an error for `dev` and `preview`.
 
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
-by the bell, a category is made, moved and deleted, and pairs are added to a product. They build the
-panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
+by the bell, a category is made, moved and deleted, pairs are added to a product, and a product is
+created, sold and taken off sale. They build the panel and serve it on port 5210. How to run them:
+[the storefront](../web/README.md).

@@ -125,7 +125,7 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 ## Forms
 
 - A form is a list of fields in `constants/` of the feature and `onSubmit`, for `Form` of
-  `@swoosh/forms`. `onSubmit` gives the refusal of the mutation hook or nothing.
+  `@swoosh/forms`. `onSubmit` gives the refusal of the mutation hook, the saved values or nothing.
 - The type of a field comes from `FIELD_TYPE` of the package, never from a string in place.
 - Neither the list nor the default values are written in the component. A list that depends on data
   is built by a function in `utils/` of the feature: `createCheckoutFields`. Markup in a list is a

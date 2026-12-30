@@ -42,6 +42,27 @@ field may hold one `field`, shown under it while the option is chosen.
 }
 ```
 
+A `SELECT` field takes `options`, a `COLOR` field opens the picker of the browser. A `LIST` item
+repeats a group of fields under names such as `colors.0.hex`, the names the API uses in its errors:
+
+```tsx
+{
+  type: FIELD_TYPE.LIST,
+  name: 'colors',
+  addLabel: 'Add color',
+  createItem: () => ({ name: '', hex: '#000000' }),
+  createFields: ({ index }) => [
+    { type: FIELD_TYPE.TEXT, name: `colors.${index}.name`, label: 'Color' },
+  ],
+  getRemoveLabel: ({ item }) => `Remove ${item.name}`,
+}
+```
+
+`submitActions` adds buttons that submit under a name, which `onSubmit` gets as its third argument;
+`Enter` in a field never presses them. `onSubmit` gives a refusal, nothing, or `savedValues`, which
+become the unchanged values of the form. `onDirtyChange` tells whether something differs from them,
+`disabled` switches the form off and `isBusy` makes its buttons wait.
+
 The layout belongs to the app: `className` of the form, of a group, of a field and of the button.
 
 The package is used as source, so it has no build. Its stories are in the Storybook of
