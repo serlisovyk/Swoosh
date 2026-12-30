@@ -1,12 +1,9 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { toSlug } from '@swoosh/shared'
+import { ADDRESS_MESSAGES, ADDRESS_WARNING } from '@/shared/constants'
 import type { CategoryInput } from '@/shared/graphql/generated'
-import { checkAddress, checkName } from '../../validation'
-import {
-  ADDRESS_MESSAGES,
-  ADDRESS_WARNING,
-  NAME_MESSAGES,
-} from '../../constants'
+import { checkAddress, checkName } from '@/shared/validation'
+import { NAME_MESSAGES } from '../../constants'
 import type { CategoryRow } from '../../types'
 
 export function createCategoryFields(

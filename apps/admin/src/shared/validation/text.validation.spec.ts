@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { checkAddress, checkName } from './category.validation'
+import { checkAddress, checkName } from './text.validation'
 
 describe('checkName', () => {
   test.each(['a'.repeat(100), `  ${'a'.repeat(100)}  `])(
