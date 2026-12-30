@@ -1,6 +1,6 @@
 # Photos on the form of a product (MY-1004)
 
-Date: 2026-12-30 · Status: waits for the author
+Date: 2026-12-30 · Status: approved
 
 Part of stage 14 of the [admin panel](2026-12-27-admin-panel-design.md). It fills the place that
 [the form](2026-12-30-product-form-design.md) left for photos and uses the API of
