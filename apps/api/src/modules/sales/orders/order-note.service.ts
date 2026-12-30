@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
-import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
+import { isNoteChanged } from '@/common/staff-note'
+import { checkReadVersion } from '@/common/validation'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
 import { OrdersRepository } from './orders.repository'
@@ -26,7 +27,7 @@ export class OrderNoteService {
 
       if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
 
-      checkNoteVersion(order.noteVersion, version)
+      checkReadVersion(order.noteVersion, version)
 
       await this.ordersRepository.saveNote(id, note, transaction)
 

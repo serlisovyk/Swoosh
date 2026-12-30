@@ -1,2 +1,2 @@
 export { StaffNoteInput } from './staff-note.input'
-export { checkNoteVersion, isNoteChanged } from './staff-note.utils'
+export { isNoteChanged } from './staff-note.utils'

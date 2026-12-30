@@ -47,6 +47,12 @@ export function findNulFields(value: unknown, parentPath = ''): FieldErrors {
   return fields
 }
 
+export function checkReadVersion(current: number, read: number): void {
+  if (current !== read) {
+    throw new ValidationException({ version: FIELD_ERROR_CODE.CHANGED })
+  }
+}
+
 export function rethrowAsFieldErrors(
   fieldsByConstraint: Map<string, FieldErrors>,
 ): (error: unknown) => never {

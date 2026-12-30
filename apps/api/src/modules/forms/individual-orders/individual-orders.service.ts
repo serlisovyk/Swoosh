@@ -2,8 +2,9 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow } from '@/common/pagination'
-import { checkNoteVersion, isNoteChanged } from '@/common/staff-note'
+import { isNoteChanged } from '@/common/staff-note'
 import { TelegramService } from '@/common/telegram'
+import { checkReadVersion } from '@/common/validation'
 import {
   toNoteEntry,
   toGuestRequest,
@@ -134,7 +135,7 @@ export class IndividualOrdersService {
         throw new NotFoundException(INDIVIDUAL_ORDER_NOT_FOUND_MESSAGE)
       }
 
-      checkNoteVersion(request.noteVersion, version)
+      checkReadVersion(request.noteVersion, version)
 
       await this.individualOrdersRepository.saveNote(id, note, transaction)
 
