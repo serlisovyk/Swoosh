@@ -31,3 +31,14 @@
     background-color: var(--color-white);
   }
 }
+
+.keys {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: inline;
+    font-family: var(--font-family);
+    font-size: var(--font-size-small);
+    color: var(--color-dark-grey);
+  }
+}

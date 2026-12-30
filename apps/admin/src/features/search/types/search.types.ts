@@ -62,6 +62,11 @@ export interface SearchStatus {
   isShown: boolean
 }
 
+export interface SearchShortcut {
+  label: string
+  keys: string
+}
+
 export interface SearchWindowProps {
   viewer: SearchViewer
 }

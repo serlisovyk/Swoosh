@@ -1,4 +1,5 @@
 export { toAdminGroups, toGuestGroups } from './search-groups'
 export { toSearchStatus } from './search-status'
+export { isSearchShortcut, readShortcut } from './shortcut'
 export { toOptionId } from './option-id'
 export { toSearchViewer } from './search-viewer'

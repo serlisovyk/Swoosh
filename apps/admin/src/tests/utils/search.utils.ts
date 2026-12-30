@@ -66,7 +66,7 @@ export function stubSearchApi(role: UserRole = UserRole.ADMIN) {
 }
 
 export async function openSearch() {
-  const button = await screen.findByRole('button', { name: 'Search' })
+  const button = await screen.findByRole('button', { name: /^Search/ })
 
   fireEvent.click(button)
 
