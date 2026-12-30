@@ -12,6 +12,16 @@
 
   height: var(--input-height);
   padding: var(--input-padding);
+
+  &[type='color'] {
+    --input-padding: 10px;
+
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
 }
 
 .line {
@@ -55,6 +65,13 @@
 
   padding: var(--backdrop-padding);
   background-color: var(--color-light-black);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
 }
 
 .fieldWithAction {

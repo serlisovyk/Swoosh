@@ -43,6 +43,19 @@ describe('Input', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true')
   })
 
+  test('is described by its hint, before its error', () => {
+    render(
+      <Input label="Sizes" hint="For example: 40, 41" error="Enter a size" />,
+    )
+
+    const input = screen.getByRole('textbox', {
+      name: 'Sizes',
+      description: 'For example: 40, 41 Enter a size',
+    })
+
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+  })
+
   test('is not marked as wrong without an error', () => {
     render(<Input label="Email" />)
 

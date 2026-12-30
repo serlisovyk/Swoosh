@@ -5,6 +5,7 @@ export interface InputProps
   extends Omit<FieldLook, 'variant'>, ComponentPropsWithRef<'input'> {
   variant?: InputVariant
   action?: ReactNode
+  hint?: string | undefined
 }
 
 export interface PasswordInputProps extends Omit<

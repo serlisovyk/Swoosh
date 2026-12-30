@@ -16,6 +16,14 @@ export const BoxFilled = meta.story({
   args: { defaultValue: 'jane@example.com' },
 })
 
+export const BoxWithHint = meta.story({
+  args: { label: 'Sizes', placeholder: '', hint: 'For example: 40, 41, 42.5' },
+})
+
+export const Color = meta.story({
+  args: { label: 'Shade', type: 'color', defaultValue: '#d8c7a3' },
+})
+
 export const BoxFocused = meta.story({
   play: ({ canvas }) => {
     canvas.getByRole('textbox').focus()

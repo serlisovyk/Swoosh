@@ -13,11 +13,18 @@ export function Input({
   error,
   variant = 'box',
   action,
+  hint,
   className,
   ...inputProps
 }: InputProps) {
   const generatedId = useId()
   const inputId = inputProps.id ?? generatedId
+  const hintId = `${inputId}-hint`
+
+  const describedBy = joinClassNames(
+    inputProps['aria-describedby'],
+    hint ? hintId : undefined,
+  )
 
   const placeholder = getControlPlaceholder(variant, inputProps.placeholder)
 
@@ -36,7 +43,10 @@ export function Input({
       <div className={styles.control}>
         <input
           {...inputProps}
-          {...getControlAria(inputId, error, inputProps)}
+          {...getControlAria(inputId, error, {
+            'aria-invalid': inputProps['aria-invalid'],
+            'aria-describedby': describedBy || undefined,
+          })}
           id={inputId}
           placeholder={placeholder}
           className={joinClassNames(
@@ -46,6 +56,11 @@ export function Input({
         />
         {action && <div className={styles.action}>{action}</div>}
       </div>
+      {hint && (
+        <p id={hintId} className={styles.hint}>
+          {hint}
+        </p>
+      )}
     </Field>
   )
 }
