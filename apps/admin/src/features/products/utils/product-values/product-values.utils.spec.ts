@@ -86,6 +86,14 @@ describe('toProductChanges', () => {
     expect(toProductChanges(retyped, PRODUCT)).toEqual({})
   })
 
+  test('takes no notice of the order of the colors', () => {
+    const values = toFormValues(PRODUCT)
+
+    const reordered = { ...values, colors: values.colors.toReversed() }
+
+    expect(toProductChanges(reordered, PRODUCT)).toEqual({})
+  })
+
   test('gives only the fields that differ', () => {
     const values = { ...toFormValues(PRODUCT), price: '99', isHit: true }
 

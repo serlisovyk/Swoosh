@@ -4,6 +4,7 @@ import type {
   ProductDetailsFragment,
   UpdateProductInput,
 } from '@/shared/graphql/generated'
+import type { useProductConflict } from '../hooks/use-product-conflict'
 
 export type ProductDetails = ProductDetailsFragment
 
@@ -85,6 +86,7 @@ export interface ProductFormProps {
   submitVariant?: ProductFormProp<'submitVariant'>
   submitActions?: SubmitAction[] | undefined
   isBusy?: boolean | undefined
+  formKey?: number
   onDirtyChange?: ((isDirty: boolean) => void) | undefined
   onSubmit: ProductFormProp<'onSubmit'>
 }
@@ -139,3 +141,9 @@ export interface PublishQuestionProps {
 }
 
 export type ProductUpdate = Omit<UpdateProductInput, 'photos'>
+
+export interface Conflict {
+  isPublishing: boolean
+}
+
+export type ProductConflict = ReturnType<typeof useProductConflict>

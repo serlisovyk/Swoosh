@@ -92,7 +92,10 @@ export const COLORS_REFUSAL_MESSAGES = {
     'The stock changed meanwhile. Check the colors and sizes and save again.',
 }
 
-export const PRODUCT_ACTION = { PUBLISH: 'publish' } as const
+export const PRODUCT_ACTION = {
+  PUBLISH: 'publish',
+  OVERWRITE: 'overwrite',
+} as const
 
 export const STATE_BUTTONS: Record<ProductState, StateButtons> = {
   [PRODUCT_STATE.DRAFT]: {
@@ -126,3 +129,11 @@ export const NO_PHOTOS_QUESTION = {
 
 export const PAGE_STOCK_HINT =
   'Add or take off pairs, then save them with "Save stock".'
+
+export const CONFLICT_MESSAGE =
+  'Someone changed this product while you were editing. Nothing was saved.'
+
+export const OVERWRITE_ACTION = {
+  value: PRODUCT_ACTION.OVERWRITE,
+  label: 'Save mine anyway',
+}

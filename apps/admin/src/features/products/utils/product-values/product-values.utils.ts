@@ -88,6 +88,14 @@ export function toProductInput(values: ProductFormValues): ProductInput {
   }
 }
 
+function toComparable(value: unknown) {
+  if (!Array.isArray(value)) return JSON.stringify(value)
+
+  const items = value.map((item) => JSON.stringify(item))
+
+  return JSON.stringify(items.toSorted())
+}
+
 export function toProductChanges(
   values: ProductFormValues,
   product: ProductDetails,
@@ -98,7 +106,7 @@ export function toProductChanges(
   }
 
   const changed = Object.entries(typed).filter(
-    ([name, value]) => JSON.stringify(value) !== JSON.stringify(read[name]),
+    ([name, value]) => toComparable(value) !== toComparable(read[name]),
   )
 
   return Object.fromEntries(changed)
@@ -118,4 +126,23 @@ export function toSavedValues(
   )
 
   return { ...values, colors }
+}
+
+export function forgetRemovedColors(
+  changes: Partial<ProductInput>,
+  newest: ProductDetails,
+): Partial<ProductInput> {
+  if (!changes.colors) return changes
+
+  const ids = newest.colors.map(({ id }) => id)
+
+  const colors = changes.colors.map((color) => {
+    const isRemoved = Boolean(color.id) && !ids.some((id) => id === color.id)
+
+    if (isRemoved) return { ...color, id: null }
+
+    return color
+  })
+
+  return { ...changes, colors }
 }

@@ -147,6 +147,33 @@ describe('The page of a product', () => {
     expect(api.update).not.toHaveBeenCalled()
   })
 
+  test('saves again with the version that taking off sale gave', async () => {
+    const api = await openProduct(PUBLISHED)
+    const withdrawn = {
+      publishedAt: PUBLISHED.publishedAt,
+      isWithdrawn: true,
+    }
+    api.update.mockReturnValueOnce(
+      createProductAnswer('updateProduct', { ...withdrawn, version: 2 }),
+    )
+    api.update.mockReturnValue(
+      createProductAnswer('updateProduct', {
+        ...withdrawn,
+        price: 9900,
+        version: 3,
+      }),
+    )
+    await pressPageButton('Take off sale')
+    typeInto('Price, $', '99')
+
+    await pressPageButton('Save changes')
+
+    expect(api.update).toHaveBeenLastCalledWith({
+      id: PRODUCT_ID,
+      input: { price: 9900, version: 2 },
+    })
+  })
+
   test('asks before it publishes without a photo', async () => {
     const api = await openProduct()
     api.update.mockReturnValue(

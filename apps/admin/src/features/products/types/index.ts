@@ -29,6 +29,8 @@ export type {
   ProductDetails,
   ProductDetailsColor,
   ProductFormValues,
+  Conflict,
+  ProductConflict,
   CategoriesNoticeProps,
   CategoryOption,
   ProductField,

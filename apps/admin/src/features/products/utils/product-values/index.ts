@@ -1,4 +1,5 @@
 export {
+  forgetRemovedColors,
   toFormValues,
   toProductChanges,
   toProductInput,

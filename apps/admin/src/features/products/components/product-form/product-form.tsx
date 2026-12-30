@@ -10,6 +10,7 @@ export function ProductForm({
   product,
   panel,
   stock,
+  formKey,
   ...formProps
 }: ProductFormProps) {
   const isGuest = useIsGuest()
@@ -38,6 +39,7 @@ export function ProductForm({
   return (
     <div className={styles.layout}>
       <Form
+        key={formKey}
         {...formProps}
         fields={fields}
         className={styles.form}
