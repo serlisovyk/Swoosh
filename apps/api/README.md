@@ -175,10 +175,11 @@ read it and commit it. For SQL written by hand add `--custom`.
 The browser sends a file straight to an S3 storage; the API only signs the link and checks what
 arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
 8334, started by `pnpm db:up`. `deploy/docker-compose.dev.yml` gives it the buckets `swoosh` and
-`swoosh-private`, two more for the tests, and CORS for `http://localhost:3100` and
-`http://localhost:5200`: other addresses of the front ends go to `-s3.allowedOrigins` there. The
-keys above and public reading of `files/` in `swoosh` are in `deploy/seaweedfs.dev.json`. Nothing of
-`swoosh-private` is public: the API gives signed links to it.
+`swoosh-private`, two more for the tests, and CORS for `http://localhost:3100`,
+`http://localhost:5200` and `http://localhost:5210`, the panel of the browser tests: other addresses
+of the front ends go to `-s3.allowedOrigins` there. The keys above and public reading of `files/` in
+`swoosh` are in `deploy/seaweedfs.dev.json`. Nothing of `swoosh-private` is public: the API gives
+signed links to it.
 
 In production the bucket of `S3_BUCKET` needs the following. On Cloudflare R2 Terraform sets it, see
 [deploy](../../deploy/README.md#terraform); on AWS S3 it is set by hand.
