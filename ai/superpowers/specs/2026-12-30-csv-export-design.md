@@ -72,7 +72,10 @@ Old price, Material, Country, Release year.
   with commas lands in one column. The panel picks by the language of the browser (MY-1009). A
   person whose Windows and browser differ imports the file through "Data, From Text/CSV".
 - A text that begins with `=`, `+`, `-`, `@`, a tab or a line break gets `'` in front: the name
-  `=1+1` stays a text and is never run as a formula.
+  `=1+1` stays a text and is never run as a formula. So does `=`, `+`, `-` or `@` right after a `,`,
+  a `;`, a tab or a line break inside a text, `a;=1+1` is written `a;'=1+1`: the file may be opened
+  with the other separator, which cuts the text there and would start a cell with the sign. Quotes
+  between the two change nothing, a program may drop them.
 - A phone gets the apostrophe always and keeps the digits as they are stored, `'15550102030`, or
   Excel would round a long number. No `+` is added: a stored phone may have no code of a country.
 
