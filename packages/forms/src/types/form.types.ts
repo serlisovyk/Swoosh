@@ -13,6 +13,7 @@ import type {
   ContentOfValues,
   FieldSchema,
   FormItem,
+  ListFieldSchema,
   SelectFieldSchema,
 } from './field.types'
 
@@ -36,6 +37,7 @@ export interface FormProps<Values extends FieldValues> extends SubmitLook {
   ) => Promise<FormRefusal | undefined>
   defaultValues?: DefaultValues<Values>
   captchaSiteKey?: string
+  disabled?: boolean | undefined
   className?: string | undefined
   'aria-label'?: string
 }
@@ -50,12 +52,14 @@ export interface FormEndProps extends SubmitLook {
   captchaSiteKey: string | undefined
   failureMessage: string | undefined
   isSubmitting: boolean
+  isDisabled: boolean
 }
 
 export interface FormParts<Values extends FieldValues> {
   control: Control<Values>
   register: UseFormRegister<Values>
   getError: (field: FieldSchema<Values>) => string | undefined
+  isDisabled: boolean
   passOnEdit: (name: FieldPath<Values>) => void
   end: FormEndProps
 }
@@ -73,6 +77,20 @@ export interface FormFieldProps<Values extends FieldValues> {
 export interface SelectFieldProps<Values extends FieldValues> {
   field: SelectFieldSchema<Values>
   form: FormParts<Values>
+}
+
+export interface ListFieldProps<Values extends FieldValues> {
+  list: ListFieldSchema<Values>
+  form: FormParts<Values>
+}
+
+export interface ListRowProps<Values extends FieldValues> {
+  fields: FieldSchema<Values>[]
+  form: FormParts<Values>
+  removeLabel: string
+  removalReason: string | undefined
+  className: string | undefined
+  onRemove: () => void
 }
 
 export interface ComputedContentProps<Values extends FieldValues> {

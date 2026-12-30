@@ -11,6 +11,7 @@ export function FormEnd({
   captchaSiteKey,
   failureMessage,
   isSubmitting,
+  isDisabled,
   submitLabel,
   submitIcon,
   submitVariant,
@@ -28,7 +29,7 @@ export function FormEnd({
         variant={submitVariant}
         className={submitClassName}
         isLoading={isSubmitting}
-        disabled={!isHydrated}
+        disabled={isDisabled || !isHydrated}
       >
         {submitLabel}
       </Button>

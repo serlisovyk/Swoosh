@@ -4,5 +4,10 @@ export {
   TYPE_MESSAGES,
 } from './field.constants'
 export { FIELD_TYPE } from './field-type.constants'
-export { FORM_END_ITEM, INVALID_CONTROL_SELECTOR } from './form.constants'
+export {
+  FORM_END_ITEM,
+  INVALID_CONTROL_SELECTOR,
+  LIST_CONTROL_SELECTOR,
+  LIST_ROW_SELECTOR,
+} from './form.constants'
 export { CAPTCHA_OPTIONS, CAPTCHA_PENDING_MESSAGE } from './captcha.constants'

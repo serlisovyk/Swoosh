@@ -27,6 +27,7 @@ export function SelectField<Values extends FieldValues>({
       value={chosenValue}
       onValueChange={onChange}
       error={form.getError(field)}
+      disabled={form.isDisabled}
     />
   )
 }

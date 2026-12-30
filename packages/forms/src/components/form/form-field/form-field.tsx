@@ -27,6 +27,7 @@ export function FormField<Values extends FieldValues>({
       onChange: () => form.passOnEdit(field.name),
     }),
     error: form.getError(field),
+    disabled: form.isDisabled,
   }
 
   function toRadioOption({

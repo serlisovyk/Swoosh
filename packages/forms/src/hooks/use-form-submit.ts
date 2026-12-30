@@ -14,6 +14,7 @@ export function useFormSubmit<Values extends FieldValues>({
   fields,
   defaultValues,
   captchaSiteKey,
+  disabled: isDisabled = false,
   submitLabel,
   submitIcon,
   submitVariant,
@@ -64,7 +65,7 @@ export function useFormSubmit<Values extends FieldValues>({
 
     const refusal = await onSubmit(values, captchaToken ?? '')
 
-    const inputs = listFields(fields)
+    const inputs = listFields(fields, values)
 
     for (const { name, type } of inputs) {
       if (type === FIELD_TYPE.PASSWORD) resetField(name)
@@ -106,13 +107,21 @@ export function useFormSubmit<Values extends FieldValues>({
     captchaSiteKey,
     failureMessage,
     isSubmitting,
+    isDisabled,
     submitLabel,
     submitIcon,
     submitVariant,
     submitClassName,
   }
 
-  const parts = { control, register, getError, passOnEdit, end }
+  const parts = {
+    control,
+    register,
+    getError,
+    isDisabled,
+    passOnEdit,
+    end,
+  }
 
   return { formRef, parts, submit }
 }

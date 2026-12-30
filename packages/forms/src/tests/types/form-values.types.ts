@@ -33,3 +33,13 @@ export interface ShoeValues {
   gender: string
   shade: string
 }
+
+export interface PaletteColor {
+  name: string
+  hex: string
+}
+
+export interface PaletteValues {
+  title: string
+  colors: PaletteColor[]
+}

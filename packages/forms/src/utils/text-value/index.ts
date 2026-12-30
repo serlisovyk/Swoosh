@@ -1,1 +1,1 @@
-export { isTextValue } from './text-value.utils'
+export { isListValue, isTextValue } from './text-value.utils'

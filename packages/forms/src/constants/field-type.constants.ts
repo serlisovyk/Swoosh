@@ -10,6 +10,7 @@ export const FIELD_TYPE = {
   RADIO: 'radio',
   RATING: 'rating',
   GROUP: 'group',
+  LIST: 'list',
   CONTENT: 'content',
   SUBMIT: 'submit',
 } as const

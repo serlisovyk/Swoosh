@@ -1,6 +1,8 @@
 import type { ComponentProps, ReactNode } from 'react'
 import type {
   DeepPartial,
+  FieldArray,
+  FieldArrayPath,
   FieldPathByValue,
   FieldValues,
 } from 'react-hook-form'
@@ -15,6 +17,11 @@ export type FieldType = (typeof FIELD_TYPE)[keyof typeof FIELD_TYPE]
 export type TextFieldType = typeof FIELD_TYPE.TEXT | typeof FIELD_TYPE.EMAIL
 
 export type FieldVariant = ComponentProps<typeof Input>['variant']
+
+export type ListItem<Values extends FieldValues> = FieldArray<
+  Values,
+  FieldArrayPath<Values>
+>
 
 export type FieldSchema<Values extends FieldValues> =
   | TextFieldSchema<Values>
@@ -31,6 +38,7 @@ export type FormItem<Values extends FieldValues> =
   | FieldSchema<Values>
   | FormContent<Values>
   | FormGroup<Values>
+  | ListFieldSchema<Values>
   | FormSubmit
 
 export interface BaseFieldSchema<Values extends FieldValues, Value> {
@@ -159,6 +167,25 @@ export interface FormGroup<Values extends FieldValues> {
   className?: string | undefined
   'aria-label'?: string
   fields: FormItem<Values>[]
+}
+
+export interface ListItemContext<Values extends FieldValues> {
+  index: number
+  item: ListItem<Values>
+  items: ListItem<Values>[]
+}
+
+export interface ListFieldSchema<Values extends FieldValues> {
+  type: typeof FIELD_TYPE.LIST
+  name: FieldArrayPath<Values>
+  addLabel: string
+  maxItems?: number
+  createItem: (items: ListItem<Values>[]) => ListItem<Values>
+  createFields: (context: ListItemContext<Values>) => FieldSchema<Values>[]
+  getRemoveLabel: (context: ListItemContext<Values>) => string
+  getRemovalReason?: (context: ListItemContext<Values>) => string | undefined
+  className?: string | undefined
+  itemClassName?: string | undefined
 }
 
 export interface FormSubmit {

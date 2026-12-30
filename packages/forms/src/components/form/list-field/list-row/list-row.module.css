@@ -1,0 +1,22 @@
+.row {
+  --row-gap: 12px;
+  --remove-size: 48px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--row-gap);
+}
+
+.remove {
+  --icon-button-size: var(--remove-size);
+
+  justify-self: end;
+}
+
+.reason {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+}

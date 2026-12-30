@@ -1,0 +1,11 @@
+.list {
+  --list-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--list-gap);
+}
+
+.add {
+  justify-self: start;
+}

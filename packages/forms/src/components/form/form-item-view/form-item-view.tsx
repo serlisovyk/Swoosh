@@ -5,6 +5,7 @@ import { ComputedContent } from '../computed-content'
 import { ConditionalField } from '../conditional-field'
 import { FormEnd } from '../form-end'
 import { FormField } from '../form-field'
+import { ListField } from '../list-field'
 
 export function FormItemView<Values extends FieldValues>({
   item,
@@ -34,6 +35,10 @@ export function FormItemView<Values extends FieldValues>({
         ))}
       </Block>
     )
+  }
+
+  if (item.type === FIELD_TYPE.LIST) {
+    return <ListField list={item} form={form} />
   }
 
   if (item.visibleWhen) return <ConditionalField field={item} form={form} />

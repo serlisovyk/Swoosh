@@ -1,9 +1,15 @@
-import type { FieldValues } from 'react-hook-form'
+import { get, type FieldValues } from 'react-hook-form'
 import { FIELD_TYPE } from '../../constants'
-import type { FieldSchema, FormItem } from '../../types'
+import type {
+  FieldSchema,
+  FormItem,
+  ListFieldSchema,
+  ListItem,
+} from '../../types'
 
 export function listFields<Values extends FieldValues>(
   items: FormItem<Values>[],
+  values?: Values,
 ) {
   const fields: FieldSchema<Values>[] = []
 
@@ -12,7 +18,12 @@ export function listFields<Values extends FieldValues>(
       continue
 
     if (item.type === FIELD_TYPE.GROUP) {
-      fields.push(...listFields(item.fields))
+      fields.push(...listFields(item.fields, values))
+      continue
+    }
+
+    if (item.type === FIELD_TYPE.LIST) {
+      if (values) fields.push(...listItemFields(item, values))
       continue
     }
 
@@ -26,6 +37,17 @@ export function listFields<Values extends FieldValues>(
   }
 
   return fields
+}
+
+function listItemFields<Values extends FieldValues>(
+  list: ListFieldSchema<Values>,
+  values: Values,
+) {
+  const items: ListItem<Values>[] = get(values, list.name, [])
+
+  return items.flatMap((item, index) =>
+    list.createFields({ index, item, items }),
+  )
 }
 
 export function hasSubmitItem<Values extends FieldValues>(
