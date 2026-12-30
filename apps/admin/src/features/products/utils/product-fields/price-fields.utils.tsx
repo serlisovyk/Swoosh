@@ -1,5 +1,5 @@
 import { FIELD_TYPE } from '@swoosh/forms'
-import { Heading } from '@swoosh/ui'
+import { SectionTitle } from '../../components/section-title'
 import { checkOldPrice, checkPrice } from '../../validation'
 import { PRODUCT_MESSAGES } from '../../constants'
 import type { ProductClassNames, ProductField } from '../../types'
@@ -12,7 +12,7 @@ export function createPriceFields(
     {
       type: FIELD_TYPE.CONTENT,
       key: 'price-heading',
-      content: <Heading level={2}>Price</Heading>,
+      content: <SectionTitle title="Price" />,
     },
     createFieldGroup('prices', classNames.pair, [
       {

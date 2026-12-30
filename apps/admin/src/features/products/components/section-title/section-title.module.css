@@ -1,0 +1,8 @@
+h2.title {
+  --title-size: 18px;
+  --title-line-height: 24px;
+  --heading-size: var(--title-size);
+  --heading-line-height: var(--title-line-height);
+
+  margin: 0;
+}

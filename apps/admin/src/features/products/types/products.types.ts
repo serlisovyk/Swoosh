@@ -72,7 +72,12 @@ export interface SavingParts {
   onSavingChange: (productId: string, isSaving: boolean) => void
 }
 
-export interface StockEditorProps extends ProductCellProps, SavingParts {}
+export type StockedProduct = Pick<ProductRow, 'id' | 'name' | 'colors'>
+
+export interface StockEditorProps extends SavingParts {
+  product: StockedProduct
+  hint?: string
+}
 
 export interface NameCellProps extends ProductCellProps {
   isOpen: boolean

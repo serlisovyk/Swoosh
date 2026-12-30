@@ -3,12 +3,14 @@ import { Button } from '@swoosh/ui'
 import { useIsGuest } from '@/shared/session'
 import { useStockDraft, useStockSave } from '../../hooks'
 import { toEditorId } from '../../utils'
+import { LIST_STOCK_HINT } from '../../constants'
 import type { StockEditorProps } from '../../types'
 import { StockColorGroup } from './stock-color-group'
 import styles from './stock-editor.module.css'
 
 export function StockEditor({
   product,
+  hint = LIST_STOCK_HINT,
   isSaving,
   onSavingChange,
 }: StockEditorProps) {
@@ -64,10 +66,7 @@ export function StockEditor({
       {!hasSizes && <p>No sizes</p>}
       {hasSizes && (
         <>
-          <p className={styles.hint}>
-            Add or take off pairs. Numbers that are not saved are lost when the
-            row is closed or the list changes.
-          </p>
+          <p className={styles.hint}>{hint}</p>
           <div className={styles.colors}>
             {colors.map((color) => (
               <StockColorGroup

@@ -30,6 +30,8 @@ export function ProductForm({
       marks: styles.marks,
       color: styles.color,
       panel: styles.panel,
+      actions: styles.actions,
+      notes: styles.notes,
     },
   )
 

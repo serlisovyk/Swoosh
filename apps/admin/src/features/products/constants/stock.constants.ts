@@ -14,3 +14,6 @@ export const CHANGE_PATTERN = /^[+\-−]?\d{0,5}$/
 export const REFUSED_FIELD_PATTERN = /^changes\.(\d+)\.(change|sizeId)$/
 
 export const STOCK_STEP = { ADD: 1, TAKE: -1 } as const
+
+export const LIST_STOCK_HINT =
+  'Add or take off pairs. Numbers that are not saved are lost when the row is closed or the list changes.'

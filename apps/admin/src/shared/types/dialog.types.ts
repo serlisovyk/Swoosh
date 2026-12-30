@@ -6,6 +6,7 @@ export interface ConfirmDialogProps extends PropsWithChildren {
   confirmLabel: string
   isOpen: boolean
   isSending: boolean
+  isUndoable?: boolean
   onClose: () => void
   onCloseRequest: () => void
   onConfirm: () => Promise<void>

@@ -1,6 +1,6 @@
 import { FIELD_TYPE } from '@swoosh/forms'
 import { FIELD_ERROR_CODE, PRODUCT_COLORS_MAX } from '@swoosh/shared'
-import { Heading } from '@swoosh/ui'
+import { SectionTitle } from '../../components/section-title'
 import { checkColorName, checkSizes, findLeftOutSizes } from '../../validation'
 import {
   LAST_COLOR_REASON,
@@ -76,7 +76,7 @@ export function createColorFields(
     {
       type: FIELD_TYPE.CONTENT,
       key: 'colors-heading',
-      content: <Heading level={2}>Colors and sizes</Heading>,
+      content: <SectionTitle title="Colors and sizes" />,
     },
     {
       type: FIELD_TYPE.LIST,

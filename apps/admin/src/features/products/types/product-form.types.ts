@@ -1,6 +1,9 @@
 import type { ComponentProps, ReactNode, Ref } from 'react'
 import type { FieldSchema, Form, FormItem, SubmitAction } from '@swoosh/forms'
-import type { ProductDetailsFragment } from '@/shared/graphql/generated'
+import type {
+  ProductDetailsFragment,
+  UpdateProductInput,
+} from '@/shared/graphql/generated'
 
 export type ProductDetails = ProductDetailsFragment
 
@@ -49,10 +52,21 @@ export interface CategoryOption {
 export interface ProductPanelParts {
   state: ReactNode
   afterSubmit: ReactNode
+  notes: ReactNode
 }
 
 export type ProductClassNames = Partial<
-  Record<'main' | 'section' | 'pair' | 'marks' | 'color' | 'panel', string>
+  Record<
+    | 'main'
+    | 'section'
+    | 'pair'
+    | 'marks'
+    | 'color'
+    | 'panel'
+    | 'actions'
+    | 'notes',
+    string
+  >
 >
 
 export interface ProductFieldsParts {
@@ -85,3 +99,43 @@ export interface ProductStateLineProps {
   ref?: Ref<HTMLParagraphElement>
   product: ProductDetails | undefined
 }
+
+export type StateButtons = Pick<
+  ProductFormProps,
+  'submitLabel' | 'submitVariant' | 'submitActions'
+>
+
+export interface ProductViewProps {
+  id: string
+}
+
+export interface ProductEditorProps {
+  base: ProductDetails
+  product: ProductDetails
+  onBaseChange: (product: ProductDetails) => void
+}
+
+export interface TakeOffButtonProps {
+  isTakingOff: boolean
+  isDisabled: boolean
+  onClick: () => void
+}
+
+export interface ProductNotesProps {
+  product: ProductDetails | undefined
+}
+
+export interface SectionTitleProps {
+  title: string
+}
+
+export interface ProductStockProps {
+  product: ProductDetails
+}
+
+export interface PublishQuestionProps {
+  isOpen: boolean
+  onAnswer: (isConfirmed: boolean) => void
+}
+
+export type ProductUpdate = Omit<UpdateProductInput, 'photos'>

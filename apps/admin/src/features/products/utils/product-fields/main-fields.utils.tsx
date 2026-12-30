@@ -1,8 +1,8 @@
 import { FIELD_TYPE } from '@swoosh/forms'
 import { toSlug } from '@swoosh/shared'
-import { Heading } from '@swoosh/ui'
 import { ADDRESS_MESSAGES, ADDRESS_WARNING } from '@/shared/constants'
 import { checkAddress, checkName } from '@/shared/validation'
+import { SectionTitle } from '../../components/section-title'
 import { checkDescription } from '../../validation'
 import {
   ADDRESS_FOLLOWS_HINT,
@@ -56,7 +56,7 @@ export function createMainFields(
     {
       type: FIELD_TYPE.CONTENT,
       key: 'product-heading',
-      content: <Heading level={2}>Product</Heading>,
+      content: <SectionTitle title="Product" />,
     },
     createFieldGroup('identity', classNames.pair, [
       {

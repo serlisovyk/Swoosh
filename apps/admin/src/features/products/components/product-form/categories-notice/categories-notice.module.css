@@ -1,0 +1,4 @@
+.link {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: inherit;
+}

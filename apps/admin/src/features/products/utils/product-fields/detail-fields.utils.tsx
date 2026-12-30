@@ -1,6 +1,6 @@
 import { FIELD_TYPE } from '@swoosh/forms'
-import { Heading } from '@swoosh/ui'
 import { checkName } from '@/shared/validation'
+import { SectionTitle } from '../../components/section-title'
 import { checkReleaseYear } from '../../validation'
 import { PRODUCT_MESSAGES } from '../../constants'
 import type { ProductClassNames, ProductField } from '../../types'
@@ -13,7 +13,7 @@ export function createDetailFields(
     {
       type: FIELD_TYPE.CONTENT,
       key: 'details-heading',
-      content: <Heading level={2}>Details</Heading>,
+      content: <SectionTitle title="Details" />,
     },
     createFieldGroup('origin', classNames.pair, [
       {

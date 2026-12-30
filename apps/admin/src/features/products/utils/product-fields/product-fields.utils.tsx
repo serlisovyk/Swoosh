@@ -6,6 +6,7 @@ import type {
 } from '../../types'
 import { createColorFields } from './color-fields.utils'
 import { createDetailFields } from './detail-fields.utils'
+import { createFieldGroup } from './field-group.utils'
 import { createMainFields } from './main-fields.utils'
 import { createPriceFields } from './price-fields.utils'
 
@@ -53,13 +54,18 @@ export function createProductFields(
       'aria-label': 'State',
       className: classNames.panel,
       fields: [
-        { type: FIELD_TYPE.CONTENT, key: 'state', content: panel.state },
-        { type: FIELD_TYPE.SUBMIT, key: 'submit' },
-        {
-          type: FIELD_TYPE.CONTENT,
-          key: 'after-submit',
-          content: panel.afterSubmit,
-        },
+        createFieldGroup('actions', classNames.actions, [
+          { type: FIELD_TYPE.CONTENT, key: 'state', content: panel.state },
+          { type: FIELD_TYPE.SUBMIT, key: 'submit' },
+          {
+            type: FIELD_TYPE.CONTENT,
+            key: 'after-submit',
+            content: panel.afterSubmit,
+          },
+        ]),
+        createFieldGroup('notes', classNames.notes, [
+          { type: FIELD_TYPE.CONTENT, key: 'notes', content: panel.notes },
+        ]),
       ],
     },
   ]

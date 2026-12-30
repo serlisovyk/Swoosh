@@ -9,7 +9,8 @@ import {
   SIZE_MAX,
   SIZE_MIN,
 } from '@swoosh/shared'
-import { GENDER_OPTIONS } from './products.constants'
+import type { ProductState, StateButtons } from '../types'
+import { GENDER_OPTIONS, PRODUCT_STATE } from './products.constants'
 
 export const PRICE_PATTERN = /^(\d+)(?:\.(\d{1,2}))?$/
 
@@ -87,4 +88,41 @@ export const DRAFT_CREATED_MESSAGE = 'Draft created'
 
 export const COLORS_REFUSAL_MESSAGES = {
   TAKEN: 'Two colors have the same name.',
+  INVALID:
+    'The stock changed meanwhile. Check the colors and sizes and save again.',
 }
+
+export const PRODUCT_ACTION = { PUBLISH: 'publish' } as const
+
+export const STATE_BUTTONS: Record<ProductState, StateButtons> = {
+  [PRODUCT_STATE.DRAFT]: {
+    submitLabel: 'Save draft',
+    submitVariant: 'outline',
+    submitActions: [{ value: PRODUCT_ACTION.PUBLISH, label: 'Publish' }],
+  },
+  [PRODUCT_STATE.ON_SALE]: { submitLabel: 'Save changes' },
+  [PRODUCT_STATE.WITHDRAWN]: {
+    submitLabel: 'Save changes',
+    submitVariant: 'outline',
+    submitActions: [
+      { value: PRODUCT_ACTION.PUBLISH, label: 'Put back on sale' },
+    ],
+  },
+}
+
+export const PRODUCT_SAVED_MESSAGE = 'Product saved'
+
+export const PUBLISHED_MESSAGE = 'The product is on sale'
+
+export const TAKEN_OFF_MESSAGE = 'The product is off sale'
+
+export const NO_CHANGES_MESSAGE = 'No changes to save'
+
+export const NO_PHOTOS_QUESTION = {
+  title: 'Publish without photos?',
+  warning: "This product has no photos. The site will show 'No photo'.",
+  confirmLabel: 'Publish',
+}
+
+export const PAGE_STOCK_HINT =
+  'Add or take off pairs, then save them with "Save stock".'

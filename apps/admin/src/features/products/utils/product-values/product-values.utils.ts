@@ -103,3 +103,19 @@ export function toProductChanges(
 
   return Object.fromEntries(changed)
 }
+
+export function toSavedValues(
+  saved: ProductDetails,
+  typed: ProductFormValues,
+): ProductFormValues {
+  const values = toFormValues(saved)
+  const names = typed.colors.map(({ name }) => name.trim().toLowerCase())
+
+  const colors = values.colors.toSorted(
+    (first, second) =>
+      names.indexOf(first.name.toLowerCase()) -
+      names.indexOf(second.name.toLowerCase()),
+  )
+
+  return { ...values, colors }
+}

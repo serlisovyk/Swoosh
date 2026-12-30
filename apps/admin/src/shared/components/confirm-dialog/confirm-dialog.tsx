@@ -8,6 +8,7 @@ export function ConfirmDialog({
   confirmLabel,
   isOpen,
   isSending,
+  isUndoable = false,
   onClose,
   onCloseRequest,
   onConfirm,
@@ -22,7 +23,7 @@ export function ConfirmDialog({
     >
       <div className={styles.content}>
         <p>{warning}</p>
-        <p className={styles.final}>This can not be undone.</p>
+        {!isUndoable && <p className={styles.final}>This can not be undone.</p>}
         {children}
         <div className={styles.buttons}>
           <Button variant="outline" onClick={onCloseRequest}>

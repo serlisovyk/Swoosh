@@ -8,10 +8,10 @@ import {
   SIZE_GONE_MESSAGE,
   STOCK_SAVED_MESSAGE,
 } from '../constants'
-import type { ProductRow, SavingParts, StockDraftControls } from '../types'
+import type { SavingParts, StockDraftControls, StockedProduct } from '../types'
 
 export function useStockSave(
-  product: ProductRow,
+  product: StockedProduct,
   draft: StockDraftControls,
   { isSaving, onSavingChange }: SavingParts,
 ) {
