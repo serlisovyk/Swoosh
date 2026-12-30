@@ -1,6 +1,6 @@
 # The form of a product (MY-1003)
 
-Date: 2026-12-30 · Status: waits for the author
+Date: 2026-12-30 · Status: approved
 
 Part of stage 14 of the [admin panel](2026-12-27-admin-panel-design.md), on the API of
 [a product by id and drafts](2026-12-29-product-draft-design.md). **[author]** marks a decision of
