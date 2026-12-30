@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
+import { MOVE_STEPS } from '@/shared/constants'
+import type { MoveDirection } from '@/shared/types'
+import { focusMoveButton } from '@/shared/utils'
 import { useMoveCategoryMutation } from '../queries'
-import { focusMoveButton } from '../utils/move-focus'
-import { MOVE_STEPS } from '../constants'
-import type { CategoryRow, MoveDirection, ReloadCategories } from '../types'
+import type { CategoryRow, ReloadCategories } from '../types'
 
 export function useCategoryMove(
   categories: CategoryRow[],

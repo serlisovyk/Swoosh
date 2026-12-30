@@ -3,8 +3,4 @@ export {
   IN_USE_MESSAGE,
   NAME_MESSAGES,
   GUEST_REASON_ID,
-  MOVE_BUTTONS,
-  MOVE_DIRECTION,
-  MOVE_STEPS,
-  OPPOSITE_DIRECTIONS,
 } from './categories.constants'

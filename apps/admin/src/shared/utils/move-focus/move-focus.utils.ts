@@ -2,7 +2,7 @@ import { MOVE_DIRECTION, OPPOSITE_DIRECTIONS } from '../../constants'
 import type { MoveDirection, MovedButton } from '../../types'
 
 export function toMoveButtonId(id: string, direction: MoveDirection) {
-  return `category-${id}-${direction}`
+  return `move-${id}-${direction}`
 }
 
 export function focusMoveButton({ id, direction, place, count }: MovedButton) {

@@ -2,7 +2,7 @@ import { IconButton } from '@swoosh/ui'
 import { toDeleteButtonId } from '../../utils/row-focus'
 import { GUEST_REASON_ID } from '../../constants'
 import type { CategoryActionsProps } from '../../types'
-import styles from '../../styles/row-button.module.css'
+import styles from '@/shared/styles/row-button.module.css'
 
 export function CategoryActions({
   category,

@@ -1,8 +1,9 @@
 import { IconButton } from '@swoosh/ui'
-import { toMoveButtonId } from '../../utils/move-focus'
-import { GUEST_REASON_ID, MOVE_BUTTONS, MOVE_DIRECTION } from '../../constants'
+import { MOVE_BUTTONS, MOVE_DIRECTION } from '@/shared/constants'
+import { toMoveButtonId } from '@/shared/utils'
+import { GUEST_REASON_ID } from '../../constants'
 import type { CategoryOrderProps } from '../../types'
-import styles from '../../styles/row-button.module.css'
+import styles from '@/shared/styles/row-button.module.css'
 
 export function CategoryOrder({
   category,

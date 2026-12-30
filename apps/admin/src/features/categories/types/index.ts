@@ -9,6 +9,4 @@ export type {
   CategoryOrderProps,
   CategoryRow,
   MoveCategory,
-  MoveDirection,
-  MovedButton,
 } from './categories.types'

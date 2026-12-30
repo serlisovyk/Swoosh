@@ -1,8 +1,6 @@
 import type { CategoriesQuery } from '@/shared/graphql/generated'
+import type { MoveDirection } from '@/shared/types'
 import type { useCategoryRemoval } from '../hooks/use-category-removal'
-import type { MOVE_DIRECTION } from '../constants'
-
-export type MoveDirection = (typeof MOVE_DIRECTION)[keyof typeof MOVE_DIRECTION]
 
 export type CategoryRow = CategoriesQuery['categories'][number]
 
@@ -12,13 +10,6 @@ export type MoveCategory = (
 ) => Promise<void>
 
 export type ReloadCategories = () => Promise<void>
-
-export interface MovedButton {
-  id: string
-  direction: MoveDirection
-  place: number
-  count: number
-}
 
 export interface CategorySaveParts {
   category: CategoryRow | undefined
