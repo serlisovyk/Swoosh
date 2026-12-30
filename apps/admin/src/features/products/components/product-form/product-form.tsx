@@ -10,6 +10,7 @@ export function ProductForm({
   product,
   panel,
   stock,
+  photos,
   formKey,
   ...formProps
 }: ProductFormProps) {
@@ -23,6 +24,7 @@ export function ProductForm({
       categories,
       categoriesNotice: <CategoriesNotice {...categoriesState} />,
       panel,
+      photos,
     },
     {
       main: styles.main,

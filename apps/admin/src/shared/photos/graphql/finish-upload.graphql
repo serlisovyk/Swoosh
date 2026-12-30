@@ -1,0 +1,5 @@
+mutation FinishUpload($id: ID!) {
+  finishUpload(id: $id) {
+    id
+  }
+}

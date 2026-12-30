@@ -1,0 +1,23 @@
+.adding {
+  --adding-gap: 8px;
+
+  display: grid;
+  justify-items: start;
+  gap: var(--adding-gap);
+}
+
+p.hint {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+}
+
+.refusals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-red);
+  overflow-wrap: anywhere;
+}

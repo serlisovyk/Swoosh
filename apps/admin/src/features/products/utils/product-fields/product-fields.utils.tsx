@@ -14,7 +14,7 @@ export function createProductFields(
   parts: ProductFieldsParts,
   classNames: ProductClassNames,
 ): ProductField[] {
-  const { product, panel } = parts
+  const { product, panel, photos } = parts
 
   const sections = [
     {
@@ -40,13 +40,16 @@ export function createProductFields(
       type: FIELD_TYPE.GROUP,
       key: 'main',
       className: classNames.main,
-      fields: sections.map(({ key, label, fields }) => ({
-        type: FIELD_TYPE.GROUP,
-        key,
-        'aria-label': label,
-        className: classNames.section,
-        fields,
-      })),
+      fields: [
+        ...sections.map(({ key, label, fields }) => ({
+          type: FIELD_TYPE.GROUP,
+          key,
+          'aria-label': label,
+          className: classNames.section,
+          fields,
+        })),
+        { type: FIELD_TYPE.CONTENT, key: 'photos', content: photos },
+      ],
     },
     {
       type: FIELD_TYPE.GROUP,

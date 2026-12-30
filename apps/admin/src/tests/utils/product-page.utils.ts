@@ -7,6 +7,7 @@ import { createRefusal, createUserAnswer } from './answers.utils'
 import { stubApi } from './api.utils'
 import { createCategoriesAnswer, RUNNING } from './categories.utils'
 import { createProductDetails } from './product-details.utils'
+import { STORAGE_URL } from './product-photos.utils'
 
 type Answer = (variables: unknown) => ApiAnswer | Promise<ApiAnswer>
 
@@ -19,11 +20,24 @@ export function stubProductPageApi(role: UserRole | null = UserRole.ADMIN) {
   const change = jest.fn<Answer>()
   const stock = jest.fn<Answer>()
   const categories = jest.fn<Answer>()
+  const createUpload = jest.fn<Answer>()
+  const finishUpload = jest.fn<Answer>()
 
   product.mockReturnValue({
     data: { adminProduct: createProductDetails() },
   })
   categories.mockReturnValue(createCategoriesAnswer([RUNNING]))
+
+  let uploads = 0
+
+  createUpload.mockImplementation(() =>
+    createUploadAnswer(`file-${(uploads += 1)}`),
+  )
+  finishUpload.mockImplementation((variables) => ({
+    data: {
+      finishUpload: { __typename: 'UploadedFile', ...toFields(variables) },
+    },
+  }))
 
   const answers: Partial<Record<string, Answer>> = {
     AdminProduct: product,
@@ -32,6 +46,8 @@ export function stubProductPageApi(role: UserRole | null = UserRole.ADMIN) {
     ChangeStock: change,
     ProductStock: stock,
     Categories: categories,
+    CreateUpload: createUpload,
+    FinishUpload: finishUpload,
   }
 
   api.answer.mockImplementation((operationName, variables) => {
@@ -48,7 +64,29 @@ export function stubProductPageApi(role: UserRole | null = UserRole.ADMIN) {
     return answer(variables)
   })
 
-  return { ...api, product, create, update, change, stock, categories }
+  return {
+    ...api,
+    product,
+    create,
+    update,
+    change,
+    stock,
+    categories,
+    createUpload,
+    finishUpload,
+  }
+}
+
+function toFields(variables: unknown) {
+  if (typeof variables !== 'object') return {}
+
+  return variables
+}
+
+function createUploadAnswer(id: string) {
+  const url = `${STORAGE_URL}/${id}`
+
+  return { data: { createUpload: { __typename: 'Upload', id, url } } }
 }
 
 export function createProductAnswer(

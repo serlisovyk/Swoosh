@@ -33,6 +33,11 @@ fields are saved, and a product that was changed meanwhile is not overwritten wi
 Leaving with unsaved changes asks first, and a session that ends keeps the page until a sign-in in
 another tab.
 
+A product that exists takes up to ten photos, chosen or dropped on their block and sent at once.
+Each needs a description, the first is the main one of the shop, and the order is changed by
+buttons. They are saved with the rest of the form, and a saved photo is processed for a moment
+before the site shows it.
+
 "Categories" is for administrators: the list in the order of the site, moved up and down with two
 buttons, and a dialog that creates or changes one. The address follows the name of a new category
 until it is written by hand. A category with products is not deleted. The storefront shows a change

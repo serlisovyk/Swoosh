@@ -1,0 +1,8 @@
+fragment PhotoDetails on ProductPhoto {
+  fileId
+  alt
+  state
+  sizes {
+    url
+  }
+}

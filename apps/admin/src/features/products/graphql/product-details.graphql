@@ -19,10 +19,7 @@ fragment ProductDetails on Product {
     name
   }
   photos {
-    fileId
-    sizes {
-      url
-    }
+    ...PhotoDetails
   }
   colors {
     hex

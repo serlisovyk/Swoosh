@@ -5,6 +5,7 @@ import { UnsavedGuard } from '@/shared/components'
 import { useQuestion } from '@/shared/hooks'
 import { useNewestVersion } from '../../hooks/use-newest-version'
 import { useProductConflict } from '../../hooks/use-product-conflict'
+import { useProductPhotos } from '../../hooks/use-product-photos'
 import { useProductSaving } from '../../hooks/use-product-saving'
 import { useTakeOffSale } from '../../hooks/use-take-off-sale'
 import { toProductState } from '../../utils/product-state'
@@ -13,6 +14,7 @@ import { OVERWRITE_ACTION, PRODUCT_STATE, STATE_BUTTONS } from '../../constants'
 import type { ProductDetails, ProductEditorProps } from '../../types'
 import { ProductForm } from '../product-form'
 import { ProductNotes, ProductStateLine, TakeOffButton } from '../product-panel'
+import { ProductPhotos } from '../product-photos'
 import { ProductStock } from '../product-stock'
 import { PublishQuestion } from '../publish-question'
 
@@ -26,6 +28,8 @@ export function ProductEditor({
   const [isDirty, setIsDirty] = useState(false)
   const [hasStockChanges, setHasStockChanges] = useState(false)
 
+  const photos = useProductPhotos(base, product)
+
   const state = toProductState(product)
   const question = useQuestion()
 
@@ -34,6 +38,7 @@ export function ProductEditor({
   }
 
   function handleSaved(saved: ProductDetails) {
+    photos.follow(base.photos, saved.photos)
     onBaseChange(saved)
     queueMicrotask(focusStateIfLost)
   }
@@ -41,13 +46,19 @@ export function ProductEditor({
   function handleTakenOff(saved: ProductDetails) {
     const isNext = saved.version === base.version + 1
 
-    if (isNext) onBaseChange(saved)
+    if (isNext) {
+      photos.follow(base.photos, saved.photos)
+      onBaseChange(saved)
+    }
 
     queueMicrotask(focusStateIfLost)
   }
 
   function handleShown(newest: ProductDetails) {
-    flushSync(() => onBaseChange(newest))
+    flushSync(() => {
+      photos.reset(newest.photos)
+      onBaseChange(newest)
+    })
     stateRef.current?.focus()
   }
 
@@ -56,6 +67,7 @@ export function ProductEditor({
 
   const { isSaving, save } = useProductSaving(
     base,
+    photos,
     conflict,
     question.ask,
     handleSaved,
@@ -100,6 +112,7 @@ export function ProductEditor({
         product={product}
         defaultValues={toFormValues(base)}
         panel={panel}
+        photos={<ProductPhotos list={photos} />}
         stock={
           <ProductStock
             product={product}
@@ -110,7 +123,9 @@ export function ProductEditor({
         isBusy={isTakingOff || newestVersion.isReading}
         onSubmit={save}
       />
-      <UnsavedGuard hasUnsaved={isDirty || hasStockChanges} />
+      <UnsavedGuard
+        hasUnsaved={isDirty || hasStockChanges || photos.hasChanges}
+      />
       <PublishQuestion isOpen={question.isAsking} onAnswer={question.reply} />
     </>
   )

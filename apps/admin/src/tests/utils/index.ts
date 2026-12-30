@@ -118,3 +118,16 @@ export {
   stubSearchApi,
   typeSearch,
 } from './search.utils'
+export {
+  chooseFiles,
+  createImageFile,
+  createSavedPhoto,
+  describePhoto,
+  dropFiles,
+  getDescriptions,
+  getPhotoLines,
+  getPicture,
+  STORAGE_URL,
+  stubPreviews,
+  stubStorage,
+} from './product-photos.utils'

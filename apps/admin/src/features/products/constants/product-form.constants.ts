@@ -4,6 +4,7 @@ import {
   DESCRIPTION_MAX_LENGTH,
   NAME_MAX_LENGTH,
   PRICE_MAX,
+  PRODUCT_PHOTOS_MAX,
   RELEASE_YEAR_MAX,
   RELEASE_YEAR_MIN,
   SIZE_MAX,
@@ -84,12 +85,17 @@ export const DRAFT_NOTE = 'Buyers do not see a draft.'
 
 export const SITE_DELAY_NOTE = 'The site shows a change within a few minutes.'
 
+export const GUEST_REASON_ID = 'guest-product-reason'
+
 export const GUEST_PRODUCT_NOTE = 'A guest can not change a product.'
 
 export const NEW_PRODUCT_STATE_LABEL = 'Not created yet'
 
 export const STOCK_BEFORE_DRAFT_NOTE =
   'Create the draft first, then add pairs here.'
+
+export const PHOTOS_BEFORE_DRAFT_NOTE =
+  'Create the draft first, then add photos here.'
 
 export const DRAFT_CREATED_MESSAGE = 'Draft created'
 
@@ -132,6 +138,12 @@ export const NO_PHOTOS_QUESTION = {
   title: 'Publish without photos?',
   warning: "This product has no photos. The site will show 'No photo'.",
   confirmLabel: 'Publish',
+}
+
+export const PRODUCT_PHOTO_SUBJECT = {
+  owner: 'a product',
+  name: 'the product',
+  max: PRODUCT_PHOTOS_MAX,
 }
 
 export const PAGE_STOCK_HINT =

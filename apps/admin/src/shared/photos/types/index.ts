@@ -1,4 +1,11 @@
 export type {
+  PhotoActionsProps,
+  PhotoAddingProps,
+  PhotoBlockProps,
+  PhotoEditorProps,
+  PhotoLineProps,
+  PhotoList,
+  PhotoStatusLineProps,
   AddedPhotos,
   DraftPhoto,
   PhotoStatus,

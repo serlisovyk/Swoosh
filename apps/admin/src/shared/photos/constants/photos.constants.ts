@@ -29,6 +29,10 @@ export const EXPIRED_FAILURE = 'This file waited too long.'
 
 export const FILE_NOT_FOUND_MESSAGE = 'File not found'
 
+export const ADD_PHOTOS_ID = 'photos-add'
+
+export const PHOTO_FILES_LABEL = 'Photo files'
+
 export const PHOTO_ACCEPT = Object.values(IMAGE_TYPE).join(',')
 
 export const POLL_INTERVAL_MS = 5000

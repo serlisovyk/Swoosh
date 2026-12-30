@@ -1,0 +1,19 @@
+.editor {
+  --editor-gap: 16px;
+
+  display: grid;
+  gap: var(--editor-gap);
+  container-type: inline-size;
+}
+
+.list {
+  display: grid;
+  gap: var(--editor-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.announcement {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}

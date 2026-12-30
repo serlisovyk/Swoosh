@@ -1,9 +1,7 @@
 import type { ComponentProps, ReactNode, Ref } from 'react'
 import type { FieldSchema, Form, FormItem, SubmitAction } from '@swoosh/forms'
-import type {
-  ProductDetailsFragment,
-  UpdateProductInput,
-} from '@/shared/graphql/generated'
+import type { ProductDetailsFragment } from '@/shared/graphql/generated'
+import type { PhotoList } from '@/shared/photos'
 import type { useProductConflict } from '../hooks/use-product-conflict'
 
 export type ProductDetails = ProductDetailsFragment
@@ -74,6 +72,7 @@ export interface ProductFieldsParts {
   product: ProductDetails | undefined
   categories: CategoryOption[]
   categoriesNotice: ReactNode
+  photos: ReactNode
   panel: ProductPanelParts
 }
 
@@ -82,6 +81,7 @@ export interface ProductFormProps {
   defaultValues: ProductFormValues
   panel: ProductPanelParts
   stock: ReactNode
+  photos: ReactNode
   submitLabel: string
   submitVariant?: ProductFormProp<'submitVariant'>
   submitActions?: SubmitAction[] | undefined
@@ -141,10 +141,12 @@ export interface PublishQuestionProps {
   onAnswer: (isConfirmed: boolean) => void
 }
 
-export type ProductUpdate = Omit<UpdateProductInput, 'photos'>
-
 export interface Conflict {
   isPublishing: boolean
 }
 
 export type ProductConflict = ReturnType<typeof useProductConflict>
+
+export interface ProductPhotosProps {
+  list: PhotoList | undefined
+}

@@ -5,6 +5,7 @@ import { toFormValues } from '../../utils/product-values'
 import { STOCK_BEFORE_DRAFT_NOTE } from '../../constants'
 import { ProductForm } from '../product-form'
 import { ProductNotes, ProductStateLine } from '../product-panel'
+import { ProductPhotos } from '../product-photos'
 import styles from './product-creation.module.css'
 
 export function ProductCreation() {
@@ -25,6 +26,7 @@ export function ProductCreation() {
         product={undefined}
         defaultValues={toFormValues()}
         panel={panel}
+        photos={<ProductPhotos list={undefined} />}
         stock={<p className={styles.note}>{STOCK_BEFORE_DRAFT_NOTE}</p>}
         submitLabel="Create draft"
         onDirtyChange={setIsDirty}

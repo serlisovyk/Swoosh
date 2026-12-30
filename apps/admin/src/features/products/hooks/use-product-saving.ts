@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { toast } from '@swoosh/ui'
+import type { PhotoList } from '@/shared/photos'
 import { useUpdateProductMutation } from '../queries'
 import {
   forgetRemovedColors,
@@ -22,6 +23,7 @@ import { useSavingRefusal } from './use-saving-refusal'
 
 export function useProductSaving(
   base: ProductDetails,
+  photos: PhotoList,
   conflict: ProductConflict,
   ask: () => Promise<boolean>,
   onSaved: (product: ProductDetails) => void,
@@ -30,8 +32,6 @@ export function useProductSaving(
 
   const { updateProduct } = useUpdateProductMutation()
   const { refuse } = useSavingRefusal(base.id, conflict)
-
-  const hasPhoto = base.photos.some(({ sizes }) => sizes.length > 0)
 
   async function send(
     values: ProductFormValues,
@@ -49,6 +49,7 @@ export function useProductSaving(
       const saved = await updateProduct(base.id, {
         ...sent,
         ...state,
+        ...photos.toChanges(),
         version: (newest ?? base).version,
       })
 
@@ -62,6 +63,10 @@ export function useProductSaving(
 
       return { savedValues: toSavedValues(saved, values) }
     } catch (error) {
+      const isShownAtPhotos = photos.takeRefusal(error)
+
+      if (isShownAtPhotos) return
+
       return refuse(error, isPublishing)
     }
   }
@@ -75,14 +80,20 @@ export function useProductSaving(
     const isPublishing = isOverwriting
       ? Boolean(conflict.conflict?.isPublishing)
       : action === PRODUCT_ACTION.PUBLISH
-    const hasChanges = Object.keys(toProductChanges(values, base)).length > 0
+    const hasFieldChanges =
+      Object.keys(toProductChanges(values, base)).length > 0
+    const hasChanges = hasFieldChanges || photos.hasChanges
 
     if (!hasChanges && !isPublishing) {
       toast.success(NO_CHANGES_MESSAGE)
       return { savedValues: toSavedValues(base, values) }
     }
 
-    if (isPublishing && !hasPhoto) {
+    const isPhotoListReady = photos.check()
+
+    if (!isPhotoListReady) return
+
+    if (isPublishing && !photos.hasShowable) {
       const isConfirmed = await ask()
 
       if (!isConfirmed) return

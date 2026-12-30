@@ -1,0 +1,16 @@
+p.status {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-grey);
+}
+
+.failure {
+  --failure-gap: 8px;
+
+  display: grid;
+  justify-items: start;
+  gap: var(--failure-gap);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-dark-red);
+}

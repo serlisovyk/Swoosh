@@ -1,0 +1,35 @@
+.line {
+  --line-gap: 12px;
+  --picture-size: 96px;
+
+  display: grid;
+  grid-template-columns: var(--picture-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--line-gap);
+}
+
+.line .picture {
+  --photo-size: var(--picture-size);
+}
+
+.text {
+  --text-gap: 8px;
+
+  display: grid;
+  justify-items: start;
+  gap: var(--text-gap);
+}
+
+.description {
+  justify-self: stretch;
+}
+
+.actions {
+  grid-column: 1 / -1;
+}
+
+@container (width >= 520px) {
+  .actions {
+    grid-column: 2;
+  }
+}

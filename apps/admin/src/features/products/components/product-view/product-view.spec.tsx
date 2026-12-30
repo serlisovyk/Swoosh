@@ -19,7 +19,7 @@ import {
   confirmDialog,
   createDetailsColor,
   createProductAnswer,
-  createProductPhoto,
+  createSavedPhoto,
   createRefusal,
   findInput,
   forgetGuestView,
@@ -216,7 +216,7 @@ describe('The page of a product', () => {
 
   test('publishes at once with a ready photo', async () => {
     const api = await openProduct({
-      photos: [createProductPhoto('trail')],
+      photos: [createSavedPhoto('trail')],
     })
     api.update.mockReturnValue(
       createProductAnswer('updateProduct', { ...PUBLISHED, version: 2 }),
