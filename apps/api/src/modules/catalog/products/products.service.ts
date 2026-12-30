@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
-import { rethrowAsFieldErrors } from '@/common/validation'
+import { checkReadVersion, rethrowAsFieldErrors } from '@/common/validation'
 import { CategoriesService } from '@/modules/catalog/categories'
 import type { User } from '@/modules/identity/users'
 import { ProductColorsService } from './product-colors.service'
@@ -170,7 +170,7 @@ export class ProductsService {
 
   async update(
     id: string,
-    { colors, photos, ...changes }: UpdateProductInput,
+    { colors, photos, version, ...changes }: UpdateProductInput,
     author: User | null,
   ): Promise<Product> {
     await this.databaseService.db
@@ -181,6 +181,10 @@ export class ProductsService {
         )
 
         if (!before) throw new NotFoundException(PRODUCT_NOT_FOUND_MESSAGE)
+
+        if (version !== undefined) {
+          checkReadVersion(before.row.version, version)
+        }
 
         if (changes.isWithdrawn === false) {
           await this.productsRepository.dateFirstSale(id, transaction)

@@ -157,6 +157,12 @@ export class Product {
     description: 'When the product first went on sale; null for a draft',
   })
   publishedAt!: Date | null
+
+  @Field(() => Int, {
+    description:
+      'Grows by 1 with every updateProduct, never with stock or an order',
+  })
+  version!: number
 }
 
 @ObjectType()

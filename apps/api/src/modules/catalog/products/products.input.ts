@@ -187,6 +187,14 @@ class ProductChangesInput extends ProductInput {
   @ValidateNested({ each: true })
   @Type(() => PhotoInput)
   photos!: PhotoInput[]
+
+  @Field(() => Int, {
+    description:
+      'The version of the product that was read; a product changed since is not replaced',
+  })
+  @IsInt()
+  @Min(1)
+  version!: number
 }
 
 @InputType()

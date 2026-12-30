@@ -51,6 +51,7 @@ export const products = pgTable(
     isNew: boolean('is_new').notNull(),
     isWithdrawn: boolean('is_withdrawn').notNull().default(false),
     publishedAt: timestamp('published_at', { withTimezone: true }),
+    version: integer().notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

@@ -2477,6 +2477,9 @@ type Product {
   The part of the address that names the product: small Latin letters, digits and single hyphens
   """
   slug: String!
+
+  """Grows by 1 with every updateProduct, never with stock or an order"""
+  version: Int!
 }
 
 type ProductColor {
@@ -3428,6 +3431,11 @@ input UpdateProductInput {
   The part of the address that names the product, unique: small Latin letters, digits and single hyphens
   """
   slug: String
+
+  """
+  The version of the product that was read; a product changed since is not replaced
+  """
+  version: Int
 }
 
 type Upload {

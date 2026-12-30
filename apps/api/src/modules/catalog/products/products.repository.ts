@@ -150,7 +150,7 @@ export class ProductsRepository {
   ): Promise<void> {
     await transaction
       .update(products)
-      .set({ ...changes, id })
+      .set({ ...changes, version: sql`${products.version} + 1` })
       .where(eq(products.id, id))
   }
 
