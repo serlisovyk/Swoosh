@@ -1,17 +1,13 @@
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
 import { toast } from '@swoosh/ui'
-import { toApiFailure } from '@/shared/apollo'
-import { useLoadProductStock, useUpdateProductMutation } from '../queries'
-import { toFormRefusal } from '../utils/product-refusal'
+import { useUpdateProductMutation } from '../queries'
 import {
   forgetRemovedColors,
   toProductChanges,
   toSavedValues,
 } from '../utils/product-values'
 import {
-  CONFLICT_MESSAGE,
   NO_CHANGES_MESSAGE,
   PRODUCT_ACTION,
   PRODUCT_SAVED_MESSAGE,
@@ -22,6 +18,7 @@ import type {
   ProductDetails,
   ProductFormValues,
 } from '../types'
+import { useSavingRefusal } from './use-saving-refusal'
 
 export function useProductSaving(
   base: ProductDetails,
@@ -32,34 +29,9 @@ export function useProductSaving(
   const [isSaving, setIsSaving] = useState(false)
 
   const { updateProduct } = useUpdateProductMutation()
-  const { loadProductStock } = useLoadProductStock()
+  const { refuse } = useSavingRefusal(base.id, conflict)
 
   const hasPhoto = base.photos.some(({ sizes }) => sizes.length > 0)
-
-  async function readNewest() {
-    try {
-      await conflict.loadNewest()
-    } catch (error) {
-      toast.error(toApiFailure(error).message)
-    }
-  }
-
-  async function refuse(error: unknown, isPublishing: boolean) {
-    const failure = toApiFailure(error)
-
-    if (failure.fields?.version === FIELD_ERROR_CODE.CHANGED) {
-      await readNewest()
-      conflict.open(isPublishing)
-
-      return { message: CONFLICT_MESSAGE, fields: failure.fields }
-    }
-
-    if (failure.fields?.colors === FIELD_ERROR_CODE.INVALID) {
-      await loadProductStock(base.id)
-    }
-
-    return toFormRefusal(failure)
-  }
 
   async function send(
     values: ProductFormValues,

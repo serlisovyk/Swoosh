@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { UnsavedGuard } from '@/shared/components'
 import { useProductCreation } from '../../hooks/use-product-creation'
 import { toFormValues } from '../../utils/product-values'
 import { STOCK_BEFORE_DRAFT_NOTE } from '../../constants'
@@ -6,7 +8,10 @@ import { ProductNotes, ProductStateLine } from '../product-panel'
 import styles from './product-creation.module.css'
 
 export function ProductCreation() {
-  const { create } = useProductCreation()
+  const [isDirty, setIsDirty] = useState(false)
+  const [isCreated, setIsCreated] = useState(false)
+
+  const { create } = useProductCreation(() => setIsCreated(true))
 
   const panel = {
     state: <ProductStateLine product={undefined} />,
@@ -15,13 +20,17 @@ export function ProductCreation() {
   }
 
   return (
-    <ProductForm
-      product={undefined}
-      defaultValues={toFormValues()}
-      panel={panel}
-      stock={<p className={styles.note}>{STOCK_BEFORE_DRAFT_NOTE}</p>}
-      submitLabel="Create draft"
-      onSubmit={create}
-    />
+    <>
+      <ProductForm
+        product={undefined}
+        defaultValues={toFormValues()}
+        panel={panel}
+        stock={<p className={styles.note}>{STOCK_BEFORE_DRAFT_NOTE}</p>}
+        submitLabel="Create draft"
+        onDirtyChange={setIsDirty}
+        onSubmit={create}
+      />
+      <UnsavedGuard hasUnsaved={isDirty && !isCreated} />
+    </>
   )
 }

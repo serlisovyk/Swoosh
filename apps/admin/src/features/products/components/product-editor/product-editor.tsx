@@ -1,10 +1,11 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Button } from '@swoosh/ui'
+import { UnsavedGuard } from '@/shared/components'
+import { useQuestion } from '@/shared/hooks'
 import { useNewestVersion } from '../../hooks/use-newest-version'
 import { useProductConflict } from '../../hooks/use-product-conflict'
 import { useProductSaving } from '../../hooks/use-product-saving'
-import { useQuestion } from '../../hooks/use-question'
 import { useTakeOffSale } from '../../hooks/use-take-off-sale'
 import { toProductState } from '../../utils/product-state'
 import { toFormValues } from '../../utils/product-values'
@@ -21,6 +22,9 @@ export function ProductEditor({
   onBaseChange,
 }: ProductEditorProps) {
   const stateRef = useRef<HTMLParagraphElement>(null)
+
+  const [isDirty, setIsDirty] = useState(false)
+  const [hasStockChanges, setHasStockChanges] = useState(false)
 
   const state = toProductState(product)
   const question = useQuestion()
@@ -96,10 +100,17 @@ export function ProductEditor({
         product={product}
         defaultValues={toFormValues(base)}
         panel={panel}
-        stock={<ProductStock product={product} />}
+        stock={
+          <ProductStock
+            product={product}
+            onUnsavedChange={setHasStockChanges}
+          />
+        }
+        onDirtyChange={setIsDirty}
         isBusy={isTakingOff || newestVersion.isReading}
         onSubmit={save}
       />
+      <UnsavedGuard hasUnsaved={isDirty || hasStockChanges} />
       <PublishQuestion isOpen={question.isAsking} onAnswer={question.reply} />
     </>
   )

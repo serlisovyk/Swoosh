@@ -1,4 +1,4 @@
-import { useId, useRef, type SubmitEvent } from 'react'
+import { useEffect, useId, useRef, type SubmitEvent } from 'react'
 import { Button } from '@swoosh/ui'
 import { useIsGuest } from '@/shared/session'
 import { useStockDraft, useStockSave } from '../../hooks'
@@ -13,6 +13,7 @@ export function StockEditor({
   hint = LIST_STOCK_HINT,
   isSaving,
   onSavingChange,
+  onUnsavedChange,
 }: StockEditorProps) {
   const { id, name, colors } = product
 
@@ -27,6 +28,8 @@ export function StockEditor({
     isSaving,
     onSavingChange,
   })
+
+  useEffect(() => onUnsavedChange?.(hasChanges), [hasChanges, onUnsavedChange])
 
   const hasSizes = colors.some((color) => color.sizes.length > 0)
 

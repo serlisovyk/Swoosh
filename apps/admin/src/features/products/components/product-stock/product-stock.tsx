@@ -5,7 +5,7 @@ import { SectionTitle } from '../section-title'
 import { StockEditor } from '../stock-editor'
 import styles from './product-stock.module.css'
 
-export function ProductStock({ product }: ProductStockProps) {
+export function ProductStock({ product, onUnsavedChange }: ProductStockProps) {
   const [isSaving, setIsSaving] = useState(false)
 
   return (
@@ -14,6 +14,7 @@ export function ProductStock({ product }: ProductStockProps) {
       <StockEditor
         product={product}
         hint={PAGE_STOCK_HINT}
+        onUnsavedChange={onUnsavedChange}
         isSaving={isSaving}
         onSavingChange={(_productId, isRunning) => setIsSaving(isRunning)}
       />

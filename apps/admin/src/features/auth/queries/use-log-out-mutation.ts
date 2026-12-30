@@ -4,6 +4,7 @@ import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
 import { ROUTES } from '@/shared/config'
 import { LogOutDocument } from '@/shared/graphql/generated'
+import { confirmLeave } from '@/shared/unsaved-work'
 
 export function useLogOutMutation() {
   const navigate = useNavigate()
@@ -11,6 +12,10 @@ export function useLogOutMutation() {
   const [sendLogOut, { client, loading }] = useMutation(LogOutDocument)
 
   async function logOut() {
+    const isConfirmed = await confirmLeave(ROUTES.SIGN_IN)
+
+    if (!isConfirmed) return
+
     try {
       await sendLogOut()
     } catch (error) {

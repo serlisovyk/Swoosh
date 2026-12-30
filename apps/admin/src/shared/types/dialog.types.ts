@@ -11,3 +11,7 @@ export interface ConfirmDialogProps extends PropsWithChildren {
   onCloseRequest: () => void
   onConfirm: () => Promise<void>
 }
+
+export interface UnsavedGuardProps {
+  hasUnsaved: boolean
+}

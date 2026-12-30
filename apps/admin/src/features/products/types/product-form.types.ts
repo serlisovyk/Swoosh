@@ -133,6 +133,7 @@ export interface SectionTitleProps {
 
 export interface ProductStockProps {
   product: ProductDetails
+  onUnsavedChange: (hasUnsaved: boolean) => void
 }
 
 export interface PublishQuestionProps {

@@ -1,5 +1,5 @@
 export type { AppLinkProps } from './link.types'
 export type { PageProps, ScreenProps } from './screen.types'
-export type { ConfirmDialogProps } from './dialog.types'
+export type { ConfirmDialogProps, UnsavedGuardProps } from './dialog.types'
 export type { StatusDotProps, StatusTone } from './status.types'
 export type { ThumbnailProps } from './thumbnail.types'

@@ -77,6 +77,7 @@ export type StockedProduct = Pick<ProductRow, 'id' | 'name' | 'colors'>
 export interface StockEditorProps extends SavingParts {
   product: StockedProduct
   hint?: string
+  onUnsavedChange?: (hasUnsaved: boolean) => void
 }
 
 export interface NameCellProps extends ProductCellProps {
