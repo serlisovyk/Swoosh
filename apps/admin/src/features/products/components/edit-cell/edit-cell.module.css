@@ -1,0 +1,7 @@
+.link {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+}

@@ -3,7 +3,7 @@ import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '@/shared/record'
 import { useIsGuest } from '@/shared/session'
 import type { ProductCellProps } from '../../types'
-import styles from '@/shared/list/styles/row-cell.module.css'
+import styles from './edit-cell.module.css'
 
 export function EditCell({ product }: ProductCellProps) {
   const { id, name } = product
