@@ -1,4 +1,5 @@
 import type { Ref } from 'react'
+import type { FieldErrorCode } from '@swoosh/shared'
 import type { TableSort } from '@swoosh/ui'
 import type {
   AdminProductSort,
@@ -23,6 +24,18 @@ export type StockDraft = Partial<Record<string, string>>
 export type StockStep = (typeof STOCK_STEP)[keyof typeof STOCK_STEP]
 
 export type StockDraftControls = ReturnType<typeof useStockDraft>
+
+export type ParsedSizes = ReadSizes | RefusedSizes
+
+export interface ReadSizes {
+  sizes: number[]
+  code?: never
+}
+
+export interface RefusedSizes {
+  sizes?: never
+  code: FieldErrorCode
+}
 
 export interface ProductsAddress {
   state: string

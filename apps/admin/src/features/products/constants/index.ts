@@ -21,3 +21,10 @@ export {
   STOCK_SAVED_MESSAGE,
   STOCK_STEP,
 } from './stock.constants'
+export {
+  NEW_COLOR_HEX,
+  PRICE_PATTERN,
+  RELEASE_YEAR_PATTERN,
+  SIZE_PATTERN,
+  SIZE_SEPARATOR_PATTERN,
+} from './product-form.constants'

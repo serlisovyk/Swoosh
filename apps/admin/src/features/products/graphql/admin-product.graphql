@@ -1,0 +1,5 @@
+query AdminProduct($id: ID!) {
+  adminProduct(id: $id) {
+    ...ProductDetails
+  }
+}

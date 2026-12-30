@@ -1,0 +1,31 @@
+fragment ProductDetails on Product {
+  id
+  name
+  slug
+  description
+  price
+  oldPrice
+  material
+  gender
+  country
+  releaseYear
+  isHit
+  isNew
+  isWithdrawn
+  publishedAt
+  version
+  category {
+    id
+    name
+  }
+  photos {
+    fileId
+    sizes {
+      url
+    }
+  }
+  colors {
+    hex
+  }
+  ...StockColors
+}

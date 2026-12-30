@@ -1,6 +1,7 @@
 export type {
   GenderOption,
   NameCellProps,
+  ParsedSizes,
   ProductCellProps,
   ProductColumnsParts,
   ProductRow,
@@ -22,3 +23,9 @@ export type {
   StockSizeProps,
   StockStep,
 } from './products.types'
+export type {
+  ColorValues,
+  ProductDetails,
+  ProductDetailsColor,
+  ProductFormValues,
+} from './product-form.types'
