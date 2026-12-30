@@ -51,7 +51,8 @@ export {
 export { INNER_ADDRESS_PATTERN } from './address.constants'
 export { CAPTCHA_TOKEN_HEADER } from './captcha.constants'
 export { WEB_PROTOCOL } from './env.constants'
-export { CENTS_IN_DOLLAR } from './format.constants'
+export { CENTS_IN_DOLLAR, BYTES_IN_MEGABYTE } from './format.constants'
+export { PHOTO_FILE_REFUSALS, IMAGE_TYPE } from './photo.constants'
 export { PAGE_NUMBER_MAX } from './page.constants'
 export {
   ORDER_STATUS_LABELS,

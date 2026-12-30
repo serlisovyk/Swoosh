@@ -5,4 +5,5 @@ export type {
   FieldErrorCode,
   FieldErrors,
 } from './error.types'
+export type { PhotoFile, PhotoLimit } from './photo.types'
 export type { ApiFailure, ApiFailureCode } from './api-failure.types'
