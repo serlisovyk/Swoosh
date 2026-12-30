@@ -41,13 +41,13 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../identity/users`       | Users, their roles, passwords, profiles and addresses   |
 | `.../identity/account`     | Deletion of the own account                             |
 | `.../catalog/categories`   | Categories of products                                  |
-| `.../catalog/products`     | Products: colors, sizes, stock, photos, rating; catalog |
+| `.../catalog/products`     | Products, stock, photos, rating; catalog and CSV        |
 | `.../catalog/reviews`      | Reviews of products, their photos and their check       |
 | `.../catalog/favorites`    | Favorite products of a user                             |
 | `.../sales/cart`           | Carts of guests and buyers                              |
 | `.../sales/promo-codes`    | Promo codes and what one takes off a cart               |
 | `.../sales/delivery`       | Pickup in a shop, a courier and what they cost          |
-| `.../sales/orders`         | Checkout, the history of orders and their statuses      |
+| `.../sales/orders`         | Checkout, history of orders, their statuses and CSV     |
 | `.../sales/payments`       | Payment by Stripe Checkout, refunds, unpaid orders      |
 | `.../modules/forms`        | Group: what a visitor sends through a form              |
 | `.../forms/requests`       | What custom orders and contact messages share           |
