@@ -152,15 +152,16 @@ while a page reads its data, the copy of a photo that a phone takes.
 
 An order placed on the storefront is also completed in the admin panel and its sheet checked as it
 prints, a custom order request sent there is handled and deleted in it, and a waiting review is
-published. Pairs are added to a product right in the list of products.
+published. Pairs are added to a product right in the list of products, and photos are added to a new
+one, whose chosen main photo the storefront then shows first.
 
 axe checks the home page, the found products, the product page, the cart, the checkout, the page of
 an order and, in the panel, the list of orders, an order and its confirmation, the list of requests,
-a request and its deletion, the reviews, a photo of one and the list of products. Then Lighthouse
-opens the home page, the catalog and a product page three times each, as a phone. Accessibility and
-search below the thresholds of `e2e/lighthouserc.json` fail the run; speed below it only warns. All
-of it lies in `e2e/`. Once, download the browser; then, with Docker running, start the containers
-and the tests from the root:
+a request and its deletion, the reviews, a photo of one, the list of products and the photos of one.
+Then Lighthouse opens the home page, the catalog and a product page three times each, as a phone.
+Accessibility and search below the thresholds of `e2e/lighthouserc.json` fail the run; speed below
+it only warns. All of it lies in `e2e/`. Once, download the browser; then, with Docker running,
+start the containers and the tests from the root:
 
 ```bash
 pnpm --filter @swoosh/web exec playwright install chromium

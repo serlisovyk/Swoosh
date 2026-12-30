@@ -85,6 +85,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/admin/src/features`  | `auth`, `notifications`, `search`, one per menu section |
 | `apps/admin/src/shared`    | Apollo client, config, session, shell with the menu     |
 | `.../shared/list`          | What lists share: the address, tabs, search, pages      |
+| `.../shared/photos`        | The photos of a record: choice, upload, order           |
 | `.../shared/record`        | What the pages of an order and a request share          |
 | `.../shared/staff-note`    | The note of the staff on a record                       |
 | `.../shared/unsaved-work`  | What keeps unsaved changes of a page                    |
