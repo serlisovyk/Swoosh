@@ -9,7 +9,7 @@ import {
   SIZE_MAX,
   SIZE_MIN,
 } from '@swoosh/shared'
-import type { ProductState, StateButtons } from '../types'
+import type { ColorValues, ProductState, StateButtons } from '../types'
 import { GENDER_OPTIONS, PRODUCT_STATE } from './products.constants'
 
 export const PRICE_PATTERN = /^(\d+)(?:\.(\d{1,2}))?$/
@@ -21,6 +21,13 @@ export const SIZE_SEPARATOR_PATTERN = /[,\s]+/
 export const RELEASE_YEAR_PATTERN = /^\d{4}$/
 
 export const NEW_COLOR_HEX = '#000000'
+
+export const EMPTY_COLOR: ColorValues = {
+  colorId: '',
+  name: '',
+  hex: NEW_COLOR_HEX,
+  sizes: '',
+}
 
 export const SHOWN_GENDERS = GENDER_OPTIONS.flatMap(({ gender, label }) =>
   gender ? [{ value: gender, label }] : [],
