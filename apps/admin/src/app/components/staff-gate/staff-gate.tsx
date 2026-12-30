@@ -7,6 +7,7 @@ import {
 import { LoadFailure } from '@swoosh/ui'
 import { GuestBar, LogOutButton, NoAccess } from '@/features/auth'
 import { NotificationBell } from '@/features/notifications'
+import { SearchWindow, toSearchViewer } from '@/features/search'
 import { Screen } from '@/shared/components'
 import { UserRole } from '@/shared/graphql/generated'
 import { Shell } from '@/shared/layout'
@@ -36,11 +37,13 @@ export function StaffGate() {
   const isAdmin = role === UserRole.ADMIN
 
   const context: PanelContext = { isGuest, isAdmin, role }
+  const viewer = toSearchViewer(role)
 
   return (
     <Shell
       user={user}
       logOutButton={<LogOutButton />}
+      searchWindow={<SearchWindow viewer={viewer} />}
       notificationBell={!isGuest && <NotificationBell />}
     >
       {isGuest && <GuestBar />}

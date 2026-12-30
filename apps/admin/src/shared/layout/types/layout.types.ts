@@ -29,5 +29,6 @@ export interface SideMenuProps extends Partial<UserPanelProps> {
 }
 
 export interface ShellProps extends Partial<UserPanelProps>, PropsWithChildren {
+  searchWindow?: ReactNode
   notificationBell?: ReactNode
 }

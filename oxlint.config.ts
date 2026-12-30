@@ -99,6 +99,11 @@ export default defineConfig({
       },
     },
     {
+      files: ['apps/admin/src/features/search/components/**/*.tsx'],
+      plugins: ['jsx-a11y'],
+      rules: { 'jsx-a11y/prefer-tag-over-role': 'off' },
+    },
+    {
       files: ['**/*.spec.{ts,tsx}'],
       plugins: ['jest', 'react'],
       rules: {

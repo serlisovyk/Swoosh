@@ -11,4 +11,5 @@ export type {
   ProductOverrides,
   ReviewOverrides,
   ReviewsAnswerParts,
+  SearchAnswerParts,
 } from './api.types'

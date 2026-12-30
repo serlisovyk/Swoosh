@@ -1,3 +1,5 @@
 export { ProductList } from './components/product-list'
 export { ProductCreation } from './components/product-creation'
 export { ProductView } from './components/product-view'
+export { STATE_LABELS } from './constants'
+export { toProductState } from './utils/product-state'

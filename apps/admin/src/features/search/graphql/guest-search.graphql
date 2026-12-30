@@ -1,0 +1,18 @@
+query GuestSearch($text: String!) {
+  guestSearch(text: $text) {
+    orders {
+      total
+      items {
+        id
+        number
+        createdAt
+        status
+        deliveryMethod
+        total
+      }
+    }
+    products {
+      ...SearchProducts
+    }
+  }
+}

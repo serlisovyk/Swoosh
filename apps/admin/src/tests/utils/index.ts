@@ -111,3 +111,10 @@ export {
   createProductDetails,
 } from './product-details.utils'
 export { chooseOption } from './select.utils'
+export {
+  createNoMatchAnswer,
+  createSearchAnswer,
+  openSearch,
+  stubSearchApi,
+  typeSearch,
+} from './search.utils'

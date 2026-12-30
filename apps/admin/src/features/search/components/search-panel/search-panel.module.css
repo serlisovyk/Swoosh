@@ -1,0 +1,37 @@
+.panel {
+  --panel-height: min(480px, 100dvh - 180px);
+  --panel-gap: 12px;
+  --skeleton-height: 44px;
+  --skeleton-margin: 0 0 8px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--panel-gap);
+  height: var(--panel-height);
+  text-align: left;
+
+  @media (width < 768px) {
+    --panel-height: 100%;
+  }
+}
+
+.found {
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  display: block;
+  color: var(--color-dark-grey);
+}
+
+.announcement {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.skeleton {
+  display: block;
+  height: var(--skeleton-height);
+  margin: var(--skeleton-margin);
+}

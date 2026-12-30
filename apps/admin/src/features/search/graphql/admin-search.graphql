@@ -1,0 +1,55 @@
+fragment SearchProducts on ProductsPage {
+  total
+  items {
+    id
+    name
+    price
+    isWithdrawn
+    publishedAt
+    category {
+      id
+      name
+    }
+  }
+}
+
+query AdminSearch($text: String!) {
+  adminSearch(text: $text) {
+    orders {
+      total
+      items {
+        id
+        number
+        createdAt
+        status
+        deliveryMethod
+        firstName
+        lastName
+        total
+      }
+    }
+    individualOrders {
+      total
+      items {
+        id
+        createdAt
+        status
+        name
+        email
+      }
+    }
+    contactRequests {
+      total
+      items {
+        id
+        createdAt
+        status
+        name
+        email
+      }
+    }
+    products {
+      ...SearchProducts
+    }
+  }
+}

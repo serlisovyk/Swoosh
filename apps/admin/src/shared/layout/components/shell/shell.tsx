@@ -5,15 +5,17 @@ import styles from './shell.module.css'
 
 export function Shell({
   children,
+  searchWindow,
   notificationBell,
   ...userPanel
 }: ShellProps) {
   return (
     <div className={styles.shell}>
       <TopBar {...userPanel} />
-      {notificationBell && (
-        <div className={styles.bell}>{notificationBell}</div>
-      )}
+      <div className={styles.tools}>
+        {searchWindow}
+        {notificationBell}
+      </div>
       <aside className={styles.side}>
         <SideMenu {...userPanel} />
       </aside>

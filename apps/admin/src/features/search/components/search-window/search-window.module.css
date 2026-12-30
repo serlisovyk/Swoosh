@@ -1,0 +1,33 @@
+.button {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --button-size: 48px;
+  --button-gap: 6px;
+  --button-padding: 0;
+  --button-radius: 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-width: var(--button-size);
+  height: var(--button-size);
+  padding: var(--button-padding);
+  border: 0;
+  border-radius: var(--button-radius);
+  color: inherit;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-light-grey);
+  }
+
+  @media (width >= 1024px) {
+    --button-size: 36px;
+    --button-padding: 0 8px;
+
+    border: var(--border-width) solid var(--color-silver);
+    background-color: var(--color-white);
+  }
+}

@@ -41,3 +41,11 @@ export interface ReviewsAnswerParts {
 }
 
 export type NotificationOverrides = Record<string, unknown>
+
+export interface SearchAnswerParts {
+  orders?: object[]
+  individualOrders?: object[]
+  contactRequests?: object[]
+  products?: object[] | null
+  totals?: Record<string, number>
+}

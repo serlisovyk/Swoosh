@@ -11,7 +11,7 @@ export {
   readSearch,
   toStatusTabs,
 } from './utils'
-export { ALL_OPTION } from './constants'
+export { ALL_OPTION, SEARCH_DELAY_MS } from './constants'
 export type {
   FilterOption,
   LinkTab,
