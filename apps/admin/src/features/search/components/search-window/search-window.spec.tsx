@@ -18,6 +18,7 @@ import { UserRole } from '@/shared/graphql/generated'
 import type { ApiAnswer } from '@/tests/types'
 import {
   createNoMatchAnswer,
+  createOrder,
   createRefusal,
   createSearchAnswer,
   installDialogStubs,
@@ -49,6 +50,16 @@ function getGroupNames() {
     .getAllByRole('group')
     .map((group) => group.getAttribute('aria-labelledby'))
     .map((id) => document.getElementById(id ?? '')?.textContent)
+}
+
+function getChosenName(field: HTMLElement) {
+  const id = field.getAttribute('aria-activedescendant') ?? ''
+
+  return document.getElementById(id)?.textContent
+}
+
+function pressKey(target: Element, key: string) {
+  return fireEvent.keyDown(target, { key })
 }
 
 async function search(text: string) {
@@ -124,6 +135,29 @@ describe('SearchWindow', () => {
     expect(readStatus()).toBe('4 results')
   })
 
+  test('puts the order with the typed number first', async () => {
+    const api = stubSearchApi()
+
+    api.search.mockReturnValue(
+      createSearchAnswer({
+        orders: [
+          createOrder({ id: 'order-newer', number: 77 }),
+          createOrder({ id: 'order-42', number: 42 }),
+        ],
+        individualOrders: [],
+        contactRequests: [],
+        products: [],
+      }),
+    )
+
+    renderPanel('/orders')
+
+    const field = await search('42')
+    await findOption(/Order 42/)
+
+    expect(getChosenName(field)).toMatch(/^Order 42/)
+  })
+
   test('leads to the list of a section that has more', async () => {
     const api = stubSearchApi()
 
@@ -171,13 +205,79 @@ describe('SearchWindow', () => {
     expect(getGroupNames()).toEqual(['Orders', 'Custom orders', 'Messages'])
   })
 
-  test('opens a pressed result and closes', async () => {
+  test('moves the choice by the arrows, around the ends', async () => {
+    stubSearchApi()
+
+    renderPanel('/orders')
+
+    const field = await search('anna')
+    await findOption(/Order 10214/)
+
+    expect(field.getAttribute('aria-expanded')).toBe('true')
+    expect(getChosenName(field)).toMatch(/^Order 10214/)
+
+    pressKey(field, 'ArrowDown')
+
+    expect(getChosenName(field)).toMatch(/^Jane DoeNew/)
+    expect(
+      getResults()
+        .getAllByRole('option', { selected: true })
+        .map((option) => option.id),
+    ).toEqual([field.getAttribute('aria-activedescendant')])
+
+    pressKey(field, 'ArrowUp')
+    pressKey(field, 'ArrowUp')
+
+    expect(getChosenName(field)).toMatch(/^Meadow Runner/)
+
+    pressKey(field, 'ArrowDown')
+
+    expect(getChosenName(field)).toMatch(/^Order 10214/)
+  })
+
+  test('chooses the first result again after the text changes', async () => {
+    stubSearchApi()
+
+    renderPanel('/orders')
+
+    const field = await search('anna')
+    await findOption(/Order 10214/)
+
+    pressKey(field, 'ArrowDown')
+    typeSearch(field, 'annab')
+    await findOption(/Order 10214/)
+
+    expect(getChosenName(field)).toMatch(/^Order 10214/)
+  })
+
+  test('opens the chosen result by Enter and closes', async () => {
     stubSearchApi()
 
     const { router } = renderPanel('/orders')
 
-    await search('anna')
+    const field = await search('anna')
+    await findOption(/Order 10214/)
+
+    pressKey(field, 'ArrowDown')
+    pressKey(field, 'Enter')
+
+    expect(router.state.location.pathname).toBe(
+      '/leads/custom-orders/request-1',
+    )
+    expect(screen.queryByRole('dialog', { name: 'Search' })).toBeNull()
+  })
+
+  test('opens a pressed result, chosen by the pointer before that', async () => {
+    stubSearchApi()
+
+    const { router } = renderPanel('/orders')
+
+    const field = await search('anna')
     const product = await findOption(/Meadow Runner/)
+
+    fireEvent.pointerMove(product)
+
+    expect(getChosenName(field)).toMatch(/^Meadow Runner/)
 
     fireEvent.click(product)
 

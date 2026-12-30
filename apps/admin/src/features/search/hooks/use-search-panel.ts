@@ -1,10 +1,13 @@
 import { useId, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { toSearchStatus } from '../utils'
-import type { SearchPanelProps } from '../types'
+import type { SearchPanelProps, SearchResult } from '../types'
+import { useChosenResult } from './use-chosen-result'
 import { useSearch } from './use-search'
 
-export function useSearchPanel({ viewer }: SearchPanelProps) {
+export function useSearchPanel({ viewer, onClose }: SearchPanelProps) {
   const listId = useId()
+  const navigate = useNavigate()
 
   const [typedText, setTypedText] = useState('')
 
@@ -12,6 +15,12 @@ export function useSearchPanel({ viewer }: SearchPanelProps) {
     useSearch(typedText, viewer)
 
   const results = groups.flatMap((group) => group.results)
+
+  const { chosen, choose, forget, handleKeyDown } = useChosenResult(
+    listId,
+    results,
+    handleOpen,
+  )
 
   const foundCount = results.filter(({ isWholeList }) => !isWholeList).length
   const status = toSearchStatus({
@@ -23,8 +32,14 @@ export function useSearchPanel({ viewer }: SearchPanelProps) {
     foundCount,
   })
 
+  function handleOpen({ href }: SearchResult) {
+    onClose()
+    void navigate(href)
+  }
+
   function type(nextText: string) {
     setTypedText(nextText)
+    forget()
   }
 
   return {
@@ -37,5 +52,8 @@ export function useSearchPanel({ viewer }: SearchPanelProps) {
     isSearching,
     errorMessage,
     retry,
+    chosen,
+    choose,
+    handleKeyDown,
   }
 }

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { SEARCH_TEXT_MAX_LENGTH } from '@swoosh/shared'
 import { Input, LoadFailure, Skeleton } from '@swoosh/ui'
 import { useSearchPanel } from '../../hooks'
+import { toOptionId } from '../../utils'
 import {
   PLACEHOLDERS,
   SEARCH_FIELD_LABEL,
@@ -26,6 +27,9 @@ export function SearchPanel(props: SearchPanelProps) {
     isSearching,
     errorMessage,
     retry,
+    chosen,
+    choose,
+    handleKeyDown,
   } = useSearchPanel(props)
 
   async function handleRetry() {
@@ -48,8 +52,10 @@ export function SearchPanel(props: SearchPanelProps) {
         aria-autocomplete="list"
         aria-expanded={hasResults}
         aria-controls={hasResults ? listId : undefined}
+        aria-activedescendant={chosen && toOptionId(listId, chosen.id)}
         data-autofocus
         onChange={(event) => type(event.target.value)}
+        onKeyDown={handleKeyDown}
       />
       <div className={styles.found}>
         <output
@@ -65,7 +71,13 @@ export function SearchPanel(props: SearchPanelProps) {
           <LoadFailure message={errorMessage} onRetry={handleRetry} />
         )}
         {hasResults && (
-          <SearchResults listId={listId} groups={groups} onFollow={onClose} />
+          <SearchResults
+            listId={listId}
+            groups={groups}
+            activeId={chosen?.id}
+            onActivate={choose}
+            onFollow={onClose}
+          />
         )}
       </div>
     </div>

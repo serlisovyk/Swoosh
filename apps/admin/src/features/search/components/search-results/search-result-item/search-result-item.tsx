@@ -7,6 +7,8 @@ import styles from './search-result-item.module.css'
 export function SearchResultItem({
   result,
   listId,
+  activeId,
+  onActivate,
   onFollow,
 }: SearchResultItemProps) {
   const { id, href, title, detail } = result
@@ -22,10 +24,11 @@ export function SearchResultItem({
       id={toOptionId(listId, id)}
       to={href}
       role="option"
-      aria-selected={false}
+      aria-selected={id === activeId}
       tabIndex={-1}
       className={styles.result}
       onClick={handleClick}
+      onPointerMove={() => onActivate(id)}
     >
       <span className={styles.title}>{title}</span>
       {detail && <span className={styles.detail}>{detail}</span>}

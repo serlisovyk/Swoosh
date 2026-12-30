@@ -72,6 +72,8 @@ export interface SearchPanelProps extends SearchWindowProps {
 
 export interface SearchListProps {
   listId: string
+  activeId: string | undefined
+  onActivate: (resultId: string) => void
   onFollow: () => void
 }
 
