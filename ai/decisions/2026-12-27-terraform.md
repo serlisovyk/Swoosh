@@ -1,6 +1,6 @@
 # Terraform describes Cloudflare, its state lies in R2
 
-Date: 2026-12-27 · Status: accepted; the server joins it after MY-952
+Date: 2026-12-27 · Status: accepted; what becomes of the server is open (MY-963)
 
 ## Context
 
@@ -31,4 +31,6 @@ Rejected:
   block is removed from the code. A plan is read as a whole before `apply`.
 - R2 keeps no earlier versions of the state: if it is lost, everything is imported again.
 - The bucket of the state is made by hand and is not described: Terraform needs it to start.
+- The server is not described: no provider for its host was found
+  ([its record](2026-12-30-server-at-s-host.md)).
 - CORS and lifecycle rules can not be imported. `apply` writes them over what the bucket has.
