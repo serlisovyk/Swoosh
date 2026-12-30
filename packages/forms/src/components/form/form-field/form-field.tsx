@@ -11,11 +11,16 @@ import {
 import { checkField, getControlProps } from '../../../utils'
 import { FIELD_TYPE } from '../../../constants'
 import type { FormFieldProps, RadioFieldOption } from '../../../types'
+import { SelectField } from '../select-field'
 
 export function FormField<Values extends FieldValues>({
   field,
   form,
 }: FormFieldProps<Values>) {
+  if (field.type === FIELD_TYPE.SELECT) {
+    return <SelectField field={field} form={form} />
+  }
+
   const fieldProps = {
     ...form.register(field.name, {
       validate: (value, values) => checkField(field, value, values) ?? true,
@@ -36,6 +41,7 @@ export function FormField<Values extends FieldValues>({
   switch (field.type) {
     case FIELD_TYPE.TEXT:
     case FIELD_TYPE.EMAIL:
+    case FIELD_TYPE.COLOR:
       return (
         <Input {...getControlProps(field)} {...fieldProps} type={field.type} />
       )

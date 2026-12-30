@@ -28,3 +28,8 @@ export interface PageValues {
   title: string
   address: string
 }
+
+export interface ShoeValues {
+  gender: string
+  shade: string
+}

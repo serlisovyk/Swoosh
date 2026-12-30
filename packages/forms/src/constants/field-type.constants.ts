@@ -4,6 +4,8 @@ export const FIELD_TYPE = {
   PASSWORD: 'password',
   PHONE: 'phone',
   TEXTAREA: 'textarea',
+  SELECT: 'select',
+  COLOR: 'color',
   CHECKBOX: 'checkbox',
   RADIO: 'radio',
   RATING: 'rating',

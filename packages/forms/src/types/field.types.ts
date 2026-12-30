@@ -5,7 +5,7 @@ import type {
   FieldValues,
 } from 'react-hook-form'
 import type { FieldErrorCode } from '@swoosh/shared'
-import type { Input, Textarea } from '@swoosh/ui'
+import type { Input, Select, Textarea } from '@swoosh/ui'
 import type { FIELD_TYPE } from '../constants'
 
 export type CodeMessages = Partial<Record<FieldErrorCode, string>>
@@ -21,6 +21,8 @@ export type FieldSchema<Values extends FieldValues> =
   | PasswordFieldSchema<Values>
   | PhoneFieldSchema<Values>
   | TextareaFieldSchema<Values>
+  | SelectFieldSchema<Values>
+  | ColorFieldSchema<Values>
   | CheckboxFieldSchema<Values>
   | RadioFieldSchema<Values>
   | RatingFieldSchema<Values>
@@ -58,6 +60,8 @@ export interface TextFieldSchema<
   autoComplete?: string
   variant?: FieldVariant
   follows?: FollowedField<Values>
+  hint?: string | undefined
+  'aria-label'?: string
 }
 
 export interface FollowedField<Values extends FieldValues> {
@@ -91,6 +95,23 @@ export interface TextareaFieldSchema<
   placeholder?: string
   rows?: number
   variant?: ComponentProps<typeof Textarea>['variant']
+}
+
+export interface SelectFieldSchema<
+  Values extends FieldValues,
+> extends BaseFieldSchema<Values, string> {
+  type: typeof FIELD_TYPE.SELECT
+  label: string
+  options: ComponentProps<typeof Select>['options']
+  placeholder?: string
+}
+
+export interface ColorFieldSchema<
+  Values extends FieldValues,
+> extends BaseFieldSchema<Values, string> {
+  type: typeof FIELD_TYPE.COLOR
+  label: string
+  'aria-label'?: string
 }
 
 export interface CheckboxFieldSchema<

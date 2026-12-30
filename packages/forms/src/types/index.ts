@@ -12,4 +12,5 @@ export type {
   FormFieldProps,
   FormItemViewProps,
   FormProps,
+  SelectFieldProps,
 } from './form.types'

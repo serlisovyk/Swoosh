@@ -9,7 +9,12 @@ import type {
 } from 'react-hook-form'
 import type { FieldErrors } from '@swoosh/shared'
 import type { Button } from '@swoosh/ui'
-import type { ContentOfValues, FieldSchema, FormItem } from './field.types'
+import type {
+  ContentOfValues,
+  FieldSchema,
+  FormItem,
+  SelectFieldSchema,
+} from './field.types'
 
 export interface FormRefusal {
   message: string
@@ -62,6 +67,11 @@ export interface FormItemViewProps<Values extends FieldValues> {
 
 export interface FormFieldProps<Values extends FieldValues> {
   field: FieldSchema<Values>
+  form: FormParts<Values>
+}
+
+export interface SelectFieldProps<Values extends FieldValues> {
+  field: SelectFieldSchema<Values>
   form: FormParts<Values>
 }
 
