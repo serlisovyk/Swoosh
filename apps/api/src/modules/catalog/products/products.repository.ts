@@ -22,6 +22,7 @@ import type {
   ColorSizeRow,
   ColorToSave,
   NewProductRow,
+  ProductListQuery,
   ProductName,
   ProductRow,
   ProductSizeRows,
@@ -94,6 +95,21 @@ export class ProductsRepository {
     ])
 
     return { items, total }
+  }
+
+  count(query: ProductListQuery, transaction: Transaction): Promise<number> {
+    return transaction.$count(products, toListFilter(query))
+  }
+
+  findAll(
+    query: ProductListQuery,
+    transaction: Transaction,
+  ): Promise<ProductRow[]> {
+    return transaction
+      .select()
+      .from(products)
+      .where(toListFilter(query))
+      .orderBy(...toListOrder(query))
   }
 
   findColorSizes(

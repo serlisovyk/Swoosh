@@ -206,6 +206,37 @@ enum AdminProductSort {
   STOCK_DESC
 }
 
+input AdminProductsCsvInput {
+  """Only products of the category with this UUID; null for all"""
+  categoryId: ID
+
+  """
+  Only products of exactly this value: MEN and WOMEN do not find UNISEX; null for all
+  """
+  gender: ProductGender
+
+  """
+  true finds only drafts, never on sale yet, false leaves them out; null or left out finds both
+  """
+  isDraft: Boolean
+
+  """
+  true finds only products that are not on sale, drafts included, false only those on sale; null or left out finds both
+  """
+  isWithdrawn: Boolean
+
+  """A text looked for in the names; a typo may be forgiven"""
+  search: String
+
+  """
+  The order; without it the newest first, or the most alike names first with a search
+  """
+  sort: AdminProductSort
+
+  """Only products with this stock; null for all"""
+  stock: StockLevel
+}
+
 input AdminProductsInput {
   """Only products of the category with this UUID; null for all"""
   categoryId: ID
@@ -2908,6 +2939,17 @@ type Query {
     """Which products, in what order and page"""
     input: AdminProductsInput!
   ): ProductsPage!
+
+  """
+  The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; anyone may call it
+  """
+  adminProductsCsv(
+    """Which products, in what order"""
+    input: AdminProductsCsvInput!
+
+    """What to put between the values of the file"""
+    separator: CsvSeparator!
+  ): String!
 
   """The reviews of all users; for managers and administrators"""
   adminReviews(

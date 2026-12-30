@@ -40,3 +40,19 @@ export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   [PRODUCT_CATEGORY_KEY, { categoryId: FIELD_ERROR_CODE.INVALID }],
   [COLOR_NAME_INDEX, { colors: FIELD_ERROR_CODE.TAKEN }],
 ])
+
+export const PRODUCTS_CSV_HEADINGS = [
+  'Name',
+  'Address',
+  'Category',
+  'For',
+  'State',
+  'Color',
+  'Size',
+  'In stock',
+  'Price',
+  'Old price',
+  'Material',
+  'Country',
+  'Release year',
+]

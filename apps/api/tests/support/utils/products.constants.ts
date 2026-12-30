@@ -44,3 +44,42 @@ export const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 export const ADMIN_PRODUCT = `query ($id: ID!) {
   adminProduct(id: $id) { ${PRODUCT_FIELDS} publishedAt photos { alt state } }
 }`
+
+export const ADMIN_PRODUCTS_CSV = `query ($input: AdminProductsCsvInput!, $separator: CsvSeparator!) {
+  adminProductsCsv(input: $input, separator: $separator)
+}`
+
+export const PRODUCTS_CSV_HEADINGS = [
+  'Name',
+  'Address',
+  'Category',
+  'For',
+  'State',
+  'Color',
+  'Size',
+  'In stock',
+  'Price',
+  'Old price',
+  'Material',
+  'Country',
+  'Release year',
+].join(',')
+
+export const INSERT_PLAIN_PRODUCTS = `
+  insert into products (
+    name, slug, description, price, gender, category_id, is_hit, is_new,
+    is_withdrawn
+  )
+  select 'Plain ' || number, 'plain-' || number, 'A pair', 9000, 'UNISEX',
+    $2::uuid, false, false, true
+  from generate_series(1, $1::int) as number
+`
+
+export const INSERT_PLAIN_SIZES = `
+  with colors as (
+    insert into product_colors (product_id, name, hex)
+    select id, 'White', '#ffffff' from products where slug like 'plain-%'
+    returning id
+  )
+  insert into product_sizes (color_id, size) select id, 42 from colors
+`

@@ -7,12 +7,18 @@ import {
   ResolveField,
   Resolver,
 } from '@nestjs/graphql'
+import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
-import { IdArg } from '@/common/graphql'
+import { IdArg, SeparatorArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_MINUTE_LIMIT } from '@/common/throttler'
 import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
+import type { CsvSeparator } from '@/shared/types'
 import { ProductsService } from './products.service'
-import { AdminProductsInput } from './products-list.input'
+import {
+  AdminProductsCsvInput,
+  AdminProductsInput,
+} from './products-list.input'
 import {
   ProductInput,
   ProductSlugArgs,
@@ -21,10 +27,14 @@ import {
 } from './products.input'
 import { Product, ProductSize, ProductsPage } from './products.models'
 import { toDiscountPercent } from './products.utils'
+import { ProductCsvService } from './csv'
 
 @Resolver(() => Product)
 export class ProductsResolver {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    private readonly productCsvService: ProductCsvService,
+  ) {}
 
   @Public()
   @Query(() => Product, {
@@ -54,6 +64,20 @@ export class ProductsResolver {
     input: AdminProductsInput,
   ): Promise<Page<Product>> {
     return this.productsService.findPage(input)
+  }
+
+  @Public()
+  @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
+  @Query(() => String, {
+    description:
+      'The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; anyone may call it',
+  })
+  adminProductsCsv(
+    @Args('input', { description: 'Which products, in what order' })
+    input: AdminProductsCsvInput,
+    @SeparatorArg() separator: CsvSeparator,
+  ): Promise<string> {
+    return this.productCsvService.toCsv(input, separator)
   }
 
   @Roles(USER_ROLE.ADMIN)

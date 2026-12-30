@@ -7,6 +7,7 @@ import { ProductsService } from './products.service'
 import { ProductRatingsRepository } from './product-ratings.repository'
 import { ProductsRepository } from './products.repository'
 import { CatalogResolver, CatalogService, CatalogRepository } from './catalog'
+import { ProductCsvService } from './csv'
 import { ProductsJournalService } from './journal'
 import { ProductPhotosService, ProductPhotosRepository } from './photos'
 
@@ -16,6 +17,7 @@ import { ProductPhotosService, ProductPhotosRepository } from './photos'
     ProductsResolver,
     ProductsService,
     ProductColorsService,
+    ProductCsvService,
     ProductsJournalService,
     ProductPhotosService,
     ProductsRepository,

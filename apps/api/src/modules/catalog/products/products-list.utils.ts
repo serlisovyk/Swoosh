@@ -11,7 +11,6 @@ import {
   type SQL,
 } from 'drizzle-orm'
 import { productColors, products, productSizes } from './products.tables'
-import type { AdminProductsInput } from './products-list.input'
 import { isNamedLike, toNameSimilarity } from './products-search.utils'
 import {
   ADMIN_PRODUCT_SORT,
@@ -19,6 +18,7 @@ import {
   type StockLevel,
 } from './products.enums'
 import { LOW_STOCK_MAX } from './products.constants'
+import type { ProductListQuery } from './products.types'
 
 export function toListFilter({
   search,
@@ -27,7 +27,7 @@ export function toListFilter({
   stock,
   isWithdrawn,
   isDraft,
-}: AdminProductsInput): SQL | undefined {
+}: ProductListQuery): SQL | undefined {
   const bySearch = search ? isNamedLike(search) : undefined
   const byCategory = categoryId
     ? eq(products.categoryId, categoryId)
@@ -48,7 +48,7 @@ export function toListFilter({
   return and(bySearch, byCategory, byGender, byStock, byWithdrawal, byDraft)
 }
 
-export function toListOrder({ sort, search }: AdminProductsInput): SQL[] {
+export function toListOrder({ sort, search }: ProductListQuery): SQL[] {
   const newestFirst = [desc(products.createdAt), desc(products.id)]
 
   if (sort) {

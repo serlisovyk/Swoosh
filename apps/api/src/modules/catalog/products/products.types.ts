@@ -1,9 +1,11 @@
+import type { Category } from '@/modules/catalog/categories'
 import type {
   productColors,
   productPhotos,
   products,
   productSizes,
 } from './products.tables'
+import type { AdminProductsInput } from './products-list.input'
 import type { ColorInput } from './products.input'
 import type {
   ProductColor,
@@ -13,6 +15,8 @@ import type {
 } from './products.models'
 
 export type ProductSlugRow = Pick<ProductRow, 'id' | 'slug'>
+
+export type ProductListQuery = Omit<AdminProductsInput, 'page' | 'pageSize'>
 
 export type NewProductRow = typeof products.$inferInsert
 
@@ -72,4 +76,10 @@ export interface ColorOfProduct extends ProductColor {
 
 export interface PhotoOfProduct extends ProductPhoto {
   productId: string
+}
+
+export interface ProductsCsvData {
+  products: ProductRow[]
+  colorSizes: ColorSizeRow[]
+  categories: Category[]
 }

@@ -1,4 +1,4 @@
-import { Field, ID, InputType } from '@nestjs/graphql'
+import { Field, ID, InputType, OmitType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsBoolean,
@@ -82,3 +82,9 @@ export class AdminProductsInput extends PaginationInput {
   @IsEnum(ADMIN_PRODUCT_SORT)
   sort?: AdminProductSort | null
 }
+
+@InputType()
+export class AdminProductsCsvInput extends OmitType(AdminProductsInput, [
+  'page',
+  'pageSize',
+] as const) {}
