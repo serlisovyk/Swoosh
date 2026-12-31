@@ -1,10 +1,14 @@
 import type { TableColumn } from '@swoosh/ui'
 import { ROLE_LABELS } from '@/shared/constants'
+import { InvitationActions } from '../../components/invitation-actions'
 import { InvitationStateCell } from '../../components/invitation-state-cell'
 import { PersonCell } from '../../components/person-cell'
-import type { Invitation } from '../../types'
+import type { Invitation, InvitationColumnsParts } from '../../types'
 
-export function createInvitationColumns(): TableColumn<Invitation>[] {
+export function createInvitationColumns({
+  onResend,
+  onCancel,
+}: InvitationColumnsParts): TableColumn<Invitation>[] {
   return [
     {
       id: 'name',
@@ -22,6 +26,17 @@ export function createInvitationColumns(): TableColumn<Invitation>[] {
       header: 'State',
       renderCell: (invitation) => (
         <InvitationStateCell invitation={invitation} />
+      ),
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      renderCell: (invitation) => (
+        <InvitationActions
+          invitation={invitation}
+          onResend={onResend}
+          onCancel={onCancel}
+        />
       ),
     },
   ]

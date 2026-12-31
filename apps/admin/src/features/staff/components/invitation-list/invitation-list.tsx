@@ -7,8 +7,10 @@ export function InvitationList({
   isLoading,
   errorMessage,
   onRetry,
+  onResend,
+  onCancel,
 }: InvitationListProps) {
-  const columns = createInvitationColumns()
+  const columns = createInvitationColumns({ onResend, onCancel })
 
   return (
     <TitledTable

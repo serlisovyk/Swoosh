@@ -11,6 +11,10 @@ export const UNCONFIRMED_EMAIL_MESSAGE =
 export const GONE_ACCOUNT_MESSAGE =
   'This account is gone. Send the invitation again.'
 
+export const GONE_INVITATION_MESSAGE = 'This invitation is no longer waiting'
+
+export const INVITE_BUTTON_ID = 'staff-invite'
+
 export const STAFF_RESULTS_ID = 'staff-results'
 
 export const ENDED_INVITATION_TEXT = 'The link has ended'

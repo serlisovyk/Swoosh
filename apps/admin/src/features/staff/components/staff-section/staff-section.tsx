@@ -1,8 +1,15 @@
 import { Navigate } from 'react-router'
 import { Button, useOpen } from '@swoosh/ui'
-import { useRoleDialog, useStaffPage } from '../../hooks'
+import {
+  useInvitationRemoval,
+  useInvitationResend,
+  useRoleDialog,
+  useStaffPage,
+} from '../../hooks'
 import { useStaffInvitationsQuery } from '../../queries'
+import { INVITE_BUTTON_ID } from '../../constants'
 import { InvitationList } from '../invitation-list'
+import { InvitationRemoval } from '../invitation-removal'
 import { InviteDialog } from '../invite-dialog'
 import { RoleDialog } from '../role-dialog'
 import { StaffList } from '../staff-list'
@@ -14,9 +21,22 @@ export function StaffSection() {
   const roleDialog = useRoleDialog()
   const inviteDialog = useOpen()
 
+  const invitationActions = {
+    rows: invitations.invitations,
+    reload: reloadLists,
+  }
+
+  const { resend } = useInvitationResend(invitationActions)
+  const removal = useInvitationRemoval(invitationActions)
+
+  async function reloadLists() {
+    await Promise.all([invitations.reload(), staff.reload()])
+  }
+
   return (
     <div className={styles.section}>
       <Button
+        id={INVITE_BUTTON_ID}
         icon="user-plus"
         className={styles.invite}
         onClick={inviteDialog.open}
@@ -29,6 +49,8 @@ export function StaffSection() {
           isLoading={invitations.isLoading}
           errorMessage={invitations.errorMessage}
           onRetry={invitations.retry}
+          onResend={resend}
+          onCancel={removal.ask}
         />
       )}
       <StaffList
@@ -41,6 +63,7 @@ export function StaffSection() {
         onChangeRole={roleDialog.show}
         onRetry={staff.reload}
       />
+      <InvitationRemoval removal={removal} />
       <InviteDialog
         isOpen={inviteDialog.isOpen}
         reload={invitations.reload}

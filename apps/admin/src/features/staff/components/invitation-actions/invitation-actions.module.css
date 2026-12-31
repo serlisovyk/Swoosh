@@ -1,0 +1,11 @@
+.actions {
+  --actions-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--actions-gap);
+}
+
+button.button {
+  --button-padding: 9px 12px;
+}

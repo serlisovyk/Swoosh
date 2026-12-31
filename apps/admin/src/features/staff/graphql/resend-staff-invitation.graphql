@@ -1,0 +1,5 @@
+mutation ResendStaffInvitation($id: ID!) {
+  resendStaffInvitation(id: $id) {
+    ...StaffInvitationFields
+  }
+}

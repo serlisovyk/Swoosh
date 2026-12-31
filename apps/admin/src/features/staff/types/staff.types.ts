@@ -5,6 +5,7 @@ import type {
   StaffInvitationsQuery,
   UserRole,
 } from '@/shared/graphql/generated'
+import type { useInvitationRemoval } from '../hooks/use-invitation-removal'
 
 export type StaffAccount = StaffAccountsQuery['users']['items'][number]
 
@@ -28,6 +29,28 @@ export interface PersonProps {
   name: string | null
   email: string
   isOwn?: boolean
+}
+
+export type ResendInvitation = (invitation: Invitation) => Promise<void>
+
+export type CancelInvitation = (invitation: Invitation) => void
+
+export interface InvitationColumnsParts {
+  onResend: ResendInvitation
+  onCancel: CancelInvitation
+}
+
+export interface InvitationActionsProps extends InvitationColumnsParts {
+  invitation: Invitation
+}
+
+export interface InvitationActionParts {
+  rows: Invitation[]
+  reload: () => Promise<void>
+}
+
+export interface InvitationRemovalProps {
+  removal: ReturnType<typeof useInvitationRemoval>
 }
 
 export interface InvitationCellProps {
@@ -121,7 +144,7 @@ export interface StaffListProps {
   onRetry: () => Promise<void>
 }
 
-export interface InvitationListProps {
+export interface InvitationListProps extends InvitationColumnsParts {
   rows: Invitation[]
   isLoading: boolean
   errorMessage: string | undefined
