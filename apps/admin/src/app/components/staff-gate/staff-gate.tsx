@@ -41,6 +41,7 @@ export function StaffGate() {
 
   return (
     <Shell
+      key={role}
       user={user}
       logOutButton={<LogOutButton />}
       searchWindow={<SearchWindow viewer={viewer} />}
