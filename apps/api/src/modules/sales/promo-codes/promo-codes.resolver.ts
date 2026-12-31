@@ -45,4 +45,18 @@ export class PromoCodesResolver {
   ): Promise<PromoCode> {
     return this.promoCodesService.update(id, input, user)
   }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Mutation(() => PromoCode, {
+    description:
+      'Switches a promo code off or on and keeps its other values; for the administrator',
+  })
+  setPromoCodeActive(
+    @IdArg() id: string,
+    @Args('isActive', { description: 'False switches the code off' })
+    isActive: boolean,
+    @CurrentUser() user: User,
+  ): Promise<PromoCode> {
+    return this.promoCodesService.setActive(id, isActive, user)
+  }
 }

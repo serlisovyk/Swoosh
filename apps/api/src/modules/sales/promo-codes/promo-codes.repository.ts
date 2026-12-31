@@ -7,7 +7,11 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { promoCodes } from './promo-codes.tables'
-import type { NewPromoCodeRow, PromoCodeRow } from './promo-codes.types'
+import type {
+  NewPromoCodeRow,
+  PromoCodeChanges,
+  PromoCodeRow,
+} from './promo-codes.types'
 
 @Injectable()
 export class PromoCodesRepository {
@@ -83,7 +87,7 @@ export class PromoCodesRepository {
 
   async update(
     id: string,
-    changes: NewPromoCodeRow,
+    changes: PromoCodeChanges,
     transaction: Transaction,
   ): Promise<PromoCodeRow | undefined> {
     const [promoCode] = await transaction

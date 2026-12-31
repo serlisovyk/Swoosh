@@ -14,6 +14,7 @@ import {
   FIELDS_BY_CONSTRAINT,
   PROMO_CODE_NOT_FOUND_MESSAGE,
 } from './promo-codes.constants'
+import type { PromoCodeChanges } from './promo-codes.types'
 
 @Injectable()
 export class PromoCodesService {
@@ -91,26 +92,38 @@ export class PromoCodesService {
   }
 
   update(id: string, input: PromoCodeInput, author: User): Promise<PromoCode> {
-    return this.databaseService.db
-      .transaction(async (transaction) => {
-        const before = await this.promoCodesRepository.lockById(id, transaction)
+    return this.change(id, input, author).catch(
+      rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT),
+    )
+  }
 
-        const after = await this.promoCodesRepository.update(
-          id,
-          input,
-          transaction,
-        )
+  setActive(id: string, isActive: boolean, author: User): Promise<PromoCode> {
+    return this.change(id, { isActive }, author)
+  }
 
-        if (!before || !after) {
-          throw new NotFoundException(PROMO_CODE_NOT_FOUND_MESSAGE)
-        }
+  private change(
+    id: string,
+    changes: PromoCodeChanges,
+    author: User,
+  ): Promise<PromoCode> {
+    return this.databaseService.db.transaction(async (transaction) => {
+      const before = await this.promoCodesRepository.lockById(id, transaction)
 
-        const entry = toChangeEntry(before, after)
+      const after = await this.promoCodesRepository.update(
+        id,
+        changes,
+        transaction,
+      )
 
-        if (entry) await this.journalService.add(entry, author, transaction)
+      if (!before || !after) {
+        throw new NotFoundException(PROMO_CODE_NOT_FOUND_MESSAGE)
+      }
 
-        return after
-      })
-      .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
+      const entry = toChangeEntry(before, after)
+
+      if (entry) await this.journalService.add(entry, author, transaction)
+
+      return after
+    })
   }
 }

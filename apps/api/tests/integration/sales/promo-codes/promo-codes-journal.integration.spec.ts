@@ -19,6 +19,7 @@ import {
 import { registerAdmin } from '@tests/support/utils/products.utils'
 import {
   CREATE_PROMO_CODE,
+  SET_PROMO_CODE_ACTIVE,
   UPDATE_PROMO_CODE,
 } from '@tests/support/utils/promo-codes.constants'
 
@@ -125,8 +126,19 @@ describe('journal of promo codes', () => {
     ])
   })
 
+  test('records a code that was switched off', async () => {
+    await ask(SET_PROMO_CODE_ACTIVE, { id, isActive: false })
+
+    expect(await readEntries(app, admin)).toEqual([
+      entry('PROMO_CODE_CHANGED', 'SPRING', [
+        change('IS_ACTIVE', 'true', 'false'),
+      ]),
+    ])
+  })
+
   test('records nothing without a difference', async () => {
     await ask(UPDATE_PROMO_CODE, { id, input: SPRING })
+    await ask(SET_PROMO_CODE_ACTIVE, { id, isActive: true })
 
     expect(await readEntries(app, admin)).toEqual([])
   })
@@ -140,6 +152,7 @@ describe('journal of promo codes', () => {
   test.each([
     ['created', CREATE_PROMO_CODE, { input: { ...SPRING, code: 'SUMMER' } }],
     ['changed', UPDATE_PROMO_CODE, { input: { ...SPRING, percent: 20 } }],
+    ['switched', SET_PROMO_CODE_ACTIVE, { isActive: false }],
   ])(
     'keeps a code that can not be %s in the journal',
     async (_, mutation, variables) => {

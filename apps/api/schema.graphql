@@ -1828,6 +1828,17 @@ type Mutation {
   ): Boolean!
 
   """
+  Switches a promo code off or on and keeps its other values; for the administrator
+  """
+  setPromoCodeActive(
+    """The UUID of the record"""
+    id: ID!
+
+    """False switches the code off"""
+    isActive: Boolean!
+  ): PromoCode!
+
+  """
   Keeps an email for the newsletter, once however often it is sent; for anyone
   """
   subscribeToNewsletter(

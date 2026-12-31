@@ -18,6 +18,7 @@ import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 import {
   CREATE_PROMO_CODE,
+  SET_PROMO_CODE_ACTIVE,
   UPDATE_PROMO_CODE,
 } from '@tests/support/utils/promo-codes.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
@@ -196,6 +197,38 @@ describe('the promo codes of the administrator', () => {
     expect(body).toMatchObject(refusal('NOT_FOUND'))
   })
 
+  function setActive(id: string, isActive: boolean): Promise<unknown> {
+    return askAs(app, admin, SET_PROMO_CODE_ACTIVE, { id, isActive })
+  }
+
+  test('switches a code off and keeps its limits and uses', async () => {
+    await create({ ...SPRING, ...LIMITS })
+    await database.db.$client.query('update promo_codes set uses = 3')
+
+    const id = await findId('SPRING')
+
+    const body = await setActive(id, false)
+
+    expect(body).toEqual({
+      data: {
+        setPromoCodeActive: {
+          ...SPRING,
+          ...LIMITS,
+          id,
+          amount: null,
+          uses: 3,
+          isActive: false,
+        },
+      },
+    })
+  })
+
+  test('does not switch a code that does not exist', async () => {
+    const body = await setActive(UNKNOWN_ID, false)
+
+    expect(body).toMatchObject(refusal('NOT_FOUND'))
+  })
+
   test('lists the codes by pages, the newest first', async () => {
     await create(SPRING)
     await create({ ...SPRING, code: 'SUMMER' })
@@ -214,6 +247,7 @@ describe('the promo codes of the administrator', () => {
     const bodies = [
       await create(SPRING),
       await update(UNKNOWN_ID, SPRING),
+      await setActive(UNKNOWN_ID, false),
       await list(),
     ]
 
@@ -228,6 +262,10 @@ describe('the promo codes of the administrator', () => {
       await askAs(app, '', UPDATE_PROMO_CODE, {
         id: UNKNOWN_ID,
         input: SPRING,
+      }),
+      await askAs(app, '', SET_PROMO_CODE_ACTIVE, {
+        id: UNKNOWN_ID,
+        isActive: false,
       }),
       await askAs(app, '', LIST, { input: {} }),
     ]
