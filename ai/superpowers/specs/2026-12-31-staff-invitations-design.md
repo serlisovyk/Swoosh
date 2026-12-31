@@ -1,6 +1,6 @@
 # Invitations of the staff (MY-1014)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 The first task of stage 19 of the [admin panel](2026-12-27-admin-panel-design.md). The section with
 the list and the form is MY-1015. **[author]** marks a decision of the author, **[proposed]** a
