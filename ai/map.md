@@ -57,6 +57,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../forms/newsletter`     | Addresses left in the newsletter form                   |
 | `.../platform/journal`     | The journal: who changed what in the shop, and how      |
 | `.../notifications`        | Events for the staff and who has read them              |
+| `.../platform/shop`        | Contacts, pickup shops and delivery prices              |
 | `.../platform/uploads`     | Upload of pictures and the files that nothing uses      |
 | `.../platform/photos`      | Sizes and files of the photos of products and articles  |
 | `.../platform/system`      | Version, database state, `GET /` and `GET /health`      |
