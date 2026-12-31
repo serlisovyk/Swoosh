@@ -38,7 +38,7 @@ still planned.
 | Build             | SWC for the API and the shared code                  | in place |
 | API image         | Docker, `node:24-alpine`                             | in place |
 | Server            | Docker Compose, nginx, certbot                       | in place |
-| Storefront host   | Vercel                                               | in place |
+| Front-end hosts   | Vercel, for the storefront and the admin panel       | in place |
 | Task runner       | Turborepo                                            | in place |
 | Cloud settings    | Terraform: R2, Turnstile and DNS in Cloudflare       | in place |
 | CI                | GitHub Actions                                       | in place |

@@ -22,4 +22,5 @@ Rejected:
 
 - Text from outside is never put into a page as HTML: React escapes it, and Markdown is rendered
   without raw HTML.
-- The headers are in `apps/web/next.config.ts`.
+- The headers are in `apps/web/next.config.ts`. The admin panel sends the same ones, from
+  `apps/admin/vercel.json`, and forbids indexing.

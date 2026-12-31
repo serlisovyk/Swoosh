@@ -15,8 +15,8 @@ The photos of the products are of Amazon Berkeley Objects:
 [authors and license](apps/api/src/scripts/demo-data/data/ATTRIBUTION.md).
 
 It is a portfolio project, not a real shop. The server of its API is planned (MY-949): until then
-the storefront above opens without products. The admin panel only signs the staff in so far; the API
-already has the operations for the rest.
+the storefront above opens without products, and nobody can sign in to
+[the admin panel](https://admin.swoosh.serlisovyk.dev).
 
 ## ✨ Features
 
@@ -98,7 +98,7 @@ The second filter picks up a change in `shared` too.
 apps/
   api/        the GraphQL API: NestJS, Drizzle, background jobs
   web/        the storefront: Next.js
-  admin/      the admin panel: React and Vite, so far the sign-in
+  admin/      the admin panel: React and Vite
 packages/
   ui/         design tokens and components, Storybook
   forms/      forms built from a list of fields
@@ -137,7 +137,7 @@ the browser tests on a desktop and on a phone, and Lighthouse. A second workflow
 critical vulnerability in the production packages, and CodeQL reads the code of `main`.
 
 Before a commit, Husky and lint-staged check and format the staged files. Vercel publishes the
-storefront after a push of `main`.
+storefront and the admin panel after a push of `main`.
 
 ## 🧱 Architecture Notes
 

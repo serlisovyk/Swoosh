@@ -76,6 +76,22 @@ The key above is the public test key of Cloudflare Turnstile; the API needs the 
 matches it. All three are written into the build. The API lets the panel read its answers from the
 address that it has as `ADMIN_URL`.
 
+## Hosting
+
+The panel is at <https://admin.swoosh.serlisovyk.dev>, on Vercel, which builds it anew after a push
+of `main`. The server of the API is planned (MY-949); until then nobody can sign in or look around
+as a guest. `vercel.json` answers every address of the panel with `index.html`, sends the security
+headers, keeps search engines out and turns off the builds of other branches. The rest is in the
+settings of the project there:
+
+- Root Directory `apps/admin`, Node.js 24.x. With another version the install stops.
+- The three variables above: `VITE_API_URL` is `https://api.swoosh.serlisovyk.dev` and
+  `VITE_WEB_URL` is `https://swoosh.serlisovyk.dev`. The build passes without them, but the page
+  stays blank. The Turnstile key is the one of the storefront.
+- `ENABLE_EXPERIMENTAL_COREPACK=1`, for the same reason as at [the storefront](../web/README.md).
+
+A changed variable or setting works from the next deployment on.
+
 ## Commands
 
 Run them here. The app loads the compiled `@swoosh/shared` and the types of the requests; from the

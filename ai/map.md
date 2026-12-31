@@ -80,6 +80,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/web/e2e`             | Playwright, Lighthouse; ports 4110, 3110, 4120 and 5210 |
 | `apps/web/public`          | Logo, icons, link picture, `llms.txt`, page pictures    |
 | `apps/admin`               | `@swoosh/admin`: admin panel, port 5200                 |
+| `apps/admin/vercel.json`   | Addresses, headers and the branch that Vercel publishes |
 | `apps/admin/src/app`       | The app, its routes, the check of access, error screen  |
 | `apps/admin/src/pages`     | One folder per page                                     |
 | `apps/admin/src/features`  | `auth`, `notifications`, `search`, one per menu section |
