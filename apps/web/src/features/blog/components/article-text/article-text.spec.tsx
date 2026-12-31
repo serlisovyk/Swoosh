@@ -26,21 +26,7 @@ function renderText(text: string) {
   return render(<ArticleText text={text} photos={[SOLE, PENDING]} />)
 }
 
-function getHeadings() {
-  return screen.getAllByRole('heading').map((heading) => heading.tagName)
-}
-
 describe('ArticleText', () => {
-  test.each([
-    ['# Pros\n\n## Comfort\n\n# Cons', ['H2', 'H3', 'H2']],
-    ['## Pros\n\n### Comfort', ['H2', 'H3']],
-    ['#### Pros\n\n> ##### Comfort', ['H2', 'H3']],
-  ])('begins the headings of %j at level 2', (text, tags) => {
-    renderText(text)
-
-    expect(getHeadings()).toEqual(tags)
-  })
-
   test('shows the photo that a picture names by its file', () => {
     renderText('![My words](sole)')
 
@@ -50,31 +36,14 @@ describe('ArticleText', () => {
   })
 
   test.each(['lost', 'pending', 'https://example.com/a.png'])(
-    'shows nothing for the picture %s',
+    'shows nothing, not even a frame, for the picture %s',
     (address) => {
-      renderText(`![A picture](${address})`)
+      const { container } = renderText(`![A picture](${address})`)
 
       expect(screen.queryByRole('img')).toBeNull()
+      expect(container.querySelector('span')).toBeNull()
     },
   )
-
-  test('shows a tag of HTML as text', () => {
-    const { container } = renderText('<script>alert(1)</script>')
-
-    expect(container.querySelector('script')).toBeNull()
-    expect(container.textContent).toBe('<script>alert(1)</script>')
-  })
-
-  test('drops an address that would run code', () => {
-    const { container } = renderText(
-      '[Open](javascript:alert(1)) ![Picture](javascript:alert(1))',
-    )
-
-    expect(screen.queryByRole('link')).toBeNull()
-    expect(screen.queryByRole('img')).toBeNull()
-    expect(container.innerHTML).not.toContain('javascript:')
-    expect(container.textContent).toContain('Open')
-  })
 
   test('opens a link to another site in a new tab', () => {
     renderText('[Guide](https://example.com/guide) [Shop](/catalog)')

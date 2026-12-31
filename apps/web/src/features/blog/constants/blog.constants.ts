@@ -5,10 +5,6 @@ import type { ArticlesPage, BlogTopic } from '../types'
 
 export const ALL_ARTICLES_LABEL = 'All articles'
 
-export const TOP_HEADING_LEVEL = 2
-
-export const DEEPEST_HEADING_LEVEL = 6
-
 export const ARTICLES_PAGE_SIZE = 10
 
 export const EAGER_ARTICLES = 2

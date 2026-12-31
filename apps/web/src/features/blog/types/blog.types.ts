@@ -82,17 +82,6 @@ export interface ArticleTextProps {
   photos: ArticlePhotos
 }
 
-export interface ArticlePictureProps {
-  photos: ArticlePhotos
-  address: string | Blob | undefined
-}
-
-export interface MarkdownNode {
-  type: string
-  depth?: number
-  children?: MarkdownNode[]
-}
-
 export interface ArticleScreenProps {
   params: RoutePageProps<'ARTICLE'>['params']
 }
