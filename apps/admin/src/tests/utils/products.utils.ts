@@ -72,7 +72,10 @@ export function stubProductsApi(role: UserRole | null = UserRole.ADMIN) {
 
   const stock = jest.fn<(variables: unknown) => ApiAnswer>()
 
+  const csv = jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+
   products.mockReturnValue(createProductsAnswer())
+  csv.mockReturnValue({ data: { adminProductsCsv: '\uFEFFName\r\n' } })
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') {
       if (!role) return createRefusal('UNAUTHORIZED')
@@ -85,6 +88,7 @@ export function stubProductsApi(role: UserRole | null = UserRole.ADMIN) {
       return createCategoriesAnswer([RUNNING, { ...BOOTS, id: BOOTS_ID }])
     }
 
+    if (operationName === 'AdminProductsCsv') return csv(variables)
     if (operationName === 'ChangeStock') return change(variables)
     if (operationName === 'ProductStock') return stock(variables)
 
@@ -95,7 +99,7 @@ export function stubProductsApi(role: UserRole | null = UserRole.ADMIN) {
     return api.request.mock.calls.map(([call]) => call.operationName)
   }
 
-  return { ...api, products, change, stock, getOperationNames }
+  return { ...api, products, csv, change, stock, getOperationNames }
 }
 
 export async function findProductRow(name: string) {

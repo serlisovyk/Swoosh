@@ -1,0 +1,6 @@
+query AdminProductsCsv(
+  $input: AdminProductsCsvInput!
+  $separator: CsvSeparator!
+) {
+  adminProductsCsv(input: $input, separator: $separator)
+}

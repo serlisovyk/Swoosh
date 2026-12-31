@@ -21,3 +21,4 @@ export {
   toStockChanges,
 } from './stock-change'
 export { toTotalStock } from './total-stock'
+export { toProductsCsvInput } from './products-csv-input'

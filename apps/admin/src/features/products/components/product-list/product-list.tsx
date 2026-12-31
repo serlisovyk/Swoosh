@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
+import { DownloadButton } from '@/shared/csv'
+import type { CsvSeparator } from '@/shared/graphql/generated'
 import { LinkTabs, ListFooter, ListNotice } from '@/shared/list'
 import {
   useOpenRows,
@@ -8,12 +10,15 @@ import {
   useProductsPage,
   useSavingRows,
 } from '../../hooks'
+import { useLoadProductsCsv } from '../../queries'
+import { toProductsCsvInput } from '../../utils'
 import { createProductColumns } from '../../utils/product-columns'
 import { PRODUCTS_PAGE_SIZE, STATE_OPTIONS } from '../../constants'
 import { StockEditor } from '../stock-editor'
 import { CreateButton } from './create-button'
 import { ProductToolbar } from './product-toolbar'
 import styles from './product-list.module.css'
+import actions from '@/shared/list/styles/actions.module.css'
 
 export function ProductList() {
   const searchRef = useRef<HTMLInputElement>(null)
@@ -47,6 +52,8 @@ export function ProductList() {
   const { openIds, toggle } = useOpenRows(listQuery)
   const { savingIds, markSaving } = useSavingRows()
 
+  const { loadProductsCsv } = useLoadProductsCsv()
+
   const columns = createProductColumns({ openIds, onToggle: toggle })
 
   const tabs = STATE_OPTIONS.map(({ value, label }) => ({
@@ -63,6 +70,10 @@ export function ProductList() {
     clear()
   }
 
+  function handleLoadCsv(separator: CsvSeparator) {
+    return loadProductsCsv(toProductsCsvInput(address), separator)
+  }
+
   async function handleRetry() {
     listRef.current?.focus()
     await retry()
@@ -70,7 +81,14 @@ export function ProductList() {
 
   return (
     <div className={styles.list}>
-      <CreateButton />
+      <div className={actions.actions}>
+        <CreateButton />
+        <DownloadButton
+          name="products"
+          isEmpty={isEmpty}
+          onLoad={handleLoadCsv}
+        />
+      </div>
       <LinkTabs aria-label="State" tabs={tabs} />
       <ProductToolbar
         address={address}
