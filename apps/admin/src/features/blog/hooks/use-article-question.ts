@@ -4,8 +4,14 @@ import { useApolloClient } from '@apollo/client/react'
 import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast, useOpen } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
-import { focusNeighbour, focusPublicationButton } from '../utils'
-import { ARTICLE_ACTION, ARTICLE_QUESTIONS, GONE_MESSAGE } from '../constants'
+import { focusNeighbour } from '@/shared/list'
+import { focusPublicationButton, toDeleteButtonId } from '../utils'
+import {
+  ARTICLE_ACTION,
+  ARTICLE_QUESTIONS,
+  GONE_MESSAGE,
+  RESULTS_ID,
+} from '../constants'
 import type {
   ArticleAction,
   ArticleRow,
@@ -37,7 +43,7 @@ export function useArticleQuestion(
   }
 
   function leave(removed: ArticleRow) {
-    focusNeighbour(articles, removed.id)
+    focusNeighbour(articles, removed.id, toDeleteButtonId, RESULTS_ID)
 
     client.cache.evict({ id: client.cache.identify(removed) })
     client.cache.gc()

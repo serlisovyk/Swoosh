@@ -1,5 +1,4 @@
 export {
-  focusNeighbour,
   focusPublicationButton,
   toDeleteButtonId,
   toPublicationButtonId,

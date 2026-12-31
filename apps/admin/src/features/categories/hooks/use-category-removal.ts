@@ -4,8 +4,10 @@ import { useApolloClient } from '@apollo/client/react'
 import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast, useOpen } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
+import { focusNeighbour } from '@/shared/list'
 import { useDeleteCategoryMutation } from '../queries'
-import { focusNeighbour } from '../utils'
+import { toDeleteButtonId } from '../utils'
+import { CREATE_BUTTON_ID } from '../constants'
 import type { CategoryRow, ReloadCategories } from '../types'
 
 export function useCategoryRemoval(
@@ -32,7 +34,7 @@ export function useCategoryRemoval(
   function leave(removed: CategoryRow, message: string) {
     toast.success(message)
     flushSync(close)
-    focusNeighbour(categories, removed.id)
+    focusNeighbour(categories, removed.id, toDeleteButtonId, CREATE_BUTTON_ID)
 
     client.cache.evict({ id: client.cache.identify(removed) })
     client.cache.gc()

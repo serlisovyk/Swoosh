@@ -6,6 +6,7 @@ export { PriceCell } from './components/price-cell'
 export { useListAddress } from './hooks'
 export {
   findOption,
+  focusNeighbour,
   readChoice,
   readLastPage,
   readSearch,

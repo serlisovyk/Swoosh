@@ -1,1 +1,1 @@
-export { focusNeighbour, toDeleteButtonId } from './row-focus.utils'
+export { toDeleteButtonId } from './row-focus.utils'
