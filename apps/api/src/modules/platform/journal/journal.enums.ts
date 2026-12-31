@@ -9,6 +9,7 @@ export const JOURNAL_SECTION = {
   ARTICLES: 'ARTICLES',
   PROMO_CODES: 'PROMO_CODES',
   STAFF: 'STAFF',
+  SHOP: 'SHOP',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -37,6 +38,10 @@ export const JOURNAL_ACTION = {
   STAFF_INVITED: 'STAFF_INVITED',
   STAFF_INVITATION_CANCELLED: 'STAFF_INVITATION_CANCELLED',
   STAFF_JOINED: 'STAFF_JOINED',
+  SHOP_CONTACTS_CHANGED: 'SHOP_CONTACTS_CHANGED',
+  DELIVERY_PRICES_CHANGED: 'DELIVERY_PRICES_CHANGED',
+  PICKUP_SHOP_CREATED: 'PICKUP_SHOP_CREATED',
+  PICKUP_SHOP_CHANGED: 'PICKUP_SHOP_CHANGED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -70,6 +75,12 @@ export const JOURNAL_FIELD = {
   IS_ACTIVE: 'IS_ACTIVE',
   ROLE: 'ROLE',
   EMAIL: 'EMAIL',
+  PHONE: 'PHONE',
+  COURIER_PRICE: 'COURIER_PRICE',
+  FREE_COURIER_FROM: 'FREE_COURIER_FROM',
+  ADDRESS: 'ADDRESS',
+  OPENING_HOURS: 'OPENING_HOURS',
+  IS_OPEN: 'IS_OPEN',
 } as const
 
 export type JournalSection =
@@ -148,13 +159,24 @@ registerEnumType(JOURNAL_ACTION, {
     STAFF_JOINED: {
       description: 'An invited person set a password and joined the staff',
     },
+    SHOP_CONTACTS_CHANGED: {
+      description: 'The phone or the email of the shop was changed',
+    },
+    DELIVERY_PRICES_CHANGED: {
+      description:
+        'The price of the courier or the sum that makes it free was changed',
+    },
+    PICKUP_SHOP_CREATED: { description: 'A shop for a pickup was made' },
+    PICKUP_SHOP_CHANGED: {
+      description: 'A shop for a pickup was changed, closed or opened again',
+    },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request, the review, the category, the promo code, the account or the invitation changed; an entry of an article has no changes',
+    'What of the order, the product, the request, the review, the category, the promo code, the account, the invitation or the data of the shop changed; an entry of an article or of a new pickup shop has no changes',
   valuesMap: {
     STATUS: {
       description:
@@ -170,7 +192,9 @@ registerEnumType(JOURNAL_FIELD, {
       description:
         'The note of the staff; its text stays with the order or the request',
     },
-    NAME: { description: 'The name of a product or of a category' },
+    NAME: {
+      description: 'The name of a product, of a category or of a pickup shop',
+    },
     SLUG: {
       description: 'The part of the address that names a product or a category',
     },
@@ -209,6 +233,20 @@ registerEnumType(JOURNAL_FIELD, {
     MAX_USES: { description: 'How many orders may spend a promo code' },
     IS_ACTIVE: { description: 'Whether a promo code is switched on' },
     ROLE: { description: 'The role of an account, as UserRole' },
-    EMAIL: { description: 'The email a person of the staff was invited by' },
+    EMAIL: {
+      description:
+        'The email a person of the staff was invited by, or the email of the shop',
+    },
+    PHONE: { description: 'The phone of the shop' },
+    COURIER_PRICE: {
+      description: 'The price of the courier, in whole cents',
+    },
+    FREE_COURIER_FROM: {
+      description:
+        'The sum of the items from which the courier is free, in whole cents',
+    },
+    ADDRESS: { description: 'The street address of a pickup shop' },
+    OPENING_HOURS: { description: 'When a pickup shop is open, as a text' },
+    IS_OPEN: { description: 'Whether a pickup shop is open' },
   },
 })

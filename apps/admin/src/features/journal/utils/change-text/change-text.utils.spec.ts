@@ -52,6 +52,8 @@ describe('toChangeLines', () => {
       'jane@example.com',
       'Email: nothing → jane@example.com',
     ],
+    [JournalField.COURIER_PRICE, '1000', '1200', 'Courier price: $10 → $12'],
+    [JournalField.IS_OPEN, 'true', 'false', 'Open: Yes → No'],
   ])('words a change of %s from %s to %s', (field, before, after, text) => {
     expect(toText(field, before, after)).toBe(text)
   })

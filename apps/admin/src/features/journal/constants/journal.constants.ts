@@ -42,6 +42,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.ARTICLES]: 'Articles',
   [JournalSection.PROMO_CODES]: 'Promo codes',
   [JournalSection.STAFF]: 'Staff',
+  [JournalSection.SHOP]: 'Shop',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -71,6 +72,10 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.STAFF_INVITED]: 'Staff invited',
   [JournalAction.STAFF_INVITATION_CANCELLED]: 'Invitation cancelled',
   [JournalAction.STAFF_JOINED]: 'Staff joined',
+  [JournalAction.SHOP_CONTACTS_CHANGED]: 'Contacts changed',
+  [JournalAction.DELIVERY_PRICES_CHANGED]: 'Delivery prices changed',
+  [JournalAction.PICKUP_SHOP_CREATED]: 'Shop created',
+  [JournalAction.PICKUP_SHOP_CHANGED]: 'Shop changed',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -136,6 +141,12 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.IS_ACTIVE]: 'Switched on',
   [JournalField.ROLE]: 'Role',
   [JournalField.EMAIL]: 'Email',
+  [JournalField.PHONE]: 'Phone',
+  [JournalField.COURIER_PRICE]: 'Courier price',
+  [JournalField.FREE_COURIER_FROM]: 'Free courier from',
+  [JournalField.ADDRESS]: 'Street address',
+  [JournalField.OPENING_HOURS]: 'Opening hours',
+  [JournalField.IS_OPEN]: 'Open',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {
@@ -167,6 +178,7 @@ export const VALUE_LABELS: Partial<
   [JournalField.IS_WITHDRAWN]: BOOLEAN_LABELS,
   [JournalField.IS_ACTIVE]: BOOLEAN_LABELS,
   [JournalField.ROLE]: ROLE_LABELS,
+  [JournalField.IS_OPEN]: BOOLEAN_LABELS,
 }
 
 export const PRICE_FIELDS: JournalField[] = [
@@ -174,6 +186,8 @@ export const PRICE_FIELDS: JournalField[] = [
   JournalField.OLD_PRICE,
   JournalField.AMOUNT,
   JournalField.MINIMUM_SUM,
+  JournalField.COURIER_PRICE,
+  JournalField.FREE_COURIER_FROM,
 ]
 
 export const DATE_TIME_FIELDS: JournalField[] = [JournalField.EXPIRES_AT]

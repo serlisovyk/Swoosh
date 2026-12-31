@@ -15,6 +15,7 @@ import {
   productSizes,
 } from '@/modules/catalog/products/products.tables'
 import { users } from '@/modules/identity/users/users.tables'
+import { pickupShops } from '@/modules/platform/shop/shop.tables'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery/delivery.enums'
 import { promoCodes } from '@/modules/sales/promo-codes/promo-codes.tables'
 import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS } from './orders.enums'
@@ -54,6 +55,7 @@ export const orders = pgTable(
     email: text().notNull(),
     phone: text().notNull(),
     comment: text(),
+    shopId: uuid('shop_id').references(() => pickupShops.id),
     shopName: text('shop_name'),
     shopAddress: text('shop_address'),
     company: text(),
@@ -80,6 +82,7 @@ export const orders = pgTable(
   (table) => [
     index('orders_user_id_index').on(table.userId),
     index('orders_email_index').on(table.email),
+    index('orders_shop_id_index').on(table.shopId),
     index('orders_status_index').on(table.status),
     index('orders_payment_status_index').on(
       table.paymentStatus,

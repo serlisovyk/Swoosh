@@ -1,0 +1,516 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6fa8a2b4-3247-4c30-ab4a-be3972d0c175",
+  "prevIds": [
+    "14a1b549-a544-4386-8e87-688f82d742b4"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_action"
+      ],
+      "writes": [
+        "s|enum|public.journal_action"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_section"
+      ],
+      "writes": [
+        "s|enum|public.journal_section"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pickup_shops"
+      ],
+      "writes": [
+        "s|tbl|public.pickup_shops",
+        "n|tbl|public.pickup_shops",
+        "e|tbl|public.pickup_shops",
+        "n|rel|public.pickup_shops",
+        "n|type|public.pickup_shops",
+        "n|rel|public.pickup_shops_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "shop_settings"
+      ],
+      "writes": [
+        "s|tbl|public.shop_settings",
+        "n|tbl|public.shop_settings",
+        "e|tbl|public.shop_settings",
+        "n|rel|public.shop_settings",
+        "n|type|public.shop_settings",
+        "n|rel|public.shop_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "orders",
+        "shop_id"
+      ],
+      "writes": [
+        "s|col|public.orders.shop_id",
+        "n|col|public.orders.shop_id",
+        "e|col|public.orders.shop_id"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pickup_shops",
+        "pickup_shops_name_unique"
+      ],
+      "writes": [
+        "s|idx|public.pickup_shops_name_unique",
+        "n|idx|public.pickup_shops_name_unique",
+        "e|idx|public.pickup_shops_name_unique",
+        "n|rel|public.pickup_shops_name_unique"
+      ],
+      "reads": [
+        "n|tbl|public.pickup_shops",
+        "n|sch|public",
+        "n|col|public.pickup_shops.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "orders",
+        "orders_shop_id_index"
+      ],
+      "writes": [
+        "s|idx|public.orders_shop_id_index",
+        "n|idx|public.orders_shop_id_index",
+        "e|idx|public.orders_shop_id_index",
+        "n|rel|public.orders_shop_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|col|public.orders.shop_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "orders"
+      ],
+      "writes": [
+        "s|fk|public.orders.orders_shop_id_pickup_shops_id_fkey",
+        "n|fk|public.orders.orders_shop_id_pickup_shops_id_fkey",
+        "e|fk|public.orders.orders_shop_id_pickup_shops_id_fkey",
+        "n|con|public.orders.orders_shop_id_pickup_shops_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.orders",
+        "n|sch|public",
+        "n|tbl|public.pickup_shops",
+        "n|sch|public",
+        "n|col|public.orders.shop_id",
+        "n|col|public.pickup_shops.id",
+        "e|uniqueness|public.pickup_shops.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "pickup_shops",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "shop_settings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "address",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "opening_hours",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "closed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "phone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "courier_price",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "free_courier_from",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "shop_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "pickup_shops_name_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "orders_shop_id_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "shop_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "orders",
+        "name": "orders_shop_id_pickup_shops_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "shop_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "pickup_shops",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "pickup_shops",
+        "name": "pickup_shops_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "shop_settings",
+        "name": "shop_settings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_action\"]",
+      "set": {
+        "values": [
+          "ORDER_STATUS_CHANGED",
+          "ORDER_PAYMENT_CHANGED",
+          "ORDER_NOTE_CHANGED",
+          "PRODUCT_CREATED",
+          "PRODUCT_CHANGED",
+          "PRODUCT_STOCK_CHANGED",
+          "INDIVIDUAL_ORDER_STATUS_CHANGED",
+          "INDIVIDUAL_ORDER_NOTE_CHANGED",
+          "INDIVIDUAL_ORDER_DELETED",
+          "CONTACT_REQUEST_STATUS_CHANGED",
+          "CONTACT_REQUEST_NOTE_CHANGED",
+          "CONTACT_REQUEST_DELETED",
+          "REVIEW_STATUS_CHANGED",
+          "CATEGORY_CREATED",
+          "CATEGORY_CHANGED",
+          "CATEGORY_DELETED",
+          "ARTICLE_PUBLISHED",
+          "ARTICLE_WITHDRAWN",
+          "ARTICLE_DELETED",
+          "PROMO_CODE_CREATED",
+          "PROMO_CODE_CHANGED",
+          "STAFF_ROLE_CHANGED",
+          "STAFF_INVITED",
+          "STAFF_INVITATION_CANCELLED",
+          "STAFF_JOINED",
+          "SHOP_CONTACTS_CHANGED",
+          "DELIVERY_PRICES_CHANGED",
+          "PICKUP_SHOP_CREATED",
+          "PICKUP_SHOP_CHANGED"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_section\"]",
+      "set": {
+        "values": [
+          "ORDERS",
+          "PRODUCTS",
+          "REQUESTS",
+          "REVIEWS",
+          "CATEGORIES",
+          "ARTICLES",
+          "PROMO_CODES",
+          "STAFF",
+          "SHOP"
+        ]
+      }
+    }
+  ]
+}

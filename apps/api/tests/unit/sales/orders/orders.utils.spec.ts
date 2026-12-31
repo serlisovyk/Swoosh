@@ -76,6 +76,7 @@ const order: OrderRow = {
   email: 'jane@example.com',
   phone: '12025550123',
   comment: null,
+  shopId: null,
   shopName: 'Central',
   shopAddress: '1 Main Street',
   company: null,
@@ -150,6 +151,7 @@ describe('toSentShop', () => {
   const sent: OrderRow = {
     ...order,
     status: 'SENT',
+    shopId: null,
     shopName: 'Swoosh Garden',
     shopAddress: '45 Garden Street',
   }

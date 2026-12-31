@@ -37,6 +37,7 @@ describe('toSectionOptions', () => {
         label: 'Reviews',
         section: JournalSection.REVIEWS,
       },
+      { value: 'shop', label: 'Shop', section: JournalSection.SHOP },
       { value: 'staff', label: 'Staff', section: JournalSection.STAFF },
     ])
   })

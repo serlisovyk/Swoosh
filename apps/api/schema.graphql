@@ -191,6 +191,25 @@ input AdminOrdersInput {
   status: OrderStatus
 }
 
+type AdminPickupShop {
+  """The street address of the shop"""
+  address: String!
+
+  """The id of the shop, which an order takes as shopId"""
+  id: ID!
+
+  """
+  False when the shop is closed and takes no orders; it can be opened again
+  """
+  isOpen: Boolean!
+
+  """The name of the shop"""
+  name: String!
+
+  """When the shop is open, as a text to show"""
+  openingHours: String!
+}
+
 """
 The order of the list of products for the staff; equal products go the newest first
 """
@@ -1239,6 +1258,9 @@ enum JournalAction {
   """A message of the contact form moved to another status"""
   CONTACT_REQUEST_STATUS_CHANGED
 
+  """The price of the courier or the sum that makes it free was changed"""
+  DELIVERY_PRICES_CHANGED
+
   """A request for an individual order was deleted"""
   INDIVIDUAL_ORDER_DELETED
 
@@ -1261,6 +1283,12 @@ enum JournalAction {
   """An order moved to another status"""
   ORDER_STATUS_CHANGED
 
+  """A shop for a pickup was changed, closed or opened again"""
+  PICKUP_SHOP_CHANGED
+
+  """A shop for a pickup was made"""
+  PICKUP_SHOP_CREATED
+
   """The fields of a product were changed"""
   PRODUCT_CHANGED
 
@@ -1278,6 +1306,9 @@ enum JournalAction {
 
   """A review was published or rejected"""
   REVIEW_STATUS_CHANGED
+
+  """The phone or the email of the shop was changed"""
+  SHOP_CONTACTS_CHANGED
 
   """An invitation of the staff was cancelled"""
   STAFF_INVITATION_CANCELLED
@@ -1352,9 +1383,12 @@ type JournalEntry {
 }
 
 """
-What of the order, the product, the request, the review, the category, the promo code, the account or the invitation changed; an entry of an article has no changes
+What of the order, the product, the request, the review, the category, the promo code, the account, the invitation or the data of the shop changed; an entry of an article or of a new pickup shop has no changes
 """
 enum JournalField {
+  """The street address of a pickup shop"""
+  ADDRESS
+
   """What a promo code takes off, in whole cents"""
   AMOUNT
 
@@ -1373,14 +1407,22 @@ enum JournalField {
   """The country where a pair is made"""
   COUNTRY
 
+  """The price of the courier, in whole cents"""
+  COURIER_PRICE
+
   """The text about a product; not kept"""
   DESCRIPTION
 
-  """The email a person of the staff was invited by"""
+  """
+  The email a person of the staff was invited by, or the email of the shop
+  """
   EMAIL
 
   """When a promo code ends, as a date and a time of ISO 8601"""
   EXPIRES_AT
+
+  """The sum of the items from which the courier is free, in whole cents"""
+  FREE_COURIER_FROM
 
   """Whom a pair is made for, as ProductGender"""
   GENDER
@@ -1393,6 +1435,9 @@ enum JournalField {
 
   """The mark of a new product"""
   IS_NEW
+
+  """Whether a pickup shop is open"""
+  IS_OPEN
 
   """
   Whether a product is taken off sale; turns off also when a draft is published
@@ -1410,7 +1455,7 @@ enum JournalField {
   """
   MINIMUM_SUM
 
-  """The name of a product or of a category"""
+  """The name of a product, of a category or of a pickup shop"""
   NAME
 
   """The note of the staff; its text stays with the order or the request"""
@@ -1419,11 +1464,17 @@ enum JournalField {
   """The price before the discount, in whole cents"""
   OLD_PRICE
 
+  """When a pickup shop is open, as a text"""
+  OPENING_HOURS
+
   """The payment status of an order, as PaymentStatus"""
   PAYMENT_STATUS
 
   """The percent a promo code takes off"""
   PERCENT
+
+  """The phone of the shop"""
+  PHONE
 
   """The photos and their texts; not kept"""
   PHOTOS
@@ -1488,6 +1539,7 @@ enum JournalSection {
   PROMO_CODES
   REQUESTS
   REVIEWS
+  SHOP
   STAFF
 }
 
@@ -3084,6 +3136,11 @@ type Query {
   ): String!
 
   """
+  Every shop for a pickup, also the closed ones, the oldest first; open to anyone
+  """
+  adminPickupShops: [AdminPickupShop!]!
+
+  """
   A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it
   """
   adminProduct(
@@ -3361,6 +3418,9 @@ type Query {
     input: ReviewsInput!
   ): ReviewsPage!
 
+  """The phone and the email of the shop; open to anyone"""
+  shopContacts: ShopContacts!
+
   """
   The invited who have not come yet, ended links included, the newest first; for administrators
   """
@@ -3563,6 +3623,14 @@ type ReviewsPage {
 
   """How many items all pages hold"""
   total: Int!
+}
+
+type ShopContacts {
+  """The email of the shop"""
+  email: String!
+
+  """The phone of the shop"""
+  phone: String!
 }
 
 type StaffInvitation {
