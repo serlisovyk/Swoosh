@@ -3,6 +3,7 @@ import type { TableColumn } from '@swoosh/ui'
 import type {
   StaffAccountsQuery,
   StaffInvitationsQuery,
+  UserRole,
 } from '@/shared/graphql/generated'
 
 export type StaffAccount = StaffAccountsQuery['users']['items'][number]
@@ -11,6 +12,12 @@ export type Invitation =
   StaffInvitationsQuery['staffInvitations']['items'][number]
 
 export type StaffTableRow = StaffAccount | Invitation
+
+export type ReloadStaff = () => Promise<void>
+
+export type ChangeStaffRole = (account: StaffAccount) => void
+
+export type Person = Pick<StaffAccount, 'name' | 'email'>
 
 export interface InvitationState {
   isEnded: boolean
@@ -29,6 +36,45 @@ export interface InvitationCellProps {
 
 export interface StaffColumnsParts {
   userId: string | undefined
+  onChangeRole: ChangeStaffRole
+}
+
+export interface StaffActionsProps {
+  account: StaffAccount
+  onChangeRole: ChangeStaffRole
+}
+
+export interface RoleValues {
+  role: UserRole
+}
+
+export interface RoleTarget {
+  account: StaffAccount
+  role: UserRole
+}
+
+export interface RoleFieldsParts {
+  name: string
+  isOwn: boolean
+}
+
+export interface RoleOutcome extends RoleFieldsParts {
+  role: UserRole
+}
+
+export interface RoleSaveParts {
+  account: StaffAccount
+  rows: StaffAccount[]
+  reload: ReloadStaff
+  onSaved: () => void
+}
+
+export interface RoleDialogProps {
+  target: RoleTarget
+  isOpen: boolean
+  rows: StaffAccount[]
+  reload: ReloadStaff
+  onClose: () => void
 }
 
 export interface StaffListProps {
@@ -38,6 +84,7 @@ export interface StaffListProps {
   isLoading: boolean
   errorMessage: string | undefined
   getPageHref: (page: number) => string
+  onChangeRole: ChangeStaffRole
   onRetry: () => Promise<void>
 }
 

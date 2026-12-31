@@ -1,3 +1,12 @@
+import { ROLE_LABELS } from '@/shared/constants'
+import { UserRole } from '@/shared/graphql/generated'
+
+export const LAST_ADMIN_MESSAGE =
+  'The last administrator keeps the role. Make someone else an administrator first.'
+
+export const UNCONFIRMED_EMAIL_MESSAGE =
+  'This person has not confirmed the email yet, so the role can not be given.'
+
 export const STAFF_RESULTS_ID = 'staff-results'
 
 export const ENDED_INVITATION_TEXT = 'The link has ended'
@@ -15,3 +24,27 @@ export const INVITATION_TIME_FORMAT = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',
 })
+
+export const ROLE_OPTIONS = [
+  { value: UserRole.ADMIN, label: ROLE_LABELS[UserRole.ADMIN] },
+  { value: UserRole.MANAGER, label: ROLE_LABELS[UserRole.MANAGER] },
+  { value: UserRole.USER, label: 'No access' },
+]
+
+export const OUTCOME_TEXTS: Record<UserRole, string> = {
+  [UserRole.ADMIN]: 'will see and change everything, this section included.',
+  [UserRole.MANAGER]: 'will see orders, requests and reviews.',
+  [UserRole.USER]:
+    "loses access to the panel at once. The account stays as a buyer's, with its orders.",
+}
+
+export const OWN_OUTCOME_TEXTS: Partial<Record<UserRole, string>> = {
+  [UserRole.MANAGER]: 'You will lose access to this section at once.',
+  [UserRole.USER]: 'You will lose access to the panel at once.',
+}
+
+export const DONE_TEXTS: Record<UserRole, string> = {
+  [UserRole.ADMIN]: 'is an administrator now',
+  [UserRole.MANAGER]: 'is a manager now',
+  [UserRole.USER]: 'has no access now',
+}

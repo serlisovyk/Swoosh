@@ -12,11 +12,12 @@ export function StaffList({
   isLoading,
   errorMessage,
   getPageHref,
+  onChangeRole,
   onRetry,
 }: StaffListProps) {
   const userId = useUserId()
 
-  const columns = createStaffColumns({ userId })
+  const columns = createStaffColumns({ userId, onChangeRole })
 
   return (
     <TitledTable

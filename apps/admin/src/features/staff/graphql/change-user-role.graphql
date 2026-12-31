@@ -1,0 +1,6 @@
+mutation ChangeUserRole($input: ChangeUserRoleInput!) {
+  changeUserRole(input: $input) {
+    id
+    role
+  }
+}
