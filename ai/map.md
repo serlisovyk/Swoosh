@@ -40,6 +40,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../identity/auth`        | Accounts, sessions, their links by email, access guard  |
 | `.../identity/users`       | Users, their roles, passwords, profiles and addresses   |
 | `.../identity/account`     | Deletion of the own account                             |
+| `.../identity/staff`       | Invitations of the staff and the change of a role       |
 | `.../catalog/categories`   | Categories of products                                  |
 | `.../catalog/products`     | Products, stock, photos, rating; catalog and CSV        |
 | `.../catalog/reviews`      | Reviews of products, their photos and their check       |

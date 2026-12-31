@@ -203,7 +203,8 @@ A request goes one way: resolver or controller, service, repository.
   except for the rating, see Layers.
 - Inside a transaction every query goes through it: a second connection of the pool may not come.
 - A transaction that locks several things takes them in one order: the cart, the order, its payment,
-  the sizes by id, the promo code, the user or the email of a new account, the one-time token.
+  the sizes by id, the promo code, the user or the email of a new account, the one-time token or the
+  invitation of the staff.
 - Money is whole cents, an `integer` everywhere. A discount is computed, not stored; an order keeps
   what its promo code took off, as a `bigint`.
 

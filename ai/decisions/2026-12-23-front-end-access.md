@@ -26,6 +26,8 @@ Rejected:
 
 - A guest sees a skeleton for a moment before the login page.
 - The header needs `me` as well; Apollo sends the request once.
+- The page where an invited person of the staff sets a password is outside that route and asks
+  nothing about who is here.
 - One session serves both front ends, so a buyer may open the admin panel. They see "no access", not
   the login page.
 - The cart and favorites stay open to guests.

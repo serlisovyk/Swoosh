@@ -35,7 +35,8 @@ one stays. Of two changes at the same moment one passes and the other gets `INVA
   `search`, a part of the email in any case. It answers `items` and `total`, the number of users
   found. The newest come first. A page past the end has no items.
 - `changeUserRole` takes `userId` and `role`. An unknown user is `NOT_FOUND`. Taking the role from
-  the last administrator is `CONFLICT`.
+  the last administrator is `CONFLICT`, and so is a role of the staff for a customer whose email is
+  not confirmed, see the [invitations of the staff](2026-12-31-staff-invitations-design.md).
 
 ## Text
 

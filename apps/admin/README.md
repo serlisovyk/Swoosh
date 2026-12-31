@@ -58,8 +58,11 @@ The end is read and written by the clock of the person, and one that nobody touc
 second. A code is never deleted, since orders may name it.
 
 The journal is another section: who changed orders, products, requests, reviews, categories,
-articles and promo codes, and what, with filters by person and by section, all kept in the address.
-A manager reads orders, requests and reviews, an administrator everything.
+articles, promo codes and the staff, and what, with filters by person and by section, all kept in
+the address. A manager reads orders, requests and reviews, an administrator everything.
+
+The letter of an invitation of the staff leads to `/accept-invitation`, open without a session: the
+person sets a password there and then signs in. The section that invites is not there yet (MY-1015).
 
 A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
 signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
