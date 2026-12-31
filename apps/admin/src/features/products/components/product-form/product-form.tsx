@@ -8,6 +8,7 @@ import styles from './product-form.module.css'
 
 export function ProductForm({
   product,
+  source,
   panel,
   stock,
   photos,
@@ -16,11 +17,14 @@ export function ProductForm({
 }: ProductFormProps) {
   const isGuest = useIsGuest()
 
-  const { categories, ...categoriesState } = useCategoryOptions(product)
+  const { categories, ...categoriesState } = useCategoryOptions(
+    product ?? source,
+  )
 
   const fields = createProductFields(
     {
       product,
+      isCopy: Boolean(source),
       categories,
       categoriesNotice: <CategoriesNotice {...categoriesState} />,
       panel,

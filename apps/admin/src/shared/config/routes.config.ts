@@ -1,3 +1,5 @@
+export const COPY_SOURCE_PARAM = 'from'
+
 export const ROUTES = {
   HOME: '/',
   ORDERS: '/orders',
@@ -5,6 +7,7 @@ export const ROUTES = {
   REVIEWS: '/reviews',
   PRODUCTS: '/products',
   NEW_PRODUCT: '/products/new',
+  PRODUCT_COPY: (id: string) => `/products/new?${COPY_SOURCE_PARAM}=${id}`,
   PRODUCT: (id: string) => `/products/${id}`,
   CATEGORIES: '/categories',
   JOURNAL: '/journal',

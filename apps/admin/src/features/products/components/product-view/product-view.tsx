@@ -1,10 +1,11 @@
 import { useRef } from 'react'
 import { Page } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
-import { RecordNotFound, RecordPending, RecordView } from '@/shared/record'
+import { RecordPending, RecordView } from '@/shared/record'
 import { useProduct } from '../../hooks'
 import type { ProductViewProps } from '../../types'
 import { ProductEditor } from '../product-editor'
+import { ProductNotFound } from '../product-not-found'
 
 export function ProductView({ id }: ProductViewProps) {
   const viewRef = useRef<HTMLDivElement>(null)
@@ -18,13 +19,7 @@ export function ProductView({ id }: ProductViewProps) {
   }
 
   if (isNotFound) {
-    return (
-      <RecordNotFound
-        heading="Product not found"
-        href={ROUTES.PRODUCTS}
-        linkLabel="Go to products"
-      />
-    )
+    return <ProductNotFound />
   }
 
   return (

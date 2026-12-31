@@ -14,6 +14,7 @@ export {
   toSavedValues,
 } from './product-values'
 export { toEditorId } from './editor-id'
+export { toCopyValues } from './copy-values'
 export {
   formatChange,
   parseChange,

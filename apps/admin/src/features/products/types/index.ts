@@ -41,6 +41,8 @@ export type {
   ProductPanelParts,
   ProductStateLineProps,
   ProductEditorProps,
+  ProductCreationProps,
+  ProductToolsProps,
   ProductNotesProps,
   ProductPhotosProps,
   ProductStockProps,

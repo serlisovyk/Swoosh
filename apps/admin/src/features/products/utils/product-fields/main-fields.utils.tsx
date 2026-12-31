@@ -50,7 +50,7 @@ export function createMainFields(
   parts: ProductFieldsParts,
   classNames: ProductClassNames,
 ): ProductField[] {
-  const { categories, categoriesNotice } = parts
+  const { categories, categoriesNotice, isCopy } = parts
 
   return [
     {
@@ -64,6 +64,7 @@ export function createMainFields(
         name: 'name',
         label: 'Name',
         autoComplete: 'off',
+        autoFocus: isCopy,
         required: true,
         check: checkName,
         messages: PRODUCT_MESSAGES.name,

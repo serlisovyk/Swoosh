@@ -17,6 +17,7 @@ import { ProductForm } from '../product-form'
 import { ProductNotes, ProductStateLine, TakeOffButton } from '../product-panel'
 import { ProductPhotos } from '../product-photos'
 import { ProductStock } from '../product-stock'
+import { ProductTools } from '../product-tools'
 import { PublishQuestion } from '../publish-question'
 
 export function ProductEditor({
@@ -96,6 +97,7 @@ export function ProductEditor({
             onClick={() => void takeOff()}
           />
         )}
+        <ProductTools productId={product.id} />
       </>
     ),
     notes: <ProductNotes product={product} />,

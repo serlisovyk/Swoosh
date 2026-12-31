@@ -70,6 +70,7 @@ export type ProductClassNames = Partial<
 
 export interface ProductFieldsParts {
   product: ProductDetails | undefined
+  isCopy: boolean
   categories: CategoryOption[]
   categoriesNotice: ReactNode
   photos: ReactNode
@@ -78,6 +79,7 @@ export interface ProductFieldsParts {
 
 export interface ProductFormProps {
   product: ProductDetails | undefined
+  source?: ProductDetails | undefined
   defaultValues: ProductFormValues
   panel: ProductPanelParts
   stock: ReactNode
@@ -109,6 +111,14 @@ export type StateButtons = Pick<
 
 export interface ProductViewProps {
   id: string
+}
+
+export interface ProductCreationProps {
+  source?: ProductDetails | undefined
+}
+
+export interface ProductToolsProps {
+  productId: string
 }
 
 export interface ProductEditorProps {

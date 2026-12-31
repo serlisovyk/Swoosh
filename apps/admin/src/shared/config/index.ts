@@ -1,3 +1,3 @@
 export { readEnv } from './env'
 export type { Env } from './types'
-export { ROUTES } from './routes.config'
+export { COPY_SOURCE_PARAM, ROUTES } from './routes.config'

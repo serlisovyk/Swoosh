@@ -1,18 +1,21 @@
 import { useState } from 'react'
 import { UnsavedGuard } from '@/shared/components'
 import { useProductCreation } from '../../hooks'
-import { toFormValues } from '../../utils'
+import { toCopyValues, toFormValues } from '../../utils'
 import { STOCK_BEFORE_DRAFT_NOTE } from '../../constants'
+import type { ProductCreationProps } from '../../types'
 import { ProductForm } from '../product-form'
 import { ProductNotes, ProductStateLine } from '../product-panel'
 import { ProductPhotos } from '../product-photos'
 import styles from './product-creation.module.css'
 
-export function ProductCreation() {
+export function ProductCreation({ source }: ProductCreationProps) {
   const [isDirty, setIsDirty] = useState(false)
   const [isCreated, setIsCreated] = useState(false)
 
   const { create } = useProductCreation(() => setIsCreated(true))
+
+  const defaultValues = source ? toCopyValues(source) : toFormValues()
 
   const panel = {
     state: <ProductStateLine product={undefined} />,
@@ -22,9 +25,16 @@ export function ProductCreation() {
 
   return (
     <>
+      {source && (
+        <p className={styles.note}>
+          This is a copy of {source.name}. Give it a name of its own: the
+          address follows it.
+        </p>
+      )}
       <ProductForm
         product={undefined}
-        defaultValues={toFormValues()}
+        source={source}
+        defaultValues={defaultValues}
         panel={panel}
         photos={<ProductPhotos list={undefined} />}
         stock={<p className={styles.note}>{STOCK_BEFORE_DRAFT_NOTE}</p>}
