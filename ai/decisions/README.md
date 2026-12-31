@@ -66,3 +66,4 @@ without being asked; the author confirms it.
 - [The journal of the staff is written by the services](2026-12-29-staff-journal.md)
 - [Requests of the two forms share one set of statuses](2026-12-29-requests.md)
 - [The server is rented at s-host, in the Netherlands](2026-12-30-server-at-s-host.md)
+- [A vulnerable package deep in the tree is raised by an override](2026-12-31-dependency-overrides.md)
