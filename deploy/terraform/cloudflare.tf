@@ -116,6 +116,15 @@ resource "cloudflare_dns_record" "web" {
   proxied = false
 }
 
+resource "cloudflare_dns_record" "admin" {
+  zone_id = var.cloudflare_zone_id
+  name    = local.admin_domain
+  type    = "CNAME"
+  content = "b0908a6fb48534f9.vercel-dns-017.com"
+  ttl     = 1
+  proxied = false
+}
+
 resource "cloudflare_dns_record" "resend_dkim" {
   zone_id = var.cloudflare_zone_id
   name    = "resend._domainkey.${local.web_domain}"
