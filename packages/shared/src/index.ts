@@ -61,6 +61,7 @@ export {
   PAYMENT_STATUS_LABELS,
   GENDER_LABELS,
   PRODUCT_STATE_LABELS,
+  ARTICLE_TOPIC_LABELS,
   REQUEST_STATUS_LABELS,
 } from './constants'
 export type {

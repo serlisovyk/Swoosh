@@ -64,6 +64,7 @@ export {
   PAYMENT_STATUS_LABELS,
 } from './order.constants'
 export { GENDER_LABELS, PRODUCT_STATE_LABELS } from './product.constants'
+export { ARTICLE_TOPIC_LABELS } from './article.constants'
 export { REQUEST_STATUS_LABELS } from './request.constants'
 export {
   SHOP_NAME,

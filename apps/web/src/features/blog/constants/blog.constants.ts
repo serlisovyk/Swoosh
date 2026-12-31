@@ -1,4 +1,4 @@
-import { ERROR_CODE } from '@swoosh/shared'
+import { ARTICLE_TOPIC_LABELS, ERROR_CODE } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 import { ArticleTopic } from '@/shared/graphql/generated'
 import type { ArticlesPage, BlogTopic } from '../types'
@@ -29,10 +29,16 @@ export const TOPICS_SECTION = { id: 'topics', title: 'Topics' }
 export const EMPTY_ARTICLES_PAGE: ArticlesPage = { total: 0, items: [] }
 
 export const BLOG_TOPICS: Record<ArticleTopic, BlogTopic> = {
-  [ArticleTopic.NEWS]: { slug: 'news', label: 'News' },
-  [ArticleTopic.ARTICLES]: { slug: 'articles', label: 'Articles' },
-  [ArticleTopic.TIPS]: { slug: 'tips', label: 'Tips' },
-  [ArticleTopic.REVIEWS]: { slug: 'reviews', label: 'Reviews' },
+  [ArticleTopic.NEWS]: { slug: 'news', label: ARTICLE_TOPIC_LABELS.NEWS },
+  [ArticleTopic.ARTICLES]: {
+    slug: 'articles',
+    label: ARTICLE_TOPIC_LABELS.ARTICLES,
+  },
+  [ArticleTopic.TIPS]: { slug: 'tips', label: ARTICLE_TOPIC_LABELS.TIPS },
+  [ArticleTopic.REVIEWS]: {
+    slug: 'reviews',
+    label: ARTICLE_TOPIC_LABELS.REVIEWS,
+  },
 }
 
 export const SKELETON_ARTICLE_KEYS = ['first', 'second', 'third', 'fourth']
