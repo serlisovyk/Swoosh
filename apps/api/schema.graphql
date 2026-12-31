@@ -1211,6 +1211,12 @@ enum JournalAction {
   """The stock of sizes of one product was changed"""
   PRODUCT_STOCK_CHANGED
 
+  """A promo code was changed, switched off or switched on"""
+  PROMO_CODE_CHANGED
+
+  """A promo code was made"""
+  PROMO_CODE_CREATED
+
   """A review was published or rejected"""
   REVIEW_STATUS_CHANGED
 }
@@ -1275,14 +1281,20 @@ type JournalEntry {
 }
 
 """
-What of the order, the product, the request, the review or the category changed; an entry of an article has no changes
+What of the order, the product, the request, the review, the category or the promo code changed; an entry of an article has no changes
 """
 enum JournalField {
+  """What a promo code takes off, in whole cents"""
+  AMOUNT
+
   """A reason was given; its text stays with the order"""
   CANCELLATION_REASON
 
   """The name of the category of a product"""
   CATEGORY
+
+  """What the buyer types for a promo code"""
+  CODE
 
   """The colors and their sizes; not kept"""
   COLORS
@@ -1293,8 +1305,14 @@ enum JournalField {
   """The text about a product; not kept"""
   DESCRIPTION
 
+  """When a promo code ends, as a date and a time of ISO 8601"""
+  EXPIRES_AT
+
   """Whom a pair is made for, as ProductGender"""
   GENDER
+
+  """Whether a promo code is switched on"""
+  IS_ACTIVE
 
   """The mark of a hit"""
   IS_HIT
@@ -1310,6 +1328,14 @@ enum JournalField {
   """The material of a pair"""
   MATERIAL
 
+  """How many orders may spend a promo code"""
+  MAX_USES
+
+  """
+  The least sum of the items at full price for a promo code, in whole cents
+  """
+  MINIMUM_SUM
+
   """The name of a product or of a category"""
   NAME
 
@@ -1321,6 +1347,9 @@ enum JournalField {
 
   """The payment status of an order, as PaymentStatus"""
   PAYMENT_STATUS
+
+  """The percent a promo code takes off"""
+  PERCENT
 
   """The photos and their texts; not kept"""
   PHOTOS
@@ -1379,6 +1408,7 @@ enum JournalSection {
   CATEGORIES
   ORDERS
   PRODUCTS
+  PROMO_CODES
   REQUESTS
   REVIEWS
 }

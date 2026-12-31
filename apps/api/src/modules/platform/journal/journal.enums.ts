@@ -7,6 +7,7 @@ export const JOURNAL_SECTION = {
   REVIEWS: 'REVIEWS',
   CATEGORIES: 'CATEGORIES',
   ARTICLES: 'ARTICLES',
+  PROMO_CODES: 'PROMO_CODES',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -29,6 +30,8 @@ export const JOURNAL_ACTION = {
   ARTICLE_PUBLISHED: 'ARTICLE_PUBLISHED',
   ARTICLE_WITHDRAWN: 'ARTICLE_WITHDRAWN',
   ARTICLE_DELETED: 'ARTICLE_DELETED',
+  PROMO_CODE_CREATED: 'PROMO_CODE_CREATED',
+  PROMO_CODE_CHANGED: 'PROMO_CODE_CHANGED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -53,6 +56,13 @@ export const JOURNAL_FIELD = {
   PHOTOS: 'PHOTOS',
   STOCK: 'STOCK',
   POSITION: 'POSITION',
+  CODE: 'CODE',
+  PERCENT: 'PERCENT',
+  AMOUNT: 'AMOUNT',
+  MINIMUM_SUM: 'MINIMUM_SUM',
+  EXPIRES_AT: 'EXPIRES_AT',
+  MAX_USES: 'MAX_USES',
+  IS_ACTIVE: 'IS_ACTIVE',
 } as const
 
 export type JournalSection =
@@ -117,13 +127,17 @@ registerEnumType(JOURNAL_ACTION, {
     },
     ARTICLE_WITHDRAWN: { description: 'An article of the blog became a draft' },
     ARTICLE_DELETED: { description: 'An article of the blog was deleted' },
+    PROMO_CODE_CREATED: { description: 'A promo code was made' },
+    PROMO_CODE_CHANGED: {
+      description: 'A promo code was changed, switched off or switched on',
+    },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request, the review or the category changed; an entry of an article has no changes',
+    'What of the order, the product, the request, the review, the category or the promo code changed; an entry of an article has no changes',
   valuesMap: {
     STATUS: {
       description:
@@ -165,5 +179,17 @@ registerEnumType(JOURNAL_FIELD, {
     POSITION: {
       description: 'The place of a category in the list, counted from one',
     },
+    CODE: { description: 'What the buyer types for a promo code' },
+    PERCENT: { description: 'The percent a promo code takes off' },
+    AMOUNT: { description: 'What a promo code takes off, in whole cents' },
+    MINIMUM_SUM: {
+      description:
+        'The least sum of the items at full price for a promo code, in whole cents',
+    },
+    EXPIRES_AT: {
+      description: 'When a promo code ends, as a date and a time of ISO 8601',
+    },
+    MAX_USES: { description: 'How many orders may spend a promo code' },
+    IS_ACTIVE: { description: 'Whether a promo code is switched on' },
   },
 })

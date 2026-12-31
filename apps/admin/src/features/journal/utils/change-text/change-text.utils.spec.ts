@@ -39,8 +39,22 @@ describe('toChangeLines', () => {
     [JournalField.CATEGORY, 'Running', 'Trail', 'Category: Running → Trail'],
     [JournalField.NOTE, null, null, 'Note changed'],
     [JournalField.CANCELLATION_REASON, null, null, 'Cancellation reason given'],
+    [JournalField.CODE, 'SALE10', 'SALE15', 'Code: SALE10 → SALE15'],
+    [JournalField.PERCENT, '10', null, 'Percent: 10 → nothing'],
+    [JournalField.AMOUNT, null, '1500', 'Amount: nothing → $15'],
+    [JournalField.MINIMUM_SUM, '10000', null, 'Minimum sum: $100 → nothing'],
+    [JournalField.MAX_USES, null, '100', 'Uses limit: nothing → 100'],
+    [JournalField.IS_ACTIVE, 'true', 'false', 'Switched on: Yes → No'],
   ])('words a change of %s from %s to %s', (field, before, after, text) => {
     expect(toText(field, before, after)).toBe(text)
+  })
+
+  test('words the end of a promo code as a date and a time', () => {
+    const end = new Date(2027, 0, 15, 18).toISOString()
+
+    expect(toText(JournalField.EXPIRES_AT, null, end)).toMatch(
+      /^Ends: nothing → Jan 15, 2027, 6:00\sPM$/,
+    )
   })
 
   test('names the part that changed', () => {

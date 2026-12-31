@@ -1,6 +1,8 @@
 import { formatPrice } from '@swoosh/shared'
 import type { JournalField } from '@/shared/graphql/generated'
+import { formatDateTime } from '@/shared/utils'
 import {
+  DATE_TIME_FIELDS,
   FACT_WORDS,
   FIELD_LABELS,
   PRICE_FIELDS,
@@ -18,6 +20,7 @@ export function readLabel(
 function toValueText(field: JournalField, value: string | null): string {
   if (value === null) return 'nothing'
   if (PRICE_FIELDS.includes(field)) return formatPrice(Number(value))
+  if (DATE_TIME_FIELDS.includes(field)) return formatDateTime(value)
 
   return readLabel(VALUE_LABELS[field] ?? {}, value)
 }

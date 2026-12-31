@@ -39,6 +39,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.REVIEWS]: 'Reviews',
   [JournalSection.CATEGORIES]: 'Categories',
   [JournalSection.ARTICLES]: 'Articles',
+  [JournalSection.PROMO_CODES]: 'Promo codes',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -62,6 +63,8 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.ARTICLE_PUBLISHED]: 'Article published',
   [JournalAction.ARTICLE_WITHDRAWN]: 'Article withdrawn',
   [JournalAction.ARTICLE_DELETED]: 'Article deleted',
+  [JournalAction.PROMO_CODE_CREATED]: 'Promo code created',
+  [JournalAction.PROMO_CODE_CHANGED]: 'Promo code changed',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -88,6 +91,8 @@ export const LIST_SUBJECT_PATHS: Partial<Record<JournalAction, string>> = {
   [JournalAction.CATEGORY_CHANGED]: ROUTES.CATEGORIES,
   [JournalAction.ARTICLE_PUBLISHED]: ROUTES.BLOG,
   [JournalAction.ARTICLE_WITHDRAWN]: ROUTES.BLOG,
+  [JournalAction.PROMO_CODE_CREATED]: ROUTES.PROMO_CODES,
+  [JournalAction.PROMO_CODE_CHANGED]: ROUTES.PROMO_CODES,
 }
 
 export const FIELD_LABELS: Record<JournalField, string> = {
@@ -112,6 +117,13 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.PHOTOS]: 'Photos',
   [JournalField.STOCK]: 'Stock',
   [JournalField.POSITION]: 'Place',
+  [JournalField.CODE]: 'Code',
+  [JournalField.PERCENT]: 'Percent',
+  [JournalField.AMOUNT]: 'Amount',
+  [JournalField.MINIMUM_SUM]: 'Minimum sum',
+  [JournalField.EXPIRES_AT]: 'Ends',
+  [JournalField.MAX_USES]: 'Uses limit',
+  [JournalField.IS_ACTIVE]: 'Switched on',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {
@@ -141,9 +153,14 @@ export const VALUE_LABELS: Partial<
   [JournalField.IS_HIT]: BOOLEAN_LABELS,
   [JournalField.IS_NEW]: BOOLEAN_LABELS,
   [JournalField.IS_WITHDRAWN]: BOOLEAN_LABELS,
+  [JournalField.IS_ACTIVE]: BOOLEAN_LABELS,
 }
 
 export const PRICE_FIELDS: JournalField[] = [
   JournalField.PRICE,
   JournalField.OLD_PRICE,
+  JournalField.AMOUNT,
+  JournalField.MINIMUM_SUM,
 ]
+
+export const DATE_TIME_FIELDS: JournalField[] = [JournalField.EXPIRES_AT]

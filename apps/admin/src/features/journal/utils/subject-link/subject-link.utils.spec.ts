@@ -38,6 +38,16 @@ describe('toSubjectLink', () => {
     },
   )
 
+  test.each([
+    JournalAction.PROMO_CODE_CREATED,
+    JournalAction.PROMO_CODE_CHANGED,
+  ])('leads from %s to the promo codes', (action) => {
+    expect(toSubjectLink(createRow(action))).toEqual({
+      label: 'Running',
+      href: '/promo-codes',
+    })
+  })
+
   test('leads nowhere from a deleted article', () => {
     expect(toSubjectLink(createRow(JournalAction.ARTICLE_DELETED))).toEqual({
       label: 'Running',

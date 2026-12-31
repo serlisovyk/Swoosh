@@ -23,6 +23,11 @@ describe('toSectionOptions', () => {
         section: JournalSection.PRODUCTS,
       },
       {
+        value: 'promo_codes',
+        label: 'Promo codes',
+        section: JournalSection.PROMO_CODES,
+      },
+      {
         value: 'requests',
         label: 'Requests',
         section: JournalSection.REQUESTS,
