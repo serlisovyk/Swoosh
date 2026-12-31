@@ -1,6 +1,6 @@
 # The editor of an article (MY-1012)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 Ends stage 17 of the [admin panel](2026-12-27-admin-panel-design.md). The list is
 [MY-1011](2026-12-31-article-list-design.md), the look of the text is
