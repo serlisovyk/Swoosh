@@ -37,6 +37,7 @@ import {
 import { PAY_ORDER } from '@tests/support/utils/payments.constants'
 import { findId } from '@tests/support/utils/products.utils'
 import { toSelection } from '@tests/support/utils/schema.utils'
+import { CENTRAL_SHOP_ID } from '@tests/support/utils/shop.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const PAGE = { page: 1, pageSize: 20 }
@@ -162,7 +163,7 @@ describe('the orders that a guest of the admin panel sees', () => {
       ...PERSONAL_ORDER,
       address: undefined,
       deliveryMethod: 'PICKUP',
-      shopId: 'central',
+      shopId: CENTRAL_SHOP_ID,
     })
 
     await change(

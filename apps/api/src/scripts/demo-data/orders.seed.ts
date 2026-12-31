@@ -1,4 +1,5 @@
 import { NotFoundException, type INestApplicationContext } from '@nestjs/common'
+import { ShopService } from '@/modules/platform/shop'
 import { CartService } from '@/modules/sales/cart'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import {
@@ -11,7 +12,6 @@ import {
 } from '@/modules/sales/orders'
 import { toRequestId } from './demo-data.utils'
 import { toInput } from './seed.utils'
-import { DEMO_PICKUP_SHOP } from './demo-data.constants'
 import type { OrderRequest } from './demo-data.types'
 
 async function findOrder(history: OrderHistoryService, requestId: string) {
@@ -47,6 +47,8 @@ async function createOrder(
     expectedTotal = cart.total
   }
 
+  const [shop] = await app.get(ShopService).findOpenShops()
+
   const input = await toInput(OrderInput, {
     email: user.email,
     requestId,
@@ -55,7 +57,7 @@ async function createOrder(
     lastName: person.lastName,
     phone: person.phone,
     deliveryMethod: DELIVERY_METHOD.PICKUP,
-    shopId: DEMO_PICKUP_SHOP,
+    shopId: shop?.id,
     paymentMethod: PAYMENT_METHOD.CASH,
   })
 

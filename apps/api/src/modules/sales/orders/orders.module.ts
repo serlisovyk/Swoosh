@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common'
 import { ProductsModule } from '@/modules/catalog/products'
 import { AuthModule } from '@/modules/identity/auth'
 import { UsersModule } from '@/modules/identity/users'
+import { ShopModule } from '@/modules/platform/shop'
 import { CartModule } from '@/modules/sales/cart'
 import { PromoCodesModule } from '@/modules/sales/promo-codes'
 import { OrdersResolver } from './orders.resolver'
@@ -20,6 +21,7 @@ import { OrderCsvService } from './csv'
     CartModule,
     ProductsModule,
     PromoCodesModule,
+    ShopModule,
     UsersModule,
   ],
   providers: [

@@ -3,7 +3,7 @@ import type { Transaction } from '@/common/database'
 import { ShopRepository } from './shop.repository'
 import type { AdminPickupShop } from './shop.models'
 import { toAdminPickupShop } from './shop.utils'
-import type { ShopSettingsRow } from './shop.types'
+import type { PickupShopRow, ShopSettingsRow } from './shop.types'
 
 @Injectable()
 export class ShopService {
@@ -15,6 +15,17 @@ export class ShopService {
     if (!settings) throw new Error('The settings of the shop are missing')
 
     return settings
+  }
+
+  findOpenShop(
+    id: string,
+    transaction?: Transaction,
+  ): Promise<PickupShopRow | undefined> {
+    return this.shopRepository.findOpenShop(id, transaction)
+  }
+
+  findOpenShops(): Promise<PickupShopRow[]> {
+    return this.shopRepository.findOpenShops()
   }
 
   async findShops(): Promise<AdminPickupShop[]> {

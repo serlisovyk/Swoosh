@@ -13,7 +13,6 @@ import {
   IsInt,
   IsNotEmpty,
   IsOptional,
-  IsString,
   IsUUID,
   Matches,
   Max,
@@ -30,7 +29,6 @@ import {
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PHONE_PATTERN,
-  SLUG_MAX_LENGTH,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { StaffNoteInput } from '@/common/staff-note'
@@ -127,8 +125,7 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
       'The id of the shop for a pickup; must be left out for a courier',
   })
   @IsOptional()
-  @IsString()
-  @MaxLength(SLUG_MAX_LENGTH)
+  @IsUUID()
   shopId?: string | null
 
   @Field(() => OrderAddressInput, {

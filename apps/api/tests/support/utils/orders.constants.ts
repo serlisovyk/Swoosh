@@ -1,3 +1,5 @@
+import { CENTRAL_SHOP_ID } from './shop.constants'
+
 export const ORDER_FIELDS = `
   id number createdAt status paymentMethod paymentStatus deliveryMethod
   shop { name address }
@@ -27,7 +29,7 @@ export const PICKUP_ORDER = {
   email: 'jane@example.com',
   phone: '12025550123',
   deliveryMethod: 'PICKUP',
-  shopId: 'central',
+  shopId: CENTRAL_SHOP_ID,
   paymentMethod: 'CASH',
 }
 

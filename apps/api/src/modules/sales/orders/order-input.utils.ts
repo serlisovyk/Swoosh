@@ -1,12 +1,8 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
-import { ValidationException } from '@/common/validation'
 import type { NewAccount } from '@/modules/identity/users'
+import type { PickupShopRow } from '@/modules/platform/shop'
 import type { TakenCart } from '@/modules/sales/cart'
-import {
-  DELIVERY_METHOD,
-  findPickupShop,
-  type PickupShop,
-} from '@/modules/sales/delivery'
+import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { createToken } from '@/shared/utils'
 import type { OrderInput } from './orders.input'
 import {
@@ -18,20 +14,15 @@ import {
 import { MIN_ONLINE_PAYMENT } from './orders.constants'
 import type { NewOrderRow, OrderCharges, OrderLine } from './orders.types'
 
-export function checkOrderInput(
+export function findOrderInputErrors(
   { deliveryMethod, shopId, address, password }: OrderInput,
   isSignedIn: boolean,
-): PickupShop | undefined {
+): FieldErrors {
   const isPickup = deliveryMethod === DELIVERY_METHOD.PICKUP
-  const shop = shopId ? findPickupShop(shopId) : undefined
 
   const errors: FieldErrors = {}
 
-  if (isPickup && !shop) {
-    errors.shopId = shopId
-      ? FIELD_ERROR_CODE.INVALID
-      : FIELD_ERROR_CODE.REQUIRED
-  }
+  if (isPickup && !shopId) errors.shopId = FIELD_ERROR_CODE.REQUIRED
 
   if (!isPickup && shopId) errors.shopId = FIELD_ERROR_CODE.INVALID
 
@@ -41,9 +32,7 @@ export function checkOrderInput(
 
   if (isSignedIn && password) errors.password = FIELD_ERROR_CODE.INVALID
 
-  if (Object.keys(errors).length > 0) throw new ValidationException(errors)
-
-  return shop
+  return errors
 }
 
 export function toOrderLines({
@@ -74,7 +63,7 @@ export function toOrderLines({
 
 export function toOrderRow(
   input: OrderInput,
-  shop: PickupShop | undefined,
+  shop: PickupShopRow | undefined,
   { userId, promoCode, promoCodeId, deliveryPrice, total }: OrderCharges,
 ): NewOrderRow {
   const { address } = input
@@ -93,6 +82,7 @@ export function toOrderRow(
     email: input.email,
     phone: input.phone,
     comment: input.comment,
+    shopId: shop?.id,
     shopName: shop?.name,
     shopAddress: shop?.address,
     company: address?.company,

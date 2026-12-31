@@ -3228,7 +3228,7 @@ type Query {
     input: ContactRequestsInput!
   ): ContactRequestsPage!
 
-  """The ways of delivery and their prices; open to anyone"""
+  """The ways of delivery, their prices and the open shops; open to anyone"""
   delivery: Delivery!
 
   """

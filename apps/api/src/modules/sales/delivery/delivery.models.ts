@@ -1,21 +1,5 @@
-import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
-
-@ObjectType()
-export class PickupShop {
-  @Field(() => ID, {
-    description: 'The id of the shop, which an order takes as shopId',
-  })
-  id!: string
-
-  @Field({ description: 'The name of the shop' })
-  name!: string
-
-  @Field({ description: 'The street address of the shop' })
-  address!: string
-
-  @Field({ description: 'When the shop is open, as a text to show' })
-  openingHours!: string
-}
+import { Field, Int, ObjectType } from '@nestjs/graphql'
+import { PickupShop } from '@/modules/platform/shop'
 
 @ObjectType()
 export class Delivery {

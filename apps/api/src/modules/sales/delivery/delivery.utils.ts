@@ -1,19 +1,14 @@
-import { PICKUP_SHOPS } from '@swoosh/shared'
-import type { PickupShop } from './delivery.models'
 import { DELIVERY_METHOD, type DeliveryMethod } from './delivery.enums'
-import { COURIER_PRICE, FREE_COURIER_FROM } from './delivery.constants'
+import type { DeliveryPriceRules } from './delivery.types'
 
 export function toDeliveryPrice(
   method: DeliveryMethod,
   itemsPrice: number,
+  { courierPrice, freeCourierFrom }: DeliveryPriceRules,
 ): number {
   if (method === DELIVERY_METHOD.PICKUP) return 0
 
-  if (itemsPrice >= FREE_COURIER_FROM) return 0
+  if (itemsPrice >= freeCourierFrom) return 0
 
-  return COURIER_PRICE
-}
-
-export function findPickupShop(id: string): PickupShop | undefined {
-  return PICKUP_SHOPS.find((shop) => shop.id === id)
+  return courierPrice
 }

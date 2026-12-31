@@ -10,12 +10,9 @@ import {
 import { PageModel } from '@/common/pagination'
 import { CatalogPhoto } from '@/modules/catalog/products'
 import { Address, User } from '@/modules/identity/users'
+import { PickupShop } from '@/modules/platform/shop'
 import { CartItem } from '@/modules/sales/cart'
-import {
-  DELIVERY_METHOD,
-  PickupShop,
-  type DeliveryMethod,
-} from '@/modules/sales/delivery'
+import { DELIVERY_METHOD, type DeliveryMethod } from '@/modules/sales/delivery'
 import {
   ORDER_STATUS,
   PAYMENT_METHOD,

@@ -38,6 +38,7 @@ import {
   sendOrder,
 } from '@tests/support/utils/orders.utils'
 import { applyCode } from '@tests/support/utils/promo-codes.utils'
+import { CENTRAL_SHOP_ID } from '@tests/support/utils/shop.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 function invalid(fields: object): object {
@@ -193,7 +194,7 @@ describe('createOrder', () => {
     [
       'a shop with a courier',
       COURIER_ORDER,
-      { shopId: 'central' },
+      { shopId: CENTRAL_SHOP_ID },
       { shopId: 'INVALID' },
     ],
     [

@@ -11,18 +11,19 @@ import {
   NOTIFICATION_EVENT,
   NotificationsService,
 } from '@/modules/platform/notifications'
+import { ShopService, type PickupShopRow } from '@/modules/platform/shop'
 import {
   CART_ITEM_STATE,
   CartCheckoutService,
   CartJoinService,
   type Visitor,
 } from '@/modules/sales/cart'
-import { toDeliveryPrice, type PickupShop } from '@/modules/sales/delivery'
+import { DELIVERY_METHOD, toDeliveryPrice } from '@/modules/sales/delivery'
 import { OrdersRepository } from './orders.repository'
 import type { OrderInput } from './orders.input'
 import type { Order } from './orders.models'
 import {
-  checkOrderInput,
+  findOrderInputErrors,
   toNewAccount,
   toOrderLines,
   toOrderRow,
@@ -43,6 +44,7 @@ export class OrdersService {
     private readonly emailService: EmailService,
     private readonly telegramService: TelegramService,
     private readonly notificationsService: NotificationsService,
+    private readonly shopService: ShopService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -58,7 +60,7 @@ export class OrdersService {
   }
 
   async create(visitor: Visitor, input: OrderInput): Promise<Order> {
-    const shop = checkOrderInput(input, Boolean(visitor.userId))
+    await this.checkInput(input, Boolean(visitor.userId))
 
     const passwordHash = input.password
       ? await this.usersService.hashPassword(input.password)
@@ -76,12 +78,48 @@ export class OrdersService {
 
       if (repeated) return toOrder(repeated)
 
+      const shop = await this.findShop(input, transaction)
+
       if (!isCartLocked) {
         throw new ValidationException({ cart: FIELD_ERROR_CODE.REQUIRED })
       }
 
       return this.checkOut(visitor, input, shop, passwordHash, transaction)
     })
+  }
+
+  private async checkInput(
+    input: OrderInput,
+    isSignedIn: boolean,
+  ): Promise<void> {
+    const errors = findOrderInputErrors(input, isSignedIn)
+
+    if (Object.keys(errors).length === 0) return
+
+    const { deliveryMethod, shopId } = input
+
+    if (deliveryMethod === DELIVERY_METHOD.PICKUP && shopId) {
+      const shop = await this.shopService.findOpenShop(shopId)
+
+      if (!shop) errors.shopId = FIELD_ERROR_CODE.INVALID
+    }
+
+    throw new ValidationException(errors)
+  }
+
+  private async findShop(
+    { shopId }: OrderInput,
+    transaction: Transaction,
+  ): Promise<PickupShopRow | undefined> {
+    if (!shopId) return
+
+    const shop = await this.shopService.findOpenShop(shopId, transaction)
+
+    if (!shop) {
+      throw new ValidationException({ shopId: FIELD_ERROR_CODE.INVALID })
+    }
+
+    return shop
   }
 
   private async findRepeated(
@@ -103,7 +141,7 @@ export class OrdersService {
   private async checkOut(
     visitor: Visitor,
     input: OrderInput,
-    shop: PickupShop | undefined,
+    shop: PickupShopRow | undefined,
     passwordHash: string | undefined,
     transaction: Transaction,
   ): Promise<Order> {
@@ -129,7 +167,8 @@ export class OrdersService {
     const lines = toOrderLines(taken)
 
     const promoDiscount = promoCode?.discount ?? 0
-    const deliveryPrice = toDeliveryPrice(input.deliveryMethod, total)
+    const prices = await this.shopService.findSettings(transaction)
+    const deliveryPrice = toDeliveryPrice(input.deliveryMethod, total, prices)
 
     const sums = toOrderSums(lines, promoDiscount, deliveryPrice)
 
