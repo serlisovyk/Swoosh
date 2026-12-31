@@ -1,6 +1,6 @@
 # Promo codes in the panel (MY-1013)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 Stage 18 of the [admin panel](2026-12-27-admin-panel-design.md). The rules of a code are in the
 [design of promo codes](2026-12-23-promo-codes-design.md) and stay. **[author]** marks a decision of
