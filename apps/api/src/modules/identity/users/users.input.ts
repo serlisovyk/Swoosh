@@ -1,11 +1,9 @@
-import { Field, ID, InputType, PickType } from '@nestjs/graphql'
+import { Field, InputType, PickType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
   IsEmail,
-  IsEnum,
   IsNotEmpty,
   IsOptional,
-  IsUUID,
   Matches,
   MaxLength,
   MinLength,
@@ -23,7 +21,6 @@ import { TextField } from '@/common/validation'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
-import { USER_ROLE, type UserRole } from './users.enums'
 import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
 
 @InputType()
@@ -117,15 +114,4 @@ export class UsersInput extends PaginationInput {
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)
   search?: string | null
-}
-
-@InputType()
-export class ChangeUserRoleInput {
-  @Field(() => ID, { description: 'The UUID of the user whose role changes' })
-  @IsUUID()
-  userId!: string
-
-  @Field(() => USER_ROLE, { description: 'The role to give' })
-  @IsEnum(USER_ROLE)
-  role!: UserRole
 }

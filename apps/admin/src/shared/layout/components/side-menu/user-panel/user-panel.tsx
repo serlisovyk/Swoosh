@@ -1,4 +1,4 @@
-import { ROLE_LABELS } from '../../../constants'
+import { ROLE_LABELS } from '@/shared/constants'
 import type { UserPanelProps } from '../../../types'
 import styles from './user-panel.module.css'
 

@@ -2,12 +2,7 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { CurrentUser } from '@/common/access'
 import type { Page } from '@/common/pagination'
 import { UsersService } from './users.service'
-import {
-  AddressInput,
-  ChangeUserRoleInput,
-  ProfileInput,
-  UsersInput,
-} from './users.input'
+import { AddressInput, ProfileInput, UsersInput } from './users.input'
 import { Address, User, UsersPage } from './users.models'
 import { Roles } from './roles.decorator'
 import { USER_ROLE } from './users.enums'
@@ -25,18 +20,6 @@ export class UsersResolver {
     input: UsersInput,
   ): Promise<Page<User>> {
     return this.usersService.findPage(input)
-  }
-
-  @Roles(USER_ROLE.ADMIN)
-  @Mutation(() => User, {
-    description:
-      'Gives a user a role; for administrators. The last administrator keeps the role',
-  })
-  changeUserRole(
-    @Args('input', { description: 'The user and the role' })
-    input: ChangeUserRoleInput,
-  ): Promise<User> {
-    return this.usersService.changeRole(input)
   }
 
   @Mutation(() => User, {

@@ -21,7 +21,7 @@ describe('readJournalAddress', () => {
   })
 
   test('drops what fails its check', () => {
-    expect(read('section=staff&author=nobody')).toEqual({
+    expect(read('section=coupons&author=nobody')).toEqual({
       section: '',
       author: '',
     })

@@ -8,6 +8,7 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
+import { StaffService } from '@/modules/identity/staff'
 import {
   USER_ROLE,
   UsersService,
@@ -21,6 +22,7 @@ import {
   resetDatabase,
   startWhileUsersAreReadOnly,
 } from '@tests/support/utils/database.utils'
+import { forgetJournal, readEntries } from '@tests/support/utils/journal.utils'
 
 const PASSWORD = 'secret123'
 
@@ -32,6 +34,7 @@ describe('change of a role', () => {
   let app: INestApplication
   let database: DatabaseService
   let usersService: UsersService
+  let staffService: StaffService
   let cookie: string
   let adminId: string
 
@@ -41,6 +44,7 @@ describe('change of a role', () => {
     app = await createTestApp()
     database = app.get(DatabaseService)
     usersService = app.get(UsersService)
+    staffService = app.get(StaffService)
 
     await resetDatabase(database)
 
@@ -64,7 +68,16 @@ describe('change of a role', () => {
 
     const { id } = await usersService.create(input, role)
 
+    await confirmEmail(id)
+
     return id
+  }
+
+  async function confirmEmail(userId: string): Promise<void> {
+    await database.db.$client.query(
+      'update users set email_confirmed_at = now() where id = $1',
+      [userId],
+    )
   }
 
   function changeRole(
@@ -83,7 +96,7 @@ describe('change of a role', () => {
     return rows.length
   }
 
-  test('gives a user a role', async () => {
+  test('gives a buyer with a confirmed email a role of the staff', async () => {
     const userId = await createUser('buyer@example.com', USER_ROLE.USER)
 
     expect(await changeRole(userId, 'MANAGER')).toEqual({
@@ -91,6 +104,59 @@ describe('change of a role', () => {
         changeUserRole: { email: 'buyer@example.com', role: 'MANAGER' },
       },
     })
+  })
+
+  test.each(['MANAGER', 'ADMIN'])(
+    'gives a buyer with an unconfirmed email no role %s',
+    async (role) => {
+      await registerCustomer(app, 'buyer@example.com', PASSWORD)
+
+      const buyerId = await usersService.findIdByEmail('buyer@example.com')
+
+      expect(await changeRole(buyerId ?? '', role)).toMatchObject(
+        refusal('CONFLICT'),
+      )
+      expect(await countAdmins()).toBe(1)
+      expect(await readEntries(app, cookie)).toEqual([])
+    },
+  )
+
+  test('moves a member of the staff with an unconfirmed email freely', async () => {
+    const { id: managerId } = await usersService.create(
+      { email: 'manager@example.com', password: PASSWORD },
+      USER_ROLE.MANAGER,
+    )
+
+    expect(await changeRole(managerId, 'ADMIN')).toMatchObject({
+      data: { changeUserRole: { role: 'ADMIN' } },
+    })
+    expect(await changeRole(managerId, 'USER')).toMatchObject({
+      data: { changeUserRole: { role: 'USER' } },
+    })
+  })
+
+  test('writes the role before and after to the journal', async () => {
+    const userId = await createUser('buyer@example.com', USER_ROLE.USER)
+
+    await forgetJournal(app)
+    await changeRole(userId, 'MANAGER')
+
+    expect(await readEntries(app, cookie)).toMatchObject([
+      {
+        section: 'STAFF',
+        action: 'STAFF_ROLE_CHANGED',
+        subjectId: userId,
+        subjectName: 'buyer@example.com',
+        author: { id: adminId, role: 'ADMIN' },
+        changes: [{ field: 'ROLE', before: 'USER', after: 'MANAGER' }],
+      },
+    ])
+  })
+
+  test('writes nothing when the role stays', async () => {
+    await changeRole(adminId, 'ADMIN')
+
+    expect(await readEntries(app, cookie)).toEqual([])
   })
 
   test('lets an administrator step down when another one stays', async () => {
@@ -125,10 +191,17 @@ describe('change of a role', () => {
   test('keeps one of two administrators who demote each other at once', async () => {
     const secondId = await createUser('second@example.com', USER_ROLE.ADMIN)
 
+    const author = await usersService.findById(adminId)
+
+    if (!author) throw new Error('No administrator')
+
+    const demote = (userId: string) =>
+      staffService.changeRole({ userId, role: USER_ROLE.USER }, author)
+
     const results = await startWhileUsersAreReadOnly(
       database,
-      () => usersService.changeRole({ userId: adminId, role: USER_ROLE.USER }),
-      () => usersService.changeRole({ userId: secondId, role: USER_ROLE.USER }),
+      () => demote(adminId),
+      () => demote(secondId),
     )
 
     expect(results.map(({ status }) => status).toSorted()).toEqual([

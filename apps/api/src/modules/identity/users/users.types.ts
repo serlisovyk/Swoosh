@@ -1,5 +1,6 @@
 import type { addresses, users } from './users.tables'
 import type { User } from './users.models'
+import type { UserRole } from './users.enums'
 
 export type NewUserRow = typeof users.$inferInsert
 
@@ -15,4 +16,9 @@ export interface NewAccount {
 
 export interface UserWithPasswordHash extends User {
   passwordHash: string
+}
+
+export interface RoleChange {
+  user: User
+  previousRole: UserRole
 }

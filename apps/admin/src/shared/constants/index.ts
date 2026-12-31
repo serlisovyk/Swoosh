@@ -8,3 +8,4 @@ export {
   OPPOSITE_DIRECTIONS,
 } from './move.constants'
 export { PRICE_PATTERN } from './price.constants'
+export { ROLE_LABELS } from './role-labels.constants'

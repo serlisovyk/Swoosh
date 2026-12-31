@@ -133,12 +133,17 @@ export class UsersRepository {
     return user?.id
   }
 
-  async lockById(id: string, transaction: Transaction): Promise<void> {
-    await transaction
-      .select({ id: users.id })
+  async lockById(
+    id: string,
+    transaction: Transaction,
+  ): Promise<User | undefined> {
+    const [user] = await transaction
+      .select(USER_COLUMNS)
       .from(users)
       .where(eq(users.id, id))
       .for('no key update')
+
+    return user
   }
 
   async findAddress(userId: string): Promise<Address | undefined> {

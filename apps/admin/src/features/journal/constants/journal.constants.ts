@@ -5,6 +5,7 @@ import {
   REQUEST_STATUS_LABELS,
 } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
+import { ROLE_LABELS } from '@/shared/constants'
 import {
   JournalAction,
   JournalField,
@@ -40,6 +41,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.CATEGORIES]: 'Categories',
   [JournalSection.ARTICLES]: 'Articles',
   [JournalSection.PROMO_CODES]: 'Promo codes',
+  [JournalSection.STAFF]: 'Staff',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -65,6 +67,7 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.ARTICLE_DELETED]: 'Article deleted',
   [JournalAction.PROMO_CODE_CREATED]: 'Promo code created',
   [JournalAction.PROMO_CODE_CHANGED]: 'Promo code changed',
+  [JournalAction.STAFF_ROLE_CHANGED]: 'Role changed',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -124,6 +127,7 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.EXPIRES_AT]: 'Ends',
   [JournalField.MAX_USES]: 'Uses limit',
   [JournalField.IS_ACTIVE]: 'Switched on',
+  [JournalField.ROLE]: 'Role',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {
@@ -154,6 +158,7 @@ export const VALUE_LABELS: Partial<
   [JournalField.IS_NEW]: BOOLEAN_LABELS,
   [JournalField.IS_WITHDRAWN]: BOOLEAN_LABELS,
   [JournalField.IS_ACTIVE]: BOOLEAN_LABELS,
+  [JournalField.ROLE]: ROLE_LABELS,
 }
 
 export const PRICE_FIELDS: JournalField[] = [

@@ -1,0 +1,2 @@
+ALTER TYPE "journal_action" ADD VALUE 'STAFF_ROLE_CHANGED';
+ALTER TYPE "journal_section" ADD VALUE 'STAFF';
