@@ -50,10 +50,10 @@ export class BlogResolver {
     return this.blogService.countByTopic()
   }
 
-  @Roles(USER_ROLE.ADMIN)
+  @Public()
   @Query(() => ArticlesPage, {
     description:
-      'Every article, drafts and scheduled ones included, the newest created first; for administrators',
+      'Every article, drafts and scheduled ones included, the newest created first; open to anyone, without the text',
   })
   adminArticles(
     @Args('input', { description: 'The topic and the page' })

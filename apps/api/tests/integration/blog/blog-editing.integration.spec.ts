@@ -253,7 +253,7 @@ describe('editing of the blog', () => {
     ['a guest', '', 'UNAUTHORIZED'],
     ['a user', 'USER', 'FORBIDDEN'],
     ['a manager', 'MANAGER', 'FORBIDDEN'],
-  ])('keeps %s away from writing and drafts', async (_, role, code) => {
+  ])('keeps %s away from the text', async (_, role, code) => {
     const id = await create(SIZES_ARTICLE)
 
     if (role) await setRole(app, role)
@@ -267,7 +267,6 @@ describe('editing of the blog', () => {
       [PUBLISH_ARTICLE, { id, input: {} }],
       [WITHDRAW_ARTICLE, { id }],
       [ADMIN_ARTICLE, { id }],
-      [ADMIN_ARTICLES, { input: {} }],
     ] as const) {
       const response = await postQuery(app, query, variables, headers)
 
@@ -278,6 +277,29 @@ describe('editing of the blog', () => {
 
     expect(await findAll()).toMatchObject({
       data: { adminArticles: { items: [{ publishedAt: null }], total: 1 } },
+    })
+  })
+
+  test.each([
+    ['a guest', ''],
+    ['a user', 'USER'],
+    ['a manager', 'MANAGER'],
+  ])('shows %s the list with its drafts', async (_, role) => {
+    await create(SIZES_ARTICLE)
+
+    if (role) await setRole(app, role)
+
+    const headers = role ? { cookie } : undefined
+    const variables = { input: {} }
+    const response = await postQuery(app, ADMIN_ARTICLES, variables, headers)
+
+    expect(await response.json()).toEqual({
+      data: {
+        adminArticles: {
+          items: [{ slug: SIZES_ARTICLE.slug, publishedAt: null }],
+          total: 1,
+        },
+      },
     })
   })
 })
