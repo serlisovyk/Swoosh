@@ -1,6 +1,6 @@
 # One look of the text of an article (MY-1010)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 Part of stage 17 of the [admin panel](2026-12-27-admin-panel-design.md). The editor (MY-1012) shows
 its preview with what is built here. **[proposed]** marks a choice of this document.
