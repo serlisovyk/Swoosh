@@ -82,17 +82,22 @@ describe('The page of a product', () => {
   })
 
   test.each([
-    ['a draft', {}, ['Publish', 'Save draft'], 'Buyers do not see a draft.'],
+    [
+      'a draft',
+      {},
+      ['Publish', 'Save draft', 'Print'],
+      'Buyers do not see a draft.',
+    ],
     [
       'a product on sale',
       PUBLISHED,
-      ['Save changes', 'Take off sale'],
+      ['Save changes', 'Take off sale', 'Print'],
       'The site shows a change within a few minutes.',
     ],
     [
       'a withdrawn product',
       { publishedAt: PUBLISHED.publishedAt },
-      ['Put back on sale', 'Save changes'],
+      ['Put back on sale', 'Save changes', 'Print'],
       'The site shows a change within a few minutes.',
     ],
   ])('offers for %s its buttons', async (_name, changes, names, note) => {

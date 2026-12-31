@@ -15,6 +15,10 @@ export {
 } from './product-values'
 export { toEditorId } from './editor-id'
 export { toCopyValues } from './copy-values'
+export { findMainPhoto } from './main-photo'
+export { printSheet } from './print-sheet'
+export { toSheetDetails } from './sheet-details'
+export { formatSizes } from './sizes'
 export {
   formatChange,
   parseChange,

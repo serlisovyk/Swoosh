@@ -1,0 +1,7 @@
+.screenOnly {
+  display: contents;
+
+  @media print {
+    display: none;
+  }
+}

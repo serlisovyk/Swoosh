@@ -119,6 +119,19 @@ export interface ProductCreationProps {
 
 export interface ProductToolsProps {
   productId: string
+  hasUnsaved: boolean
+}
+
+export interface ProductSheetProps {
+  product: ProductDetails
+}
+
+export interface SizedPhoto {
+  sizes: unknown[]
+}
+
+export interface SheetColorProps {
+  color: ProductDetailsColor
 }
 
 export interface ProductEditorProps {

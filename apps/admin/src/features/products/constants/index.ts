@@ -22,6 +22,7 @@ export {
   STOCK_SAVED_MESSAGE,
   STOCK_STEP,
 } from './stock.constants'
+export { SHEET_PHOTO_ID, SHEET_DETAILS } from './product-sheet.constants'
 export {
   ADDRESS_FOLLOWS_HINT,
   DESCRIPTION_ROWS,

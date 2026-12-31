@@ -1,0 +1,80 @@
+.sheet {
+  --sheet-gap: 24px;
+  --facts-gap: 8px;
+  --photo-size: 280px;
+  --detail-gap: 8px 32px;
+
+  display: none;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+
+  @media print {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sheet-gap);
+  }
+}
+
+:where(.sheet) :is(p, ul, dl, dd) {
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  align-items: start;
+  gap: var(--sheet-gap);
+}
+
+.photo {
+  flex: none;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  object-fit: contain;
+}
+
+.facts {
+  display: grid;
+  flex: 1;
+  gap: var(--facts-gap);
+  min-width: 0;
+}
+
+.sheet .name {
+  --heading-size: var(--font-size-large);
+  --heading-line-height: var(--line-height-large);
+}
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sheet-gap);
+}
+
+.price {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-medium);
+}
+
+.colors {
+  padding: 0;
+  list-style: none;
+}
+
+.description {
+  white-space: pre-line;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--detail-gap);
+}
+
+.detail {
+  display: flex;
+  gap: var(--facts-gap);
+}
+
+.term {
+  color: var(--color-grey);
+}

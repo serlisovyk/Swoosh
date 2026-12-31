@@ -1,13 +1,13 @@
 import { Icon } from '@swoosh/ui'
 import { Thumbnail } from '@/shared/components'
-import { toEditorId } from '../../utils'
+import { findMainPhoto, toEditorId } from '../../utils'
 import type { NameCellProps } from '../../types'
 import styles from './name-cell.module.css'
 
 export function NameCell({ product, isOpen, onToggle }: NameCellProps) {
   const { id, name, photos } = product
 
-  const photo = photos.find(({ sizes }) => sizes.length > 0)
+  const photo = findMainPhoto(photos)
 
   return (
     <div className={styles.product}>

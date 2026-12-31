@@ -32,6 +32,7 @@ export function ProductEditor({
 
   const photos = useProductPhotos(base, product)
 
+  const hasUnsaved = isDirty || hasStockChanges || photos.hasChanges
   const state = toProductState(product)
   const question = useQuestion()
 
@@ -97,7 +98,7 @@ export function ProductEditor({
             onClick={() => void takeOff()}
           />
         )}
-        <ProductTools productId={product.id} />
+        <ProductTools productId={product.id} hasUnsaved={hasUnsaved} />
       </>
     ),
     notes: <ProductNotes product={product} />,
@@ -126,9 +127,7 @@ export function ProductEditor({
         isBusy={isTakingOff || newestVersion.isReading}
         onSubmit={save}
       />
-      <UnsavedGuard
-        hasUnsaved={isDirty || hasStockChanges || photos.hasChanges}
-      />
+      <UnsavedGuard hasUnsaved={hasUnsaved} />
       <PublishQuestion isOpen={question.isAsking} onAnswer={question.reply} />
     </>
   )

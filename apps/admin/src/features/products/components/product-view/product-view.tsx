@@ -6,6 +6,8 @@ import { useProduct } from '../../hooks'
 import type { ProductViewProps } from '../../types'
 import { ProductEditor } from '../product-editor'
 import { ProductNotFound } from '../product-not-found'
+import { ProductSheet } from '../product-sheet'
+import styles from './product-view.module.css'
 
 export function ProductView({ id }: ProductViewProps) {
   const viewRef = useRef<HTMLDivElement>(null)
@@ -29,9 +31,18 @@ export function ProductView({ id }: ProductViewProps) {
       label="Back to products"
     >
       {base && product && (
-        <Page heading={product.name}>
-          <ProductEditor base={base} product={product} onBaseChange={setBase} />
-        </Page>
+        <>
+          <div className={styles.screenOnly}>
+            <Page heading={product.name}>
+              <ProductEditor
+                base={base}
+                product={product}
+                onBaseChange={setBase}
+              />
+            </Page>
+          </div>
+          <ProductSheet product={product} />
+        </>
       )}
       {!base && (
         <RecordPending

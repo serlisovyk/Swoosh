@@ -107,7 +107,7 @@
 
 @media (width < 1024px) {
   :global(html):has(.actions) {
-    --covered-height: 360px;
+    --covered-height: 440px;
 
     scroll-padding-bottom: var(--covered-height);
   }
