@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Heading, Rating } from '@swoosh/ui'
-import { readEnv } from '@/shared/config'
+import { SiteLink } from '@/shared/components'
 import { formatDateTime } from '@/shared/utils'
 import { NAMELESS_AUTHOR } from '../../constants'
 import type { ReviewCardProps } from '../../types'
@@ -18,7 +18,6 @@ export function ReviewCard({
 
   const headingId = useId()
   const pendingNoteId = useId()
-  const { webUrl } = readEnv()
 
   const isChangedSince = updatedAt !== createdAt
 
@@ -35,14 +34,9 @@ export function ReviewCard({
         </p>
       )}
       <Heading level={2} id={headingId} className={styles.product}>
-        <a
-          href={`${webUrl}/products/${product.slug}`}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
+        <SiteLink path={`/products/${product.slug}`} className={styles.link}>
           {product.name}
-        </a>
+        </SiteLink>
       </Heading>
       <div className={styles.meta}>
         <Rating value={rating} />

@@ -1,4 +1,4 @@
-import { readEnv } from '@/shared/config'
+import { SiteLink } from '@/shared/components'
 import { useIsGuest } from '@/shared/session'
 import {
   DRAFT_NOTE,
@@ -11,7 +11,6 @@ import styles from './product-notes.module.css'
 
 export function ProductNotes({ product }: ProductNotesProps) {
   const isGuest = useIsGuest()
-  const { webUrl } = readEnv()
 
   const publishedAt = product?.publishedAt
 
@@ -27,14 +26,9 @@ export function ProductNotes({ product }: ProductNotesProps) {
       </p>
       {product && publishedAt && (
         <p>
-          <a
-            href={`${webUrl}/products/${product.slug}`}
-            className={styles.link}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <SiteLink path={`/products/${product.slug}`} className={styles.link}>
             Open on the site
-          </a>
+          </SiteLink>
         </p>
       )}
     </>

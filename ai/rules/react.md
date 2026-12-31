@@ -66,6 +66,9 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   page of the new list in a transition.
 - The parameters of the catalog are read and built by `utils/catalog-address` of `features/catalog`;
   a value that fails its check is dropped. Another page links to a category by `ROUTES.CATEGORY`.
+- A link of the panel is `AppLink`, also for `mailto:`, `tel:` and an outside address; one that
+  opens a page of the storefront is `SiteLink` with its `path`. The linter refuses a bare `<a>`
+  there.
 
 ## Requests
 
@@ -188,7 +191,7 @@ Why: [the decision](../decisions/2026-12-23-storefront-data.md).
 
 ## Accessibility
 
-- Real elements: `<button>` for an action, `<a>` for navigation. A `div` with `onClick` is a
+- Real elements: `<button>` for an action, a link for navigation. A `div` with `onClick` is a
   mistake.
 - Every field has a visible label; every other control has a name from its text or `aria-label`.
 - A field with an error has `aria-invalid` and points to its message, which stands under the field.

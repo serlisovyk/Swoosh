@@ -1,5 +1,4 @@
-import { Thumbnail } from '@/shared/components'
-import { readEnv } from '@/shared/config'
+import { SiteLink, Thumbnail } from '@/shared/components'
 import { toArticleState } from '../../utils'
 import { ARTICLE_STATE } from '../../constants'
 import type { ArticleCellProps } from '../../types'
@@ -7,7 +6,6 @@ import styles from './title-cell.module.css'
 
 export function TitleCell({ article }: ArticleCellProps) {
   const { title, slug, publishedAt, cover } = article
-  const { webUrl } = readEnv()
 
   const isOnSite = toArticleState(publishedAt) === ARTICLE_STATE.PUBLISHED
 
@@ -15,14 +13,9 @@ export function TitleCell({ article }: ArticleCellProps) {
     <div className={styles.article}>
       <Thumbnail url={cover?.sizes[0]?.url} />
       {isOnSite && (
-        <a
-          href={`${webUrl}/blog/${slug}`}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
+        <SiteLink path={`/blog/${slug}`} className={styles.link}>
           {title}
-        </a>
+        </SiteLink>
       )}
       {!isOnSite && <span className={styles.title}>{title}</span>}
     </div>

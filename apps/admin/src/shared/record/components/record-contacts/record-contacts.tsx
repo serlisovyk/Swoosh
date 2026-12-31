@@ -1,3 +1,4 @@
+import { AppLink } from '@/shared/components'
 import type { RecordContactsProps } from '../../types'
 import styles from './record-contacts.module.css'
 
@@ -7,13 +8,13 @@ export function RecordContacts({ name, email, phone }: RecordContactsProps) {
   return (
     <>
       <p>{name}</p>
-      <a href={`mailto:${address}`} className={styles.link}>
+      <AppLink href={`mailto:${address}`} className={styles.link}>
         {email}
-      </a>
+      </AppLink>
       {phone && (
-        <a href={`tel:${phone}`} className={styles.link}>
+        <AppLink href={`tel:${phone}`} className={styles.link}>
           {phone}
-        </a>
+        </AppLink>
       )}
     </>
   )

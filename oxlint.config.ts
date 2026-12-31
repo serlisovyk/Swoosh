@@ -88,6 +88,16 @@ export default defineConfig({
         ],
       },
     },
+    {
+      files: ['apps/admin/**/*.{ts,tsx}'],
+      plugins: ['react'],
+      rules: {
+        'react/forbid-elements': [
+          'error',
+          { forbid: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a'] },
+        ],
+      },
+    },
     { files: ['apps/web/**/*.{ts,tsx}'], plugins: ['nextjs'] },
     {
       files: ['packages/ui/src/components/select/**/*.tsx'],
