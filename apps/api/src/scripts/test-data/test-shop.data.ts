@@ -59,6 +59,22 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
       summary: 'An article of the test shop.',
       paragraphs: ['The browser tests walk through this shop.'],
     },
+    {
+      title: 'Care in spring',
+      cover: 'meadow-runner-1',
+      topic: 'TIPS',
+      publishedAt: null,
+      summary: 'A draft that a test of the desktop publishes.',
+      paragraphs: ['The browser tests publish this article.'],
+    },
+    {
+      title: 'Care in winter',
+      cover: 'meadow-runner-1',
+      topic: 'REVIEWS',
+      publishedAt: null,
+      summary: 'A draft that a test of the phone publishes.',
+      paragraphs: ['The browser tests publish this article.'],
+    },
   ],
   admin: {
     email: 'test-admin@example.com',
