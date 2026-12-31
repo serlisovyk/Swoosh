@@ -15,11 +15,9 @@ export class AuthRepository {
 
   async insertSession(
     row: NewSessionRow,
-    transaction?: Transaction,
+    transaction: Transaction,
   ): Promise<void> {
-    const executor = transaction ?? this.databaseService.db
-
-    await executor.insert(sessions).values(row)
+    await transaction.insert(sessions).values(row)
   }
 
   async deleteSession(tokenHash: string): Promise<void> {

@@ -22,6 +22,7 @@ import {
   startInTurnWhileLocked,
   startWhileLocked,
   startWhileUsersAreReadOnly,
+  waitForLockWaits,
 } from '@tests/support/utils/database.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
@@ -286,6 +287,28 @@ describe('joining the staff by an invitation', () => {
     expect(await findAccounts()).toMatchObject([
       { name: 'Jenny', role: 'MANAGER', isConfirmed: true },
     ])
+  })
+
+  test('ends the session of a registration that is not over yet', async () => {
+    const holder = await database.db.$client.connect()
+    await holder.query('begin; lock table pgboss.job in share mode')
+
+    const registration = registerCustomer(app, INVITEE.email, OLD_PASSWORD)
+
+    try {
+      await waitForLockWaits(database.db, 1)
+
+      expect(await accept()).toEqual(ACCEPTED)
+    } finally {
+      await holder.query('commit')
+
+      holder.release()
+    }
+
+    const buyer = await registration
+
+    expect(buyer).not.toBe('')
+    expect(await readMe(buyer)).toMatchObject(refusal('UNAUTHORIZED'))
   })
 
   test('leaves a role of the staff that the account has', async () => {

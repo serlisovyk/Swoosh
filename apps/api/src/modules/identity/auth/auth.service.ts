@@ -50,13 +50,23 @@ export class AuthService {
   }
 
   async register(input: NewUserInput): Promise<SignIn> {
-    const user = await this.usersService.create(input, USER_ROLE.USER)
+    const signIn = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const user = await this.usersService.create(
+          input,
+          USER_ROLE.USER,
+          transaction,
+        )
 
-    await this.queueConfirmationLetter(user.id)
+        return this.openSession(user, transaction)
+      },
+    )
+
+    await this.queueConfirmationLetter(signIn.user.id)
 
     await this.queueRegistrationMessage()
 
-    return this.openSession(user)
+    return signIn
   }
 
   async openAccount(
@@ -176,7 +186,7 @@ export class AuthService {
 
   private async openSession(
     user: User,
-    transaction?: Transaction,
+    transaction: Transaction,
   ): Promise<SignIn> {
     const token = createToken()
     const expiresAt = new Date(Date.now() + seconds(SESSION_LIFETIME_SECONDS))

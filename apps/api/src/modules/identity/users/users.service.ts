@@ -34,14 +34,14 @@ export class UsersService {
   async create(
     { password, ...details }: NewUserInput,
     role: UserRole,
+    transaction?: Transaction,
   ): Promise<User> {
     const passwordHash = await this.hashPassword(password)
 
-    const user = await this.usersRepository.insert({
-      ...details,
-      passwordHash,
-      role,
-    })
+    const user = await this.usersRepository.insert(
+      { ...details, passwordHash, role },
+      transaction,
+    )
 
     if (!user) {
       throw new ValidationException({ email: FIELD_ERROR_CODE.TAKEN })
