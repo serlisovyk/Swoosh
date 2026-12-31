@@ -1,0 +1,5 @@
+mutation InviteStaffMember($input: InviteStaffMemberInput!) {
+  inviteStaffMember(input: $input) {
+    ...StaffInvitationFields
+  }
+}

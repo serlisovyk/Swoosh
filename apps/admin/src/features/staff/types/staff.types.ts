@@ -44,6 +44,39 @@ export interface StaffActionsProps {
   onChangeRole: ChangeStaffRole
 }
 
+export type ShowAccount = (email: string, role: UserRole) => Promise<void>
+
+export type FoundAccount = (account: StaffAccount, role: UserRole) => void
+
+export interface InviteValues {
+  name: string
+  email: string
+  role: UserRole
+}
+
+export interface InviteFieldsParts {
+  takenEmail: string | undefined
+  isSearching: boolean
+  onChangeRole: ShowAccount
+}
+
+export interface InviteSaveParts {
+  reload: () => Promise<void>
+  onSaved: () => void
+}
+
+export interface TakenAccountParts {
+  onClose: () => void
+  onFound: FoundAccount
+}
+
+export interface InviteDialogProps {
+  isOpen: boolean
+  reload: () => Promise<void>
+  onClose: () => void
+  onFound: FoundAccount
+}
+
 export interface RoleValues {
   role: UserRole
 }

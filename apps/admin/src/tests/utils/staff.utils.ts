@@ -66,7 +66,8 @@ export function stubStaffApi(role: UserRole | null = UserRole.ADMIN) {
   const api = stubApi()
   const account = { role }
 
-  const staff = jest.fn<(variables: unknown) => ApiAnswer>()
+  const staff =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
   const invitations = jest.fn<() => ApiAnswer | Promise<ApiAnswer>>()
 
   const change =
