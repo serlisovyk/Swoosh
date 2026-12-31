@@ -9,7 +9,6 @@ import {
   sql,
   type SQL,
 } from 'drizzle-orm'
-import { PICKUP_SHOPS } from '@swoosh/shared'
 import type { CatalogPhoto } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
@@ -84,29 +83,33 @@ export function toListOrder(sort?: OrderSort | null): SQL[] {
   return orderBySort[sort]
 }
 
-export function toOrderShop({
-  shopName,
-  shopAddress,
-}: OrderRow): OrderShop | undefined {
+export function toOrderShop(
+  { shopId, shopName, shopAddress }: OrderRow,
+  hoursByShopId: Map<string, string>,
+): OrderShop | undefined {
   if (!shopName || !shopAddress) return
 
-  const pickupShop = PICKUP_SHOPS.find(({ name }) => name === shopName)
+  const openingHours = shopId ? hoursByShopId.get(shopId) : undefined
 
   return {
     name: shopName,
     address: shopAddress,
-    openingHours: pickupShop?.openingHours ?? null,
+    openingHours: openingHours ?? null,
   }
 }
 
-export function toOrder({ order, items }: OrderWithItems): Order {
+export function toOrder(
+  { order, items }: OrderWithItems,
+  hoursByShopId: Map<string, string>,
+): Order {
   const lines = items.map(toOrderItem)
 
-  return { ...toOrderFields(order, items), items: lines }
+  return { ...toOrderFields(order, items, hoursByShopId), items: lines }
 }
 
 export function toOrderDetails(
   { order, items }: OrderWithItems,
+  hoursByShopId: Map<string, string>,
   slugByProductId: Map<string, string>,
   photoByProductId: Map<string, CatalogPhoto | null>,
 ): OrderDetails {
@@ -127,7 +130,7 @@ export function toOrderDetails(
   const { cancellationReason } = order
 
   return {
-    ...toOrderFields(order, items),
+    ...toOrderFields(order, items, hoursByShopId),
     items: lines,
     address,
     cancellationReason,
@@ -180,11 +183,15 @@ export function toOrdersWithItems(
   }))
 }
 
-function toOrderFields(order: OrderRow, items: OrderItemRow[]) {
+function toOrderFields(
+  order: OrderRow,
+  items: OrderItemRow[],
+  hoursByShopId: Map<string, string>,
+) {
   const { note, noteVersion, cancellationReason, ...fields } = order
   const { promoDiscount, deliveryPrice } = fields
 
-  const shop = toOrderShop(order) ?? null
+  const shop = toOrderShop(order, hoursByShopId) ?? null
 
   const sums = toOrderSums(items, promoDiscount, deliveryPrice)
 

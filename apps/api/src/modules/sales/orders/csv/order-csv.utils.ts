@@ -7,7 +7,7 @@ import {
 } from '@swoosh/shared'
 import type { CsvSeparator, CsvValue } from '@/shared/types'
 import { markAsText, toCsv, toCsvTime } from '@/shared/utils'
-import { toOrderShop, toOrderSums } from '../orders.utils'
+import { toOrderSums } from '../orders.utils'
 import { ORDERS_CSV_HEADINGS } from '../orders.constants'
 import type { OrderItemRow, OrderRow, OrderWithItems } from '../orders.types'
 
@@ -56,9 +56,9 @@ function toCsvRow({ order, items }: OrderWithItems): CsvValue[] {
 }
 
 function toPlace(order: OrderRow): string {
-  const shop = toOrderShop(order)
+  const { shopName, shopAddress } = order
 
-  if (shop) return `${shop.name}, ${shop.address}`
+  if (shopName && shopAddress) return `${shopName}, ${shopAddress}`
 
   return toAddressLine(order)
 }

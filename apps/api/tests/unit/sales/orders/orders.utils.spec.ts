@@ -61,6 +61,12 @@ describe('toPaymentStatus', () => {
   })
 })
 
+const SHOP_ID = '00000000-0000-4000-8000-000000000003'
+
+const NO_HOURS = new Map<string, string>()
+
+const HOURS = new Map([[SHOP_ID, 'Daily from 11 AM to 9 PM']])
+
 const order: OrderRow = {
   id: '00000000-0000-4000-8000-000000000001',
   number: 10_001,
@@ -102,8 +108,8 @@ const saved = { order, items: [] }
 
 describe('the note of the staff', () => {
   test.each([
-    ['of a buyer', toOrder(saved)],
-    ['with its details', toOrderDetails(saved, new Map(), new Map())],
+    ['of a buyer', toOrder(saved, NO_HOURS)],
+    ['with its details', toOrderDetails(saved, NO_HOURS, new Map(), new Map())],
   ])('is left out of the order %s', (_, result) => {
     expect(result).not.toHaveProperty('note')
     expect(result).not.toHaveProperty('noteVersion')
@@ -112,29 +118,30 @@ describe('the note of the staff', () => {
 
 describe('the reason of a cancellation', () => {
   test('is given with the details of an order', () => {
-    const details = toOrderDetails(saved, new Map(), new Map())
+    const details = toOrderDetails(saved, NO_HOURS, new Map(), new Map())
 
     expect(details.cancellationReason).toBe('The pair has run out')
   })
 
   test('is left out of the short order', () => {
-    expect(toOrder(saved)).not.toHaveProperty('cancellationReason')
+    expect(toOrder(saved, NO_HOURS)).not.toHaveProperty('cancellationReason')
   })
 })
 
 describe('the shop of an order', () => {
   test.each([
-    ['Swoosh Garden', 'Daily from 11 AM to 9 PM'],
-    ['Swoosh Old', null],
-  ])('of the name %s has the hours %s', (shopName, openingHours) => {
+    ['has the hours of its open shop', SHOP_ID, 'Daily from 11 AM to 9 PM'],
+    ['has no hours without the id of its shop', null, null],
+  ])('%s', (_name, shopId, openingHours) => {
     const details = toOrderDetails(
-      { order: { ...order, shopName }, items: [] },
+      { order: { ...order, shopId }, items: [] },
+      HOURS,
       new Map(),
       new Map(),
     )
 
     expect(details.shop).toEqual({
-      name: shopName,
+      name: 'Central',
       address: '1 Main Street',
       openingHours,
     })
@@ -142,8 +149,9 @@ describe('the shop of an order', () => {
 
   test('is left out of a courier order', () => {
     const courierOrder = { ...order, shopName: null, shopAddress: null }
+    const courierSaved = { order: courierOrder, items: [] }
 
-    expect(toOrder({ order: courierOrder, items: [] }).shop).toBeNull()
+    expect(toOrder(courierSaved, NO_HOURS).shop).toBeNull()
   })
 })
 
@@ -151,22 +159,22 @@ describe('toSentShop', () => {
   const sent: OrderRow = {
     ...order,
     status: 'SENT',
-    shopId: null,
+    shopId: SHOP_ID,
     shopName: 'Swoosh Garden',
     shopAddress: '45 Garden Street',
   }
 
-  test('gives the saved shop with the hours of the shop of that name', () => {
-    expect(toSentShop(sent)).toEqual({
+  test('gives the saved shop with the hours of that shop', () => {
+    expect(toSentShop(sent, HOURS)).toEqual({
       name: 'Swoosh Garden',
       address: '45 Garden Street',
       openingHours: 'Daily from 11 AM to 9 PM',
     })
   })
 
-  test('gives no hours of a shop that is gone', () => {
-    expect(toSentShop({ ...sent, shopName: 'Swoosh Old' })).toEqual({
-      name: 'Swoosh Old',
+  test('gives no hours of a closed shop', () => {
+    expect(toSentShop(sent, NO_HOURS)).toEqual({
+      name: 'Swoosh Garden',
       address: '45 Garden Street',
       openingHours: null,
     })
@@ -176,6 +184,6 @@ describe('toSentShop', () => {
     ['an order that is not sent', { status: 'COMPLETED' as const }],
     ['a courier order', { shopName: null, shopAddress: null }],
   ])('gives no shop for %s', (_name, changes) => {
-    expect(toSentShop({ ...sent, ...changes })).toBeUndefined()
+    expect(toSentShop({ ...sent, ...changes }, HOURS)).toBeUndefined()
   })
 })

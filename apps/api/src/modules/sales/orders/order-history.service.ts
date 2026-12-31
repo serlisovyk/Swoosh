@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ProductsService } from '@/modules/catalog/products'
 import { UsersService, type User } from '@/modules/identity/users'
+import { ShopService } from '@/modules/platform/shop'
 import { toEveryStatusCount } from '@/shared/utils'
 import { OrdersRepository } from './orders.repository'
 import type {
@@ -36,6 +37,7 @@ export class OrderHistoryService {
     private readonly ordersRepository: OrdersRepository,
     private readonly productsService: ProductsService,
     private readonly usersService: UsersService,
+    private readonly shopService: ShopService,
   ) {}
 
   sumSince(since: Date): Promise<OrderTotals> {
@@ -48,9 +50,14 @@ export class OrderHistoryService {
       toPageWindow(input),
     )
 
-    const orders = await this.loadItems(rows)
+    const [orders, hoursByShopId] = await Promise.all([
+      this.loadItems(rows),
+      this.findHours(rows),
+    ])
 
-    return { items: orders.map(toOrder), total }
+    const items = orders.map((order) => toOrder(order, hoursByShopId))
+
+    return { items, total }
   }
 
   async findOwn(user: User, id: string): Promise<OrderDetails> {
@@ -72,7 +79,9 @@ export class OrderHistoryService {
 
     if (!order) throw new NotFoundException(ORDER_NOT_FOUND_MESSAGE)
 
-    return toOrder(order)
+    const hoursByShopId = await this.findHours(rows)
+
+    return toOrder(order, hoursByShopId)
   }
 
   async findPageForGuest(input: GuestOrdersInput): Promise<GuestOrdersPage> {
@@ -134,6 +143,12 @@ export class OrderHistoryService {
     return { name: user.name, email: user.email }
   }
 
+  private findHours(rows: OrderRow[]): Promise<Map<string, string>> {
+    const shopIds = rows.map(({ shopId }) => shopId)
+
+    return this.shopService.findOpeningHours(shopIds)
+  }
+
   private async loadItems(rows: OrderRow[]): Promise<OrderWithItems[]> {
     const orderIds = rows.map(({ id }) => id)
 
@@ -149,12 +164,15 @@ export class OrderHistoryService {
       items.map(({ productId }) => productId),
     )
 
-    const [slugs, photos] = await Promise.all([
+    const [hoursByShopId, slugs, photos] = await Promise.all([
+      this.findHours(rows),
       this.productsService.findSlugsOnSale(productIds),
       this.productsService.findMainPhotos(productIds),
     ])
 
-    return orders.map((order) => toOrderDetails(order, slugs, photos))
+    return orders.map((order) =>
+      toOrderDetails(order, hoursByShopId, slugs, photos),
+    )
   }
 
   private async loadFirstDetails(rows: OrderRow[]): Promise<OrderDetails> {

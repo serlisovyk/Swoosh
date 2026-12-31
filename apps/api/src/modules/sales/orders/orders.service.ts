@@ -11,7 +11,11 @@ import {
   NOTIFICATION_EVENT,
   NotificationsService,
 } from '@/modules/platform/notifications'
-import { ShopService, type PickupShopRow } from '@/modules/platform/shop'
+import {
+  ShopService,
+  toHoursByShopId,
+  type PickupShopRow,
+} from '@/modules/platform/shop'
 import {
   CART_ITEM_STATE,
   CartCheckoutService,
@@ -76,7 +80,7 @@ export class OrdersService {
 
       const repeated = await this.findRepeated(input.requestId, transaction)
 
-      if (repeated) return toOrder(repeated)
+      if (repeated) return this.toRepeatedOrder(repeated, transaction)
 
       const shop = await this.findShop(input, transaction)
 
@@ -138,6 +142,18 @@ export class OrdersService {
     return { order, items }
   }
 
+  private async toRepeatedOrder(
+    repeated: OrderWithItems,
+    transaction: Transaction,
+  ): Promise<Order> {
+    const hoursByShopId = await this.shopService.findOpeningHours(
+      [repeated.order.shopId],
+      transaction,
+    )
+
+    return toOrder(repeated, hoursByShopId)
+  }
+
   private async checkOut(
     visitor: Visitor,
     input: OrderInput,
@@ -193,7 +209,8 @@ export class OrdersService {
     const saved = await this.ordersRepository.insert(row, lines, transaction)
 
     const account = passwordHash ? toOrderAccount(userId) : undefined
-    const letter = toOrderLetter(saved, account)
+    const hoursByShopId = toHoursByShopId(shop ? [shop] : [])
+    const letter = toOrderLetter(saved, account, hoursByShopId)
 
     await this.emailService.sendOrder(letter, transaction)
 
@@ -212,7 +229,7 @@ export class OrdersService {
 
     await this.notificationsService.add(notification, transaction)
 
-    return toOrder(saved)
+    return toOrder(saved, hoursByShopId)
   }
 
   private async openAccount(

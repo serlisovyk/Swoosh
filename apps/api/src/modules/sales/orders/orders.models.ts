@@ -63,7 +63,7 @@ export class OrderShop extends PickType(PickupShop, [
   @Field(() => String, {
     nullable: true,
     description:
-      'The opening hours of the shop of this name; null when there is no such shop any more',
+      'The opening hours of the shop as they are now; null when the shop is closed',
   })
   openingHours!: string | null
 }

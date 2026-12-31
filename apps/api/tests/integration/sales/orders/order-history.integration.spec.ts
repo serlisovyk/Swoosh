@@ -33,6 +33,8 @@ import {
   placeOrder,
   removeSalesData,
 } from '@tests/support/utils/orders.utils'
+import { CENTRAL_SHOP_ID } from '@tests/support/utils/shop.constants'
+import { restoreShopData } from '@tests/support/utils/shop.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const EMAIL = PICKUP_ORDER.email
@@ -180,7 +182,7 @@ describe('order history', () => {
   })
 
   describe('myOrder', () => {
-    test('gives the hours of the shop of a pickup while it is there', async () => {
+    test('gives the hours of the shop of a pickup while it is open', async () => {
       const cookie = await signUp()
       const id = await order({}, cookie)
 
@@ -192,11 +194,23 @@ describe('order history', () => {
         },
       })
 
-      await query(`update orders set shop_name = 'Swoosh Old'`)
+      await query(`update pickup_shops set name = 'Swoosh Park',
+        opening_hours = 'Daily from 9 AM to 8 PM' where id = '${CENTRAL_SHOP_ID}'`)
+
+      expect(await askHours()).toEqual({
+        data: {
+          myOrder: { shop: { openingHours: 'Daily from 9 AM to 8 PM' } },
+        },
+      })
+
+      await query(`update pickup_shops set closed_at = now()
+        where id = '${CENTRAL_SHOP_ID}'`)
 
       expect(await askHours()).toEqual({
         data: { myOrder: { shop: { openingHours: null } } },
       })
+
+      await restoreShopData(app)
     })
 
     test('shows the whole order with contacts and address', async () => {

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, asc, eq, isNull } from 'drizzle-orm'
+import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { pickupShops, shopSettings } from './shop.tables'
 import { PICKUP_SHOPS_LIMIT } from './shop.constants'
@@ -29,6 +29,19 @@ export class ShopRepository {
     const [shop] = await executor.select().from(pickupShops).where(isOpenShop)
 
     return shop
+  }
+
+  findOpenShopsByIds(
+    ids: string[],
+    transaction?: Transaction,
+  ): Promise<PickupShopRow[]> {
+    const executor = transaction ?? this.databaseService.db
+    const isOpenShop = and(
+      inArray(pickupShops.id, ids),
+      isNull(pickupShops.closedAt),
+    )
+
+    return executor.select().from(pickupShops).where(isOpenShop)
   }
 
   findOpenShops(): Promise<PickupShopRow[]> {

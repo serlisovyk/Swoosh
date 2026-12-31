@@ -15,19 +15,23 @@ export function toOrderAccount(userId: string | undefined): OrderAccount {
   return ORDER_ACCOUNT.TAKEN
 }
 
-export function toSentShop(order: OrderRow): LetterShop | undefined {
+export function toSentShop(
+  order: OrderRow,
+  hoursByShopId: Map<string, string>,
+): LetterShop | undefined {
   if (order.status !== ORDER_STATUS.SENT) return
 
-  return toOrderShop(order)
+  return toOrderShop(order, hoursByShopId)
 }
 
 export function toOrderLetter(
   saved: OrderWithItems,
   account: OrderAccount | undefined,
+  hoursByShopId: Map<string, string>,
 ): OrderRecipient {
   const { email, accessToken } = saved.order
 
-  const order = toOrder(saved)
+  const order = toOrder(saved, hoursByShopId)
 
   return {
     to: email,

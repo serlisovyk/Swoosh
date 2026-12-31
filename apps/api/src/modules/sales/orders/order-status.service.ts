@@ -6,6 +6,7 @@ import { ValidationException } from '@/common/validation'
 import { ProductsService } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
+import { ShopService } from '@/modules/platform/shop'
 import { PromoCodesService } from '@/modules/sales/promo-codes'
 import { OrdersRepository } from './orders.repository'
 import type { OrderStatusInput } from './orders.input'
@@ -27,6 +28,7 @@ export class OrderStatusService {
     private readonly promoCodesService: PromoCodesService,
     private readonly emailService: EmailService,
     private readonly journalService: JournalService,
+    private readonly shopService: ShopService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -125,12 +127,17 @@ export class OrderStatusService {
       paymentStatus === PAYMENT_STATUS.UNPAID &&
       !statusChangedBy
 
+    const hoursByShopId = await this.shopService.findOpeningHours(
+      [order.shopId],
+      transaction,
+    )
+
     const letter = {
       to: email,
       token: accessToken,
       number,
       status: DELIVERY_STATUS_LABELS[deliveryMethod][status],
-      shop: toSentShop(order),
+      shop: toSentShop(order, hoursByShopId),
       isPaymentOverdue,
       reason: cancellationReason,
     }
