@@ -62,6 +62,20 @@ test('creates a product in the panel, sells it and takes it off sale', async ({
 
   await expect(state).toContainText('On sale')
 
+  const sheet = page.getByRole('region', { name: 'Printed card' })
+
+  await expect(sheet).toBeHidden()
+
+  await page.emulateMedia({ media: 'print' })
+
+  await expect(sheet.getByRole('heading', { name })).toBeVisible()
+  await expect(sheet).toContainText('99.90')
+  await expect(page.getByRole('textbox')).toHaveCount(0)
+  await expect(page.getByRole('button')).toHaveCount(0)
+  await expect(page.getByRole('navigation')).toBeHidden()
+
+  await page.emulateMedia({ media: 'screen' })
+
   const address = page.url()
   const link = state.getByRole('link', { name: 'Open on the site' })
   const siteAddress = await link.getAttribute('href')
@@ -75,6 +89,23 @@ test('creates a product in the panel, sells it and takes it off sale', async ({
   await state.getByRole('button', { name: 'Take off sale' }).click()
 
   await expect(state).toContainText('Withdrawn')
+
+  await state.getByRole('link', { name: 'Duplicate' }).click()
+
+  const nameField = page.getByRole('textbox', { name: 'Name' })
+
+  await expect(nameField).toBeFocused()
+  await expect(nameField).toHaveValue(name)
+  await expect(page.getByRole('textbox', { name: 'Address' })).toHaveValue('')
+  await expect(page.getByRole('combobox', { name: 'Category' })).toContainText(
+    'Running',
+  )
+
+  await expectNoViolations(page)
+
+  await page.goBack()
+
+  await expect(heading).toHaveText(name)
 
   await page.getByRole('textbox', { name: 'Name' }).fill(`${name} changed`)
   await page.getByRole('link', { name: 'Back to products' }).click()
