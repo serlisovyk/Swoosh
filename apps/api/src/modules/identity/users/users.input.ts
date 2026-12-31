@@ -1,7 +1,10 @@
 import { Field, InputType, PickType } from '@nestjs/graphql'
 import { Transform } from 'class-transformer'
 import {
+  ArrayMaxSize,
+  ArrayUnique,
   IsEmail,
+  IsEnum,
   IsNotEmpty,
   IsOptional,
   Matches,
@@ -21,7 +24,8 @@ import { TextField } from '@/common/validation'
 import { trimText } from '@/shared/utils'
 import { AddressField } from './address-field.decorator'
 import { normalizeEmail } from './users.utils'
-import { NAME_WITHOUT_LINK_PATTERN } from './users.constants'
+import { USER_ROLE, type UserRole } from './users.enums'
+import { NAME_WITHOUT_LINK_PATTERN, ROLE_COUNT } from './users.constants'
 
 @InputType()
 export class NewUserInput {
@@ -114,4 +118,15 @@ export class UsersInput extends PaginationInput {
   @IsOptional()
   @MaxLength(EMAIL_MAX_LENGTH)
   search?: string | null
+
+  @Field(() => [USER_ROLE], {
+    nullable: true,
+    description:
+      'Only accounts with one of these roles; all users without it or with an empty list',
+  })
+  @IsOptional()
+  @ArrayMaxSize(ROLE_COUNT)
+  @ArrayUnique()
+  @IsEnum(USER_ROLE, { each: true })
+  roles?: UserRole[] | null
 }

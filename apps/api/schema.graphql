@@ -3805,6 +3805,11 @@ input UsersInput {
   """How many items a page holds"""
   pageSize: Int! = 20
 
+  """
+  Only accounts with one of these roles; all users without it or with an empty list
+  """
+  roles: [UserRole!]
+
   """A part of an email, in any case; all users without it"""
   search: String
 }

@@ -166,8 +166,10 @@ export class UsersService {
     return this.usersRepository.lockById(userId, transaction)
   }
 
-  findPage({ search, ...input }: UsersInput): Promise<Page<User>> {
-    return this.usersRepository.findPage(search, toPageWindow(input))
+  findPage({ search, roles, ...input }: UsersInput): Promise<Page<User>> {
+    const filter = { search, roles }
+
+    return this.usersRepository.findPage(filter, toPageWindow(input))
   }
 
   async updateProfile(userId: string, input: ProfileInput): Promise<User> {

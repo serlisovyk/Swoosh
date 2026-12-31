@@ -10,6 +10,7 @@ import { USER_ROLE } from './users.enums'
 import type {
   NewAddressRow,
   NewUserRow,
+  UsersFilter,
   UserWithPasswordHash,
 } from './users.types'
 
@@ -52,12 +53,15 @@ export class UsersRepository {
   }
 
   async findPage(
-    search: string | null | undefined,
+    { search, roles }: UsersFilter,
     { limit, offset }: PageWindow,
   ): Promise<Page<User>> {
-    const filter = search
+    const bySearch = search
       ? ilike(users.email, toContainsPattern(search))
       : undefined
+    const byRoles = roles?.length ? inArray(users.role, roles) : undefined
+
+    const filter = and(bySearch, byRoles)
 
     const [items, total] = await Promise.all([
       this.databaseService.db

@@ -67,6 +67,16 @@ describe('list of users', () => {
     }
   }
 
+  async function createStaffAndCustomer(): Promise<void> {
+    const users = app.get(UsersService)
+
+    await users.create(
+      { email: 'manager@example.com', password: PASSWORD },
+      USER_ROLE.MANAGER,
+    )
+    await createUsers('customer@example.com')
+  }
+
   function list(input: object = {}, as = cookie): Promise<unknown> {
     return askAs(app, as, USERS, { input })
   }
@@ -123,6 +133,53 @@ describe('list of users', () => {
 
   test.each(['', null])('takes the search %j as none', async (search) => {
     expect(await list({ search })).toEqual(page(1, ADMIN_EMAIL))
+  })
+
+  test.each([
+    [['ADMIN'], [ADMIN_EMAIL]],
+    [['MANAGER'], ['manager@example.com']],
+    [
+      ['ADMIN', 'MANAGER'],
+      ['manager@example.com', ADMIN_EMAIL],
+    ],
+  ])('gives only the accounts with the roles %j', async (roles, emails) => {
+    await createStaffAndCustomer()
+
+    expect(await list({ roles })).toEqual(page(emails.length, ...emails))
+  })
+
+  test('keeps the roles together with the search and the page', async () => {
+    await createStaffAndCustomer()
+
+    const roles = ['ADMIN', 'MANAGER']
+
+    expect(await list({ roles, search: 'manager' })).toEqual(
+      page(1, 'manager@example.com'),
+    )
+    expect(await list({ roles, page: 2, pageSize: 1 })).toEqual(
+      page(2, ADMIN_EMAIL),
+    )
+  })
+
+  test.each([[[]], [null]])('takes the roles %j as none', async (roles) => {
+    await createStaffAndCustomer()
+
+    expect(await list({ roles })).toEqual(
+      page(3, 'customer@example.com', 'manager@example.com', ADMIN_EMAIL),
+    )
+  })
+
+  test('refuses a role given twice', async () => {
+    expect(await list({ roles: ['ADMIN', 'ADMIN'] })).toMatchObject({
+      errors: [
+        {
+          extensions: {
+            code: 'VALIDATION_FAILED',
+            fields: { roles: 'INVALID' },
+          },
+        },
+      ],
+    })
   })
 
   test.each([

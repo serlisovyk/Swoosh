@@ -14,6 +14,11 @@ export interface NewAccount {
   address?: Partial<Omit<NewAddressRow, 'userId'>>
 }
 
+export interface UsersFilter {
+  search?: string | null | undefined
+  roles?: UserRole[] | null | undefined
+}
+
 export interface UserWithPasswordHash extends User {
   passwordHash: string
 }
