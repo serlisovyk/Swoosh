@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, count, desc, eq, lte, type SQL } from 'drizzle-orm'
+import { and, count, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
 import {
   DatabaseService,
@@ -77,7 +77,7 @@ export class BlogRepository {
   ): Promise<ArticleRow | undefined> {
     const [article] = await transaction
       .update(articles)
-      .set({ ...changes, id })
+      .set({ ...changes, version: sql`${articles.version} + 1` })
       .where(eq(articles.id, id))
       .returning()
 

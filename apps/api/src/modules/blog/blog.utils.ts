@@ -1,4 +1,3 @@
-import type { JournalAction, NewJournalEntry } from '@/modules/platform/journal'
 import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
 import { ARTICLE_TOPIC } from './blog.enums'
 import type {
@@ -43,11 +42,4 @@ export function toPublicationDate(saved: Date | null): Date {
   if (saved && saved <= now) return saved
 
   return now
-}
-
-export function toArticleEntry(
-  action: JournalAction,
-  { id, title }: ArticleRow,
-): NewJournalEntry {
-  return { action, subjectId: id, subjectName: title, changes: [] }
 }

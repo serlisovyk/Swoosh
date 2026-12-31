@@ -1,13 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { DatabaseService, type Transaction } from '@/common/database'
+import { DatabaseService } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
-import { rethrowAsFieldErrors } from '@/common/validation'
+import { checkReadVersion, rethrowAsFieldErrors } from '@/common/validation'
 import type { User } from '@/modules/identity/users'
-import {
-  JOURNAL_ACTION,
-  JournalService,
-  type JournalAction,
-} from '@/modules/platform/journal'
+import { JOURNAL_ACTION, type JournalAction } from '@/modules/platform/journal'
 import { BlogRepository } from './blog.repository'
 import type {
   ArticleInput,
@@ -17,7 +13,6 @@ import type {
 import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
 import {
   toArticle,
-  toArticleEntry,
   toArticlePreviews,
   toPublicationDate,
   toTopicCounts,
@@ -31,6 +26,7 @@ import type {
   ArticleRow,
   ToPublicationDate,
 } from './blog.types'
+import { ArticlesJournalService } from './journal'
 import { ArticlePhotosService } from './photos'
 
 @Injectable()
@@ -38,7 +34,7 @@ export class BlogService {
   constructor(
     private readonly blogRepository: BlogRepository,
     private readonly articlePhotosService: ArticlePhotosService,
-    private readonly journalService: JournalService,
+    private readonly articlesJournalService: ArticlesJournalService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -97,8 +93,20 @@ export class BlogService {
           transaction,
         )
 
+        await this.articlesJournalService.record(
+          JOURNAL_ACTION.ARTICLE_CREATED,
+          inserted,
+          author,
+          transaction,
+        )
+
         if (publish) {
-          await this.recordPublication(inserted, author, transaction)
+          await this.articlesJournalService.record(
+            JOURNAL_ACTION.ARTICLE_PUBLISHED,
+            inserted,
+            author,
+            transaction,
+          )
         }
 
         return inserted
@@ -110,14 +118,21 @@ export class BlogService {
 
   async update(
     id: string,
-    { cover, photos, publish, ...changes }: UpdateArticleInput,
+    { cover, photos, publish, version, ...changes }: UpdateArticleInput,
     author: User | null,
   ): Promise<Article> {
     const row = await this.databaseService.db
       .transaction(async (transaction) => {
-        const saved = await this.blogRepository.lockById(id, transaction)
+        const before = await this.articlesJournalService.lockSnapshot(
+          id,
+          transaction,
+        )
 
-        if (!saved) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+        if (!before) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+
+        const { row: saved } = before
+
+        if (version !== undefined) checkReadVersion(saved.version, version)
 
         const publishedAt = publish
           ? toPublicationDate(saved.publishedAt)
@@ -131,11 +146,22 @@ export class BlogService {
 
         await this.articlePhotosService.save(id, { cover, photos }, transaction)
 
+        await this.articlesJournalService.recordChanges(
+          before,
+          author,
+          transaction,
+        )
+
         const isPublishedNow =
           publishedAt?.getTime() !== saved.publishedAt?.getTime()
 
         if (updated && isPublishedNow) {
-          await this.recordPublication(updated, author, transaction)
+          await this.articlesJournalService.record(
+            JOURNAL_ACTION.ARTICLE_PUBLISHED,
+            updated,
+            author,
+            transaction,
+          )
         }
 
         return updated
@@ -181,20 +207,13 @@ export class BlogService {
 
       await this.blogRepository.delete(id, transaction)
 
-      const entry = toArticleEntry(JOURNAL_ACTION.ARTICLE_DELETED, saved)
-
-      await this.journalService.add(entry, author, transaction)
+      await this.articlesJournalService.record(
+        JOURNAL_ACTION.ARTICLE_DELETED,
+        saved,
+        author,
+        transaction,
+      )
     })
-  }
-
-  private recordPublication(
-    article: ArticleRow,
-    author: User | null,
-    transaction: Transaction,
-  ): Promise<void> {
-    const entry = toArticleEntry(JOURNAL_ACTION.ARTICLE_PUBLISHED, article)
-
-    return this.journalService.add(entry, author, transaction)
   }
 
   private async changePublication(
@@ -221,9 +240,12 @@ export class BlogService {
           transaction,
         )
 
-        const entry = toArticleEntry(action, saved)
-
-        await this.journalService.add(entry, author, transaction)
+        await this.articlesJournalService.record(
+          action,
+          saved,
+          author,
+          transaction,
+        )
 
         return updated
       },

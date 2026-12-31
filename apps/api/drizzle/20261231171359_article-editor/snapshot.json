@@ -1,0 +1,100 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a302ed20-aaed-462c-b80d-94d16e485007",
+  "prevIds": [
+    "6fa8a2b4-3247-4c30-ab4a-be3972d0c175"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_action"
+      ],
+      "writes": [
+        "s|enum|public.journal_action"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "version"
+      ],
+      "writes": [
+        "s|col|public.articles.version",
+        "n|col|public.articles.version",
+        "e|col|public.articles.version"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "articles",
+        "name": "version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_action\"]",
+      "set": {
+        "values": [
+          "ORDER_STATUS_CHANGED",
+          "ORDER_PAYMENT_CHANGED",
+          "ORDER_NOTE_CHANGED",
+          "PRODUCT_CREATED",
+          "PRODUCT_CHANGED",
+          "PRODUCT_STOCK_CHANGED",
+          "INDIVIDUAL_ORDER_STATUS_CHANGED",
+          "INDIVIDUAL_ORDER_NOTE_CHANGED",
+          "INDIVIDUAL_ORDER_DELETED",
+          "CONTACT_REQUEST_STATUS_CHANGED",
+          "CONTACT_REQUEST_NOTE_CHANGED",
+          "CONTACT_REQUEST_DELETED",
+          "REVIEW_STATUS_CHANGED",
+          "CATEGORY_CREATED",
+          "CATEGORY_CHANGED",
+          "CATEGORY_DELETED",
+          "ARTICLE_PUBLISHED",
+          "ARTICLE_WITHDRAWN",
+          "ARTICLE_DELETED",
+          "ARTICLE_CREATED",
+          "ARTICLE_CHANGED",
+          "PROMO_CODE_CREATED",
+          "PROMO_CODE_CHANGED",
+          "STAFF_ROLE_CHANGED",
+          "STAFF_INVITED",
+          "STAFF_INVITATION_CANCELLED",
+          "STAFF_JOINED",
+          "SHOP_CONTACTS_CHANGED",
+          "DELIVERY_PRICES_CHANGED",
+          "PICKUP_SHOP_CREATED",
+          "PICKUP_SHOP_CHANGED"
+        ]
+      }
+    }
+  ]
+}

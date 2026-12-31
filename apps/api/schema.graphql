@@ -432,6 +432,11 @@ type Article {
 
   """The topic of the article"""
   topic: ArticleTopic!
+
+  """
+  Grows with each saved change; updateArticle takes the version that was read
+  """
+  version: Int!
 }
 
 input ArticleInput {
@@ -1260,6 +1265,12 @@ input InviteStaffMemberInput {
 
 """What was done"""
 enum JournalAction {
+  """The fields of an article of the blog were changed"""
+  ARTICLE_CHANGED
+
+  """An article of the blog was made"""
+  ARTICLE_CREATED
+
   """An article of the blog was deleted"""
   ARTICLE_DELETED
 
@@ -1414,7 +1425,7 @@ type JournalEntry {
 }
 
 """
-What of the order, the product, the request, the review, the category, the promo code, the account, the invitation or the data of the shop changed; an entry of an article or of a new pickup shop has no changes
+What of the order, the product, the request, the review, the category, the article, the promo code, the account, the invitation or the data of the shop changed
 """
 enum JournalField {
   """The street address of a pickup shop"""
@@ -1440,6 +1451,9 @@ enum JournalField {
 
   """The price of the courier, in whole cents"""
   COURIER_PRICE
+
+  """The cover of an article and its text; not kept"""
+  COVER
 
   """The text about a product; not kept"""
   DESCRIPTION
@@ -1522,7 +1536,7 @@ enum JournalField {
   """The role of an account, as UserRole"""
   ROLE
 
-  """The part of the address that names a product or a category"""
+  """The part of the address that names a product, a category or an article"""
   SLUG
 
   """
@@ -1532,6 +1546,18 @@ enum JournalField {
 
   """How many pairs of one size there are; detail names it"""
   STOCK
+
+  """The short text about an article; not kept"""
+  SUMMARY
+
+  """The text of an article; not kept"""
+  TEXT
+
+  """The title of an article"""
+  TITLE
+
+  """The topic of an article, as ArticleTopic"""
+  TOPIC
 }
 
 input JournalInput {
@@ -3832,6 +3858,11 @@ input UpdateArticleInput {
 
   """The topic of the article"""
   topic: ArticleTopic
+
+  """
+  The version of the article that was read; an article changed since is not replaced
+  """
+  version: Int
 }
 
 input UpdateCategoryInput {

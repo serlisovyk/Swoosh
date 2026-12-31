@@ -1,4 +1,5 @@
 import {
+  ARTICLE_TOPIC_LABELS,
   GENDER_LABELS,
   ORDER_STATUS_LABELS,
   PAYMENT_STATUS_LABELS,
@@ -66,6 +67,8 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.ARTICLE_PUBLISHED]: 'Article published',
   [JournalAction.ARTICLE_WITHDRAWN]: 'Article withdrawn',
   [JournalAction.ARTICLE_DELETED]: 'Article deleted',
+  [JournalAction.ARTICLE_CREATED]: 'Article created',
+  [JournalAction.ARTICLE_CHANGED]: 'Article changed',
   [JournalAction.PROMO_CODE_CREATED]: 'Promo code created',
   [JournalAction.PROMO_CODE_CHANGED]: 'Promo code changed',
   [JournalAction.STAFF_ROLE_CHANGED]: 'Role changed',
@@ -147,6 +150,11 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.ADDRESS]: 'Street address',
   [JournalField.OPENING_HOURS]: 'Opening hours',
   [JournalField.IS_OPEN]: 'Open',
+  [JournalField.TITLE]: 'Title',
+  [JournalField.TOPIC]: 'Topic',
+  [JournalField.SUMMARY]: 'Summary',
+  [JournalField.TEXT]: 'Text',
+  [JournalField.COVER]: 'Cover',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {
@@ -179,6 +187,7 @@ export const VALUE_LABELS: Partial<
   [JournalField.IS_ACTIVE]: BOOLEAN_LABELS,
   [JournalField.ROLE]: ROLE_LABELS,
   [JournalField.IS_OPEN]: BOOLEAN_LABELS,
+  [JournalField.TOPIC]: ARTICLE_TOPIC_LABELS,
 }
 
 export const PRICE_FIELDS: JournalField[] = [

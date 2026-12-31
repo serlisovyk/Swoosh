@@ -33,6 +33,7 @@ export const articles = pgTable(
     text: text().notNull(),
     topic: articleTopic().notNull().default(ARTICLE_TOPIC.ARTICLES),
     publishedAt: timestamp('published_at', { withTimezone: true }),
+    version: integer().notNull().default(1),
     createdAt: timestamp('created_at', { withTimezone: true })
       .notNull()
       .defaultNow(),

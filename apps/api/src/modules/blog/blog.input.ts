@@ -1,6 +1,7 @@
 import {
   ArgsType,
   Field,
+  Int,
   InputType,
   PartialType,
   PickType,
@@ -11,11 +12,13 @@ import {
   ArrayUnique,
   IsBoolean,
   IsEnum,
+  IsInt,
   IsNotEmpty,
   IsOptional,
   Matches,
   MaxDate,
   MaxLength,
+  Min,
   MinDate,
   ValidateIf,
   ValidateNested,
@@ -101,8 +104,19 @@ export class ArticleInput {
   publish?: boolean | null
 }
 
+@InputType({ isAbstract: true })
+class ArticleChangesInput extends ArticleInput {
+  @Field(() => Int, {
+    description:
+      'The version of the article that was read; an article changed since is not replaced',
+  })
+  @IsInt()
+  @Min(1)
+  version!: number
+}
+
 @InputType()
-export class UpdateArticleInput extends PartialType(ArticleInput, {
+export class UpdateArticleInput extends PartialType(ArticleChangesInput, {
   skipNullProperties: false,
 }) {}
 

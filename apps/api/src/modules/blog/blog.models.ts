@@ -53,6 +53,12 @@ export class ArticlePreview {
 
 @ObjectType()
 export class Article extends ArticlePreview {
+  @Field(() => Int, {
+    description:
+      'Grows with each saved change; updateArticle takes the version that was read',
+  })
+  version!: number
+
   @Field({
     description:
       'Markdown, kept as written; a picture names a photo by its fileId: ![description](fileId)',

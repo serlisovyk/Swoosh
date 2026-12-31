@@ -32,6 +32,8 @@ export const JOURNAL_ACTION = {
   ARTICLE_PUBLISHED: 'ARTICLE_PUBLISHED',
   ARTICLE_WITHDRAWN: 'ARTICLE_WITHDRAWN',
   ARTICLE_DELETED: 'ARTICLE_DELETED',
+  ARTICLE_CREATED: 'ARTICLE_CREATED',
+  ARTICLE_CHANGED: 'ARTICLE_CHANGED',
   PROMO_CODE_CREATED: 'PROMO_CODE_CREATED',
   PROMO_CODE_CHANGED: 'PROMO_CODE_CHANGED',
   STAFF_ROLE_CHANGED: 'STAFF_ROLE_CHANGED',
@@ -81,6 +83,11 @@ export const JOURNAL_FIELD = {
   ADDRESS: 'ADDRESS',
   OPENING_HOURS: 'OPENING_HOURS',
   IS_OPEN: 'IS_OPEN',
+  TITLE: 'TITLE',
+  TOPIC: 'TOPIC',
+  SUMMARY: 'SUMMARY',
+  TEXT: 'TEXT',
+  COVER: 'COVER',
 } as const
 
 export type JournalSection =
@@ -145,6 +152,10 @@ registerEnumType(JOURNAL_ACTION, {
     },
     ARTICLE_WITHDRAWN: { description: 'An article of the blog became a draft' },
     ARTICLE_DELETED: { description: 'An article of the blog was deleted' },
+    ARTICLE_CREATED: { description: 'An article of the blog was made' },
+    ARTICLE_CHANGED: {
+      description: 'The fields of an article of the blog were changed',
+    },
     PROMO_CODE_CREATED: { description: 'A promo code was made' },
     PROMO_CODE_CHANGED: {
       description: 'A promo code was changed, switched off or switched on',
@@ -176,7 +187,7 @@ registerEnumType(JOURNAL_ACTION, {
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request, the review, the category, the promo code, the account, the invitation or the data of the shop changed; an entry of an article or of a new pickup shop has no changes',
+    'What of the order, the product, the request, the review, the category, the article, the promo code, the account, the invitation or the data of the shop changed',
   valuesMap: {
     STATUS: {
       description:
@@ -196,7 +207,8 @@ registerEnumType(JOURNAL_FIELD, {
       description: 'The name of a product, of a category or of a pickup shop',
     },
     SLUG: {
-      description: 'The part of the address that names a product or a category',
+      description:
+        'The part of the address that names a product, a category or an article',
     },
     PRICE: { description: 'The price of a pair, in whole cents' },
     OLD_PRICE: { description: 'The price before the discount, in whole cents' },
@@ -248,5 +260,10 @@ registerEnumType(JOURNAL_FIELD, {
     ADDRESS: { description: 'The street address of a pickup shop' },
     OPENING_HOURS: { description: 'When a pickup shop is open, as a text' },
     IS_OPEN: { description: 'Whether a pickup shop is open' },
+    TITLE: { description: 'The title of an article' },
+    TOPIC: { description: 'The topic of an article, as ArticleTopic' },
+    SUMMARY: { description: 'The short text about an article; not kept' },
+    TEXT: { description: 'The text of an article; not kept' },
+    COVER: { description: 'The cover of an article and its text; not kept' },
   },
 })
