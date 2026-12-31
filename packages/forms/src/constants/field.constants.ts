@@ -10,6 +10,11 @@ export const DEFAULT_FIELD_MESSAGE = 'Check this field.'
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export const REPEAT_PASSWORD_MESSAGES: CodeMessages = {
+  REQUIRED: 'Repeat the password.',
+  INVALID: 'The passwords do not match.',
+}
+
 export const TYPE_MESSAGES: Partial<Record<string, CodeMessages>> = {
   [FIELD_TYPE.EMAIL]: {
     REQUIRED: 'Enter your email.',

@@ -1,11 +1,10 @@
-import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import {
-  checkName,
   checkRepeatedPassword,
-  CONSENT_FIELD,
-  NAME_MESSAGES,
+  FIELD_TYPE,
   REPEAT_PASSWORD_MESSAGES,
-} from '@/shared/forms'
+  type FormItem,
+} from '@swoosh/forms'
+import { checkName, CONSENT_FIELD, NAME_MESSAGES } from '@/shared/forms'
 import type { RegisterValues } from '../types'
 
 export const REGISTER_FIELDS: FormItem<RegisterValues>[] = [

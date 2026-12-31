@@ -1,10 +1,10 @@
-import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import {
-  checkName,
   checkRepeatedPassword,
-  NAME_MESSAGES,
+  FIELD_TYPE,
   REPEAT_PASSWORD_MESSAGES,
-} from '@/shared/forms'
+  type FormItem,
+} from '@swoosh/forms'
+import { checkName, NAME_MESSAGES } from '@/shared/forms'
 import type {
   DeleteAccountInput,
   RequestEmailChangeInput,

@@ -8,6 +8,7 @@ export type {
   ListItem,
   ListItemContext,
   RadioFieldOption,
+  RepeatedPassword,
 } from './field.types'
 export type {
   CaptchaProps,

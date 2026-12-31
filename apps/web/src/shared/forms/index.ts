@@ -1,11 +1,2 @@
-export {
-  checkMessage,
-  checkName,
-  checkRepeatedPassword,
-  checkReplyEmail,
-} from './validation'
-export {
-  CONSENT_FIELD,
-  NAME_MESSAGES,
-  REPEAT_PASSWORD_MESSAGES,
-} from './constants'
+export { checkMessage, checkName, checkReplyEmail } from './validation'
+export { CONSENT_FIELD, NAME_MESSAGES } from './constants'

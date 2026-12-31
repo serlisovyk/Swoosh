@@ -1,5 +1,9 @@
-import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
-import { checkRepeatedPassword, REPEAT_PASSWORD_MESSAGES } from '@/shared/forms'
+import {
+  checkRepeatedPassword,
+  FIELD_TYPE,
+  REPEAT_PASSWORD_MESSAGES,
+  type FormItem,
+} from '@swoosh/forms'
 import type { NewPasswordValues } from '../types'
 
 export const RESET_PASSWORD_FIELDS: FormItem<NewPasswordValues>[] = [

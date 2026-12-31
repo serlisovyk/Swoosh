@@ -1,6 +1,7 @@
 export {
   DEFAULT_FIELD_MESSAGE,
   EMAIL_PATTERN,
+  REPEAT_PASSWORD_MESSAGES,
   TYPE_MESSAGES,
 } from './field.constants'
 export { FIELD_TYPE } from './field-type.constants'
