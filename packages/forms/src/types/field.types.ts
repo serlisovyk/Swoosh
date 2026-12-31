@@ -30,6 +30,7 @@ export type FieldSchema<Values extends FieldValues> =
   | TextareaFieldSchema<Values>
   | SelectFieldSchema<Values>
   | ColorFieldSchema<Values>
+  | DateTimeFieldSchema<Values>
   | CheckboxFieldSchema<Values>
   | RadioFieldSchema<Values>
   | RatingFieldSchema<Values>
@@ -121,6 +122,13 @@ export interface ColorFieldSchema<
   type: typeof FIELD_TYPE.COLOR
   label: string
   'aria-label'?: string
+}
+
+export interface DateTimeFieldSchema<
+  Values extends FieldValues,
+> extends BaseFieldSchema<Values, string> {
+  type: typeof FIELD_TYPE.DATE_TIME
+  label: string
 }
 
 export interface CheckboxFieldSchema<

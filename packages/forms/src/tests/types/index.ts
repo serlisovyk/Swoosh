@@ -1,5 +1,6 @@
 export type {
   CheckedValues,
+  EventValues,
   OrderValues,
   PageValues,
   PaletteColor,

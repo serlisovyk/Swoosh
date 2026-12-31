@@ -1,5 +1,6 @@
 export type {
   CodeMessages,
+  DateTimeFieldSchema,
   FieldRules,
   FieldSchema,
   FormItem,
@@ -10,6 +11,7 @@ export type {
 } from './field.types'
 export type {
   CaptchaProps,
+  DateTimeFieldProps,
   ComputedContentProps,
   FormEndProps,
   FormFieldProps,

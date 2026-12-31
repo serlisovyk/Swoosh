@@ -30,6 +30,10 @@ export interface PageValues {
   address: string
 }
 
+export interface EventValues {
+  startsAt: string
+}
+
 export interface ShoeValues {
   gender: string
   shade: string

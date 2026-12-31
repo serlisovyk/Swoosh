@@ -6,6 +6,7 @@ export const FIELD_TYPE = {
   TEXTAREA: 'textarea',
   SELECT: 'select',
   COLOR: 'color',
+  DATE_TIME: 'datetime-local',
   CHECKBOX: 'checkbox',
   RADIO: 'radio',
   RATING: 'rating',

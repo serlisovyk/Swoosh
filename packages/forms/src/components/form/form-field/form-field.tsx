@@ -11,6 +11,7 @@ import {
 import { checkField, getControlProps } from '../../../utils'
 import { FIELD_TYPE } from '../../../constants'
 import type { FormFieldProps, RadioFieldOption } from '../../../types'
+import { DateTimeField } from '../date-time-field'
 import { SelectField } from '../select-field'
 
 export function FormField<Values extends FieldValues>({
@@ -19,6 +20,10 @@ export function FormField<Values extends FieldValues>({
 }: FormFieldProps<Values>) {
   if (field.type === FIELD_TYPE.SELECT) {
     return <SelectField field={field} form={form} />
+  }
+
+  if (field.type === FIELD_TYPE.DATE_TIME) {
+    return <DateTimeField field={field} form={form} />
   }
 
   const fieldProps = {

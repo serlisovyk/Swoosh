@@ -11,6 +11,7 @@ import type { FieldErrors } from '@swoosh/shared'
 import type { Button } from '@swoosh/ui'
 import type {
   ContentOfValues,
+  DateTimeFieldSchema,
   FieldSchema,
   FormItem,
   ListFieldSchema,
@@ -92,6 +93,11 @@ export interface FormFieldProps<Values extends FieldValues> {
 
 export interface SelectFieldProps<Values extends FieldValues> {
   field: SelectFieldSchema<Values>
+  form: FormParts<Values>
+}
+
+export interface DateTimeFieldProps<Values extends FieldValues> {
+  field: DateTimeFieldSchema<Values>
   form: FormParts<Values>
 }
 
