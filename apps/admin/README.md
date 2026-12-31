@@ -52,9 +52,14 @@ created first, with a filter by topic. "Publish", "Withdraw" and "Delete" each a
 publishes at once; an article that the API scheduled is marked so. A new article and a change of one
 are not there yet.
 
-The journal is another section: who changed orders, products, requests, reviews, categories and
-articles, and what, with filters by person and by section, all kept in the address. A manager reads
-orders, requests and reviews, an administrator everything.
+"Promo codes" is for administrators: every code with its discount, minimum sum, end, uses and state,
+the newest first. A dialog creates or changes one, and "Switch off" and "Switch on" work at once.
+The end is read and written by the clock of the person, and one that nobody touched is kept to the
+second. A code is never deleted, since orders may name it.
+
+The journal is another section: who changed orders, products, requests, reviews, categories,
+articles and promo codes, and what, with filters by person and by section, all kept in the address.
+A manager reads orders, requests and reviews, an administrator everything.
 
 A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
 signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
@@ -66,8 +71,8 @@ keeps the choice until "Leave", and a bar on top says so. A guest reads the same
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
 review that is not published a guest sees only the product, the stars and the dates. A guest sees
-the products, the categories and the blog, which a manager does not. The journal and the history are
-for the staff.
+the products, the categories, the blog and the promo codes without their texts, which a manager does
+not. The journal and the history are for the staff.
 
 "Download CSV" over the orders and the products saves what the search, the filters, the tab and the
 sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an
@@ -125,5 +130,6 @@ A taken port is an error for `dev` and `preview`.
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
 by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
-created, printed, sold, taken off sale and copied, and both files of CSV are downloaded. They build
-the panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
+created, printed, sold, taken off sale and copied, a promo code is made, used on the site and
+switched off, and both files of CSV are downloaded. They build the panel and serve it on port 5210.
+How to run them: [the storefront](../web/README.md).
