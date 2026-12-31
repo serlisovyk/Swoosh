@@ -54,7 +54,7 @@ async function ensureAccount(
 
 export async function seedAccounts(
   app: INestApplicationContext,
-  { admin, customer, reviewers }: DemoData,
+  { admin, customer, managers = [], reviewers }: DemoData,
   password: string | undefined,
 ): Promise<DemoAccounts> {
   const users = app.get(UsersService)
@@ -71,6 +71,10 @@ export async function seedAccounts(
     USER_ROLE.USER,
     password,
   )
+
+  for (const manager of managers) {
+    await ensureAccount(users, manager, USER_ROLE.MANAGER, password)
+  }
 
   const reviewerAccounts: User[] = []
 

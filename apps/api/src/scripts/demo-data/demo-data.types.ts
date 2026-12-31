@@ -84,6 +84,7 @@ export interface DemoData {
   articles: ArticleSeed[]
   admin: PersonSeed
   customer: PersonSeed
+  managers?: PersonSeed[]
   reviewers: PersonSeed[]
   reviews: ProductReviewsSeed[]
   pendingReviews: PendingReviewSeed[]

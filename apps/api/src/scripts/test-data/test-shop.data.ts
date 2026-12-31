@@ -82,6 +82,20 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
     lastName: 'Doe',
     phone: '10000000001',
   },
+  managers: [
+    {
+      email: 'test-manager-desktop@example.com',
+      firstName: 'Mary',
+      lastName: 'Major',
+      phone: '20000000001',
+    },
+    {
+      email: 'test-manager-phone@example.com',
+      firstName: 'John',
+      lastName: 'Roe',
+      phone: '20000000002',
+    },
+  ],
   customer: {
     email: 'test-customer@example.com',
     firstName: 'Jane',
