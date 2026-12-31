@@ -1,4 +1,4 @@
-import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
+import { FIELD_TYPE } from '@swoosh/forms'
 import { CodeWarning } from '../../components/code-warning'
 import { EndNote } from '../../components/end-note'
 import { UsesWarning } from '../../components/uses-warning'
@@ -16,17 +16,15 @@ import {
   MINIMUM_SUM_HINT,
   PROMO_CODE_MESSAGES,
 } from '../../constants'
-import type { PromoCodeFormValues, PromoCodeRow } from '../../types'
-
-type Field = FormItem<PromoCodeFormValues>
+import type { PromoCodeField, PromoCodeRow } from '../../types'
 
 export function createPromoCodeFields(
   promoCode: PromoCodeRow | undefined,
-): Field[] {
+): PromoCodeField[] {
   const savedCode = promoCode?.code
   const uses = promoCode?.uses ?? 0
 
-  const fields: Field[] = [
+  const fields: PromoCodeField[] = [
     {
       type: FIELD_TYPE.TEXT,
       name: 'code',
@@ -118,7 +116,7 @@ export function createPromoCodeFields(
 
   if (uses === 0) return fields
 
-  const note: Field = {
+  const note: PromoCodeField = {
     type: FIELD_TYPE.CONTENT,
     key: 'kept-discount',
     content: <p>{KEPT_DISCOUNT_NOTE}</p>,

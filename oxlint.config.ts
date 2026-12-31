@@ -60,6 +60,22 @@ export default defineConfig({
   },
   overrides: [
     {
+      files: ['apps/*/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
+      rules: { 'swoosh/no-types-here': 'error' },
+    },
+    {
+      files: [
+        '**/*.types.ts',
+        '**/*.enums.ts',
+        '**/*.d.ts',
+        '**/*.stories.tsx',
+        '**/*.spec.{ts,tsx}',
+        '**/src/tests/**/*.{ts,tsx}',
+        '**/generated/**/*.ts',
+      ],
+      rules: { 'swoosh/no-types-here': 'off' },
+    },
+    {
       files: ['apps/api/**/*.ts'],
       rules: {
         'typescript/consistent-type-imports': 'off',

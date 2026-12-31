@@ -3,6 +3,7 @@ import type {
   articlePhotos,
   articles,
 } from './blog.tables'
+import type { UpdateArticleInput } from './blog.input'
 import type { ArticlePhoto } from './blog.models'
 
 export type ToPublicationDate = (saved: Date | null) => Date | null
@@ -19,6 +20,8 @@ export type ArticlePreviewRow = Pick<
 export type NewArticlePhotoRow = typeof articlePhotos.$inferInsert
 
 export type ArticlePhotoRow = typeof articlePhotos.$inferSelect
+
+export type ArticlePhotosInput = Pick<UpdateArticleInput, 'cover' | 'photos'>
 
 export interface PhotoOfArticle extends ArticlePhoto {
   articleId: string

@@ -1,3 +1,4 @@
+import type { FormItem } from '@swoosh/forms'
 import type {
   GuestPromoCodesQuery,
   PromoCodesQuery,
@@ -18,6 +19,8 @@ export type PromoCodeLimits = Pick<
   ShownPromoCode,
   'isActive' | 'expiresAt' | 'maxUses' | 'uses'
 >
+
+export type PromoCodeField = FormItem<PromoCodeFormValues>
 
 export type ReloadPromoCodes = () => Promise<void>
 

@@ -2,7 +2,19 @@ import type { RuleTester } from 'oxlint/plugins-dev'
 
 type Rule = Parameters<RuleTester['run']>[1]
 
+const TYPES_MESSAGE = 'Move the type to a `*.types.ts` file.'
+
 const rules: Record<string, Rule> = {
+  'no-types-here': {
+    create: (context) => ({
+      TSTypeAliasDeclaration(node) {
+        context.report({ node, message: TYPES_MESSAGE })
+      },
+      TSInterfaceDeclaration(node) {
+        context.report({ node, message: TYPES_MESSAGE })
+      },
+    }),
+  },
   'no-export-all': {
     create: (context) => ({
       ExportAllDeclaration(node) {

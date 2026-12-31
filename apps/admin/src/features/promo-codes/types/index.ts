@@ -6,6 +6,7 @@ export type {
   EndNoteText,
   PromoCodeActionsProps,
   PromoCodeColumnsParts,
+  PromoCodeField,
   PromoCodeFormDialogProps,
   PromoCodeFormValues,
   PromoCodeSaveParts,

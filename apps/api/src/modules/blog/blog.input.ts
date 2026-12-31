@@ -96,8 +96,6 @@ export class UpdateArticleInput extends PartialType(ArticleChangesInput, {
   skipNullProperties: false,
 }) {}
 
-export type ArticlePhotosInput = Pick<UpdateArticleInput, 'cover' | 'photos'>
-
 @InputType()
 export class PublishArticleInput {
   @Field(() => Date, {
