@@ -49,8 +49,14 @@ within a few minutes.
 
 "Blog" is for administrators: every article with its cover, topic, state and date, the newest
 created first, with a filter by topic. "Publish", "Withdraw" and "Delete" each ask first. The panel
-publishes at once; an article that the API scheduled is marked so. A new article and a change of one
-are not there yet.
+publishes at once; an article that the API scheduled is marked so.
+
+"New article" and a title of the list open the editor: title, address, topic, summary, one cover
+with a description, and the text in Markdown beside its preview, on a narrow screen behind "Write"
+and "Preview". Buttons put in a heading, bold text, a link, a list and a photo; a photo is sent at
+once and lives in the text as `![description](id)`, up to twenty in an article. "Save draft" and
+"Publish" are each one request. An article changed meanwhile is not overwritten without a question,
+and leaving with unsaved changes asks first.
 
 "Promo codes" is for administrators: every code with its discount, minimum sum, end, uses and state,
 the newest first. A dialog creates or changes one, and "Switch off" and "Switch on" work at once.
@@ -81,8 +87,9 @@ keeps the choice until "Leave", and a bar on top says so. A guest reads the same
 "Hidden" in place of the buyer, searches by number only and changes nothing: the buttons of an order
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
 review that is not published a guest sees only the product, the stars and the dates. A guest sees
-the products, the categories, the blog and the promo codes without their texts, which a manager does
-not. The journal, the history and the list of the staff are for the staff.
+the products, the categories, the blog with the drafts and the text of an article, and the promo
+codes without their texts, which a manager does not. The journal, the history and the list of the
+staff are for the staff.
 
 "Download CSV" over the orders and the products saves what the search, the filters, the tab and the
 sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an

@@ -23,7 +23,9 @@ lies in `src/common` and `src/shared`.
 - The phone, the email, the pickup shops and the price of a courier, which the administrator changes
 - Online payment through Stripe Checkout, refunds, checks of payments and refunds without a
   notification
-- Articles of the blog, contact requests, individual orders and newsletter subscriptions
+- Articles of the blog, written and published in one request and changed by the version that was
+  read; any of them, drafts too, is open to anyone with its text
+- Contact requests, individual orders and newsletter subscriptions
 - Pictures uploaded straight to S3, with sizes in WebP
 - Letters, messages of a Telegram bot and cleanups as background jobs
 - Limits of calls, a captcha on registration, sign-in and checkout, one format of errors

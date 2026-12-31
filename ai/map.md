@@ -87,6 +87,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/admin/src/pages`     | One folder per page                                     |
 | `apps/admin/src/features`  | `auth`, `notifications`, `search`, one per menu section |
 | `apps/admin/src/shared`    | Apollo client, config, session, shell with the menu     |
+| `.../shared/conflict`      | A record that someone changed meanwhile                 |
 | `.../shared/csv`           | The "Download CSV" button of a list                     |
 | `.../shared/list`          | What lists share: the address, tabs, search, pages      |
 | `.../shared/photos`        | The photos of a record: choice, upload, order           |
