@@ -13,8 +13,6 @@ import {
 import type { ColorValues, ProductState, StateButtons } from '../types'
 import { GENDER_OPTIONS, PRODUCT_STATE } from './products.constants'
 
-export const PRICE_PATTERN = /^(\d+)(?:\.(\d{1,2}))?$/
-
 export const SIZE_PATTERN = /^\d+(\.\d)?$/
 
 export const SIZE_SEPARATOR_PATTERN = /[,\s]+/

@@ -5,8 +5,8 @@ import {
   RELEASE_YEAR_MAX,
   RELEASE_YEAR_MIN,
 } from '@swoosh/shared'
+import { toCents } from '@/shared/utils'
 import { checkName } from '@/shared/validation'
-import { toCents } from '../utils/price'
 import { parseSizes } from '../utils/sizes'
 import { RELEASE_YEAR_PATTERN } from '../constants'
 import type { ColorValues } from '../types'

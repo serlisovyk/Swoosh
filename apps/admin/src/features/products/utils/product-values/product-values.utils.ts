@@ -1,4 +1,5 @@
 import { ProductGender, type ProductInput } from '@/shared/graphql/generated'
+import { formatCents, toCents } from '@/shared/utils'
 import { EMPTY_COLOR } from '../../constants'
 import type {
   ColorValues,
@@ -6,7 +7,6 @@ import type {
   ProductDetailsColor,
   ProductFormValues,
 } from '../../types'
-import { formatCents, toCents } from '../price'
 import { formatSizes, parseSizes } from '../sizes'
 
 function toColorValues({ id, name, hex, sizes }: ProductDetailsColor) {
