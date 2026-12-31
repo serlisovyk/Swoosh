@@ -4,6 +4,7 @@ const jestConfig: Config = {
   roots: ['<rootDir>/src'],
   maxWorkers: '50%',
   testEnvironment: 'jsdom',
+  extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
     '\\.css$': 'identity-obj-proxy',
     '^@ui/(.*)$': '<rootDir>/src/$1',
