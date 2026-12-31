@@ -47,6 +47,7 @@ export const CART_ITEM_QUANTITY_MAX = 10
 
 export const PROMO_CODE_MAX_LENGTH = 30
 export const PROMO_CODE_USES_MAX = 1_000_000
+export const PROMO_CODE_PERCENT_MAX = 100
 
 export const SEARCH_TEXT_MIN_LENGTH = 2
 export const SEARCH_TEXT_MAX_LENGTH = 100

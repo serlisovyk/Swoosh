@@ -7,8 +7,6 @@ export const PROMO_CODE_INDEX = 'promo_codes_code_unique'
 
 export const PROMO_CODE_DISCOUNT_CHECK = 'promo_codes_discount_check'
 
-export const PROMO_CODE_PERCENT_MAX = 100
-
 export const GUEST_PROMO_CODES_LIMIT = { limit: 30, ttl: minutes(1) }
 
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([

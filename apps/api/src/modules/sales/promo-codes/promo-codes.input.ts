@@ -13,13 +13,13 @@ import {
 } from 'class-validator'
 import {
   PRICE_MAX,
+  PROMO_CODE_PERCENT_MAX,
   PROMO_CODE_MAX_LENGTH,
   PROMO_CODE_USES_MAX,
 } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { DATE_MAX, DATE_MIN } from '@/shared/constants'
 import { normalizePromoCode } from './promo-codes.utils'
-import { PROMO_CODE_PERCENT_MAX } from './promo-codes.constants'
 
 @InputType()
 export class PromoCodeInput {
