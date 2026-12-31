@@ -13,3 +13,4 @@ export type {
   ReviewsAnswerParts,
   SearchAnswerParts,
 } from './api.types'
+export type { SavedDownload } from './download.types'

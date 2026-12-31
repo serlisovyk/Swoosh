@@ -1,0 +1,15 @@
+.actions {
+  --actions-gap: 12px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--actions-gap);
+}
+
+.reason {
+  width: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}

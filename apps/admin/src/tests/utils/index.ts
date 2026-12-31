@@ -52,6 +52,7 @@ export {
   stubOrderApi,
   stubOrdersApi,
 } from './orders.utils'
+export { stubDownloads } from './downloads.utils'
 export { renderPanel } from './panel.utils'
 export { installPopoverStubs } from './popover.utils'
 export { stubScroll } from './scroll.utils'
