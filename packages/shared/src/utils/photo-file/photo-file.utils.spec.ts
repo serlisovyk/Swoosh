@@ -41,6 +41,7 @@ describe('checkPhotoFile', () => {
   test.each([
     [{ owner: 'a review', max: 2 }, 'a review has at most 2 photos.'],
     [{ owner: 'an article', max: 20 }, 'an article has at most 20 photos.'],
+    [{ owner: 'an article', max: 1 }, 'an article has at most 1 photo.'],
   ])('refuses a photo over the limit of %o', (limit, refusal) => {
     expect(checkPhotoFile(PHOTO, limit.max, limit)).toBe(refusal)
   })

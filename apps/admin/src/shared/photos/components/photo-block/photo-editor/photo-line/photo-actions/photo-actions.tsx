@@ -10,6 +10,7 @@ export function PhotoActions({
   photo,
   place,
   count,
+  isSortable,
   disabledReasonId,
   onMove,
   onMakeMain,
@@ -21,31 +22,35 @@ export function PhotoActions({
 
   return (
     <div className={styles.actions}>
-      <Button
-        variant="outline"
-        className={styles.main}
-        disabled={isDisabled || isFirst}
-        aria-label={`Make main, photo ${place}`}
-        aria-describedby={disabledReasonId}
-        onClick={() => onMakeMain(photo)}
-      >
-        Make main
-      </Button>
+      {isSortable && (
+        <Button
+          variant="outline"
+          className={styles.main}
+          disabled={isDisabled || isFirst}
+          aria-label={`Make main, photo ${place}`}
+          aria-describedby={disabledReasonId}
+          onClick={() => onMakeMain(photo)}
+        >
+          Make main
+        </Button>
+      )}
       <div className={rowButtonStyles.buttons}>
-        {MOVE_BUTTONS.map(({ direction, icon, word }) => (
-          <IconButton
-            key={direction}
-            id={toMoveButtonId(photo.key, direction)}
-            icon={icon}
-            aria-label={`Move photo ${place} ${word}`}
-            className={rowButtonStyles.button}
-            disabled={
-              isDisabled || (direction === MOVE_DIRECTION.UP ? isFirst : isLast)
-            }
-            aria-describedby={disabledReasonId}
-            onClick={() => onMove(photo, direction)}
-          />
-        ))}
+        {isSortable &&
+          MOVE_BUTTONS.map(({ direction, icon, word }) => (
+            <IconButton
+              key={direction}
+              id={toMoveButtonId(photo.key, direction)}
+              icon={icon}
+              aria-label={`Move photo ${place} ${word}`}
+              className={rowButtonStyles.button}
+              disabled={
+                isDisabled ||
+                (direction === MOVE_DIRECTION.UP ? isFirst : isLast)
+              }
+              aria-describedby={disabledReasonId}
+              onClick={() => onMove(photo, direction)}
+            />
+          ))}
         <IconButton
           id={toRemoveButtonId(photo.key)}
           icon="trash"

@@ -1,3 +1,6 @@
 export { PhotoBlock } from './components/photo-block'
-export { usePhotoPolling, usePhotos } from './hooks'
+export { PHOTO_ACCEPT, PHOTO_FILE_HINT } from './constants'
+export { usePhotoPolling, usePhotos, usePreviewRelease } from './hooks'
+export { useUploadPhotoMutation } from './queries'
+export { isFileGone } from './utils'
 export type { PhotoList, PhotoSubject } from './types'

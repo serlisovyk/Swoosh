@@ -17,7 +17,9 @@ export function PhotoAdding({ list, disabledReasonId }: PhotoAddingProps) {
   const { photos, subject, refusals, add } = list
   const isFull = photos.length >= subject.max
   const isDisabled = Boolean(disabledReasonId) || isFull
-  const fullReasonId = isFull ? fullId : undefined
+  const isSingle = subject.max === 1
+  const hasFullNote = isFull && !isSingle
+  const fullReasonId = hasFullNote ? fullId : undefined
 
   function handleChange({ target }: ChangeEvent<HTMLInputElement>) {
     add([...(target.files ?? [])])
@@ -27,7 +29,8 @@ export function PhotoAdding({ list, disabledReasonId }: PhotoAddingProps) {
   return (
     <div className={styles.adding}>
       <p className={styles.hint}>
-        {photos.length} of {subject.max}. {PHOTO_FILE_HINT}
+        {!isSingle && `${photos.length} of ${subject.max}. `}
+        {PHOTO_FILE_HINT}
       </p>
       <Button
         id={ADD_PHOTOS_ID}
@@ -37,18 +40,18 @@ export function PhotoAdding({ list, disabledReasonId }: PhotoAddingProps) {
         aria-describedby={disabledReasonId ?? fullReasonId}
         onClick={() => inputRef.current?.click()}
       >
-        Add photos
+        {subject.addLabel ?? 'Add photos'}
       </Button>
       <input
         ref={inputRef}
         type="file"
-        multiple
+        multiple={!isSingle}
         hidden
         accept={PHOTO_ACCEPT}
         aria-label={PHOTO_FILES_LABEL}
         onChange={handleChange}
       />
-      {isFull && (
+      {hasFullNote && (
         <p id={fullId} className={styles.hint}>
           {toFullMessage(subject)}
         </p>

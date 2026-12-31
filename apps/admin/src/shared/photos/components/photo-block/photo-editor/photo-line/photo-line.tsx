@@ -12,7 +12,7 @@ export function PhotoLine({
   onAltChange,
   ...actions
 }: PhotoLineProps) {
-  const { photo, place, disabledReasonId } = actions
+  const { photo, place, isSortable, disabledReasonId } = actions
   const { key, alt, url, problem } = photo
   const isDisabled = Boolean(disabledReasonId)
 
@@ -20,7 +20,7 @@ export function PhotoLine({
     <li className={styles.line}>
       <Thumbnail url={url} className={styles.picture} />
       <div className={styles.text}>
-        {place === 1 && <Badge variant="black">Main</Badge>}
+        {isSortable && place === 1 && <Badge variant="black">Main</Badge>}
         <Input
           label="Description"
           aria-label={`Description of photo ${place}`}

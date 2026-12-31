@@ -36,6 +36,7 @@ export interface PhotoSubject {
   owner: string
   name: string
   max: number
+  addLabel?: string
 }
 
 export interface AddedPhotos {
@@ -52,7 +53,7 @@ export type PhotoList = ReturnType<typeof usePhotos>
 
 export interface PhotoBlockProps {
   list: PhotoList | undefined
-  unavailableNote: string
+  unavailableNote?: string
   disabledReasonId: string | undefined
 }
 
@@ -67,6 +68,7 @@ export interface PhotoActionsProps {
   photo: ShownPhoto
   place: number
   count: number
+  isSortable: boolean
   disabledReasonId: string | undefined
   onMove: (photo: ShownPhoto, direction: MoveDirection) => void
   onMakeMain: (photo: ShownPhoto) => void

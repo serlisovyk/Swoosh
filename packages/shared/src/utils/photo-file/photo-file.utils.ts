@@ -18,5 +18,7 @@ export function checkPhotoFile(
 
   if (size > IMAGE_MAX_BYTES) return PHOTO_FILE_REFUSALS.TOO_LARGE
 
-  if (photoCount >= max) return `${owner} has at most ${max} photos.`
+  const noun = max === 1 ? 'photo' : 'photos'
+
+  if (photoCount >= max) return `${owner} has at most ${max} ${noun}.`
 }

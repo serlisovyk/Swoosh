@@ -34,6 +34,7 @@ export function PhotoEditor({ list, disabledReasonId }: PhotoEditorProps) {
               place={index + 1}
               count={photos.length}
               name={subject.name}
+              isSortable={subject.max > 1}
               disabledReasonId={disabledReasonId}
               onMove={order.handleMove}
               onMakeMain={order.handleMakeMain}
