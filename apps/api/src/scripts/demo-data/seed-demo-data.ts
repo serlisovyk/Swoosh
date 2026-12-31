@@ -37,5 +37,5 @@ export async function seedDemoData(
 
   const promoCode = await toInput(PromoCodeInput, data.promoCode)
 
-  await createMissing(() => app.get(PromoCodesService).create(promoCode))
+  await createMissing(() => app.get(PromoCodesService).create(promoCode, null))
 }

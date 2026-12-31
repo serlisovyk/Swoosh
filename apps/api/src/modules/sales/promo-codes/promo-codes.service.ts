@@ -1,17 +1,27 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
 import { FIELD_ERROR_CODE } from '@swoosh/shared'
-import type { Transaction } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors, ValidationException } from '@/common/validation'
+import type { User } from '@/modules/identity/users'
+import { JournalService } from '@/modules/platform/journal'
 import { PromoCodesRepository } from './promo-codes.repository'
 import type { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
 import type { AppliedPromoCode, PromoCode } from './promo-codes.models'
+import { toChangeEntry, toCreationEntry } from './promo-codes-journal.utils'
 import { toAppliedPromoCode } from './promo-codes.utils'
-import { FIELDS_BY_CONSTRAINT } from './promo-codes.constants'
+import {
+  FIELDS_BY_CONSTRAINT,
+  PROMO_CODE_NOT_FOUND_MESSAGE,
+} from './promo-codes.constants'
 
 @Injectable()
 export class PromoCodesService {
-  constructor(private readonly promoCodesRepository: PromoCodesRepository) {}
+  constructor(
+    private readonly promoCodesRepository: PromoCodesRepository,
+    private readonly journalService: JournalService,
+    private readonly databaseService: DatabaseService,
+  ) {}
 
   async findApplied(
     id: string,
@@ -64,19 +74,43 @@ export class PromoCodesService {
     return this.promoCodesRepository.findPage(toPageWindow(input))
   }
 
-  create(input: PromoCodeInput): Promise<PromoCode> {
-    return this.promoCodesRepository
-      .insert(input)
+  create(input: PromoCodeInput, author: User | null): Promise<PromoCode> {
+    return this.databaseService.db
+      .transaction(async (transaction) => {
+        const promoCode = await this.promoCodesRepository.insert(
+          input,
+          transaction,
+        )
+        const entry = toCreationEntry(promoCode)
+
+        await this.journalService.add(entry, author, transaction)
+
+        return promoCode
+      })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
   }
 
-  async update(id: string, input: PromoCodeInput): Promise<PromoCode> {
-    const promoCode = await this.promoCodesRepository
-      .update(id, input)
+  update(id: string, input: PromoCodeInput, author: User): Promise<PromoCode> {
+    return this.databaseService.db
+      .transaction(async (transaction) => {
+        const before = await this.promoCodesRepository.lockById(id, transaction)
+
+        const after = await this.promoCodesRepository.update(
+          id,
+          input,
+          transaction,
+        )
+
+        if (!before || !after) {
+          throw new NotFoundException(PROMO_CODE_NOT_FOUND_MESSAGE)
+        }
+
+        const entry = toChangeEntry(before, after)
+
+        if (entry) await this.journalService.add(entry, author, transaction)
+
+        return after
+      })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
-
-    if (!promoCode) throw new NotFoundException('Promo code not found')
-
-    return promoCode
   }
 }

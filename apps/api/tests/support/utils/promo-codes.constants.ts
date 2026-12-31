@@ -6,6 +6,10 @@ export const CREATE_PROMO_CODE = `mutation ($input: PromoCodeInput!) {
   createPromoCode(input: $input) { ${PROMO_CODE_FIELDS} }
 }`
 
+export const UPDATE_PROMO_CODE = `mutation ($id: ID!, $input: PromoCodeInput!) {
+  updatePromoCode(id: $id, input: $input) { ${PROMO_CODE_FIELDS} }
+}`
+
 export const PRICED_CART_FIELDS = `
   items { sizeId } subtotal discount total
   promoCode { code discount problem }

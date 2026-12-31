@@ -1,5 +1,7 @@
 import { FIELD_ERROR_CODE, type FieldErrors } from '@swoosh/shared'
 
+export const PROMO_CODE_NOT_FOUND_MESSAGE = 'Promo code not found'
+
 export const PROMO_CODE_INDEX = 'promo_codes_code_unique'
 
 export const PROMO_CODE_DISCOUNT_CHECK = 'promo_codes_discount_check'

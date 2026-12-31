@@ -72,11 +72,11 @@ export class PromoCodesRepository {
     return promoCode
   }
 
-  async insert(row: NewPromoCodeRow): Promise<PromoCodeRow> {
-    const rows = await this.databaseService.db
-      .insert(promoCodes)
-      .values(row)
-      .returning()
+  async insert(
+    row: NewPromoCodeRow,
+    transaction: Transaction,
+  ): Promise<PromoCodeRow> {
+    const rows = await transaction.insert(promoCodes).values(row).returning()
 
     return requireInsertedRow(rows, 'promo code')
   }
@@ -84,8 +84,9 @@ export class PromoCodesRepository {
   async update(
     id: string,
     changes: NewPromoCodeRow,
+    transaction: Transaction,
   ): Promise<PromoCodeRow | undefined> {
-    const [promoCode] = await this.databaseService.db
+    const [promoCode] = await transaction
       .update(promoCodes)
       .set(changes)
       .where(eq(promoCodes.id, id))

@@ -1,7 +1,8 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { CurrentUser } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { Roles, USER_ROLE } from '@/modules/identity/users'
+import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { PromoCodesService } from './promo-codes.service'
 import { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
 import { PromoCode, PromoCodesPage } from './promo-codes.models'
@@ -27,8 +28,9 @@ export class PromoCodesResolver {
   createPromoCode(
     @Args('input', { description: 'The values of the new code' })
     input: PromoCodeInput,
+    @CurrentUser() user: User,
   ): Promise<PromoCode> {
-    return this.promoCodesService.create(input)
+    return this.promoCodesService.create(input, user)
   }
 
   @Roles(USER_ROLE.ADMIN)
@@ -39,7 +41,8 @@ export class PromoCodesResolver {
     @IdArg() id: string,
     @Args('input', { description: 'The new values of the code' })
     input: PromoCodeInput,
+    @CurrentUser() user: User,
   ): Promise<PromoCode> {
-    return this.promoCodesService.update(id, input)
+    return this.promoCodesService.update(id, input, user)
   }
 }

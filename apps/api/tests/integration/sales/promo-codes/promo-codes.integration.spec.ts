@@ -18,13 +18,9 @@ import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 import {
   CREATE_PROMO_CODE,
-  PROMO_CODE_FIELDS,
+  UPDATE_PROMO_CODE,
 } from '@tests/support/utils/promo-codes.constants'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
-
-const UPDATE = `mutation ($id: ID!, $input: PromoCodeInput!) {
-  updatePromoCode(id: $id, input: $input) { ${PROMO_CODE_FIELDS} }
-}`
 
 const LIST = `query ($input: PromoCodesInput!) {
   promoCodes(input: $input) { total items { code } }
@@ -79,7 +75,7 @@ describe('the promo codes of the administrator', () => {
   }
 
   function update(id: string, input: object): Promise<unknown> {
-    return askAs(app, admin, UPDATE, { id, input })
+    return askAs(app, admin, UPDATE_PROMO_CODE, { id, input })
   }
 
   function list(input: object = {}): Promise<unknown> {
@@ -229,7 +225,10 @@ describe('the promo codes of the administrator', () => {
   test('is closed to a guest', async () => {
     const bodies = [
       await askAs(app, '', CREATE_PROMO_CODE, { input: SPRING }),
-      await askAs(app, '', UPDATE, { id: UNKNOWN_ID, input: SPRING }),
+      await askAs(app, '', UPDATE_PROMO_CODE, {
+        id: UNKNOWN_ID,
+        input: SPRING,
+      }),
       await askAs(app, '', LIST, { input: {} }),
     ]
 
