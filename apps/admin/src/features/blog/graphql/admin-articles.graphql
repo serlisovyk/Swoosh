@@ -1,0 +1,17 @@
+query AdminArticles($input: ArticlesInput!) {
+  adminArticles(input: $input) {
+    total
+    items {
+      id
+      title
+      slug
+      topic
+      publishedAt
+      cover {
+        sizes {
+          url
+        }
+      }
+    }
+  }
+}

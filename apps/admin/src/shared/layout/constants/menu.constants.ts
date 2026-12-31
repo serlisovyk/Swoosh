@@ -5,7 +5,7 @@ import type { MenuGroup, MenuViewer } from '../types'
 
 export const GUEST_VIEWER = 'GUEST'
 
-const CATALOG_VIEWERS: MenuViewer[] = [UserRole.ADMIN, GUEST_VIEWER]
+const ADMIN_SECTION_VIEWERS: MenuViewer[] = [UserRole.ADMIN, GUEST_VIEWER]
 
 export const MENU_GROUPS: MenuGroup[] = [
   {
@@ -26,13 +26,24 @@ export const MENU_GROUPS: MenuGroup[] = [
         label: 'Products',
         href: ROUTES.PRODUCTS,
         icon: 'package',
-        viewers: CATALOG_VIEWERS,
+        viewers: ADMIN_SECTION_VIEWERS,
       },
       {
         label: 'Categories',
         href: ROUTES.CATEGORIES,
         icon: 'layers',
-        viewers: CATALOG_VIEWERS,
+        viewers: ADMIN_SECTION_VIEWERS,
+      },
+    ],
+  },
+  {
+    title: 'Content',
+    links: [
+      {
+        label: 'Blog',
+        href: ROUTES.BLOG,
+        icon: 'newspaper',
+        viewers: ADMIN_SECTION_VIEWERS,
       },
     ],
   },

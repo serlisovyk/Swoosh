@@ -1,0 +1,19 @@
+.article {
+  --article-gap: 12px;
+
+  display: flex;
+  gap: var(--article-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.title {
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.link {
+  composes: title;
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  color: inherit;
+}
