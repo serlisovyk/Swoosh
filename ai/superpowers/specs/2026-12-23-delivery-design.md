@@ -1,6 +1,8 @@
 # Delivery: design
 
-MY-845. How a buyer can get an order and what it costs.
+MY-845. How a buyer can get an order and what it costs. The shops and the prices are in the database
+since [the data of the shop](2026-12-31-shop-data-design.md), which replaces what is said here about
+constants.
 
 ## Methods
 
