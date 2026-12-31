@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors } from '@/common/validation'
 import type { User } from '@/modules/identity/users'
@@ -78,9 +78,31 @@ export class BlogService {
     return this.loadArticle(row)
   }
 
-  async create(input: ArticleInput): Promise<Article> {
-    const row = await this.blogRepository
-      .insert(input)
+  async create(
+    { cover, photos, publish, ...fields }: ArticleInput,
+    author: User | null,
+  ): Promise<Article> {
+    const publishedAt = publish ? toPublicationDate(null) : null
+
+    const row = await this.databaseService.db
+      .transaction(async (transaction) => {
+        const inserted = await this.blogRepository.insert(
+          { ...fields, publishedAt },
+          transaction,
+        )
+
+        await this.articlePhotosService.save(
+          inserted.id,
+          { cover, photos },
+          transaction,
+        )
+
+        if (publish) {
+          await this.recordPublication(inserted, author, transaction)
+        }
+
+        return inserted
+      })
       .catch(rethrowAsFieldErrors(FIELDS_BY_CONSTRAINT))
 
     return this.loadArticle(row)
@@ -88,19 +110,33 @@ export class BlogService {
 
   async update(
     id: string,
-    { cover, photos, ...changes }: UpdateArticleInput,
+    { cover, photos, publish, ...changes }: UpdateArticleInput,
+    author: User | null,
   ): Promise<Article> {
     const row = await this.databaseService.db
       .transaction(async (transaction) => {
+        const saved = await this.blogRepository.lockById(id, transaction)
+
+        if (!saved) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+
+        const publishedAt = publish
+          ? toPublicationDate(saved.publishedAt)
+          : saved.publishedAt
+
         const updated = await this.blogRepository.update(
           id,
-          changes,
+          { ...changes, publishedAt },
           transaction,
         )
 
-        if (!updated) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
-
         await this.articlePhotosService.save(id, { cover, photos }, transaction)
+
+        const isPublishedNow =
+          publishedAt?.getTime() !== saved.publishedAt?.getTime()
+
+        if (updated && isPublishedNow) {
+          await this.recordPublication(updated, author, transaction)
+        }
 
         return updated
       })
@@ -149,6 +185,16 @@ export class BlogService {
 
       await this.journalService.add(entry, author, transaction)
     })
+  }
+
+  private recordPublication(
+    article: ArticleRow,
+    author: User | null,
+    transaction: Transaction,
+  ): Promise<void> {
+    const entry = toArticleEntry(JOURNAL_ACTION.ARTICLE_PUBLISHED, article)
+
+    return this.journalService.add(entry, author, transaction)
   }
 
   private async changePublication(

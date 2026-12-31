@@ -22,7 +22,7 @@ async function createArticle(
     text: toArticleText(paragraphs, []),
   })
 
-  const created = await createMissing(() => blog.create(input))
+  const created = await createMissing(() => blog.create(input, null))
 
   if (!created) return false
 
@@ -41,7 +41,7 @@ async function createArticle(
   const fileIds = photos.map(({ fileId }) => fileId)
   const text = toArticleText(paragraphs, fileIds)
 
-  await blog.update(created.id, { cover, photos, text })
+  await blog.update(created.id, { cover, photos, text }, null)
   await app.get(LocalJobsService).run()
 
   if (seed.publishedAt) {

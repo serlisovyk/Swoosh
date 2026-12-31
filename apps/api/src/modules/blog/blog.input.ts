@@ -9,6 +9,7 @@ import { Type } from 'class-transformer'
 import {
   ArrayMaxSize,
   ArrayUnique,
+  IsBoolean,
   IsEnum,
   IsNotEmpty,
   IsOptional,
@@ -16,6 +17,7 @@ import {
   MaxDate,
   MaxLength,
   MinDate,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator'
 import {
@@ -67,10 +69,7 @@ export class ArticleInput {
   @Matches(NOT_BLANK_PATTERN)
   @MaxLength(ARTICLE_TEXT_MAX_LENGTH)
   text!: string
-}
 
-@InputType({ isAbstract: true })
-class ArticleChangesInput extends ArticleInput {
   @Field(() => PhotoInput, {
     nullable: true,
     description: 'The main picture; null removes it, left out keeps it',
@@ -81,18 +80,29 @@ class ArticleChangesInput extends ArticleInput {
   cover?: PhotoInput | null
 
   @Field(() => [PhotoInput], {
+    nullable: true,
     description:
       'Every picture of the text, in order; [] removes all, left out keeps them',
   })
+  @ValidateIf((_, value) => value !== undefined)
   @ArrayMaxSize(ARTICLE_PHOTOS_MAX)
   @ArrayUnique(({ fileId }: PhotoInput) => fileId)
   @ValidateNested({ each: true })
   @Type(() => PhotoInput)
-  photos!: PhotoInput[]
+  photos?: PhotoInput[]
+
+  @Field(() => Boolean, {
+    nullable: true,
+    description:
+      'true publishes the article with this save, a published one keeps its date; false, null or left out keeps the publication',
+  })
+  @IsOptional()
+  @IsBoolean()
+  publish?: boolean | null
 }
 
 @InputType()
-export class UpdateArticleInput extends PartialType(ArticleChangesInput, {
+export class UpdateArticleInput extends PartialType(ArticleInput, {
   skipNullProperties: false,
 }) {}
 

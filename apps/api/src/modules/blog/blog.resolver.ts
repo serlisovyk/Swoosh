@@ -72,25 +72,28 @@ export class BlogResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Article, {
-    description: 'Creates an article as a draft; for administrators',
+    description:
+      'Creates an article, a draft unless publish is true; with a failed photo nothing is saved; for administrators',
   })
   createArticle(
     @Args('input', { description: 'The new article' }) input: ArticleInput,
+    @CurrentUser() user: User,
   ): Promise<Article> {
-    return this.blogService.create(input)
+    return this.blogService.create(input, user)
   }
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Article, {
     description:
-      'Changes the sent fields of an article, not its date of publication; for administrators',
+      'Changes the sent fields of an article, its publication only when publish is true; for administrators',
   })
   updateArticle(
     @IdArg() id: string,
     @Args('input', { description: 'The fields to change' })
     input: UpdateArticleInput,
+    @CurrentUser() user: User,
   ): Promise<Article> {
-    return this.blogService.update(id, input)
+    return this.blogService.update(id, input, user)
   }
 
   @Roles(USER_ROLE.ADMIN)

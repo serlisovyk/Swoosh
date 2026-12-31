@@ -435,6 +435,19 @@ type Article {
 }
 
 input ArticleInput {
+  """The main picture; null removes it, left out keeps it"""
+  cover: PhotoInput
+
+  """
+  Every picture of the text, in order; [] removes all, left out keeps them
+  """
+  photos: [PhotoInput!]
+
+  """
+  true publishes the article with this save, a published one keeps its date; false, null or left out keeps the publication
+  """
+  publish: Boolean
+
   """
   The part of the address that names the article, unique: small Latin letters, digits and single hyphens
   """
@@ -1715,7 +1728,9 @@ type Mutation {
     input: ConfirmEmailChangeInput!
   ): Boolean!
 
-  """Creates an article as a draft; for administrators"""
+  """
+  Creates an article, a draft unless publish is true; with a failed photo nothing is saved; for administrators
+  """
   createArticle(
     """The new article"""
     input: ArticleInput!
@@ -2050,7 +2065,7 @@ type Mutation {
   ): Address!
 
   """
-  Changes the sent fields of an article, not its date of publication; for administrators
+  Changes the sent fields of an article, its publication only when publish is true; for administrators
   """
   updateArticle(
     """The UUID of the record"""
@@ -3793,6 +3808,11 @@ input UpdateArticleInput {
   Every picture of the text, in order; [] removes all, left out keeps them
   """
   photos: [PhotoInput!]
+
+  """
+  true publishes the article with this save, a published one keeps its date; false, null or left out keeps the publication
+  """
+  publish: Boolean
 
   """
   The part of the address that names the article, unique: small Latin letters, digits and single hyphens

@@ -61,11 +61,11 @@ export class BlogRepository {
     return article
   }
 
-  async insert(row: NewArticleRow): Promise<ArticleRow> {
-    const rows = await this.databaseService.db
-      .insert(articles)
-      .values(row)
-      .returning()
+  async insert(
+    row: NewArticleRow,
+    transaction: Transaction,
+  ): Promise<ArticleRow> {
+    const rows = await transaction.insert(articles).values(row).returning()
 
     return requireInsertedRow(rows, 'article')
   }
@@ -73,11 +73,9 @@ export class BlogRepository {
   async update(
     id: string,
     changes: PgUpdateSetSource<typeof articles>,
-    transaction?: Transaction,
+    transaction: Transaction,
   ): Promise<ArticleRow | undefined> {
-    const executor = transaction ?? this.databaseService.db
-
-    const [article] = await executor
+    const [article] = await transaction
       .update(articles)
       .set({ ...changes, id })
       .where(eq(articles.id, id))
