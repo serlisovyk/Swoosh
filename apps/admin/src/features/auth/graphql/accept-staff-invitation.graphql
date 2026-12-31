@@ -1,0 +1,3 @@
+mutation AcceptStaffInvitation($input: AcceptStaffInvitationInput!) {
+  acceptStaffInvitation(input: $input)
+}

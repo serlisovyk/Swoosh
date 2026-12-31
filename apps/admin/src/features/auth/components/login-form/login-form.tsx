@@ -2,7 +2,7 @@ import { Form } from '@swoosh/forms'
 import { readEnv } from '@/shared/config'
 import { useLoginMutation } from '../../queries'
 import { createLoginFields } from '../../utils'
-import styles from '../../styles/login-form.module.css'
+import styles from '../../styles/auth-form.module.css'
 
 export function LoginForm() {
   const { login } = useLoginMutation()

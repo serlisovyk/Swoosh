@@ -2,6 +2,7 @@ import type { ApolloClient } from '@apollo/client'
 import { Navigate, type RouteObject } from 'react-router'
 import { Spinner } from '@swoosh/ui'
 import { LEAD_KIND } from '@/features/leads'
+import { AcceptInvitationPage } from '@/pages/accept-invitation-page'
 import { BlogPage } from '@/pages/blog-page'
 import { CategoriesPage } from '@/pages/categories-page'
 import { JournalPage } from '@/pages/journal-page'
@@ -70,6 +71,11 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
       element: <SignInPage />,
       errorElement: <ErrorScreen />,
       hydrateFallbackElement: <Spinner />,
+    },
+    {
+      path: ROUTES.ACCEPT_INVITATION,
+      element: <AcceptInvitationPage />,
+      errorElement: <ErrorScreen />,
     },
   ]
 }

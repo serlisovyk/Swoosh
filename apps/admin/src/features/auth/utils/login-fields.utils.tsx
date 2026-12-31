@@ -1,7 +1,7 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { AppLink } from '@/shared/components'
 import type { LoginInput } from '@/shared/graphql/generated'
-import styles from '../styles/login-form.module.css'
+import styles from '../styles/auth-form.module.css'
 
 export function createLoginFields(webUrl: string): FormItem<LoginInput>[] {
   return [

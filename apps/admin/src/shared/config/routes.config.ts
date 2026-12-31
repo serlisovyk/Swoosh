@@ -19,4 +19,5 @@ export const ROUTES = {
   MESSAGES: '/leads/messages',
   MESSAGE: (id: string) => `/leads/messages/${id}`,
   SIGN_IN: '/sign-in',
+  ACCEPT_INVITATION: '/accept-invitation',
 } as const
