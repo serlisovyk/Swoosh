@@ -38,6 +38,10 @@ Each needs a description, the first is the main one of the shop, and the order i
 buttons. They are saved with the rest of the form, and a saved photo is processed for a moment
 before the site shows it.
 
+"Duplicate" on the page of a product opens a new one filled with what is saved, without the address,
+the photos and the stock. "Print" opens the print window of the browser: a card of the saved product
+with its main photo, price, colors with sizes, description and details, without the number of pairs.
+
 "Categories" is for administrators: the list in the order of the site, moved up and down with two
 buttons, and a dialog that creates or changes one. The address follows the name of a new category
 until it is written by hand. A category with products is not deleted. The storefront shows a change
@@ -116,5 +120,5 @@ A taken port is an error for `dev` and `preview`.
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
 by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
-created, sold and taken off sale, and both files of CSV are downloaded. They build the panel and
-serve it on port 5210. How to run them: [the storefront](../web/README.md).
+created, printed, sold, taken off sale and copied, and both files of CSV are downloaded. They build
+the panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
