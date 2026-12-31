@@ -61,8 +61,15 @@ The journal is another section: who changed orders, products, requests, reviews,
 articles, promo codes and the staff, and what, with filters by person and by section, all kept in
 the address. A manager reads orders, requests and reviews, an administrator everything.
 
+"Staff" is for administrators: everyone who works in the shop, the newest account first, and above
+them the invitations that nobody has accepted yet. "Invite a person" sends a letter; for an email
+that has an account it offers to give that account the role instead. An invitation is sent again or
+cancelled, and "Change role" makes an administrator or a manager, or takes the access away. A person
+whose role changes while the panel is open gets the panel of the new role at the next request that
+the API refuses.
+
 The letter of an invitation of the staff leads to `/accept-invitation`, open without a session: the
-person sets a password there and then signs in. The section that invites is not there yet (MY-1015).
+person sets a password there and then signs in.
 
 A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
 signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
@@ -75,7 +82,7 @@ keeps the choice until "Leave", and a bar on top says so. A guest reads the same
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
 review that is not published a guest sees only the product, the stars and the dates. A guest sees
 the products, the categories, the blog and the promo codes without their texts, which a manager does
-not. The journal and the history are for the staff.
+not. The journal, the history and the list of the staff are for the staff.
 
 "Download CSV" over the orders and the products saves what the search, the filters, the tab and the
 sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an
@@ -134,5 +141,6 @@ The tests of the panel in a browser lie with those of the storefront, in `apps/w
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
 by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
 created, printed, sold, taken off sale and copied, a promo code is made, used on the site and
-switched off, and both files of CSV are downloaded. They build the panel and serve it on port 5210.
-How to run them: [the storefront](../web/README.md).
+switched off, a person is invited to the staff and a manager loses the access, and both files of CSV
+are downloaded. They build the panel and serve it on port 5210. How to run them:
+[the storefront](../web/README.md).
