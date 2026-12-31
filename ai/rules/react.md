@@ -34,7 +34,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   `className={styles.photo}`, never `styles.photo ?? ''`.
 - A blank line stands before and after a group of `useState`.
 - A handler or a `ref` callback of one line is written in place or inside the component, not as a
-  function above it.
+  function above it. A longer one is a function `handle<Action>` inside the component or in a hook,
+  never a body in the markup.
 - A component that knows nothing about the shop goes to `ui`, even when one app needs it so far. One
   that knows the shop stays in its app.
 
