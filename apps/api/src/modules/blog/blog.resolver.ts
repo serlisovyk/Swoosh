@@ -53,7 +53,7 @@ export class BlogResolver {
   @Public()
   @Query(() => ArticlesPage, {
     description:
-      'Every article, drafts and scheduled ones included, the newest created first; open to anyone, without the text',
+      'Every article, drafts and scheduled ones included, the newest created first, without the text; open to anyone',
   })
   adminArticles(
     @Args('input', { description: 'The topic and the page' })
@@ -62,9 +62,9 @@ export class BlogResolver {
     return this.blogService.findPage(input)
   }
 
-  @Roles(USER_ROLE.ADMIN)
+  @Public()
   @Query(() => Article, {
-    description: 'Any article, published or not; for administrators',
+    description: 'Any article, published or not, with its text; open to anyone',
   })
   adminArticle(@IdArg() id: string): Promise<Article> {
     return this.blogService.findById(id)

@@ -253,7 +253,7 @@ describe('editing of the blog', () => {
     ['a guest', '', 'UNAUTHORIZED'],
     ['a user', 'USER', 'FORBIDDEN'],
     ['a manager', 'MANAGER', 'FORBIDDEN'],
-  ])('keeps %s away from the text', async (_, role, code) => {
+  ])('lets %s change nothing', async (_, role, code) => {
     const id = await create(SIZES_ARTICLE)
 
     if (role) await setRole(app, role)
@@ -266,7 +266,6 @@ describe('editing of the blog', () => {
       [DELETE_ARTICLE, { id }],
       [PUBLISH_ARTICLE, { id, input: {} }],
       [WITHDRAW_ARTICLE, { id }],
-      [ADMIN_ARTICLE, { id }],
     ] as const) {
       const response = await postQuery(app, query, variables, headers)
 
@@ -284,15 +283,20 @@ describe('editing of the blog', () => {
     ['a guest', ''],
     ['a user', 'USER'],
     ['a manager', 'MANAGER'],
-  ])('shows %s the list with its drafts', async (_, role) => {
-    await create(SIZES_ARTICLE)
+  ])('shows %s the drafts with their text', async (_, role) => {
+    const id = await create(SIZES_ARTICLE)
 
     if (role) await setRole(app, role)
 
     const headers = role ? { cookie } : undefined
     const variables = { input: {} }
     const response = await postQuery(app, ADMIN_ARTICLES, variables, headers)
+    const article = await postQuery(app, ADMIN_ARTICLE, { id }, headers)
 
+    expect(await article.json()).toHaveProperty(
+      'data.adminArticle.text',
+      SIZES_ARTICLE.text,
+    )
     expect(await response.json()).toEqual({
       data: {
         adminArticles: {

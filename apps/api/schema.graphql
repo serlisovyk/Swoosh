@@ -3208,14 +3208,14 @@ input PublishArticleInput {
 }
 
 type Query {
-  """Any article, published or not; for administrators"""
+  """Any article, published or not, with its text; open to anyone"""
   adminArticle(
     """The UUID of the record"""
     id: ID!
   ): Article!
 
   """
-  Every article, drafts and scheduled ones included, the newest created first; open to anyone, without the text
+  Every article, drafts and scheduled ones included, the newest created first, without the text; open to anyone
   """
   adminArticles(
     """The topic and the page"""
