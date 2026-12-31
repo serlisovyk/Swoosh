@@ -1,6 +1,6 @@
 # The section "Staff" (MY-1015)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 Ends stage 19 of the [admin panel](2026-12-27-admin-panel-design.md). The invitations themselves are
 in [MY-1014](2026-12-31-staff-invitations-design.md). **[author]** marks a decision of the author,
