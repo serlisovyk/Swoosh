@@ -1,6 +1,6 @@
 # The data of the shop in the database (MY-1019)
 
-Date: 2026-12-31 · Status: proposed
+Date: 2026-12-31 · Status: approved
 
 The first task of stage 21 of the [admin panel](2026-12-27-admin-panel-design.md): the API. The site
 reads the data in MY-1020, the panel changes it in MY-1021. It replaces "the administrator does not
