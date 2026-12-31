@@ -1151,6 +1151,15 @@ type IndividualOrdersPage {
 
 """What was done"""
 enum JournalAction {
+  """An article of the blog was deleted"""
+  ARTICLE_DELETED
+
+  """An article of the blog was published or scheduled"""
+  ARTICLE_PUBLISHED
+
+  """An article of the blog became a draft"""
+  ARTICLE_WITHDRAWN
+
   """The name, the address or the place of a category changed"""
   CATEGORY_CHANGED
 
@@ -1255,18 +1264,18 @@ type JournalEntry {
   section: JournalSection!
 
   """
-  The UUID of the order, the product, the request, the review or the category
+  The UUID of the order, the product, the request, the review, the category or the article
   """
   subjectId: ID!
 
   """
-  The number of the order, the name of the product at that time, also for a review of it, the name of the category at that time, or when the request was sent, such as 2026-12-27 14:05 UTC
+  The number of the order, the name of the product at that time, also for a review of it, the name of the category or the title of the article at that time, or when the request was sent, such as 2026-12-27 14:05 UTC
   """
   subjectName: String!
 }
 
 """
-What of the order, the product, the request, the review or the category changed
+What of the order, the product, the request, the review or the category changed; an entry of an article has no changes
 """
 enum JournalField {
   """A reason was given; its text stays with the order"""
@@ -1351,7 +1360,7 @@ input JournalInput {
   section: JournalSection
 
   """
-  Only entries of the order, the product, the request, the review or the category of this UUID; null for all
+  Only entries of the order, the product, the request, the review, the category or the article of this UUID; null for all
   """
   subjectId: ID
 }
@@ -1366,6 +1375,7 @@ type JournalPage {
 
 """The part of the shop an entry of the journal is about"""
 enum JournalSection {
+  ARTICLES
   CATEGORIES
   ORDERS
   PRODUCTS

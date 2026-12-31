@@ -6,6 +6,7 @@ export const JOURNAL_SECTION = {
   REQUESTS: 'REQUESTS',
   REVIEWS: 'REVIEWS',
   CATEGORIES: 'CATEGORIES',
+  ARTICLES: 'ARTICLES',
 } as const
 
 export const JOURNAL_ACTION = {
@@ -25,6 +26,9 @@ export const JOURNAL_ACTION = {
   CATEGORY_CREATED: 'CATEGORY_CREATED',
   CATEGORY_CHANGED: 'CATEGORY_CHANGED',
   CATEGORY_DELETED: 'CATEGORY_DELETED',
+  ARTICLE_PUBLISHED: 'ARTICLE_PUBLISHED',
+  ARTICLE_WITHDRAWN: 'ARTICLE_WITHDRAWN',
+  ARTICLE_DELETED: 'ARTICLE_DELETED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -108,13 +112,18 @@ registerEnumType(JOURNAL_ACTION, {
       description: 'The name, the address or the place of a category changed',
     },
     CATEGORY_DELETED: { description: 'A category was deleted' },
+    ARTICLE_PUBLISHED: {
+      description: 'An article of the blog was published or scheduled',
+    },
+    ARTICLE_WITHDRAWN: { description: 'An article of the blog became a draft' },
+    ARTICLE_DELETED: { description: 'An article of the blog was deleted' },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request, the review or the category changed',
+    'What of the order, the product, the request, the review or the category changed; an entry of an article has no changes',
   valuesMap: {
     STATUS: {
       description:

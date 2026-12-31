@@ -1,7 +1,7 @@
 import { ROUTES } from '@/shared/config'
-import { JournalAction, JournalSection } from '@/shared/graphql/generated'
+import { JournalSection } from '@/shared/graphql/generated'
 import { formatDateTime } from '@/shared/utils'
-import { REQUEST_SUBJECTS } from '../../constants'
+import { LIST_SUBJECT_PATHS, REQUEST_SUBJECTS } from '../../constants'
 import type { JournalRow, SubjectLink } from '../../types'
 import { toSentAt } from '../sent-at'
 
@@ -38,12 +38,5 @@ export function toSubjectLink({
     return { label: subjectName, href: ROUTES.PRODUCT(subjectId) }
   }
 
-  const isLinkedCategory =
-    section === JournalSection.CATEGORIES &&
-    action !== JournalAction.CATEGORY_DELETED
-
-  return {
-    label: subjectName,
-    href: isLinkedCategory ? ROUTES.CATEGORIES : undefined,
-  }
+  return { label: subjectName, href: LIST_SUBJECT_PATHS[action] }
 }

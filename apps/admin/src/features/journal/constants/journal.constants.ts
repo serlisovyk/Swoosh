@@ -38,6 +38,7 @@ export const SECTION_LABELS: Record<JournalSection, string> = {
   [JournalSection.REQUESTS]: 'Requests',
   [JournalSection.REVIEWS]: 'Reviews',
   [JournalSection.CATEGORIES]: 'Categories',
+  [JournalSection.ARTICLES]: 'Articles',
 }
 
 export const ACTION_LABELS: Record<JournalAction, string> = {
@@ -58,6 +59,9 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.CATEGORY_CREATED]: 'Category created',
   [JournalAction.CATEGORY_CHANGED]: 'Category changed',
   [JournalAction.CATEGORY_DELETED]: 'Category deleted',
+  [JournalAction.ARTICLE_PUBLISHED]: 'Article published',
+  [JournalAction.ARTICLE_WITHDRAWN]: 'Article withdrawn',
+  [JournalAction.ARTICLE_DELETED]: 'Article deleted',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -78,6 +82,13 @@ export const REQUEST_SUBJECTS: Partial<Record<JournalAction, RequestSubject>> =
     [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: MESSAGE_SUBJECT,
     [JournalAction.CONTACT_REQUEST_DELETED]: { noun: MESSAGE_SUBJECT.noun },
   }
+
+export const LIST_SUBJECT_PATHS: Partial<Record<JournalAction, string>> = {
+  [JournalAction.CATEGORY_CREATED]: ROUTES.CATEGORIES,
+  [JournalAction.CATEGORY_CHANGED]: ROUTES.CATEGORIES,
+  [JournalAction.ARTICLE_PUBLISHED]: ROUTES.BLOG,
+  [JournalAction.ARTICLE_WITHDRAWN]: ROUTES.BLOG,
+}
 
 export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.STATUS]: 'Status',

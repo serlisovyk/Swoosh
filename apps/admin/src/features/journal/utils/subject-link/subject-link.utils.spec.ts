@@ -28,6 +28,23 @@ describe('toSubjectLink', () => {
     },
   )
 
+  test.each([JournalAction.ARTICLE_PUBLISHED, JournalAction.ARTICLE_WITHDRAWN])(
+    'leads from %s to the blog',
+    (action) => {
+      expect(toSubjectLink(createRow(action))).toEqual({
+        label: 'Running',
+        href: '/blog',
+      })
+    },
+  )
+
+  test('leads nowhere from a deleted article', () => {
+    expect(toSubjectLink(createRow(JournalAction.ARTICLE_DELETED))).toEqual({
+      label: 'Running',
+      href: undefined,
+    })
+  })
+
   test('leads nowhere from a deleted category', () => {
     expect(toSubjectLink(createRow(JournalAction.CATEGORY_DELETED))).toEqual({
       label: 'Running',

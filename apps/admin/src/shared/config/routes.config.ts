@@ -10,6 +10,7 @@ export const ROUTES = {
   PRODUCT_COPY: (id: string) => `/products/new?${COPY_SOURCE_PARAM}=${id}`,
   PRODUCT: (id: string) => `/products/${id}`,
   CATEGORIES: '/categories',
+  BLOG: '/blog',
   JOURNAL: '/journal',
   LEADS: '/leads',
   CUSTOM_ORDERS: '/leads/custom-orders',
