@@ -23,6 +23,8 @@ export type ReloadPromoCodes = () => Promise<void>
 
 export type EditPromoCode = (promoCode: PromoCodeRow) => void
 
+export type TogglePromoCode = (promoCode: PromoCodeRow) => Promise<void>
+
 export interface PromoCodeCellProps {
   promoCode: ShownPromoCode
 }
@@ -30,6 +32,7 @@ export interface PromoCodeCellProps {
 export interface PromoCodeColumnsParts {
   isGuest: boolean
   onEdit: EditPromoCode
+  onToggle: TogglePromoCode
 }
 
 export interface PromoCodeActionsProps extends PromoCodeColumnsParts {

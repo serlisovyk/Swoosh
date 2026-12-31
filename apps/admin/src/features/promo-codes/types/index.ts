@@ -1,6 +1,7 @@
 export type {
   CodeWarningProps,
   EditPromoCode,
+  TogglePromoCode,
   EndNoteProps,
   EndNoteText,
   PromoCodeActionsProps,

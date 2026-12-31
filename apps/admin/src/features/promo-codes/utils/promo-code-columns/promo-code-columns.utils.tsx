@@ -9,6 +9,7 @@ import { toCodeText, toDiscountText, toUsesText } from '../promo-code-text'
 export function createPromoCodeColumns({
   isGuest,
   onEdit,
+  onToggle,
 }: PromoCodeColumnsParts): TableColumn<ShownPromoCode>[] {
   return [
     {
@@ -51,6 +52,7 @@ export function createPromoCodeColumns({
           promoCode={promoCode}
           isGuest={isGuest}
           onEdit={onEdit}
+          onToggle={onToggle}
         />
       ),
     },

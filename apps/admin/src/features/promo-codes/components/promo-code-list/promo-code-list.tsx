@@ -3,9 +3,17 @@ import { Navigate } from 'react-router'
 import { Button, LoadFailure, Table } from '@swoosh/ui'
 import { ListFooter, useListAddress } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
-import { usePromoCodeDialog, usePromoCodesPage } from '../../hooks'
+import {
+  usePromoCodeDialog,
+  usePromoCodesPage,
+  usePromoCodeSwitch,
+} from '../../hooks'
 import { createPromoCodeColumns } from '../../utils'
-import { GUEST_REASON_ID, PROMO_CODES_PAGE_SIZE } from '../../constants'
+import {
+  GUEST_REASON_ID,
+  PROMO_CODES_PAGE_SIZE,
+  RESULTS_ID,
+} from '../../constants'
 import { PromoCodeFormDialog } from '../promo-code-form-dialog'
 import styles from './promo-code-list.module.css'
 
@@ -28,7 +36,13 @@ export function PromoCodeList() {
 
   const form = usePromoCodeDialog()
 
-  const columns = createPromoCodeColumns({ isGuest, onEdit: form.show })
+  const { toggle } = usePromoCodeSwitch(reload)
+
+  const columns = createPromoCodeColumns({
+    isGuest,
+    onEdit: form.show,
+    onToggle: toggle,
+  })
 
   const hasNotice = Boolean(errorMessage) || isEmpty
 
@@ -62,6 +76,7 @@ export function PromoCodeList() {
       </Button>
       <section
         ref={listRef}
+        id={RESULTS_ID}
         aria-label="Results"
         tabIndex={-1}
         className={styles.results}

@@ -10,6 +10,8 @@ import type { PromoCodeState } from '../types'
 
 export const GUEST_REASON_ID = 'guest-promo-code-reason'
 
+export const RESULTS_ID = 'promo-code-results'
+
 export const MINIMUM_SUM_HINT = 'Counts only items at full price.'
 
 export const PASSED_END_WARNING =

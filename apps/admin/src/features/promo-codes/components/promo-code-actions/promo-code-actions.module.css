@@ -1,0 +1,12 @@
+.actions {
+  --actions-gap: 8px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--actions-gap);
+  align-items: center;
+}
+
+button.switch {
+  --button-padding: 9px 12px;
+}

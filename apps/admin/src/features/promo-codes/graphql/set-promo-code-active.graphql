@@ -1,0 +1,5 @@
+mutation SetPromoCodeActive($id: ID!, $isActive: Boolean!) {
+  setPromoCodeActive(id: $id, isActive: $isActive) {
+    ...PromoCodeFields
+  }
+}
