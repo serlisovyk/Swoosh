@@ -1,4 +1,4 @@
-import { Field, Float, ID, Int, ObjectType } from '@nestjs/graphql'
+import { Field, Float, ID, Int, ObjectType, OmitType } from '@nestjs/graphql'
 import { PageModel } from '@/common/pagination'
 import { PROMO_CODE_PROBLEM, type PromoCodeProblem } from './promo-codes.enums'
 
@@ -59,6 +59,17 @@ export class PromoCode {
 export class PromoCodesPage extends PageModel {
   @Field(() => [PromoCode], { description: 'The promo codes of this page' })
   items!: PromoCode[]
+}
+
+@ObjectType()
+export class GuestPromoCode extends OmitType(PromoCode, ['code'] as const) {}
+
+@ObjectType()
+export class GuestPromoCodesPage extends PageModel {
+  @Field(() => [GuestPromoCode], {
+    description: 'The promo codes of this page, the newest first',
+  })
+  items!: GuestPromoCode[]
 }
 
 @ObjectType()

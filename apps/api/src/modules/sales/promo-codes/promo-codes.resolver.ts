@@ -1,11 +1,18 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
-import { CurrentUser } from '@/common/access'
+import { Throttle } from '@nestjs/throttler'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
 import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { PromoCodesService } from './promo-codes.service'
 import { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
-import { PromoCode, PromoCodesPage } from './promo-codes.models'
+import {
+  GuestPromoCode,
+  GuestPromoCodesPage,
+  PromoCode,
+  PromoCodesPage,
+} from './promo-codes.models'
+import { GUEST_PROMO_CODES_LIMIT } from './promo-codes.constants'
 
 @Resolver()
 export class PromoCodesResolver {
@@ -19,6 +26,18 @@ export class PromoCodesResolver {
     @Args('input', { description: 'The page to read' }) input: PromoCodesInput,
   ): Promise<Page<PromoCode>> {
     return this.promoCodesService.findPage(input)
+  }
+
+  @Public()
+  @Throttle({ default: GUEST_PROMO_CODES_LIMIT })
+  @Query(() => GuestPromoCodesPage, {
+    description:
+      'All promo codes without the codes themselves, the newest first; open to anyone',
+  })
+  guestPromoCodes(
+    @Args('input', { description: 'The page to read' }) input: PromoCodesInput,
+  ): Promise<Page<GuestPromoCode>> {
+    return this.promoCodesService.findPageForGuest(input)
   }
 
   @Roles(USER_ROLE.ADMIN)

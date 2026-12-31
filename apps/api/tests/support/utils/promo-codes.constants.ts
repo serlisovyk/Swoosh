@@ -14,6 +14,13 @@ export const SET_PROMO_CODE_ACTIVE = `mutation ($id: ID!, $isActive: Boolean!) {
   setPromoCodeActive(id: $id, isActive: $isActive) { ${PROMO_CODE_FIELDS} }
 }`
 
+export const GUEST_PROMO_CODES = `query ($input: PromoCodesInput!) {
+  guestPromoCodes(input: $input) {
+    total
+    items { id percent amount expiresAt minimumSum maxUses uses isActive }
+  }
+}`
+
 export const PRICED_CART_FIELDS = `
   items { sizeId } subtotal discount total
   promoCode { code discount problem }

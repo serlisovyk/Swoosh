@@ -971,6 +971,46 @@ type GuestOrdersPage {
   total: Int!
 }
 
+type GuestPromoCode {
+  """The whole cents taken off; null when the code takes a percent"""
+  amount: Int
+
+  """From this moment the code takes nothing; null when it does not expire"""
+  expiresAt: DateTime
+
+  """The UUID of the promo code"""
+  id: ID!
+
+  """False when the code is switched off"""
+  isActive: Boolean!
+
+  """How many orders may spend the code; null when there is no limit"""
+  maxUses: Int
+
+  """
+  The least sum of the items at full price, in whole cents; null when any sum fits
+  """
+  minimumSum: Int
+
+  """
+  The percent taken off the items at full price; null when the code takes an amount
+  """
+  percent: Int
+
+  """
+  How many orders have spent the code; a cancelled order gives its use back
+  """
+  uses: Int!
+}
+
+type GuestPromoCodesPage {
+  """The promo codes of this page, the newest first"""
+  items: [GuestPromoCode!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
 type GuestRequest {
   """When the request was sent"""
   createdAt: DateTime!
@@ -3108,6 +3148,14 @@ type Query {
     """The page to read and what to look for"""
     input: GuestOrdersInput!
   ): GuestOrdersPage!
+
+  """
+  All promo codes without the codes themselves, the newest first; open to anyone
+  """
+  guestPromoCodes(
+    """The page to read"""
+    input: PromoCodesInput!
+  ): GuestPromoCodesPage!
 
   """
   All reviews, with the text, the name and the photos of the published ones only; open to anyone

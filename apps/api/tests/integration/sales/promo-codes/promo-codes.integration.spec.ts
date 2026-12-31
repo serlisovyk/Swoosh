@@ -18,6 +18,7 @@ import { UNKNOWN_ID } from '@tests/support/utils/products.constants'
 import { registerAdmin, setRole } from '@tests/support/utils/products.utils'
 import {
   CREATE_PROMO_CODE,
+  GUEST_PROMO_CODES,
   SET_PROMO_CODE_ACTIVE,
   UPDATE_PROMO_CODE,
 } from '@tests/support/utils/promo-codes.constants'
@@ -239,6 +240,46 @@ describe('the promo codes of the administrator', () => {
     expect(body).toEqual({
       data: { promoCodes: { total: 3, items: [{ code: 'SPRING' }] } },
     })
+  })
+
+  test('lists the codes to a guest without the codes themselves', async () => {
+    await create({ ...SPRING, ...LIMITS })
+    await create({ code: 'SUMMER', amount: 500, isActive: false })
+
+    const body = await askAs(app, '', GUEST_PROMO_CODES, {
+      input: { pageSize: 1 },
+    })
+
+    expect(body).toEqual({
+      data: {
+        guestPromoCodes: {
+          total: 2,
+          items: [
+            {
+              id: await findId('SUMMER'),
+              percent: null,
+              amount: 500,
+              expiresAt: null,
+              minimumSum: null,
+              maxUses: null,
+              uses: 0,
+              isActive: false,
+            },
+          ],
+        },
+      },
+    })
+  })
+
+  test('has no code to give a guest', async () => {
+    const body = await askAs(
+      app,
+      '',
+      'query { guestPromoCodes(input: {}) { items { code } } }',
+    )
+
+    expect(body).toMatchObject({ errors: expect.any(Array) })
+    expect(body).not.toHaveProperty('data.guestPromoCodes')
   })
 
   test.each(['USER', 'MANAGER'])('is closed to the role %s', async (role) => {

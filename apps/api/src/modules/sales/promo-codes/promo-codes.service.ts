@@ -7,7 +7,11 @@ import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
 import { PromoCodesRepository } from './promo-codes.repository'
 import type { PromoCodeInput, PromoCodesInput } from './promo-codes.input'
-import type { AppliedPromoCode, PromoCode } from './promo-codes.models'
+import type {
+  AppliedPromoCode,
+  GuestPromoCode,
+  PromoCode,
+} from './promo-codes.models'
 import { toChangeEntry, toCreationEntry } from './promo-codes-journal.utils'
 import { toAppliedPromoCode } from './promo-codes.utils'
 import {
@@ -72,6 +76,10 @@ export class PromoCodesService {
   }
 
   findPage(input: PromoCodesInput): Promise<Page<PromoCode>> {
+    return this.promoCodesRepository.findPage(toPageWindow(input))
+  }
+
+  findPageForGuest(input: PromoCodesInput): Promise<Page<GuestPromoCode>> {
     return this.promoCodesRepository.findPage(toPageWindow(input))
   }
 
