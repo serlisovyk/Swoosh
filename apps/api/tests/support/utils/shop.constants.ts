@@ -6,3 +6,23 @@ export const SHOP_CONTACTS = '{ shopContacts { phone email } }'
 
 export const ADMIN_PICKUP_SHOPS =
   '{ adminPickupShops { id name address openingHours isOpen } }'
+
+export const UPDATE_SHOP_CONTACTS = `mutation ($input: ShopContactsInput!) {
+  updateShopContacts(input: $input) { phone email }
+}`
+
+export const UPDATE_DELIVERY_PRICES = `mutation ($input: DeliveryPricesInput!) {
+  updateDeliveryPrices(input: $input) { courierPrice freeCourierFrom }
+}`
+
+export const CREATE_PICKUP_SHOP = `mutation ($input: PickupShopInput!) {
+  createPickupShop(input: $input) { id name address openingHours isOpen }
+}`
+
+export const UPDATE_PICKUP_SHOP = `mutation ($id: ID!, $input: PickupShopInput!) {
+  updatePickupShop(id: $id, input: $input) { id name address openingHours isOpen }
+}`
+
+export const SET_PICKUP_SHOP_OPEN = `mutation ($id: ID!, $isOpen: Boolean!) {
+  setPickupShopOpen(id: $id, isOpen: $isOpen) { id isOpen }
+}`

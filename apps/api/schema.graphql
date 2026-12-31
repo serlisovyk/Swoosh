@@ -905,6 +905,24 @@ enum DeliveryMethod {
   PICKUP
 }
 
+type DeliveryPrices {
+  """The price of the courier in whole cents"""
+  courierPrice: Int!
+
+  """The total of the cart, in whole cents, from which the courier is free"""
+  freeCourierFrom: Int!
+}
+
+input DeliveryPricesInput {
+  """The price of the courier in whole cents, from 0"""
+  courierPrice: Int!
+
+  """
+  The sum of the items from which the courier is free, in whole cents; 0 makes it always free
+  """
+  freeCourierFrom: Int!
+}
+
 input FavoritesInput {
   """The number of the page, from 1"""
   page: Int! = 1
@@ -1731,6 +1749,12 @@ type Mutation {
     input: OrderInput!
   ): Order!
 
+  """Creates an open shop for a pickup; for the administrator"""
+  createPickupShop(
+    """The values of the new shop"""
+    input: PickupShopInput!
+  ): AdminPickupShop!
+
   """
   Creates a draft with no stock: no buyer finds it until it is published; for administrators
   """
@@ -1988,6 +2012,17 @@ type Mutation {
   ): Boolean!
 
   """
+  Closes a shop or opens it again; the last open shop can not be closed; for the administrator
+  """
+  setPickupShopOpen(
+    """The UUID of the record"""
+    id: ID!
+
+    """False closes the shop"""
+    isOpen: Boolean!
+  ): AdminPickupShop!
+
+  """
   Switches a promo code off or on and keeps its other values; for the administrator
   """
   setPromoCodeActive(
@@ -2034,6 +2069,25 @@ type Mutation {
     input: UpdateCategoryInput!
   ): Category!
 
+  """
+  Replaces the price of the courier and the sum that makes it free; placed orders keep their sums; for the administrator
+  """
+  updateDeliveryPrices(
+    """The new prices"""
+    input: DeliveryPricesInput!
+  ): DeliveryPrices!
+
+  """
+  Replaces the values of a shop; placed orders keep its name and address of their time; for the administrator
+  """
+  updatePickupShop(
+    """The UUID of the record"""
+    id: ID!
+
+    """The new values of the shop"""
+    input: PickupShopInput!
+  ): AdminPickupShop!
+
   """Changes the sent fields of a product; for administrators"""
   updateProduct(
     """The UUID of the record"""
@@ -2068,6 +2122,12 @@ type Mutation {
     """The review as it should be"""
     input: ReviewInput!
   ): OwnReview!
+
+  """Replaces the phone and the email of the shop; for the administrator"""
+  updateShopContacts(
+    """The new contacts"""
+    input: ShopContactsInput!
+  ): ShopContacts!
 
   """Makes an article a draft again; for administrators"""
   withdrawArticle(
@@ -2686,6 +2746,17 @@ type PickupShop {
   name: String!
 
   """When the shop is open, as a text to show"""
+  openingHours: String!
+}
+
+input PickupShopInput {
+  """The street address of the shop, up to 200 characters"""
+  address: String!
+
+  """The name of the shop, unique, up to 100 characters"""
+  name: String!
+
+  """When the shop is open, as one line of text up to 100 characters"""
   openingHours: String!
 }
 
@@ -3630,6 +3701,16 @@ type ShopContacts {
   email: String!
 
   """The phone of the shop"""
+  phone: String!
+}
+
+input ShopContactsInput {
+  """The email of the shop, up to 254 characters"""
+  email: String!
+
+  """
+  The phone of the shop, up to 30 characters: digits, spaces, +, -, ( and )
+  """
   phone: String!
 }
 

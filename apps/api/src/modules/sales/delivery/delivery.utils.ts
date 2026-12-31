@@ -1,10 +1,10 @@
+import type { DeliveryPrices } from '@/modules/platform/shop'
 import { DELIVERY_METHOD, type DeliveryMethod } from './delivery.enums'
-import type { DeliveryPriceRules } from './delivery.types'
 
 export function toDeliveryPrice(
   method: DeliveryMethod,
   itemsPrice: number,
-  { courierPrice, freeCourierFrom }: DeliveryPriceRules,
+  { courierPrice, freeCourierFrom }: DeliveryPrices,
 ): number {
   if (method === DELIVERY_METHOD.PICKUP) return 0
 

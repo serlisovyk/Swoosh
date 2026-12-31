@@ -1,5 +1,5 @@
 export { ShopModule } from './shop.module'
 export { ShopService } from './shop.service'
 export { toHoursByShopId } from './shop.utils'
-export { PickupShop } from './shop.models'
-export type { PickupShopRow, ShopSettingsRow } from './shop.types'
+export { DeliveryPrices, PickupShop } from './shop.models'
+export type { PickupShopRow } from './shop.types'

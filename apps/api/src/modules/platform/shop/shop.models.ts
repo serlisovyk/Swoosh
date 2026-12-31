@@ -1,4 +1,4 @@
-import { Field, ID, ObjectType } from '@nestjs/graphql'
+import { Field, ID, Int, ObjectType } from '@nestjs/graphql'
 
 @ObjectType()
 export class ShopContacts {
@@ -7,6 +7,18 @@ export class ShopContacts {
 
   @Field({ description: 'The email of the shop' })
   email!: string
+}
+
+@ObjectType()
+export class DeliveryPrices {
+  @Field(() => Int, { description: 'The price of the courier in whole cents' })
+  courierPrice!: number
+
+  @Field(() => Int, {
+    description:
+      'The total of the cart, in whole cents, from which the courier is free',
+  })
+  freeCourierFrom!: number
 }
 
 @ObjectType()
