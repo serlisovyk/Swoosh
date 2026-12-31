@@ -78,6 +78,10 @@ One `<Toaster />` stands in the layout of an app; `toast.success(text)` and `toa
 a message in it, from event handlers and effects. It moves into an open `<dialog>` by itself:
 everything outside a modal dialog is inert. A test that renders it calls `installPopoverStubs` too.
 
+`MarkdownText` draws Markdown: its headings begin at level 2, HTML stays text, and a link without an
+address is plain text. The caller draws a link with `renderLink` and gives the picture of an address
+with `renderPicture`, or nothing, and then there is no empty frame.
+
 The page `Icon` of Storybook shows every icon with its name.
 
 The package has no build: Next and Vite compile its source together with the app.

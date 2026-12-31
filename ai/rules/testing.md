@@ -1,8 +1,8 @@
 # Testing
 
 Jest runs the tests of every package; SWC compiles them, so types are checked only by `typecheck`.
-The apps start Jest with `--experimental-vm-modules`: Nest and `@swoosh/shared` are ES modules,
-which Jest cannot load without that flag.
+The apps, `forms` and `ui` start Jest with `--experimental-vm-modules`: Nest, `@swoosh/shared` and
+`react-markdown` are ES modules, which Jest cannot load without that flag.
 
 `pnpm test` runs the packages at once, so each `jest.config.ts` sets `maxWorkers`, a share of the
 cores. `apps/web` has the bigger one: its tests are the longest, and on the four cores of CI it

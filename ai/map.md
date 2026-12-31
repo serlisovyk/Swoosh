@@ -94,7 +94,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/admin/src/tests`     | What the tests of the panel share                       |
 | `packages/shared`          | `@swoosh/shared`: contacts, labels, errors, photo rules |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
-| `packages/ui`              | `@swoosh/ui`: tokens, components; Storybook, port 6006  |
+| `packages/ui`              | `@swoosh/ui`: tokens, components, Markdown; port 6006   |
 | `assets`                   | The demo of the root README                             |
 | `AGENTS.md`                | Entry for AI agents; `CLAUDE.md` imports it             |
 | `ai/workflow.md`           | Steps of a task, one or several at once                 |

@@ -68,3 +68,4 @@ without being asked; the author confirms it.
 - [The server is rented at s-host, in the Netherlands](2026-12-30-server-at-s-host.md)
 - [A vulnerable package deep in the tree is raised by an override](2026-12-31-dependency-overrides.md)
 - [The admin panel is hosted on Vercel](2026-12-31-admin-on-vercel.md)
+- [The text of an article is drawn by one component of `@swoosh/ui`](2026-12-31-article-text-in-ui.md)
