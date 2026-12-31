@@ -20,6 +20,7 @@ export {
   findOptionIndex,
   getActiveIndexForKey,
   getOpeningIndex,
+  scrollListTo,
   toggleValue,
 } from './select'
 export { getNextSort } from './table'

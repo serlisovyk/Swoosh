@@ -76,3 +76,9 @@ export function toggleValue(
     return isSwitched !== isChosen
   })
 }
+
+export function scrollListTo(list: HTMLElement, option: HTMLElement): void {
+  const lowest = option.offsetTop + option.offsetHeight - list.clientHeight
+
+  list.scrollTop = Math.min(option.offsetTop, Math.max(list.scrollTop, lowest))
+}

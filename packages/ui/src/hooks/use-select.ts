@@ -4,6 +4,7 @@ import {
   findOptionIndex,
   getActiveIndexForKey,
   getOpeningIndex,
+  scrollListTo,
   toggleValue,
 } from '@ui/utils'
 import { SELECT_SEARCH_PAUSE } from '@ui/constants'
@@ -27,7 +28,10 @@ export function useSelect(props: SelectProps) {
   )
 
   function scrollToOption(index: number) {
-    listRef.current?.children[index]?.scrollIntoView({ block: 'nearest' })
+    const list = listRef.current
+    const option = list?.children[index]
+
+    if (list && option instanceof HTMLElement) scrollListTo(list, option)
   }
 
   function show(index: number) {
