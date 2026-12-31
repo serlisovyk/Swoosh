@@ -60,6 +60,10 @@ review that is not published a guest sees only the product, the stars and the da
 the products and the categories, which a manager does not. The journal and the history are for the
 staff.
 
+"Download CSV" over the orders and the products saves what the search, the filters, the tab and the
+sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an
+empty list, and for a guest on the orders, since that file holds personal data.
+
 The session is the one of the storefront, so logging out here logs out there too.
 
 ## Environment Variables
@@ -111,6 +115,6 @@ A taken port is an error for `dev` and `preview`.
 
 The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
-by the bell, a category is made, moved and deleted, pairs are added to a product, and a product is
-created, sold and taken off sale. They build the panel and serve it on port 5210. How to run them:
-[the storefront](../web/README.md).
+by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
+created, sold and taken off sale, and both files of CSV are downloaded. They build the panel and
+serve it on port 5210. How to run them: [the storefront](../web/README.md).
