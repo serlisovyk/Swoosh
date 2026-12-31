@@ -1,0 +1,25 @@
+fragment ArticlePhotoDetails on ArticlePhoto {
+  fileId
+  alt
+  state
+  sizes {
+    url
+  }
+}
+
+fragment ArticleDetails on Article {
+  id
+  title
+  slug
+  summary
+  topic
+  text
+  publishedAt
+  version
+  cover {
+    ...ArticlePhotoDetails
+  }
+  photos {
+    ...ArticlePhotoDetails
+  }
+}

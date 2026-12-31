@@ -1,0 +1,5 @@
+query AdminArticle($id: ID!) {
+  adminArticle(id: $id) {
+    ...ArticleDetails
+  }
+}

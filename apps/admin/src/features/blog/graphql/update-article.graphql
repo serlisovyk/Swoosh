@@ -1,0 +1,5 @@
+mutation UpdateArticle($id: ID!, $input: UpdateArticleInput!) {
+  updateArticle(id: $id, input: $input) {
+    ...ArticleDetails
+  }
+}
