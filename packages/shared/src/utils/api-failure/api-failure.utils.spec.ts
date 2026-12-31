@@ -26,6 +26,17 @@ describe('readApiFailure', () => {
     expect(failure.fields).toEqual({ email: 'TAKEN' })
   })
 
+  test('knows that an email is invited already', () => {
+    const extensions = {
+      code: 'VALIDATION_FAILED',
+      fields: { email: 'INVITED' },
+    }
+
+    const failure = readApiFailure(extensions)
+
+    expect(failure.fields).toEqual({ email: 'INVITED' })
+  })
+
   test('drops errors of fields with an unknown code', () => {
     const extensions = {
       code: 'VALIDATION_FAILED',
