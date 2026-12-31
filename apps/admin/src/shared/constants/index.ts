@@ -9,3 +9,4 @@ export {
 } from './move.constants'
 export { PRICE_PATTERN } from './price.constants'
 export { ROLE_LABELS } from './role-labels.constants'
+export { NO_CHANGES_MESSAGE } from './saving.constants'

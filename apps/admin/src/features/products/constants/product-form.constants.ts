@@ -105,7 +105,6 @@ export const COLORS_REFUSAL_MESSAGES = {
 
 export const PRODUCT_ACTION = {
   PUBLISH: 'publish',
-  OVERWRITE: 'overwrite',
 } as const
 
 export const STATE_BUTTONS: Record<ProductState, StateButtons> = {
@@ -130,8 +129,6 @@ export const PUBLISHED_MESSAGE = 'The product is on sale'
 
 export const TAKEN_OFF_MESSAGE = 'The product is off sale'
 
-export const NO_CHANGES_MESSAGE = 'No changes to save'
-
 export const NO_PHOTOS_QUESTION = {
   title: 'Publish without photos?',
   warning: "This product has no photos. The site will show 'No photo'.",
@@ -149,8 +146,3 @@ export const PAGE_STOCK_HINT =
 
 export const CONFLICT_MESSAGE =
   'Someone changed this product while you were editing. Nothing was saved.'
-
-export const OVERWRITE_ACTION = {
-  value: PRODUCT_ACTION.OVERWRITE,
-  label: 'Save mine anyway',
-}

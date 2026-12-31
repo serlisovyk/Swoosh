@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
-import type { ProductConflict, ProductDetails } from '../types'
+import type { Conflict } from '../types'
 
-export function useNewestVersion(
-  conflict: ProductConflict,
-  onShown: (product: ProductDetails) => void,
+export function useNewestVersion<Version>(
+  conflict: Conflict<Version>,
+  onShown: (newest: Version) => void,
 ) {
   const [isReading, setIsReading] = useState(false)
   const [formKey, setFormKey] = useState(0)

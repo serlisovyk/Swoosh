@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import { toast } from '@swoosh/ui'
+import { OVERWRITE_ACTION } from '@/shared/conflict'
+import { NO_CHANGES_MESSAGE } from '@/shared/constants'
 import type { PhotoList } from '@/shared/photos'
 import { useUpdateProductMutation } from '../queries'
 import { forgetRemovedColors, toProductChanges, toSavedValues } from '../utils'
 import {
-  NO_CHANGES_MESSAGE,
   PRODUCT_ACTION,
   PRODUCT_SAVED_MESSAGE,
   PUBLISHED_MESSAGE,
@@ -72,7 +73,7 @@ export function useProductSaving(
     _captchaToken: string,
     action?: string,
   ) {
-    const isOverwriting = action === PRODUCT_ACTION.OVERWRITE
+    const isOverwriting = action === OVERWRITE_ACTION.value
     const isPublishing = isOverwriting
       ? Boolean(conflict.conflict?.isPublishing)
       : action === PRODUCT_ACTION.PUBLISH

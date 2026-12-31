@@ -1,17 +1,20 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Button } from '@swoosh/ui'
 import { UnsavedGuard } from '@/shared/components'
+import {
+  NewestVersionButton,
+  OVERWRITE_ACTION,
+  useNewestVersion,
+} from '@/shared/conflict'
 import { useQuestion } from '@/shared/hooks'
 import {
-  useNewestVersion,
   useProductConflict,
   useProductPhotos,
   useProductSaving,
   useTakeOffSale,
 } from '../../hooks'
 import { toFormValues, toProductState } from '../../utils'
-import { OVERWRITE_ACTION, PRODUCT_STATE, STATE_BUTTONS } from '../../constants'
+import { PRODUCT_STATE, STATE_BUTTONS } from '../../constants'
 import type { ProductDetails, ProductEditorProps } from '../../types'
 import { ProductForm } from '../product-form'
 import { ProductNotes, ProductStateLine, TakeOffButton } from '../product-panel'
@@ -82,14 +85,11 @@ export function ProductEditor({
     afterSubmit: (
       <>
         {conflict.conflict && (
-          <Button
-            variant="outline"
-            isLoading={newestVersion.isReading}
-            disabled={isSaving}
-            onClick={() => void newestVersion.show()}
-          >
-            Show the new version
-          </Button>
+          <NewestVersionButton
+            isReading={newestVersion.isReading}
+            isDisabled={isSaving}
+            onShow={newestVersion.show}
+          />
         )}
         {state === PRODUCT_STATE.ON_SALE && (
           <TakeOffButton

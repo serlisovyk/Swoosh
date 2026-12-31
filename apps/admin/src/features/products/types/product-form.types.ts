@@ -164,10 +164,6 @@ export interface PublishQuestionProps {
   onAnswer: (isConfirmed: boolean) => void
 }
 
-export interface Conflict {
-  isPublishing: boolean
-}
-
 export type ProductConflict = ReturnType<typeof useProductConflict>
 
 export interface ProductPhotosProps {

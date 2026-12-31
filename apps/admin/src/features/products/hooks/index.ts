@@ -1,5 +1,4 @@
 export { useCategoryOptions } from './use-category-options'
-export { useNewestVersion } from './use-newest-version'
 export { useOpenRows } from './use-open-rows'
 export { useProduct } from './use-product'
 export { useProductConflict } from './use-product-conflict'
