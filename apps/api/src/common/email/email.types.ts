@@ -1,9 +1,15 @@
 import type { ReactElement } from 'react'
-import type { ORDER_ACCOUNT, PAYMENT_LETTER } from './email.constants'
+import type {
+  ORDER_ACCOUNT,
+  PAYMENT_LETTER,
+  STAFF_ROLE_WORDS,
+} from './email.constants'
 
 export type OrderAccount = (typeof ORDER_ACCOUNT)[keyof typeof ORDER_ACCOUNT]
 
 export type PaymentLetter = (typeof PAYMENT_LETTER)[keyof typeof PAYMENT_LETTER]
+
+export type StaffLetterRole = keyof typeof STAFF_ROLE_WORDS
 
 export interface Email {
   to: string
@@ -48,6 +54,17 @@ export interface PasswordResetRecipient {
 
 export interface PasswordResetTemplateProps {
   resetUrl: string
+}
+
+export interface StaffInvitationRecipient {
+  to: string
+  role: StaffLetterRole
+  token: string
+}
+
+export interface StaffInvitationTemplateProps {
+  invitationUrl: string
+  role: StaffLetterRole
 }
 
 export interface ContactRequestDetails {

@@ -34,6 +34,8 @@ export const JOURNAL_ACTION = {
   PROMO_CODE_CREATED: 'PROMO_CODE_CREATED',
   PROMO_CODE_CHANGED: 'PROMO_CODE_CHANGED',
   STAFF_ROLE_CHANGED: 'STAFF_ROLE_CHANGED',
+  STAFF_INVITED: 'STAFF_INVITED',
+  STAFF_INVITATION_CANCELLED: 'STAFF_INVITATION_CANCELLED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -66,6 +68,7 @@ export const JOURNAL_FIELD = {
   MAX_USES: 'MAX_USES',
   IS_ACTIVE: 'IS_ACTIVE',
   ROLE: 'ROLE',
+  EMAIL: 'EMAIL',
 } as const
 
 export type JournalSection =
@@ -137,13 +140,17 @@ registerEnumType(JOURNAL_ACTION, {
     STAFF_ROLE_CHANGED: {
       description: 'The role of an account was changed by an administrator',
     },
+    STAFF_INVITED: { description: 'A person was invited to the staff' },
+    STAFF_INVITATION_CANCELLED: {
+      description: 'An invitation of the staff was cancelled',
+    },
   },
 })
 
 registerEnumType(JOURNAL_FIELD, {
   name: 'JournalField',
   description:
-    'What of the order, the product, the request, the review, the category, the promo code or the account changed; an entry of an article has no changes',
+    'What of the order, the product, the request, the review, the category, the promo code, the account or the invitation changed; an entry of an article has no changes',
   valuesMap: {
     STATUS: {
       description:
@@ -198,5 +205,6 @@ registerEnumType(JOURNAL_FIELD, {
     MAX_USES: { description: 'How many orders may spend a promo code' },
     IS_ACTIVE: { description: 'Whether a promo code is switched on' },
     ROLE: { description: 'The role of an account, as UserRole' },
+    EMAIL: { description: 'The email a person of the staff was invited by' },
   },
 })

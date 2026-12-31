@@ -4,6 +4,45 @@ import {
   JOURNAL_FIELD,
   type NewJournalEntry,
 } from '@/modules/platform/journal'
+import { hashToken, seconds } from '@/shared/utils'
+import type { StaffInvitation } from './staff.models'
+import { INVITATION_LIFETIME_SECONDS } from './staff.constants'
+import type { InvitationLink } from './staff.types'
+
+export function toInvitationLink(token: string): InvitationLink {
+  const expiresAt = new Date(Date.now() + seconds(INVITATION_LIFETIME_SECONDS))
+
+  return { tokenHash: hashToken(token), expiresAt }
+}
+
+export function toInvitationEntry({
+  id,
+  name,
+  email,
+  role,
+}: StaffInvitation): NewJournalEntry {
+  return {
+    action: JOURNAL_ACTION.STAFF_INVITED,
+    subjectId: id,
+    subjectName: name,
+    changes: [
+      { field: JOURNAL_FIELD.EMAIL, before: null, after: email },
+      { field: JOURNAL_FIELD.ROLE, before: null, after: role },
+    ],
+  }
+}
+
+export function toCancellationEntry({
+  id,
+  name,
+}: StaffInvitation): NewJournalEntry {
+  return {
+    action: JOURNAL_ACTION.STAFF_INVITATION_CANCELLED,
+    subjectId: id,
+    subjectName: name,
+    changes: [],
+  }
+}
 
 export function toRoleChangeEntry({
   user,

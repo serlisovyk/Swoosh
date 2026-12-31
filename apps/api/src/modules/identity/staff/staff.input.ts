@@ -1,6 +1,16 @@
-import { Field, ID, InputType } from '@nestjs/graphql'
-import { IsEnum, IsUUID } from 'class-validator'
-import { USER_ROLE, type UserRole } from '@/modules/identity/users'
+import { Field, ID, InputType, PickType } from '@nestjs/graphql'
+import { IsEnum, IsIn, IsUUID, Matches } from 'class-validator'
+import { NAME_MAX_LENGTH } from '@swoosh/shared'
+import { PaginationInput } from '@/common/pagination'
+import { TextField } from '@/common/validation'
+import {
+  NAME_WITHOUT_LINK_PATTERN,
+  NewUserInput,
+  USER_ROLE,
+  type UserRole,
+} from '@/modules/identity/users'
+import { STAFF_ROLES } from './staff.constants'
+import type { StaffRole } from './staff.types'
 
 @InputType()
 export class ChangeUserRoleInput {
@@ -12,3 +22,21 @@ export class ChangeUserRoleInput {
   @IsEnum(USER_ROLE)
   role!: UserRole
 }
+
+@InputType()
+export class InviteStaffMemberInput extends PickType(NewUserInput, [
+  'email',
+] as const) {
+  @TextField(NAME_MAX_LENGTH, {
+    description: 'The name, up to 100 characters, without web addresses',
+  })
+  @Matches(NAME_WITHOUT_LINK_PATTERN)
+  name!: string
+
+  @Field(() => USER_ROLE, { description: 'MANAGER or ADMIN' })
+  @IsIn(STAFF_ROLES)
+  role!: StaffRole
+}
+
+@InputType()
+export class StaffInvitationsInput extends PaginationInput {}

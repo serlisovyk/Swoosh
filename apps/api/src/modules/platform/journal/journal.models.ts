@@ -66,7 +66,7 @@ export class JournalEntry {
 
   @Field(() => ID, {
     description:
-      'The UUID of the order, the product, the request, the review, the category, the article or the account',
+      'The UUID of the order, the product, the request, the review, the category, the article, the account or the invitation',
   })
   subjectId!: string
 

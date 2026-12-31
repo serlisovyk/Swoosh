@@ -10,8 +10,9 @@ export function toHash(token: string): string {
 export function readLinkToken(
   letter: QueuedLetter | undefined,
   page: string,
+  port = 3100,
 ): string {
-  const link = new RegExp(`localhost:3100/${page}\\?token=([\\w-]+)`)
+  const link = new RegExp(`localhost:${port}/${page}\\?token=([\\w-]+)`)
 
   const [, token] = link.exec(letter?.text ?? '') ?? []
 

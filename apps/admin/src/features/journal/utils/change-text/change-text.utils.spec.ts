@@ -46,6 +46,12 @@ describe('toChangeLines', () => {
     [JournalField.MAX_USES, null, '100', 'Uses limit: nothing → 100'],
     [JournalField.IS_ACTIVE, 'true', 'false', 'Switched on: Yes → No'],
     [JournalField.ROLE, 'USER', 'MANAGER', 'Role: Customer → Manager'],
+    [
+      JournalField.EMAIL,
+      null,
+      'jane@example.com',
+      'Email: nothing → jane@example.com',
+    ],
   ])('words a change of %s from %s to %s', (field, before, after, text) => {
     expect(toText(field, before, after)).toBe(text)
   })

@@ -13,6 +13,8 @@ export const CONTACT_REQUEST_SUBJECT = `New contact request at ${SHOP_NAME}`
 
 export const INDIVIDUAL_ORDER_SUBJECT = `New individual order request at ${SHOP_NAME}`
 
+export const STAFF_INVITATION_SUBJECT = `Your invitation to ${SHOP_NAME}`
+
 export const ORDER_PATH = '/order'
 
 export const PASSWORD_RESET_PATH = '/reset-password'
@@ -20,6 +22,8 @@ export const PASSWORD_RESET_PATH = '/reset-password'
 export const EMAIL_CONFIRMATION_PATH = '/confirm-email'
 
 export const EMAIL_CHANGE_PATH = '/confirm-email-change'
+
+export const STAFF_INVITATION_PATH = '/accept-invitation'
 
 export const EMAIL_JOB = 'send-email'
 
@@ -33,6 +37,11 @@ export const PAYMENT_LETTER_SUBJECTS = {
 export const EMAIL_RETRY = {
   retryLimit: 20,
   retryDelayMax: toSeconds(hours(1)),
+}
+
+export const STAFF_ROLE_WORDS = {
+  MANAGER: 'a manager',
+  ADMIN: 'an administrator',
 }
 
 export const ORDER_ACCOUNT = { CREATED: 'CREATED', TAKEN: 'TAKEN' } as const

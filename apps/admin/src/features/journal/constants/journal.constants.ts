@@ -68,6 +68,8 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.PROMO_CODE_CREATED]: 'Promo code created',
   [JournalAction.PROMO_CODE_CHANGED]: 'Promo code changed',
   [JournalAction.STAFF_ROLE_CHANGED]: 'Role changed',
+  [JournalAction.STAFF_INVITED]: 'Staff invited',
+  [JournalAction.STAFF_INVITATION_CANCELLED]: 'Invitation cancelled',
 }
 
 const CUSTOM_ORDER_SUBJECT = {
@@ -128,6 +130,7 @@ export const FIELD_LABELS: Record<JournalField, string> = {
   [JournalField.MAX_USES]: 'Uses limit',
   [JournalField.IS_ACTIVE]: 'Switched on',
   [JournalField.ROLE]: 'Role',
+  [JournalField.EMAIL]: 'Email',
 }
 
 export const FACT_WORDS: Partial<Record<JournalField, string>> = {

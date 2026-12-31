@@ -50,7 +50,10 @@ async function queueEmail(
   send = (emailService: EmailService) => emailService.sendWelcome(RECIPIENT),
 ): Promise<QueuedEmail> {
   const configService = new ConfigService<AppEnv, true>({
-    app: { webUrl: 'http://localhost:3100' },
+    app: {
+      webUrl: 'http://localhost:3100',
+      adminUrl: 'http://localhost:5200',
+    },
     database: { url: UNUSED_DATABASE_URL },
     email: { managerEmail: MANAGER_EMAIL, resend: RESEND },
   })
@@ -101,6 +104,24 @@ describe('EmailService', () => {
       subject: 'Password reset at Swoosh Store',
       html: expect.stringContaining(
         'href="http://localhost:3100/reset-password?token=a-token"',
+      ),
+    })
+  })
+
+  test('queues the invitation of the staff with a link to the panel', async () => {
+    const { data } = await queueEmail((emailService) =>
+      emailService.sendStaffInvitation({
+        to: RECIPIENT.to,
+        role: 'MANAGER',
+        token: 'a-token',
+      }),
+    )
+
+    expect(data).toMatchObject({
+      to: 'john@example.com',
+      subject: 'Your invitation to Swoosh Store',
+      html: expect.stringContaining(
+        'href="http://localhost:5200/accept-invitation?token=a-token"',
       ),
     })
   })

@@ -15,6 +15,7 @@ import { OrderTemplate } from './templates/order'
 import { OrderPaymentTemplate } from './templates/order-payment'
 import { OrderStatusTemplate } from './templates/order-status'
 import { PasswordResetTemplate } from './templates/password-reset'
+import { StaffInvitationTemplate } from './templates/staff-invitation'
 import { WelcomeTemplate } from './templates/welcome'
 import { EmailJobData } from './email.input'
 import {
@@ -30,6 +31,8 @@ import {
   PAYMENT_LETTER_SUBJECTS,
   PASSWORD_RESET_PATH,
   PASSWORD_RESET_SUBJECT,
+  STAFF_INVITATION_PATH,
+  STAFF_INVITATION_SUBJECT,
   WELCOME_SUBJECT,
 } from './email.constants'
 import type {
@@ -42,6 +45,7 @@ import type {
   OrderRecipient,
   OrderStatusRecipient,
   PasswordResetRecipient,
+  StaffInvitationRecipient,
   WelcomeRecipient,
 } from './email.types'
 
@@ -53,6 +57,8 @@ export class EmailService {
 
   private readonly shopUrl: string
 
+  private readonly panelUrl: string
+
   private readonly managerEmail: string
 
   constructor(
@@ -62,6 +68,7 @@ export class EmailService {
     const { managerEmail, resend } = getEnv(configService, 'email')
 
     this.shopUrl = getEnv(configService, 'app.webUrl')
+    this.panelUrl = getEnv(configService, 'app.adminUrl')
     this.managerEmail = managerEmail
 
     this.resend = new Resend(resend.apiKey)
@@ -98,6 +105,21 @@ export class EmailService {
 
     await this.send(
       { to, subject: PASSWORD_RESET_SUBJECT, content },
+      transaction,
+    )
+  }
+
+  async sendStaffInvitation(
+    { to, role, token }: StaffInvitationRecipient,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const content = createElement(StaffInvitationTemplate, {
+      invitationUrl: `${this.panelUrl}${STAFF_INVITATION_PATH}?token=${token}`,
+      role,
+    })
+
+    await this.send(
+      { to, subject: STAFF_INVITATION_SUBJECT, content },
       transaction,
     )
   }

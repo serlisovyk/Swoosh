@@ -1189,6 +1189,17 @@ type IndividualOrdersPage {
   total: Int!
 }
 
+input InviteStaffMemberInput {
+  """An email address, kept in lower case"""
+  email: String!
+
+  """The name, up to 100 characters, without web addresses"""
+  name: String!
+
+  """MANAGER or ADMIN"""
+  role: UserRole!
+}
+
 """What was done"""
 enum JournalAction {
   """An article of the blog was deleted"""
@@ -1260,6 +1271,12 @@ enum JournalAction {
   """A review was published or rejected"""
   REVIEW_STATUS_CHANGED
 
+  """An invitation of the staff was cancelled"""
+  STAFF_INVITATION_CANCELLED
+
+  """A person was invited to the staff"""
+  STAFF_INVITED
+
   """The role of an account was changed by an administrator"""
   STAFF_ROLE_CHANGED
 }
@@ -1313,7 +1330,7 @@ type JournalEntry {
   section: JournalSection!
 
   """
-  The UUID of the order, the product, the request, the review, the category, the article or the account
+  The UUID of the order, the product, the request, the review, the category, the article, the account or the invitation
   """
   subjectId: ID!
 
@@ -1324,7 +1341,7 @@ type JournalEntry {
 }
 
 """
-What of the order, the product, the request, the review, the category, the promo code or the account changed; an entry of an article has no changes
+What of the order, the product, the request, the review, the category, the promo code, the account or the invitation changed; an entry of an article has no changes
 """
 enum JournalField {
   """What a promo code takes off, in whole cents"""
@@ -1347,6 +1364,9 @@ enum JournalField {
 
   """The text about a product; not kept"""
   DESCRIPTION
+
+  """The email a person of the staff was invited by"""
+  EMAIL
 
   """When a promo code ends, as a date and a time of ISO 8601"""
   EXPIRES_AT
@@ -1435,7 +1455,7 @@ input JournalInput {
   section: JournalSection
 
   """
-  Only entries of the order, the product, the request, the review, the category, the article or the account of this UUID; null for all
+  Only entries of the order, the product, the request, the review, the category, the article, the account or the invitation of this UUID; null for all
   """
   subjectId: ID
 }
@@ -1490,6 +1510,12 @@ type Mutation {
     """The promo code"""
     input: ApplyPromoCodeInput!
   ): Cart!
+
+  """Removes an invitation, its link stops working; for administrators"""
+  cancelStaffInvitation(
+    """The UUID of the record"""
+    id: ID!
+  ): Boolean!
 
   """Sets how many pairs of a size the cart holds"""
   changeCartItem(
@@ -1733,6 +1759,14 @@ type Mutation {
   ): UploadedFile!
 
   """
+  Invites a person to the staff and sends a letter with a link to set a password, valid for 3 days; for administrators. An email with an account or an invitation is refused
+  """
+  inviteStaffMember(
+    """The name, the email and the role"""
+    input: InviteStaffMemberInput!
+  ): StaffInvitation!
+
+  """
   Signs in and sets the session cookie, which lives 30 days; for anyone, with a captcha
   """
   login(
@@ -1865,6 +1899,14 @@ type Mutation {
     """The email of the account"""
     input: RequestPasswordResetInput!
   ): Boolean!
+
+  """
+  Sends a new link, valid for 3 days; the previous one stops working; for administrators
+  """
+  resendStaffInvitation(
+    """The UUID of the record"""
+    id: ID!
+  ): StaffInvitation!
 
   """
   Sets a new password with the token of the link and ends every session of the account; for anyone
@@ -3300,6 +3342,14 @@ type Query {
     input: ReviewsInput!
   ): ReviewsPage!
 
+  """
+  The invited who have not come yet, ended links included, the newest first; for administrators
+  """
+  staffInvitations(
+    """Which page"""
+    input: StaffInvitationsInput!
+  ): StaffInvitationsPage!
+
   """The version of the API and the state of the database; for anyone"""
   system: SystemInfo!
 
@@ -3491,6 +3541,42 @@ input ReviewsInput {
 type ReviewsPage {
   """The published reviews of this page"""
   items: [Review!]!
+
+  """How many items all pages hold"""
+  total: Int!
+}
+
+type StaffInvitation {
+  """When the person was first invited"""
+  createdAt: DateTime!
+
+  """The email address, in lower case"""
+  email: String!
+
+  """When the link of the last letter stops working"""
+  expiresAt: DateTime!
+
+  """The UUID of the invitation"""
+  id: ID!
+
+  """The name of the invited person"""
+  name: String!
+
+  """The role the account will have"""
+  role: UserRole!
+}
+
+input StaffInvitationsInput {
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+}
+
+type StaffInvitationsPage {
+  """The invitations of this page, the newest first"""
+  items: [StaffInvitation!]!
 
   """How many items all pages hold"""
   total: Int!
