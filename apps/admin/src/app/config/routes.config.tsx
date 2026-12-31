@@ -13,6 +13,7 @@ import { OrderPage } from '@/pages/order-page'
 import { OrdersPage } from '@/pages/orders-page'
 import { ProductPage } from '@/pages/product-page'
 import { ProductsPage } from '@/pages/products-page'
+import { PromoCodesPage } from '@/pages/promo-codes-page'
 import { ReviewsPage } from '@/pages/reviews-page'
 import { SignInPage } from '@/pages/sign-in-page'
 import { ROUTES } from '@/shared/config'
@@ -32,6 +33,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { index: true, element: <Navigate to={ROUTES.ORDERS} replace /> },
         { path: ROUTES.ORDERS, element: <OrdersPage /> },
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
+        { path: ROUTES.PROMO_CODES, element: <PromoCodesPage /> },
         { path: ROUTES.REVIEWS, element: <ReviewsPage /> },
         { path: ROUTES.JOURNAL, element: <JournalPage /> },
         { path: ROUTES.PRODUCTS, element: <ProductsPage /> },

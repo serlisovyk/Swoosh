@@ -1,0 +1,8 @@
+query PromoCodes($input: PromoCodesInput!) {
+  promoCodes(input: $input) {
+    total
+    items {
+      ...PromoCodeFields
+    }
+  }
+}

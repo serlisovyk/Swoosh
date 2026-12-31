@@ -1,0 +1,11 @@
+fragment PromoCodeFields on PromoCode {
+  id
+  code
+  percent
+  amount
+  expiresAt
+  minimumSum
+  maxUses
+  uses
+  isActive
+}

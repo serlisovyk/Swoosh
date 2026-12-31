@@ -9,6 +9,7 @@ export type {
   OrderOverrides,
   OrdersAnswerParts,
   ProductOverrides,
+  PromoCodeOverrides,
   ReviewOverrides,
   ReviewsAnswerParts,
   SearchAnswerParts,

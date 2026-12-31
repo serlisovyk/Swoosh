@@ -1,0 +1,15 @@
+query GuestPromoCodes($input: PromoCodesInput!) {
+  guestPromoCodes(input: $input) {
+    total
+    items {
+      id
+      percent
+      amount
+      expiresAt
+      minimumSum
+      maxUses
+      uses
+      isActive
+    }
+  }
+}

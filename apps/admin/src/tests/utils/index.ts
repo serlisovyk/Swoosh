@@ -142,3 +142,15 @@ export {
   SHOP_ARTICLES,
   SUEDE,
 } from './articles.utils'
+export {
+  createGuestPromoCodesAnswer,
+  createPromoCode,
+  createPromoCodesAnswer,
+  findPromoCodeRow,
+  OFF,
+  OLD,
+  SALE,
+  SHOP_PROMO_CODES,
+  SPENT,
+  stubPromoCodesApi,
+} from './promo-codes.utils'
