@@ -46,6 +46,10 @@ which find the same and take longer; they remain the way back.
   `rules-of-hooks` and `exhaustive-deps`.
 - `consistent-return` is off: a guard leaves with a bare `return` in a function that may give
   nothing, and the compiler checks the type.
+- `typescript/no-deprecated` is off in one folder of the panel, `utils/insert-text` of the blog:
+  only `document.execCommand('insertText')`, deprecated as it is, keeps Ctrl+Z after an insertion.
+- `jsx-a11y/no-noninteractive-tabindex` is off for the preview of an article: a box that scrolls has
+  to take focus to be scrolled from the keyboard.
 - Every checked file must belong to a `tsconfig.json`. Outside one, Oxlint silently uses other
   compiler options and gives false reports.
 - There is no `no-restricted-syntax`, so the house rules (no comments, no returned ternary, no

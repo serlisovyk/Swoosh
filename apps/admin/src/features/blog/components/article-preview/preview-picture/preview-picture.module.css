@@ -1,0 +1,14 @@
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note {
+  --note-padding: 16px;
+
+  display: block;
+  padding: var(--note-padding);
+  border: var(--border-width) dashed var(--color-light-grey);
+  color: var(--color-dark-grey);
+}

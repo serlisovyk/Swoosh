@@ -1,0 +1,15 @@
+.tools {
+  --tools-gap: 8px;
+
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: var(--tools-gap);
+}
+
+button.tool {
+  --button-padding: 9px 12px;
+}

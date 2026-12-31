@@ -130,6 +130,15 @@ export default defineConfig({
       rules: { 'jsx-a11y/prefer-tag-over-role': 'off' },
     },
     {
+      files: ['apps/admin/src/features/blog/utils/insert-text/*.ts'],
+      rules: { 'typescript/no-deprecated': 'off' },
+    },
+    {
+      files: ['apps/admin/src/features/blog/components/preview-sheet/*.tsx'],
+      plugins: ['jsx-a11y'],
+      rules: { 'jsx-a11y/no-noninteractive-tabindex': 'off' },
+    },
+    {
       files: ['**/*.spec.{ts,tsx}'],
       plugins: ['jest', 'react'],
       rules: {

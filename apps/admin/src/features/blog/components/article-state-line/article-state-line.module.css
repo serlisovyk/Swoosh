@@ -1,0 +1,16 @@
+.line {
+  --line-gap: 16px;
+
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--line-gap);
+  align-items: center;
+}
+
+.state {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: flex;
+  gap: var(--line-gap);
+  align-items: center;
+}

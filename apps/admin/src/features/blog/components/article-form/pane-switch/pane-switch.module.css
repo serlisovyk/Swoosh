@@ -1,0 +1,20 @@
+.switch {
+  --switch-gap: 8px;
+
+  display: flex;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  gap: var(--switch-gap);
+}
+
+button.button {
+  --button-padding: 9px 12px;
+}
+
+@container (width >= 700px) {
+  .switch {
+    display: none;
+  }
+}

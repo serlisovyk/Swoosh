@@ -1,0 +1,11 @@
+.sheet {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  --sheet-height: 70vh;
+  --sheet-padding: 16px;
+
+  overflow: auto;
+  max-height: var(--sheet-height);
+  padding: var(--sheet-padding);
+  border: var(--border-width) solid var(--color-light-grey);
+  overflow-wrap: anywhere;
+}

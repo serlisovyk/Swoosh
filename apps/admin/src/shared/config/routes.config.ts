@@ -12,6 +12,8 @@ export const ROUTES = {
   PRODUCT: (id: string) => `/products/${id}`,
   CATEGORIES: '/categories',
   BLOG: '/blog',
+  NEW_ARTICLE: '/blog/new',
+  ARTICLE: (id: string) => `/blog/${id}`,
   STAFF: '/staff',
   JOURNAL: '/journal',
   LEADS: '/leads',

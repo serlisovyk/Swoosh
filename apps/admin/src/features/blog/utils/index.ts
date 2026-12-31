@@ -12,3 +12,12 @@ export {
   toArticleInput,
   toFormValues,
 } from './article-values'
+export { toDoneMessage } from './done-message'
+export {
+  applyTextEdit,
+  applyTextTool,
+  findTextarea,
+  readSelection,
+} from './insert-text'
+export { toPictureSources } from './picture-sources'
+export { toSavingRefusal } from './article-refusal'

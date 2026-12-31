@@ -3,11 +3,13 @@ import { Navigate, type RouteObject } from 'react-router'
 import { Spinner } from '@swoosh/ui'
 import { LEAD_KIND } from '@/features/leads'
 import { AcceptInvitationPage } from '@/pages/accept-invitation-page'
+import { ArticlePage } from '@/pages/article-page'
 import { BlogPage } from '@/pages/blog-page'
 import { CategoriesPage } from '@/pages/categories-page'
 import { JournalPage } from '@/pages/journal-page'
 import { LeadPage } from '@/pages/lead-page'
 import { LeadsPage } from '@/pages/leads-page'
+import { NewArticlePage } from '@/pages/new-article-page'
 import { NewProductPage } from '@/pages/new-product-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { OrderPage } from '@/pages/order-page'
@@ -44,6 +46,8 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.PRODUCT(':id'), element: <ProductPage /> },
         { path: ROUTES.CATEGORIES, element: <CategoriesPage /> },
         { path: ROUTES.BLOG, element: <BlogPage /> },
+        { path: ROUTES.NEW_ARTICLE, element: <NewArticlePage /> },
+        { path: ROUTES.ARTICLE(':id'), element: <ArticlePage /> },
         {
           path: ROUTES.LEADS,
           element: <Navigate to={ROUTES.CUSTOM_ORDERS} replace />,
