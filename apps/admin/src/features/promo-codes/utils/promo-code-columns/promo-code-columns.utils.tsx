@@ -1,11 +1,15 @@
 import { formatPrice } from '@swoosh/shared'
 import type { TableColumn } from '@swoosh/ui'
 import { formatDateTime } from '@/shared/utils'
+import { PromoCodeActions } from '../../components/promo-code-actions'
 import { StateCell } from '../../components/state-cell'
-import type { ShownPromoCode } from '../../types'
+import type { PromoCodeColumnsParts, ShownPromoCode } from '../../types'
 import { toCodeText, toDiscountText, toUsesText } from '../promo-code-text'
 
-export function createPromoCodeColumns(): TableColumn<ShownPromoCode>[] {
+export function createPromoCodeColumns({
+  isGuest,
+  onEdit,
+}: PromoCodeColumnsParts): TableColumn<ShownPromoCode>[] {
   return [
     {
       id: 'code',
@@ -38,6 +42,17 @@ export function createPromoCodeColumns(): TableColumn<ShownPromoCode>[] {
       id: 'state',
       header: 'State',
       renderCell: (promoCode) => <StateCell promoCode={promoCode} />,
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      renderCell: (promoCode) => (
+        <PromoCodeActions
+          promoCode={promoCode}
+          isGuest={isGuest}
+          onEdit={onEdit}
+        />
+      ),
     },
   ]
 }

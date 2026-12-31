@@ -1,0 +1,5 @@
+mutation CreatePromoCode($input: PromoCodeInput!) {
+  createPromoCode(input: $input) {
+    ...PromoCodeFields
+  }
+}

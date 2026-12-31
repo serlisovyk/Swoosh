@@ -1,0 +1,5 @@
+mutation UpdatePromoCode($id: ID!, $input: PromoCodeInput!) {
+  updatePromoCode(id: $id, input: $input) {
+    ...PromoCodeFields
+  }
+}

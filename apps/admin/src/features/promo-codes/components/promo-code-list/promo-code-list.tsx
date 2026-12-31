@@ -1,18 +1,19 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
-import { LoadFailure, Table } from '@swoosh/ui'
+import { Button, LoadFailure, Table } from '@swoosh/ui'
 import { ListFooter, useListAddress } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
-import { usePromoCodesPage } from '../../hooks'
+import { usePromoCodeDialog, usePromoCodesPage } from '../../hooks'
 import { createPromoCodeColumns } from '../../utils'
-import { PROMO_CODES_PAGE_SIZE } from '../../constants'
+import { GUEST_REASON_ID, PROMO_CODES_PAGE_SIZE } from '../../constants'
+import { PromoCodeFormDialog } from '../promo-code-form-dialog'
 import styles from './promo-code-list.module.css'
 
 export function PromoCodeList() {
   const listRef = useRef<HTMLElement>(null)
   const isGuest = useIsGuest()
 
-  const { page, getPageHref } = useListAddress()
+  const { page, getPageHref, change } = useListAddress()
 
   const {
     rows,
@@ -25,7 +26,9 @@ export function PromoCodeList() {
     reload,
   } = usePromoCodesPage(page, isGuest)
 
-  const columns = createPromoCodeColumns()
+  const form = usePromoCodeDialog()
+
+  const columns = createPromoCodeColumns({ isGuest, onEdit: form.show })
 
   const hasNotice = Boolean(errorMessage) || isEmpty
 
@@ -34,8 +37,29 @@ export function PromoCodeList() {
     await reload()
   }
 
+  async function showCreated() {
+    if (page > 1) {
+      change({})
+      return
+    }
+
+    await reload()
+  }
+
   return (
     <div className={styles.list}>
+      {isGuest && (
+        <p id={GUEST_REASON_ID}>A guest can not change a promo code.</p>
+      )}
+      <Button
+        icon="plus"
+        className={styles.create}
+        disabled={isGuest}
+        aria-describedby={isGuest ? GUEST_REASON_ID : undefined}
+        onClick={() => form.show()}
+      >
+        New promo code
+      </Button>
       <section
         ref={listRef}
         aria-label="Results"
@@ -65,6 +89,13 @@ export function PromoCodeList() {
         shownCount={isLoading ? 0 : rows.length}
         total={total}
         getPageHref={getPageHref}
+      />
+      <PromoCodeFormDialog
+        promoCode={form.promoCode}
+        isOpen={form.isOpen}
+        reload={reload}
+        onCreated={showCreated}
+        onClose={form.close}
       />
       {isPastLastPage && <Navigate to={getPageHref(lastPage)} replace />}
     </div>
