@@ -87,9 +87,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
 - Files and folders are kebab-case. The role is a suffix: `products.service.ts`, `price.utils.ts`,
   `button.module.css`. Components and hooks have none: `button.tsx`, `use-cart.ts`.
 - One file, one responsibility. Types live in `*.types.ts`, constants in `*.constants.ts`, helpers
-  in `*.utils.ts`, not next to a component, a hook or a class; a handler is inside the component. A
-  type that only one function uses goes there too; the linter checks it, and allows the union of an
-  enum next to it in `*.enums.ts`.
+  in `*.utils.ts`, not next to a component, a hook or a class. A type that only one function uses
+  goes there too; the linter checks it, and allows the union of an enum next to it in `*.enums.ts`.
 - A file of constants goes: texts, then numbers, limits and patterns, then objects and collections,
   with a blank line between constants. A value built from another one follows it. A file of types
   goes: short derived types, then interfaces.
