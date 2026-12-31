@@ -7,12 +7,15 @@ import { useArticleQuestion, useBlogAddress, useBlogPage } from '../../hooks'
 import { createArticleColumns } from '../../utils/article-columns'
 import {
   ARTICLES_PAGE_SIZE,
+  GUEST_NOTE,
   GUEST_REASON_ID,
   RESULTS_ID,
   TOPIC_OPTIONS,
 } from '../../constants'
 import { ArticleQuestion } from '../article-question'
+import { CreateButton } from '../create-button'
 import styles from './article-list.module.css'
+import actions from '@/shared/list/styles/actions.module.css'
 import toolbarStyles from '@/shared/list/styles/toolbar.module.css'
 
 export function ArticleList() {
@@ -52,9 +55,10 @@ export function ArticleList() {
   return (
     <div className={styles.list}>
       <p>The site shows a change within a few minutes.</p>
-      {isGuest && (
-        <p id={GUEST_REASON_ID}>A guest can not change an article.</p>
-      )}
+      {isGuest && <p id={GUEST_REASON_ID}>{GUEST_NOTE}</p>}
+      <div className={actions.actions}>
+        <CreateButton />
+      </div>
       <div className={toolbarStyles.toolbar}>
         <Select
           label="Topic"

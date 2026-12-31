@@ -103,8 +103,6 @@ export const REQUEST_SUBJECTS: Partial<Record<JournalAction, RequestSubject>> =
 export const LIST_SUBJECT_PATHS: Partial<Record<JournalAction, string>> = {
   [JournalAction.CATEGORY_CREATED]: ROUTES.CATEGORIES,
   [JournalAction.CATEGORY_CHANGED]: ROUTES.CATEGORIES,
-  [JournalAction.ARTICLE_PUBLISHED]: ROUTES.BLOG,
-  [JournalAction.ARTICLE_WITHDRAWN]: ROUTES.BLOG,
   [JournalAction.PROMO_CODE_CREATED]: ROUTES.PROMO_CODES,
   [JournalAction.PROMO_CODE_CHANGED]: ROUTES.PROMO_CODES,
   [JournalAction.STAFF_ROLE_CHANGED]: ROUTES.STAFF,

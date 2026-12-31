@@ -46,16 +46,15 @@ describe('ArticleList', () => {
     expect(published.getByText('Tips')).toBeDefined()
     expect(published.getByText('Published')).toBeDefined()
     expect(published.getByText('December 1, 2026')).toBeDefined()
-    expect(link.getAttribute('href')).toBe(
-      'http://localhost:3100/blog/suede-care',
-    )
-    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('href')).toBe('/blog/suede-care')
+    expect(link.getAttribute('target')).toBeNull()
     expect(draft.getByText('News')).toBeDefined()
     expect(draft.getByText('Draft')).toBeDefined()
-    expect(draft.queryByRole('link')).toBeNull()
+    expect(
+      draft.getByRole('link', { name: 'Laces' }).getAttribute('href'),
+    ).toBe('/blog/laces')
     expect(scheduled.getByText('Scheduled')).toBeDefined()
     expect(scheduled.getByText('January 15, 2099')).toBeDefined()
-    expect(scheduled.queryByRole('link')).toBeNull()
     expect(document.querySelector('tbody img')?.getAttribute('src')).toBe(
       'http://localhost:8334/suede-care-360.webp',
     )

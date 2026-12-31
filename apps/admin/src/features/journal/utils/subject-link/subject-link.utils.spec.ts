@@ -28,15 +28,19 @@ describe('toSubjectLink', () => {
     },
   )
 
-  test.each([JournalAction.ARTICLE_PUBLISHED, JournalAction.ARTICLE_WITHDRAWN])(
-    'leads from %s to the blog',
-    (action) => {
-      expect(toSubjectLink(createRow(action))).toEqual({
-        label: 'Running',
-        href: '/blog',
-      })
-    },
-  )
+  test.each([
+    JournalAction.ARTICLE_CREATED,
+    JournalAction.ARTICLE_CHANGED,
+    JournalAction.ARTICLE_PUBLISHED,
+    JournalAction.ARTICLE_WITHDRAWN,
+  ])('leads from %s to the article', (action) => {
+    const row = { ...createRow(action), section: JournalSection.ARTICLES }
+
+    expect(toSubjectLink(row)).toEqual({
+      label: 'Running',
+      href: '/blog/category-1',
+    })
+  })
 
   test.each([
     JournalAction.PROMO_CODE_CREATED,
@@ -61,10 +65,11 @@ describe('toSubjectLink', () => {
   })
 
   test('leads nowhere from a deleted article', () => {
-    expect(toSubjectLink(createRow(JournalAction.ARTICLE_DELETED))).toEqual({
-      label: 'Running',
-      href: undefined,
-    })
+    const row = createRow(JournalAction.ARTICLE_DELETED)
+
+    expect(toSubjectLink({ ...row, section: JournalSection.ARTICLES })).toEqual(
+      { label: 'Running', href: undefined },
+    )
   })
 
   test('leads nowhere from a deleted category', () => {

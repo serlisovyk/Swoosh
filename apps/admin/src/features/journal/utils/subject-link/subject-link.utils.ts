@@ -1,5 +1,5 @@
 import { ROUTES } from '@/shared/config'
-import { JournalSection } from '@/shared/graphql/generated'
+import { JournalAction, JournalSection } from '@/shared/graphql/generated'
 import { formatDateTime } from '@/shared/utils'
 import { LIST_SUBJECT_PATHS, REQUEST_SUBJECTS } from '../../constants'
 import type { JournalRow, SubjectLink } from '../../types'
@@ -36,6 +36,12 @@ export function toSubjectLink({
 
   if (section === JournalSection.PRODUCTS) {
     return { label: subjectName, href: ROUTES.PRODUCT(subjectId) }
+  }
+
+  const isArticle = section === JournalSection.ARTICLES
+
+  if (isArticle && action !== JournalAction.ARTICLE_DELETED) {
+    return { label: subjectName, href: ROUTES.ARTICLE(subjectId) }
   }
 
   return { label: subjectName, href: LIST_SUBJECT_PATHS[action] }
