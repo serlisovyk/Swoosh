@@ -5,6 +5,8 @@ import type {
 } from './blog.tables'
 import type { ArticlePhoto } from './blog.models'
 
+export type ToPublicationDate = (saved: Date | null) => Date | null
+
 export type NewArticleRow = typeof articles.$inferInsert
 
 export type ArticleRow = typeof articles.$inferSelect

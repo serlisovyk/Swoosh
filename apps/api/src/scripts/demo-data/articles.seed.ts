@@ -45,7 +45,7 @@ async function createArticle(
   await app.get(LocalJobsService).run()
 
   if (seed.publishedAt) {
-    await blog.publish(created.id, new Date(seed.publishedAt))
+    await blog.publish(created.id, new Date(seed.publishedAt), null)
   }
 
   return true

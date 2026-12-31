@@ -2,6 +2,12 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { DatabaseService } from '@/common/database'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { rethrowAsFieldErrors } from '@/common/validation'
+import type { User } from '@/modules/identity/users'
+import {
+  JOURNAL_ACTION,
+  JournalService,
+  type JournalAction,
+} from '@/modules/platform/journal'
 import { BlogRepository } from './blog.repository'
 import type {
   ArticleInput,
@@ -9,12 +15,22 @@ import type {
   UpdateArticleInput,
 } from './blog.input'
 import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
-import { toArticle, toArticlePreviews, toTopicCounts } from './blog.utils'
+import {
+  toArticle,
+  toArticleEntry,
+  toArticlePreviews,
+  toPublicationDate,
+  toTopicCounts,
+} from './blog.utils'
 import {
   ARTICLE_NOT_FOUND_MESSAGE,
   FIELDS_BY_CONSTRAINT,
 } from './blog.constants'
-import type { ArticlePreviewRow, ArticleRow } from './blog.types'
+import type {
+  ArticlePreviewRow,
+  ArticleRow,
+  ToPublicationDate,
+} from './blog.types'
 import { ArticlePhotosService } from './photos'
 
 @Injectable()
@@ -22,6 +38,7 @@ export class BlogService {
   constructor(
     private readonly blogRepository: BlogRepository,
     private readonly articlePhotosService: ArticlePhotosService,
+    private readonly journalService: JournalService,
     private readonly databaseService: DatabaseService,
   ) {}
 
@@ -92,23 +109,33 @@ export class BlogService {
     return this.loadArticle(row)
   }
 
-  async publish(id: string, publishedAt?: Date | null): Promise<Article> {
-    const row = await this.blogRepository.publish(id, publishedAt)
-
-    return this.loadArticle(row)
+  publish(
+    id: string,
+    publishedAt: Date | null | undefined,
+    author: User | null,
+  ): Promise<Article> {
+    return this.changePublication(
+      id,
+      author,
+      JOURNAL_ACTION.ARTICLE_PUBLISHED,
+      (saved) => publishedAt ?? toPublicationDate(saved),
+    )
   }
 
-  async withdraw(id: string): Promise<Article> {
-    const row = await this.blogRepository.update(id, { publishedAt: null })
-
-    return this.loadArticle(row)
+  withdraw(id: string, author: User): Promise<Article> {
+    return this.changePublication(
+      id,
+      author,
+      JOURNAL_ACTION.ARTICLE_WITHDRAWN,
+      () => null,
+    )
   }
 
-  async delete(id: string): Promise<void> {
+  async delete(id: string, author: User): Promise<void> {
     await this.databaseService.db.transaction(async (transaction) => {
-      const isFound = await this.blogRepository.lockById(id, transaction)
+      const saved = await this.blogRepository.lockById(id, transaction)
 
-      if (!isFound) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+      if (!saved) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
 
       await this.articlePhotosService.save(
         id,
@@ -117,7 +144,46 @@ export class BlogService {
       )
 
       await this.blogRepository.delete(id, transaction)
+
+      const entry = toArticleEntry(JOURNAL_ACTION.ARTICLE_DELETED, saved)
+
+      await this.journalService.add(entry, author, transaction)
     })
+  }
+
+  private async changePublication(
+    id: string,
+    author: User | null,
+    action: JournalAction,
+    toDate: ToPublicationDate,
+  ): Promise<Article> {
+    const row = await this.databaseService.db.transaction(
+      async (transaction) => {
+        const saved = await this.blogRepository.lockById(id, transaction)
+
+        if (!saved) throw new NotFoundException(ARTICLE_NOT_FOUND_MESSAGE)
+
+        const publishedAt = toDate(saved.publishedAt)
+
+        if (publishedAt?.getTime() === saved.publishedAt?.getTime()) {
+          return saved
+        }
+
+        const updated = await this.blogRepository.update(
+          id,
+          { publishedAt },
+          transaction,
+        )
+
+        const entry = toArticleEntry(action, saved)
+
+        await this.journalService.add(entry, author, transaction)
+
+        return updated
+      },
+    )
+
+    return this.loadArticle(row)
   }
 
   private async loadPage({

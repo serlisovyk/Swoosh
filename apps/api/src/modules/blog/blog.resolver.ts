@@ -1,8 +1,8 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
-import { Public } from '@/common/access'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { Roles, USER_ROLE } from '@/modules/identity/users'
+import { Roles, USER_ROLE, type User } from '@/modules/identity/users'
 import { BlogService } from './blog.service'
 import {
   ArticleInput,
@@ -103,24 +103,31 @@ export class BlogResolver {
     @Args('input', { description: 'The moment of publication' }) {
       publishedAt,
     }: PublishArticleInput,
+    @CurrentUser() user: User,
   ): Promise<Article> {
-    return this.blogService.publish(id, publishedAt)
+    return this.blogService.publish(id, publishedAt, user)
   }
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Article, {
     description: 'Makes an article a draft again; for administrators',
   })
-  withdrawArticle(@IdArg() id: string): Promise<Article> {
-    return this.blogService.withdraw(id)
+  withdrawArticle(
+    @IdArg() id: string,
+    @CurrentUser() user: User,
+  ): Promise<Article> {
+    return this.blogService.withdraw(id, user)
   }
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => Boolean, {
     description: 'Deletes an article with its photos; for administrators',
   })
-  async deleteArticle(@IdArg() id: string): Promise<boolean> {
-    await this.blogService.delete(id)
+  async deleteArticle(
+    @IdArg() id: string,
+    @CurrentUser() user: User,
+  ): Promise<boolean> {
+    await this.blogService.delete(id, user)
 
     return true
   }

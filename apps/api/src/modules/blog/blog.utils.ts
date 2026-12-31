@@ -1,3 +1,4 @@
+import type { JournalAction, NewJournalEntry } from '@/modules/platform/journal'
 import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
 import { ARTICLE_TOPIC } from './blog.enums'
 import type {
@@ -34,4 +35,19 @@ export function toArticle(row: ArticleRow, photos: PhotoOfArticle[]): Article {
   const photosOfText = photos.filter(({ isCover }) => !isCover)
 
   return { ...row, cover, photos: photosOfText }
+}
+
+export function toPublicationDate(saved: Date | null): Date {
+  const now = new Date()
+
+  if (saved && saved <= now) return saved
+
+  return now
+}
+
+export function toArticleEntry(
+  action: JournalAction,
+  { id, title }: ArticleRow,
+): NewJournalEntry {
+  return { action, subjectId: id, subjectName: title, changes: [] }
 }

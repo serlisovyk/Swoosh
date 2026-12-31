@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, count, desc, eq, lte, sql, type SQL } from 'drizzle-orm'
+import { and, count, desc, eq, lte, type SQL } from 'drizzle-orm'
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core'
 import {
   DatabaseService,
@@ -86,24 +86,17 @@ export class BlogRepository {
     return article
   }
 
-  publish(
+  async lockById(
     id: string,
-    publishedAt?: Date | null,
+    transaction: Transaction,
   ): Promise<ArticleRow | undefined> {
-    const now = sql.param(new Date(), articles.publishedAt)
-    const keptOrNow = sql`least(${articles.publishedAt}, ${now})`
-
-    return this.update(id, { publishedAt: publishedAt ?? keptOrNow })
-  }
-
-  async lockById(id: string, transaction: Transaction): Promise<boolean> {
-    const locked = await transaction
-      .select({ id: articles.id })
+    const [article] = await transaction
+      .select()
       .from(articles)
       .where(eq(articles.id, id))
       .for('update')
 
-    return locked.length > 0
+    return article
   }
 
   async delete(id: string, transaction: Transaction): Promise<void> {
