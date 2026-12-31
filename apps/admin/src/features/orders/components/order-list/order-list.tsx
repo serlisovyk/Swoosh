@@ -1,13 +1,22 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
+import { DownloadButton } from '@/shared/csv'
+import type { CsvSeparator } from '@/shared/graphql/generated'
 import { LinkTabs, ListFooter, ListNotice, toStatusTabs } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
 import { useOrdersAddress, useOrdersPage } from '../../hooks'
-import { ORDERS_PAGE_SIZE, STATUS_OPTIONS } from '../../constants'
+import { useLoadOrdersCsv } from '../../queries'
+import { toOrdersCsvInput } from '../../utils'
+import {
+  GUEST_ORDERS_CSV_REASON,
+  ORDERS_PAGE_SIZE,
+  STATUS_OPTIONS,
+} from '../../constants'
 import { ORDER_COLUMNS } from '../../constants/order-columns.constants'
 import { OrderToolbar } from './order-toolbar'
 import styles from './order-list.module.css'
+import actions from '@/shared/list/styles/actions.module.css'
 
 export function OrderList() {
   const searchRef = useRef<HTMLInputElement>(null)
@@ -39,6 +48,8 @@ export function OrderList() {
     retry,
   } = useOrdersPage(address, page, isGuest)
 
+  const { loadOrdersCsv } = useLoadOrdersCsv()
+
   const tabs = toStatusTabs({
     options: STATUS_OPTIONS,
     statusCounts,
@@ -49,10 +60,15 @@ export function OrderList() {
   const hasNoOrders =
     isEmpty && !hasFilters && tabs.every((tab) => tab.count === 0)
   const hasNotice = Boolean(errorMessage) || isEmpty
+  const downloadRefusal = isGuest ? GUEST_ORDERS_CSV_REASON : undefined
 
   function handleClear() {
     searchRef.current?.focus()
     clear()
+  }
+
+  function handleLoadCsv(separator: CsvSeparator) {
+    return loadOrdersCsv(toOrdersCsvInput(address), separator)
   }
 
   async function handleRetry() {
@@ -62,6 +78,14 @@ export function OrderList() {
 
   return (
     <div className={styles.list}>
+      <div className={actions.actions}>
+        <DownloadButton
+          name="orders"
+          isEmpty={isEmpty}
+          disabledReason={downloadRefusal}
+          onLoad={handleLoadCsv}
+        />
+      </div>
       <LinkTabs aria-label="Status" tabs={tabs} />
       <OrderToolbar
         address={address}

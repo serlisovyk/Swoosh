@@ -16,6 +16,9 @@ import type {
   StatusOption,
 } from '../types'
 
+export const GUEST_ORDERS_CSV_REASON =
+  'A guest can not download orders: the file holds personal data.'
+
 export const ORDERS_PAGE_SIZE = 20
 
 export const SHOWN_PHOTOS = 2

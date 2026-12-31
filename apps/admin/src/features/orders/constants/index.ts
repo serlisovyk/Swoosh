@@ -10,6 +10,7 @@ export {
 } from './order-actions.constants'
 export {
   DELIVERY_OPTIONS,
+  GUEST_ORDERS_CSV_REASON,
   NO_ORDER_FILTERS,
   ORDER_NUMBER_PATTERN,
   ORDERS_PAGE_SIZE,

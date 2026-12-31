@@ -82,14 +82,18 @@ export function stubOrdersApi(answer: ApiAnswer = createOrdersAnswer()) {
   const orders =
     jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
+  const csv = jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+
   orders.mockReturnValue(answer)
+  csv.mockReturnValue({ data: { adminOrdersCsv: '\uFEFFNumber\r\n' } })
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') return createUserAnswer('ADMIN')
+    if (operationName === 'AdminOrdersCsv') return csv(variables)
 
     return orders(variables)
   })
 
-  return { ...api, orders }
+  return { ...api, orders, csv }
 }
 
 export function createAdminOrder(overrides: OrderOverrides = {}) {
