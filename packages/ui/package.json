@@ -16,7 +16,8 @@
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js"
   },
   "dependencies": {
-    "lucide-react": "^1.96.0"
+    "lucide-react": "^1.96.0",
+    "react-markdown": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:",

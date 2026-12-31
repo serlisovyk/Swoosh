@@ -29,9 +29,10 @@ export {
   Select,
   Table,
   LoadFailure,
+  MarkdownText,
 } from './components'
 export { useDocumentHidden } from './hooks/use-document-hidden'
 export { useOpen } from './hooks/use-open'
 export { MAX_SHOWN_COUNT } from './constants'
 export { localStore, sessionStore, toast } from './utils'
-export type { TableColumn, TableSort } from './types'
+export type { MarkdownLink, TableColumn, TableSort } from './types'

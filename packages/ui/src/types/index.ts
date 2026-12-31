@@ -92,3 +92,8 @@ export type {
   TableSort,
 } from './table.types'
 export type { LoadFailureProps } from './load-failure.types'
+export type {
+  MarkdownLink,
+  MarkdownNode,
+  MarkdownTextProps,
+} from './markdown-text.types'
