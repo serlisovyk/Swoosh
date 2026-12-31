@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode, Ref } from 'react'
 import type { FieldSchema, Form, FormItem, SubmitAction } from '@swoosh/forms'
 import type { ProductDetailsFragment } from '@/shared/graphql/generated'
 import type { PhotoList } from '@/shared/photos'
-import type { useProductConflict } from '../hooks/use-product-conflict'
+import type { useProductConflict } from '../hooks'
 
 export type ProductDetails = ProductDetailsFragment
 

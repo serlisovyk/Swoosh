@@ -1,7 +1,7 @@
 import { Form } from '@swoosh/forms'
 import { Dialog } from '@swoosh/ui'
 import { useCategorySave } from '../../hooks'
-import { createCategoryFields } from '../../utils/category-fields'
+import { createCategoryFields } from '../../utils'
 import type { CategoryFormDialogProps } from '../../types'
 
 export function CategoryFormDialog({

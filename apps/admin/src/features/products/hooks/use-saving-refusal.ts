@@ -3,7 +3,7 @@ import { toast } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
 import { SESSION_ENDED_UNSAVED_MESSAGE } from '@/shared/unsaved-work'
 import { useLoadProductStock } from '../queries'
-import { toFormRefusal } from '../utils/product-refusal'
+import { toFormRefusal } from '../utils'
 import { CONFLICT_MESSAGE } from '../constants'
 import type { ProductConflict } from '../types'
 

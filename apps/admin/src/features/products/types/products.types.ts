@@ -8,7 +8,7 @@ import type {
   StockLevel,
 } from '@/shared/graphql/generated'
 import type { FilterOption, ListChanges } from '@/shared/list'
-import type { useStockDraft } from '../hooks/use-stock-draft'
+import type { useStockDraft } from '../hooks'
 import type { PRODUCT_STATE, STOCK_STEP } from '../constants'
 
 export type ProductState = (typeof PRODUCT_STATE)[keyof typeof PRODUCT_STATE]

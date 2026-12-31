@@ -3,13 +3,14 @@ import { flushSync } from 'react-dom'
 import { Button } from '@swoosh/ui'
 import { UnsavedGuard } from '@/shared/components'
 import { useQuestion } from '@/shared/hooks'
-import { useNewestVersion } from '../../hooks/use-newest-version'
-import { useProductConflict } from '../../hooks/use-product-conflict'
-import { useProductPhotos } from '../../hooks/use-product-photos'
-import { useProductSaving } from '../../hooks/use-product-saving'
-import { useTakeOffSale } from '../../hooks/use-take-off-sale'
-import { toProductState } from '../../utils/product-state'
-import { toFormValues } from '../../utils/product-values'
+import {
+  useNewestVersion,
+  useProductConflict,
+  useProductPhotos,
+  useProductSaving,
+  useTakeOffSale,
+} from '../../hooks'
+import { toFormValues, toProductState } from '../../utils'
 import { OVERWRITE_ACTION, PRODUCT_STATE, STATE_BUTTONS } from '../../constants'
 import type { ProductDetails, ProductEditorProps } from '../../types'
 import { ProductForm } from '../product-form'

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from '@jest/globals'
 import { cleanup, render, screen } from '@testing-library/react'
 import { mockRouterReplace } from '@/tests/utils'
-import { keepOrderAddress } from '../../utils/order-page-address'
+import { keepOrderAddress } from '../../utils'
 
 const replace = mockRouterReplace()
 

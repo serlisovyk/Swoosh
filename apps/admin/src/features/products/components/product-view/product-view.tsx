@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Page } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import { RecordNotFound, RecordPending, RecordView } from '@/shared/record'
-import { useProduct } from '../../hooks/use-product'
+import { useProduct } from '../../hooks'
 import type { ProductViewProps } from '../../types'
 import { ProductEditor } from '../product-editor'
 

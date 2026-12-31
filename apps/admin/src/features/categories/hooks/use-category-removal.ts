@@ -5,7 +5,7 @@ import { API_FAILURE_CODE } from '@swoosh/shared'
 import { toast, useOpen } from '@swoosh/ui'
 import { toApiFailure } from '@/shared/apollo'
 import { useDeleteCategoryMutation } from '../queries'
-import { focusNeighbour } from '../utils/row-focus'
+import { focusNeighbour } from '../utils'
 import type { CategoryRow, ReloadCategories } from '../types'
 
 export function useCategoryRemoval(

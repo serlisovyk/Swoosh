@@ -4,7 +4,7 @@ import {
   PayOrderDocument,
   type PayOrderInput,
 } from '@/shared/graphql/generated'
-import { leaveShop } from '../utils/leave-shop'
+import { leaveShop } from '../utils'
 
 export function usePayOrderMutation() {
   const [sendPayment, { data, loading, error, reset }] =

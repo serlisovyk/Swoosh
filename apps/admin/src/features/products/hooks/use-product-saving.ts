@@ -3,11 +3,7 @@ import { flushSync } from 'react-dom'
 import { toast } from '@swoosh/ui'
 import type { PhotoList } from '@/shared/photos'
 import { useUpdateProductMutation } from '../queries'
-import {
-  forgetRemovedColors,
-  toProductChanges,
-  toSavedValues,
-} from '../utils/product-values'
+import { forgetRemovedColors, toProductChanges, toSavedValues } from '../utils'
 import {
   NO_CHANGES_MESSAGE,
   PRODUCT_ACTION,

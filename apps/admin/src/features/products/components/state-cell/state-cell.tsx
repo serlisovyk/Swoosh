@@ -1,5 +1,5 @@
 import { StatusDot } from '@/shared/components'
-import { toProductState } from '../../utils/product-state'
+import { toProductState } from '../../utils'
 import { STATE_LABELS, STATE_TONES } from '../../constants'
 import type { ProductCellProps } from '../../types'
 

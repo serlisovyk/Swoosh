@@ -1,5 +1,5 @@
 import { StatusDot } from '@/shared/components'
-import { toProductState } from '../../utils/product-state'
+import { toProductState } from '../../utils'
 import {
   NEW_PRODUCT_STATE_LABEL,
   STATE_LABELS,

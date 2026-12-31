@@ -1,6 +1,6 @@
 import type { CategoriesQuery } from '@/shared/graphql/generated'
 import type { MoveDirection } from '@/shared/types'
-import type { useCategoryRemoval } from '../hooks/use-category-removal'
+import type { useCategoryRemoval } from '../hooks'
 
 export type CategoryRow = CategoriesQuery['categories'][number]
 

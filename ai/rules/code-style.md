@@ -103,7 +103,8 @@ characters wide. The formatter and the linter enforce what they can; the rest is
   item depends on props, such as the content of a tab, its fixed part is still a constant. Written
   in place are a single text of the interface and a single value that one component needs.
 - The folders `utils/` and `hooks/` have an `index.ts` over all their topics: `../../utils`, not
-  `../../utils/pick-photo-url`.
+  `../../utils/pick-photo-url`. A file inside is named only where the index would close a circle of
+  imports, which the linter refuses, or bring code of the server to the browser.
 - A test repeats the name of the file it covers, `price.utils.spec.ts`, and sits next to it. In
   `apps/api` it lies outside `src`, in `tests/unit` or `tests/integration`, in the folders of its
   module without `modules`: `tests/unit/common/config/config.utils.spec.ts`.
