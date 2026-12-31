@@ -59,6 +59,12 @@ export const MENU_GROUPS: MenuGroup[] = [
     title: 'Team',
     links: [
       {
+        label: 'Staff',
+        href: ROUTES.STAFF,
+        icon: 'user-cog',
+        viewers: [UserRole.ADMIN],
+      },
+      {
         label: 'Journal',
         href: ROUTES.JOURNAL,
         icon: 'layout-list',

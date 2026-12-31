@@ -1,0 +1,7 @@
+query StaffInvitations($input: StaffInvitationsInput!) {
+  staffInvitations(input: $input) {
+    items {
+      ...StaffInvitationFields
+    }
+  }
+}

@@ -51,6 +51,7 @@ describe('Shell', () => {
       ['Products', '/products'],
       ['Categories', '/categories'],
       ['Blog', '/blog'],
+      ['Staff', '/staff'],
       ['Journal', '/journal'],
     ])
     expect(links[0]?.getAttribute('aria-current')).toBe('page')

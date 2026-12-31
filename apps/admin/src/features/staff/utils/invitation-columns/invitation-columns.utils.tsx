@@ -1,0 +1,28 @@
+import type { TableColumn } from '@swoosh/ui'
+import { ROLE_LABELS } from '@/shared/constants'
+import { InvitationStateCell } from '../../components/invitation-state-cell'
+import { PersonCell } from '../../components/person-cell'
+import type { Invitation } from '../../types'
+
+export function createInvitationColumns(): TableColumn<Invitation>[] {
+  return [
+    {
+      id: 'name',
+      header: 'Name',
+      hasLongWords: true,
+      renderCell: ({ name, email }) => <PersonCell name={name} email={email} />,
+    },
+    {
+      id: 'role',
+      header: 'Role',
+      renderCell: ({ role }) => ROLE_LABELS[role],
+    },
+    {
+      id: 'state',
+      header: 'State',
+      renderCell: (invitation) => (
+        <InvitationStateCell invitation={invitation} />
+      ),
+    },
+  ]
+}

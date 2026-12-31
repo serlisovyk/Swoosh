@@ -1,0 +1,6 @@
+fragment StaffAccountFields on User {
+  id
+  name
+  email
+  role
+}

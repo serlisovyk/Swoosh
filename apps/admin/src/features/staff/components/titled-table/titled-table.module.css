@@ -1,0 +1,18 @@
+.block {
+  --block-gap: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--block-gap);
+}
+
+h2.title {
+  --heading-size: var(--font-size-medium);
+  --heading-line-height: var(--line-height-medium);
+
+  margin: 0;
+}
+
+.results {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+}

@@ -1,0 +1,8 @@
+query StaffAccounts($input: UsersInput!) {
+  users(input: $input) {
+    total
+    items {
+      ...StaffAccountFields
+    }
+  }
+}

@@ -27,4 +27,5 @@ export interface PanelContext {
   isGuest: boolean
   isAdmin: boolean
   role: CurrentUser['role'] | undefined
+  userId: string | undefined
 }

@@ -1,0 +1,7 @@
+fragment StaffInvitationFields on StaffInvitation {
+  id
+  name
+  email
+  role
+  expiresAt
+}

@@ -36,7 +36,9 @@ export function StaffGate() {
   const role = user?.role
   const isAdmin = role === UserRole.ADMIN
 
-  const context: PanelContext = { isGuest, isAdmin, role }
+  const userId = user?.id
+
+  const context: PanelContext = { isGuest, isAdmin, role, userId }
   const viewer = toSearchViewer(role)
 
   return (
