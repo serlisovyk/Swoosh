@@ -66,6 +66,7 @@ export interface TextFieldSchema<
   label: string
   placeholder?: string
   autoComplete?: string
+  autoFocus?: boolean
   variant?: FieldVariant
   follows?: FollowedField<Values>
   hint?: string | undefined
