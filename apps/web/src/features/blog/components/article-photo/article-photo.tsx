@@ -1,31 +1,23 @@
-'use client'
-
-import Image from 'next/image'
-import { pickPhotoUrl } from '@/features/products'
 import type { ArticlePhotoProps } from '../../types'
-import styles from './article-photo.module.css'
+import { ArticleImage } from '../article-image'
 
 export function ArticlePhoto({
   photo,
   sizes,
   className,
-  isEager = false,
+  isEager,
 }: ArticlePhotoProps) {
   const largest = photo?.sizes.at(-1)
-  const loading = isEager ? 'eager' : 'lazy'
 
   if (!photo || !largest) return
 
   return (
     <span className={className}>
-      <Image
-        className={styles.image}
-        src={largest.url}
-        alt={photo.alt}
-        fill
-        loading={loading}
+      <ArticleImage
+        photo={photo}
+        largestUrl={largest.url}
         sizes={sizes}
-        loader={({ width }) => pickPhotoUrl(photo.sizes, width) ?? largest.url}
+        isEager={isEager}
       />
     </span>
   )

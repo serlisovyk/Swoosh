@@ -2,6 +2,7 @@ export type {
   Article,
   ArticleCardProps,
   ArticleData,
+  ArticleImageProps,
   ArticlePhotoProps,
   ArticlePhotos,
   ArticlePictureProps,

@@ -45,6 +45,13 @@ export interface ArticlePhotoProps {
   isEager?: boolean
 }
 
+export interface ArticleImageProps {
+  photo: ShownPhoto
+  largestUrl: string
+  sizes: string
+  isEager?: boolean | undefined
+}
+
 export interface ArticleCardProps {
   article: ArticleCardFragment
   isPhotoEager?: boolean
