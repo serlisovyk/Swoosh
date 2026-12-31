@@ -22,7 +22,7 @@ export function ConfirmDialog({
       onCloseRequest={onCloseRequest}
     >
       <div className={styles.content}>
-        <p>{warning}</p>
+        {warning && <p>{warning}</p>}
         {!isUndoable && <p className={styles.final}>This can not be undone.</p>}
         {children}
         <div className={styles.buttons}>

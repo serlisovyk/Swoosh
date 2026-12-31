@@ -1,0 +1,6 @@
+mutation WithdrawArticle($id: ID!) {
+  withdrawArticle(id: $id) {
+    id
+    publishedAt
+  }
+}

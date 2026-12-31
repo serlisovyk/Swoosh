@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react'
 
 export interface ConfirmDialogProps extends PropsWithChildren {
   title: string
-  warning: string
+  warning?: string
   confirmLabel: string
   isOpen: boolean
   isSending: boolean

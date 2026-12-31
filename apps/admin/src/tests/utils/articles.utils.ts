@@ -50,7 +50,8 @@ export function createArticlesAnswer(
 export function stubArticlesApi(role: UserRole | null = UserRole.ADMIN) {
   const api = stubApi()
 
-  const articles = jest.fn<(variables: unknown) => ApiAnswer>()
+  const articles =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
   const change =
     jest.fn<

@@ -1,10 +1,14 @@
 import { ARTICLE_TOPIC_LABELS, formatDate } from '@swoosh/shared'
 import type { TableColumn } from '@swoosh/ui'
+import { ArticleActions } from '../../components/article-actions'
 import { StateCell } from '../../components/state-cell'
 import { TitleCell } from '../../components/title-cell'
-import type { ArticleRow } from '../../types'
+import type { ArticleColumnsParts, ArticleRow } from '../../types'
 
-export function createArticleColumns(): TableColumn<ArticleRow>[] {
+export function createArticleColumns({
+  isGuest,
+  onAsk,
+}: ArticleColumnsParts): TableColumn<ArticleRow>[] {
   return [
     {
       id: 'article',
@@ -26,6 +30,13 @@ export function createArticleColumns(): TableColumn<ArticleRow>[] {
       id: 'date',
       header: 'Date',
       renderCell: ({ publishedAt }) => publishedAt && formatDate(publishedAt),
+    },
+    {
+      id: 'actions',
+      header: 'Actions',
+      renderCell: (article) => (
+        <ArticleActions article={article} isGuest={isGuest} onAsk={onAsk} />
+      ),
     },
   ]
 }

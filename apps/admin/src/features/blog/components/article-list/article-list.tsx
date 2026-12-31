@@ -2,14 +2,22 @@ import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Select, Table } from '@swoosh/ui'
 import { ListFooter, ListNotice } from '@/shared/list'
-import { useBlogAddress, useBlogPage } from '../../hooks'
+import { useIsGuest } from '@/shared/session'
+import { useArticleQuestion, useBlogAddress, useBlogPage } from '../../hooks'
 import { createArticleColumns } from '../../utils/article-columns'
-import { ARTICLES_PAGE_SIZE, TOPIC_OPTIONS } from '../../constants'
+import {
+  ARTICLES_PAGE_SIZE,
+  GUEST_REASON_ID,
+  RESULTS_ID,
+  TOPIC_OPTIONS,
+} from '../../constants'
+import { ArticleQuestion } from '../article-question'
 import styles from './article-list.module.css'
 import toolbarStyles from '@/shared/list/styles/toolbar.module.css'
 
 export function ArticleList() {
   const listRef = useRef<HTMLElement>(null)
+  const isGuest = useIsGuest()
 
   const { topic, page, getPageHref, changeTopic, clear } = useBlogAddress()
 
@@ -24,7 +32,9 @@ export function ArticleList() {
     reload,
   } = useBlogPage(topic, page)
 
-  const columns = createArticleColumns()
+  const question = useArticleQuestion(rows, reload)
+
+  const columns = createArticleColumns({ isGuest, onAsk: question.ask })
 
   const hasFilter = Boolean(topic)
   const hasNotice = Boolean(errorMessage) || isEmpty
@@ -42,6 +52,9 @@ export function ArticleList() {
   return (
     <div className={styles.list}>
       <p>The site shows a change within a few minutes.</p>
+      {isGuest && (
+        <p id={GUEST_REASON_ID}>A guest can not change an article.</p>
+      )}
       <div className={toolbarStyles.toolbar}>
         <Select
           label="Topic"
@@ -53,6 +66,7 @@ export function ArticleList() {
       </div>
       <section
         ref={listRef}
+        id={RESULTS_ID}
         aria-label="Results"
         tabIndex={-1}
         className={styles.results}
@@ -84,6 +98,7 @@ export function ArticleList() {
         total={total}
         getPageHref={getPageHref}
       />
+      <ArticleQuestion question={question} />
       {isPastLastPage && <Navigate to={getPageHref(lastPage)} replace />}
     </div>
   )

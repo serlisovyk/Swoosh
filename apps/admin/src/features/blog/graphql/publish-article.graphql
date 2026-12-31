@@ -1,0 +1,6 @@
+mutation PublishArticle($id: ID!) {
+  publishArticle(id: $id, input: {}) {
+    id
+    publishedAt
+  }
+}
