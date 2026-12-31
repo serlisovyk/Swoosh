@@ -1,0 +1,60 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "14a1b549-a544-4386-8e87-688f82d742b4",
+  "prevIds": [
+    "44f0aff7-1cd5-42eb-b9f8-9b24062db1f7"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "journal_action"
+      ],
+      "writes": [
+        "s|enum|public.journal_action"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"journal_action\"]",
+      "set": {
+        "values": [
+          "ORDER_STATUS_CHANGED",
+          "ORDER_PAYMENT_CHANGED",
+          "ORDER_NOTE_CHANGED",
+          "PRODUCT_CREATED",
+          "PRODUCT_CHANGED",
+          "PRODUCT_STOCK_CHANGED",
+          "INDIVIDUAL_ORDER_STATUS_CHANGED",
+          "INDIVIDUAL_ORDER_NOTE_CHANGED",
+          "INDIVIDUAL_ORDER_DELETED",
+          "CONTACT_REQUEST_STATUS_CHANGED",
+          "CONTACT_REQUEST_NOTE_CHANGED",
+          "CONTACT_REQUEST_DELETED",
+          "REVIEW_STATUS_CHANGED",
+          "CATEGORY_CREATED",
+          "CATEGORY_CHANGED",
+          "CATEGORY_DELETED",
+          "ARTICLE_PUBLISHED",
+          "ARTICLE_WITHDRAWN",
+          "ARTICLE_DELETED",
+          "PROMO_CODE_CREATED",
+          "PROMO_CODE_CHANGED",
+          "STAFF_ROLE_CHANGED",
+          "STAFF_INVITED",
+          "STAFF_INVITATION_CANCELLED",
+          "STAFF_JOINED"
+        ]
+      }
+    }
+  ]
+}

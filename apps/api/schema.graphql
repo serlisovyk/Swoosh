@@ -1,3 +1,11 @@
+input AcceptStaffInvitationInput {
+  """The password to sign in with, 6 to 128 characters"""
+  password: String!
+
+  """The secret token from the link in the letter"""
+  token: String!
+}
+
 input AddFavoritesInput {
   """
   The UUIDs of products; unknown ones, drafts and withdrawn ones are skipped
@@ -1277,6 +1285,9 @@ enum JournalAction {
   """A person was invited to the staff"""
   STAFF_INVITED
 
+  """An invited person set a password and joined the staff"""
+  STAFF_JOINED
+
   """The role of an account was changed by an administrator"""
   STAFF_ROLE_CHANGED
 }
@@ -1489,6 +1500,14 @@ input LoginInput {
 }
 
 type Mutation {
+  """
+  Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; for anyone
+  """
+  acceptStaffInvitation(
+    """The token and the password"""
+    input: AcceptStaffInvitationInput!
+  ): Boolean!
+
   """Adds products to the favorites; one already there counts as added last"""
   addFavorites(
     """The products to add"""

@@ -70,6 +70,7 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.STAFF_ROLE_CHANGED]: 'Role changed',
   [JournalAction.STAFF_INVITED]: 'Staff invited',
   [JournalAction.STAFF_INVITATION_CANCELLED]: 'Invitation cancelled',
+  [JournalAction.STAFF_JOINED]: 'Staff joined',
 }
 
 const CUSTOM_ORDER_SUBJECT = {

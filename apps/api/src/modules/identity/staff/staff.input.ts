@@ -3,6 +3,7 @@ import { IsEnum, IsIn, IsUUID, Matches } from 'class-validator'
 import { NAME_MAX_LENGTH } from '@swoosh/shared'
 import { PaginationInput } from '@/common/pagination'
 import { TextField } from '@/common/validation'
+import { ResetPasswordInput } from '@/modules/identity/auth'
 import {
   NAME_WITHOUT_LINK_PATTERN,
   NewUserInput,
@@ -37,6 +38,9 @@ export class InviteStaffMemberInput extends PickType(NewUserInput, [
   @IsIn(STAFF_ROLES)
   role!: StaffRole
 }
+
+@InputType()
+export class AcceptStaffInvitationInput extends ResetPasswordInput {}
 
 @InputType()
 export class StaffInvitationsInput extends PaginationInput {}

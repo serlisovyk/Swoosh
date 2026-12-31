@@ -9,6 +9,25 @@ import type { StaffInvitation } from './staff.models'
 import { INVITATION_LIFETIME_SECONDS } from './staff.constants'
 import type { InvitationLink } from './staff.types'
 
+export function toJoiningEntry({
+  user,
+  previousRole,
+}: RoleChange): NewJournalEntry {
+  const { id: subjectId, name, email, role } = user
+
+  const changes =
+    role === previousRole
+      ? []
+      : [{ field: JOURNAL_FIELD.ROLE, before: previousRole, after: role }]
+
+  return {
+    action: JOURNAL_ACTION.STAFF_JOINED,
+    subjectId,
+    subjectName: name ?? email,
+    changes,
+  }
+}
+
 export function toInvitationLink(token: string): InvitationLink {
   const expiresAt = new Date(Date.now() + seconds(INVITATION_LIFETIME_SECONDS))
 

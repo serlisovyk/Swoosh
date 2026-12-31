@@ -36,6 +36,7 @@ export const JOURNAL_ACTION = {
   STAFF_ROLE_CHANGED: 'STAFF_ROLE_CHANGED',
   STAFF_INVITED: 'STAFF_INVITED',
   STAFF_INVITATION_CANCELLED: 'STAFF_INVITATION_CANCELLED',
+  STAFF_JOINED: 'STAFF_JOINED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -143,6 +144,9 @@ registerEnumType(JOURNAL_ACTION, {
     STAFF_INVITED: { description: 'A person was invited to the staff' },
     STAFF_INVITATION_CANCELLED: {
       description: 'An invitation of the staff was cancelled',
+    },
+    STAFF_JOINED: {
+      description: 'An invited person set a password and joined the staff',
     },
   },
 })

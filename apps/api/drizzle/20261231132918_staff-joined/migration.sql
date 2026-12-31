@@ -1,0 +1,1 @@
+ALTER TYPE "journal_action" ADD VALUE 'STAFF_JOINED';

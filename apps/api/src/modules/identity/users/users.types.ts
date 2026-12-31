@@ -20,5 +20,12 @@ export interface UserWithPasswordHash extends User {
 
 export interface RoleChange {
   user: User
-  previousRole: UserRole
+  previousRole: UserRole | null
+}
+
+export interface NewStaffAccount {
+  email: string
+  name: string
+  role: UserRole
+  password: string
 }

@@ -1,3 +1,5 @@
+import { refusal } from './answers.utils'
+
 export const INVITE = `mutation ($input: InviteStaffMemberInput!) {
   inviteStaffMember(input: $input) { id name email role createdAt expiresAt }
 }`
@@ -19,3 +21,13 @@ export const INVITEE = {
   email: 'jane@example.com',
   role: 'MANAGER',
 }
+
+export const ACCEPT = `mutation ($input: AcceptStaffInvitationInput!) {
+  acceptStaffInvitation(input: $input)
+}`
+
+export const STAFF_PASSWORD = 'staff-secret'
+
+export const DEAD_INVITATION = refusal('VALIDATION_FAILED', {
+  token: 'INVALID',
+})

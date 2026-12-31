@@ -22,6 +22,7 @@ import { USER_ROLE, type UserRole } from './users.enums'
 import { USER_FIELDS_BY_CONSTRAINT } from './users.constants'
 import type {
   NewAccount,
+  NewStaffAccount,
   RoleChange,
   UserWithPasswordHash,
 } from './users.types'
@@ -71,6 +72,41 @@ export class UsersService {
     }
 
     return user
+  }
+
+  async joinStaff(
+    { email, name, role, password }: NewStaffAccount,
+    transaction: Transaction,
+  ): Promise<RoleChange> {
+    const passwordHash = await this.hashPassword(password)
+    const emailConfirmedAt = new Date()
+
+    const created = await this.usersRepository.insert(
+      { email, name, role, passwordHash, emailConfirmedAt },
+      transaction,
+    )
+
+    if (created) return { user: created, previousRole: null }
+
+    const owner = await this.usersRepository.lockByEmail(email, transaction)
+
+    if (!owner) {
+      throw new ConflictException('The account has just changed, try again')
+    }
+
+    const { id, role: previousRole } = owner
+
+    const joinedRole = previousRole === USER_ROLE.USER ? role : previousRole
+
+    const user = await this.usersRepository.update(
+      id,
+      { role: joinedRole, passwordHash, emailConfirmedAt },
+      transaction,
+    )
+
+    if (!user) throw new NotFoundException()
+
+    return { user, previousRole }
   }
 
   findById(id: string): Promise<User | undefined> {

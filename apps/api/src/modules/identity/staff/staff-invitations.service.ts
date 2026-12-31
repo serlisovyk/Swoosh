@@ -4,11 +4,13 @@ import { DatabaseService } from '@/common/database'
 import { EmailService } from '@/common/email'
 import { toPageWindow, type Page } from '@/common/pagination'
 import { ValidationException } from '@/common/validation'
+import { AuthService } from '@/modules/identity/auth'
 import { UsersService, type User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
-import { createToken } from '@/shared/utils'
+import { createToken, hashToken } from '@/shared/utils'
 import { StaffRepository } from './staff.repository'
 import type {
+  AcceptStaffInvitationInput,
   InviteStaffMemberInput,
   StaffInvitationsInput,
 } from './staff.input'
@@ -17,14 +19,19 @@ import {
   toCancellationEntry,
   toInvitationEntry,
   toInvitationLink,
+  toJoiningEntry,
 } from './staff.utils'
-import { INVITATION_NOT_FOUND_MESSAGE } from './staff.constants'
+import {
+  DEAD_INVITATION,
+  INVITATION_NOT_FOUND_MESSAGE,
+} from './staff.constants'
 
 @Injectable()
 export class StaffInvitationsService {
   constructor(
     private readonly staffRepository: StaffRepository,
     private readonly usersService: UsersService,
+    private readonly authService: AuthService,
     private readonly journalService: JournalService,
     private readonly emailService: EmailService,
     private readonly databaseService: DatabaseService,
@@ -93,6 +100,42 @@ export class StaffInvitationsService {
       )
 
       return invitation
+    })
+  }
+
+  async accept({ token, password }: AcceptStaffInvitationInput): Promise<void> {
+    const tokenHash = hashToken(token)
+
+    await this.databaseService.db.transaction(async (transaction) => {
+      const invitation = await this.staffRepository.findByTokenHash(
+        tokenHash,
+        new Date(),
+        transaction,
+      )
+
+      if (!invitation) throw new ValidationException(DEAD_INVITATION)
+
+      const { email, name, role } = invitation
+
+      const change = await this.usersService.joinStaff(
+        { email, name, role, password },
+        transaction,
+      )
+
+      const isTaken = await this.staffRepository.deleteByTokenHash(
+        tokenHash,
+        transaction,
+      )
+
+      if (!isTaken) throw new ValidationException(DEAD_INVITATION)
+
+      const { user } = change
+
+      await this.authService.endAccess(user.id, transaction)
+
+      const entry = toJoiningEntry(change)
+
+      await this.journalService.add(entry, user, transaction)
     })
   }
 

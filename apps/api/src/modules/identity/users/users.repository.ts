@@ -133,6 +133,19 @@ export class UsersRepository {
     return user?.id
   }
 
+  async lockByEmail(
+    email: string,
+    transaction: Transaction,
+  ): Promise<User | undefined> {
+    const [user] = await transaction
+      .select(USER_COLUMNS)
+      .from(users)
+      .where(eq(users.email, email))
+      .for('no key update')
+
+    return user
+  }
+
   async lockById(
     id: string,
     transaction: Transaction,

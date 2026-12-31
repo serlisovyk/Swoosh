@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
+import { and, desc, eq, gt } from 'drizzle-orm'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { INVITATION_COLUMNS, staffInvitations } from './staff.tables'
@@ -21,6 +21,36 @@ export class StaffRepository {
       .returning(INVITATION_COLUMNS)
 
     return invitation
+  }
+
+  async findByTokenHash(
+    tokenHash: string,
+    now: Date,
+    transaction: Transaction,
+  ): Promise<StaffInvitation | undefined> {
+    const [invitation] = await transaction
+      .select(INVITATION_COLUMNS)
+      .from(staffInvitations)
+      .where(
+        and(
+          eq(staffInvitations.tokenHash, tokenHash),
+          gt(staffInvitations.expiresAt, now),
+        ),
+      )
+
+    return invitation
+  }
+
+  async deleteByTokenHash(
+    tokenHash: string,
+    transaction: Transaction,
+  ): Promise<boolean> {
+    const taken = await transaction
+      .delete(staffInvitations)
+      .where(eq(staffInvitations.tokenHash, tokenHash))
+      .returning({ id: staffInvitations.id })
+
+    return taken.length > 0
   }
 
   async updateLink(

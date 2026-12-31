@@ -1,11 +1,14 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
-import { CurrentUser } from '@/common/access'
+import { Throttle } from '@nestjs/throttler'
+import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
+import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
 import { Roles, USER_ROLE, User } from '@/modules/identity/users'
 import { StaffInvitationsService } from './staff-invitations.service'
 import { StaffService } from './staff.service'
 import {
+  AcceptStaffInvitationInput,
   ChangeUserRoleInput,
   InviteStaffMemberInput,
   StaffInvitationsInput,
@@ -51,6 +54,21 @@ export class StaffResolver {
   })
   resendStaffInvitation(@IdArg() id: string): Promise<StaffInvitation> {
     return this.staffInvitationsService.resend(id)
+  }
+
+  @Public()
+  @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
+  @Mutation(() => Boolean, {
+    description:
+      'Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; for anyone',
+  })
+  async acceptStaffInvitation(
+    @Args('input', { description: 'The token and the password' })
+    input: AcceptStaffInvitationInput,
+  ): Promise<boolean> {
+    await this.staffInvitationsService.accept(input)
+
+    return true
   }
 
   @Roles(USER_ROLE.ADMIN)

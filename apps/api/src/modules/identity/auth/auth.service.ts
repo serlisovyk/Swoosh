@@ -141,6 +141,12 @@ export class AuthService {
     })
   }
 
+  async endAccess(userId: string, transaction: Transaction): Promise<void> {
+    await this.authRepository.deleteUserSessions(userId, transaction)
+
+    await this.authRepository.deleteUserOneTimeTokens(userId, transaction)
+  }
+
   async findSessionUser(token: string): Promise<User | undefined> {
     const userId = await this.authRepository.findSessionUserId(
       hashToken(token),
