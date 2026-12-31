@@ -1,9 +1,10 @@
 import { formatPrice } from '@swoosh/shared'
 import { HIDDEN_TEXT } from '@/shared/constants'
 import type { ShownPromoCode } from '../../types'
+import { isStaffPromoCode } from '../is-staff-promo-code'
 
 export function toCodeText(promoCode: ShownPromoCode): string {
-  if ('code' in promoCode) return promoCode.code
+  if (isStaffPromoCode(promoCode)) return promoCode.code
 
   return HIDDEN_TEXT
 }
