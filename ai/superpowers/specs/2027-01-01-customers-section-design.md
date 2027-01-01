@@ -1,6 +1,6 @@
 # The section of customers in the panel (MY-1017)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 The second task of stage 20 of the [admin panel](2026-12-27-admin-panel-design.md). The requests
 exist since [MY-1016](2027-01-01-customer-and-subscribers-design.md), so the API does not change.
