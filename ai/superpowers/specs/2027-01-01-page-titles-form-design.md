@@ -1,6 +1,6 @@
 # The section "Page titles" (MY-1024)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Ends stage 22 of the [admin panel](2026-12-27-admin-panel-design.md). The requests and their rules
 are in [MY-1022](2027-01-01-page-titles-design.md), the site reads the titles in MY-1023.
