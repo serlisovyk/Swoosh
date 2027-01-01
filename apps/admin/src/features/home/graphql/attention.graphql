@@ -1,0 +1,11 @@
+query Attention {
+  attention {
+    processingOrderCount
+    failedRefundCount
+    pendingReviewCount
+    newIndividualOrderCount
+    newContactRequestCount
+    soldOutProductCount
+    lowStockProductCount
+  }
+}

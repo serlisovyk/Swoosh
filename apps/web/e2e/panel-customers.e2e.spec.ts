@@ -41,7 +41,7 @@ test('finds a buyer, shows their order and leads back from it', async ({
   await context.clearCookies()
   await signInToPanel(page)
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orders')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home')
 
   await openPanelSection(page, 'Customers', project.name === 'phone')
   await page.getByRole('searchbox', { name: 'Search' }).fill('jane d')

@@ -219,3 +219,4 @@ export {
   OMAR_SUBSCRIBER,
   stubSubscribersApi,
 } from './subscribers.utils'
+export { createAttentionAnswer } from './home.utils'

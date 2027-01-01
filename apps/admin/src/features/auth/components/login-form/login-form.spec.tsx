@@ -14,6 +14,7 @@ import { mockTurnstile } from '@/tests/utils/turnstile.utils'
 mockTurnstile()
 
 const {
+  createAttentionAnswer,
   createOrdersAnswer,
   createRefusal,
   createUserAnswer,
@@ -32,6 +33,8 @@ function stubSignIn(loginAnswer: ApiAnswer = { data: { login: USER } }) {
 
     if (operationName === 'AdminOrders')
       return createOrdersAnswer({ total: 100 })
+
+    if (operationName === 'Attention') return createAttentionAnswer()
 
     return createRefusal('UNAUTHORIZED')
   })
@@ -89,16 +92,16 @@ describe('LoginForm', () => {
   })
 
   test.each([
-    ['/sign-in?returnTo=%2Forders%3Fpage%3D2', '/orders?page=2'],
-    ['/sign-in?returnTo=%2F%2Fevil.example', '/orders'],
-    ['/sign-in', '/orders'],
-  ])('goes on from %s to %s', async (address, target) => {
+    ['/sign-in?returnTo=%2Forders%3Fpage%3D2', '/orders?page=2', 'Orders'],
+    ['/sign-in?returnTo=%2F%2Fevil.example', '/', 'Home'],
+    ['/sign-in', '/', 'Home'],
+  ])('goes on from %s to %s', async (address, target, heading) => {
     stubSignIn()
     const { router } = renderPanel(address)
 
     await signIn()
 
-    expect(await findHeading('Orders')).toBeDefined()
+    expect(await findHeading(heading)).toBeDefined()
 
     const { pathname, search } = router.state.location
 

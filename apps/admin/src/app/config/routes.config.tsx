@@ -8,6 +8,7 @@ import { BlogPage } from '@/pages/blog-page'
 import { CategoriesPage } from '@/pages/categories-page'
 import { CustomerPage } from '@/pages/customer-page'
 import { CustomersPage } from '@/pages/customers-page'
+import { HomePage } from '@/pages/home-page'
 import { JournalPage } from '@/pages/journal-page'
 import { LeadPage } from '@/pages/lead-page'
 import { LeadsPage } from '@/pages/leads-page'
@@ -40,7 +41,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
       errorElement: <ErrorScreen />,
       hydrateFallbackElement: <Spinner />,
       children: [
-        { index: true, element: <Navigate to={ROUTES.ORDERS} replace /> },
+        { index: true, element: <HomePage /> },
         { path: ROUTES.ORDERS, element: <OrdersPage /> },
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
         { path: ROUTES.CUSTOMERS, element: <CustomersPage /> },

@@ -65,9 +65,9 @@ describe('createRoutes for a guest', () => {
 
     const { router } = renderPanel('/sign-in')
 
-    await findRow('10214')
+    await screen.findByRole('heading', { level: 1, name: 'Home' })
 
-    expect(router.state.location.pathname).toBe('/orders')
+    expect(router.state.location.pathname).toBe('/')
     expect(screen.getByText(BAR_TEXT)).toBeDefined()
   })
 

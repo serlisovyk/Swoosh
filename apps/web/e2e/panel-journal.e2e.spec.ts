@@ -25,6 +25,7 @@ test('keeps in the journal the status changed in the panel', async ({
   const number = placed.slice(1)
 
   await signInToPanel(page)
+  await openPanelSection(page, 'Orders', isMobile)
   await page.getByRole('link', { name: number, exact: true }).click()
 
   const history = page.getByRole('region', { name: 'History' })

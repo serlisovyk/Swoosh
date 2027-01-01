@@ -31,6 +31,7 @@ test('downloads the lists of the panel as they are filtered', async ({
   await expect(page.getByText(/^#\d+$/)).toBeVisible()
 
   await signInToPanel(page)
+  await openPanelSection(page, 'Orders', isMobile)
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orders')
 

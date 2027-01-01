@@ -1,0 +1,19 @@
+.attention {
+  --attention-width: 560px;
+
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: grid;
+  grid-template-columns: minmax(0, var(--attention-width));
+  gap: 12px;
+
+  & > p {
+    margin: 0;
+  }
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-width) solid var(--color-light-grey);
+  list-style: none;
+}

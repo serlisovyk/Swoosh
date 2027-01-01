@@ -1,0 +1,28 @@
+.line {
+  --line-padding: 12px 8px;
+  --count-width: 40px;
+
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+  display: grid;
+  grid-template-columns: var(--count-width) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: var(--line-padding);
+  border-bottom: var(--border-width) solid var(--color-light-grey);
+  color: var(--color-light-black);
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--color-frost);
+  }
+}
+
+.count {
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-medium);
+  text-align: right;
+}
+
+.label {
+  overflow-wrap: anywhere;
+}

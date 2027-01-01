@@ -26,7 +26,7 @@ test('opens an order by its number with the keyboard only', async ({
 
   await signInToPanel(page)
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orders')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home')
 
   await page.goto(`${PANEL_URL}/journal`)
 

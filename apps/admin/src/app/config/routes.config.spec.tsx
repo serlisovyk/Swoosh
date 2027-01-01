@@ -49,13 +49,14 @@ describe('createRoutes', () => {
     expect(await findHeading('Orders')).toBeDefined()
   })
 
-  test('leads from the start to the orders', async () => {
+  test('shows the home page at the start', async () => {
     stubApi().answer.mockReturnValue(createUserAnswer('ADMIN'))
 
     const { router } = renderPanel('/')
 
-    expect(await findHeading('Orders')).toBeDefined()
-    expect(getAddress(router)).toBe('/orders')
+    expect(await findHeading('Home')).toBeDefined()
+    expect(getAddress(router)).toBe('/')
+    expect(document.title).toBe('Home | Swoosh Store')
   })
 
   test('says inside the shell that a page is not found', async () => {
@@ -68,8 +69,8 @@ describe('createRoutes', () => {
 
     fireEvent.click(screen.getByRole('link', { name: 'Go to the start' }))
 
-    expect(await findHeading('Orders')).toBeDefined()
-    expect(getAddress(router)).toBe('/orders')
+    expect(await findHeading('Home')).toBeDefined()
+    expect(getAddress(router)).toBe('/')
   })
 
   test('sends a person who is not signed in to the sign-in and back', async () => {

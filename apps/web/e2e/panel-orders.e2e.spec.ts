@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectNoViolations } from './support/a11y.utils'
-import { signInToPanel } from './support/panel.utils'
+import { openPanelSection, signInToPanel } from './support/panel.utils'
 import {
   openCartWithPair,
   comeFromOwnAddress,
@@ -25,6 +25,7 @@ test('sends and completes in the panel an order placed on the storefront', async
   const number = placed.slice(1)
 
   await signInToPanel(page)
+  await openPanelSection(page, 'Orders', isMobile)
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Orders')
 

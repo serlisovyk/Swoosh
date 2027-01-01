@@ -70,9 +70,7 @@ test('closes the open panel of a manager who lost the access', async ({
 
   await signInToPanel(managerPage, email)
 
-  await expect(
-    managerPage.getByRole('heading', { name: 'Orders' }),
-  ).toBeVisible()
+  await expect(managerPage.getByRole('heading', { name: 'Home' })).toBeVisible()
 
   await signInToPanel(page)
   await openPanelSection(page, 'Staff', project.name === 'phone')
