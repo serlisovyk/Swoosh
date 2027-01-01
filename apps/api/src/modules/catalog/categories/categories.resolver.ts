@@ -62,7 +62,7 @@ export class CategoriesResolver {
     @Args('place', {
       type: () => Int,
       description:
-        'The place in the list, counted from one; a place past the end is the last one',
+        'The place in the list, counted from one, at most 100; a place past the end is the last one',
     })
     place: number,
     @CurrentUser() user: User,

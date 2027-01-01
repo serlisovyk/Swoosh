@@ -95,7 +95,9 @@ export class CategoriesService {
   }
 
   async move(id: string, place: number, author: User): Promise<Category[]> {
-    if (place < 1) {
+    const isPlace = place >= 1 && place <= CATEGORIES_LIMIT
+
+    if (!isPlace) {
       throw new ValidationException({ place: FIELD_ERROR_CODE.INVALID })
     }
 

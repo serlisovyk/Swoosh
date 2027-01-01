@@ -104,7 +104,7 @@ describe('the order of categories', () => {
       1,
       ['sandals', 'running', 'boots', 'court'],
     ],
-    ['past the end', 'running', 50, ['boots', 'sandals', 'court', 'running']],
+    ['past the end', 'running', 100, ['boots', 'sandals', 'court', 'running']],
   ])(
     'moves a category %s and numbers the rest again',
     async (_, slug, place, slugs) => {
@@ -157,6 +157,13 @@ describe('the order of categories', () => {
     const answer = await askAs(app, cookie, MOVE, { id, place: 1 })
 
     expect(answer).toEqual(toAnswer('court', 'running', 'boots', 'sandals'))
+  })
+
+  test('refuses a place over the most that the list gives', async () => {
+    expect(await move('boots', 101)).toMatchObject(
+      refusal('VALIDATION_FAILED', { place: 'INVALID' }),
+    )
+    expect(await findPositions()).toEqual([1, 5, 5, 9])
   })
 
   test('says that there is no category to be moved', async () => {

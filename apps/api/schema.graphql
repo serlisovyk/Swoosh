@@ -2022,7 +2022,7 @@ type Mutation {
     id: ID!
 
     """
-    The place in the list, counted from one; a place past the end is the last one
+    The place in the list, counted from one, at most 100; a place past the end is the last one
     """
     place: Int!
   ): [Category!]!
