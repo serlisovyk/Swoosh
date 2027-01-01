@@ -3,9 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-setting() {
-  sed -n "s/^$1=//p" .env | tr -d "'\"\r"
-}
+source scripts/common.sh
 
 send_copy() {
   curl --silent --show-error --fail --max-time 600 --config - \
@@ -14,18 +12,11 @@ send_copy() {
     <<< "user = \"$(setting BACKUP_ACCESS_KEY_ID):$(setting BACKUP_SECRET_ACCESS_KEY)\""
 }
 
-send_message() {
-  curl --silent --show-error --fail --max-time 30 --output /dev/null --config - \
-    --data-urlencode "chat_id=$(setting TELEGRAM_CHAT_ID)" --data-urlencode "text=$1" \
-    <<< "url = \"https://api.telegram.org/bot$(setting TELEGRAM_BOT_TOKEN)/sendMessage\""
-}
-
 finish() {
   rm -f "$copy"
 
   if [ -n "$step" ]; then
-    echo "The copy of the database failed: $step"
-    send_message "The copy of the database failed: $step" || echo 'The message was not sent'
+    report "The copy of the database failed: $step"
     exit 1
   fi
 }
