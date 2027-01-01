@@ -1,6 +1,6 @@
 # The titles of the pages on the site (MY-1023)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Part of stage 22 of the [admin panel](2026-12-27-admin-panel-design.md). The titles are in the API
 since [MY-1022](2027-01-01-page-titles-design.md), the panel changes them in MY-1024. **[author]**
