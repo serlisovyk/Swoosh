@@ -1,10 +1,22 @@
+import { eq, lte, type SQL } from 'drizzle-orm'
+import { articles } from './blog.tables'
 import type { Article, ArticlePreview, ArticleTopicCount } from './blog.models'
-import { ARTICLE_TOPIC } from './blog.enums'
+import { ARTICLE_TOPIC, type ArticleTopic } from './blog.enums'
 import type {
   ArticlePreviewRow,
   ArticleRow,
   PhotoOfArticle,
 } from './blog.types'
+
+export function hasTopic(topic?: ArticleTopic | null): SQL | undefined {
+  if (!topic) return
+
+  return eq(articles.topic, topic)
+}
+
+export function isPublished(): SQL {
+  return lte(articles.publishedAt, new Date())
+}
 
 export function toTopicCounts(rows: ArticleTopicCount[]): ArticleTopicCount[] {
   const countsByTopic = new Map(rows.map(({ topic, count }) => [topic, count]))

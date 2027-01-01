@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common'
 import {
-  and,
   desc,
   eq,
   getColumns,
@@ -15,6 +14,7 @@ import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { notificationReads, notifications } from './notifications.tables'
 import type { Notification } from './notifications.models'
+import { toReadBy } from './notifications.utils'
 import type { NewNotification } from './notifications.types'
 
 @Injectable()
@@ -50,7 +50,7 @@ export class NotificationsRepository {
       this.databaseService.db
         .select({ ...getColumns(notifications), isRead })
         .from(notifications)
-        .leftJoin(notificationReads, this.toReadBy(userId))
+        .leftJoin(notificationReads, toReadBy(userId))
         .orderBy(desc(notifications.id))
         .limit(limit)
         .offset(offset),
@@ -64,7 +64,7 @@ export class NotificationsRepository {
     const read = this.databaseService.db
       .select()
       .from(notificationReads)
-      .where(this.toReadBy(userId))
+      .where(toReadBy(userId))
 
     const unread = this.databaseService.db
       .select({ id: notifications.id })
@@ -98,12 +98,5 @@ export class NotificationsRepository {
       .insert(notificationReads)
       .select(marks)
       .onConflictDoNothing()
-  }
-
-  private toReadBy(userId: string): SQL | undefined {
-    return and(
-      eq(notificationReads.notificationId, notifications.id),
-      eq(notificationReads.userId, userId),
-    )
   }
 }

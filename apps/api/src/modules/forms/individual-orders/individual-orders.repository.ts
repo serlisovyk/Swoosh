@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, count, desc, eq, sql, type SQL } from 'drizzle-orm'
+import { and, count, desc, eq, sql } from 'drizzle-orm'
 import {
   DatabaseService,
   requireInsertedRow,
@@ -8,7 +8,6 @@ import {
 import type { Page, PageWindow } from '@/common/pagination'
 import {
   REQUEST_STATUS,
-  toSearchFilter,
   toStatusFilter,
   type RequestStatus,
   type RequestStatusCount,
@@ -21,6 +20,7 @@ import type {
   IndividualOrdersInput,
 } from './individual-orders.input'
 import type { IndividualOrder } from './individual-orders.models'
+import { toFoundBy } from './individual-orders.utils'
 
 @Injectable()
 export class IndividualOrdersRepository {
@@ -44,7 +44,7 @@ export class IndividualOrdersRepository {
   ): Promise<Page<IndividualOrder>> {
     const filter = and(
       toStatusFilter(individualOrders.status, status),
-      this.toFoundBy(search),
+      toFoundBy(search),
     )
 
     const [items, total] = await Promise.all([
@@ -88,7 +88,7 @@ export class IndividualOrdersRepository {
     return this.databaseService.db
       .select({ status: individualOrders.status, count: count() })
       .from(individualOrders)
-      .where(this.toFoundBy(search))
+      .where(toFoundBy(search))
       .groupBy(individualOrders.status)
   }
 
@@ -143,11 +143,5 @@ export class IndividualOrdersRepository {
       .returning()
 
     return request
-  }
-
-  private toFoundBy(search?: string | null): SQL | undefined {
-    const { name, email, phone } = individualOrders
-
-    return toSearchFilter([name, email, phone], search)
   }
 }

@@ -7,12 +7,14 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { PHOTO_STATE } from '@/modules/platform/photos'
-import { ORDER_BY_SORT, reviewPhotos, reviews } from './reviews.tables'
+import { reviewPhotos, reviews } from './reviews.tables'
+import { toStatusFilter } from './reviews.utils'
 import {
   REVIEW_STATUS,
   type ReviewSort,
   type ReviewStatus,
 } from './reviews.enums'
+import { ORDER_BY_SORT } from './reviews-list.constants'
 import type { NewReviewRow, ReviewChanges, ReviewRow } from './reviews.types'
 
 @Injectable()
@@ -38,11 +40,11 @@ export class ReviewsRepository {
   ): Promise<Page<ReviewRow>> {
     const order = [desc(reviews.updatedAt), desc(reviews.id)]
 
-    return this.selectPage(window, order, this.toListFilter(status))
+    return this.selectPage(window, order, toStatusFilter(status))
   }
 
   countPending(): Promise<number> {
-    const filter = this.toListFilter(REVIEW_STATUS.PENDING)
+    const filter = toStatusFilter(REVIEW_STATUS.PENDING)
 
     return this.databaseService.db.$count(reviews, filter)
   }
@@ -158,12 +160,6 @@ export class ReviewsRepository {
 
   async delete(id: string, transaction: Transaction): Promise<void> {
     await transaction.delete(reviews).where(eq(reviews.id, id))
-  }
-
-  private toListFilter(status?: ReviewStatus | null): SQL | undefined {
-    if (!status) return
-
-    return eq(reviews.status, status)
   }
 
   private async selectPage(

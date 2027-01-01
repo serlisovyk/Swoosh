@@ -1,3 +1,4 @@
+import { eq, type SQL } from 'drizzle-orm'
 import type Stripe from 'stripe'
 import { FIELD_ERROR_CODE, SHOP_NAME, type FieldErrors } from '@swoosh/shared'
 import { ValidationException } from '@/common/validation'
@@ -9,6 +10,7 @@ import {
   type PaymentStatus,
 } from '@/modules/sales/orders'
 import { toSeconds } from '@/shared/utils'
+import { payments } from './payments.tables'
 import type { PayOrderInput } from './payments.input'
 import {
   CANCEL_PATH,
@@ -19,6 +21,7 @@ import {
   SUCCESS_PATH,
   STRIPE_REFUND_STATUS,
   CHECKOUT_MODE,
+  PAYMENT_SESSION_STATUS,
 } from './payments.constants'
 import type {
   ReservedPayment,
@@ -45,6 +48,10 @@ export function checkOrderProof({
   )
 
   throw new ValidationException(errors)
+}
+
+export function isOpenPayment(): SQL {
+  return eq(payments.status, PAYMENT_SESSION_STATUS.OPEN)
 }
 
 export function isPayable({

@@ -2,16 +2,11 @@ import { Injectable } from '@nestjs/common'
 import {
   and,
   asc,
-  desc,
   eq,
-  exists,
   getColumns,
   gt,
-  gte,
   inArray,
   isNotNull,
-  isNull,
-  lte,
   max,
   min,
   sql,
@@ -21,16 +16,12 @@ import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ProductRatingsRepository } from '../product-ratings.repository'
 import { productColors, products, productSizes } from '../products.tables'
-import { isNamedLike, toNameSimilarity } from '../products-search.utils'
 import type { ProductGender } from '../products.enums'
 import type { ProductRow } from '../products.types'
 import type { ProductsInput } from './catalog.input'
+import { toCardFilter, toCardOrder } from './catalog-list.utils'
 import { PRODUCT_SORT } from './catalog.enums'
-import {
-  FILTER_OPTIONS_MAX,
-  GENDERS_BY_FILTER,
-  ORDER_BY_SORT,
-} from './catalog.constants'
+import { FILTER_OPTIONS_MAX, ORDER_BY_SORT } from './catalog.constants'
 import type { ColorOfCatalogProduct, PriceRange } from './catalog.types'
 
 @Injectable()
@@ -44,7 +35,7 @@ export class CatalogRepository {
     input: ProductsInput,
     window: PageWindow,
   ): Promise<Page<ProductRow>> {
-    const filter = this.toFilter(input)
+    const filter = toCardFilter(input)
 
     const [items, total] = await Promise.all([
       input.sort === PRODUCT_SORT.RATING_DESC
@@ -173,7 +164,7 @@ export class CatalogRepository {
       .select()
       .from(products)
       .where(filter)
-      .orderBy(...this.toOrder(input))
+      .orderBy(...toCardOrder(input))
       .limit(limit)
       .offset(offset)
   }
@@ -196,104 +187,5 @@ export class CatalogRepository {
       )
       .limit(limit)
       .offset(offset)
-  }
-
-  private toOrder({ sort, search }: ProductsInput): SQL[] {
-    if (sort) return ORDER_BY_SORT[sort]
-
-    const newestFirst = ORDER_BY_SORT[PRODUCT_SORT.NEWEST]
-
-    if (!search) return newestFirst
-
-    return [desc(toNameSimilarity(search)), ...newestFirst]
-  }
-
-  private toFilter(input: ProductsInput): SQL | undefined {
-    const {
-      categoryIds,
-      genders,
-      materials,
-      minPrice,
-      maxPrice,
-      isHit,
-      isNew,
-      hasDiscount,
-      search,
-    } = input
-
-    const conditions = [eq(products.isWithdrawn, false)]
-
-    if (categoryIds?.length) {
-      conditions.push(inArray(products.categoryId, categoryIds))
-    }
-
-    if (genders?.length) {
-      const matching = genders.flatMap((gender) => GENDERS_BY_FILTER[gender])
-
-      conditions.push(inArray(products.gender, matching))
-    }
-
-    if (materials?.length) {
-      const lowered = materials.map((material) => sql`lower(${material})`)
-
-      conditions.push(inArray(sql`lower(${products.material})`, lowered))
-    }
-
-    if (typeof minPrice === 'number') {
-      conditions.push(gte(products.price, minPrice))
-    }
-
-    if (typeof maxPrice === 'number') {
-      conditions.push(lte(products.price, maxPrice))
-    }
-
-    if (typeof isHit === 'boolean') {
-      conditions.push(eq(products.isHit, isHit))
-    }
-
-    if (typeof isNew === 'boolean') {
-      conditions.push(eq(products.isNew, isNew))
-    }
-
-    if (hasDiscount === true) {
-      conditions.push(isNotNull(products.oldPrice))
-    }
-
-    if (hasDiscount === false) {
-      conditions.push(isNull(products.oldPrice))
-    }
-
-    if (search) {
-      conditions.push(isNamedLike(search))
-    }
-
-    return and(...conditions, this.toColorSizeFilter(input))
-  }
-
-  private toColorSizeFilter({ colors, sizes }: ProductsInput): SQL | undefined {
-    if (!colors?.length && !sizes?.length) return
-
-    const conditions = [eq(productColors.productId, products.id)]
-
-    if (colors?.length) {
-      const lowered = colors.map((color) => sql`lower(${color})`)
-
-      conditions.push(inArray(sql`lower(${productColors.name})`, lowered))
-    }
-
-    if (sizes?.length) {
-      conditions.push(
-        inArray(productSizes.size, sizes),
-        gt(productSizes.stock, 0),
-      )
-    }
-
-    const pairs = this.databaseService.db
-      .select({ id: productSizes.id })
-      .from(productColors)
-      .innerJoin(productSizes, eq(productSizes.colorId, productColors.id))
-      .where(and(...conditions))
-
-    return exists(pairs)
   }
 }

@@ -1,9 +1,11 @@
+import { eq, type SQL } from 'drizzle-orm'
 import type { User } from '@/modules/identity/users'
 import {
   JOURNAL_ACTION,
   JOURNAL_FIELD,
   type NewJournalEntry,
 } from '@/modules/platform/journal'
+import { reviews } from './reviews.tables'
 import type {
   AdminReview,
   GuestReview,
@@ -18,6 +20,12 @@ import type {
   ReviewRow,
   ReviewWithPhotos,
 } from './reviews.types'
+
+export function toStatusFilter(status?: ReviewStatus | null): SQL | undefined {
+  if (!status) return
+
+  return eq(reviews.status, status)
+}
 
 export function toShortName(name: string | null): string | null {
   const words = name?.split(WHITESPACE_PATTERN).filter(Boolean) ?? []

@@ -1,4 +1,4 @@
-import { asc, desc, sql } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import {
   check,
   index,
@@ -17,7 +17,7 @@ import type { StoredPhotoSize } from '@/modules/platform/photos'
 import { PHOTO_STATE } from '@/modules/platform/photos/photos.enums'
 import { photoState } from '@/modules/platform/photos/photos.tables'
 import { files } from '@/modules/platform/uploads/uploads.tables'
-import { REVIEW_SORT, REVIEW_STATUS } from './reviews.enums'
+import { REVIEW_STATUS } from './reviews.enums'
 import { REVIEW_AUTHOR_INDEX } from './reviews.constants'
 
 export const reviewStatus = pgEnum('review_status', REVIEW_STATUS)
@@ -76,11 +76,3 @@ export const reviewPhotos = pgTable(
     index('review_photos_review_id_index').on(table.reviewId),
   ],
 )
-
-const NEWEST_FIRST = [desc(reviews.createdAt), desc(reviews.id)]
-
-export const ORDER_BY_SORT = {
-  [REVIEW_SORT.NEWEST]: NEWEST_FIRST,
-  [REVIEW_SORT.HIGHEST_RATING]: [desc(reviews.rating), ...NEWEST_FIRST],
-  [REVIEW_SORT.LOWEST_RATING]: [asc(reviews.rating), ...NEWEST_FIRST],
-}

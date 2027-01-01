@@ -6,6 +6,7 @@ import {
   requireInsertedRow,
 } from '@/common/database'
 import { payments } from './payments.tables'
+import { isOpenPayment } from './payments.utils'
 import { PAYMENT_SESSION_STATUS } from './payments.constants'
 import type {
   NewPaymentRow,
@@ -22,7 +23,7 @@ export class PaymentsRepository {
     orderId: string,
     transaction?: Transaction,
   ): Promise<PaymentRow | undefined> {
-    const isOpenOfOrder = and(eq(payments.orderId, orderId), isOpen())
+    const isOpenOfOrder = and(eq(payments.orderId, orderId), isOpenPayment())
 
     return this.findFirst(isOpenOfOrder, transaction)
   }
@@ -31,7 +32,7 @@ export class PaymentsRepository {
     return this.databaseService.db
       .select()
       .from(payments)
-      .where(and(isOpen(), lte(payments.createdAt, before)))
+      .where(and(isOpenPayment(), lte(payments.createdAt, before)))
       .orderBy(asc(payments.createdAt), asc(payments.id))
       .limit(limit)
   }
@@ -78,7 +79,7 @@ export class PaymentsRepository {
     const saved = await this.databaseService.db
       .update(payments)
       .set(session)
-      .where(and(eq(payments.id, id), isOpen()))
+      .where(and(eq(payments.id, id), isOpenPayment()))
       .returning({ id: payments.id })
 
     return saved.length > 0
@@ -119,10 +120,6 @@ export class PaymentsRepository {
     await this.databaseService.db
       .update(payments)
       .set({ status: PAYMENT_SESSION_STATUS.EXPIRED })
-      .where(and(filter, isOpen()))
+      .where(and(filter, isOpenPayment()))
   }
-}
-
-function isOpen(): SQL {
-  return eq(payments.status, PAYMENT_SESSION_STATUS.OPEN)
 }
