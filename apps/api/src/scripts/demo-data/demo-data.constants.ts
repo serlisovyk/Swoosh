@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { ProductInput } from '@/modules/catalog/products'
 import { seconds } from '@/shared/utils'
 
@@ -45,7 +47,7 @@ export const VIEW_TEXTS = {
 export const PHOTO_SOURCE =
   'https://amazon-berkeley-objects.s3.amazonaws.com/images/original'
 
-export const PHOTO_FOLDER = '.demo-photos'
+export const PHOTO_FOLDER = join(tmpdir(), 'swoosh-demo-photos')
 
 export const DOWNLOADS_AT_ONCE = 5
 

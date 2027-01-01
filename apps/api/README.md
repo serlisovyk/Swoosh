@@ -296,8 +296,9 @@ administrator exists, it changes nothing.
 ## 👟 Demo Data
 
 `src/scripts/demo-data` is temporary: it fills the local shop while the site is built and is deleted
-once the real catalog is entered in the admin panel. Its photos are downloaded, not kept in git:
-[where they come from](src/scripts/demo-data/data/ATTRIBUTION.md).
+once the real catalog is entered in the admin panel. Its photos are not kept in git
+([where they come from](src/scripts/demo-data/data/ATTRIBUTION.md)): the command downloads them to
+the temporary folder of the system.
 
 After `pnpm build` in the root, with the database and the storage up and the migrations applied, run
 here with the password of the demo accounts in the environment. In a POSIX shell:
