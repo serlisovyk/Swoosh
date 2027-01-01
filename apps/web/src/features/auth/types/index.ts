@@ -1,6 +1,7 @@
 export type {
   AuthPageProps,
   AuthSwitchProps,
+  ConfirmLink,
   LinkConfirmationProps,
   LinkConfirmationTexts,
   NewPasswordValues,

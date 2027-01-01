@@ -10,7 +10,7 @@ export function ConfirmEmailChange() {
   return (
     <LinkConfirmation
       texts={CONFIRM_EMAIL_CHANGE_TEXTS}
-      confirm={confirmEmailChange}
+      onConfirm={confirmEmailChange}
       isConfirming={isConfirming}
     />
   )

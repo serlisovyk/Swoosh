@@ -1,14 +1,8 @@
 'use client'
 
-import { redirect, usePathname, useRouter } from 'next/navigation'
 import { LoadFailure } from '@swoosh/ui'
-import { useMyAddressQuery } from '@/features/account'
-import { useCartQuery } from '@/features/cart'
 import { OrderSkeleton } from '@/features/orders'
-import { ROUTES } from '@/shared/config'
-import { useVisitFlag } from '@/shared/hooks'
-import { useSession } from '@/shared/session'
-import { useDeliveryQuery } from '../../queries'
+import { useCheckout } from '../../hooks'
 import type { CheckoutContentProps } from '../../types'
 import { CheckoutForm } from '../checkout-form'
 import { CheckoutIntro } from '../checkout-intro'
@@ -19,27 +13,16 @@ export function CheckoutContent({
 }: CheckoutContentProps) {
   const {
     user,
-    isLoggedIn,
-    isLoading: isSessionLoading,
-    errorMessage: sessionMessage,
-    retry: retrySession,
-  } = useSession()
-
-  const { cart, errorMessage: cartMessage, retry: retryCart } = useCartQuery()
-
-  const { address, isLoading: isAddressLoading } = useMyAddressQuery(isLoggedIn)
-
-  const { delivery } = useDeliveryQuery(pageDelivery)
-
-  const router = useRouter()
-  const pathname = usePathname()
-
-  const [isPlaced, setIsPlaced] = useVisitFlag()
-
-  function showPlacedOrder(requestId: string) {
-    setIsPlaced(true)
-    router.replace(ROUTES.ORDER_PLACED(requestId))
-  }
+    cart,
+    address,
+    delivery,
+    isWaiting,
+    sessionMessage,
+    retrySession,
+    cartMessage,
+    retryCart,
+    showPlacedOrder,
+  } = useCheckout(pageDelivery)
 
   if (sessionMessage) {
     return <LoadFailure message={sessionMessage} onRetry={retrySession} />
@@ -49,14 +32,7 @@ export function CheckoutContent({
     return <LoadFailure message={cartMessage} onRetry={retryCart} />
   }
 
-  const isOpen = pathname === ROUTES.CHECKOUT
-  const isEmpty = cart?.items.length === 0
-
-  if (isOpen && isEmpty && !isPlaced) redirect(ROUTES.CART)
-
-  const isReading = isSessionLoading || isAddressLoading
-
-  if (!cart || isReading || isEmpty || isPlaced) return <OrderSkeleton />
+  if (!cart || isWaiting) return <OrderSkeleton />
 
   return (
     <div className={styles.checkout}>

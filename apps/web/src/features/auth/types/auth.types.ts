@@ -3,6 +3,8 @@ import type { Icon } from '@swoosh/ui'
 import type { ApiFailure } from '@/shared/apollo'
 import type { NewUserInput } from '@/shared/graphql/generated'
 
+export type ConfirmLink = (token: string) => Promise<ApiFailure | undefined>
+
 export interface NewPasswordValues {
   password: string
   repeatPassword: string
@@ -49,5 +51,5 @@ export interface LinkConfirmationTexts {
 export interface LinkConfirmationProps {
   texts: LinkConfirmationTexts
   isConfirming: boolean
-  confirm: (token: string) => Promise<ApiFailure | undefined>
+  onConfirm: ConfirmLink
 }
