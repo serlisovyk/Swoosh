@@ -14,6 +14,7 @@ async function insertDayOrder(
     promoDiscount = 0,
     deliveryPrice = 0,
     status = 'PROCESSING',
+    paymentStatus = null,
     daysAgo = 0,
   }: DayOrder,
 ): Promise<void> {
@@ -23,9 +24,9 @@ async function insertDayOrder(
     `with placed as (
        insert into orders (request_id, access_token, status, payment_method,
          delivery_method, first_name, last_name, email, phone, promo_discount,
-         delivery_price, created_at)
+         delivery_price, created_at, payment_status)
        values ($1, $2, $3, 'CASH', 'PICKUP', 'Jane', 'Doe', 'jane@example.com',
-         '12025550123', $4, $5, now() - make_interval(days => $6))
+         '12025550123', $4, $5, now() - make_interval(days => $6), $10)
        returning id
      )
      insert into order_items (order_id, position, product_id, name, slug, color,
@@ -43,6 +44,7 @@ async function insertDayOrder(
       productId,
       quantity,
       prices,
+      paymentStatus,
     ],
   )
 }
@@ -81,6 +83,16 @@ export async function seedDay(app: INestApplication): Promise<void> {
   await insertDayOrder(app, productId, {
     prices: [38_500],
     status: 'COMPLETED',
+    paymentStatus: 'REFUND_FAILED',
+  })
+  await insertDayOrder(app, productId, {
+    prices: [9900],
+    paymentStatus: 'REFUNDING',
+  })
+  await insertDayOrder(app, productId, {
+    prices: [9900],
+    status: 'COMPLETED',
+    paymentStatus: 'REFUNDED',
   })
   await insertDayOrder(app, productId, { prices: [9900], status: 'CANCELLED' })
   await insertDayOrder(app, productId, { prices: [9900], daysAgo: 1 })

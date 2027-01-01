@@ -105,7 +105,7 @@ describe('commands of the bot', () => {
   describe('with a day of work', () => {
     beforeAll(() => seedDay(app))
 
-    test('counts the orders of today without the cancelled, their total and the accounts', async () => {
+    test('counts the kept orders of today, their total and the accounts', async () => {
       expect(await ask('/today')).toEqual(
         answer('📊 Today\nOrders: 2\nTotal: $640\nRegistrations: 3'),
       )

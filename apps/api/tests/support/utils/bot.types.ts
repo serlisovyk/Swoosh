@@ -10,5 +10,6 @@ export interface DayOrder {
   promoDiscount?: number
   deliveryPrice?: number
   status?: string
+  paymentStatus?: string | null
   daysAgo?: number
 }

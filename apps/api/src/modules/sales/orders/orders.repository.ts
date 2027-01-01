@@ -7,7 +7,6 @@ import {
   gte,
   inArray,
   isNull,
-  ne,
   notInArray,
   or,
   sql,
@@ -119,10 +118,7 @@ export class OrdersRepository {
   }
 
   async sumPlacedSince(since: Date): Promise<OrderTotals> {
-    const isPlaced = and(
-      gte(orders.createdAt, since),
-      ne(orders.status, ORDER_STATUS.CANCELLED),
-    )
+    const isPlaced = and(gte(orders.createdAt, since), isKeptOrder())
 
     const [totals] = await this.databaseService.db
       .select({
