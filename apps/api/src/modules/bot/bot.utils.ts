@@ -1,10 +1,6 @@
 import { formatPrice } from '@swoosh/shared'
 import type { OrderTotals } from '@/modules/sales/orders'
 
-export function toDayStart(moment: Date): Date {
-  return new Date(new Date(moment).setUTCHours(0, 0, 0, 0))
-}
-
 export function toTodayText(
   { count, total }: OrderTotals,
   registrations: number,

@@ -3,7 +3,8 @@ import { ReviewsService } from '@/modules/catalog/reviews'
 import { IndividualOrdersService } from '@/modules/forms/individual-orders'
 import { UsersService } from '@/modules/identity/users'
 import { OrderHistoryService } from '@/modules/sales/orders'
-import { toDayStart, toPendingText, toTodayText } from './bot.utils'
+import { toDayStart } from '@/shared/utils'
+import { toPendingText, toTodayText } from './bot.utils'
 
 @Injectable()
 export class BotService {
