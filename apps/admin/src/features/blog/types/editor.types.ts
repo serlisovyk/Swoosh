@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode, Ref } from 'react'
 import type { Form, FormItem } from '@swoosh/forms'
 import type { Conflict } from '@/shared/conflict'
 import type { ArticleDetailsFragment } from '@/shared/graphql/generated'
+import type { PhotoList } from '@/shared/photos'
 import type { useArticleCover, usePhotoDialog, useTextPhotos } from '../hooks'
 import type { TEXT_PANE } from '../constants'
 
@@ -114,6 +115,11 @@ export interface ArticleFormProps
   formKey?: number | undefined
   cover: ReturnType<typeof useArticleCover>
   textPhotos: ReturnType<typeof useTextPhotos>
+}
+
+export interface ArticleCoverProps {
+  list: PhotoList
+  disabledReasonId: string | undefined
 }
 
 export interface ArticleStateLineProps {

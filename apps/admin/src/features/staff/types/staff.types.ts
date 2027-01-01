@@ -83,6 +83,11 @@ export interface InviteFieldsParts {
   onChangeRole: ShowAccount
 }
 
+export interface TakenAccountActionProps extends InviteFieldsParts {
+  email: string
+  role: UserRole
+}
+
 export interface InviteSaveParts {
   reload: () => Promise<void>
   onSaved: () => void

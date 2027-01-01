@@ -1,7 +1,6 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
-import { Button } from '@swoosh/ui'
-import type { UserRole } from '@/shared/graphql/generated'
 import { checkName } from '@/shared/validation'
+import { TakenAccountAction } from '../../components/taken-account-action'
 import {
   INVITE_EMAIL_MESSAGES,
   INVITE_NAME_MESSAGES,
@@ -14,20 +13,6 @@ export function createInviteFields({
   isSearching,
   onChangeRole,
 }: InviteFieldsParts): FormItem<InviteValues>[] {
-  function renderTakenAction(email: string, role: UserRole) {
-    if (email !== takenEmail) return
-
-    return (
-      <Button
-        variant="outline"
-        isLoading={isSearching}
-        onClick={() => void onChangeRole(email, role)}
-      >
-        Change its role
-      </Button>
-    )
-  }
-
   return [
     {
       type: FIELD_TYPE.TEXT,
@@ -49,8 +34,15 @@ export function createInviteFields({
     {
       type: FIELD_TYPE.CONTENT,
       key: 'taken',
-      content: ({ email = '', role = INVITE_ROLE_OPTIONS[0].value }) =>
-        renderTakenAction(email, role),
+      content: ({ email = '', role = INVITE_ROLE_OPTIONS[0].value }) => (
+        <TakenAccountAction
+          email={email}
+          role={role}
+          takenEmail={takenEmail}
+          isSearching={isSearching}
+          onChangeRole={onChangeRole}
+        />
+      ),
     },
     {
       type: FIELD_TYPE.RADIO,

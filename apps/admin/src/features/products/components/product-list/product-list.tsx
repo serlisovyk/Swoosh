@@ -14,6 +14,7 @@ import { useLoadProductsCsv } from '../../queries'
 import { toProductsCsvInput } from '../../utils'
 import { createProductColumns } from '../../utils/product-columns'
 import { PRODUCTS_PAGE_SIZE, STATE_OPTIONS } from '../../constants'
+import type { ProductRow } from '../../types'
 import { StockEditor } from '../stock-editor'
 import { CreateButton } from './create-button'
 import { ProductToolbar } from './product-toolbar'
@@ -74,6 +75,18 @@ export function ProductList() {
     return loadProductsCsv(toProductsCsvInput(address), separator)
   }
 
+  function renderStockDetails(product: ProductRow) {
+    if (!openIds.has(product.id)) return
+
+    return (
+      <StockEditor
+        product={product}
+        isSaving={savingIds.has(product.id)}
+        onSavingChange={markSaving}
+      />
+    )
+  }
+
   async function handleRetry() {
     listRef.current?.focus()
     await retry()
@@ -106,15 +119,7 @@ export function ProductList() {
           aria-label="Products"
           columns={columns}
           rows={rows}
-          renderDetails={(product) =>
-            openIds.has(product.id) && (
-              <StockEditor
-                product={product}
-                isSaving={savingIds.has(product.id)}
-                onSavingChange={markSaving}
-              />
-            )
-          }
+          renderDetails={renderStockDetails}
           sort={sort}
           onSortChange={changeSort}
           isLoading={isLoading}

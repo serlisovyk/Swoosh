@@ -1,7 +1,7 @@
 import { Form } from '@swoosh/forms'
 import { Dialog } from '@swoosh/ui'
 import { useCategorySave } from '../../hooks'
-import { createCategoryFields } from '../../utils'
+import { createCategoryFields, toCategoryValues } from '../../utils'
 import type { CategoryFormDialogProps } from '../../types'
 
 export function CategoryFormDialog({
@@ -30,10 +30,7 @@ export function CategoryFormDialog({
       {isOpen && (
         <Form
           fields={createCategoryFields(category)}
-          defaultValues={{
-            name: category?.name ?? '',
-            slug: category?.slug ?? '',
-          }}
+          defaultValues={toCategoryValues(category)}
           submitLabel={category ? 'Save' : 'Create'}
           onSubmit={save}
         />

@@ -42,6 +42,7 @@ export type {
   ArticleFieldsParts,
   ArticleFormProps,
   ArticleStateLineProps,
+  ArticleCoverProps,
   ArticleEditorProps,
   ArticleViewProps,
   PaneSwitchProps,

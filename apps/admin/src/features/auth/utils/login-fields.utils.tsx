@@ -1,7 +1,6 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
-import { AppLink } from '@/shared/components'
 import type { LoginInput } from '@/shared/graphql/generated'
-import styles from '../styles/auth-form.module.css'
+import { RecoveryLink } from '../components/recovery-link'
 
 export function createLoginFields(webUrl: string): FormItem<LoginInput>[] {
   return [
@@ -24,14 +23,7 @@ export function createLoginFields(webUrl: string): FormItem<LoginInput>[] {
     {
       type: FIELD_TYPE.CONTENT,
       key: 'recovery',
-      content: (
-        <AppLink
-          href={`${webUrl}/forgot-password`}
-          className={styles.recoveryLink}
-        >
-          Forgot password?
-        </AppLink>
-      ),
+      content: <RecoveryLink href={`${webUrl}/forgot-password`} />,
     },
   ]
 }

@@ -1,6 +1,7 @@
 import { FIELD_TYPE } from '@swoosh/forms'
 import { CodeWarning } from '../../components/code-warning'
 import { EndNote } from '../../components/end-note'
+import { KeptDiscountNote } from '../../components/kept-discount-note'
 import { UsesWarning } from '../../components/uses-warning'
 import {
   checkAmount,
@@ -12,7 +13,6 @@ import {
 } from '../../validation/promo-code.validation'
 import {
   DISCOUNT_KIND,
-  KEPT_DISCOUNT_NOTE,
   MINIMUM_SUM_HINT,
   PROMO_CODE_MESSAGES,
 } from '../../constants'
@@ -119,7 +119,7 @@ export function createPromoCodeFields(
   const note: PromoCodeField = {
     type: FIELD_TYPE.CONTENT,
     key: 'kept-discount',
-    content: <p>{KEPT_DISCOUNT_NOTE}</p>,
+    content: <KeptDiscountNote />,
   }
 
   return [...fields, note]

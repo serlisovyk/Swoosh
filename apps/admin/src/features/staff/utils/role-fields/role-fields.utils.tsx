@@ -1,7 +1,7 @@
 import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
+import { RoleOutcomeNote } from '../../components/role-outcome-note'
 import { ROLE_OPTIONS } from '../../constants'
 import type { RoleFieldsParts, RoleValues } from '../../types'
-import { toOutcomeText } from '../role-texts'
 
 export function createRoleFields({
   name,
@@ -18,9 +18,7 @@ export function createRoleFields({
       type: FIELD_TYPE.CONTENT,
       key: 'outcome',
       content: ({ role }) =>
-        role && (
-          <p aria-live="polite">{toOutcomeText({ name, role, isOwn })}</p>
-        ),
+        role && <RoleOutcomeNote name={name} role={role} isOwn={isOwn} />,
     },
   ]
 }

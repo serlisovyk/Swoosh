@@ -21,17 +21,6 @@
   gap: var(--section-gap);
 }
 
-.cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--section-gap);
-}
-
-h2.heading {
-  --heading-size: var(--font-size-large);
-  --heading-line-height: var(--line-height-large);
-}
-
 .hint,
 .count {
   color: var(--color-dark-grey);

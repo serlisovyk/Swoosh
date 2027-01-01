@@ -1,7 +1,5 @@
 import { useState, type MouseEvent } from 'react'
 import { Form } from '@swoosh/forms'
-import { Heading } from '@swoosh/ui'
-import { PhotoBlock } from '@/shared/photos'
 import { useIsGuest } from '@/shared/session'
 import { usePhotoDialog } from '../../hooks'
 import { createArticleFields } from '../../utils/article-fields'
@@ -9,6 +7,7 @@ import { GUEST_NOTE, GUEST_REASON_ID, TEXT_PANE } from '../../constants'
 import type { ArticleFormProps, TextPane } from '../../types'
 import { PhotoDialog } from '../photo-dialog'
 import { TextTools } from '../text-tools'
+import { ArticleCover } from './article-cover'
 import { PaneSwitch } from './pane-switch'
 import styles from './article-form.module.css'
 
@@ -39,14 +38,7 @@ export function ArticleForm({
     textFiles,
     sources: textPhotos.sources,
     panel,
-    cover: (
-      <section aria-labelledby="cover-heading" className={styles.cover}>
-        <Heading level={2} id="cover-heading" className={styles.heading}>
-          Cover
-        </Heading>
-        <PhotoBlock list={cover} disabledReasonId={disabledReasonId} />
-      </section>
-    ),
+    cover: <ArticleCover list={cover} disabledReasonId={disabledReasonId} />,
     pane: <PaneSwitch pane={pane} onChange={setPane} />,
     tools: (
       <TextTools disabledReasonId={disabledReasonId} onPhoto={dialog.openFor} />

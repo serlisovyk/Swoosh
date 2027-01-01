@@ -26,6 +26,7 @@ export type {
   RoleDialogProps,
   RoleFieldsParts,
   RoleOutcome,
+  TakenAccountActionProps,
   RoleSaveParts,
   RoleTarget,
   RoleValues,
