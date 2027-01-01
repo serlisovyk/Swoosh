@@ -22,7 +22,7 @@ export type ReloadReviews = () => Promise<
 
 export type GuestReview = GuestReviewsQuery['guestReviews']['items'][number]
 
-export type ReviewProduct = StaffReview['product']
+type ReviewProduct = StaffReview['product']
 
 export type PhotoCopy = StaffReview['photos'][number]['sizes'][number]
 
@@ -42,7 +42,7 @@ export interface CardPhoto {
   sizes: PhotoCopy[]
 }
 
-export interface ReviewContent {
+interface ReviewContent {
   authorName: string
   authorEmail: string | undefined
   text: string

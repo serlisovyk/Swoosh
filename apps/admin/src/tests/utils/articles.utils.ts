@@ -36,9 +36,9 @@ export const SUEDE = createArticle('Suede care', '2026-12-01T09:00:00.000Z')
 
 export const LACES = createArticle('Laces', null, ArticleTopic.NEWS)
 
-export const DROP = createArticle('Next drop', '2099-01-15T09:00:00.000Z')
+const DROP = createArticle('Next drop', '2099-01-15T09:00:00.000Z')
 
-export const SHOP_ARTICLES = [SUEDE, LACES, DROP]
+const SHOP_ARTICLES = [SUEDE, LACES, DROP]
 
 export function createArticlesAnswer(
   items = SHOP_ARTICLES,

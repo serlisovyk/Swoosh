@@ -1,7 +1,5 @@
 export type {
   CodeWarningProps,
-  EditPromoCode,
-  TogglePromoCode,
   EndNoteProps,
   EndNoteText,
   PromoCodeActionsProps,
@@ -12,7 +10,6 @@ export type {
   PromoCodeSaveParts,
   ReloadPromoCodes,
   UsesWarningProps,
-  GuestPromoCodeRow,
   PromoCodeCellProps,
   PromoCodeLimits,
   PromoCodeRow,

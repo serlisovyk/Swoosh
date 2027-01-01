@@ -7,7 +7,7 @@ import type { FilterOption } from '@/shared/list'
 
 export type StatisticsData = StatisticsQuery['statistics']
 
-export type MetricKey = keyof Omit<StatisticsSumsFragment, '__typename'>
+type MetricKey = keyof Omit<StatisticsSumsFragment, '__typename'>
 
 export interface PeriodOption extends FilterOption {
   days: number

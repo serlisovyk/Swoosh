@@ -16,10 +16,7 @@ export type PublicationButtons = [PublicationButton, PublicationButton?]
 
 export type ReloadArticles = () => Promise<void>
 
-export type AskAboutArticle = (
-  action: ArticleAction,
-  article: ArticleRow,
-) => void
+type AskAboutArticle = (action: ArticleAction, article: ArticleRow) => void
 
 export interface TopicOption extends FilterOption {
   topic: ArticleTopic | undefined
@@ -29,7 +26,7 @@ export interface ArticleCellProps {
   article: ArticleRow
 }
 
-export interface PublicationButton {
+interface PublicationButton {
   action: ArticleAction
   label: string
 }

@@ -17,7 +17,7 @@ export function createGuestOrder(overrides: OrderOverrides = {}) {
   return { ...order, __typename: 'GuestOrder', ...overrides }
 }
 
-export function createGuestOrdersAnswer(parts: OrdersAnswerParts = {}) {
+function createGuestOrdersAnswer(parts: OrdersAnswerParts = {}) {
   const { items = [createGuestOrder()] } = parts
   const { data } = createOrdersAnswer({ ...parts, items })
 
@@ -48,7 +48,7 @@ export function createGuestOrderAnswer(overrides: OrderOverrides = {}) {
   return { data: { guestOrder } }
 }
 
-export function createGuestLeadsAnswer() {
+function createGuestLeadsAnswer() {
   const { id, createdAt, status } = createCustomOrder()
   const items = [{ __typename: 'GuestRequest', id, createdAt, status }]
 

@@ -15,7 +15,7 @@ import type {
 import type { FilterOption, ListChanges } from '@/shared/list'
 import type { ORDER_ACTION } from '../constants'
 
-export type OrdersData =
+type OrdersData =
   | AdminOrdersQuery['adminOrders']
   | GuestOrdersQuery['guestOrders']
 
@@ -31,25 +31,19 @@ export type OrderPaymentInfo = Pick<OrderData, 'status' | 'paymentStatus'>
 
 export type OrderStatusInfo = Pick<OrderData, 'status' | 'deliveryMethod'>
 
-export type NumberedOrder = Pick<OrderRow, 'id' | 'number' | 'createdAt'>
+type NumberedOrder = Pick<OrderRow, 'id' | 'number' | 'createdAt'>
 
-export type NamedPair = Pick<
-  OrderRow['items'][number],
-  'name' | 'color' | 'quantity'
->
+type NamedPair = Pick<OrderRow['items'][number], 'name' | 'color' | 'quantity'>
 
-export type PairItem = StaffOrderData['items'][number]
+type PairItem = StaffOrderData['items'][number]
 
 export type OrderAction = (typeof ORDER_ACTION)[keyof typeof ORDER_ACTION]
 
 export type PaymentLabels = Record<PaymentStatus | PaymentMethod, string>
 
-export type PaymentFilter = Pick<
-  AdminOrdersInput,
-  'paymentStatus' | 'paymentMethod'
->
+type PaymentFilter = Pick<AdminOrdersInput, 'paymentStatus' | 'paymentMethod'>
 
-export type PaymentCellOrder = Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
+type PaymentCellOrder = Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
 
 export interface BuyerData {
   email: string

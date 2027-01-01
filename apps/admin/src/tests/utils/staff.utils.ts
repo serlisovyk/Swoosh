@@ -21,11 +21,11 @@ export const OWN_ACCOUNT = createAccount(
   'jane@example.com',
 )
 
-export const NINA = createAccount('nina', 'Nina Doe')
+const NINA = createAccount('nina', 'Nina Doe')
 
 export const NAMELESS = createAccount('sam', null, UserRole.ADMIN)
 
-export const SHOP_STAFF = [NINA, NAMELESS, OWN_ACCOUNT]
+const SHOP_STAFF = [NINA, NAMELESS, OWN_ACCOUNT]
 
 export function createInvitation(
   id: string,
@@ -52,7 +52,7 @@ export const ENDED = createInvitation(
   UserRole.ADMIN,
 )
 
-export const SHOP_INVITATIONS = [WAITING, ENDED]
+const SHOP_INVITATIONS = [WAITING, ENDED]
 
 export function createStaffAnswer(items = SHOP_STAFF, total = items.length) {
   return { data: { users: { total, items } } }

@@ -1,9 +1,9 @@
 import type { ShopDetailsQuery } from '@/shared/graphql/generated'
 import type { useShopClosing } from '../hooks'
 
-export type ShownShopContacts = ShopDetailsQuery['shopContacts']
+type ShownShopContacts = ShopDetailsQuery['shopContacts']
 
-export type ShownDelivery = ShopDetailsQuery['delivery']
+type ShownDelivery = ShopDetailsQuery['delivery']
 
 export type ShopRow = ShopDetailsQuery['adminPickupShops'][number]
 
@@ -40,7 +40,7 @@ export interface PickupBlockProps {
   reload: ReloadShopDetails
 }
 
-export interface ShopActionParts {
+interface ShopActionParts {
   isGuest: boolean
   onEdit: (shop: ShopRow) => void
   onClose: (shop: ShopRow) => void

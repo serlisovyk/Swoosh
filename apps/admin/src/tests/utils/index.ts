@@ -31,7 +31,6 @@ export {
 export {
   createGuestOrder,
   createGuestOrderAnswer,
-  createGuestOrdersAnswer,
   forgetGuestView,
   stubGuestApi,
 } from './guest.utils'
@@ -128,7 +127,6 @@ export {
   getDescriptions,
   getPhotoLines,
   getPicture,
-  STORAGE_URL,
   stubPreviews,
   stubStorage,
 } from './product-photos.utils'
@@ -137,21 +135,15 @@ export {
   createArticlesAnswer,
   findArticleRow,
   stubArticlesApi,
-  DROP,
   LACES,
-  SHOP_ARTICLES,
   SUEDE,
 } from './articles.utils'
 export {
-  createGuestPromoCodesAnswer,
   createPromoCode,
   createPromoCodesAnswer,
   findPromoCodeRow,
   OFF,
-  OLD,
   SALE,
-  SHOP_PROMO_CODES,
-  SPENT,
   stubPromoCodesApi,
 } from './promo-codes.utils'
 export {
@@ -165,17 +157,13 @@ export {
   stubStaffApi,
   ENDED,
   NAMELESS,
-  NINA,
   OWN_ACCOUNT,
-  SHOP_INVITATIONS,
-  SHOP_STAFF,
   WAITING,
 } from './staff.utils'
 export {
   addPhotoToText,
   ARTICLE_ID,
   createArticleAnswer,
-  createArticleDetails,
   createArticlePhoto,
   getTextField,
   selectText,

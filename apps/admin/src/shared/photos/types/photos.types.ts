@@ -7,7 +7,7 @@ export type PhotoStatus = (typeof PHOTO_STATUS)[keyof typeof PHOTO_STATUS]
 
 export type PhotoList = ReturnType<typeof usePhotos>
 
-export interface SavedPhotoSize {
+interface SavedPhotoSize {
   url: string
 }
 

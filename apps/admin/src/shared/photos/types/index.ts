@@ -12,6 +12,5 @@ export type {
   PhotoSubject,
   PhotoUpload,
   SavedPhoto,
-  SavedPhotoSize,
   ShownPhoto,
 } from './photos.types'

@@ -1,6 +1,5 @@
 export type {
   CustomerCellProps,
-  CustomerData,
   CustomerOrderRow,
   CustomerOrdersProps,
   CustomerPartProps,

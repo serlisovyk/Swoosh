@@ -7,7 +7,6 @@ export type {
   GuestSearchData,
   SearchGroup,
   SearchGroupParts,
-  SearchListProps,
   SearchPanelProps,
   SearchResult,
   SearchResultGroupProps,

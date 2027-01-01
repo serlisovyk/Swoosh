@@ -6,7 +6,7 @@ import type {
 
 export type CustomerRow = CustomersQuery['users']['items'][number]
 
-export type CustomerData = CustomerQuery['customer']
+type CustomerData = CustomerQuery['customer']
 
 export type CustomerOrderRow =
   CustomerOrdersQuery['customerOrders']['items'][number]

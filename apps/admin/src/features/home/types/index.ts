@@ -13,7 +13,6 @@ export type {
   Metric,
   MetricBlockProps,
   MetricChartProps,
-  MetricKey,
   MetricListProps,
   MetricPoint,
   MetricView,

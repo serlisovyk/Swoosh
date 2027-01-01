@@ -4,7 +4,7 @@ import type { useCategoryRemoval } from '../hooks'
 
 export type CategoryRow = CategoriesQuery['categories'][number]
 
-export type MoveCategory = (
+type MoveCategory = (
   category: CategoryRow,
   direction: MoveDirection,
 ) => Promise<void>

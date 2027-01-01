@@ -1,7 +1,6 @@
 export { findPage, toPageWord, toSearchAddress } from './page-address'
 export { cutText } from './cut-text'
 export { emptyFields } from './empty-fields'
-export { toDescriptionLengthLine, toTitleLengthLine } from './length-lines'
 export { isChanged } from './page-state'
 export { toPageTexts } from './page-texts'
 export { toShownTexts } from './shown-texts'

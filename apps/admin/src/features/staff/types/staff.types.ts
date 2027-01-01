@@ -14,19 +14,19 @@ export type Invitation =
 
 export type StaffTableRow = StaffAccount | Invitation
 
-export type ReloadStaff = () => Promise<void>
+type ReloadStaff = () => Promise<void>
 
-export type ChangeStaffRole = (account: StaffAccount) => void
+type ChangeStaffRole = (account: StaffAccount) => void
 
 export type Person = Pick<StaffAccount, 'name' | 'email'>
 
-export type ResendInvitation = (invitation: Invitation) => Promise<void>
+type ResendInvitation = (invitation: Invitation) => Promise<void>
 
-export type CancelInvitation = (invitation: Invitation) => void
+type CancelInvitation = (invitation: Invitation) => void
 
-export type ShowAccount = (email: string, role: UserRole) => Promise<void>
+type ShowAccount = (email: string, role: UserRole) => Promise<void>
 
-export type FoundAccount = (account: StaffAccount, role: UserRole) => void
+type FoundAccount = (account: StaffAccount, role: UserRole) => void
 
 export interface InviteRoleOption {
   value: UserRole

@@ -1,6 +1,5 @@
 export type {
   ChangeListProps,
-  FilterOptions,
   JournalAddress,
   JournalEntryProps,
   JournalRow,

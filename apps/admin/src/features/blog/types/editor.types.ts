@@ -81,7 +81,7 @@ export interface PreviewPictureProps {
   source: PictureSource
 }
 
-export interface ArticleClassNames {
+interface ArticleClassNames {
   main: string | undefined
   writing: string | undefined
   panes: string | undefined
@@ -92,7 +92,7 @@ export interface ArticleClassNames {
   actions: string | undefined
 }
 
-export interface ArticlePanel {
+interface ArticlePanel {
   state: ReactNode
   afterSubmit: ReactNode
 }

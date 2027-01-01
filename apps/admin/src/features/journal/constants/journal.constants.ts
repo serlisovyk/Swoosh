@@ -169,7 +169,7 @@ export const FACT_WORDS: Partial<Record<JournalField, string>> = {
   [JournalField.CANCELLATION_REASON]: 'given',
 }
 
-export const BOOLEAN_LABELS = { true: 'Yes', false: 'No' }
+const BOOLEAN_LABELS = { true: 'Yes', false: 'No' }
 
 const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
   [ReviewStatus.PENDING]: 'Pending',

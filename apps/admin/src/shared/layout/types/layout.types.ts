@@ -3,11 +3,11 @@ import type { Icon } from '@swoosh/ui'
 import type { CurrentUser } from '@/shared/session'
 import type { GUEST_VIEWER } from '../constants'
 
-export type MenuIcon = ComponentProps<typeof Icon>['name']
+type MenuIcon = ComponentProps<typeof Icon>['name']
 
 export type MenuViewer = CurrentUser['role'] | typeof GUEST_VIEWER
 
-export interface MenuLink {
+interface MenuLink {
   label: string
   href: string
   icon: MenuIcon

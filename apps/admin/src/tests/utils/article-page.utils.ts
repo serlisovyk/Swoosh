@@ -27,7 +27,7 @@ export function createArticlePhoto(
   }
 }
 
-export function createArticleDetails(
+function createArticleDetails(
   changes: Partial<ArticleDetails> = {},
 ): ArticleDetails {
   return {

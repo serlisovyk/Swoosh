@@ -12,8 +12,6 @@ export type {
   ReviewCardData,
   ReviewDecision,
   ReviewCardProps,
-  ReviewContent,
-  ReviewProduct,
   ReviewDecisionParts,
   ReviewTab,
   StaffReview,

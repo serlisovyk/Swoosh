@@ -71,12 +71,12 @@ export interface ProductFormValues {
   releaseYear: string
 }
 
-export interface CategoryOption {
+interface CategoryOption {
   value: string
   label: string
 }
 
-export interface ProductPanelParts {
+interface ProductPanelParts {
   state: ReactNode
   afterSubmit: ReactNode
   notes: ReactNode

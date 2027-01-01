@@ -31,20 +31,20 @@ export const SALE = createPromoCode('SALE10', {
   uses: 3,
 })
 
-export const OLD = createPromoCode('OLD15', {
+const OLD = createPromoCode('OLD15', {
   percent: null,
   amount: 1500,
   expiresAt: '2020-01-01T00:00:00.000Z',
 })
 
-export const SPENT = createPromoCode('SPENT', { maxUses: 5, uses: 5 })
+const SPENT = createPromoCode('SPENT', { maxUses: 5, uses: 5 })
 
 export const OFF = createPromoCode('GONE', {
   expiresAt: '2020-01-01T00:00:00.000Z',
   isActive: false,
 })
 
-export const SHOP_PROMO_CODES = [SALE, OLD, SPENT, OFF]
+const SHOP_PROMO_CODES = [SALE, OLD, SPENT, OFF]
 
 export function createPromoCodesAnswer(
   items = SHOP_PROMO_CODES,
@@ -53,7 +53,7 @@ export function createPromoCodesAnswer(
   return { data: { promoCodes: { total, items } } }
 }
 
-export function createGuestPromoCodesAnswer(items = SHOP_PROMO_CODES) {
+function createGuestPromoCodesAnswer(items = SHOP_PROMO_CODES) {
   const hidden = items.map(({ code, ...promoCode }) => ({
     ...promoCode,
     __typename: 'GuestPromoCode' as const,

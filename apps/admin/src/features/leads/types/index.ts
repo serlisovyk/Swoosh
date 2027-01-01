@@ -1,7 +1,5 @@
 export type {
   GuestLeadsInput,
-  GuestLeadsQuery,
-  Lead,
   LeadCellProps,
   LeadKind,
   LeadKindSettings,
@@ -11,9 +9,7 @@ export type {
   LeadPartProps,
   LeadRow,
   LeadsAddress,
-  LeadsData,
   LeadsInput,
-  LeadsQuery,
   LeadStatusChoice,
   LeadStatusOption,
   LeadStatusProps,

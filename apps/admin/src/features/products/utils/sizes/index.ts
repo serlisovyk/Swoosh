@@ -1,6 +1,5 @@
 export {
   findStockedSizes,
-  formatSizeList,
   formatSizes,
   formatStockReason,
   parseSizes,

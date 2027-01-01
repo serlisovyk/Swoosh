@@ -17,7 +17,7 @@ export type ProductRow = AdminProductsQuery['adminProducts']['items'][number]
 
 export type StockColor = ProductRow['colors'][number]
 
-export type StockSize = StockColor['sizes'][number]
+type StockSize = StockColor['sizes'][number]
 
 export type StockDraft = Partial<Record<string, string>>
 
@@ -36,12 +36,12 @@ export type StockFormParts = Pick<
 
 export type StockedSize = Pick<StockSize, 'size' | 'stock'>
 
-export interface ReadSizes {
+interface ReadSizes {
   sizes: number[]
   code?: never
 }
 
-export interface RefusedSizes {
+interface RefusedSizes {
   sizes?: never
   code: FieldErrorCode
 }

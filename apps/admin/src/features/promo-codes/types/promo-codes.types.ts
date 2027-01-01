@@ -7,7 +7,7 @@ import type { PROMO_CODE_STATE } from '../constants'
 
 export type PromoCodeRow = PromoCodesQuery['promoCodes']['items'][number]
 
-export type GuestPromoCodeRow =
+type GuestPromoCodeRow =
   GuestPromoCodesQuery['guestPromoCodes']['items'][number]
 
 export type ShownPromoCode = PromoCodeRow | GuestPromoCodeRow
@@ -24,9 +24,9 @@ export type PromoCodeField = FormItem<PromoCodeFormValues>
 
 export type ReloadPromoCodes = () => Promise<void>
 
-export type EditPromoCode = (promoCode: PromoCodeRow) => void
+type EditPromoCode = (promoCode: PromoCodeRow) => void
 
-export type TogglePromoCode = (promoCode: PromoCodeRow) => Promise<void>
+type TogglePromoCode = (promoCode: PromoCodeRow) => Promise<void>
 
 export interface PromoCodeCellProps {
   promoCode: ShownPromoCode

@@ -79,7 +79,7 @@ export interface SearchPanelProps extends SearchWindowProps {
   onClose: () => void
 }
 
-export interface SearchListProps {
+interface SearchListProps {
   listId: string
   activeId: string | undefined
   onActivate: (resultId: string) => void

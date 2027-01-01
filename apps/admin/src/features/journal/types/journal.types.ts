@@ -7,7 +7,7 @@ export type JournalRow = JournalQuery['journal']['items'][number]
 
 export type JournalRowChange = Omit<JournalRow['changes'][number], '__typename'>
 
-export type FilterOptions = ComponentProps<typeof Select>['options']
+type FilterOptions = ComponentProps<typeof Select>['options']
 
 export interface RequestSubject {
   noun: string

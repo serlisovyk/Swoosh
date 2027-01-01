@@ -27,31 +27,29 @@ export type LeadsInput = IndividualOrdersInput
 
 export type GuestLeadsInput = GuestRequestsInput
 
-export type LeadsQuery = CustomOrdersQuery | MessagesQuery
+type LeadsQuery = CustomOrdersQuery | MessagesQuery
 
-export type GuestLeadsQuery = GuestCustomOrdersQuery | GuestMessagesQuery
+type GuestLeadsQuery = GuestCustomOrdersQuery | GuestMessagesQuery
 
 export type StaffLeadRow = LeadsQuery['leads']['items'][number]
 
-export type LeadsData = LeadsQuery['leads'] | GuestLeadsQuery['leads']
+type LeadsData = LeadsQuery['leads'] | GuestLeadsQuery['leads']
 
 export type LeadRow = LeadsData['items'][number]
 
-export type Lead = CustomOrderQuery['lead'] | MessageQuery['lead']
+type Lead = CustomOrderQuery['lead'] | MessageQuery['lead']
 
-export type LeadQuery = CustomOrderQuery | MessageQuery
+type LeadQuery = CustomOrderQuery | MessageQuery
 
-export type LeadStatusMutation =
+type LeadStatusMutation =
   | ChangeCustomOrderStatusMutation
   | ChangeMessageStatusMutation
 
-export type LeadNoteMutation =
+type LeadNoteMutation =
   | ChangeCustomOrderNoteMutation
   | ChangeMessageNoteMutation
 
-export type LeadRemovalMutation =
-  | DeleteCustomOrderMutation
-  | DeleteMessageMutation
+type LeadRemovalMutation = DeleteCustomOrderMutation | DeleteMessageMutation
 
 export type LeadPageProps = Pick<LeadViewProps, 'kind'>
 
@@ -59,11 +57,11 @@ export interface LeadStatusOption extends StatusTabOption {
   status: RequestStatus | undefined
 }
 
-export interface LeadsVariables {
+interface LeadsVariables {
   input: LeadsInput
 }
 
-export interface GuestLeadsVariables {
+interface GuestLeadsVariables {
   input: GuestRequestsInput
 }
 
@@ -72,15 +70,15 @@ export interface LeadStatusChoice {
   label: string
 }
 
-export interface LeadVariables {
+interface LeadVariables {
   id: string
 }
 
-export interface LeadStatusVariables extends LeadVariables {
+interface LeadStatusVariables extends LeadVariables {
   input: RequestStatusInput
 }
 
-export interface LeadNoteVariables extends LeadVariables {
+interface LeadNoteVariables extends LeadVariables {
   input: RequestNoteInput
 }
 

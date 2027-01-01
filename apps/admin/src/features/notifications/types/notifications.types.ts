@@ -2,7 +2,7 @@ import type { NotificationFieldsFragment } from '@/shared/graphql/generated'
 
 export type NotificationData = NotificationFieldsFragment
 
-export type FollowHandler = (notification: NotificationData) => void
+type FollowHandler = (notification: NotificationData) => void
 
 export interface EventLink {
   toText: (subjectName: string | null) => string

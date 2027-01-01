@@ -26,7 +26,7 @@ export interface PageTitleEditorProps {
   pageTitle: ShownPageTitle
 }
 
-export interface PageTitleFieldsClassNames {
+interface PageTitleFieldsClassNames {
   texts: string | undefined
   field: string | undefined
   preview: string | undefined
