@@ -1,6 +1,6 @@
 # The section of subscribers in the panel (MY-1018)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Ends stage 20 of the [admin panel](2026-12-27-admin-panel-design.md). The file of subscribers exists
 since [MY-1016](2027-01-01-customer-and-subscribers-design.md), the list and the removal since the
