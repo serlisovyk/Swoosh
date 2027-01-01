@@ -111,8 +111,8 @@ the only place that describes the tracker.
 - `pnpm test:e2e` passes when the change touches what the browser tests walk through or what
   Lighthouse checks; it needs `pnpm db:up` and the browser, see `apps/web/README.md`. CI always runs
   it.
-- `terraform fmt -check` and `terraform validate` pass in `deploy/terraform` when the change touches
-  it. They need no keys after `terraform init -backend=false`.
+- `terraform fmt -check` and `terraform validate` pass in `deploy/terraform/cloudflare` when the
+  change touches it. They need no keys after `terraform init -backend=false`.
 - `ansible-lint` passes in `deploy/ansible` when the change touches it; it runs in WSL, see
   `deploy/README.md`.
 - Between commits, one package and what depends on it:
