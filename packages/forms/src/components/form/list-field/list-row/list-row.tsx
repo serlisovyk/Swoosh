@@ -4,7 +4,7 @@ import { useId } from 'react'
 import type { FieldValues } from 'react-hook-form'
 import { IconButton } from '@swoosh/ui'
 import type { ListRowProps } from '../../../../types'
-import { FormField } from '../../form-field'
+import { FieldView } from '../../field-view'
 import styles from './list-row.module.css'
 
 export function ListRow<Values extends FieldValues>({
@@ -20,7 +20,7 @@ export function ListRow<Values extends FieldValues>({
   return (
     <div data-list-row className={[styles.row, className].join(' ')}>
       {fields.map((field) => (
-        <FormField key={field.name} field={field} form={form} />
+        <FieldView key={field.name} field={field} form={form} />
       ))}
       <IconButton
         icon="trash"

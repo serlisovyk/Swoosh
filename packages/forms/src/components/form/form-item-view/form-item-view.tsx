@@ -2,9 +2,8 @@ import type { FieldValues } from 'react-hook-form'
 import { FIELD_TYPE } from '../../../constants'
 import type { FormItemViewProps } from '../../../types'
 import { ComputedContent } from '../computed-content'
-import { ConditionalField } from '../conditional-field'
+import { FieldView } from '../field-view'
 import { FormEnd } from '../form-end'
-import { FormField } from '../form-field'
 import { ListField } from '../list-field'
 
 export function FormItemView<Values extends FieldValues>({
@@ -41,7 +40,5 @@ export function FormItemView<Values extends FieldValues>({
     return <ListField list={item} form={form} />
   }
 
-  if (item.visibleWhen) return <ConditionalField field={item} form={form} />
-
-  return <FormField field={item} form={form} />
+  return <FieldView field={item} form={form} />
 }

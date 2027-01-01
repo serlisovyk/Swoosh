@@ -2,9 +2,10 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { getInput, mockTurnstile, press, type } from '../../tests/utils'
+import { FIELD_TYPE } from '../../constants'
 import { PALETTE_FIELDS } from '../../tests/constants'
 import type { PaletteValues } from '../../tests/types'
-import type { FormProps } from '../../types'
+import type { FormItem, FormProps } from '../../types'
 
 mockTurnstile()
 
@@ -19,6 +20,26 @@ const TWO_COLORS = {
     { name: 'Rust', hex: '#a0522d' },
   ],
 }
+
+const HIDEABLE_FIELDS: FormItem<PaletteValues>[] = [
+  { type: FIELD_TYPE.TEXT, name: 'title', label: 'Title' },
+  {
+    type: FIELD_TYPE.LIST,
+    name: 'colors',
+    addLabel: 'Add color',
+    createItem: () => ({ name: '', hex: '' }),
+    createFields: ({ index }) => [
+      {
+        type: FIELD_TYPE.TEXT,
+        name: `colors.${index}.name`,
+        label: 'Color',
+        required: true,
+        visibleWhen: ({ title }) => title !== '',
+      },
+    ],
+    getRemoveLabel: ({ index }) => `Remove color ${index + 1}`,
+  },
+]
 
 function renderForm(defaultValues: PaletteValues = TWO_COLORS) {
   const onSubmit = jest.fn<Submit>()
@@ -149,6 +170,42 @@ describe('A list of a form', () => {
     expect(shade.getAttribute('aria-invalid')).toBe('true')
     expect(document.activeElement).toBe(shade)
     expect(screen.getAllByRole('alert')).toHaveLength(1)
+  })
+
+  test('hides a field of an item as long as it is not needed', () => {
+    render(
+      <Form
+        fields={HIDEABLE_FIELDS}
+        defaultValues={TWO_COLORS}
+        submitLabel="Send"
+        onSubmit={jest.fn<Submit>()}
+      />,
+    )
+
+    expect(screen.getAllByRole('textbox', { name: 'Color' })).toHaveLength(2)
+
+    type(getInput('Title'), '')
+
+    expect(screen.queryByRole('textbox', { name: 'Color' })).toBeNull()
+  })
+
+  test('is sent with a required field of an item that is hidden', async () => {
+    const onSubmit = jest.fn<Submit>()
+
+    render(
+      <Form
+        fields={HIDEABLE_FIELDS}
+        defaultValues={{ title: 'Autumn', colors: [{ name: '', hex: '' }] }}
+        submitLabel="Send"
+        onSubmit={onSubmit}
+      />,
+    )
+
+    type(getInput('Title'), '')
+
+    await press()
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
   })
 
   test('switches everything off', () => {
