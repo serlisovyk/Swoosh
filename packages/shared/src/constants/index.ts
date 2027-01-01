@@ -67,10 +67,4 @@ export {
 export { GENDER_LABELS, PRODUCT_STATE_LABELS } from './product.constants'
 export { ARTICLE_TOPIC_LABELS } from './article.constants'
 export { REQUEST_STATUS_LABELS } from './request.constants'
-export {
-  SHOP_NAME,
-  SHOP_PHONE,
-  SHOP_EMAIL,
-  PICKUP_SHOPS,
-  PAYMENT_WAIT_HOURS,
-} from './shop.constants'
+export { SHOP_NAME, PAYMENT_WAIT_HOURS } from './shop.constants'

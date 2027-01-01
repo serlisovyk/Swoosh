@@ -96,7 +96,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../shared/staff-note`    | The note of the staff on a record                       |
 | `.../shared/unsaved-work`  | What keeps unsaved changes of a page                    |
 | `apps/admin/src/tests`     | What the tests of the panel share                       |
-| `packages/shared`          | `@swoosh/shared`: contacts, labels, errors, photo rules |
+| `packages/shared`          | `@swoosh/shared`: labels, errors, limits, photo rules   |
 | `packages/forms`           | `@swoosh/forms`: a form from a list of fields           |
 | `packages/ui`              | `@swoosh/ui`: tokens, components, Markdown; port 6006   |
 | `assets`                   | The demo of the root README                             |
