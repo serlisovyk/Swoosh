@@ -1,12 +1,12 @@
-import { toSeconds, hours, minutes, seconds } from '@/shared/utils'
+import { hours, minutes, seconds } from '@/shared/utils'
 
 export const MISSING_OBJECT_ERROR = 'NoSuchKey'
 
 export const CHECKSUM_MODE = 'WHEN_REQUIRED'
 
-export const UPLOAD_LINK_LIFETIME_SECONDS = toSeconds(minutes(5))
+export const UPLOAD_LINK_LIFETIME_MS = minutes(5)
 
-export const DOWNLOAD_LINK_LIFETIME_SECONDS = toSeconds(hours(1))
+export const DOWNLOAD_LINK_LIFETIME_MS = hours(1)
 
 export const STORAGE_CONNECT_TIMEOUT_MS = seconds(5)
 

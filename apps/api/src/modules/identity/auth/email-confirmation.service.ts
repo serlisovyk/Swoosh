@@ -5,12 +5,12 @@ import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/identity/users'
-import { createToken, hashToken, seconds } from '@/shared/utils'
+import { createToken, hashToken } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import { EmailConfirmationJobData, type ConfirmEmailInput } from './auth.input'
 import {
   EMAIL_CONFIRMATION_JOB,
-  EMAIL_CONFIRMATION_LIFETIME_SECONDS,
+  EMAIL_CONFIRMATION_LIFETIME_MS,
   TOKEN_PURPOSE,
 } from './auth.constants'
 
@@ -64,9 +64,7 @@ export class EmailConfirmationService {
     const { email, name } = user
 
     const token = createToken()
-    const expiresAt = new Date(
-      Date.now() + seconds(EMAIL_CONFIRMATION_LIFETIME_SECONDS),
-    )
+    const expiresAt = new Date(Date.now() + EMAIL_CONFIRMATION_LIFETIME_MS)
 
     await this.databaseService.db.transaction(async (transaction) => {
       const lockedId = await this.usersService.lockIdByEmail(

@@ -10,7 +10,7 @@ import {
   type NewUserInput,
   type User,
 } from '@/modules/identity/users'
-import { createToken, hashToken, seconds } from '@/shared/utils'
+import { createToken, hashToken } from '@/shared/utils'
 import { EmailConfirmationService } from './email-confirmation.service'
 import { AuthRepository } from './auth.repository'
 import type { ChangePasswordInput, LoginInput } from './auth.input'
@@ -18,7 +18,7 @@ import {
   EXPIRED_CLEANUP_CRON,
   EXPIRED_SESSIONS_JOB,
   EXPIRED_TOKENS_JOB,
-  SESSION_LIFETIME_SECONDS,
+  SESSION_LIFETIME_MS,
   WRONG_CREDENTIALS_MESSAGE,
   WRONG_CURRENT_PASSWORD,
 } from './auth.constants'
@@ -189,7 +189,7 @@ export class AuthService {
     transaction: Transaction,
   ): Promise<SignIn> {
     const token = createToken()
-    const expiresAt = new Date(Date.now() + seconds(SESSION_LIFETIME_SECONDS))
+    const expiresAt = new Date(Date.now() + SESSION_LIFETIME_MS)
 
     await this.authRepository.insertSession(
       { tokenHash: hashToken(token), userId: user.id, expiresAt },

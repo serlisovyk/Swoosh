@@ -9,15 +9,16 @@ import {
 } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { getEnv, type AppEnv } from '@/common/config'
+import { toSeconds } from '@/shared/utils'
 import {
   CHECKSUM_MODE,
-  DOWNLOAD_LINK_LIFETIME_SECONDS,
+  DOWNLOAD_LINK_LIFETIME_MS,
   MISSING_OBJECT_ERROR,
   SIGNED_UPLOAD_HEADERS,
   STORAGE_CONNECT_TIMEOUT_MS,
   STORAGE_REQUEST_TIMEOUT_MS,
   UNCOPIED_OBJECT_ERRORS,
-  UPLOAD_LINK_LIFETIME_SECONDS,
+  UPLOAD_LINK_LIFETIME_MS,
 } from './storage.constants'
 import type { ObjectStart } from './storage.types'
 
@@ -75,7 +76,7 @@ export class StorageService implements OnApplicationShutdown {
     })
 
     return getSignedUrl(this.client, command, {
-      expiresIn: UPLOAD_LINK_LIFETIME_SECONDS,
+      expiresIn: toSeconds(UPLOAD_LINK_LIFETIME_MS),
       signableHeaders: SIGNED_UPLOAD_HEADERS,
     })
   }
@@ -87,7 +88,7 @@ export class StorageService implements OnApplicationShutdown {
     })
 
     return getSignedUrl(this.client, command, {
-      expiresIn: DOWNLOAD_LINK_LIFETIME_SECONDS,
+      expiresIn: toSeconds(DOWNLOAD_LINK_LIFETIME_MS),
     })
   }
 

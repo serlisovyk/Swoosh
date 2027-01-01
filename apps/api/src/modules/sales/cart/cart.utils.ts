@@ -3,11 +3,11 @@ import { eq, type SQL } from 'drizzle-orm'
 import { CART_ITEM_QUANTITY_MAX, CART_ITEMS_MAX } from '@swoosh/shared'
 import type { SizeWithProduct } from '@/modules/catalog/products'
 import type { AppliedPromoCode } from '@/modules/sales/promo-codes'
-import { hashToken, readCookie, writeCookie } from '@/shared/utils'
+import { hashToken, readCookie, toSeconds, writeCookie } from '@/shared/utils'
 import { carts } from './cart.tables'
 import type { Cart, CartItem } from './cart.models'
 import { CART_ITEM_STATE, type CartItemState } from './cart.enums'
-import { CART_COOKIE_NAME, CART_LIFETIME_SECONDS } from './cart.constants'
+import { CART_COOKIE_NAME, CART_LIFETIME_MS } from './cart.constants'
 import type { CartItemRow, CartOwner, Visitor } from './cart.types'
 
 export function toVisitor(
@@ -24,7 +24,7 @@ export function writeCartCookie(
   token: string | undefined,
   isSecure: boolean,
 ): void {
-  const maxAgeSeconds = token ? CART_LIFETIME_SECONDS : 0
+  const maxAgeSeconds = token ? toSeconds(CART_LIFETIME_MS) : 0
 
   writeCookie(response, CART_COOKIE_NAME, token ?? '', maxAgeSeconds, isSecure)
 }

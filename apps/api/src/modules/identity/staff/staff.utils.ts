@@ -4,9 +4,9 @@ import {
   JOURNAL_FIELD,
   type NewJournalEntry,
 } from '@/modules/platform/journal'
-import { hashToken, seconds } from '@/shared/utils'
+import { hashToken } from '@/shared/utils'
 import type { StaffInvitation } from './staff.models'
-import { INVITATION_LIFETIME_SECONDS } from './staff.constants'
+import { INVITATION_LIFETIME_MS } from './staff.constants'
 import type { InvitationLink } from './staff.types'
 
 export function toJoiningEntry({
@@ -29,7 +29,7 @@ export function toJoiningEntry({
 }
 
 export function toInvitationLink(token: string): InvitationLink {
-  const expiresAt = new Date(Date.now() + seconds(INVITATION_LIFETIME_SECONDS))
+  const expiresAt = new Date(Date.now() + INVITATION_LIFETIME_MS)
 
   return { tokenHash: hashToken(token), expiresAt }
 }

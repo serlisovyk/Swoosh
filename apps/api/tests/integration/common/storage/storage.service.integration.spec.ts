@@ -10,9 +10,10 @@ import {
 } from '@jest/globals'
 import {
   StorageService,
-  DOWNLOAD_LINK_LIFETIME_SECONDS,
-  UPLOAD_LINK_LIFETIME_SECONDS,
+  DOWNLOAD_LINK_LIFETIME_MS,
+  UPLOAD_LINK_LIFETIME_MS,
 } from '@/common/storage'
+import { minutes } from '@/shared/utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { putFile } from '@tests/support/utils/storage.utils'
 
@@ -55,7 +56,7 @@ describe('StorageService', () => {
   })
 
   test('signs a link that stops working', async () => {
-    const past = Date.now() - (UPLOAD_LINK_LIFETIME_SECONDS + 60) * 1000
+    const past = Date.now() - UPLOAD_LINK_LIFETIME_MS - minutes(1)
 
     jest.useFakeTimers({ now: past, doNotFake: [...REAL_TIMERS] })
 
@@ -205,7 +206,7 @@ describe('StorageService', () => {
 
     await storage.write(key, BYTES, TYPE, true)
 
-    const past = Date.now() - (DOWNLOAD_LINK_LIFETIME_SECONDS + 60) * 1000
+    const past = Date.now() - DOWNLOAD_LINK_LIFETIME_MS - minutes(1)
 
     jest.useFakeTimers({ now: past, doNotFake: [...REAL_TIMERS] })
 

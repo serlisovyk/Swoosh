@@ -5,12 +5,12 @@ import { EmailService } from '@/common/email'
 import { JobsService } from '@/common/jobs'
 import { ValidationException } from '@/common/validation'
 import { UsersService } from '@/modules/identity/users'
-import { createToken, hashToken, seconds } from '@/shared/utils'
+import { createToken, hashToken } from '@/shared/utils'
 import { AuthRepository } from './auth.repository'
 import { PasswordResetJobData, type ResetPasswordInput } from './auth.input'
 import {
   PASSWORD_RESET_JOB,
-  PASSWORD_RESET_LIFETIME_SECONDS,
+  PASSWORD_RESET_LIFETIME_MS,
   TOKEN_PURPOSE,
 } from './auth.constants'
 
@@ -66,9 +66,7 @@ export class PasswordResetService {
 
   private async sendLink(email: string): Promise<void> {
     const token = createToken()
-    const expiresAt = new Date(
-      Date.now() + seconds(PASSWORD_RESET_LIFETIME_SECONDS),
-    )
+    const expiresAt = new Date(Date.now() + PASSWORD_RESET_LIFETIME_MS)
 
     await this.databaseService.db.transaction(async (transaction) => {
       const userId = await this.usersService.lockIdByEmail(

@@ -16,7 +16,7 @@ import {
   PromoCodesService,
   type ApplyPromoCodeInput,
 } from '@/modules/sales/promo-codes'
-import { createToken, hashToken, seconds } from '@/shared/utils'
+import { createToken, hashToken } from '@/shared/utils'
 import { CartJoinService } from './cart-join.service'
 import { CartViewService } from './cart-view.service'
 import { CartRepository } from './cart.repository'
@@ -26,7 +26,7 @@ import {
   ABANDONED_CARTS_CRON,
   ABANDONED_CARTS_JOB,
   CART_ITEM_NOT_FOUND_MESSAGE,
-  CART_LIFETIME_SECONDS,
+  CART_LIFETIME_MS,
 } from './cart.constants'
 import type { CartAnswer, OpenedCart, Visitor } from './cart.types'
 
@@ -154,7 +154,7 @@ export class CartService {
   }
 
   private removeAbandoned(): Promise<void> {
-    const updatedBefore = new Date(Date.now() - seconds(CART_LIFETIME_SECONDS))
+    const updatedBefore = new Date(Date.now() - CART_LIFETIME_MS)
 
     return this.cartRepository.deleteAbandoned(updatedBefore)
   }
