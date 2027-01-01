@@ -39,6 +39,7 @@ export function createGuestOrderAnswer(overrides: OrderOverrides = {}) {
     noteVersion,
     statusChangedAt,
     statusChangedBy,
+    customerId,
     ...order
   } = createAdminOrder()
 

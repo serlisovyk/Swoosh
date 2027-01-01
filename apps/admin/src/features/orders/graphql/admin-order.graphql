@@ -1,6 +1,7 @@
 query AdminOrder($id: ID!) {
   adminOrder(id: $id) {
     id
+    customerId
     number
     createdAt
     status

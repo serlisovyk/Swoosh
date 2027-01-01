@@ -100,6 +100,7 @@ export function createAdminOrder(overrides: OrderOverrides = {}) {
   return {
     __typename: 'AdminOrder',
     id: 'order-10214',
+    customerId: null,
     number: 10_214,
     createdAt: new Date('2026-12-27T10:42:00').toISOString(),
     status: 'PROCESSING',
