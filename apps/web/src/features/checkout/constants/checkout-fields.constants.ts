@@ -2,18 +2,14 @@ import { FIELD_TYPE, type FormItem } from '@swoosh/forms'
 import { MESSAGE_MAX_LENGTH, NAME_PART_MAX_LENGTH } from '@swoosh/shared'
 import { ADDRESS_FIELDS } from '@/features/account'
 import { checkMessage, CONSENT_FIELD, NAME_MESSAGES } from '@/shared/forms'
-import { DeliveryMethod } from '@/shared/graphql/generated'
 import { checkNamePart } from '../validation'
-import type { CheckoutValues, DeliveryChoice } from '../types'
+import { isByCourier } from '../utils/is-by-courier'
+import type { CheckoutValues } from '../types'
 import {
   ADDRESS_REQUIRED_MESSAGES,
   PAYMENT_CHOICES,
 } from './checkout.constants'
 import styles from '../styles/checkout-form.module.css'
-
-function isByCourier({ deliveryMethod }: DeliveryChoice) {
-  return deliveryMethod === DeliveryMethod.COURIER
-}
 
 export const NAME_FIELDS: FormItem<CheckoutValues>[] = [
   {
