@@ -94,7 +94,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../shared/csv`           | The "Download CSV" button of a list                     |
 | `.../shared/list`          | What lists share: the address, tabs, search, pages      |
 | `.../shared/photos`        | The photos of a record: choice, upload, order           |
-| `.../shared/record`        | What the pages of an order and a request share          |
+| `.../shared/record`        | What the pages of a record share                        |
 | `.../shared/staff-note`    | The note of the staff on a record                       |
 | `.../shared/unsaved-work`  | What keeps unsaved changes of a page                    |
 | `apps/admin/src/tests`     | What the tests of the panel share                       |

@@ -13,6 +13,11 @@ undone. Under the sums stands the history of the order: its latest entries of th
 opens the print window of the browser, which also saves a PDF. The sheet is for the buyer, so the
 note of the staff, the history and who changed the status stay off it.
 
+"Customers" is for administrators: the buyers of the shop, the newest first, found by a part of the
+name or email, without the staff. The page of one shows their contacts, how many orders they made
+and what they spent, and those orders; the page of an order leads there with "All orders of this
+customer".
+
 "Leads" holds what visitors send through the forms: custom orders and messages of the contact form,
 each a list with tabs by status, a search and pages. A request opens on its own page with the whole
 text, the contacts, the status, the note of the staff and its history; it can be deleted for good.
@@ -93,8 +98,8 @@ keeps the choice until "Leave", and a bar on top says so. A guest reads the same
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
 review that is not published a guest sees only the product, the stars and the dates. A guest sees
 the products, the categories, the blog with the drafts and the text of an article, and the promo
-codes without their texts, which a manager does not. The journal, the history and the list of the
-staff are for the staff.
+codes without their texts, which a manager does not. The journal, the history, the customers and the
+list of the staff are for the staff.
 
 "Download CSV" over the orders and the products saves what the search, the filters, the tab and the
 sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an
@@ -154,5 +159,6 @@ placed on the storefront is sent and completed here, a request sent there is han
 by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
 created, printed, sold, taken off sale and copied, a promo code is made, used on the site and
 switched off, the price of the courier is changed and a pickup shop is closed, a person is invited
-to the staff and a manager loses the access, and both files of CSV are downloaded. They build the
-panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
+to the staff and a manager loses the access, a buyer is found and their order is opened, and both
+files of CSV are downloaded. They build the panel and serve it on port 5210. How to run them:
+[the storefront](../web/README.md).
