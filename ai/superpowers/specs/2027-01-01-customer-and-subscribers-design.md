@@ -1,6 +1,6 @@
 # A buyer with their orders, and the subscribers as a file (MY-1016)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 The first task of stage 20 of the [admin panel](2026-12-27-admin-panel-design.md): the API. The
 panel shows buyers in MY-1017 and subscribers in MY-1018. **[author]** marks a decision of the
