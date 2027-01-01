@@ -1,4 +1,16 @@
-import { and, asc, desc, eq, ilike, or, sql, type SQL } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  ilike,
+  isNull,
+  ne,
+  notInArray,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm'
 import type { CatalogPhoto } from '@/modules/catalog/products'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
@@ -16,6 +28,7 @@ import {
   type OrderStatus,
 } from './orders.enums'
 import {
+  MONEY_RETURNED_STATUSES,
   ORDER_NUMBER_SEARCH_PATTERN,
   ORDER_STATUS_TRANSITIONS,
   PAYMENT_STATUSES_BARRING,
@@ -54,6 +67,15 @@ export function toOrderTotal(): SQL {
   const linesSum = sql`(select sum(${orderItems.price} * ${orderItems.quantity}) from ${orderItems} where ${orderItems.orderId} = ${orders.id})`
 
   return sql`${linesSum} - ${orders.promoDiscount} + ${orders.deliveryPrice}`
+}
+
+export function isKeptOrder(): SQL | undefined {
+  const isPaymentKept = or(
+    isNull(orders.paymentStatus),
+    notInArray(orders.paymentStatus, [...MONEY_RETURNED_STATUSES]),
+  )
+
+  return and(ne(orders.status, ORDER_STATUS.CANCELLED), isPaymentKept)
 }
 
 export function toListOrder(sort?: OrderSort | null): SQL[] {
