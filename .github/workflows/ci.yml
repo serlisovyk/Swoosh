@@ -47,8 +47,8 @@ jobs:
       - name: Types
         run: pnpm typecheck
 
-      - name: Tests
-        run: pnpm test
+      - name: Tests with coverage
+        run: pnpm test:coverage
 
       - name: Linter
         run: pnpm lint
