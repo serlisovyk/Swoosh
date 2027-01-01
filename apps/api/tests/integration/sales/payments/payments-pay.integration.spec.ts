@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 import {
   afterAll,
   afterEach,
@@ -10,6 +11,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import type { AppEnv } from '@/common/config'
 import { DatabaseService } from '@/common/database'
 import { StripeRequestError, StripeService } from '@/modules/sales/payments'
 import { registerCustomer } from '@tests/support/utils/account.utils'
@@ -224,6 +226,21 @@ describe('online payment', () => {
       expect(await payOrder(app, { token })).toMatchObject({
         data: { payOrder: { url: expect.any(String) } },
       })
+    })
+
+    test('leaves no open attempt when Stripe is not set up', async () => {
+      const placed = await order()
+      const withoutKeys = new StripeService(new ConfigService<AppEnv, true>({}))
+
+      jest
+        .spyOn(app.get(StripeService), 'createSession')
+        .mockImplementation((request, key) =>
+          withoutKeys.createSession(request, key),
+        )
+
+      await payOrder(app, { token: placed.token })
+
+      expect(await findPayments(app)).toEqual([{ status: 'EXPIRED' }])
     })
 
     test('keeps the attempt whose key is in use', async () => {

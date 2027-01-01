@@ -42,4 +42,12 @@ describe('StripeService', () => {
     expect(session.status).toBe('open')
     expect(asked).toEqual(['GET /v1/checkout/sessions/cs_test_1'])
   })
+
+  test('rejects a call when there are no keys', async () => {
+    const stripeService = new StripeService(new ConfigService<AppEnv, true>({}))
+
+    const call = stripeService.retrieveSession('cs_test_1')
+
+    await expect(call).rejects.toThrow('Online payment is not set up')
+  })
 })

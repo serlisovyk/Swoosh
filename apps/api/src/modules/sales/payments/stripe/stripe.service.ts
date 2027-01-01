@@ -100,7 +100,7 @@ export class StripeService {
     }
   }
 
-  private call<T>(
+  private async call<T>(
     operation: string,
     request: (client: Stripe) => Promise<T>,
   ): Promise<T> {
@@ -108,7 +108,9 @@ export class StripeService {
       throw new ServiceUnavailableException(NOT_SET_UP_MESSAGE)
     }
 
-    return request(this.client).catch((error: unknown) => {
+    try {
+      return await request(this.client)
+    } catch (error) {
       if (!(error instanceof Stripe.errors.StripeError)) throw error
 
       const { type, code } = error
@@ -117,6 +119,6 @@ export class StripeService {
         `Stripe refused ${operation}: ${type}, code ${code ?? 'none'}`,
         code,
       )
-    })
+    }
   }
 }
