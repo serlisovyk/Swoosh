@@ -1,6 +1,6 @@
 # Terraform describes Cloudflare, its state lies in R2
 
-Date: 2026-12-27 · Status: accepted; what becomes of the server is open (MY-963)
+Date: 2026-12-27 · Status: accepted
 
 ## Context
 
@@ -21,7 +21,6 @@ Rejected:
 - Standing dev and staging environments: a second server, buckets and keys do not pay off for one
   developer. Development runs on the author's computer.
 - AWS CDK: it knows only AWS.
-- Ansible: too much for one server, whose steps are in `deploy/README.md`.
 
 ## Consequences
 
@@ -32,5 +31,5 @@ Rejected:
 - R2 keeps no earlier versions of the state: if it is lost, everything is imported again.
 - The bucket of the state is made by hand and is not described: Terraform needs it to start.
 - The server is not described: no provider for its host was found
-  ([its record](2026-12-30-server-at-s-host.md)).
+  ([its record](2026-12-30-server-at-s-host.md)). [Ansible](2027-01-01-ansible.md) sets it up.
 - CORS and lifecycle rules can not be imported. `apply` writes them over what the bucket has.

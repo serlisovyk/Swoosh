@@ -34,5 +34,5 @@ Rejected:
 - 2 GB is little for PostgreSQL and the API, which resizes pictures: the server gets swap. If that
   is not enough, VPSn-2 has 4 GB, and the move to it keeps the system.
 - The data may be deleted five days after the balance runs out.
-- No Terraform provider for s-host was found, so the server is set up by the steps of
-  `deploy/README.md`.
+- No Terraform provider for s-host was found, so the server is ordered by hand and set up by
+  [Ansible](2027-01-01-ansible.md).

@@ -41,6 +41,7 @@ still planned.
 | Front-end hosts   | Vercel, for the storefront and the admin panel       | in place |
 | Task runner       | Turborepo                                            | in place |
 | Cloud settings    | Terraform: R2, Turnstile and DNS in Cloudflare       | in place |
+| Server set-up     | Ansible, run from WSL                                | in place |
 | CI                | GitHub Actions                                       | in place |
 | Security checks   | `pnpm audit` and CodeQL, in GitHub Actions           | in place |
 | Database          | PostgreSQL 18 and Drizzle, through `pg`              | in place |
@@ -111,6 +112,8 @@ the only place that describes the tracker.
   it.
 - `terraform fmt -check` and `terraform validate` pass in `deploy/terraform` when the change touches
   it. They need no keys after `terraform init -backend=false`.
+- `ansible-lint` passes in `deploy/ansible` when the change touches it; it runs in WSL, see
+  `deploy/README.md`.
 - Between commits, one package and what depends on it:
   `pnpm turbo run typecheck test --filter=...@swoosh/shared`.
 
