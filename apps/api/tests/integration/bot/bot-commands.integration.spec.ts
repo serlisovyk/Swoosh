@@ -27,6 +27,8 @@ const { seedDay } = await import('@tests/support/utils/bot-day.utils')
 const { createAppOnEmptyDatabase } =
   await import('@tests/support/utils/empty-app.utils')
 
+const { askStatistics } = await import('@tests/support/utils/statistics.utils')
+
 const HELP = [
   '🤖 Commands',
   '/today - Orders, total and registrations of today (UTC)',
@@ -109,6 +111,14 @@ describe('commands of the bot', () => {
       expect(await ask('/today')).toEqual(
         answer('📊 Today\nOrders: 2\nTotal: $640\nRegistrations: 3'),
       )
+    })
+
+    test('agrees with the last day of the statistics', async () => {
+      expect(await askStatistics(app, 2)).toMatchObject({
+        data: {
+          statistics: { days: [{}, { orderCount: 2, revenue: 64_000 }] },
+        },
+      })
     })
 
     test('counts what waits for the owner', async () => {

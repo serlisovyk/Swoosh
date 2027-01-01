@@ -4,11 +4,11 @@ import { REQUEST_STATUS, type RequestStatus } from '@/modules/forms/requests'
 import { askAs } from './account.utils'
 import { readIdByName } from './forms.utils'
 import { ORDER } from './individual-orders.constants'
-import type { NewRequestRow, RequestKind } from './requests.types'
+import type { NewRequestRow, RequestKind, RequestTable } from './requests.types'
 
 export async function insertRequest(
   app: INestApplication,
-  { table }: RequestKind,
+  { table }: RequestTable,
   {
     name,
     email = ORDER.email,

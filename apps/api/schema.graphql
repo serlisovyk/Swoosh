@@ -3664,6 +3664,14 @@ type Query {
     input: StaffInvitationsInput!
   ): StaffInvitationsPage!
 
+  """
+  Orders, their sums and requests of the last days in UTC, and the sums of the days before; no personal data; open to anyone
+  """
+  statistics(
+    """How many days, today the last of them, from 1 to 366"""
+    days: Int!
+  ): Statistics!
+
   """The version of the API and the state of the database; for anyone"""
   system: SystemInfo!
 
@@ -3939,6 +3947,56 @@ type StaffInvitationsPage {
 
   """How many items all pages hold"""
   total: Int!
+}
+
+type Statistics {
+  """Each of the days, the oldest first and today the last"""
+  days: [StatisticsDay!]!
+
+  """
+  The sums of as many days before, the last of them up to the present time of day
+  """
+  previousTotals: StatisticsTotals!
+
+  """The sums of these days"""
+  totals: StatisticsTotals!
+}
+
+type StatisticsDay {
+  """The day in UTC, such as 2027-01-01"""
+  date: String!
+
+  """
+  Orders placed and kept: not cancelled, and their money not returned or on its way back
+  """
+  orderCount: Int!
+
+  """
+  Requests for an individual order and messages of the contact form, without SPAM
+  """
+  requestCount: Int!
+
+  """
+  What these orders cost together, delivery and promo codes included, in whole cents
+  """
+  revenue: Float!
+}
+
+type StatisticsTotals {
+  """
+  Orders placed and kept: not cancelled, and their money not returned or on its way back
+  """
+  orderCount: Int!
+
+  """
+  Requests for an individual order and messages of the contact form, without SPAM
+  """
+  requestCount: Int!
+
+  """
+  What these orders cost together, delivery and promo codes included, in whole cents
+  """
+  revenue: Float!
 }
 
 input StockChangeInput {

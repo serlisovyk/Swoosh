@@ -20,7 +20,12 @@ export {
   OrderDetailsPage,
   OrdersPage,
 } from './orders.models'
-export type { OrderRow, OrderSummary, OrderTotals } from './orders.types'
+export type {
+  OrderDayTotals,
+  OrderRow,
+  OrderSummary,
+  OrderTotals,
+} from './orders.types'
 export {
   findStatusSources,
   isCancellable,

@@ -22,6 +22,7 @@ import {
   NOTIFICATION_EVENT,
   NotificationsService,
 } from '@/modules/platform/notifications'
+import type { DayCount, Period } from '@/shared/types'
 import { ContactRequestsRepository } from './contact-requests.repository'
 import type {
   ContactRequestInput,
@@ -81,6 +82,10 @@ export class ContactRequestsService {
     if (!request) throw new NotFoundException(CONTACT_REQUEST_NOT_FOUND_MESSAGE)
 
     return request
+  }
+
+  countByDay(period: Period): Promise<DayCount[]> {
+    return this.contactRequestsRepository.countByDay(period)
   }
 
   changeStatus(

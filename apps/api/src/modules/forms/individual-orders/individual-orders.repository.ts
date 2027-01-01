@@ -13,6 +13,8 @@ import {
   type RequestStatus,
   type RequestStatusCount,
 } from '@/modules/forms/requests'
+import type { DayCount, Period } from '@/shared/types'
+import { isInPeriod, toUtcDay } from '@/shared/utils'
 import { individualOrders } from './individual-orders.tables'
 import type {
   IndividualOrderInput,
@@ -66,6 +68,20 @@ export class IndividualOrdersRepository {
       .where(eq(individualOrders.id, id))
 
     return request
+  }
+
+  countByDay(period: Period): Promise<DayCount[]> {
+    const day = toUtcDay(individualOrders.createdAt)
+    const filter = and(
+      isInPeriod(individualOrders.createdAt, period),
+      toStatusFilter(individualOrders.status),
+    )
+
+    return this.databaseService.db
+      .select({ day, count: count() })
+      .from(individualOrders)
+      .where(filter)
+      .groupBy(day)
   }
 
   countByStatus(search?: string | null): Promise<RequestStatusCount[]> {

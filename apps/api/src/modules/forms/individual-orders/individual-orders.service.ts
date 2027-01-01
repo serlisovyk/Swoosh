@@ -22,6 +22,7 @@ import {
   NOTIFICATION_EVENT,
   NotificationsService,
 } from '@/modules/platform/notifications'
+import type { DayCount, Period } from '@/shared/types'
 import { IndividualOrdersRepository } from './individual-orders.repository'
 import type {
   IndividualOrderInput,
@@ -90,6 +91,10 @@ export class IndividualOrdersService {
 
   countNew(): Promise<number> {
     return this.individualOrdersRepository.countNew()
+  }
+
+  countByDay(period: Period): Promise<DayCount[]> {
+    return this.individualOrdersRepository.countByDay(period)
   }
 
   changeStatus(

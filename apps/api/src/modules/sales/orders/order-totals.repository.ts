@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common'
 import { and, count, gte, sql } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
+import type { Period } from '@/shared/types'
+import { isInPeriod, toUtcDay } from '@/shared/utils'
 import { orders } from './orders.tables'
 import { isKeptOrder, toOrderTotal } from './orders.utils'
-import type { OrderTotals } from './orders.types'
+import type { OrderDayTotals, OrderTotals } from './orders.types'
 
 @Injectable()
 export class OrderTotalsRepository {
@@ -13,13 +15,28 @@ export class OrderTotalsRepository {
     const isPlaced = and(gte(orders.createdAt, since), isKeptOrder())
 
     const [totals] = await this.databaseService.db
-      .select({
-        count: count(),
-        total: sql`coalesce(sum(${toOrderTotal()}), 0)`.mapWith(Number),
-      })
+      .select(this.toTotalsSelection())
       .from(orders)
       .where(isPlaced)
 
     return totals ?? { count: 0, total: 0 }
+  }
+
+  sumByDay(period: Period): Promise<OrderDayTotals[]> {
+    const day = toUtcDay(orders.createdAt)
+    const isPlaced = and(isInPeriod(orders.createdAt, period), isKeptOrder())
+
+    return this.databaseService.db
+      .select({ day, ...this.toTotalsSelection() })
+      .from(orders)
+      .where(isPlaced)
+      .groupBy(day)
+  }
+
+  private toTotalsSelection() {
+    return {
+      count: count(),
+      total: sql`coalesce(sum(${toOrderTotal()}), 0)`.mapWith(Number),
+    }
   }
 }

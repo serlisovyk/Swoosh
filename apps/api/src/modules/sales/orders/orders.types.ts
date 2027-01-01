@@ -47,6 +47,10 @@ export interface OrderTotals {
   total: number
 }
 
+export interface OrderDayTotals extends OrderTotals {
+  day: string
+}
+
 export interface OrderSummary {
   orderCount: number
   leftOutOrderCount: number

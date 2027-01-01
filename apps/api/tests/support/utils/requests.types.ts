@@ -1,3 +1,5 @@
+export type RequestTable = Pick<RequestKind, 'table'>
+
 export interface RequestKind {
   title: string
   table: string
