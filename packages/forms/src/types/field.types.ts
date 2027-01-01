@@ -76,6 +76,7 @@ export interface TextFieldSchema<
   follows?: FollowedField<Values>
   hint?: string | undefined
   'aria-label'?: string
+  'aria-describedby'?: string
 }
 
 export interface FollowedField<Values extends FieldValues> {
@@ -109,6 +110,7 @@ export interface TextareaFieldSchema<
   placeholder?: string
   rows?: number
   variant?: ComponentProps<typeof Textarea>['variant']
+  'aria-describedby'?: string
 }
 
 export interface SelectFieldSchema<

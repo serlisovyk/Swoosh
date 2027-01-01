@@ -221,6 +221,33 @@ describe('Form layout', () => {
     expect([...getButton().classList]).toEqual(['button', 'outline', 'apply'])
   })
 
+  test('connects a field and a text area with the texts they name', () => {
+    renderForm({
+      fields: [
+        {
+          type: FIELD_TYPE.TEXT,
+          name: 'comment',
+          label: 'Title',
+          'aria-describedby': 'title-lines',
+        },
+        {
+          type: FIELD_TYPE.TEXTAREA,
+          name: 'email',
+          label: 'Description',
+          'aria-describedby': 'description-lines',
+        },
+      ],
+    })
+
+    const title = getInput('Title')
+    const description = getInput('Description')
+
+    expect(title.getAttribute('aria-describedby')).toBe('title-lines')
+    expect(description.getAttribute('aria-describedby')).toBe(
+      'description-lines',
+    )
+  })
+
   test('draws the line look and a radio without its caption', () => {
     renderForm({
       fields: [
