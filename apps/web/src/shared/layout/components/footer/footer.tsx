@@ -1,17 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { SHOP_NAME } from '@swoosh/shared'
 import { Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
 import type { FooterProps } from '../../types'
 import { NavLink } from '../nav-link'
-import { FooterContacts } from './footer-contacts'
 import { FooterCredits } from './footer-credits'
 import { FooterNavigation } from './footer-navigation'
 import { FooterSocial } from './footer-social'
 import styles from './footer.module.css'
 
-export function Footer({ newsletterForm }: FooterProps) {
+export function Footer({ contacts, newsletterForm }: FooterProps) {
   return (
     <footer className={styles.footer}>
       <div className={styles.main}>
@@ -29,7 +29,7 @@ export function Footer({ newsletterForm }: FooterProps) {
             <FooterSocial />
           </div>
           <div className={styles.contacts}>
-            <FooterContacts />
+            <Suspense>{contacts}</Suspense>
           </div>
         </div>
         <FooterNavigation />

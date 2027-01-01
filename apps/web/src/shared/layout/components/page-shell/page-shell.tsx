@@ -10,6 +10,7 @@ export function PageShell({
   children,
   catalogMenu,
   cartLink,
+  contacts,
   newsletterForm,
 }: PageShellProps) {
   const mainContentId = 'main-content'
@@ -24,7 +25,7 @@ export function PageShell({
       <main id={mainContentId} tabIndex={-1} className={styles.main}>
         {children}
       </main>
-      <Footer newsletterForm={newsletterForm} />
+      <Footer contacts={contacts} newsletterForm={newsletterForm} />
       <Suspense>
         <RouteFocus targetId={mainContentId} />
       </Suspense>

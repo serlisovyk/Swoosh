@@ -78,8 +78,6 @@ describe('Footer', () => {
   })
 
   test.each([
-    ['555-0147', 'tel:555-0147'],
-    ['hello@example.com', 'mailto:hello@example.com'],
     ['Instagram', 'https://www.instagram.com/'],
     ['Facebook', 'https://www.facebook.com/'],
     ['Twitter', 'https://twitter.com/'],
@@ -94,11 +92,12 @@ describe('Footer', () => {
     expect(link.getAttribute('href')).toBe(address)
   })
 
-  test('gives the addresses of the two shops', () => {
-    render(<Footer />)
+  test('puts the given contacts under the logo', () => {
+    render(<Footer contacts={<address>1 Harbor Road</address>} />)
 
-    expect(screen.getByText('12 Central Street')).toBeDefined()
-    expect(screen.getByText('45 Garden Street')).toBeDefined()
+    const contacts = screen.getByText('1 Harbor Road')
+
+    expect(screen.getByRole('contentinfo').contains(contacts)).toBe(true)
   })
 
   test('names the author and says that the shop is a demo', () => {

@@ -49,6 +49,19 @@ describe('PageShell', () => {
     expect(screen.getByRole('contentinfo').contains(form)).toBe(true)
   })
 
+  test('gives the footer the contacts', () => {
+    render(
+      <PageShell contacts={<address>1 Harbor Road</address>}>
+        Content
+      </PageShell>,
+      { wrapper },
+    )
+
+    const contacts = screen.getByText('1 Harbor Road')
+
+    expect(screen.getByRole('contentinfo').contains(contacts)).toBe(true)
+  })
+
   test('puts the header, the footer and the notice around the page', () => {
     render(<PageShell>Content</PageShell>, { wrapper })
 
