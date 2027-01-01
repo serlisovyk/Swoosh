@@ -93,6 +93,13 @@ the firewall, security updates with a reboot at night, Docker, the files of this
 `/opt/swoosh` and the nightly renewal of the certificate. What it sets is changed there, not on the
 server: the next run takes a change by hand back.
 
+| File in `ansible/`   | What it is                                                                |
+| -------------------- | ------------------------------------------------------------------------- |
+| `inventory.yml`      | The address of the server and the user that logs in                       |
+| `group_vars/all.yml` | The name of that user and the folder of the app; Ansible reads it by name |
+| `server.yml`         | The playbook: which files of `tasks/` run, and in what order              |
+| `tasks/`             | The work itself, one file per topic                                       |
+
 ### Once on your computer
 
 Ansible does not run on Windows, so this is done in WSL, in Ubuntu 24.04. Its Python is too old for
