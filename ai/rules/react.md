@@ -55,7 +55,8 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 - The address of a page comes from `ROUTES` of `shared/config`, never from a string in place.
 - A page that search engines show has a title, a description and one address from
   `createPageMetadata` of `@/shared/utils`, breadcrumbs as `PageBreadcrumbs` of
-  `@/shared/components`, and its path in the sitemap of `features/sitemap`.
+  `@/shared/components`, and its path in the sitemap of `features/sitemap`. The title and
+  description of a page that the panel changes come from `SITE_PAGE_TEXTS` of `@swoosh/shared`.
 - Any other page has `metadata` of `HIDDEN_PAGE_METADATA` of `shared/config` and its own `title`,
   the words of its heading. The account keeps the first in its layout; each of its pages adds the
   title.
