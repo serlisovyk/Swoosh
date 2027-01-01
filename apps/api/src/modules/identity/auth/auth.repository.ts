@@ -121,7 +121,9 @@ export class AuthRepository {
     now: Date,
     transaction?: Transaction,
   ): Promise<string | undefined> {
-    const [session] = await (transaction ?? this.databaseService.db)
+    const executor = transaction ?? this.databaseService.db
+
+    const [session] = await executor
       .select({ userId: sessions.userId })
       .from(sessions)
       .where(

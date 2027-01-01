@@ -45,11 +45,12 @@ export class PaymentEventsService {
       await this.paymentsRepository.closeBySessionId(event.data.object.id)
     }
 
-    if (
+    const isRefundEvent =
       event.type === STRIPE_EVENT.REFUND_CREATED ||
       event.type === STRIPE_EVENT.REFUND_UPDATED ||
       event.type === STRIPE_EVENT.REFUND_FAILED
-    ) {
+
+    if (isRefundEvent) {
       await this.syncRefunds(event.data.object.payment_intent)
     }
   }
@@ -128,9 +129,13 @@ export class PaymentEventsService {
 
     const isCancelled = order.status === ORDER_STATUS.CANCELLED
 
+    const paymentStatus = isCancelled
+      ? PAYMENT_STATUS.REFUNDING
+      : PAYMENT_STATUS.PAID
+
     await this.orderPaymentService.changePaymentStatus(
       order,
-      isCancelled ? PAYMENT_STATUS.REFUNDING : PAYMENT_STATUS.PAID,
+      paymentStatus,
       transaction,
       null,
     )

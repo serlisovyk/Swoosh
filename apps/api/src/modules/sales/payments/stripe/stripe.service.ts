@@ -26,12 +26,15 @@ export class StripeService {
   constructor(configService: ConfigService<AppEnv, true>) {
     const keys = getEnv(configService, 'payments')
 
-    this.client =
-      keys &&
-      new Stripe(keys.secretKey, {
+    if (keys) {
+      const address = toStripeAddress(keys.apiUrl)
+
+      this.client = new Stripe(keys.secretKey, {
         ...STRIPE_OPTIONS,
-        ...toStripeAddress(keys.apiUrl),
+        ...address,
       })
+    }
+
     this.webhookSecret = keys?.webhookSecret
   }
 

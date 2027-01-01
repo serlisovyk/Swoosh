@@ -19,10 +19,16 @@ export function toJournalRow(
   return {
     ...entry,
     section: SECTION_BY_ACTION[entry.action],
-    authorId: author?.id ?? null,
-    authorName: author ? (author.name ?? author.email) : null,
-    authorRole: author?.role ?? null,
+    ...toAuthorColumns(author),
   }
+}
+
+function toAuthorColumns(author: User | null): JournalAuthorColumns {
+  if (!author) return { authorId: null, authorName: null, authorRole: null }
+
+  const { id, name, email, role } = author
+
+  return { authorId: id, authorName: name ?? email, authorRole: role }
 }
 
 export function toJournalAuthor({

@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common'
 import { and, desc, eq, gte, inArray, isNotNull } from 'drizzle-orm'
 import type { LockStrength } from 'drizzle-orm/pg-core'
-import { DatabaseService, type Transaction } from '@/common/database'
+import {
+  DatabaseService,
+  requireInsertedRow,
+  type Transaction,
+} from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
 import type { Address, User } from './users.models'
@@ -22,7 +26,9 @@ export class UsersRepository {
     row: NewUserRow,
     transaction?: Transaction,
   ): Promise<User | undefined> {
-    const [user] = await (transaction ?? this.databaseService.db)
+    const executor = transaction ?? this.databaseService.db
+
+    const [user] = await executor
       .insert(users)
       .values(row)
       .onConflictDoNothing()
@@ -36,7 +42,9 @@ export class UsersRepository {
     changes: Partial<NewUserRow>,
     transaction?: Transaction,
   ): Promise<User | undefined> {
-    const [user] = await (transaction ?? this.databaseService.db)
+    const executor = transaction ?? this.databaseService.db
+
+    const [user] = await executor
       .update(users)
       .set({ ...changes, id })
       .where(eq(users.id, id))
@@ -188,16 +196,17 @@ export class UsersRepository {
     userId: string,
     changes: Partial<NewAddressRow>,
     transaction?: Transaction,
-  ): Promise<Address | undefined> {
+  ): Promise<Address> {
+    const executor = transaction ?? this.databaseService.db
     const row = { ...changes, userId }
 
-    const [address] = await (transaction ?? this.databaseService.db)
+    const rows = await executor
       .insert(addresses)
       .values(row)
       .onConflictDoUpdate({ target: addresses.userId, set: row })
       .returning(ADDRESS_COLUMNS)
 
-    return address
+    return requireInsertedRow(rows, 'address')
   }
 
   async lockAdminIds(transaction: Transaction): Promise<string[]> {

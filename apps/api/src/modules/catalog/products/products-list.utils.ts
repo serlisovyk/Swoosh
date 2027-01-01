@@ -15,6 +15,7 @@ import { isNamedLike, toNameSimilarity } from './products-search.utils'
 import {
   ADMIN_PRODUCT_SORT,
   STOCK_LEVEL,
+  type AdminProductSort,
   type StockLevel,
 } from './products.enums'
 import { LOW_STOCK_MAX } from './products.constants'
@@ -51,25 +52,27 @@ export function toListFilter({
 export function toListOrder({ sort, search }: ProductListQuery): SQL[] {
   const newestFirst = [desc(products.createdAt), desc(products.id)]
 
-  if (sort) {
-    const name = sql`lower(${products.name})`
-    const total = toTotalStock()
-
-    const orderBySort = {
-      [ADMIN_PRODUCT_SORT.NAME_ASC]: [asc(name), ...newestFirst],
-      [ADMIN_PRODUCT_SORT.NAME_DESC]: [desc(name), ...newestFirst],
-      [ADMIN_PRODUCT_SORT.PRICE_ASC]: [asc(products.price), ...newestFirst],
-      [ADMIN_PRODUCT_SORT.PRICE_DESC]: [desc(products.price), ...newestFirst],
-      [ADMIN_PRODUCT_SORT.STOCK_ASC]: [asc(total), ...newestFirst],
-      [ADMIN_PRODUCT_SORT.STOCK_DESC]: [desc(total), ...newestFirst],
-    }
-
-    return orderBySort[sort]
-  }
+  if (sort) return toSortedOrder(sort, newestFirst)
 
   if (!search) return newestFirst
 
   return [desc(toNameSimilarity(search)), ...newestFirst]
+}
+
+function toSortedOrder(sort: AdminProductSort, newestFirst: SQL[]): SQL[] {
+  const name = sql`lower(${products.name})`
+  const total = toTotalStock()
+
+  const orderBySort = {
+    [ADMIN_PRODUCT_SORT.NAME_ASC]: [asc(name), ...newestFirst],
+    [ADMIN_PRODUCT_SORT.NAME_DESC]: [desc(name), ...newestFirst],
+    [ADMIN_PRODUCT_SORT.PRICE_ASC]: [asc(products.price), ...newestFirst],
+    [ADMIN_PRODUCT_SORT.PRICE_DESC]: [desc(products.price), ...newestFirst],
+    [ADMIN_PRODUCT_SORT.STOCK_ASC]: [asc(total), ...newestFirst],
+    [ADMIN_PRODUCT_SORT.STOCK_DESC]: [desc(total), ...newestFirst],
+  }
+
+  return orderBySort[sort]
 }
 
 function toDraftFilter(isDraft: boolean): SQL {

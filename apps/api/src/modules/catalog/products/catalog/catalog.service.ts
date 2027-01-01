@@ -90,15 +90,14 @@ export class CatalogService {
     const productIds = rows.map(({ id }) => id)
     const categoryIds = rows.map(({ categoryId }) => categoryId)
 
-    const parts = await Promise.all([
-      this.catalogRepository.findColors(productIds),
-      this.productPhotosService.findByProductIds(productIds),
-      this.catalogRepository.findIdsInStock(productIds),
-      this.categoriesService.findByIds(categoryIds),
-      this.productRatingsRepository.findCounts(productIds),
-    ])
-
-    const [colors, photos, idsInStock, categories, ratingCounts] = parts
+    const [colors, photos, idsInStock, categories, ratingCounts] =
+      await Promise.all([
+        this.catalogRepository.findColors(productIds),
+        this.productPhotosService.findByProductIds(productIds),
+        this.catalogRepository.findIdsInStock(productIds),
+        this.categoriesService.findByIds(categoryIds),
+        this.productRatingsRepository.findCounts(productIds),
+      ])
 
     return toCatalogProducts(rows, {
       colors,

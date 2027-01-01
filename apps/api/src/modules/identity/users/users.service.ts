@@ -221,10 +221,7 @@ export class UsersService {
     return this.usersRepository.findAddress(userId)
   }
 
-  updateAddress(
-    userId: string,
-    input: AddressInput,
-  ): Promise<Address | undefined> {
+  updateAddress(userId: string, input: AddressInput): Promise<Address> {
     return this.usersRepository.upsertAddress(userId, input)
   }
 

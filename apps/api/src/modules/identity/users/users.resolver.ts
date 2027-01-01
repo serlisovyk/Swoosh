@@ -51,7 +51,7 @@ export class UsersResolver {
     @CurrentUser() { id: userId }: User,
     @Args('input', { description: 'The fields of the address to change' })
     input: AddressInput,
-  ): Promise<Address | undefined> {
+  ): Promise<Address> {
     return this.usersService.updateAddress(userId, input)
   }
 }

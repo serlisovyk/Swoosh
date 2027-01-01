@@ -24,12 +24,13 @@ export function toStatisticsDays(
     const date = toDayKey(addDays(since, index))
     const placed = ordersByDay.get(date)
     const received = requestsByDay.get(date) ?? []
+    const requestCount = received.reduce((sum, { count }) => sum + count, 0)
 
     return {
       date,
       orderCount: placed?.count ?? 0,
       revenue: placed?.total ?? 0,
-      requestCount: received.reduce((sum, { count }) => sum + count, 0),
+      requestCount,
     }
   })
 }

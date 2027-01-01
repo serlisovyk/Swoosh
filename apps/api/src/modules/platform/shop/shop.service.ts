@@ -134,7 +134,9 @@ export class ShopService {
         throw new ConflictException(LAST_OPEN_SHOP_MESSAGE)
       }
 
-      if (isOpen === !before.closedAt) return toAdminPickupShop(before)
+      const wasOpen = !before.closedAt
+
+      if (isOpen === wasOpen) return toAdminPickupShop(before)
 
       const changes = { closedAt: isOpen ? null : new Date() }
 
