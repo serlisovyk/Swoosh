@@ -18,6 +18,10 @@ name or email, without the staff. The page of one shows their contacts, how many
 and what they spent, and those orders; the page of an order leads there with "All orders of this
 customer".
 
+"Subscribers" is for administrators: the addresses left in the newsletter form, the newest first,
+found by a part of the address. "Delete" asks first and removes one. "Download CSV" saves every
+address, also during a search.
+
 "Leads" holds what visitors send through the forms: custom orders and messages of the contact form,
 each a list with tabs by status, a search and pages. A request opens on its own page with the whole
 text, the contacts, the status, the note of the staff and its history; it can be deleted for good.
@@ -69,9 +73,9 @@ The end is read and written by the clock of the person, and one that nobody touc
 second. A code is never deleted, since orders may name it.
 
 The journal is another section: who changed orders, products, requests, reviews, categories,
-articles, promo codes, the staff, the details of the shop and the titles of the pages, and what,
-with filters by person and by section, all kept in the address. A manager reads orders, requests and
-reviews, an administrator everything.
+articles, promo codes, the staff, the details of the shop and the titles of the pages, and who
+deleted a subscriber, and what, with filters by person and by section, all kept in the address. A
+manager reads orders, requests and reviews, an administrator everything.
 
 "Staff" is for administrators: everyone who works in the shop, the newest account first, and above
 them the invitations that nobody has accepted yet. "Invite a person" sends a letter; for an email
@@ -102,8 +106,8 @@ keeps the choice until "Leave", and a bar on top says so. A guest reads the same
 and of a review are off. A request shows a guest only its date and status, and opens nothing. Of a
 review that is not published a guest sees only the product, the stars and the dates. A guest sees
 the products, the categories, the blog with the drafts and the text of an article, and the promo
-codes without their texts, which a manager does not. The journal, the history, the customers and the
-list of the staff are for the staff.
+codes without their texts, which a manager does not. The journal, the history, the customers, the
+subscribers and the list of the staff are for the staff.
 
 "Download CSV" over the orders and the products saves what the search, the filters, the tab and the
 sorting of the list find, all pages of it, as a file named by the list and the day. It is off for an
