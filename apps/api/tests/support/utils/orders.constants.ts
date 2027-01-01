@@ -1,6 +1,6 @@
 import { CENTRAL_SHOP_ID } from './shop.constants'
 
-export const ORDER_FIELDS = `
+const ORDER_FIELDS = `
   id number createdAt status paymentMethod paymentStatus deliveryMethod
   shop { name address }
   items { name slug color size price oldPrice quantity sum }
@@ -13,7 +13,7 @@ export const CREATE_ORDER = `mutation ($input: OrderInput!) {
 
 export const LOCK_ORDERS = 'select from orders for update'
 
-export const DETAILS_FIELDS = `
+const DETAILS_FIELDS = `
   id number status firstName lastName email phone comment
   address { company region city street house postalCode }
   shop { name address }
@@ -41,7 +41,7 @@ export const ADMIN_ORDERS = `query ($input: AdminOrdersInput!) {
   adminOrders(input: $input) { total items { id number email status } }
 }`
 
-export const ADMIN_FIELDS = `
+const ADMIN_FIELDS = `
   id status email statusChangedAt statusChangedBy { name email }
 `
 

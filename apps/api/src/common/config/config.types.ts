@@ -37,7 +37,7 @@ export interface CaptchaConfig {
   secretKey: string
 }
 
-export interface ResendConfig {
+interface ResendConfig {
   apiKey: string
   from: string
 }

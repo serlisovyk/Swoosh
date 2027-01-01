@@ -14,7 +14,7 @@ export type NewOrderRow = typeof orders.$inferInsert
 
 export type OrderItemRow = typeof orderItems.$inferSelect
 
-export type NewOrderItemRow = typeof orderItems.$inferInsert
+type NewOrderItemRow = typeof orderItems.$inferInsert
 
 export type OrderLine = Omit<NewOrderItemRow, 'orderId'>
 

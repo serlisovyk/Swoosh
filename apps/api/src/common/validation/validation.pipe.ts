@@ -2,7 +2,7 @@ import { ValidationPipe, type ArgumentMetadata } from '@nestjs/common'
 import { ValidationException } from './validation.exception'
 import { findNulFields, toFieldErrors } from './validation.utils'
 
-export class InputValidationPipe extends ValidationPipe {
+class InputValidationPipe extends ValidationPipe {
   override async transform(
     value: unknown,
     metadata: ArgumentMetadata,

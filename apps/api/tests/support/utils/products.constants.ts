@@ -1,4 +1,4 @@
-export const PRODUCT_FIELDS = `
+const PRODUCT_FIELDS = `
   id name slug description price oldPrice discountPercent material gender country releaseYear
   isHit isNew isWithdrawn
   category { name slug }

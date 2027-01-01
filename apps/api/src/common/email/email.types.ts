@@ -9,7 +9,7 @@ export type OrderAccount = (typeof ORDER_ACCOUNT)[keyof typeof ORDER_ACCOUNT]
 
 export type PaymentLetter = (typeof PAYMENT_LETTER)[keyof typeof PAYMENT_LETTER]
 
-export type StaffLetterRole = keyof typeof STAFF_ROLE_WORDS
+type StaffLetterRole = keyof typeof STAFF_ROLE_WORDS
 
 export interface Email {
   to: string
@@ -80,7 +80,7 @@ export interface IndividualOrderDetails {
   message?: string | null
 }
 
-export interface OrderDetailsLine {
+interface OrderDetailsLine {
   name: string
   color: string
   size: number
@@ -89,7 +89,7 @@ export interface OrderDetailsLine {
   sum: number
 }
 
-export interface OrderDetailsShop {
+interface OrderDetailsShop {
   name: string
   address: string
 }
@@ -122,7 +122,7 @@ export interface LetterShop {
   openingHours: string | null
 }
 
-export interface OrderStatusDetails {
+interface OrderStatusDetails {
   number: number
   status: string
   isPaymentOverdue: boolean
@@ -140,7 +140,7 @@ export interface OrderStatusTemplateProps extends OrderStatusDetails {
   shopUrl: string
 }
 
-export interface OrderPaymentDetails {
+interface OrderPaymentDetails {
   number: number
   total: number
   event: PaymentLetter

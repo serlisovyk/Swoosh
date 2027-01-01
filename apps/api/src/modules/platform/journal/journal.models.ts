@@ -25,7 +25,7 @@ export class JournalAuthor {
 }
 
 @ObjectType()
-export class JournalChange {
+class JournalChange {
   @Field(() => JOURNAL_FIELD, { description: 'What changed' })
   field!: JournalField
 

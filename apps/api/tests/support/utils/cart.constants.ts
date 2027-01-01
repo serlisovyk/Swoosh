@@ -1,4 +1,4 @@
-export const CART_FIELDS = `
+const CART_FIELDS = `
   items {
     sizeId name slug color size price oldPrice
     quantity maxQuantity state sum

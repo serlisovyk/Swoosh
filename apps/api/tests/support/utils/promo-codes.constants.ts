@@ -21,7 +21,7 @@ export const GUEST_PROMO_CODES = `query ($input: PromoCodesInput!) {
   }
 }`
 
-export const PRICED_CART_FIELDS = `
+const PRICED_CART_FIELDS = `
   items { sizeId } subtotal discount total
   promoCode { code discount problem }
 `

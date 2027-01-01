@@ -156,7 +156,7 @@ export class AdminReviewsPage extends PageModel {
 }
 
 @ObjectType()
-export class GuestReviewContent extends PickType(Review, [
+class GuestReviewContent extends PickType(Review, [
   'text',
   'authorName',
   'photos',

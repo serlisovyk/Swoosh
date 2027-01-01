@@ -1,6 +1,6 @@
 import type { INestApplication } from '@nestjs/common'
 
-export interface ProbeAnswer {
+interface ProbeAnswer {
   status: number
   text: string
 }

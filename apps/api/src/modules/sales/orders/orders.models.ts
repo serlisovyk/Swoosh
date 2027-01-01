@@ -23,10 +23,7 @@ import {
 } from './orders.enums'
 
 @ObjectType()
-export class OrderItem extends PickType(CartItem, [
-  'color',
-  'quantity',
-] as const) {
+class OrderItem extends PickType(CartItem, ['color', 'quantity'] as const) {
   @Field({ description: 'The name of the model when the order was placed' })
   name!: string
 
@@ -146,7 +143,7 @@ export class OrdersPage extends PageModel {
 }
 
 @ObjectType()
-export class OrderDetailsItem extends OrderItem {
+class OrderDetailsItem extends OrderItem {
   @Field(() => String, {
     nullable: true,
     description:

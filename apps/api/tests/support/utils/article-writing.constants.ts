@@ -1,6 +1,6 @@
 import { ARTICLE_PHOTOS } from './article-photos.constants'
 
-export const WRITTEN_ARTICLE = `title publishedAt ${ARTICLE_PHOTOS}`
+const WRITTEN_ARTICLE = `title publishedAt ${ARTICLE_PHOTOS}`
 
 export const CREATE_WHOLE_ARTICLE = `mutation ($input: ArticleInput!) {
   createArticle(input: $input) { ${WRITTEN_ARTICLE} }

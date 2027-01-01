@@ -3,15 +3,15 @@ import type { Product, ProductInput } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
 import type { COLORS, VIEW_TEXTS } from './demo-data.constants'
 
-export type ProductShape = 'low' | 'high' | 'runner'
+type ProductShape = 'low' | 'high' | 'runner'
 
-export type PhotoView = keyof typeof VIEW_TEXTS
+type PhotoView = keyof typeof VIEW_TEXTS
 
-export type ColorKey = keyof typeof COLORS
+type ColorKey = keyof typeof COLORS
 
 export type ReadPicture = (picture: string) => Promise<Buffer<ArrayBuffer>>
 
-export interface VariantSeed {
+interface VariantSeed {
   color: ColorKey
   look: string
   views: PhotoView[]
@@ -63,7 +63,7 @@ export interface PersonSeed {
   phone: string
 }
 
-export interface ReviewSeed {
+interface ReviewSeed {
   rating: number
   text: string
   photoCount?: number
@@ -94,7 +94,7 @@ export interface DemoData {
   readPicture: ReadPicture
 }
 
-export interface PromoCodeSeed {
+interface PromoCodeSeed {
   code: string
   percent: number
   isActive: boolean

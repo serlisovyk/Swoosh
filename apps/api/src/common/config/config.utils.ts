@@ -29,7 +29,7 @@ export function getEnv<P extends Path<AppEnv>>(
   return configService.get(key, { infer: true })
 }
 
-export function toAppConfig(env: EnvSchema): AppConfig {
+function toAppConfig(env: EnvSchema): AppConfig {
   return {
     port: env.PORT,
     isProduction: env.NODE_ENV === NODE_ENV.PRODUCTION,
@@ -41,26 +41,26 @@ export function toAppConfig(env: EnvSchema): AppConfig {
   }
 }
 
-export function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
+function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
   return { url: env.DATABASE_URL }
 }
 
-export function toThrottlerConfig(env: EnvSchema): ThrottlerConfig {
+function toThrottlerConfig(env: EnvSchema): ThrottlerConfig {
   return { webServerSecret: env.WEB_SERVER_SECRET }
 }
 
-export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
+function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
   return { secretKey: env.TURNSTILE_SECRET_KEY }
 }
 
-export function toEmailConfig(env: EnvSchema): EmailConfig {
+function toEmailConfig(env: EnvSchema): EmailConfig {
   return {
     managerEmail: env.MANAGER_EMAIL,
     resend: { apiKey: env.RESEND_API_KEY, from: env.EMAIL_FROM },
   }
 }
 
-export function toStorageConfig(env: EnvSchema): StorageConfig {
+function toStorageConfig(env: EnvSchema): StorageConfig {
   return {
     endpoint: env.S3_ENDPOINT,
     region: env.S3_REGION,
@@ -72,7 +72,7 @@ export function toStorageConfig(env: EnvSchema): StorageConfig {
   }
 }
 
-export function toPaymentsConfig({
+function toPaymentsConfig({
   STRIPE_SECRET_KEY: secretKey,
   STRIPE_WEBHOOK_SECRET: webhookSecret,
   STRIPE_API_URL: apiUrl,
@@ -82,7 +82,7 @@ export function toPaymentsConfig({
   return { secretKey, webhookSecret, apiUrl }
 }
 
-export function toTelegramConfig({
+function toTelegramConfig({
   TELEGRAM_BOT_TOKEN: botToken,
   TELEGRAM_CHAT_ID: chatId,
 }: EnvSchema): TelegramConfig | undefined {

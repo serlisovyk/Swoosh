@@ -13,7 +13,7 @@ export interface SavedPhoto {
   fileId: string
 }
 
-export interface ListedPhoto extends SavedPhoto {
+interface ListedPhoto extends SavedPhoto {
   position: number
 }
 
