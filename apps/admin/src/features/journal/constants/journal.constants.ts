@@ -79,6 +79,7 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.DELIVERY_PRICES_CHANGED]: 'Delivery prices changed',
   [JournalAction.PICKUP_SHOP_CREATED]: 'Shop created',
   [JournalAction.PICKUP_SHOP_CHANGED]: 'Shop changed',
+  [JournalAction.PAGE_TITLE_CHANGED]: 'Page changed',
 }
 
 const CUSTOM_ORDER_SUBJECT = {

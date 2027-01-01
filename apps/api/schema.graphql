@@ -1377,6 +1377,9 @@ enum JournalAction {
   """An order moved to another status"""
   ORDER_STATUS_CHANGED
 
+  """The title or the description of a page was changed"""
+  PAGE_TITLE_CHANGED
+
   """A shop for a pickup was changed, closed or opened again"""
   PICKUP_SHOP_CHANGED
 
@@ -1507,7 +1510,7 @@ enum JournalField {
   """The cover of an article and its text; not kept"""
   COVER
 
-  """The text about a product; not kept"""
+  """The text about a product or a page; not kept"""
   DESCRIPTION
 
   """
@@ -1605,7 +1608,9 @@ enum JournalField {
   """The text of an article; not kept"""
   TEXT
 
-  """The title of an article"""
+  """
+  The title of an article or of a page; null for a page means the text of the site
+  """
   TITLE
 
   """The topic of an article, as ArticleTopic"""
@@ -2169,6 +2174,14 @@ type Mutation {
     """The new prices"""
     input: DeliveryPricesInput!
   ): DeliveryPrices!
+
+  """
+  Replaces the title and the description of one page; an empty text clears it; for the administrator
+  """
+  updatePageTitle(
+    """The page and its new texts"""
+    input: PageTitleInput!
+  ): PageTitle!
 
   """
   Replaces the values of a shop; placed orders keep its name and address of their time; for the administrator
@@ -2743,6 +2756,34 @@ type OwnReviewPhoto {
 
   """Where the processing of the picture stands: pending, ready or failed"""
   state: PhotoState!
+}
+
+type PageTitle {
+  """The description; empty means the text of the site"""
+  description: String!
+
+  """The page the texts are for"""
+  page: SitePage!
+
+  """
+  The title without the name of the shop; empty means the text of the site
+  """
+  title: String!
+}
+
+input PageTitleInput {
+  """
+  The description, up to 300 characters in one line; empty means the text of the site
+  """
+  description: String!
+
+  """The page to change"""
+  page: SitePage!
+
+  """
+  The title without the name of the shop, up to 100 characters in one line; empty means the text of the site
+  """
+  title: String!
 }
 
 input PayOrderInput {
@@ -3570,6 +3611,11 @@ type Query {
     input: OrderTokenInput!
   ): OrderDetails!
 
+  """
+  The titles and the descriptions of the eight pages of the site, in their order; open to anyone
+  """
+  pageTitles: [PageTitle!]!
+
   """A product, also one that is withdrawn from sale; a draft is not found"""
   product(
     """
@@ -3830,6 +3876,33 @@ input ShopContactsInput {
   The phone of the shop, up to 30 characters: digits, spaces, +, -, ( and )
   """
   phone: String!
+}
+
+"""A page of the site whose title and description can be changed"""
+enum SitePage {
+  """/about"""
+  ABOUT
+
+  """The first page of the whole blog, /blog"""
+  BLOG
+
+  """The first page of the whole catalog, /catalog"""
+  CATALOG
+
+  """/contacts"""
+  CONTACTS
+
+  """/custom-order"""
+  CUSTOM_ORDER
+
+  """Delivery and payment, /delivery"""
+  DELIVERY
+
+  """The home page, /"""
+  HOME
+
+  """The privacy policy, /privacy"""
+  PRIVACY
 }
 
 type StaffInvitation {

@@ -44,6 +44,7 @@ export const JOURNAL_ACTION = {
   DELIVERY_PRICES_CHANGED: 'DELIVERY_PRICES_CHANGED',
   PICKUP_SHOP_CREATED: 'PICKUP_SHOP_CREATED',
   PICKUP_SHOP_CHANGED: 'PICKUP_SHOP_CHANGED',
+  PAGE_TITLE_CHANGED: 'PAGE_TITLE_CHANGED',
 } as const
 
 export const JOURNAL_FIELD = {
@@ -181,6 +182,9 @@ registerEnumType(JOURNAL_ACTION, {
     PICKUP_SHOP_CHANGED: {
       description: 'A shop for a pickup was changed, closed or opened again',
     },
+    PAGE_TITLE_CHANGED: {
+      description: 'The title or the description of a page was changed',
+    },
   },
 })
 
@@ -223,7 +227,9 @@ registerEnumType(JOURNAL_FIELD, {
       description:
         'Whether a product is taken off sale; turns off also when a draft is published',
     },
-    DESCRIPTION: { description: 'The text about a product; not kept' },
+    DESCRIPTION: {
+      description: 'The text about a product or a page; not kept',
+    },
     COLORS: { description: 'The colors and their sizes; not kept' },
     PHOTOS: { description: 'The photos and their texts; not kept' },
     STOCK: {
@@ -260,7 +266,10 @@ registerEnumType(JOURNAL_FIELD, {
     ADDRESS: { description: 'The street address of a pickup shop' },
     OPENING_HOURS: { description: 'When a pickup shop is open, as a text' },
     IS_OPEN: { description: 'Whether a pickup shop is open' },
-    TITLE: { description: 'The title of an article' },
+    TITLE: {
+      description:
+        'The title of an article or of a page; null for a page means the text of the site',
+    },
     TOPIC: { description: 'The topic of an article, as ArticleTopic' },
     SUMMARY: { description: 'The short text about an article; not kept' },
     TEXT: { description: 'The text of an article; not kept' },
