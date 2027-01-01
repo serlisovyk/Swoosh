@@ -8,6 +8,16 @@ import type { TEXT_PANE } from '../constants'
 
 export type ArticleDetails = ArticleDetailsFragment
 
+export type ArticlePhotoDetails = ArticleDetails['photos'][number]
+
+export type TextPane = (typeof TEXT_PANE)[keyof typeof TEXT_PANE]
+
+export type PhotoDialog = ReturnType<typeof usePhotoDialog>
+
+export type ArticleField = FormItem<ArticleFormValues>
+
+type ArticleFormBase = ComponentProps<typeof Form<ArticleFormValues>>
+
 export interface ArticleFormValues {
   title: string
   slug: string
@@ -20,10 +30,6 @@ export interface TextFiles {
   knownFileIds: string[]
   coverFileId: string | undefined
 }
-
-export type ArticlePhotoDetails = ArticleDetails['photos'][number]
-
-export type TextPane = (typeof TEXT_PANE)[keyof typeof TEXT_PANE]
 
 export interface AddedPhoto {
   fileId: string
@@ -57,8 +63,6 @@ export interface ArticleCreating extends Pick<
   onCreated: () => void
 }
 
-export type PhotoDialog = ReturnType<typeof usePhotoDialog>
-
 export interface PhotoDialogProps {
   dialog: PhotoDialog
 }
@@ -76,10 +80,6 @@ export interface ArticlePreviewProps {
 export interface PreviewPictureProps {
   source: PictureSource
 }
-
-export type ArticleField = FormItem<ArticleFormValues>
-
-type ArticleFormBase = ComponentProps<typeof Form<ArticleFormValues>>
 
 export interface ArticleClassNames {
   main: string | undefined

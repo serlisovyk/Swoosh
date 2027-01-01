@@ -27,6 +27,15 @@ export type StockDraftControls = ReturnType<typeof useStockDraft>
 
 export type ParsedSizes = ReadSizes | RefusedSizes
 
+export type StockedProduct = Pick<ProductRow, 'id' | 'name' | 'colors'>
+
+export type StockFormParts = Pick<
+  StockEditorProps,
+  'isSaving' | 'onSavingChange' | 'onUnsavedChange'
+>
+
+export type StockedSize = Pick<StockSize, 'size' | 'stock'>
+
 export interface ReadSizes {
   sizes: number[]
   code?: never
@@ -73,20 +82,11 @@ export interface SavingParts {
   onSavingChange: (productId: string, isSaving: boolean) => void
 }
 
-export type StockedProduct = Pick<ProductRow, 'id' | 'name' | 'colors'>
-
 export interface StockEditorProps extends SavingParts {
   product: StockedProduct
   hint?: string
   onUnsavedChange?: (hasUnsaved: boolean) => void
 }
-
-export type StockFormParts = Pick<
-  StockEditorProps,
-  'isSaving' | 'onSavingChange' | 'onUnsavedChange'
->
-
-export type StockedSize = Pick<StockSize, 'size' | 'stock'>
 
 export interface NameCellProps extends ProductCellProps {
   isOpen: boolean

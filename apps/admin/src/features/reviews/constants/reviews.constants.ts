@@ -5,9 +5,9 @@ export const NAMELESS_AUTHOR = 'Buyer'
 
 export const GUEST_REASON_ID = 'guest-review-reason'
 
-export const REVIEWS_PAGE_SIZE = 10
-
 export const LARGE_PHOTO_SIZES = '(width >= 1200px) 902px, 100vw'
+
+export const REVIEWS_PAGE_SIZE = 10
 
 export const REVIEW_DECISION = {
   PUBLISH: 'PUBLISH',

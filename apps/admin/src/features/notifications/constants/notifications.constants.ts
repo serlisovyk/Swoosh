@@ -1,2 +1,3 @@
 export const UNREAD_POLL_INTERVAL_MS = 60_000
+
 export const NOTIFICATIONS_SHOWN = 20

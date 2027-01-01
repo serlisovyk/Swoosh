@@ -1,3 +1,5 @@
+export type CreateTextEdit = (selection: TextSelection) => TextEdit
+
 export interface TextPhoto {
   fileId: string
   alt: string
@@ -16,5 +18,3 @@ export interface TextEdit {
   selectionStart: number
   selectionEnd: number
 }
-
-export type CreateTextEdit = (selection: TextSelection) => TextEdit

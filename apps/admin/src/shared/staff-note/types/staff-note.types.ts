@@ -1,3 +1,5 @@
+export type NoteDraftParts = Omit<StaffNoteProps, 'hint'>
+
 export interface NoteChange {
   note: string | null
   version: number
@@ -24,5 +26,3 @@ export interface StaffNoteProps extends NoteSender {
   noteVersion: number
   hint: string
 }
-
-export type NoteDraftParts = Omit<StaffNoteProps, 'hint'>

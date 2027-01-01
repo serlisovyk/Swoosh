@@ -9,14 +9,47 @@ export type ProductDetails = ProductDetailsFragment
 
 export type ProductDetailsColor = ProductDetails['colors'][number]
 
+export type NamedColor = Pick<ColorValues, 'name'>
+
+export type ProductStateSource = Pick<
+  ProductDetails,
+  'isWithdrawn' | 'publishedAt'
+>
+
+export type ProductField = FormItem<ProductFormValues>
+
+export type ProductInputField = FieldSchema<ProductFormValues>
+
+type ProductFormProp<Name extends 'onSubmit' | 'submitVariant'> =
+  ComponentProps<typeof Form<ProductFormValues>>[Name]
+
+export type ProductClassNames = Partial<
+  Record<
+    | 'main'
+    | 'section'
+    | 'pair'
+    | 'marks'
+    | 'color'
+    | 'panel'
+    | 'actions'
+    | 'notes',
+    string
+  >
+>
+
+export type StateButtons = Pick<
+  ProductFormProps,
+  'submitLabel' | 'submitVariant' | 'submitActions'
+>
+
+export type ProductConflict = ReturnType<typeof useProductConflict>
+
 export interface ColorValues {
   colorId: string
   name: string
   hex: string
   sizes: string
 }
-
-export type NamedColor = Pick<ColorValues, 'name'>
 
 export interface PricedValues {
   price: string
@@ -38,18 +71,6 @@ export interface ProductFormValues {
   releaseYear: string
 }
 
-export type ProductStateSource = Pick<
-  ProductDetails,
-  'isWithdrawn' | 'publishedAt'
->
-
-export type ProductField = FormItem<ProductFormValues>
-
-export type ProductInputField = FieldSchema<ProductFormValues>
-
-type ProductFormProp<Name extends 'onSubmit' | 'submitVariant'> =
-  ComponentProps<typeof Form<ProductFormValues>>[Name]
-
 export interface CategoryOption {
   value: string
   label: string
@@ -60,20 +81,6 @@ export interface ProductPanelParts {
   afterSubmit: ReactNode
   notes: ReactNode
 }
-
-export type ProductClassNames = Partial<
-  Record<
-    | 'main'
-    | 'section'
-    | 'pair'
-    | 'marks'
-    | 'color'
-    | 'panel'
-    | 'actions'
-    | 'notes',
-    string
-  >
->
 
 export interface ProductFieldsParts {
   product: ProductDetails | undefined
@@ -110,11 +117,6 @@ export interface ProductStateLineProps {
   ref?: Ref<HTMLParagraphElement>
   product: ProductDetails | undefined
 }
-
-export type StateButtons = Pick<
-  ProductFormProps,
-  'submitLabel' | 'submitVariant' | 'submitActions'
->
 
 export interface ProductViewProps {
   id: string
@@ -182,8 +184,6 @@ export interface PublishQuestionProps {
   isOpen: boolean
   onAnswer: (isConfirmed: boolean) => void
 }
-
-export type ProductConflict = ReturnType<typeof useProductConflict>
 
 export interface ProductPhotosProps {
   list: PhotoList | undefined

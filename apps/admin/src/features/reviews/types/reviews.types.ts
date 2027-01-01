@@ -24,12 +24,17 @@ export type GuestReview = GuestReviewsQuery['guestReviews']['items'][number]
 
 export type ReviewProduct = StaffReview['product']
 
+export type PhotoCopy = StaffReview['photos'][number]['sizes'][number]
+
+export type ReviewDecisionParts = Pick<
+  ReviewActionsProps,
+  'reload' | 'onSend' | 'onGone' | 'onChanged'
+>
+
 export interface ReviewTab extends FilterOption {
   status: ReviewStatus
   emptyMessage: string
 }
-
-export type PhotoCopy = StaffReview['photos'][number]['sizes'][number]
 
 export interface CardPhoto {
   id: string
@@ -82,11 +87,6 @@ export interface ReviewActionsProps {
   onGone: (neighbour: Element | null | undefined) => void
   onChanged: () => Promise<void>
 }
-
-export type ReviewDecisionParts = Pick<
-  ReviewActionsProps,
-  'reload' | 'onSend' | 'onGone' | 'onChanged'
->
 
 export interface ReviewActionButtonProps {
   decision: ReviewDecision

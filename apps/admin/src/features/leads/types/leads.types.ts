@@ -53,6 +53,8 @@ export type LeadRemovalMutation =
   | DeleteCustomOrderMutation
   | DeleteMessageMutation
 
+export type LeadPageProps = Pick<LeadViewProps, 'kind'>
+
 export interface LeadStatusOption extends StatusTabOption {
   status: RequestStatus | undefined
 }
@@ -134,5 +136,3 @@ export interface LeadPartProps {
 export interface LeadStatusProps extends LeadPartProps {
   onGone: () => Promise<void>
 }
-
-export type LeadPageProps = Pick<LeadViewProps, 'kind'>

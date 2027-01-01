@@ -19,7 +19,9 @@ import type { RequestSubject } from '../types'
 export const SHOP_AUTHOR = 'Shop'
 
 export const JOURNAL_PAGE_SIZE = 20
+
 export const HISTORY_SIZE = 20
+
 export const UUID_PATTERN = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i
 
 export const NO_JOURNAL_FILTERS = { section: '', author: '' }

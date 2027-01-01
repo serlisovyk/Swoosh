@@ -20,6 +20,14 @@ export type ChangeStaffRole = (account: StaffAccount) => void
 
 export type Person = Pick<StaffAccount, 'name' | 'email'>
 
+export type ResendInvitation = (invitation: Invitation) => Promise<void>
+
+export type CancelInvitation = (invitation: Invitation) => void
+
+export type ShowAccount = (email: string, role: UserRole) => Promise<void>
+
+export type FoundAccount = (account: StaffAccount, role: UserRole) => void
+
 export interface InviteRoleOption {
   value: UserRole
   label: string
@@ -35,10 +43,6 @@ export interface PersonProps {
   email: string
   isOwn?: boolean
 }
-
-export type ResendInvitation = (invitation: Invitation) => Promise<void>
-
-export type CancelInvitation = (invitation: Invitation) => void
 
 export interface InvitationColumnsParts {
   onResend: ResendInvitation
@@ -71,10 +75,6 @@ export interface StaffActionsProps {
   account: StaffAccount
   onChangeRole: ChangeStaffRole
 }
-
-export type ShowAccount = (email: string, role: UserRole) => Promise<void>
-
-export type FoundAccount = (account: StaffAccount, role: UserRole) => void
 
 export interface InviteValues {
   name: string

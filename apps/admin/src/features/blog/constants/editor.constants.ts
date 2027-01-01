@@ -26,6 +26,8 @@ export const NO_FILE_PROBLEM = 'Choose a file.'
 
 export const NO_DESCRIPTION_PROBLEM = 'Describe the photo.'
 
+export const NEW_ARTICLE_STATE_LABEL = 'New'
+
 export const PREVIEW_DELAY_MS = 300
 
 export const PUBLISH_ACTION = { value: 'publish', label: 'Publish' }
@@ -53,5 +55,3 @@ export const ARTICLE_COVER_SUBJECT = {
 }
 
 export const TEXT_PHOTO_LIMIT = { owner: 'an article', max: 1 }
-
-export const NEW_ARTICLE_STATE_LABEL = 'New'

@@ -19,6 +19,8 @@ export const PASSED_END_WARNING =
 
 export const KEPT_DISCOUNT_NOTE = 'Placed orders keep their discount.'
 
+const MONEY_MESSAGE = `Enter dollars from 0.01 to ${PRICE_MAX / CENTS_IN_DOLLAR}, for example 15 or 15.50.`
+
 export const PROMO_CODES_PAGE_SIZE = 20
 
 export const WHOLE_NUMBER_PATTERN = /^\d+$/
@@ -32,8 +34,6 @@ export const DISCOUNT_KIND = {
   PERCENT: 'percent',
   AMOUNT: 'amount',
 } as const
-
-const MONEY_MESSAGE = `Enter dollars from 0.01 to ${PRICE_MAX / CENTS_IN_DOLLAR}, for example 15 or 15.50.`
 
 export const PROMO_CODE_MESSAGES = {
   code: {

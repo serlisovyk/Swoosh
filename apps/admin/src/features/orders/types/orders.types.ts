@@ -49,6 +49,8 @@ export type PaymentFilter = Pick<
   'paymentStatus' | 'paymentMethod'
 >
 
+export type PaymentCellOrder = Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
+
 export interface BuyerData {
   email: string
 }
@@ -116,8 +118,6 @@ export interface OrdersAddress {
 export interface OrderCellProps {
   order: OrderRow
 }
-
-export type PaymentCellOrder = Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
 
 export interface NumberCellProps {
   order: NumberedOrder

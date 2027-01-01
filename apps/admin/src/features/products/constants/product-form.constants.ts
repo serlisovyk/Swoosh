@@ -13,13 +13,57 @@ import {
 import type { ColorValues, ProductState, StateButtons } from '../types'
 import { GENDER_OPTIONS, PRODUCT_STATE } from './products.constants'
 
+export const NEW_COLOR_HEX = '#000000'
+
+export const ADDRESS_FOLLOWS_HINT = 'Follows the name until you change it'
+
+const PRICE_EXAMPLE = 'for example 129 or 129.90'
+
+const PRICE_INVALID_MESSAGE = `Enter dollars from 0.01 to ${PRICE_MAX / CENTS_IN_DOLLAR}, ${PRICE_EXAMPLE}.`
+
+const TOO_LONG_MESSAGE = `Up to ${NAME_MAX_LENGTH} characters.`
+
+export const SIZES_HINT = 'For example: 40, 41, 42.5'
+
+export const LAST_COLOR_REASON = 'A product has at least one color.'
+
+export const DRAFT_NOTE = 'Buyers do not see a draft.'
+
+export const SITE_DELAY_NOTE = 'The site shows a change within a few minutes.'
+
+export const GUEST_REASON_ID = 'guest-product-reason'
+
+export const GUEST_PRODUCT_NOTE = 'A guest can not change a product.'
+
+export const NEW_PRODUCT_STATE_LABEL = 'Not created yet'
+
+export const STOCK_BEFORE_DRAFT_NOTE =
+  'Create the draft first, then add pairs here.'
+
+export const PHOTOS_BEFORE_DRAFT_NOTE =
+  'Create the draft first, then add photos here.'
+
+export const DRAFT_CREATED_MESSAGE = 'Draft created'
+
+export const PRODUCT_SAVED_MESSAGE = 'Product saved'
+
+export const PUBLISHED_MESSAGE = 'The product is on sale'
+
+export const TAKEN_OFF_MESSAGE = 'The product is off sale'
+
+export const PAGE_STOCK_HINT =
+  'Add or take off pairs, then save them with "Save stock".'
+
+export const CONFLICT_MESSAGE =
+  'Someone changed this product while you were editing. Nothing was saved.'
+
 export const SIZE_PATTERN = /^\d+(\.\d)?$/
 
 export const SIZE_SEPARATOR_PATTERN = /[,\s]+/
 
 export const RELEASE_YEAR_PATTERN = /^\d{4}$/
 
-export const NEW_COLOR_HEX = '#000000'
+export const DESCRIPTION_ROWS = 6
 
 export const EMPTY_COLOR: ColorValues = {
   colorId: '',
@@ -31,16 +75,6 @@ export const EMPTY_COLOR: ColorValues = {
 export const SHOWN_GENDERS = GENDER_OPTIONS.flatMap(({ gender, label }) =>
   gender ? [{ value: gender, label }] : [],
 )
-
-export const DESCRIPTION_ROWS = 6
-
-export const ADDRESS_FOLLOWS_HINT = 'Follows the name until you change it'
-
-const PRICE_EXAMPLE = 'for example 129 or 129.90'
-
-const PRICE_INVALID_MESSAGE = `Enter dollars from 0.01 to ${PRICE_MAX / CENTS_IN_DOLLAR}, ${PRICE_EXAMPLE}.`
-
-const TOO_LONG_MESSAGE = `Up to ${NAME_MAX_LENGTH} characters.`
 
 export const PRODUCT_MESSAGES = {
   name: { REQUIRED: 'Enter a name.', TOO_LONG: TOO_LONG_MESSAGE },
@@ -75,28 +109,6 @@ export const PRODUCT_MESSAGES = {
   },
 }
 
-export const SIZES_HINT = 'For example: 40, 41, 42.5'
-
-export const LAST_COLOR_REASON = 'A product has at least one color.'
-
-export const DRAFT_NOTE = 'Buyers do not see a draft.'
-
-export const SITE_DELAY_NOTE = 'The site shows a change within a few minutes.'
-
-export const GUEST_REASON_ID = 'guest-product-reason'
-
-export const GUEST_PRODUCT_NOTE = 'A guest can not change a product.'
-
-export const NEW_PRODUCT_STATE_LABEL = 'Not created yet'
-
-export const STOCK_BEFORE_DRAFT_NOTE =
-  'Create the draft first, then add pairs here.'
-
-export const PHOTOS_BEFORE_DRAFT_NOTE =
-  'Create the draft first, then add photos here.'
-
-export const DRAFT_CREATED_MESSAGE = 'Draft created'
-
 export const COLORS_REFUSAL_MESSAGES = {
   TAKEN: 'Two colors have the same name.',
   INVALID:
@@ -123,12 +135,6 @@ export const STATE_BUTTONS: Record<ProductState, StateButtons> = {
   },
 }
 
-export const PRODUCT_SAVED_MESSAGE = 'Product saved'
-
-export const PUBLISHED_MESSAGE = 'The product is on sale'
-
-export const TAKEN_OFF_MESSAGE = 'The product is off sale'
-
 export const NO_PHOTOS_QUESTION = {
   title: 'Publish without photos?',
   warning: "This product has no photos. The site will show 'No photo'.",
@@ -140,9 +146,3 @@ export const PRODUCT_PHOTO_SUBJECT = {
   name: 'the product',
   max: PRODUCT_PHOTOS_MAX,
 }
-
-export const PAGE_STOCK_HINT =
-  'Add or take off pairs, then save them with "Save stock".'
-
-export const CONFLICT_MESSAGE =
-  'Someone changed this product while you were editing. Nothing was saved.'

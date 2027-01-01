@@ -14,6 +14,8 @@ export type PromoCodeOverrides = Record<string, unknown>
 
 export type ColorStocks = Record<string, Record<number, number>>
 
+export type NotificationOverrides = Record<string, unknown>
+
 export interface ApiCall {
   url: string
   operationName: string
@@ -41,8 +43,6 @@ export interface ReviewsAnswerParts {
   items?: object[]
   total?: number
 }
-
-export type NotificationOverrides = Record<string, unknown>
 
 export interface SearchAnswerParts {
   orders?: object[]

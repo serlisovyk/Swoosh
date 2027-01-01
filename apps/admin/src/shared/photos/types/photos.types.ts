@@ -5,6 +5,8 @@ import type { PHOTO_STATUS } from '../constants'
 
 export type PhotoStatus = (typeof PHOTO_STATUS)[keyof typeof PHOTO_STATUS]
 
+export type PhotoList = ReturnType<typeof usePhotos>
+
 export interface SavedPhotoSize {
   url: string
 }
@@ -48,8 +50,6 @@ export interface PhotoUpload {
   fileId?: string
   failure?: string
 }
-
-export type PhotoList = ReturnType<typeof usePhotos>
 
 export interface PhotoBlockProps {
   list: PhotoList | undefined
