@@ -8,6 +8,7 @@ export const GUEST_VIEWER = 'GUEST'
 const ADMIN_SECTION_VIEWERS: MenuViewer[] = [UserRole.ADMIN, GUEST_VIEWER]
 
 export const MENU_GROUPS: MenuGroup[] = [
+  { links: [{ label: 'Home', href: ROUTES.HOME, icon: 'house' }] },
   {
     title: 'Sales',
     links: [

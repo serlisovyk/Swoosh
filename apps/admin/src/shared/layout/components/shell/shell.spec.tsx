@@ -44,6 +44,7 @@ describe('Shell', () => {
     expect(
       links.map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
+      ['Home', '/'],
       ['Orders', '/orders'],
       ['Customers', '/customers'],
       ['Subscribers', '/subscribers'],
@@ -58,9 +59,28 @@ describe('Shell', () => {
       ['Shop details', '/shop-details'],
       ['Page titles', '/page-titles'],
     ])
-    expect(links[0]?.getAttribute('aria-current')).toBe('page')
+    expect(
+      links
+        .filter((link) => link.getAttribute('aria-current') === 'page')
+        .map((link) => link.textContent),
+    ).toEqual(['Orders'])
     expect(menu.getByText('Sales')).toBeDefined()
   })
+
+  test.each(['ADMIN', 'MANAGER'])(
+    'puts the home page first for the %s, marked on itself',
+    async (role) => {
+      stubApi().answer.mockReturnValue(createUserAnswer(role))
+
+      renderPanel('/')
+
+      const menu = await findMenu()
+      const [home] = menu.getAllByRole('link')
+
+      expect(home?.textContent).toBe('Home')
+      expect(home?.getAttribute('aria-current')).toBe('page')
+    },
+  )
 
   test.each([
     ['ADMIN', 'Administrator'],

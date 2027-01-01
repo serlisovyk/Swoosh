@@ -15,7 +15,7 @@ export interface MenuLink {
 }
 
 export interface MenuGroup {
-  title: string
+  title?: string
   links: MenuLink[]
 }
 

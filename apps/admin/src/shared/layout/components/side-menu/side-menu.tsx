@@ -17,8 +17,8 @@ export function SideMenu({ user, logOutButton, onFollow }: SideMenuProps) {
       </div>
       <nav aria-label="Sections" className={styles.sections}>
         {groups.map(({ title, links }) => (
-          <div key={title}>
-            <p className={styles.title}>{title}</p>
+          <div key={title ?? ''}>
+            {title && <p className={styles.title}>{title}</p>}
             <ul className={styles.links}>
               {links.map(({ label, href, icon }) => (
                 <li key={href}>
