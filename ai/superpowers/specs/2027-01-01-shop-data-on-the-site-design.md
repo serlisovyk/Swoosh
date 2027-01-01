@@ -1,6 +1,6 @@
 # The data of the shop on the site (MY-1020)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Part of stage 21 of the [admin panel](2026-12-27-admin-panel-design.md). The data is in the API
 since [MY-1019](2026-12-31-shop-data-design.md), the panel changes it in MY-1021. **[author]** marks
