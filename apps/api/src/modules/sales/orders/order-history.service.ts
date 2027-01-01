@@ -29,12 +29,7 @@ import {
 } from './orders.utils'
 import { ORDER_STATUS } from './orders.enums'
 import { ORDER_NOT_FOUND_MESSAGE } from './orders.constants'
-import type {
-  OrderRow,
-  OrderSummary,
-  OrderTotals,
-  OrderWithItems,
-} from './orders.types'
+import type { OrderRow, OrderSummary, OrderWithItems } from './orders.types'
 
 @Injectable()
 export class OrderHistoryService {
@@ -44,10 +39,6 @@ export class OrderHistoryService {
     private readonly usersService: UsersService,
     private readonly shopService: ShopService,
   ) {}
-
-  sumSince(since: Date): Promise<OrderTotals> {
-    return this.ordersRepository.sumPlacedSince(since)
-  }
 
   summarizeOwn(user: User): Promise<OrderSummary> {
     return this.ordersRepository.summarizeOwned(user)

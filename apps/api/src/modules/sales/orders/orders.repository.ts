@@ -4,7 +4,6 @@ import {
   asc,
   count,
   eq,
-  gte,
   inArray,
   isNull,
   notInArray,
@@ -38,7 +37,6 @@ import type {
   OrderRow,
   OrderStatusChange,
   OrderSummary,
-  OrderTotals,
   OrderWithItems,
   StatusGuard,
 } from './orders.types'
@@ -115,20 +113,6 @@ export class OrdersRepository {
       .for('no key update')
 
     return order
-  }
-
-  async sumPlacedSince(since: Date): Promise<OrderTotals> {
-    const isPlaced = and(gte(orders.createdAt, since), isKeptOrder())
-
-    const [totals] = await this.databaseService.db
-      .select({
-        count: count(),
-        total: sql`coalesce(sum(${toOrderTotal()}), 0)`.mapWith(Number),
-      })
-      .from(orders)
-      .where(isPlaced)
-
-    return totals ?? { count: 0, total: 0 }
   }
 
   async summarizeOwned(user: User): Promise<OrderSummary> {

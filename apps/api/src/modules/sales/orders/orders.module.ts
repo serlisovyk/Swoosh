@@ -10,8 +10,10 @@ import { OrderHistoryService } from './order-history.service'
 import { OrderNoteService } from './order-note.service'
 import { OrderPaymentService } from './order-payment.service'
 import { OrderStatusService } from './order-status.service'
+import { OrderTotalsService } from './order-totals.service'
 import { OrdersService } from './orders.service'
 import { OrderPaymentRepository } from './order-payment.repository'
+import { OrderTotalsRepository } from './order-totals.repository'
 import { OrdersRepository } from './orders.repository'
 import { OrderCsvService } from './csv'
 
@@ -32,14 +34,17 @@ import { OrderCsvService } from './csv'
     OrderStatusService,
     OrderNoteService,
     OrderPaymentService,
+    OrderTotalsService,
     OrdersRepository,
     OrderPaymentRepository,
+    OrderTotalsRepository,
   ],
   exports: [
     OrdersService,
     OrderPaymentService,
     OrderHistoryService,
     OrderStatusService,
+    OrderTotalsService,
   ],
 })
 export class OrdersModule {}

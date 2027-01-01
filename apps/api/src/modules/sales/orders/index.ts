@@ -31,4 +31,5 @@ export {
 export { toPaymentStatus } from './order-input.utils'
 export { toSentShop } from './order-letter.utils'
 export { OrderStatusService } from './order-status.service'
+export { OrderTotalsService } from './order-totals.service'
 export { OrderInput, CancellationReasonInput } from './orders.input'
