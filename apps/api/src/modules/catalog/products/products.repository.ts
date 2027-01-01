@@ -97,8 +97,10 @@ export class ProductsRepository {
     return { items, total }
   }
 
-  count(query: ProductListQuery, transaction: Transaction): Promise<number> {
-    return transaction.$count(products, toListFilter(query))
+  count(query: ProductListQuery, transaction?: Transaction): Promise<number> {
+    const executor = transaction ?? this.databaseService.db
+
+    return executor.$count(products, toListFilter(query))
   }
 
   findAll(

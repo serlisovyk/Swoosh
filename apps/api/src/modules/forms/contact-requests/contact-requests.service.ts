@@ -84,6 +84,10 @@ export class ContactRequestsService {
     return request
   }
 
+  countNew(): Promise<number> {
+    return this.contactRequestsRepository.countNew()
+  }
+
   countByDay(period: Period): Promise<DayCount[]> {
     return this.contactRequestsRepository.countByDay(period)
   }

@@ -3,7 +3,7 @@ import { Throttle } from '@nestjs/throttler'
 import { Public } from '@/common/access'
 import { StatisticsService } from './statistics.service'
 import { StatisticsArgs } from './statistics.input'
-import { Statistics } from './statistics.models'
+import { Attention, Statistics } from './statistics.models'
 import { STATISTICS_LIMIT } from './statistics.constants'
 
 @Resolver()
@@ -18,5 +18,15 @@ export class StatisticsResolver {
   })
   statistics(@Args() { days }: StatisticsArgs): Promise<Statistics> {
     return this.statisticsService.findStatistics(days)
+  }
+
+  @Public()
+  @Throttle({ default: STATISTICS_LIMIT })
+  @Query(() => Attention, {
+    description:
+      'What waits for the staff, each as a number; no personal data; open to anyone',
+  })
+  attention(): Promise<Attention> {
+    return this.statisticsService.findAttention()
   }
 }

@@ -563,6 +563,31 @@ type ArticlesPage {
   total: Int!
 }
 
+type Attention {
+  """Orders whose money could not be returned"""
+  failedRefundCount: Int!
+
+  """
+  Products on sale with 1 to 10 pairs left, of all sizes and colors together
+  """
+  lowStockProductCount: Int!
+
+  """New messages of the contact form"""
+  newContactRequestCount: Int!
+
+  """New requests for an individual order"""
+  newIndividualOrderCount: Int!
+
+  """Reviews that wait for a check"""
+  pendingReviewCount: Int!
+
+  """Orders that are not sent yet"""
+  processingOrderCount: Int!
+
+  """Products on sale with no pairs left"""
+  soldOutProductCount: Int!
+}
+
 type Cart {
   """What the sale prices take off, without the promo code, in whole cents"""
   discount: Float!
@@ -3402,6 +3427,11 @@ type Query {
     """The topic and the page"""
     input: ArticlesInput!
   ): ArticlesPage!
+
+  """
+  What waits for the staff, each as a number; no personal data; open to anyone
+  """
+  attention: Attention!
 
   """
   The cart of the signed-in user or of the guest of the cookie; reading it after a sign-in joins the two

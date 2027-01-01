@@ -93,7 +93,7 @@ export class IndividualOrdersRepository {
   }
 
   countNew(): Promise<number> {
-    const isNew = eq(individualOrders.status, REQUEST_STATUS.NEW)
+    const isNew = toStatusFilter(individualOrders.status, REQUEST_STATUS.NEW)
 
     return this.databaseService.db.$count(individualOrders, isNew)
   }

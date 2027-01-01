@@ -37,15 +37,13 @@ export class ReviewsRepository {
     window: PageWindow,
   ): Promise<Page<ReviewRow>> {
     const order = [desc(reviews.updatedAt), desc(reviews.id)]
-    const filter = status ? eq(reviews.status, status) : undefined
-
-    return this.selectPage(window, order, filter)
+    return this.selectPage(window, order, this.toListFilter(status))
   }
 
   countPending(): Promise<number> {
-    const isPending = eq(reviews.status, REVIEW_STATUS.PENDING)
+    const filter = this.toListFilter(REVIEW_STATUS.PENDING)
 
-    return this.databaseService.db.$count(reviews, isPending)
+    return this.databaseService.db.$count(reviews, filter)
   }
 
   async lockById(
@@ -159,6 +157,12 @@ export class ReviewsRepository {
 
   async delete(id: string, transaction: Transaction): Promise<void> {
     await transaction.delete(reviews).where(eq(reviews.id, id))
+  }
+
+  private toListFilter(status?: ReviewStatus | null): SQL | undefined {
+    if (!status) return
+
+    return eq(reviews.status, status)
   }
 
   private async selectPage(

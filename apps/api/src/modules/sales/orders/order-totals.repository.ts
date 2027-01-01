@@ -4,8 +4,8 @@ import { DatabaseService } from '@/common/database'
 import type { Period } from '@/shared/types'
 import { isInPeriod, toUtcDay } from '@/shared/utils'
 import { orders } from './orders.tables'
-import { isKeptOrder, toOrderTotal } from './orders.utils'
-import type { OrderDayTotals, OrderTotals } from './orders.types'
+import { isKeptOrder, toListFilter, toOrderTotal } from './orders.utils'
+import type { OrderDayTotals, OrderFilter, OrderTotals } from './orders.types'
 
 @Injectable()
 export class OrderTotalsRepository {
@@ -31,6 +31,10 @@ export class OrderTotalsRepository {
       .from(orders)
       .where(isPlaced)
       .groupBy(day)
+  }
+
+  count(filter: OrderFilter): Promise<number> {
+    return this.databaseService.db.$count(orders, toListFilter(filter))
   }
 
   private toTotalsSelection() {

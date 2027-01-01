@@ -9,7 +9,7 @@ export {
 export { SIZE_NOT_FOUND_MESSAGE } from './products.constants'
 export { Product, ProductSize, ProductsPage } from './products.models'
 export type { SizeWithProduct } from './products.types'
-export type { ProductGender } from './products.enums'
+export { STOCK_LEVEL, type ProductGender } from './products.enums'
 export {
   toChangedSizes,
   toDiscountPercent,

@@ -74,3 +74,30 @@ export function askStatistics(
 ): Promise<unknown> {
   return sendQuery(app, STATISTICS, { days })
 }
+
+export async function insertStockedProduct(
+  app: INestApplication,
+  slug: string,
+  stocks: number[],
+  state: 'on-sale' | 'withdrawn' | 'draft' = 'on-sale',
+): Promise<void> {
+  await app.get(DatabaseService).db.$client.query(
+    `with product as (
+       insert into products (name, slug, description, price, gender,
+         category_id, is_hit, is_new, is_withdrawn, published_at)
+       select $1, $1, 'A pair', 10000, 'UNISEX', id, false, false, $3,
+         case when $4 then now() end
+       from categories
+       limit 1
+       returning id
+     ), color as (
+       insert into product_colors (product_id, name, hex)
+       select id, 'White', '#ffffff' from product
+       returning id
+     )
+     insert into product_sizes (color_id, size, stock)
+     select id, 39 + number, stock
+     from color, unnest($2::int[]) with ordinality as size (stock, number)`,
+    [slug, stocks, state !== 'on-sale', state !== 'draft'],
+  )
+}

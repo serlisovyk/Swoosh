@@ -29,6 +29,7 @@ import {
 } from './products.constants'
 import type {
   LockedSizes,
+  ProductListQuery,
   ProductName,
   ProductRow,
   ReturnedStock,
@@ -139,6 +140,10 @@ export class ProductsService {
     )
 
     return { items: await this.loadProducts(items), total }
+  }
+
+  count(query: ProductListQuery): Promise<number> {
+    return this.productsRepository.count(query)
   }
 
   async create(

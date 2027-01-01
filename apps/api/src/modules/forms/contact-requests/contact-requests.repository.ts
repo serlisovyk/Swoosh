@@ -7,6 +7,7 @@ import {
 } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import {
+  REQUEST_STATUS,
   toSearchFilter,
   toStatusFilter,
   type RequestStatus,
@@ -89,6 +90,12 @@ export class ContactRequestsRepository {
       .from(contactRequests)
       .where(this.toFoundBy(search))
       .groupBy(contactRequests.status)
+  }
+
+  countNew(): Promise<number> {
+    const isNew = toStatusFilter(contactRequests.status, REQUEST_STATUS.NEW)
+
+    return this.databaseService.db.$count(contactRequests, isNew)
   }
 
   async lockById(
