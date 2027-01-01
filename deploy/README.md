@@ -136,7 +136,7 @@ Then open the terminal again.
 ### The server
 
 1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
-   `terraform/cloudflare.tf`.
+   `terraform/dns.tf`.
 2. Fill `.env.production`, see [Settings](#settings).
 3. Run the playbook in WSL, in `deploy/ansible/`. The first two commands keep the passphrase of the
    key, or Ansible can not use it:
@@ -308,12 +308,15 @@ buckets.
 rules, the Turnstile widget and the DNS records. The server is not there: its host has no provider
 for Terraform.
 
-| File            | What it is                                                           |
-| --------------- | -------------------------------------------------------------------- |
-| `cloudflare.tf` | The buckets, the widget and the records                              |
-| `variables.tf`  | The ids of the account and the zone                                  |
-| `backend.tf`    | Where the state lies: the R2 bucket `swoosh-terraform`, made by hand |
-| `versions.tf`   | The versions of Terraform and of the Cloudflare provider             |
+| File           | What it is                                                           |
+| -------------- | -------------------------------------------------------------------- |
+| `r2.tf`        | The buckets, their rules and the address of the files                |
+| `turnstile.tf` | The widget                                                           |
+| `dns.tf`       | The records                                                          |
+| `locals.tf`    | The domains that the files above share                               |
+| `variables.tf` | The ids of the account and the zone                                  |
+| `backend.tf`   | Where the state lies: the R2 bucket `swoosh-terraform`, made by hand |
+| `versions.tf`  | The versions of Terraform and of the Cloudflare provider             |
 
 Install Terraform 1.17 and create `.env.terraform` next to `.env.terraform.example`, apart from the
 settings of the server: these keys rule the DNS and the buckets, and the server must not have them.
