@@ -36,8 +36,8 @@ export class JobsService
       connectionTimeoutMillis: DATABASE_CONNECTION_TIMEOUT_MS,
     })
 
-    this.boss.on('error', (error) => {
-      this.logger.error('The job queue failed', error)
+    this.boss.on('error', ({ stack }) => {
+      this.logger.error('The job queue failed', stack)
     })
 
     this.boss.on('warning', ({ message }) => {

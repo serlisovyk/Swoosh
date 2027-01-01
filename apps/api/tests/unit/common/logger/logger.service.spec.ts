@@ -6,6 +6,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import { DrizzleQueryError } from 'drizzle-orm'
 import { AppLogger } from '@/common/logger'
 
 describe('AppLogger', () => {
@@ -58,6 +59,30 @@ describe('AppLogger', () => {
 
     expect(output + errorOutput).toContain('[Circular]')
   })
+
+  test.each([true, false])(
+    'writes a failed query and why, not what was sent with it, development: %s',
+    (isDevelopment) => {
+      const logger = new AppLogger({ level: 'log', isDevelopment })
+
+      const failed = new DrizzleQueryError(
+        'insert into "users" ("email") values ($1)',
+        ['SECRET'],
+        Object.assign(new Error('duplicate key'), { detail: 'SECRET' }),
+      )
+
+      logger.error('The letter was not queued', failed)
+      logger.warn('Not checked', { orderId: 7 }, failed)
+      logger.error(new Error('The job failed', { cause: failed }))
+
+      const written = output + errorOutput
+
+      expect(written).toContain('Failed query: insert into')
+      expect(written).toContain('values ($1)')
+      expect(written).toContain('duplicate key')
+      expect(written).not.toContain('SECRET')
+    },
+  )
 
   test('writes nothing below its level', () => {
     const logger = new AppLogger({ level: 'warn', isDevelopment: false })

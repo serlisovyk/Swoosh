@@ -1,6 +1,5 @@
 import { HttpException, Logger } from '@nestjs/common'
 import { unwrapResolverError } from '@apollo/server/errors'
-import { DrizzleQueryError } from 'drizzle-orm'
 import type { GraphQLFormattedError } from 'graphql'
 import { ERROR_CODE, type ErrorExtensions } from '@swoosh/shared'
 import { CaptchaException } from '@/common/captcha'
@@ -68,13 +67,7 @@ export function formatError(
     }
   }
 
-  if (exception instanceof DrizzleQueryError) {
-    logger.error(`Failed query: ${exception.query}`, exception.cause?.stack)
-  } else if (exception instanceof Error) {
-    logger.error(exception.message, exception.stack)
-  } else {
-    logger.error(exception)
-  }
+  logger.error(exception)
 
   return {
     message: 'Internal server error',

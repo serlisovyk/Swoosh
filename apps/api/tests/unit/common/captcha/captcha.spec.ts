@@ -106,6 +106,8 @@ describe('captcha of the GraphQL API', () => {
       data: { subscribe: null },
       errors: [{ extensions: { code: 'INTERNAL' } }],
     })
-    expect(JSON.stringify(log.mock.calls)).toContain('fetch failed')
+    expect(log).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'fetch failed' }),
+    )
   })
 })

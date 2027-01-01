@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { LogLevel } from '@nestjs/common'
+import { DrizzleQueryError } from 'drizzle-orm'
 import type { LogThreshold } from '@/common/config'
 import {
   MIN_CLIENT_ERROR_STATUS,
@@ -34,6 +35,12 @@ export function toRequestLevel(statusCode: number): RequestLevel {
   return REQUEST_LEVEL.LOG
 }
 
+function toLoggedMessage(error: Error): string {
+  if (error instanceof DrizzleQueryError) return `Failed query: ${error.query}`
+
+  return error.message
+}
+
 export function toLoggedError(value: unknown, seen = new Set()): unknown {
   if (!(value instanceof Error)) return value
 
@@ -41,15 +48,16 @@ export function toLoggedError(value: unknown, seen = new Set()): unknown {
 
   seen.add(value)
 
-  const { name, message, stack, cause } = value
+  const { name, stack, cause } = value
 
+  const message = toLoggedMessage(value)
   const loggedCause = cause ? { cause: toLoggedError(cause, seen) } : {}
 
   const error = new Error(message, loggedCause)
 
   Object.defineProperty(error, 'name', { value: name, configurable: true })
 
-  error.stack = stack
+  error.stack = stack?.replace(value.message, () => message)
 
   return error
 }

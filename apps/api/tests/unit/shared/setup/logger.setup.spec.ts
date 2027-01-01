@@ -11,6 +11,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import { DrizzleQueryError } from 'drizzle-orm'
 import { setupApp, setupLogger } from '@/shared/setup'
 
 const ORIGIN = 'http://localhost:3100'
@@ -60,6 +61,11 @@ class ProbeController {
     const error = new Error('database is down', { cause })
 
     throw Object.assign(error, { params: 'HIDDEN-2' })
+  }
+
+  @Get('query')
+  query(): never {
+    throw new DrizzleQueryError('select $1', ['HIDDEN-4'], new Error('locked'))
   }
 
   @Get('report')
@@ -264,6 +270,14 @@ describe('setupLogger', () => {
     )
     expect(output).toContain('database is down')
     expect(output).toContain('refused')
+    expect(output).not.toContain('HIDDEN')
+  })
+
+  test('writes a failed query without its values', async () => {
+    await request('/query')
+
+    expect(output).toContain('Failed query: select $1')
+    expect(output).toContain('locked')
     expect(output).not.toContain('HIDDEN')
   })
 
