@@ -22,7 +22,7 @@ export function AcceptInvitationForm() {
 
   const token = searchParams.get(LINK_TOKEN_PARAMETER) ?? ''
 
-  async function setPassword({ password }: NewPasswordValues) {
+  async function handleSubmit({ password }: NewPasswordValues) {
     const failure = await acceptInvitation({ token, password })
 
     if (failure) {
@@ -45,7 +45,7 @@ export function AcceptInvitationForm() {
       fields={NEW_PASSWORD_FIELDS}
       submitLabel="Set password"
       submitIcon="arrow-right"
-      onSubmit={setPassword}
+      onSubmit={handleSubmit}
     />
   )
 }

@@ -18,6 +18,7 @@ export function useLeadRemoval({ kind, lead }: LeadPartProps) {
   const { deleteLead } = useDeleteLeadMutation({ kind, id })
 
   const [isSending, setIsSending] = useState(false)
+
   const isShownRef = useShownRef()
 
   const { noun, listPath } = LEAD_KINDS[kind]

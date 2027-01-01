@@ -28,7 +28,6 @@ export function ReviewList() {
     isPastLastPage,
     errorMessage,
     reload,
-    retry,
   } = useReviewsPage(tab, page, isGuest)
 
   const { changedId, focusChanged, showChanged, forgetChanged } =
@@ -37,7 +36,7 @@ export function ReviewList() {
 
   async function handleRetry() {
     listRef.current?.focus()
-    await retry()
+    await reload()
   }
 
   return (

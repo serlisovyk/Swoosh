@@ -13,22 +13,45 @@ export function usePhotoDrafts(saved: SavedPhoto[]) {
     )
   }
 
+  function append(added: DraftPhoto[]) {
+    setDrafts((current) => [...current, ...added])
+  }
+
+  function remove(key: string) {
+    setDrafts((current) => current.filter((draft) => draft.key !== key))
+  }
+
+  function move(key: string, index: number) {
+    setDrafts((current) => movePhoto(current, key, index))
+  }
+
+  function checkAll() {
+    setDrafts((current) =>
+      current.map((draft) => ({ ...draft, isChecked: true })),
+    )
+  }
+
+  function follow(previous: SavedPhoto[], next: SavedPhoto[]) {
+    setDrafts((current) => followSaved(current, previous, next))
+  }
+
+  function reset(next: SavedPhoto[]) {
+    setDrafts(next.map(toDraft))
+  }
+
+  function expire() {
+    setDrafts((current) => expirePhotos(current, saved))
+  }
+
   return {
     drafts,
     update,
-    append: (added: DraftPhoto[]) =>
-      setDrafts((current) => [...current, ...added]),
-    remove: (key: string) =>
-      setDrafts((current) => current.filter((draft) => draft.key !== key)),
-    move: (key: string, index: number) =>
-      setDrafts((current) => movePhoto(current, key, index)),
-    checkAll: () =>
-      setDrafts((current) =>
-        current.map((draft) => ({ ...draft, isChecked: true })),
-      ),
-    follow: (previous: SavedPhoto[], next: SavedPhoto[]) =>
-      setDrafts((current) => followSaved(current, previous, next)),
-    reset: (next: SavedPhoto[]) => setDrafts(next.map(toDraft)),
-    expire: () => setDrafts((current) => expirePhotos(current, saved)),
+    append,
+    remove,
+    move,
+    checkAll,
+    follow,
+    reset,
+    expire,
   }
 }

@@ -24,11 +24,14 @@ export function useCategoryMove(
 
     const index = categories.findIndex((category) => category.id === id)
 
-    try {
-      const moved = await moveCategory(id, index + 1 + MOVE_STEPS[direction])
+    const newPlace = index + 1 + MOVE_STEPS[direction]
 
-      const place = moved.findIndex((category) => category.id === id) + 1
-      const count = moved.length
+    try {
+      const reorderedCategories = await moveCategory(id, newPlace)
+
+      const place =
+        reorderedCategories.findIndex((category) => category.id === id) + 1
+      const count = reorderedCategories.length
 
       flushSync(() => setAnnouncement(`${name}, ${place} of ${count}`))
       focusMoveButton({ id, direction, place, count })

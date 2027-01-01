@@ -8,6 +8,7 @@ import styles from './subject-history.module.css'
 
 export function SubjectHistory({ subjectId }: SubjectHistoryProps) {
   const historyRef = useRef<HTMLDivElement>(null)
+
   const { journalPage, errorMessage, retry } = useJournalQuery({
     subjectId,
     page: 1,

@@ -23,6 +23,7 @@ export function useSearchPanel({ viewer, onClose }: SearchPanelProps) {
   )
 
   const foundCount = results.filter(({ isWholeList }) => !isWholeList).length
+
   const status = toSearchStatus({
     viewer,
     text,

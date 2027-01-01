@@ -5,6 +5,7 @@ export function useGoneReviewFocus() {
 
   function focusAfterGone(neighbour: Element | null | undefined) {
     const list = listRef.current
+
     const hasLeft =
       document.activeElement !== document.body &&
       !list?.contains(document.activeElement)

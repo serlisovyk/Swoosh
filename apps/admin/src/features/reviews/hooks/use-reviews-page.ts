@@ -10,12 +10,9 @@ export function useReviewsPage(tab: ReviewTab, page: number, isGuest: boolean) {
   const staffReviews = useAdminReviewsQuery(input, !isGuest)
   const guestReviews = useGuestReviewsQuery(input, isGuest)
 
-  const { isLoading, errorMessage, reload } = isGuest
+  const { reviewsPage, isLoading, errorMessage, reload } = isGuest
     ? guestReviews
     : staffReviews
-  const reviewsPage = isGuest
-    ? guestReviews.reviewsPage
-    : staffReviews.reviewsPage
 
   const staffCards = staffReviews.reviewsPage?.items.map(toStaffCard)
   const guestCards = guestReviews.reviewsPage?.items.map(toGuestCard)
@@ -29,10 +26,6 @@ export function useReviewsPage(tab: ReviewTab, page: number, isGuest: boolean) {
   const lastPage = readLastPage(total, REVIEWS_PAGE_SIZE)
   const isPastLastPage = isAnswered && page > lastPage
 
-  async function retry() {
-    await reload()
-  }
-
   return {
     reviews,
     total,
@@ -43,6 +36,5 @@ export function useReviewsPage(tab: ReviewTab, page: number, isGuest: boolean) {
     isPastLastPage,
     errorMessage,
     reload,
-    retry,
   }
 }

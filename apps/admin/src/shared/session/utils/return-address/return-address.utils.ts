@@ -5,9 +5,9 @@ import { RETURN_ADDRESS_PARAMETER } from '../../constants'
 export function readReturnAddress(searchParams: URLSearchParams) {
   const address = searchParams.get(RETURN_ADDRESS_PARAMETER) ?? ''
 
-  const leadsBack = address.startsWith(ROUTES.SIGN_IN)
+  const isSignInAddress = address.startsWith(ROUTES.SIGN_IN)
 
-  if (!isInnerAddress(address) || leadsBack) return ROUTES.HOME
+  if (!isInnerAddress(address) || isSignInAddress) return ROUTES.HOME
 
   return address
 }

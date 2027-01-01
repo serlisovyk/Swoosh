@@ -9,6 +9,7 @@ export function useChangedReview(reload: ReloadReviews) {
   const { change } = useListAddress()
 
   const [changedId, setChangedId] = useState<string>()
+
   const shownSearch = useRef(search)
   const isFocusAwaited = useRef(false)
 

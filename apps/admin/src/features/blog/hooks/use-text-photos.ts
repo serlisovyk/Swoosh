@@ -10,10 +10,13 @@ export function useTextPhotos(saved: ArticlePhotoDetails[]) {
 
   const sources = toPictureSources(added, saved)
 
-  return {
-    sources,
-    add: (photo: AddedPhoto) => setAdded((current) => [...current, photo]),
-    isUnsaved: (fileId: string) =>
-      !saved.some((photo) => photo.fileId === fileId),
+  function add(photo: AddedPhoto) {
+    setAdded((current) => [...current, photo])
   }
+
+  function isUnsaved(fileId: string) {
+    return !saved.some((photo) => photo.fileId === fileId)
+  }
+
+  return { sources, add, isUnsaved }
 }

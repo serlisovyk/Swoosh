@@ -51,9 +51,10 @@ export function PromoCodeList() {
     await reload()
   }
 
-  async function showCreated() {
+  async function handleCreated() {
     if (page > 1) {
       change({})
+
       return
     }
 
@@ -109,7 +110,7 @@ export function PromoCodeList() {
         promoCode={form.promoCode}
         isOpen={form.isOpen}
         reload={reload}
-        onCreated={showCreated}
+        onCreated={handleCreated}
         onClose={form.close}
       />
       {isPastLastPage && <Navigate to={getPageHref(lastPage)} replace />}

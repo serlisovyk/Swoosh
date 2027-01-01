@@ -44,5 +44,9 @@ export function applyTextTool(
 ) {
   const textarea = findTextarea(button)
 
-  if (textarea) applyTextEdit(textarea, createEdit(readSelection(textarea)))
+  if (!textarea) return
+
+  const edit = createEdit(readSelection(textarea))
+
+  applyTextEdit(textarea, edit)
 }

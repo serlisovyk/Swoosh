@@ -10,20 +10,22 @@ export function CategoryActions({
   onEdit,
   onDelete,
 }: CategoryActionsProps) {
+  const { id, name } = category
+
   return (
     <div className={styles.buttons}>
       <IconButton
         icon="pencil"
-        aria-label={`Edit ${category.name}`}
+        aria-label={`Edit ${name}`}
         aria-describedby={isGuest ? GUEST_REASON_ID : undefined}
         className={styles.button}
         disabled={isGuest}
         onClick={() => onEdit(category)}
       />
       <IconButton
-        id={toDeleteButtonId(category.id)}
+        id={toDeleteButtonId(id)}
         icon="trash"
-        aria-label={`Delete ${category.name}`}
+        aria-label={`Delete ${name}`}
         aria-describedby={isGuest ? GUEST_REASON_ID : undefined}
         className={styles.button}
         disabled={isGuest}

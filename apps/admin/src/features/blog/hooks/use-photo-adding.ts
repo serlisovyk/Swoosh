@@ -28,9 +28,9 @@ export function usePhotoAdding({
   async function send() {
     setIsChecked(true)
 
-    const isReady = file && !refusal && alt.trim()
+    const description = alt.trim()
 
-    if (!isReady || isSending) return
+    if (!file || refusal || !description || isSending) return
 
     setFailure(undefined)
     setIsSending(true)
@@ -46,7 +46,7 @@ export function usePhotoAdding({
 
     insert({
       fileId: upload.fileId,
-      alt: alt.trim(),
+      alt: description,
       previewUrl: URL.createObjectURL(file),
     })
   }

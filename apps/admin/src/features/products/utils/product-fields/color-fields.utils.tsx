@@ -92,8 +92,11 @@ export function createColorFields(
       }),
       createFields: ({ index, item }) =>
         createFieldsOfColor(index, item, findColorStock(product, item.colorId)),
-      getRemoveLabel: ({ index, item }) =>
-        `Remove ${item.name.trim() || `color ${index + 1}`}`,
+      getRemoveLabel: ({ index, item }) => {
+        const colorName = item.name.trim() || `color ${index + 1}`
+
+        return `Remove ${colorName}`
+      },
       getRemovalReason: ({ item, items }) => {
         if (items.length === 1) return LAST_COLOR_REASON
 

@@ -43,7 +43,9 @@ export function useNoteSave({
 
   async function saveNote(change: NoteChange) {
     setIsSaving(true)
+
     const answer = await sendNote(change)
+
     setIsSaving(false)
 
     return answer

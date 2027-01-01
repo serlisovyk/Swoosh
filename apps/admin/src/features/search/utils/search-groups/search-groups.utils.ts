@@ -104,7 +104,7 @@ function toGroup({
   return { key, heading, results: [...results, all] }
 }
 
-function withResults(groups: SearchGroup[]) {
+function dropEmptyGroups(groups: SearchGroup[]) {
   return groups.filter(({ results }) => results.length > 0)
 }
 
@@ -158,7 +158,7 @@ export function toAdminGroups(
     }),
   ]
 
-  return withResults(groups)
+  return dropEmptyGroups(groups)
 }
 
 export function toGuestGroups(
@@ -180,5 +180,5 @@ export function toGuestGroups(
     }),
   ]
 
-  return withResults(groups)
+  return dropEmptyGroups(groups)
 }

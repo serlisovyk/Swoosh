@@ -13,6 +13,7 @@ export function toStatusTabs({
 
       return statusCount.status !== leftOutOfAll
     })
+
     const count = counted?.reduce((sum, statusCount) => {
       return sum + statusCount.count
     }, 0)

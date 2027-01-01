@@ -8,10 +8,18 @@ import { SheetColor } from './sheet-color'
 import styles from './product-sheet.module.css'
 
 export function ProductSheet({ product }: ProductSheetProps) {
-  const { name, category, gender, price, oldPrice, colors, description } =
-    product
+  const {
+    name,
+    category,
+    gender,
+    price,
+    oldPrice,
+    colors,
+    description,
+    photos,
+  } = product
 
-  const photo = findMainPhoto(product.photos)
+  const photo = findMainPhoto(photos)
   const genderLabel = GENDER_LABELS[gender].toLowerCase()
   const details = toSheetDetails(product)
 

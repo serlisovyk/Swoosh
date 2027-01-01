@@ -35,9 +35,11 @@ export function useSearch(typedText: string, viewer: SearchViewer) {
     return []
   }
 
+  const groups = readGroups()
+
   return {
     text,
-    groups: readGroups(),
+    groups,
     isTooShort,
     isSearching,
     errorMessage,

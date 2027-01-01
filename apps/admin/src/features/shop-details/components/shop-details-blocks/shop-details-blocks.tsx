@@ -10,26 +10,24 @@ export function ShopDetailsBlocks({
   isGuest,
   reload,
 }: ShopDetailsBlocksProps) {
+  const { shopContacts, delivery, adminPickupShops } = shopDetails
+
   const [isContactsDirty, setIsContactsDirty] = useState(false)
   const [isPricesDirty, setIsPricesDirty] = useState(false)
 
   return (
     <>
       <ContactsBlock
-        contacts={shopDetails.shopContacts}
+        contacts={shopContacts}
         isGuest={isGuest}
         onDirtyChange={setIsContactsDirty}
       />
       <DeliveryBlock
-        delivery={shopDetails.delivery}
+        delivery={delivery}
         isGuest={isGuest}
         onDirtyChange={setIsPricesDirty}
       />
-      <PickupBlock
-        shops={shopDetails.adminPickupShops}
-        isGuest={isGuest}
-        reload={reload}
-      />
+      <PickupBlock shops={adminPickupShops} isGuest={isGuest} reload={reload} />
       <UnsavedGuard hasUnsaved={isContactsDirty || isPricesDirty} />
     </>
   )

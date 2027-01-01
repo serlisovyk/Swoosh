@@ -8,6 +8,7 @@ import styles from './staff-note.module.css'
 export function StaffNote({ hint, ...noteParts }: StaffNoteProps) {
   const noteRef = useRef<HTMLDivElement>(null)
   const hintId = useId()
+
   const { text, isChanged, isSaving, isReplaced, type, save } =
     useNoteDraft(noteParts)
 
