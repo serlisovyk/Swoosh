@@ -1,12 +1,15 @@
 import {
   BYTES_IN_MEGABYTE,
   IMAGE_MAX_BYTES,
+  IMAGE_TYPE,
   REVIEW_PHOTOS_MAX,
 } from '@swoosh/shared'
 import { API_FAILURE_CODE } from '@/shared/apollo'
 import type { ReviewRefusal } from '../types'
 
 export const REVIEW_PHOTO_HINT = `JPEG, PNG or WebP up to ${IMAGE_MAX_BYTES / BYTES_IN_MEGABYTE} MB, at most ${REVIEW_PHOTOS_MAX}`
+
+export const PHOTO_ACCEPT = Object.values(IMAGE_TYPE).join()
 
 export const PHOTO_NOT_STORED_MESSAGE =
   'The file did not reach the storage. Try again.'

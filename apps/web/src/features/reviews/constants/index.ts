@@ -1,5 +1,6 @@
 export { REVIEW_FORM_FIELDS } from './review-form.constants'
 export {
+  PHOTO_ACCEPT,
   PHOTO_NOT_STORED_MESSAGE,
   PHOTO_UPLOAD_MESSAGES,
   PHOTOS_NOT_SENT,

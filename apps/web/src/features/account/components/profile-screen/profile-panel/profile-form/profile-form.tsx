@@ -3,6 +3,7 @@
 import { Form } from '@swoosh/forms'
 import { useSession } from '@/shared/session'
 import { useUpdateProfileMutation } from '../../../../queries'
+import { toProfileValues } from '../../../../utils'
 import { PROFILE_FIELDS } from '../../../../constants'
 import type { ProfileValues } from '../../../../types'
 
@@ -20,16 +21,11 @@ export function ProfileForm() {
 
   if (!user) return
 
-  const presentValues = {
-    name: user.name?.trim() ?? '',
-    phone: user.phone ?? '',
-  }
-
   return (
     <Form
       aria-label="Profile"
       fields={PROFILE_FIELDS}
-      defaultValues={presentValues}
+      defaultValues={toProfileValues(user)}
       submitLabel="Save"
       submitIcon="arrow-right"
       onSubmit={save}
