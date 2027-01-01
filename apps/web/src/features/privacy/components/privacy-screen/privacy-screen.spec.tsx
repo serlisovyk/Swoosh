@@ -1,6 +1,11 @@
-import { describe, expect, test } from '@jest/globals'
+import { describe, expect, jest, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
-import { PrivacyScreen } from './privacy-screen'
+
+jest.unstable_mockModule('@/features/contacts', () => ({
+  WriteToUs: () => 'write to us at shop@example.com',
+}))
+
+const { PrivacyScreen } = await import('./privacy-screen')
 
 describe('PrivacyScreen', () => {
   test('is divided into sections', () => {
@@ -50,11 +55,14 @@ describe('PrivacyScreen', () => {
     expect(screen.getByText(line)).toBeDefined()
   })
 
-  test('gives the email of the shop to write to', () => {
+  test.each([
+    'If you have a question about your data, write to us at shop@example.com.',
+    'Messages, requests and newsletter addresses are not removed with an account. To have them removed, or to see what we keep about you, write to us at shop@example.com.',
+  ])('says how to write to the shop', (sentence) => {
     render(<PrivacyScreen />)
 
-    const [link] = screen.getAllByRole('link', { name: 'hello@example.com' })
+    const sentences = [...document.querySelectorAll('p, li')]
 
-    expect(link?.getAttribute('href')).toBe('mailto:hello@example.com')
+    expect(sentences.map((element) => element.textContent)).toContain(sentence)
   })
 })

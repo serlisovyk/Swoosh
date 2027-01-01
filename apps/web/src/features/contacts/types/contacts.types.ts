@@ -37,3 +37,11 @@ export interface ContactItemProps extends PropsWithChildren {
 export interface ContactFormProps {
   onSent: () => void
 }
+
+export interface WriteToUsProps {
+  hasPhone?: boolean
+}
+
+export interface DirectContactsProps {
+  hasPhone: boolean
+}

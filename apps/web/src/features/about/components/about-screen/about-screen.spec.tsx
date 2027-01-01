@@ -11,6 +11,11 @@ jest.unstable_mockModule('@/features/catalog', () => ({
   getProducts: jest.fn(),
 }))
 
+jest.unstable_mockModule('@/features/contacts', () => ({
+  WriteToUs: ({ hasPhone }: { hasPhone?: boolean }) =>
+    hasPhone ? 'write to us or call' : 'write to us',
+}))
+
 await mockNextImage()
 
 const { AboutScreen } = await import('./about-screen')
@@ -34,6 +39,16 @@ describe('AboutScreen', () => {
 
     expect(pictures).toHaveLength(2)
     expect(screen.getByText('Original pairs only')).toBeTruthy()
+  })
+
+  test('says how to write to the shop and to call it', () => {
+    render(<AboutScreen />)
+
+    const sentence = screen.getByText(/question about a pair or an order/)
+
+    expect(sentence.textContent).toBe(
+      'If you have a question about a pair or an order, write to us or call.',
+    )
   })
 
   test('leads to the custom order form', () => {

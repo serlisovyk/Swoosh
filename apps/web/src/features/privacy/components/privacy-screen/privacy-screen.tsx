@@ -1,5 +1,6 @@
-import { SHOP_EMAIL, SHOP_NAME } from '@swoosh/shared'
+import { SHOP_NAME } from '@swoosh/shared'
 import { Heading } from '@swoosh/ui'
+import { WriteToUs } from '@/features/contacts'
 import { PageBreadcrumbs } from '@/shared/components'
 import { HOME_LINK } from '@/shared/constants'
 import { longText } from '@/shared/styles'
@@ -23,8 +24,7 @@ export function PrivacyScreen() {
             who receives it and how long it is kept.
           </p>
           <p>
-            If you have a question about your data, write to us at{' '}
-            <a href={`mailto:${SHOP_EMAIL}`}>{SHOP_EMAIL}</a>.
+            If you have a question about your data, <WriteToUs />.
           </p>
         </div>
         <div className={longText.numbered}>

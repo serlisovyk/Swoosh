@@ -1,5 +1,5 @@
-import { SHOP_EMAIL } from '@swoosh/shared'
 import { Heading } from '@swoosh/ui'
+import { WriteToUs } from '@/features/contacts'
 
 export function YourChoices() {
   return (
@@ -23,8 +23,8 @@ export function YourChoices() {
         </li>
         <li>
           Messages, requests and newsletter addresses are not removed with an
-          account. To have them removed, or to see what we keep about you, write
-          to <a href={`mailto:${SHOP_EMAIL}`}>{SHOP_EMAIL}</a>.
+          account. To have them removed, or to see what we keep about you,{' '}
+          <WriteToUs />.
         </li>
       </ol>
     </section>

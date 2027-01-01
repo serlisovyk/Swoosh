@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { SHOP_EMAIL, SHOP_NAME, SHOP_PHONE } from '@swoosh/shared'
+import { SHOP_NAME } from '@swoosh/shared'
+import { WriteToUs } from '@/features/contacts'
 import { ROUTES } from '@/shared/config'
 import { longText } from '@/shared/styles'
 import styles from './about-offer.module.css'
@@ -22,9 +23,8 @@ export function AboutOffer() {
               , and a manager will get in touch with you.
             </p>
             <p>
-              If you have a question about a pair or an order, write to us at{' '}
-              <a href={`mailto:${SHOP_EMAIL}`}>{SHOP_EMAIL}</a> or call{' '}
-              <a href={`tel:${SHOP_PHONE}`}>{SHOP_PHONE}</a>.
+              If you have a question about a pair or an order,{' '}
+              <WriteToUs hasPhone />.
             </p>
             <p>
               <strong>Thank you for choosing {SHOP_NAME}.</strong>
