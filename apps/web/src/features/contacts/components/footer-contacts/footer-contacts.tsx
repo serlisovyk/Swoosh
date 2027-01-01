@@ -1,18 +1,29 @@
-import { PICKUP_SHOPS, SHOP_EMAIL, SHOP_PHONE } from '@swoosh/shared'
+import { getDelivery } from '@/features/delivery'
+import { getShopContacts } from '../../api'
+import { toPhoneLink } from '../../utils'
 import styles from './footer-contacts.module.css'
 
-export function FooterContacts() {
+export async function FooterContacts() {
+  const [delivery, contacts] = await Promise.all([
+    getDelivery(),
+    getShopContacts(),
+  ])
+
   return (
     <address className={styles.contacts}>
-      {PICKUP_SHOPS.map(({ id, address }) => (
+      {delivery?.shops.map(({ id, address }) => (
         <span key={id}>{address}</span>
       ))}
-      <a href={`tel:${SHOP_PHONE}`} className={styles.link}>
-        {SHOP_PHONE}
-      </a>
-      <a href={`mailto:${SHOP_EMAIL}`} className={styles.link}>
-        {SHOP_EMAIL}
-      </a>
+      {contacts && (
+        <>
+          <a href={toPhoneLink(contacts.phone)} className={styles.link}>
+            {contacts.phone}
+          </a>
+          <a href={`mailto:${contacts.email}`} className={styles.link}>
+            {contacts.email}
+          </a>
+        </>
+      )}
     </address>
   )
 }
