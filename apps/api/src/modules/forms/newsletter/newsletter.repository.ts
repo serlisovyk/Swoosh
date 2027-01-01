@@ -1,9 +1,13 @@
 import { Injectable } from '@nestjs/common'
-import { desc, eq } from 'drizzle-orm'
+import { desc, eq, type SQL } from 'drizzle-orm'
 import { DatabaseService } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
+import { toSearchFilter } from '@/modules/forms/requests'
 import { newsletterSubscriptions } from './newsletter.tables'
-import type { NewsletterSubscriptionInput } from './newsletter.input'
+import type {
+  NewsletterSubscriptionInput,
+  NewsletterSubscriptionsInput,
+} from './newsletter.input'
 import type { NewsletterSubscription } from './newsletter.models'
 
 @Injectable()
@@ -17,13 +21,15 @@ export class NewsletterRepository {
       .onConflictDoNothing()
   }
 
-  async findPage({
-    limit,
-    offset,
-  }: PageWindow): Promise<Page<NewsletterSubscription>> {
+  async findPage(
+    { search }: NewsletterSubscriptionsInput,
+    { limit, offset }: PageWindow,
+  ): Promise<Page<NewsletterSubscription>> {
+    const filter = toSearchFilter([newsletterSubscriptions.email], search)
+
     const [items, total] = await Promise.all([
-      this.selectNewestFirst().limit(limit).offset(offset),
-      this.databaseService.db.$count(newsletterSubscriptions),
+      this.selectNewestFirst(filter).limit(limit).offset(offset),
+      this.databaseService.db.$count(newsletterSubscriptions, filter),
     ])
 
     return { items, total }
@@ -42,10 +48,11 @@ export class NewsletterRepository {
     return deleted.length > 0
   }
 
-  private selectNewestFirst() {
+  private selectNewestFirst(filter?: SQL) {
     return this.databaseService.db
       .select()
       .from(newsletterSubscriptions)
+      .where(filter)
       .orderBy(
         desc(newsletterSubscriptions.createdAt),
         desc(newsletterSubscriptions.id),

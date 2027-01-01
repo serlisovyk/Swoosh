@@ -25,7 +25,7 @@ export class NewsletterService {
   findPage(
     input: NewsletterSubscriptionsInput,
   ): Promise<Page<NewsletterSubscription>> {
-    return this.newsletterRepository.findPage(toPageWindow(input))
+    return this.newsletterRepository.findPage(input, toPageWindow(input))
   }
 
   async toCsv(separator: CsvSeparator, userId: string): Promise<string> {
