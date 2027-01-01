@@ -26,6 +26,17 @@ const jestConfig: Config = {
       },
     ],
   },
+  coverageReporters: ['text-summary'],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.{spec,types,constants,d}.{ts,tsx}',
+    '!src/**/index.ts',
+    '!src/tests/**',
+    '!src/shared/graphql/generated.ts',
+  ],
+  coverageThreshold: {
+    global: { statements: 96, branches: 92, functions: 95, lines: 97 },
+  },
 }
 
 export default jestConfig

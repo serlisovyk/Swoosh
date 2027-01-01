@@ -25,6 +25,12 @@ const jestConfig: Config = {
       },
     ],
   },
+  coverageReporters: ['text-summary'],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.{types,constants}.ts',
+    '!src/**/index.ts',
+  ],
 }
 
 export default jestConfig

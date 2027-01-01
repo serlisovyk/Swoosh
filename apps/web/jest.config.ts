@@ -17,6 +17,17 @@ const jestConfig: Config = {
       { jsc: { transform: { react: { runtime: 'automatic' } } } },
     ],
   },
+  coverageReporters: ['text-summary'],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.{spec,types,constants}.{ts,tsx}',
+    '!src/**/index.ts',
+    '!src/tests/**',
+    '!src/shared/graphql/generated.ts',
+  ],
+  coverageThreshold: {
+    global: { statements: 94, branches: 95, functions: 90, lines: 94 },
+  },
 }
 
 export default jestConfig

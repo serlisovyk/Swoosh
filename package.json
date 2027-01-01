@@ -11,13 +11,14 @@
     "build": "turbo run build build-storybook",
     "typecheck": "tsc && turbo run typecheck",
     "test": "turbo run test",
+    "test:coverage": "turbo run test --concurrency=1 -- --coverage",
     "test:integration": "turbo run test:integration",
     "test:e2e": "pnpm --filter @swoosh/web test:e2e",
     "size": "size-limit",
     "lint": "oxlint && stylelint \"**/*.css\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "verify": "pnpm format:check && pnpm typecheck && turbo run test build build-storybook && pnpm size && pnpm lint",
+    "verify": "pnpm format:check && pnpm typecheck && turbo run build build-storybook && pnpm test:coverage && pnpm size && pnpm lint",
     "prepare": "husky"
   },
   "devEngines": {
