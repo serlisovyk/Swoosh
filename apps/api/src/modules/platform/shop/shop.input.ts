@@ -10,8 +10,7 @@ import {
   SHOP_PHONE_PATTERN,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
-import { TextField } from '@/common/validation'
-import { ONE_LINE_PATTERN } from './shop.constants'
+import { ONE_LINE_PATTERN, TextField } from '@/common/validation'
 
 @InputType()
 export class ShopContactsInput {

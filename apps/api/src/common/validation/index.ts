@@ -6,5 +6,6 @@ export {
   rethrowAsFieldErrors,
   toFieldErrors,
 } from './validation.utils'
+export { ONE_LINE_PATTERN } from './validation.constants'
 export { TextField } from './text-field.decorator'
 export type { TextFieldOptions } from './validation.types'
