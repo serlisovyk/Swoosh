@@ -1,11 +1,10 @@
+import { SITE_PAGE_TEXTS } from '@swoosh/shared'
 import { DeliveryScreen } from '@/features/delivery'
 import { ROUTES } from '@/shared/config'
 import { createPageMetadata } from '@/shared/utils'
 
 export const metadata = createPageMetadata({
-  title: 'Delivery and payment',
-  description:
-    'How to get your order and how to pay for it: by courier or free pickup, by card or on receipt.',
+  ...SITE_PAGE_TEXTS.DELIVERY,
   path: ROUTES.DELIVERY,
 })
 

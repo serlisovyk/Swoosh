@@ -1,12 +1,11 @@
-import { SHOP_NAME } from '@swoosh/shared'
+import { SHOP_NAME, SITE_PAGE_TEXTS } from '@swoosh/shared'
 import { HomeScreen } from '@/features/home'
 import { ROUTES } from '@/shared/config'
-import { SHOP_DESCRIPTION } from '@/shared/constants'
 import { createPageMetadata } from '@/shared/utils'
 
 export const metadata = createPageMetadata({
-  title: { absolute: `${SHOP_NAME} | Original sneakers online` },
-  description: SHOP_DESCRIPTION,
+  ...SITE_PAGE_TEXTS.HOME,
+  title: { absolute: `${SHOP_NAME} | ${SITE_PAGE_TEXTS.HOME.title}` },
   path: ROUTES.HOME,
 })
 

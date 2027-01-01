@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { SITE_PAGE_TEXTS } from '@swoosh/shared'
 import { getCategories } from '@/features/categories'
-import { HIDDEN_PAGE_METADATA } from '@/shared/config'
+import { HIDDEN_PAGE_METADATA, ROUTES } from '@/shared/config'
 import { createPageMetadata } from '@/shared/utils'
 import {
   findCatalogSection,
@@ -49,9 +50,15 @@ export async function getCatalogMetadata({
     if (isPastLastPage) return { ...HIDDEN_PAGE_METADATA, title }
   }
 
+  const path = getCatalogHref(shownAddress)
+
+  if (path === ROUTES.CATALOG) {
+    return createPageMetadata({ ...SITE_PAGE_TEXTS.CATALOG, path })
+  }
+
   return createPageMetadata({
     title,
     description: `${name}: original sneakers, by courier or free to pick up in one of our shops.`,
-    path: getCatalogHref(shownAddress),
+    path,
   })
 }

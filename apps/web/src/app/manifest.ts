@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { SHOP_NAME } from '@swoosh/shared'
+import { SHOP_DESCRIPTION, SHOP_NAME } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
-import { SHOP_DESCRIPTION, THEME_COLOR } from '@/shared/constants'
+import { THEME_COLOR } from '@/shared/constants'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

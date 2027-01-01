@@ -18,6 +18,8 @@ export {
   CANCELLATION_REASON_MAX_LENGTH,
   STAFF_NOTE_MAX_LENGTH,
   DESCRIPTION_MAX_LENGTH,
+  PAGE_TITLE_MAX_LENGTH,
+  PAGE_DESCRIPTION_MAX_LENGTH,
   ARTICLE_TITLE_MAX_LENGTH,
   ARTICLE_SUMMARY_MAX_LENGTH,
   ARTICLE_TEXT_MAX_LENGTH,
@@ -71,4 +73,9 @@ export {
 export { GENDER_LABELS, PRODUCT_STATE_LABELS } from './product.constants'
 export { ARTICLE_TOPIC_LABELS } from './article.constants'
 export { REQUEST_STATUS_LABELS } from './request.constants'
-export { SHOP_NAME, PAYMENT_WAIT_HOURS } from './shop.constants'
+export {
+  SHOP_NAME,
+  SHOP_DESCRIPTION,
+  PAYMENT_WAIT_HOURS,
+} from './shop.constants'
+export { SITE_PAGE, SITE_PAGE_TEXTS } from './site-page.constants'

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_PAGE_TEXTS } from '@swoosh/shared'
 import { HIDDEN_PAGE_METADATA } from '@/shared/config'
 import { createPageMetadata } from '@/shared/utils'
 import { getBlogHref, readBlogAddress, toArticlesInput } from '../../utils'
@@ -25,9 +26,11 @@ export async function getBlogMetadata(
     if (isPastLastPage) return { ...HIDDEN_PAGE_METADATA, title }
   }
 
+  const isPlainBlog = !topic && page === 1
+
   return createPageMetadata({
-    title,
-    description: 'News, articles, tips and reviews about sneakers.',
+    title: isPlainBlog ? SITE_PAGE_TEXTS.BLOG.title : title,
+    description: SITE_PAGE_TEXTS.BLOG.description,
     path: getBlogHref(address),
   })
 }

@@ -1,3 +1,4 @@
+export type { SitePage } from './site-page.types'
 export type { AddressParts } from './address.types'
 export type {
   ErrorCode,

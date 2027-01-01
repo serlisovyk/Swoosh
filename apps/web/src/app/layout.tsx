@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { SHOP_NAME } from '@swoosh/shared'
+import { SHOP_DESCRIPTION, SHOP_NAME } from '@swoosh/shared'
 import { Toaster } from '@swoosh/ui'
 import '@swoosh/ui/fonts.css'
 import '@swoosh/ui/tokens.css'
@@ -9,11 +9,7 @@ import { FooterContacts } from '@/features/contacts'
 import { NewsletterForm } from '@/features/newsletter'
 import { ApolloProvider } from '@/shared/apollo'
 import { readSiteEnv } from '@/shared/config'
-import {
-  DEFAULT_LINK_IMAGE,
-  SHOP_DESCRIPTION,
-  THEME_COLOR,
-} from '@/shared/constants'
+import { DEFAULT_LINK_IMAGE, THEME_COLOR } from '@/shared/constants'
 import { PageShell } from '@/shared/layout'
 import { SessionProvider } from '@/shared/session/providers'
 import './globals.css'
