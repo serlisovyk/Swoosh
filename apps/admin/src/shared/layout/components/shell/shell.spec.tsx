@@ -45,6 +45,7 @@ describe('Shell', () => {
       links.map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
       ['Orders', '/orders'],
+      ['Customers', '/customers'],
       ['Promo codes', '/promo-codes'],
       ['Leads', '/leads'],
       ['Reviews', '/reviews'],

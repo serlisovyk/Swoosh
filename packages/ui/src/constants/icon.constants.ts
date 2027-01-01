@@ -42,6 +42,7 @@ import {
   User,
   UserCog,
   UserPlus,
+  Users,
   X,
 } from 'lucide-react'
 import { HandbagCheck } from './handbag-check.constants'
@@ -91,6 +92,7 @@ export const ICONS = {
   user: User,
   'user-cog': UserCog,
   'user-plus': UserPlus,
+  users: Users,
   x: X,
 } as const
 

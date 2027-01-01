@@ -6,6 +6,7 @@ import { AcceptInvitationPage } from '@/pages/accept-invitation-page'
 import { ArticlePage } from '@/pages/article-page'
 import { BlogPage } from '@/pages/blog-page'
 import { CategoriesPage } from '@/pages/categories-page'
+import { CustomersPage } from '@/pages/customers-page'
 import { JournalPage } from '@/pages/journal-page'
 import { LeadPage } from '@/pages/lead-page'
 import { LeadsPage } from '@/pages/leads-page'
@@ -38,6 +39,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { index: true, element: <Navigate to={ROUTES.ORDERS} replace /> },
         { path: ROUTES.ORDERS, element: <OrdersPage /> },
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
+        { path: ROUTES.CUSTOMERS, element: <CustomersPage /> },
         { path: ROUTES.PROMO_CODES, element: <PromoCodesPage /> },
         { path: ROUTES.REVIEWS, element: <ReviewsPage /> },
         { path: ROUTES.STAFF, element: <StaffPage /> },

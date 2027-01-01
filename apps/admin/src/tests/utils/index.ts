@@ -194,3 +194,10 @@ export {
   findBlock,
   stubShopDetailsApi,
 } from './shop-details.utils'
+export {
+  BUYER,
+  createCustomersAnswer,
+  createListedCustomer,
+  NAMELESS_BUYER,
+  stubCustomersApi,
+} from './customers.utils'

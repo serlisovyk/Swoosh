@@ -1,0 +1,12 @@
+query Customers($input: UsersInput!) {
+  users(input: $input) {
+    total
+    items {
+      id
+      name
+      email
+      emailConfirmedAt
+      createdAt
+    }
+  }
+}

@@ -13,6 +13,12 @@ export const MENU_GROUPS: MenuGroup[] = [
     links: [
       { label: 'Orders', href: ROUTES.ORDERS, icon: 'handbag' },
       {
+        label: 'Customers',
+        href: ROUTES.CUSTOMERS,
+        icon: 'users',
+        viewers: [UserRole.ADMIN],
+      },
+      {
         label: 'Promo codes',
         href: ROUTES.PROMO_CODES,
         icon: 'ticket-percent',
