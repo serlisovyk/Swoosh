@@ -1,4 +1,4 @@
-import type { useConflict } from '../hooks/use-conflict'
+import type { useConflict } from '../hooks'
 
 export type Conflict<Version> = ReturnType<typeof useConflict<Version>>
 

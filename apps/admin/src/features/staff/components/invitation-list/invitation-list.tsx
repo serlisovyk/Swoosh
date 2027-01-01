@@ -1,4 +1,4 @@
-import { createInvitationColumns } from '../../utils/invitation-columns'
+import { createInvitationColumns } from '../../utils'
 import type { InvitationListProps } from '../../types'
 import { TitledTable } from '../titled-table'
 

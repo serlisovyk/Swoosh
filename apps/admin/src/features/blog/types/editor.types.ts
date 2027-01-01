@@ -2,9 +2,7 @@ import type { ComponentProps, ReactNode, Ref } from 'react'
 import type { Form, FormItem } from '@swoosh/forms'
 import type { Conflict } from '@/shared/conflict'
 import type { ArticleDetailsFragment } from '@/shared/graphql/generated'
-import type { useArticleCover } from '../hooks/use-article-cover'
-import type { usePhotoDialog } from '../hooks/use-photo-dialog'
-import type { useTextPhotos } from '../hooks/use-text-photos'
+import type { useArticleCover, usePhotoDialog, useTextPhotos } from '../hooks'
 import type { TEXT_PANE } from '../constants'
 
 export type ArticleDetails = ArticleDetailsFragment

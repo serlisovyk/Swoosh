@@ -1,6 +1,6 @@
 import { ListFooter } from '@/shared/list'
 import { useUserId } from '@/shared/session'
-import { createStaffColumns } from '../../utils/staff-columns'
+import { createStaffColumns } from '../../utils'
 import { STAFF_PAGE_SIZE, STAFF_RESULTS_ID } from '../../constants'
 import type { StaffListProps } from '../../types'
 import { TitledTable } from '../titled-table'

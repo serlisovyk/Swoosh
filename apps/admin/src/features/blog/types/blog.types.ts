@@ -3,7 +3,7 @@ import type {
   ArticleTopic,
 } from '@/shared/graphql/generated'
 import type { FilterOption } from '@/shared/list'
-import type { useArticleQuestion } from '../hooks/use-article-question'
+import type { useArticleQuestion } from '../hooks'
 import type { ARTICLE_ACTION, ARTICLE_STATE } from '../constants'
 
 export type ArticleRow = AdminArticlesQuery['adminArticles']['items'][number]

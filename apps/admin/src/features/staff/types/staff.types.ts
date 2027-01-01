@@ -5,7 +5,7 @@ import type {
   StaffInvitationsQuery,
   UserRole,
 } from '@/shared/graphql/generated'
-import type { useInvitationRemoval } from '../hooks/use-invitation-removal'
+import type { useInvitationRemoval } from '../hooks'
 
 export type StaffAccount = StaffAccountsQuery['users']['items'][number]
 
