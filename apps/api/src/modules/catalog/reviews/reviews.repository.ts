@@ -37,6 +37,7 @@ export class ReviewsRepository {
     window: PageWindow,
   ): Promise<Page<ReviewRow>> {
     const order = [desc(reviews.updatedAt), desc(reviews.id)]
+
     return this.selectPage(window, order, this.toListFilter(status))
   }
 
