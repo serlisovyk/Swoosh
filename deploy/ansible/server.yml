@@ -108,6 +108,14 @@
         directory_mode: '0755'
       loop: [docker-compose.yml, nginx]
 
+    - name: Copy the script of the database copies
+      ansible.builtin.copy:
+        src: ../backup.sh
+        dest: '{{ app_folder }}/'
+        owner: swoosh
+        group: swoosh
+        mode: '0755'
+
     - name: Copy the settings
       ansible.builtin.copy:
         src: ../.env.production
@@ -129,6 +137,14 @@
           && (docker compose run --rm -T certbot renew --webroot -w /var/www/certbot
           && docker compose exec -T nginx nginx -s reload) 2>&1
           | logger -t certbot
+
+    - name: Copy the database every night
+      ansible.builtin.cron:
+        name: Copy the database
+        user: swoosh
+        hour: '2'
+        minute: '17'
+        job: '{{ app_folder }}/backup.sh 2>&1 | logger -t backup'
 
     # sshd takes the first value it finds, so this file has to come before the one of the host.
     - name: Close SSH for root and for passwords
