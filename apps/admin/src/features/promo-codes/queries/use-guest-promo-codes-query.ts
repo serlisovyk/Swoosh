@@ -4,6 +4,7 @@ import {
   GuestPromoCodesDocument,
   type PromoCodesInput,
 } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 
 export function useGuestPromoCodesQuery(
   input: PromoCodesInput,
@@ -16,7 +17,7 @@ export function useGuestPromoCodesQuery(
       : skipToken,
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function reload() {

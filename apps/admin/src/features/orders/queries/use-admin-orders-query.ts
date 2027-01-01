@@ -4,6 +4,7 @@ import {
   AdminOrdersDocument,
   type AdminOrdersInput,
 } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 
 export function useAdminOrdersQuery(input: AdminOrdersInput, isStaff: boolean) {
   const { data, previousData, loading, error, refetch } = useQuery(
@@ -13,7 +14,7 @@ export function useAdminOrdersQuery(input: AdminOrdersInput, isStaff: boolean) {
       : skipToken,
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function retry() {

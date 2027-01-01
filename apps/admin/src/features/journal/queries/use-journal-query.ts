@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
 import { JournalDocument, type JournalInput } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 
 export function useJournalQuery(input: JournalInput) {
   const { data, previousData, loading, error, refetch } = useQuery(
@@ -8,7 +9,7 @@ export function useJournalQuery(input: JournalInput) {
     { fetchPolicy: 'cache-and-network', variables: { input } },
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function retry() {

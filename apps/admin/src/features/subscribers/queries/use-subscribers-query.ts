@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
 import { NewsletterSubscriptionsDocument } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 import { SUBSCRIBERS_PAGE_SIZE } from '../constants'
 
 export function useSubscribersQuery(search: string, page: number) {
@@ -15,7 +16,7 @@ export function useSubscribersQuery(search: string, page: number) {
     { fetchPolicy: 'cache-and-network', variables: { input } },
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function reload() {

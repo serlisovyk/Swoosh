@@ -1,5 +1,6 @@
 import { skipToken, useQuery } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
+import { toShownData } from '@/shared/utils'
 import { LEAD_KINDS } from '../constants'
 import type { GuestLeadsInput, LeadKind } from '../types'
 
@@ -17,7 +18,7 @@ export function useGuestLeadsQuery(
       : skipToken,
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function retry() {

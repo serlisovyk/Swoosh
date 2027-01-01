@@ -1,6 +1,7 @@
 import { useQuery } from '@apollo/client/react'
 import { toApiFailure } from '@/shared/apollo'
 import { CustomersDocument } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 import { CUSTOMER_ROLES, CUSTOMERS_PAGE_SIZE } from '../constants'
 
 export function useCustomersQuery(search: string, page: number) {
@@ -16,7 +17,7 @@ export function useCustomersQuery(search: string, page: number) {
     { fetchPolicy: 'cache-and-network', variables: { input } },
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function retry() {

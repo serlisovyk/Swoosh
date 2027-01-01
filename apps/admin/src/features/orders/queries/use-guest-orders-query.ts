@@ -4,6 +4,7 @@ import {
   GuestOrdersDocument,
   type GuestOrdersInput,
 } from '@/shared/graphql/generated'
+import { toShownData } from '@/shared/utils'
 
 export function useGuestOrdersQuery(input: GuestOrdersInput, isGuest: boolean) {
   const { data, previousData, loading, error, refetch } = useQuery(
@@ -13,7 +14,7 @@ export function useGuestOrdersQuery(input: GuestOrdersInput, isGuest: boolean) {
       : skipToken,
   )
 
-  const shownData = error ? undefined : (data ?? previousData)
+  const shownData = toShownData(data, previousData, error)
   const errorMessage = error && toApiFailure(error).message
 
   async function retry() {
