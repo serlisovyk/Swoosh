@@ -140,11 +140,7 @@
         user: swoosh
         hour: '3'
         minute: '17'
-        job: >-
-          cd {{ app_folder }}
-          && (docker compose run --rm -T certbot renew --webroot -w /var/www/certbot
-          && docker compose exec -T nginx nginx -s reload) 2>&1
-          | logger -t certbot
+        job: '{{ app_folder }}/scripts/renew-certificate.sh 2>&1 | logger -t certbot'
 
     - name: Copy the database every night
       ansible.builtin.cron:

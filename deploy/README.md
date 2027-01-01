@@ -4,18 +4,19 @@ How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on
 by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
 [Terraform](#terraform).
 
-| File                          | What it is                                                                                   |
-| ----------------------------- | -------------------------------------------------------------------------------------------- |
-| `docker-compose.yml`          | nginx, the API, PostgreSQL, and certbot when called                                          |
-| `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
-| `scripts/backup.sh`           | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
-| `scripts/deploy.sh`           | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
-| `known_hosts`                 | The public key of the server, by which GitHub knows it                                       |
-| `.env.example`                | Describes the settings of the server and of a trial; the real values stay out of git         |
-| `.env.terraform.example`      | Describes the keys of Terraform; the real values stay out of git                             |
-| `docker-compose.dev.yml`      | Only for development: the databases and the file storage                                     |
-| `ansible/`                    | Turns a bare Ubuntu into the server                                                          |
-| `seaweedfs.dev.json`          | Only for development: the access keys of SeaweedFS, the local S3 storage, and what is public |
+| File                           | What it is                                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `docker-compose.yml`           | nginx, the API, PostgreSQL, and certbot when called                                          |
+| `nginx/default.conf.template`  | HTTPS and the way to the API; the domain is filled in                                        |
+| `scripts/backup.sh`            | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
+| `scripts/deploy.sh`            | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
+| `scripts/renew-certificate.sh` | Renews the certificate and lets nginx read the new one                                       |
+| `known_hosts`                  | The public key of the server, by which GitHub knows it                                       |
+| `.env.example`                 | Describes the settings of the server and of a trial; the real values stay out of git         |
+| `.env.terraform.example`       | Describes the keys of Terraform; the real values stay out of git                             |
+| `docker-compose.dev.yml`       | Only for development: the databases and the file storage                                     |
+| `ansible/`                     | Turns a bare Ubuntu into the server                                                          |
+| `seaweedfs.dev.json`           | Only for development: the access keys of SeaweedFS, the local S3 storage, and what is public |
 
 Only nginx has open ports, 80 and 443. The API and the database are reached inside the Docker
 network alone.
