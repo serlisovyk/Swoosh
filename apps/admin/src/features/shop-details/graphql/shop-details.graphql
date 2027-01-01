@@ -3,4 +3,8 @@ query ShopDetails {
     phone
     email
   }
+  delivery {
+    courierPrice
+    freeCourierFrom
+  }
 }

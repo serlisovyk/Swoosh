@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { formatCents, toCents } from './price.utils'
+import { formatCents, toCents, toSumInCents } from './price.utils'
 
 describe('toCents', () => {
   test.each([
@@ -38,5 +38,19 @@ describe('formatCents', () => {
     [7, '0.07'],
   ])('writes %d as %j', (cents, text) => {
     expect(formatCents(cents)).toBe(text)
+  })
+})
+
+describe('toSumInCents', () => {
+  test.each([
+    ['0', 0],
+    ['150', 15_000],
+    ['1000000', 100_000_000],
+  ])('takes %j as %d cents', (text, cents) => {
+    expect(toSumInCents(text)).toBe(cents)
+  })
+
+  test.each(['', '-1', '1,5', '1000000.01'])('refuses %j', (text) => {
+    expect(toSumInCents(text)).toBeUndefined()
   })
 })

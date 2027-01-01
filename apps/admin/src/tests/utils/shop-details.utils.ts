@@ -11,8 +11,14 @@ export const CONTACTS = {
   email: 'hello@example.com',
 }
 
+export const DELIVERY = {
+  __typename: 'Delivery' as const,
+  courierPrice: 1000,
+  freeCourierFrom: 15_000,
+}
+
 export function createShopDetailsAnswer() {
-  return { data: { shopContacts: CONTACTS } }
+  return { data: { shopContacts: CONTACTS, delivery: DELIVERY } }
 }
 
 export function stubShopDetailsApi(role: UserRole | null = UserRole.ADMIN) {

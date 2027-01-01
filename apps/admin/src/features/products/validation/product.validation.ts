@@ -1,11 +1,10 @@
 import {
   DESCRIPTION_MAX_LENGTH,
   FIELD_ERROR_CODE,
-  PRICE_MAX,
   RELEASE_YEAR_MAX,
   RELEASE_YEAR_MIN,
 } from '@swoosh/shared'
-import { toCents } from '@/shared/utils'
+import { toCents, toSumInCents } from '@/shared/utils'
 import { checkName } from '@/shared/validation'
 import { parseSizes } from '../utils/sizes'
 import { RELEASE_YEAR_PATTERN } from '../constants'
@@ -18,9 +17,9 @@ export function checkDescription(description: string) {
 }
 
 export function checkPrice(price: string) {
-  const cents = toCents(price)
+  const cents = toSumInCents(price)
 
-  if (cents === undefined || cents < 1 || cents > PRICE_MAX) {
+  if (cents === undefined || cents < 1) {
     return FIELD_ERROR_CODE.INVALID
   }
 }

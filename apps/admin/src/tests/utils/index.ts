@@ -184,6 +184,7 @@ export {
 export {
   CONTACTS,
   createShopDetailsAnswer,
+  DELIVERY,
   findBlock,
   stubShopDetailsApi,
 } from './shop-details.utils'

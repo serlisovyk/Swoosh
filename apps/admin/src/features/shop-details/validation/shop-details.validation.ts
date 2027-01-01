@@ -4,6 +4,7 @@ import {
   SHOP_PHONE_PATTERN,
   UNQUOTED_ASCII_PATTERN,
 } from '@swoosh/shared'
+import { toSumInCents } from '@/shared/utils'
 
 export function checkShopPhone(phone: string) {
   const text = phone.trim()
@@ -19,4 +20,8 @@ export function checkShopEmail(email: string) {
   if (text && !UNQUOTED_ASCII_PATTERN.test(text)) {
     return FIELD_ERROR_CODE.INVALID
   }
+}
+
+export function checkSum(sum: string) {
+  if (toSumInCents(sum) === undefined) return FIELD_ERROR_CODE.INVALID
 }

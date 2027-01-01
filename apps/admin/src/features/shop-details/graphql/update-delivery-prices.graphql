@@ -1,0 +1,6 @@
+mutation UpdateDeliveryPrices($input: DeliveryPricesInput!) {
+  updateDeliveryPrices(input: $input) {
+    courierPrice
+    freeCourierFrom
+  }
+}

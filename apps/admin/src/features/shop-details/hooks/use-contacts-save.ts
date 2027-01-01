@@ -39,5 +39,5 @@ export function useContactsSave(contacts: ShopContactsInput) {
     }
   }
 
-  return { saved, save }
+  return { savedValues: saved, save }
 }

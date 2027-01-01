@@ -1,1 +1,5 @@
-export { checkShopEmail, checkShopPhone } from './shop-details.validation'
+export {
+  checkShopEmail,
+  checkShopPhone,
+  checkSum,
+} from './shop-details.validation'

@@ -1,1 +1,1 @@
-export { formatCents, toCents } from './price.utils'
+export { formatCents, toCents, toSumInCents } from './price.utils'

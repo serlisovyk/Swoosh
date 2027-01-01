@@ -10,14 +10,14 @@ export function ContactsBlock({
   isGuest,
   onDirtyChange,
 }: ContactsBlockProps) {
-  const { saved, save } = useContactsSave(contacts)
+  const { savedValues, save } = useContactsSave(contacts)
 
   return (
     <RecordSection title="Contacts">
       <Form
         className={styles.form}
         fields={CONTACTS_FIELDS}
-        defaultValues={saved}
+        defaultValues={savedValues}
         submitLabel="Save contacts"
         submitClassName={styles.save}
         disabled={isGuest}
