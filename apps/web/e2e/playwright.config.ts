@@ -1,10 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
+import { API_PORT, API_URL } from './support/api.constants'
 import { PANEL_PORT, PANEL_URL } from './support/panel.constants'
 
-const API_PORT = '4110'
 const WEB_PORT = '3110'
 const STAND_IN_PORT = '4120'
-const API_URL = `http://localhost:${API_PORT}`
 const WEB_URL = `http://localhost:${WEB_PORT}`
 const STAND_IN_URL = `http://localhost:${STAND_IN_PORT}`
 const WEB_SERVER_SECRET = 'a-secret-of-the-browser-tests'
