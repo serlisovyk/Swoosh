@@ -33,7 +33,6 @@ const REVIEW_WITH_PHOTOS: OwnReviewCardFragment = {
   photos: ['first', 'second'].map((fileId) => ({
     __typename: 'OwnReviewPhoto' as const,
     fileId,
-    state: 'READY' as const,
     sizes: RUNNER_PHOTO_SIZES.map((size) => ({
       __typename: 'PhotoSize' as const,
       ...size,

@@ -6,7 +6,6 @@ fragment OwnReviewCard on OwnReview {
   createdAt
   photos {
     fileId
-    state
     sizes {
       url
       width

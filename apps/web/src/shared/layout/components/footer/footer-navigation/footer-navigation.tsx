@@ -11,7 +11,7 @@ export function FooterNavigation() {
   }))
 
   return (
-    <nav aria-label="Footer" className={styles.navigation}>
+    <nav aria-label="Footer">
       <Accordion
         items={sections}
         variant="centered"

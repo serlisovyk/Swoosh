@@ -325,7 +325,6 @@ describe('MyReview', () => {
         {
           __typename: 'OwnReviewPhoto',
           fileId: 'a',
-          state: 'READY',
           sizes: RUNNER_PHOTO_SIZES.map((size) => ({
             __typename: 'PhotoSize',
             ...size,
@@ -334,7 +333,6 @@ describe('MyReview', () => {
         {
           __typename: 'OwnReviewPhoto',
           fileId: 'b',
-          state: 'PENDING',
           sizes: [],
         },
       ],
