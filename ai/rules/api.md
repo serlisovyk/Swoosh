@@ -219,8 +219,8 @@ A request goes one way: resolver or controller, service, repository.
 - A token of a secret link is stored as a hash. The one of an order is the exception: it is stored
   as it is, since it opens only what lies in the same row and later letters need it again.
 - Tokens, passwords, cookies and personal data are never logged.
-- Code logs through Nest's `Logger`. The logger censors keys of logged objects, not text: no secret
-  and no input goes into a message.
+- Code logs through Nest's `Logger`. The logger censors keys of logged objects and leaves out the
+  values of a failed query, but does not read text: no secret and no input goes into a message.
 
 ## Access
 
