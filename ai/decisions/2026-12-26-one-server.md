@@ -24,8 +24,8 @@ Rejected:
 
 - When the server is down, the whole API is down, and an update of the API stops it for a few
   seconds.
-- The database is as safe as its backups, which are ours to make. Until they exist nothing valuable
-  belongs there.
+- The database is as safe as its backups, which are ours to make
+  ([their record](2027-01-01-database-copies.md)).
 - certbot gets the certificate, and its renewal has to be scheduled. After a renewal nginx must read
   the certificate again.
 - There is exactly one proxy before the API, so `TRUST_PROXY` is 1. nginx overwrites

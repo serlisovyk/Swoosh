@@ -73,6 +73,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `apps/api/Dockerfile`      | The image of the API; `.dockerignore` is in the root    |
 | `deploy`                   | The API, nginx and PostgreSQL for a server              |
+| `deploy/backup.sh`         | The nightly copy of the database to R2                  |
 | `.../*.dev.yml`            | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
 | `deploy/ansible`           | The set-up of the server, one playbook                  |

@@ -71,3 +71,4 @@ without being asked; the author confirms it.
 - [The text of an article is drawn by one component of `@swoosh/ui`](2026-12-31-article-text-in-ui.md)
 - [A sale counts kept orders, and its day starts at midnight UTC](2027-01-01-kept-orders-and-days.md)
 - [Ansible sets up the server](2027-01-01-ansible.md)
+- [A script on the server copies the database to R2 every night](2027-01-01-database-copies.md)

@@ -29,8 +29,8 @@ Rejected:
 
 - Nothing in `deploy/` depends on the host. A move is the Compose files, a copy of the database and
   one DNS record, so the choice is easy to take back.
-- s-host makes no backups and does not answer for the data. The copies in R2 (MY-952) come before
-  anything valuable.
+- s-host makes no backups and does not answer for the data. The copies in R2
+  ([their record](2027-01-01-database-copies.md)) are the only ones.
 - 2 GB is little for PostgreSQL and the API, which resizes pictures: the image of the host comes
   with 2 GB of swap. If that is not enough, VPSn-2 has 4 GB, and the move to it keeps the system.
 - The data may be deleted five days after the balance runs out.

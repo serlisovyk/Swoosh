@@ -8,6 +8,7 @@ by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
 | `docker-compose.yml`          | nginx, the API, PostgreSQL, and certbot when called                                          |
 | `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
+| `backup.sh`                   | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
 | `.env.example`                | Describes the settings of the server and of a trial; the real values stay out of git         |
 | `.env.terraform.example`      | Describes the keys of Terraform; the real values stay out of git                             |
 | `docker-compose.dev.yml`      | Only for development: the databases and the file storage                                     |
@@ -199,6 +200,69 @@ does not go back with it: a migration that was applied stays.
 
 > **Never run `docker compose down -v` on the server.** `-v` deletes the volumes: the whole database
 > and the certificates.
+
+## Copies of the database
+
+Every night at 02:17 cron runs `backup.sh` on the server. It sends a dump of the database to the R2
+bucket `swoosh-backups`, named by the date and time in UTC. R2 deletes a copy after 30 days.
+
+When a copy fails, the bot of the shop writes to its chat; a good copy sends nothing. A server that
+does not answer can not write, so [UptimeRobot](https://uptimerobot.com) opens
+`https://<API_DOMAIN>/health` from outside and sends a letter when it fails and when it is back. It
+is set up by hand, in its dashboard.
+
+On the server, in `/opt/swoosh`:
+
+```bash
+./backup.sh           # a copy now, for example before a risky change
+journalctl -t backup  # what the copies of the nights wrote
+```
+
+### Try a copy
+
+A copy that was never restored may not be one. Download the newest from the dashboard of Cloudflare,
+R2, `swoosh-backups`, and restore it on your computer, in WSL, into a PostgreSQL of its own:
+
+```bash
+docker.exe run -d --rm --name swoosh-copy -e POSTGRES_USER=swoosh -e POSTGRES_PASSWORD=swoosh postgres:18-alpine
+docker.exe exec swoosh-copy sh -c 'until pg_isready -h 127.0.0.1 -U swoosh; do sleep 1; done'
+docker.exe exec -i swoosh-copy pg_restore -U swoosh -d swoosh --exit-on-error < <copy>.dump
+docker.exe exec swoosh-copy psql -U swoosh -c 'select count(*) from users'
+docker.exe stop swoosh-copy
+```
+
+### Bring a copy back
+
+This replaces the whole database of the server: what was written after the copy is lost. First
+[try the same file](#try-a-copy), then send it from WSL:
+
+```bash
+scp <copy>.dump swoosh@<API_DOMAIN>:/opt/swoosh/copy.dump
+```
+
+On the server, in `/opt/swoosh`, stop the API and keep what is there now, if the database still
+answers:
+
+```bash
+docker compose stop api
+./backup.sh
+```
+
+Then replace the database. Every command waits for the success of the one before it, so the API does
+not start on a broken database:
+
+```bash
+docker compose exec -T postgres dropdb -U swoosh --force --if-exists swoosh &&
+docker compose exec -T postgres createdb -U swoosh swoosh &&
+docker compose exec -T postgres pg_restore -U swoosh -d swoosh --exit-on-error < copy.dump &&
+docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate &&
+docker compose up -d --wait &&
+rm copy.dump
+```
+
+The migrations are for a copy that is older than the API. On a new server, take the certificate as
+in [The first start](#the-first-start), run `docker compose up -d --wait postgres` and go on with
+the last block. The pictures are not in the copy: they stay in their own buckets.
 
 ## Terraform
 
