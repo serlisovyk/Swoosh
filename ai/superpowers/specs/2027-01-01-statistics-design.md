@@ -1,6 +1,6 @@
 # The numbers for the home page of the panel (MY-1025)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 The first task of stage 23 of the [admin panel](2026-12-27-admin-panel-design.md): the API. The
 panel shows the numbers in MY-1026, where the way of drawing charts is chosen. **[author]** marks a
