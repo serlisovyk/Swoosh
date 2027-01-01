@@ -7,6 +7,7 @@ import { CategoriesModule } from '@/modules/catalog/categories'
 import { ProductsModule } from '@/modules/catalog/products'
 import { ReviewsModule } from '@/modules/catalog/reviews'
 import { UsersModule } from '@/modules/identity/users'
+import { PageTitlesModule } from '@/modules/platform/page-titles'
 import { UploadsModule } from '@/modules/platform/uploads'
 import { CartModule } from '@/modules/sales/cart'
 import { OrdersModule } from '@/modules/sales/orders'
@@ -28,6 +29,7 @@ import { LocalServicesModule } from './local-services.module'
     CartModule,
     OrdersModule,
     PromoCodesModule,
+    PageTitlesModule,
   ],
 })
 export class DemoDataModule {}

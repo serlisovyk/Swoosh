@@ -5,5 +5,6 @@ import { PageTitlesRepository } from './page-titles.repository'
 
 @Module({
   providers: [PageTitlesResolver, PageTitlesService, PageTitlesRepository],
+  exports: [PageTitlesService],
 })
 export class PageTitlesModule {}

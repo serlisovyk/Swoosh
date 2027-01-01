@@ -136,4 +136,5 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
 export const TEST_PAGE_TITLE = {
   page: SITE_PAGE.DELIVERY,
   title: 'Getting your pair',
+  description: '',
 }

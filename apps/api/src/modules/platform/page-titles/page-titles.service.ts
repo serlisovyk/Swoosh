@@ -21,7 +21,7 @@ export class PageTitlesService {
 
   updatePageTitle(
     { page, ...changes }: PageTitleInput,
-    author: User,
+    author: User | null,
   ): Promise<PageTitleRow> {
     return this.databaseService.db.transaction(async (transaction) => {
       const locked = await this.pageTitlesRepository.lockPageTitle(

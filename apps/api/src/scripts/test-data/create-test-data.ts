@@ -1,9 +1,8 @@
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
-import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { DatabaseService } from '@/common/database'
-import { pageTitles } from '@/modules/platform/page-titles/page-titles.tables'
+import { PageTitlesService } from '@/modules/platform/page-titles'
 import { DemoDataModule } from '../demo-data/demo-data.module'
 import { describeError } from '../describe-error.utils'
 import { seedDemoData } from '../demo-data/seed-demo-data'
@@ -47,10 +46,7 @@ async function createTestData(): Promise<void> {
 
     await seedDemoData(app, data, password)
 
-    await db
-      .update(pageTitles)
-      .set({ title: TEST_PAGE_TITLE.title })
-      .where(eq(pageTitles.page, TEST_PAGE_TITLE.page))
+    await app.get(PageTitlesService).updatePageTitle(TEST_PAGE_TITLE, null)
   } finally {
     await app.close()
   }
