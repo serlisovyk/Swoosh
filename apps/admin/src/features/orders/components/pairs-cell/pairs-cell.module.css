@@ -17,7 +17,3 @@
   display: flex;
   gap: var(--photo-gap);
 }
-
-.names {
-  display: grid;
-}

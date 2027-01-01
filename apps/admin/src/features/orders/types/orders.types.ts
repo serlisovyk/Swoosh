@@ -31,6 +31,13 @@ export type OrderPaymentInfo = Pick<OrderData, 'status' | 'paymentStatus'>
 
 export type OrderStatusInfo = Pick<OrderData, 'status' | 'deliveryMethod'>
 
+export type NumberedOrder = Pick<OrderRow, 'id' | 'number' | 'createdAt'>
+
+export type NamedPair = Pick<
+  OrderRow['items'][number],
+  'name' | 'color' | 'quantity'
+>
+
 export type PairItem = StaffOrderData['items'][number]
 
 export type OrderAction = (typeof ORDER_ACTION)[keyof typeof ORDER_ACTION]
@@ -108,6 +115,15 @@ export interface OrdersAddress {
 
 export interface OrderCellProps {
   order: OrderRow
+}
+
+export interface NumberCellProps {
+  order: NumberedOrder
+  isFromList?: boolean
+}
+
+export interface PairNamesProps {
+  items: NamedPair[]
 }
 
 export interface StatusCellProps {

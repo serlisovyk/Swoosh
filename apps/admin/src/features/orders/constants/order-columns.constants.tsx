@@ -12,7 +12,7 @@ export const ORDER_COLUMNS: TableColumn<OrderRow>[] = [
     id: 'number',
     header: 'Order',
     isSortable: true,
-    renderCell: (order) => <NumberCell order={order} />,
+    renderCell: (order) => <NumberCell order={order} isFromList />,
   },
   {
     id: 'pairs',

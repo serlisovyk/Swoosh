@@ -5,6 +5,8 @@ export type {
   OrderActionDialogProps,
   OrderActionsProps,
   OrderActionTarget,
+  NumberCellProps,
+  PairNamesProps,
   OrderViewProps,
   OrderCellProps,
   OrderData,
