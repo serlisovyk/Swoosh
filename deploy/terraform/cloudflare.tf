@@ -1,6 +1,7 @@
 locals {
   web_domain   = "swoosh.serlisovyk.dev"
   admin_domain = "admin.swoosh.serlisovyk.dev"
+  api_domain   = "api.swoosh.serlisovyk.dev"
 
   api_buckets = toset([
     cloudflare_r2_bucket.files.name,
@@ -121,6 +122,15 @@ resource "cloudflare_dns_record" "admin" {
   name    = local.admin_domain
   type    = "CNAME"
   content = "b0908a6fb48534f9.vercel-dns-017.com"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "api" {
+  zone_id = var.cloudflare_zone_id
+  name    = local.api_domain
+  type    = "A"
+  content = "176.117.78.173"
   ttl     = 1
   proxied = false
 }
