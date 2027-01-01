@@ -139,7 +139,9 @@ export class ProductsService {
       toPageWindow(input),
     )
 
-    return { items: await this.loadProducts(items), total }
+    const products = await this.loadProducts(items)
+
+    return { items: products, total }
   }
 
   count(query: ProductListQuery): Promise<number> {

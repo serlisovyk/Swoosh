@@ -39,7 +39,9 @@ async function downloadPhoto(path: string, folder: string): Promise<void> {
 
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
-    await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()))
+    const content = await response.arrayBuffer()
+
+    await writeFile(`${file}.part`, Buffer.from(content))
     await rename(`${file}.part`, file)
   } catch (error) {
     throw new Error(

@@ -44,11 +44,17 @@ export class OrderStatusService {
     }
 
     await this.databaseService.db.transaction(async (transaction) => {
-      const isChanged = isCancellation
-        ? await this.cancel(id, author, transaction, reason)
-        : Boolean(await this.move(id, status, author, transaction))
+      if (isCancellation) {
+        const isCancelled = await this.cancel(id, author, transaction, reason)
 
-      if (!isChanged) await this.refuse(id, transaction)
+        if (!isCancelled) await this.refuse(id, transaction)
+
+        return
+      }
+
+      const order = await this.move(id, status, author, transaction)
+
+      if (!order) await this.refuse(id, transaction)
     })
   }
 

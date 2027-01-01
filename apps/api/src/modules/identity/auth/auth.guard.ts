@@ -46,7 +46,8 @@ export class AuthGuard implements CanActivate {
       GqlExecutionContext.create(context).getContext<GraphqlContext>()
 
     const token = readSessionToken(req.headers.cookie)
-    const user = token && (await this.authService.findSessionUser(token))
+
+    const user = await this.authService.findSessionUser(token)
 
     if (!user && isOpen) return true
 

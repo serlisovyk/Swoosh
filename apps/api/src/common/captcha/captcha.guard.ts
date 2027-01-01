@@ -32,7 +32,8 @@ export class CaptchaGuard implements CanActivate {
       signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
     })
 
-    const isAccepted = isTokenAccepted(await response.json())
+    const answer: unknown = await response.json()
+    const isAccepted = isTokenAccepted(answer)
 
     if (!isAccepted) throw new CaptchaException()
 

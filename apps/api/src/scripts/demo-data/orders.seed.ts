@@ -8,6 +8,7 @@ import {
   OrderInput,
   OrdersService,
   OrderStatusService,
+  type Order,
   PAYMENT_METHOD,
 } from '@/modules/sales/orders'
 import { toRequestId } from './demo-data.utils'
@@ -64,6 +65,17 @@ async function createOrder(
   return app.get(OrdersService).create(visitor, input)
 }
 
+async function ensureOrder(
+  app: INestApplicationContext,
+  request: OrderRequest,
+  requestId: string,
+  savedOrder: Order | undefined,
+) {
+  if (savedOrder) return savedOrder
+
+  return createOrder(app, request, requestId)
+}
+
 export async function placeOrder(
   app: INestApplicationContext,
   request: OrderRequest,
@@ -74,8 +86,8 @@ export async function placeOrder(
 
   const requestId = toRequestId([user.email, ...products.map(({ id }) => id)])
 
-  const found = await findOrder(app.get(OrderHistoryService), requestId)
-  const order = found ?? (await createOrder(app, request, requestId))
+  const savedOrder = await findOrder(app.get(OrderHistoryService), requestId)
+  const order = await ensureOrder(app, request, requestId, savedOrder)
 
   if (isCompleted && order.status === ORDER_STATUS.PROCESSING) {
     const status = { status: ORDER_STATUS.COMPLETED }
@@ -83,5 +95,5 @@ export async function placeOrder(
     await app.get(OrderStatusService).change(order.id, status, author)
   }
 
-  return !found
+  return !savedOrder
 }

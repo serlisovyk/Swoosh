@@ -148,7 +148,9 @@ export async function sendOrder(
 
   const [pair = ''] = setCookie.split(';')
 
-  return { body: await response.json(), cookie: pair, setCookie }
+  const body = await response.json()
+
+  return { body, cookie: pair, setCookie }
 }
 
 export async function selectRows(

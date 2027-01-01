@@ -44,10 +44,11 @@ async function createProduct(
   await saveStock(products, seed, created)
 
   const photos = await Promise.all(
-    toPhotos(seed).map(async ({ picture, alt }) => ({
-      fileId: await uploadPhoto(app, readPicture, picture),
-      alt,
-    })),
+    toPhotos(seed).map(async ({ picture, alt }) => {
+      const fileId = await uploadPhoto(app, readPicture, picture)
+
+      return { fileId, alt }
+    }),
   )
 
   const isWithdrawn = seed.isWithdrawn ?? false

@@ -30,7 +30,7 @@ async function findAccount(
 
   if (!id) return
 
-  return (await users.findById(id)) ?? undefined
+  return users.findById(id)
 }
 
 async function ensureAccount(

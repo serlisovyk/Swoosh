@@ -26,16 +26,18 @@ async function createArticle(
 
   if (!created) return false
 
+  const coverFileId = await uploadPhoto(app, readPicture, seed.cover)
   const cover = {
-    fileId: await uploadPhoto(app, readPicture, seed.cover),
+    fileId: coverFileId,
     alt: toAlt(categories, seed.cover),
   }
 
   const photos = await Promise.all(
-    pictures.map(async ({ picture, alt }) => ({
-      fileId: await uploadPhoto(app, readPicture, picture),
-      alt,
-    })),
+    pictures.map(async ({ picture, alt }) => {
+      const fileId = await uploadPhoto(app, readPicture, picture)
+
+      return { fileId, alt }
+    }),
   )
 
   const fileIds = photos.map(({ fileId }) => fileId)

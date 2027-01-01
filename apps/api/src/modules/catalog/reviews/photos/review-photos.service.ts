@@ -22,10 +22,11 @@ export class ReviewPhotosService {
     const rows = await this.reviewPhotosRepository.findPublished(reviewIds)
 
     return Promise.all(
-      rows.map(async ({ id, reviewId, sizes }) => ({
-        reviewId,
-        sizes: await this.photosService.toPrivateSizes(id, sizes),
-      })),
+      rows.map(async ({ id, reviewId, sizes }) => {
+        const signed = await this.photosService.toPrivateSizes(id, sizes)
+
+        return { reviewId, sizes: signed }
+      }),
     )
   }
 
@@ -33,12 +34,11 @@ export class ReviewPhotosService {
     const rows = await this.reviewPhotosRepository.findByReviewIds(reviewIds)
 
     return Promise.all(
-      rows.map(async ({ id, reviewId, fileId, state, sizes }) => ({
-        reviewId,
-        fileId,
-        state,
-        sizes: await this.photosService.toPrivateSizes(id, sizes),
-      })),
+      rows.map(async ({ id, reviewId, fileId, state, sizes }) => {
+        const signed = await this.photosService.toPrivateSizes(id, sizes)
+
+        return { reviewId, fileId, state, sizes: signed }
+      }),
     )
   }
 

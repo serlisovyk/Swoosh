@@ -15,7 +15,9 @@ export async function postQuery(
   variables?: object,
   headers: Record<string, string> = {},
 ): Promise<Response> {
-  return fetch(`${await app.getUrl()}/graphql`, {
+  const url = await app.getUrl()
+
+  return fetch(`${url}/graphql`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...headers },
     body: JSON.stringify({ query, variables }),

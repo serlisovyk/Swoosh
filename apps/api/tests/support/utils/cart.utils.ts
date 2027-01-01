@@ -17,7 +17,9 @@ export async function askCart(
 
   const [pair = ''] = setCookie.split(';')
 
-  return { body: await response.json(), cookie: pair, setCookie }
+  const body = await response.json()
+
+  return { body, cookie: pair, setCookie }
 }
 
 export function addToCart(

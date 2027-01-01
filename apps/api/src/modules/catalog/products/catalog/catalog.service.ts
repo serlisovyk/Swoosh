@@ -28,7 +28,9 @@ export class CatalogService {
       toPageWindow(input),
     )
 
-    return { items: await this.loadCards(items), total }
+    const cards = await this.loadCards(items)
+
+    return { items: cards, total }
   }
 
   async findIdsOnSale(ids: string[]): Promise<string[]> {

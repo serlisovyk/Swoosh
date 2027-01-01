@@ -45,7 +45,9 @@ export class ReviewModerationService {
       toPageWindow(input),
     )
 
-    return { items: await this.loadAdminReviews(items), total }
+    const reviews = await this.loadAdminReviews(items)
+
+    return { items: reviews, total }
   }
 
   async findPageForGuest({
@@ -57,7 +59,9 @@ export class ReviewModerationService {
       toPageWindow(input),
     )
 
-    return { items: await this.loadGuestReviews(items), total }
+    const reviews = await this.loadGuestReviews(items)
+
+    return { items: reviews, total }
   }
 
   async moderate(

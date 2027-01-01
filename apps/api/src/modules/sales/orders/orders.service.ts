@@ -194,9 +194,12 @@ export class OrdersService {
 
     await this.productsService.takeStock(items, transaction)
 
-    const userId =
-      visitor.userId ??
-      (await this.openAccount(input, passwordHash, transaction))
+    const userId = await this.ensureAccountId(
+      visitor,
+      input,
+      passwordHash,
+      transaction,
+    )
 
     const row = toOrderRow(input, shop, {
       userId,
@@ -232,11 +235,14 @@ export class OrdersService {
     return toOrder(saved, hoursByShopId)
   }
 
-  private async openAccount(
+  private async ensureAccountId(
+    { userId }: Visitor,
     input: OrderInput,
     passwordHash: string | undefined,
     transaction: Transaction,
   ): Promise<string | undefined> {
+    if (userId) return userId
+
     if (!passwordHash) return
 
     const account = toNewAccount(input, passwordHash)

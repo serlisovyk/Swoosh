@@ -76,12 +76,19 @@ export class ReviewsService {
     const review = await this.reviewsRepository.findByAuthor(user.id, productId)
 
     if (review) {
-      return { canReview: false, review: await this.loadOwnReview(review) }
+      const ownReview = await this.loadOwnReview(review)
+
+      return { canReview: false, review: ownReview }
     }
 
-    const canReview =
-      (await this.isOnSale(productId)) &&
-      (await this.ordersService.hasCompletedOrderWithProduct(user, productId))
+    const isOnSale = await this.isOnSale(productId)
+
+    if (!isOnSale) return { canReview: false, review: null }
+
+    const canReview = await this.ordersService.hasCompletedOrderWithProduct(
+      user,
+      productId,
+    )
 
     return { canReview, review: null }
   }

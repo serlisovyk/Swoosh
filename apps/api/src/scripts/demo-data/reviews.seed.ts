@@ -29,7 +29,9 @@ async function findProducts(
 
   for (const name of names) {
     try {
-      found.set(name, await products.findBySlug(toSlug(name)))
+      const product = await products.findBySlug(toSlug(name))
+
+      found.set(name, product)
     } catch (error) {
       if (!(error instanceof NotFoundException)) throw error
     }

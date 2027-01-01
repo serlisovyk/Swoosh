@@ -121,7 +121,9 @@ export class JobsService
       if (cron) await this.boss.schedule(name, cron)
     }
 
-    for (const { name } of await this.boss.getSchedules()) {
+    const schedules = await this.boss.getSchedules()
+
+    for (const { name } of schedules) {
       const isScheduled = this.definitions.some(
         (definition) => definition.name === name && definition.cron,
       )

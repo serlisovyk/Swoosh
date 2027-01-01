@@ -167,7 +167,9 @@ export async function placeOnlineOrder(
 
   if (!row) throw new Error('No order was made')
 
-  return { ...row, requestId, token: await findToken(app, row.id) }
+  const token = await findToken(app, row.id)
+
+  return { ...row, requestId, token }
 }
 
 export function payOrder(
