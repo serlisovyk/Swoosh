@@ -32,15 +32,15 @@ export type CatalogContentProps = CatalogScreenProps
 
 export type CatalogSearchParams = Record<string, string | string[] | undefined>
 
+type CatalogListName = 'sizes' | 'colors' | 'materials'
+
+export type CatalogChanges = Partial<Omit<CatalogAddress, 'section' | 'page'>>
+
 export interface CatalogSection {
   title: string
   path: string
   filter: CatalogFilter
 }
-
-type CatalogListName = 'sizes' | 'colors' | 'materials'
-
-export type CatalogChanges = Partial<Omit<CatalogAddress, 'section' | 'page'>>
 
 export interface SortOption {
   value: CatalogSort

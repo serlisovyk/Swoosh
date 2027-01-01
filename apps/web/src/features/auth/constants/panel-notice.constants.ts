@@ -1,13 +1,13 @@
 import { ROUTES } from '@/shared/config'
 import type { PanelNoticeProps } from '../types'
 
+const ACCOUNT_LINK_REASONS =
+  'It has been used, has expired, was replaced by a newer one or was sent to another account.'
+
 const DEAD_LINK: PanelNoticeProps = {
   title: 'The link no longer works',
   text: 'It has been used, has expired or was replaced by a newer one.',
 }
-
-const ACCOUNT_LINK_REASONS =
-  'It has been used, has expired, was replaced by a newer one or was sent to another account.'
 
 export const RESET_LETTER_SENT: PanelNoticeProps = {
   icon: 'mail',

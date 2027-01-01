@@ -2,9 +2,9 @@ import { ERROR_CODE } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 import type { SizeTableRow } from '../types'
 
-export const SIMILAR_PRODUCTS_MAX = 12
-
 export const PRODUCT_DETAILS_ID = 'product-details'
+
+export const SIMILAR_PRODUCTS_MAX = 12
 
 export const NO_PRODUCT_CODES: string[] = [
   ERROR_CODE.NOT_FOUND,

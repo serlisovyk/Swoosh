@@ -11,6 +11,10 @@ import type {
 
 export const SEARCH_PAGE_NAME = 'Catalog search'
 
+export const DEFAULT_SORT: CatalogSort = 'newest'
+
+export const SEARCH_SORT: CatalogSort = 'relevance'
+
 export const PAGE_NUMBER_PATTERN = /^[1-9]\d*$/
 
 export const SIZE_FILTER_PATTERN = /^[1-9]\d(\.[1-9])?$/
@@ -20,10 +24,6 @@ export const PRICE_FILTER_PATTERN = /^(0|[1-9]\d*)$/
 export const DEFAULT_PAGE_SIZE = 18
 
 export const FILTER_VALUES_MAX = 50
-
-export const DEFAULT_SORT: CatalogSort = 'newest'
-
-export const SEARCH_SORT: CatalogSort = 'relevance'
 
 export const PAGE_SIZES = [9, 12, DEFAULT_PAGE_SIZE, 24]
 
