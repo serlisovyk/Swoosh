@@ -24,6 +24,12 @@ export function Dialog({
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     if (!onCloseRequest || event.key !== 'Escape') return
 
+    const isOwn =
+      event.target instanceof Element &&
+      event.target.closest('dialog') === event.currentTarget
+
+    if (event.defaultPrevented || !isOwn) return
+
     event.preventDefault()
     onCloseRequest()
   }

@@ -3,6 +3,8 @@ import { beforeAll, describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { installDialogStubs } from '@ui/tests/utils/dialog'
+import { installPopoverStubs } from '@ui/tests/utils/popover'
+import { Select } from '../select'
 import { Dialog } from './dialog'
 
 function renderOpenDialog() {
@@ -39,6 +41,8 @@ function renderGuardedDialog() {
 
 describe('Dialog', () => {
   beforeAll(installDialogStubs)
+
+  beforeAll(installPopoverStubs)
 
   test('is not shown while it is closed', () => {
     render(
@@ -165,6 +169,51 @@ describe('Dialog', () => {
 
     expect(isDefault).toBe(false)
     expect(handleRequest).toHaveBeenCalledTimes(1)
+  })
+
+  test('leaves Escape to what handled it inside', () => {
+    const handleRequest = jest.fn()
+
+    render(
+      <Dialog
+        title="Review"
+        isOpen
+        onClose={jest.fn()}
+        onCloseRequest={handleRequest}
+      >
+        <Select label="Size" options={[{ value: '42', label: '42' }]} />
+      </Dialog>,
+    )
+
+    const size = screen.getByRole('combobox', { name: 'Size' })
+
+    fireEvent.click(size)
+    fireEvent.keyDown(size, { key: 'Escape' })
+
+    expect(handleRequest).not.toHaveBeenCalled()
+  })
+
+  test('leaves Escape to a window inside it', () => {
+    const handleRequest = jest.fn()
+
+    render(
+      <Dialog
+        title="Review"
+        isOpen
+        onClose={jest.fn()}
+        onCloseRequest={handleRequest}
+      >
+        <Dialog title="Rules" isOpen onClose={jest.fn()}>
+          <p>Be kind</p>
+        </Dialog>
+      </Dialog>,
+    )
+
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Rules' }), {
+      key: 'Escape',
+    })
+
+    expect(handleRequest).not.toHaveBeenCalled()
   })
 
   test('only reports the backdrop when it is asked to close by request', () => {
