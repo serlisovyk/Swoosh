@@ -97,6 +97,32 @@ resource "cloudflare_r2_bucket_lifecycle" "api" {
   ]
 }
 
+resource "cloudflare_r2_bucket_lifecycle" "database_copies" {
+  account_id  = var.cloudflare_account_id
+  bucket_name = cloudflare_r2_bucket.database_copies.name
+
+  rules = [
+    {
+      id         = "Default Multipart Abort Rule"
+      enabled    = true
+      conditions = { prefix = "" }
+
+      abort_multipart_uploads_transition = {
+        condition = { type = "Age", max_age = 7 * 24 * 60 * 60 }
+      }
+    },
+    {
+      id         = "Old copies deleting"
+      enabled    = true
+      conditions = { prefix = "" }
+
+      delete_objects_transition = {
+        condition = { type = "Age", max_age = 30 * 24 * 60 * 60 }
+      }
+    },
+  ]
+}
+
 resource "cloudflare_turnstile_widget" "shop" {
   account_id = var.cloudflare_account_id
   name       = "swoosh"
