@@ -12,6 +12,6 @@
 }
 
 .card {
-  composes: ratio from '@/features/blog/styles/card-ratio.module.css';
+  composes: ratio from '@/shared/styles/card-ratio.module.css';
   min-height: var(--article-card-height);
 }

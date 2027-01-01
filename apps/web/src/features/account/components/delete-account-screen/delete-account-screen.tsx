@@ -1,14 +1,14 @@
 import { Heading } from '@swoosh/ui'
+import { sectionHeading } from '@/shared/styles'
 import { DELETED_DATA } from '../../constants'
 import { DeleteAccountForm } from './delete-account-form'
 import formStyles from '../../styles/form.module.css'
 import styles from './delete-account-screen.module.css'
-import headingStyles from '@/shared/styles/section-heading.module.css'
 
 export function DeleteAccountScreen() {
   return (
     <div className={formStyles.screen}>
-      <Heading level={2} className={headingStyles.sectionHeading}>
+      <Heading level={2} className={sectionHeading.sectionHeading}>
         Delete account
       </Heading>
       <div className={formStyles.panel}>

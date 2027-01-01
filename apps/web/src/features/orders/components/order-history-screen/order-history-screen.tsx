@@ -3,9 +3,9 @@
 import { Heading } from '@swoosh/ui'
 import { EmailNotice } from '@/features/account'
 import { useSession } from '@/shared/session'
+import { sectionHeading } from '@/shared/styles'
 import { OrderHistoryContent } from '../order-history-content'
 import styles from '../../styles/order-section.module.css'
-import headingStyles from '@/shared/styles/section-heading.module.css'
 
 export function OrderHistoryScreen() {
   const { user } = useSession()
@@ -14,7 +14,7 @@ export function OrderHistoryScreen() {
 
   return (
     <div className={styles.section}>
-      <Heading level={2} className={headingStyles.sectionHeading}>
+      <Heading level={2} className={sectionHeading.sectionHeading}>
         Order history
       </Heading>
       {!user.emailConfirmedAt && (

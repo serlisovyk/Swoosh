@@ -1,5 +1,5 @@
 .card {
-  composes: ratio from '@/features/blog/styles/card-ratio.module.css';
+  composes: ratio from '@/shared/styles/card-ratio.module.css';
 
   --card-padding: 20px;
   --card-gap: 20px;

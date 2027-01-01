@@ -2,13 +2,13 @@
 
 import { useRef } from 'react'
 import { Heading, LoadFailure, useOpen } from '@swoosh/ui'
+import { sectionHeading } from '@/shared/styles'
 import { useMyAddressQuery, useUpdateAddressMutation } from '../../queries'
 import { AccountSkeleton } from '../account-skeleton'
 import { AddressForm } from './address-form'
 import { EmptyAddress } from './empty-address'
 import { SavedAddress } from './saved-address'
 import styles from '../../styles/form.module.css'
-import headingStyles from '@/shared/styles/section-heading.module.css'
 
 export function AddressScreen() {
   const { address, isLoading, errorMessage, retry } = useMyAddressQuery()
@@ -45,7 +45,7 @@ export function AddressScreen() {
     <div className={styles.screen}>
       <Heading
         level={2}
-        className={headingStyles.sectionHeading}
+        className={sectionHeading.sectionHeading}
         ref={headingRef}
         tabIndex={-1}
       >

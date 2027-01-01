@@ -1,5 +1,5 @@
 .page {
-  composes: container from './container.module.css';
+  composes: container from '@/shared/styles/container.module.css';
 
   --page-spacing: 16px 64px;
   --page-gap: 24px;
