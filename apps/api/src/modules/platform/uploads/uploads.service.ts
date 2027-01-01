@@ -5,7 +5,7 @@ import {
   NotFoundException,
   type HttpException,
 } from '@nestjs/common'
-import type { Transaction } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import { JobsService } from '@/common/jobs'
 import { StorageService } from '@/common/storage'
 import { ValidationException } from '@/common/validation'
@@ -20,6 +20,7 @@ import {
   FILE_NOT_FOUND_MESSAGE,
   FILE_STATE,
   IMAGE_SIGNATURE_LENGTH,
+  OWNER_UNUSED_FILES_MAX,
 } from './uploads.constants'
 import type { FileRow, NewFileRow } from './uploads.types'
 
@@ -28,6 +29,7 @@ export class UploadsService {
   constructor(
     private readonly uploadsRepository: UploadsRepository,
     private readonly storageService: StorageService,
+    private readonly databaseService: DatabaseService,
     jobsService: JobsService,
   ) {
     jobsService.register({
@@ -207,11 +209,22 @@ export class UploadsService {
   ): Promise<FileRow> {
     if (!ownerId) return this.uploadsRepository.insert(row)
 
-    const file = await this.uploadsRepository.insertWithinLimit(row, ownerId)
+    return this.databaseService.db.transaction(async (transaction) => {
+      await this.uploadsRepository.lockOwner(ownerId, transaction)
 
-    if (!file) throw new ConflictException('Too many unused files')
+      const unusedCount = await this.uploadsRepository.countUnused(
+        ownerId,
+        transaction,
+      )
 
-    return file
+      if (unusedCount >= OWNER_UNUSED_FILES_MAX) {
+        throw new ConflictException('Too many unused files')
+      }
+
+      const privateRow = { ...row, ownerId, isPrivate: true }
+
+      return this.uploadsRepository.insert(privateRow, transaction)
+    })
   }
 
   private async findFile(id: string): Promise<FileRow> {

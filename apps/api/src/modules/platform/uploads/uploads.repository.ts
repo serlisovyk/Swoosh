@@ -6,11 +6,7 @@ import {
   requireInsertedRow,
 } from '@/common/database'
 import { files } from './uploads.tables'
-import {
-  ABANDONED_FILES_LIMIT,
-  FILE_STATE,
-  OWNER_UNUSED_FILES_MAX,
-} from './uploads.constants'
+import { ABANDONED_FILES_LIMIT, FILE_STATE } from './uploads.constants'
 import type { FileRow, NewFileRow } from './uploads.types'
 
 @Injectable()
@@ -25,24 +21,19 @@ export class UploadsRepository {
     return requireInsertedRow(rows, 'file')
   }
 
-  insertWithinLimit(
-    row: NewFileRow,
-    ownerId: string,
-  ): Promise<FileRow | undefined> {
-    return this.databaseService.db.transaction(async (transaction) => {
-      await transaction.execute(
-        sql`select pg_advisory_xact_lock(hashtextextended(${ownerId}, 0))`,
-      )
+  async lockOwner(ownerId: string, transaction: Transaction): Promise<void> {
+    await transaction.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${ownerId}, 0))`,
+    )
+  }
 
-      const unused = await transaction.$count(
-        files,
-        and(eq(files.ownerId, ownerId), ne(files.state, FILE_STATE.USED)),
-      )
+  countUnused(ownerId: string, transaction: Transaction): Promise<number> {
+    const isUnusedOfOwner = and(
+      eq(files.ownerId, ownerId),
+      ne(files.state, FILE_STATE.USED),
+    )
 
-      if (unused >= OWNER_UNUSED_FILES_MAX) return
-
-      return this.insert({ ...row, ownerId, isPrivate: true }, transaction)
-    })
+    return transaction.$count(files, isUnusedOfOwner)
   }
 
   async findById(id: string): Promise<FileRow | undefined> {
