@@ -42,3 +42,21 @@ export function subscribeToasts(listener: () => void) {
 export function getToasts() {
   return messages
 }
+
+export function subscribeToOpenDialogs(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+
+  observer.observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributeFilter: ['open'],
+  })
+
+  return () => observer.disconnect()
+}
+
+export function getToastHost() {
+  const dialogs = document.querySelectorAll<HTMLElement>('dialog[open]')
+
+  return dialogs[dialogs.length - 1] ?? document.body
+}

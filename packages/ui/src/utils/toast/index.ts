@@ -1,1 +1,8 @@
-export { dismissToast, getToasts, subscribeToasts, toast } from './toast.utils'
+export {
+  dismissToast,
+  getToastHost,
+  getToasts,
+  subscribeToasts,
+  subscribeToOpenDialogs,
+  toast,
+} from './toast.utils'

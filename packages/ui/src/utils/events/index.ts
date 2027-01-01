@@ -1,1 +1,1 @@
-export { preventDefault } from './events.utils'
+export { preventDefault, subscribeToVisibility } from './events.utils'

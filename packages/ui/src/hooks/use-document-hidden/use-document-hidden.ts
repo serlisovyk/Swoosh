@@ -1,14 +1,9 @@
 import { useSyncExternalStore } from 'react'
-
-function subscribe(onChange: () => void) {
-  document.addEventListener('visibilitychange', onChange)
-
-  return () => document.removeEventListener('visibilitychange', onChange)
-}
+import { subscribeToVisibility } from '@ui/utils'
 
 export function useDocumentHidden() {
   return useSyncExternalStore(
-    subscribe,
+    subscribeToVisibility,
     () => document.hidden,
     () => false,
   )

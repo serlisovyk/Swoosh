@@ -1,7 +1,7 @@
 export { localStore, sessionStore } from './browser-storage'
 export { joinClassNames } from './class-names'
 export { getControlAria, getControlPlaceholder, getErrorId } from './field'
-export { preventDefault } from './events'
+export { preventDefault, subscribeToVisibility } from './events'
 export { getIconNames } from './icon-names'
 export { cleanPhoneInput, removePhoneSeparators } from './phone'
 export { saveScrollbarWidth } from './scrollbar'
@@ -9,7 +9,14 @@ export { clampQuantity, resolveQuantity } from './quantity'
 export { getSliderPosition, readSliderStops } from './slider'
 export { getNearbyPages, getPageSlots } from './pagination'
 export { getTabIndexForKey } from './tabs'
-export { dismissToast, getToasts, subscribeToasts, toast } from './toast'
+export {
+  dismissToast,
+  getToastHost,
+  getToasts,
+  subscribeToasts,
+  subscribeToOpenDialogs,
+  toast,
+} from './toast'
 export {
   areSameRanges,
   fitRange,
