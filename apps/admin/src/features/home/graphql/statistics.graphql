@@ -1,0 +1,16 @@
+query Statistics($days: Int!) {
+  statistics(days: $days) {
+    days {
+      date
+      orderCount
+      revenue
+      requestCount
+    }
+    totals {
+      ...StatisticsSums
+    }
+    previousTotals {
+      ...StatisticsSums
+    }
+  }
+}

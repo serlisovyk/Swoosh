@@ -44,10 +44,12 @@ export interface LinkTab {
 export interface LinkTabsProps {
   'aria-label': string
   tabs: LinkTab[]
+  shouldKeepScroll?: boolean
 }
 
 export interface LinkTabItemProps {
   tab: LinkTab
+  shouldKeepScroll: boolean
 }
 
 export interface SearchFieldProps extends Pick<

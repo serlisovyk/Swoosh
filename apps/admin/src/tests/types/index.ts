@@ -1,6 +1,7 @@
 export type {
   ApiAnswer,
   ApiCall,
+  StatisticsAnswerParts,
   ColorStocks,
   JournalOverrides,
   LeadOverrides,

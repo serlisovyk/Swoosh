@@ -52,3 +52,10 @@ export interface SearchAnswerParts {
   products?: object[] | null
   totals?: Record<string, number>
 }
+
+export interface StatisticsAnswerParts {
+  days?: number
+  today?: Record<string, number>
+  totals?: Record<string, number>
+  previousTotals?: Record<string, number>
+}

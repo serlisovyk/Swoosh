@@ -1,0 +1,5 @@
+fragment StatisticsSums on StatisticsTotals {
+  orderCount
+  revenue
+  requestCount
+}

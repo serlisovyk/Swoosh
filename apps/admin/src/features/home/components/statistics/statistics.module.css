@@ -1,0 +1,17 @@
+.statistics {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.announcement {
+  composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
+}
+
+.note {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}

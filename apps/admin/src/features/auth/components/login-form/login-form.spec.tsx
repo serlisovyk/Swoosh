@@ -15,6 +15,7 @@ mockTurnstile()
 
 const {
   createAttentionAnswer,
+  createStatisticsAnswer,
   createOrdersAnswer,
   createRefusal,
   createUserAnswer,
@@ -35,6 +36,8 @@ function stubSignIn(loginAnswer: ApiAnswer = { data: { login: USER } }) {
       return createOrdersAnswer({ total: 100 })
 
     if (operationName === 'Attention') return createAttentionAnswer()
+
+    if (operationName === 'Statistics') return createStatisticsAnswer()
 
     return createRefusal('UNAUTHORIZED')
   })

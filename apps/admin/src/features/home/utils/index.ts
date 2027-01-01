@@ -1,1 +1,6 @@
 export { toCountedLines } from './attention-lines'
+export { toComparisonText } from './comparison'
+export { toDayRows } from './day-rows'
+export { toDayLabel, toDayTitle } from './day-title'
+export { toMetricViews } from './metrics'
+export { readPeriod, toPeriodTabs } from './period'

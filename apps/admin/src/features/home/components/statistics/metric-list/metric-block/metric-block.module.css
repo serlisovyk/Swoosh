@@ -1,0 +1,31 @@
+.metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+
+  & > p {
+    margin: 0;
+  }
+}
+
+h3.label {
+  --heading-size: var(--font-size-medium);
+  --heading-line-height: var(--line-height-medium);
+  --heading-weight: var(--font-weight-medium);
+}
+
+.total {
+  font-size: var(--font-size-extra-large);
+  font-weight: var(--font-weight-medium);
+}
+
+.comparison {
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}
+
+.empty {
+  padding-block: 24px;
+  color: var(--color-dark-grey);
+}

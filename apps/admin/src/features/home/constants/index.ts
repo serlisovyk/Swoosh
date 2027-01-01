@@ -4,3 +4,18 @@ export {
   ATTENTION_TITLE,
   NOTHING_WAITS_TEXT,
 } from './attention.constants'
+export {
+  COUNT_FORMAT,
+  DAY_COLUMNS,
+  DAY_FORMAT,
+  DAYS_NOTE,
+  DEFAULT_PERIOD,
+  METRICS,
+  PERIOD_LABEL,
+  PERIOD_OPTIONS,
+  STATISTICS_HEADING_ID,
+  STATISTICS_TITLE,
+  TABLE_LABEL,
+  TABLE_SUMMARY,
+  TODAY_NOTE,
+} from './statistics.constants'
