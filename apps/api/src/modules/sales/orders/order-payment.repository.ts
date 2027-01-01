@@ -20,14 +20,14 @@ export class OrderPaymentRepository {
       lte(orders.createdAt, createdBefore),
     )
 
-    const found = await this.databaseService.db
+    const unpaidOrders = await this.databaseService.db
       .select({ id: orders.id })
       .from(orders)
       .where(isUnpaidInTime)
       .orderBy(asc(orders.createdAt), asc(orders.id))
       .limit(limit)
 
-    return found.map(({ id }) => id)
+    return unpaidOrders.map(({ id }) => id)
   }
 
   async findRefundingIds(before: Date, limit: number): Promise<string[]> {
@@ -36,14 +36,14 @@ export class OrderPaymentRepository {
       lte(orders.paymentStatusCheckedAt, before),
     )
 
-    const found = await this.databaseService.db
+    const refundingOrders = await this.databaseService.db
       .select({ id: orders.id })
       .from(orders)
       .where(isDue)
       .orderBy(asc(orders.paymentStatusCheckedAt), asc(orders.id))
       .limit(limit)
 
-    return found.map(({ id }) => id)
+    return refundingOrders.map(({ id }) => id)
   }
 
   async savePaymentStatus(

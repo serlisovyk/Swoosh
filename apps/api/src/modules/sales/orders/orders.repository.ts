@@ -173,12 +173,12 @@ export class OrdersRepository {
   }
 
   async exists(id: string, transaction: Transaction): Promise<boolean> {
-    const found = await transaction
+    const matchingOrders = await transaction
       .select({ id: orders.id })
       .from(orders)
       .where(eq(orders.id, id))
 
-    return found.length > 0
+    return matchingOrders.length > 0
   }
 
   async saveNote(
@@ -215,14 +215,14 @@ export class OrdersRepository {
       eq(orderItems.productId, productId),
     )
 
-    const found = await this.databaseService.db
+    const completedOrders = await this.databaseService.db
       .select({ id: orders.id })
       .from(orders)
       .innerJoin(orderItems, eq(orderItems.orderId, orders.id))
       .where(isCompletedWithProduct)
       .limit(1)
 
-    return found.length > 0
+    return completedOrders.length > 0
   }
 
   async insert(

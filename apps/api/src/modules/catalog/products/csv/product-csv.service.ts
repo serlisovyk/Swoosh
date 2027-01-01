@@ -26,12 +26,12 @@ export class ProductCsvService {
     input: AdminProductsCsvInput,
     separator: CsvSeparator,
   ): Promise<string> {
-    const data = await this.databaseService.db.transaction(
+    const csvData = await this.databaseService.db.transaction(
       (transaction) => this.readAll(input, transaction),
       SNAPSHOT_READ,
     )
 
-    return toProductsCsv(data, separator)
+    return toProductsCsv(csvData, separator)
   }
 
   private async readAll(

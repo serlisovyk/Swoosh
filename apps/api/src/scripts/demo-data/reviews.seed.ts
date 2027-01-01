@@ -26,19 +26,19 @@ async function findProducts(
   names: string[],
 ): Promise<Map<string, Product>> {
   const products = app.get(ProductsService)
-  const found = new Map<string, Product>()
+  const productByName = new Map<string, Product>()
 
   for (const name of names) {
     try {
       const product = await products.findBySlug(toSlug(name))
 
-      found.set(name, product)
+      productByName.set(name, product)
     } catch (error) {
       if (!(error instanceof NotFoundException)) throw error
     }
   }
 
-  return found
+  return productByName
 }
 
 async function uploadReviewPhotos(
@@ -82,11 +82,16 @@ async function publish(
     pageSize: MAX_PAGE_SIZE,
   })
 
-  const found = items.find((review) => review.id === id)
+  const pendingReview = items.find((review) => review.id === id)
 
-  if (!found) throw new Error(`No pending review ${id}`)
+  if (!pendingReview) throw new Error(`No pending review ${id}`)
 
-  await reviews.moderate(id, found.version, REVIEW_STATUS.PUBLISHED, admin)
+  await reviews.moderate(
+    id,
+    pendingReview.version,
+    REVIEW_STATUS.PUBLISHED,
+    admin,
+  )
 }
 
 async function createReview(
@@ -132,7 +137,7 @@ async function seedAccountReviews(
   readPicture: ReadPicture,
 ): Promise<number> {
   const reviews = app.get(ReviewsService)
-  const found = await findProducts(
+  const productByName = await findProducts(
     app,
     seeds.map(({ product }) => product),
   )
@@ -140,7 +145,7 @@ async function seedAccountReviews(
   const unordered: Product[] = []
 
   for (const seed of seeds) {
-    const product = found.get(seed.product)
+    const product = productByName.get(seed.product)
 
     if (!product) continue
 
@@ -221,12 +226,12 @@ export async function seedCustomerOrders(
   let count = 0
 
   for (const { names, isCompleted } of orders) {
-    const found = await findProducts(app, names)
+    const productByName = await findProducts(app, names)
 
     const isCreated = await placeOrder(app, {
       user: customer,
       person: data.customer,
-      products: [...found.values()],
+      products: [...productByName.values()],
       author: admin,
       isCompleted,
     })

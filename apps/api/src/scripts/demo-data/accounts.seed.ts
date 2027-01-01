@@ -39,9 +39,9 @@ async function ensureAccount(
   role: UserRole,
   password: string | undefined,
 ): Promise<User> {
-  const found = await findAccount(users, person)
+  const account = await findAccount(users, person)
 
-  if (found) return found
+  if (account) return account
 
   if (!password) {
     throw new Error('Set DEMO_PASSWORD, from 6 to 128 characters')

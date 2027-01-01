@@ -85,11 +85,11 @@ export class AuthService {
   }
 
   async login({ email, password }: LoginInput): Promise<SignIn> {
-    const found = await this.usersService.findByPassword(email, password)
+    const account = await this.usersService.findByPassword(email, password)
 
-    if (!found) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
+    if (!account) throw new UnauthorizedException(WRONG_CREDENTIALS_MESSAGE)
 
-    const { passwordHash, ...user } = found
+    const { passwordHash, ...user } = account
     const { id: userId } = user
 
     return this.databaseService.db.transaction(async (transaction) => {

@@ -70,13 +70,13 @@ export function toArticleText(paragraphs: string[], fileIds: string[]): string {
 }
 
 export function toAlt(categories: CategorySeed[], picture: string): string {
-  const found = categories
+  const photoOfPicture = categories
     .flatMap(({ products }) => products.flatMap((product) => toPhotos(product)))
     .find((photo) => photo.picture === picture)
 
-  if (!found) throw new Error(`No product has the photo ${picture}`)
+  if (!photoOfPicture) throw new Error(`No product has the photo ${picture}`)
 
-  return found.alt
+  return photoOfPicture.alt
 }
 
 export function toRequestId(parts: string[]): string {

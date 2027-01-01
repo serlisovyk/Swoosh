@@ -232,19 +232,19 @@ export class UsersService {
     email: string,
     password: string,
   ): Promise<UserWithPasswordHash | undefined> {
-    const found = await this.usersRepository.findByEmail(email)
+    const user = await this.usersRepository.findByEmail(email)
 
-    if (!found) {
+    if (!user) {
       await hash(password)
 
       return
     }
 
-    const isCorrect = await verify(found.passwordHash, password)
+    const isCorrect = await verify(user.passwordHash, password)
 
     if (!isCorrect) return
 
-    return found
+    return user
   }
 
   lockPasswordHash(

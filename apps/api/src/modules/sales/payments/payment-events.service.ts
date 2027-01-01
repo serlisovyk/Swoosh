@@ -57,9 +57,11 @@ export class PaymentEventsService {
   async complete(session: CheckoutSession): Promise<void> {
     if (session.payment_status !== STRIPE_PAYMENT_STATUS.PAID) return
 
-    const found = await this.paymentsRepository.findBySessionId(session.id)
+    const knownPayment = await this.paymentsRepository.findBySessionId(
+      session.id,
+    )
 
-    if (!found) {
+    if (!knownPayment) {
       this.logger.warn('A payment came for an unknown session')
 
       return
@@ -67,12 +69,12 @@ export class PaymentEventsService {
 
     await this.databaseService.db.transaction(async (transaction) => {
       const order = await this.orderPaymentService.lock(
-        found.orderId,
+        knownPayment.orderId,
         transaction,
       )
 
       const payment = await this.paymentsRepository.findById(
-        found.id,
+        knownPayment.id,
         transaction,
       )
 
