@@ -22,6 +22,8 @@ form.form {
 }
 
 .recoveryLink {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
   --link-padding: 10px;
 
   padding: var(--link-padding);
@@ -34,10 +36,5 @@ form.form {
 
   &:hover {
     text-decoration: underline;
-  }
-
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-dark-black);
-    outline-offset: var(--focus-ring-width);
   }
 }

@@ -1,4 +1,6 @@
 .link {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
   --size-side: 40px;
 
   box-sizing: border-box;
@@ -17,10 +19,5 @@
 
   &[aria-current='true'] {
     border-color: var(--color-dark-black);
-  }
-
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-dark-black);
-    outline-offset: var(--focus-ring-width);
   }
 }
