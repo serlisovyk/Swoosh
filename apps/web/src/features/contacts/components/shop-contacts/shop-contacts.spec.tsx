@@ -1,11 +1,12 @@
-import { describe, expect, jest, test } from '@jest/globals'
+import { beforeEach, describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { SHOP_EMAIL, SHOP_PHONE } from '@swoosh/shared'
 import type { getDelivery } from '@/features/delivery'
-import { DELIVERY } from '@/tests/constants'
+import { DELIVERY, SHOP_CONTACTS } from '@/tests/constants'
 import { mockNextImage } from '@/tests/utils'
+import type { getShopContacts } from '../../api'
 
 const readDelivery = jest.fn<typeof getDelivery>()
+const readContacts = jest.fn<typeof getShopContacts>()
 
 await mockNextImage()
 
@@ -13,6 +14,10 @@ HTMLElement.prototype.scrollIntoView = () => {}
 
 jest.unstable_mockModule('@/features/delivery', () => ({
   getDelivery: readDelivery,
+}))
+
+jest.unstable_mockModule('../../api', () => ({
+  getShopContacts: readContacts,
 }))
 
 const { ShopContacts } = await import('./shop-contacts')
@@ -39,6 +44,8 @@ function getLink(name: string) {
 }
 
 describe('ShopContacts', () => {
+  beforeEach(() => void readContacts.mockResolvedValue(SHOP_CONTACTS))
+
   test('has a tab for each shop, the first one open', async () => {
     await renderShops()
 
@@ -57,11 +64,11 @@ describe('ShopContacts', () => {
     await renderShops()
 
     const panel = within(screen.getByRole('tabpanel'))
-    const phone = panel.getByRole('link', { name: SHOP_PHONE })
-    const email = panel.getByRole('link', { name: SHOP_EMAIL })
+    const phone = panel.getByRole('link', { name: SHOP_CONTACTS.phone })
+    const email = panel.getByRole('link', { name: SHOP_CONTACTS.email })
 
-    expect(phone.getAttribute('href')).toBe(`tel:${SHOP_PHONE}`)
-    expect(email.getAttribute('href')).toBe(`mailto:${SHOP_EMAIL}`)
+    expect(phone.getAttribute('href')).toBe('tel:+15550147000')
+    expect(email.getAttribute('href')).toBe('mailto:shop@example.com')
     expect(panel.getByRole('link', { name: 'Instagram' })).toBeDefined()
   })
 
@@ -95,9 +102,38 @@ describe('ShopContacts', () => {
     render(await ShopContacts())
 
     expect(screen.getByText(/shops could not be loaded/)).toBeDefined()
-    expect(getLink(SHOP_PHONE)).toBeDefined()
-    expect(getLink(SHOP_EMAIL)).toBeDefined()
+    expect(getLink(SHOP_CONTACTS.phone)).toBeDefined()
+    expect(getLink(SHOP_CONTACTS.email)).toBeDefined()
     expect(screen.queryByRole('tab')).toBeNull()
     expect(screen.queryByRole('link', { name: /on the map/ })).toBeNull()
+  })
+
+  test('says that the phone and the email could not be loaded', async () => {
+    readContacts.mockResolvedValue(undefined)
+
+    await renderShops()
+
+    const panel = screen.getByRole('tabpanel')
+
+    expect(
+      within(panel).getByText(
+        'The phone and the email could not be loaded right now. Please try again later.',
+      ),
+    ).toBeDefined()
+    expect(screen.queryByText('Phone:')).toBeNull()
+    expect(screen.queryByText('Email:')).toBeNull()
+    expect(getLink('Instagram')).toBeDefined()
+    expect(panel.textContent).toContain('1 Harbor Road')
+  })
+
+  test('says both when nothing can be read', async () => {
+    readDelivery.mockResolvedValue(undefined)
+    readContacts.mockResolvedValue(undefined)
+
+    render(await ShopContacts())
+
+    expect(screen.getByText(/shops could not be loaded/)).toBeDefined()
+    expect(screen.getByText(/email could not be loaded/)).toBeDefined()
+    expect(getLink('Instagram')).toBeDefined()
   })
 })

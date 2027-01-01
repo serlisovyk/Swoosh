@@ -39,16 +39,8 @@
   }
 }
 
-.phone {
-  composes: focusRing from '@ui/styles/interaction.module.css';
-  font-size: var(--font-size-medium);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-dark-black);
-  text-decoration: none;
-}
-
-.email {
-  composes: focusRing from '@ui/styles/interaction.module.css';
-  color: var(--color-light-black);
-  text-decoration: underline;
+.unavailable {
+  @media (768px <= width < 1200px) {
+    text-align: center;
+  }
 }

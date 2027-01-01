@@ -1,13 +1,17 @@
 import { Tabs } from '@swoosh/ui'
 import { getDelivery } from '@/features/delivery'
+import { getShopContacts } from '../../api'
 import { ShopPanel } from '../shop-panel'
 import { ShopsUnavailable } from './shops-unavailable'
 import styles from './shop-contacts.module.css'
 
 export async function ShopContacts() {
-  const delivery = await getDelivery()
+  const [delivery, contacts] = await Promise.all([
+    getDelivery(),
+    getShopContacts(),
+  ])
 
-  if (!delivery) return <ShopsUnavailable />
+  if (!delivery) return <ShopsUnavailable contacts={contacts} />
 
   return (
     <Tabs
@@ -17,7 +21,7 @@ export async function ShopContacts() {
       tabs={delivery.shops.map((shop) => ({
         id: shop.id,
         label: shop.name,
-        content: <ShopPanel shop={shop} />,
+        content: <ShopPanel shop={shop} contacts={contacts} />,
       }))}
     />
   )
