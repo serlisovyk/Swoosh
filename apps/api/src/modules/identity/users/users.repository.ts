@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, gte, ilike, inArray } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray } from 'drizzle-orm'
 import type { LockStrength } from 'drizzle-orm/pg-core'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
-import { toContainsPattern } from '@/shared/utils'
 import { ADDRESS_COLUMNS, addresses, USER_COLUMNS, users } from './users.tables'
 import type { Address, User } from './users.models'
+import { isFoundBy } from './users.utils'
 import { USER_ROLE } from './users.enums'
 import type {
   NewAddressRow,
@@ -56,9 +56,7 @@ export class UsersRepository {
     { search, roles }: UsersFilter,
     { limit, offset }: PageWindow,
   ): Promise<Page<User>> {
-    const bySearch = search
-      ? ilike(users.email, toContainsPattern(search))
-      : undefined
+    const bySearch = search ? isFoundBy(search) : undefined
     const byRoles = roles?.length ? inArray(users.role, roles) : undefined
 
     const filter = and(bySearch, byRoles)

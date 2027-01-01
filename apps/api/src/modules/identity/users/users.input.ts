@@ -112,7 +112,8 @@ export class AddressInput {
 export class UsersInput extends PaginationInput {
   @Field(() => String, {
     nullable: true,
-    description: 'A part of an email, in any case; all users without it',
+    description:
+      'A part of a name or an email, in any case; all users without it',
   })
   @Transform(({ value }) => trimText(value))
   @IsOptional()

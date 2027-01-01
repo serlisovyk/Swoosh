@@ -4010,7 +4010,7 @@ input UsersInput {
   """
   roles: [UserRole!]
 
-  """A part of an email, in any case; all users without it"""
+  """A part of a name or an email, in any case; all users without it"""
   search: String
 }
 

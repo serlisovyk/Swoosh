@@ -8,7 +8,11 @@ import {
   test,
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
-import { USER_ROLE, UsersService } from '@/modules/identity/users'
+import {
+  USER_ROLE,
+  UsersService,
+  type UserRole,
+} from '@/modules/identity/users'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { createTestApp } from '@tests/support/utils/app.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
@@ -65,6 +69,16 @@ describe('list of users', () => {
         .get(UsersService)
         .create({ email, password: PASSWORD }, USER_ROLE.USER)
     }
+  }
+
+  async function createNamed(
+    email: string,
+    name: string,
+    role: UserRole = USER_ROLE.USER,
+  ): Promise<void> {
+    await app
+      .get(UsersService)
+      .create({ email, name, password: PASSWORD }, role)
   }
 
   async function createStaffAndCustomer(): Promise<void> {
@@ -125,6 +139,26 @@ describe('list of users', () => {
     )
 
     expect(await list({ search })).toEqual(page(1, found))
+  })
+
+  test.each([
+    ['ane ro', 'jane@example.com'],
+    ['ROE', 'jane@example.com'],
+    ['%', 'john@example.com'],
+  ])('finds by the part of the name "%s"', async (search, found) => {
+    await createNamed('jane@example.com', 'Jane Roe')
+    await createNamed('john@example.com', 'John 100% Doe')
+
+    expect(await list({ search })).toEqual(page(1, found))
+  })
+
+  test('keeps the roles together with a search by name', async () => {
+    await createNamed('jane@example.com', 'Jane Roe')
+    await createNamed('manager@example.com', 'Jane Doe', USER_ROLE.MANAGER)
+
+    expect(await list({ search: 'jane', roles: ['USER'] })).toEqual(
+      page(1, 'jane@example.com'),
+    )
   })
 
   test.each(['\\', 'nobody'])('finds no one by "%s"', async (search) => {
