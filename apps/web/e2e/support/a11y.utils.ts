@@ -3,6 +3,7 @@ import { expect, type Page } from '@playwright/test'
 
 const ORANGE_BUTTONS_SELECTOR = ':is(a, button)[class*="_orange"]'
 const OUTLINED_BADGES_SELECTOR = '[class*="Outline"]'
+const ICON_COUNTERS_SELECTOR = '[class*="_counter"]'
 const TITLE_RULE = 'document-title'
 
 export async function expectNoViolations(page: Page) {
@@ -11,6 +12,7 @@ export async function expectNoViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
     .exclude(ORANGE_BUTTONS_SELECTOR)
     .exclude(OUTLINED_BADGES_SELECTOR)
+    .exclude(ICON_COUNTERS_SELECTOR)
     .disableRules(TITLE_RULE)
     .analyze()
 

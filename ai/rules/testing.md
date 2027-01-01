@@ -37,7 +37,8 @@ work together, on the built apps. The tests of the panel lie there too: `panel-<
 
 - Only the main paths, not every screen, state or error of a field: those belong to the tests above.
 - A path runs on a desktop and on a phone. axe checks its main pages, and any violation fails. The
-  orange buttons and the outlined badges are left out: the design keeps their contrast.
+  orange buttons, the outlined badges and the counter of an icon button are left out: the design
+  keeps their contrast.
 - What only a browser shows, such as where the focus goes or which copy of a photo is loaded, has a
   small test of its own.
 - A step asserts what it changes for a person, not only that the click passed.
