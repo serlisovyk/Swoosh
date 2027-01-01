@@ -3,3 +3,4 @@ export { useUpdateShopContactsMutation } from './use-update-shop-contacts-mutati
 export { useUpdateDeliveryPricesMutation } from './use-update-delivery-prices-mutation'
 export { useCreatePickupShopMutation } from './use-create-pickup-shop-mutation'
 export { useUpdatePickupShopMutation } from './use-update-pickup-shop-mutation'
+export { useSetPickupShopOpenMutation } from './use-set-pickup-shop-open-mutation'

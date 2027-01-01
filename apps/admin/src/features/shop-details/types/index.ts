@@ -5,6 +5,8 @@ export type {
   PickupBlockProps,
   ShopActionsProps,
   ShopColumnsParts,
+  ShopActionParts,
+  ShopClosingProps,
   ShopFormDialogProps,
   ShopSaveParts,
   ShownDelivery,

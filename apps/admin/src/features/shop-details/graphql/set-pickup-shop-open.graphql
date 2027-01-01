@@ -1,0 +1,5 @@
+mutation SetPickupShopOpen($id: ID!, $isOpen: Boolean!) {
+  setPickupShopOpen(id: $id, isOpen: $isOpen) {
+    ...PickupShopFields
+  }
+}

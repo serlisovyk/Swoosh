@@ -1,3 +1,4 @@
-.table {
+.results {
+  composes: focusRing from '@ui/styles/interaction.module.css';
   width: 100%;
 }

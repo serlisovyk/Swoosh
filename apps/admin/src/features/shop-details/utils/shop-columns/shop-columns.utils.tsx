@@ -4,9 +4,11 @@ import { ShopActions } from '../../components/shop-actions'
 import type { ShopColumnsParts, ShopRow } from '../../types'
 
 export function createShopColumns({
-  isGuest,
-  onEdit,
+  shops,
+  ...actions
 }: ShopColumnsParts): TableColumn<ShopRow>[] {
+  const openCount = shops.filter(({ isOpen }) => isOpen).length
+
   return [
     {
       id: 'name',
@@ -39,7 +41,11 @@ export function createShopColumns({
       id: 'actions',
       header: 'Actions',
       renderCell: (shop) => (
-        <ShopActions shop={shop} isGuest={isGuest} onEdit={onEdit} />
+        <ShopActions
+          {...actions}
+          shop={shop}
+          isOnlyOpen={shop.isOpen && openCount === 1}
+        />
       ),
     },
   ]
