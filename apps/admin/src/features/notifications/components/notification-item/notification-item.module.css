@@ -42,7 +42,7 @@
 }
 
 .time {
-  font-weight: var(--font-weight-regular);
+  font-weight: normal;
   font-size: var(--font-size-small);
   color: var(--color-dark-grey);
 }

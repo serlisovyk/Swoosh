@@ -28,7 +28,8 @@
 }
 
 h2.heading {
-  font-size: var(--font-size-large);
+  --heading-size: var(--font-size-large);
+  --heading-line-height: var(--line-height-large);
 }
 
 .hint,

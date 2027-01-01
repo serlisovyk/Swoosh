@@ -62,7 +62,7 @@ export function StockSizeLine({
           onClick={() => handleStep(STOCK_STEP.ADD)}
         />
       </div>
-      <output className={styles.next}>
+      <output>
         {hasNext && (
           <>
             <span aria-hidden="true">→ </span>
