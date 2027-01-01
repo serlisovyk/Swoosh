@@ -7,7 +7,7 @@ export function useSubscribersPage() {
 
   const search = readSearch(searchParams.get('search') ?? '')
 
-  const { subscribersPage, isLoading, errorMessage, reload } =
+  const { subscribersPage, wholeList, isLoading, errorMessage, reload } =
     useSubscribersQuery(search, page)
 
   const rows = subscribersPage?.items ?? []
@@ -15,6 +15,7 @@ export function useSubscribersPage() {
 
   const isAnswered = !isLoading && subscribersPage !== undefined
   const isEmpty = isAnswered && total === 0
+  const hasNoSubscribers = wholeList?.total === 0
 
   const lastPage = readLastPage(total, SUBSCRIBERS_PAGE_SIZE)
   const isPastLastPage = isAnswered && page > lastPage
@@ -34,6 +35,7 @@ export function useSubscribersPage() {
     total,
     isLoading,
     isEmpty,
+    hasNoSubscribers,
     lastPage,
     isPastLastPage,
     errorMessage,

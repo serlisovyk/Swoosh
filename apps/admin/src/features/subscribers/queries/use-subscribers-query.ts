@@ -24,6 +24,7 @@ export function useSubscribersQuery(search: string, page: number) {
 
   return {
     subscribersPage: shownData?.newsletterSubscriptions,
+    wholeList: shownData?.wholeList,
     isLoading: loading,
     errorMessage,
     reload,

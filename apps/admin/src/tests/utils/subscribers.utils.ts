@@ -23,6 +23,7 @@ export const OMAR_SUBSCRIBER = createSubscriber('omar')
 export function createSubscribersAnswer(
   items = [NINA_SUBSCRIBER, OMAR_SUBSCRIBER],
   total = items.length,
+  wholeTotal = total,
 ) {
   const newsletterSubscriptions = {
     __typename: 'NewsletterSubscriptionsPage',
@@ -30,7 +31,12 @@ export function createSubscribersAnswer(
     items,
   }
 
-  return { data: { newsletterSubscriptions } }
+  const wholeList = {
+    __typename: 'NewsletterSubscriptionsPage',
+    total: wholeTotal,
+  }
+
+  return { data: { newsletterSubscriptions, wholeList } }
 }
 
 export function stubSubscribersApi(role: UserRole | null = UserRole.ADMIN) {
@@ -43,6 +49,8 @@ export function stubSubscribersApi(role: UserRole | null = UserRole.ADMIN) {
       (name: string, variables: unknown) => ApiAnswer | Promise<ApiAnswer>
     >()
 
+  const csv = jest.fn<(variables: unknown) => ApiAnswer>()
+
   list.mockReturnValue(createSubscribersAnswer())
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') {
@@ -53,6 +61,8 @@ export function stubSubscribersApi(role: UserRole | null = UserRole.ADMIN) {
 
     if (operationName === 'NewsletterSubscriptions') return list(variables)
 
+    if (operationName === 'NewsletterSubscriptionsCsv') return csv(variables)
+
     return change(operationName, variables)
   })
 
@@ -60,7 +70,7 @@ export function stubSubscribersApi(role: UserRole | null = UserRole.ADMIN) {
     return api.request.mock.calls.map(([call]) => call.operationName)
   }
 
-  return { ...api, list, change, getOperationNames }
+  return { ...api, list, change, csv, getOperationNames }
 }
 
 export function findSubscriberRow(email: string) {

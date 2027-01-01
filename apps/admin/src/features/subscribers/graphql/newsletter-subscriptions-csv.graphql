@@ -1,0 +1,3 @@
+query NewsletterSubscriptionsCsv($separator: CsvSeparator!) {
+  newsletterSubscriptionsCsv(separator: $separator)
+}

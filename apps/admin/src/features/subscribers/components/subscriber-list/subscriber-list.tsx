@@ -1,12 +1,19 @@
 import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
+import { DownloadButton } from '@/shared/csv'
 import { ListFooter, ListNotice, SearchField } from '@/shared/list'
 import { useSubscriberRemoval, useSubscribersPage } from '../../hooks'
+import { useLoadSubscribersCsv } from '../../queries'
 import { createSubscriberColumns } from '../../utils'
-import { RESULTS_ID, SUBSCRIBERS_PAGE_SIZE } from '../../constants'
+import {
+  RESULTS_ID,
+  SEARCHED_CSV_NOTE,
+  SUBSCRIBERS_PAGE_SIZE,
+} from '../../constants'
 import { SubscriberRemoval } from '../subscriber-removal'
 import styles from './subscriber-list.module.css'
+import actions from '@/shared/list/styles/actions.module.css'
 import toolbar from '@/shared/list/styles/toolbar.module.css'
 
 export function SubscriberList() {
@@ -20,6 +27,7 @@ export function SubscriberList() {
     total,
     isLoading,
     isEmpty,
+    hasNoSubscribers,
     lastPage,
     isPastLastPage,
     errorMessage,
@@ -33,7 +41,10 @@ export function SubscriberList() {
 
   const columns = createSubscriberColumns({ onDelete: removal.ask })
 
+  const { loadSubscribersCsv } = useLoadSubscribersCsv()
+
   const hasNotice = Boolean(errorMessage) || isEmpty
+  const isFileWiderThanList = Boolean(search) && !hasNoSubscribers
 
   function handleClear() {
     searchRef.current?.focus()
@@ -56,6 +67,16 @@ export function SubscriberList() {
           onSearch={searchFor}
           className={toolbar.search}
         />
+        <div className={actions.actions}>
+          {isFileWiderThanList && (
+            <p className={actions.reason}>{SEARCHED_CSV_NOTE}</p>
+          )}
+          <DownloadButton
+            name="subscribers"
+            isEmpty={hasNoSubscribers}
+            onLoad={loadSubscribersCsv}
+          />
+        </div>
       </div>
       <section
         ref={listRef}
