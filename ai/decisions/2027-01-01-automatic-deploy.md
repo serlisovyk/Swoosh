@@ -18,7 +18,13 @@ leaves the earlier version running.
 - The running image is always called `swoosh-api`. A tag in the settings would be brought back by
   the playbook.
 - The image is public, as the code is, so the server needs no token of GitHub.
-- The key of GitHub can only run the script, which takes nothing but the number of a commit.
+- The key of GitHub can only run the script, which takes nothing but the number of a commit. SSH
+  hands it over in `SSH_ORIGINAL_COMMAND`.
+- The script locks the folder of the app, so a second deploy waits even when GitHub has lost the
+  connection to the first. For the same reason the way back prints only at its end: without a
+  connection the first line printed stops the script.
+- Earlier images of the API that nothing runs are removed before each deploy: the disk of the server
+  is small, and GitHub keeps every version.
 
 Rejected:
 

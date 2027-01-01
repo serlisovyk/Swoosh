@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Sends a copy of the database to R2. A failure is told in the Telegram chat of the shop.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -8,7 +7,6 @@ setting() {
   sed -n "s/^$1=//p" .env | tr -d "'\"\r"
 }
 
-# curl reads the keys from its input: in its arguments every process could see them.
 send_copy() {
   curl --silent --show-error --fail --max-time 600 --config - \
     --aws-sigv4 "aws:amz:$(setting S3_REGION):s3" --upload-file "$copy" \

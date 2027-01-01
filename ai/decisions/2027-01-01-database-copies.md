@@ -14,6 +14,7 @@ Cron runs `deploy/scripts/backup.sh` on the server: `pg_dump` from the container
 
 - The API does not get the key of the copies: Compose empties it, although both are in one `.env`. A
   broken API can not delete them.
+- `curl` reads the keys from its input: every process on the server can see its arguments.
 - A failed copy is told by the bot of the shop, a server that is down by UptimeRobot with a letter.
 
 Rejected:

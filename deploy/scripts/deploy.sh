@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Brings one version of the API to the server: ./scripts/deploy.sh <commit>
-# GitHub Actions calls it over SSH, where the commit comes in SSH_ORIGINAL_COMMAND.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -12,7 +10,6 @@ if [[ ! $commit =~ ^[0-9a-f]{40}$ ]]; then
   exit 1
 fi
 
-# One deploy at a time, also when GitHub has lost the connection to the one before.
 exec 9< .
 flock -w 300 9 || { echo 'Another deploy is still running'; exit 1; }
 
@@ -23,7 +20,6 @@ if [ -z "$earlier" ]; then
   earlier=$(docker image inspect -f '{{.Id}}' swoosh-api 2> /dev/null || true)
 fi
 
-# It writes only at the end: when the connection is lost, the first line written stops the script.
 go_back() {
   result='the earlier version stays'
 
@@ -39,7 +35,6 @@ go_back() {
 
 trap go_back EXIT
 
-# The disk is small, and GitHub keeps every version. What runs now is not removed.
 docker image prune -f > /dev/null
 
 docker pull -q "$image"
