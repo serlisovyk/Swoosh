@@ -16,7 +16,7 @@ import {
 } from '@/tests/utils'
 
 const HINT =
-  'Type at least 2 characters. Orders, requests, messages and products are searched.'
+  'Type at least 2 characters. Orders, customers, requests, messages and products are searched.'
 
 function getWindow() {
   return screen.getByRole('dialog', { name: 'Search' })
@@ -54,7 +54,7 @@ describe('Opening the search', () => {
     expect(document.activeElement).toBe(field)
     expect(button.getAttribute('aria-expanded')).toBe('true')
     expect(field.getAttribute('placeholder')).toBe(
-      'Order number, name, email, phone or product',
+      'Order number, customer, name, email, phone or product',
     )
     expect(within(getWindow()).getAllByRole('status')[0]?.textContent).toBe(
       HINT,

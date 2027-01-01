@@ -28,6 +28,15 @@ query AdminSearch($text: String!) {
         total
       }
     }
+    customers {
+      total
+      items {
+        id
+        name
+        email
+        createdAt
+      }
+    }
     individualOrders {
       total
       items {

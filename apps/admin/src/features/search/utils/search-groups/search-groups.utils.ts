@@ -9,6 +9,7 @@ import { formatDateTime } from '@/shared/utils'
 import { SEARCH_SECTIONS } from '../../constants'
 import type {
   AdminSearchData,
+  FoundCustomer,
   FoundOrder,
   FoundProduct,
   FoundRequest,
@@ -42,6 +43,18 @@ function toOrderResults(orders: FoundOrder[], text: string) {
   const others = orders.filter(({ number }) => String(number) !== text)
 
   return [...exact, ...others].map(toOrderResult)
+}
+
+function toCustomerResult({
+  id,
+  name,
+  email,
+  createdAt,
+}: FoundCustomer): SearchResult {
+  const shownEmail = name ? [email] : []
+  const detail = toDetail([...shownEmail, formatDateTime(createdAt)])
+
+  return { id, href: ROUTES.CUSTOMER(id), title: name ?? email, detail }
 }
 
 function toRequestResult(
@@ -96,7 +109,13 @@ function withResults(groups: SearchGroup[]) {
 }
 
 export function toAdminGroups(
-  { orders, individualOrders, contactRequests, products }: AdminSearchData,
+  {
+    orders,
+    customers,
+    individualOrders,
+    contactRequests,
+    products,
+  }: AdminSearchData,
   text: string,
 ): SearchGroup[] {
   const customOrderResults = individualOrders.items.map((request) =>
@@ -111,6 +130,12 @@ export function toAdminGroups(
       section: SEARCH_SECTIONS.ORDERS,
       results: toOrderResults(orders.items, text),
       total: orders.total,
+      text,
+    }),
+    toGroup({
+      section: SEARCH_SECTIONS.CUSTOMERS,
+      results: customers?.items.map(toCustomerResult) ?? [],
+      total: customers?.total ?? 0,
       text,
     }),
     toGroup({

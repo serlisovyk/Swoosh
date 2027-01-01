@@ -14,6 +14,7 @@ function createGroup(__typename: string, items: object[], total?: number) {
 
 export function createSearchAnswer({
   orders = [createOrder()],
+  customers = [],
   individualOrders = [createCustomOrder()],
   contactRequests = [createMessage()],
   products = [createProduct()],
@@ -22,6 +23,8 @@ export function createSearchAnswer({
   const adminSearch = {
     __typename: 'AdminSearch',
     orders: createGroup('OrderDetailsPage', orders, totals.orders),
+    customers:
+      customers && createGroup('UsersPage', customers, totals.customers),
     individualOrders: createGroup(
       'IndividualOrdersPage',
       individualOrders,

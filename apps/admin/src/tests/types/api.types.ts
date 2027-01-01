@@ -46,6 +46,7 @@ export type NotificationOverrides = Record<string, unknown>
 
 export interface SearchAnswerParts {
   orders?: object[]
+  customers?: object[] | null
   individualOrders?: object[]
   contactRequests?: object[]
   products?: object[] | null

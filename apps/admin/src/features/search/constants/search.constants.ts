@@ -16,14 +16,15 @@ export const SEARCH_VIEWER = {
 } as const
 
 export const PLACEHOLDERS: Record<SearchViewer, string> = {
-  [SEARCH_VIEWER.ADMIN]: 'Order number, name, email, phone or product',
+  [SEARCH_VIEWER.ADMIN]:
+    'Order number, customer, name, email, phone or product',
   [SEARCH_VIEWER.MANAGER]: 'Order number, name, email or phone',
   [SEARCH_VIEWER.GUEST]: 'Order number or product name',
 }
 
 export const HINTS: Record<SearchViewer, string> = {
   [SEARCH_VIEWER.ADMIN]:
-    'Type at least 2 characters. Orders, requests, messages and products are searched.',
+    'Type at least 2 characters. Orders, customers, requests, messages and products are searched.',
   [SEARCH_VIEWER.MANAGER]:
     'Type at least 2 characters. Orders, requests and messages are searched.',
   [SEARCH_VIEWER.GUEST]:
@@ -36,6 +37,12 @@ export const SEARCH_SECTIONS = {
     heading: 'Orders',
     allNoun: 'orders',
     listPath: ROUTES.ORDERS,
+  },
+  CUSTOMERS: {
+    key: 'customers',
+    heading: 'Customers',
+    allNoun: 'customers',
+    listPath: ROUTES.CUSTOMERS,
   },
   CUSTOM_ORDERS: {
     key: 'custom-orders',

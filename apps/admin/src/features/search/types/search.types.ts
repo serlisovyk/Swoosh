@@ -14,6 +14,10 @@ export type FoundOrder =
   | AdminSearchData['orders']['items'][number]
   | GuestSearchData['orders']['items'][number]
 
+export type FoundCustomer = NonNullable<
+  AdminSearchData['customers']
+>['items'][number]
+
 export type FoundRequest =
   | AdminSearchData['individualOrders']['items'][number]
   | AdminSearchData['contactRequests']['items'][number]
