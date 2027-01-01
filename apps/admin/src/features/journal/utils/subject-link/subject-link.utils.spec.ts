@@ -78,6 +78,15 @@ describe('toSubjectLink', () => {
     })
   })
 
+  test('leads from a change of a page to the page titles', () => {
+    const row = createRow(JournalAction.PAGE_TITLE_CHANGED)
+
+    expect(toSubjectLink({ ...row, section: JournalSection.SHOP })).toEqual({
+      label: 'Running',
+      href: '/page-titles',
+    })
+  })
+
   test('leads nowhere from a deleted article', () => {
     const row = createRow(JournalAction.ARTICLE_DELETED)
 

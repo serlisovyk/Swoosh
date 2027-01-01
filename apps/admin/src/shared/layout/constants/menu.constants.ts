@@ -87,6 +87,12 @@ export const MENU_GROUPS: MenuGroup[] = [
         icon: 'store',
         viewers: ADMIN_SECTION_VIEWERS,
       },
+      {
+        label: 'Page titles',
+        href: ROUTES.PAGE_TITLES,
+        icon: 'file-search',
+        viewers: ADMIN_SECTION_VIEWERS,
+      },
     ],
   },
 ]

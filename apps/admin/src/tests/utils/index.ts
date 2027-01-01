@@ -204,3 +204,9 @@ export {
   NAMELESS_BUYER,
   stubCustomersApi,
 } from './customers.utils'
+export {
+  createPageTitle,
+  createPageTitlesAnswer,
+  findPageRow,
+  stubPageTitlesApi,
+} from './page-titles.utils'

@@ -16,6 +16,7 @@ import { NewProductPage } from '@/pages/new-product-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { OrderPage } from '@/pages/order-page'
 import { OrdersPage } from '@/pages/orders-page'
+import { PageTitlesPage } from '@/pages/page-titles-page'
 import { ProductPage } from '@/pages/product-page'
 import { ProductsPage } from '@/pages/products-page'
 import { PromoCodesPage } from '@/pages/promo-codes-page'
@@ -47,6 +48,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.STAFF, element: <StaffPage /> },
         { path: ROUTES.JOURNAL, element: <JournalPage /> },
         { path: ROUTES.SHOP_DETAILS, element: <ShopDetailsPage /> },
+        { path: ROUTES.PAGE_TITLES, element: <PageTitlesPage /> },
         { path: ROUTES.PRODUCTS, element: <ProductsPage /> },
         { path: ROUTES.NEW_PRODUCT, element: <NewProductPage /> },
         { path: ROUTES.PRODUCT(':id'), element: <ProductPage /> },

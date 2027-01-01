@@ -1,0 +1,5 @@
+fragment PageTitleFields on PageTitle {
+  page
+  title
+  description
+}

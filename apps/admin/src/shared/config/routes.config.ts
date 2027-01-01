@@ -19,6 +19,8 @@ export const ROUTES = {
   STAFF: '/staff',
   JOURNAL: '/journal',
   SHOP_DETAILS: '/shop-details',
+  PAGE_TITLES: '/page-titles',
+  PAGE_TITLE: (word: string) => `/page-titles/${word}`,
   LEADS: '/leads',
   CUSTOM_ORDERS: '/leads/custom-orders',
   CUSTOM_ORDER: (id: string) => `/leads/custom-orders/${id}`,

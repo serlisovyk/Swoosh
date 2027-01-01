@@ -1,0 +1,5 @@
+mutation UpdatePageTitle($input: PageTitleInput!) {
+  updatePageTitle(input: $input) {
+    ...PageTitleFields
+  }
+}
