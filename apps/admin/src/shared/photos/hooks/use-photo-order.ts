@@ -4,15 +4,9 @@ import { MOVE_STEPS } from '@/shared/constants'
 import type { MoveDirection } from '@/shared/types'
 import { focusMoveButton } from '@/shared/utils'
 import { focusMainPhoto, focusNeighbourPhoto, toRemoveButtonId } from '../utils'
-import type { ShownPhoto } from '../types'
-import type { usePhotos } from './use-photos'
+import type { PhotoList, ShownPhoto } from '../types'
 
-export function usePhotoOrder({
-  photos,
-  move,
-  remove,
-  retry,
-}: ReturnType<typeof usePhotos>) {
+export function usePhotoOrder({ photos, move, remove, retry }: PhotoList) {
   const [announcement, setAnnouncement] = useState('')
 
   function moveTo({ key, alt }: ShownPhoto, index: number) {

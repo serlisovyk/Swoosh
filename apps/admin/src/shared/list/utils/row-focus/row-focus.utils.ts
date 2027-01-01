@@ -1,5 +1,7 @@
+import type { IdentifiedRow } from '../../types'
+
 export function focusNeighbour(
-  rows: { id: string }[],
+  rows: IdentifiedRow[],
   removedId: string,
   toButtonId: (id: string) => string,
   fallbackId: string,

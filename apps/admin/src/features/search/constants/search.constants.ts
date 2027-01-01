@@ -1,3 +1,4 @@
+import { SEARCH_TEXT_MIN_LENGTH } from '@swoosh/shared'
 import { ROUTES } from '@/shared/config'
 import type { SearchSection, SearchViewer } from '../types'
 
@@ -23,12 +24,9 @@ export const PLACEHOLDERS: Record<SearchViewer, string> = {
 }
 
 export const HINTS: Record<SearchViewer, string> = {
-  [SEARCH_VIEWER.ADMIN]:
-    'Type at least 2 characters. Orders, customers, requests, messages and products are searched.',
-  [SEARCH_VIEWER.MANAGER]:
-    'Type at least 2 characters. Orders, requests and messages are searched.',
-  [SEARCH_VIEWER.GUEST]:
-    'Type at least 2 characters. Orders are found by their number, products by name.',
+  [SEARCH_VIEWER.ADMIN]: `Type at least ${SEARCH_TEXT_MIN_LENGTH} characters. Orders, customers, requests, messages and products are searched.`,
+  [SEARCH_VIEWER.MANAGER]: `Type at least ${SEARCH_TEXT_MIN_LENGTH} characters. Orders, requests and messages are searched.`,
+  [SEARCH_VIEWER.GUEST]: `Type at least ${SEARCH_TEXT_MIN_LENGTH} characters. Orders are found by their number, products by name.`,
 }
 
 export const SEARCH_SECTIONS = {

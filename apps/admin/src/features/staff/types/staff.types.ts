@@ -20,6 +20,11 @@ export type ChangeStaffRole = (account: StaffAccount) => void
 
 export type Person = Pick<StaffAccount, 'name' | 'email'>
 
+export interface InviteRoleOption {
+  value: UserRole
+  label: string
+}
+
 export interface InvitationState {
   isEnded: boolean
   text: string
@@ -46,7 +51,7 @@ export interface InvitationActionsProps extends InvitationColumnsParts {
 
 export interface InvitationActionParts {
   rows: Invitation[]
-  reload: () => Promise<void>
+  reload: ReloadStaff
 }
 
 export interface InvitationRemovalProps {
@@ -89,7 +94,7 @@ export interface TakenAccountActionProps extends InviteFieldsParts {
 }
 
 export interface InviteSaveParts {
-  reload: () => Promise<void>
+  reload: ReloadStaff
   onSaved: () => void
 }
 
@@ -100,7 +105,7 @@ export interface TakenAccountParts {
 
 export interface InviteDialogProps {
   isOpen: boolean
-  reload: () => Promise<void>
+  reload: ReloadStaff
   onClose: () => void
   onFound: FoundAccount
 }

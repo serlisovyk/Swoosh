@@ -1,6 +1,7 @@
 export type {
   ChangeOptions,
   FilterOption,
+  IdentifiedRow,
   LinkTab,
   LinkTabItemProps,
   LinkTabsProps,

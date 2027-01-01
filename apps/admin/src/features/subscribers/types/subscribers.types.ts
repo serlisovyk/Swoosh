@@ -10,9 +10,8 @@ export interface SubscriberColumnsParts {
   onDelete: (subscriber: SubscriberRow) => void
 }
 
-export interface SubscriberActionsProps {
+export interface SubscriberActionsProps extends SubscriberColumnsParts {
   subscriber: SubscriberRow
-  onDelete: (subscriber: SubscriberRow) => void
 }
 
 export interface SubscriberRemovalProps {

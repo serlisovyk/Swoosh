@@ -24,3 +24,5 @@ export interface StaffNoteProps extends NoteSender {
   noteVersion: number
   hint: string
 }
+
+export type NoteDraftParts = Omit<StaffNoteProps, 'hint'>

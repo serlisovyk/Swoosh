@@ -16,6 +16,12 @@ export interface ColorValues {
   sizes: string
 }
 
+export type NamedColor = Pick<ColorValues, 'name'>
+
+export interface PricedValues {
+  price: string
+}
+
 export interface ProductFormValues {
   name: string
   slug: string

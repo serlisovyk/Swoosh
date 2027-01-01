@@ -1,6 +1,7 @@
 import { NAME_MAX_LENGTH } from '@swoosh/shared'
 import { ROLE_LABELS } from '@/shared/constants'
 import { UserRole } from '@/shared/graphql/generated'
+import type { InviteRoleOption } from '../types'
 
 export const LAST_ADMIN_MESSAGE =
   'The last administrator keeps the role. Make someone else an administrator first.'
@@ -62,7 +63,7 @@ export const DONE_TEXTS: Record<UserRole, string> = {
 export const INVITE_ROLE_OPTIONS = [
   { value: UserRole.MANAGER, label: ROLE_LABELS[UserRole.MANAGER] },
   { value: UserRole.ADMIN, label: ROLE_LABELS[UserRole.ADMIN] },
-] as const satisfies { value: UserRole; label: string }[]
+] as const satisfies InviteRoleOption[]
 
 export const NEW_INVITATION = {
   name: '',

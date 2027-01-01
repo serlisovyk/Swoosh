@@ -117,6 +117,8 @@ export interface OrderCellProps {
   order: OrderRow
 }
 
+export type PaymentCellOrder = Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
+
 export interface NumberCellProps {
   order: NumberedOrder
   isFromList?: boolean
@@ -131,7 +133,7 @@ export interface StatusCellProps {
 }
 
 export interface PaymentCellProps {
-  order: Pick<OrderRow, 'paymentStatus' | 'paymentMethod'>
+  order: PaymentCellOrder
 }
 
 export interface OrderToolbarProps {

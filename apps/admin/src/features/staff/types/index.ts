@@ -4,6 +4,7 @@ export type {
   InvitationCellProps,
   InvitationListProps,
   InvitationState,
+  InviteRoleOption,
   PersonProps,
   StaffTableRow,
   TitledTableProps,

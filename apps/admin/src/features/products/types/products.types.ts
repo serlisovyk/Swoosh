@@ -86,6 +86,8 @@ export type StockFormParts = Pick<
   'isSaving' | 'onSavingChange' | 'onUnsavedChange'
 >
 
+export type StockedSize = Pick<StockSize, 'size' | 'stock'>
+
 export interface NameCellProps extends ProductCellProps {
   isOpen: boolean
   onToggle: (productId: string) => void

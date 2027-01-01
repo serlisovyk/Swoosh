@@ -8,7 +8,7 @@ import { toCents, toSumInCents } from '@/shared/utils'
 import { checkName } from '@/shared/validation'
 import { parseSizes } from '../utils/sizes'
 import { RELEASE_YEAR_PATTERN } from '../constants'
-import type { ColorValues } from '../types'
+import type { NamedColor, PricedValues } from '../types'
 
 export function checkDescription(description: string) {
   if (description.trim().length > DESCRIPTION_MAX_LENGTH) {
@@ -24,7 +24,7 @@ export function checkPrice(price: string) {
   }
 }
 
-export function checkOldPrice(oldPrice: string, { price }: { price: string }) {
+export function checkOldPrice(oldPrice: string, { price }: PricedValues) {
   if (!oldPrice.trim()) return
 
   const code = checkPrice(oldPrice)
@@ -33,7 +33,11 @@ export function checkOldPrice(oldPrice: string, { price }: { price: string }) {
 
   const cents = toCents(price)
 
-  if (cents !== undefined && (toCents(oldPrice) ?? 0) <= cents) {
+  const oldCents = toCents(oldPrice) ?? 0
+
+  const isNotHigher = cents !== undefined && oldCents <= cents
+
+  if (isNotHigher) {
     return FIELD_ERROR_CODE.BELOW_MINIMUM
   }
 }
@@ -71,7 +75,7 @@ export function checkSizes(text: string, stockedSizes: number[]) {
 
 export function checkColorName(
   name: string,
-  colors: Pick<ColorValues, 'name'>[],
+  colors: NamedColor[],
   index: number,
 ) {
   const typed = name.trim().toLowerCase()

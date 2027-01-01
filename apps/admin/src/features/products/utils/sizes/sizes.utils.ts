@@ -5,7 +5,7 @@ import {
   SIZE_MIN,
 } from '@swoosh/shared'
 import { SIZE_PATTERN, SIZE_SEPARATOR_PATTERN } from '../../constants'
-import type { ParsedSizes, StockSize } from '../../types'
+import type { ParsedSizes, StockedSize } from '../../types'
 
 export function parseSizes(text: string): ParsedSizes {
   const parts = text.split(SIZE_SEPARATOR_PATTERN).filter(Boolean)
@@ -36,9 +36,7 @@ export function formatSizes(sizes: number[]): string {
   return sizes.join(', ')
 }
 
-export function findStockedSizes(
-  sizes: Pick<StockSize, 'size' | 'stock'>[],
-): number[] {
+export function findStockedSizes(sizes: StockedSize[]): number[] {
   return sizes.filter(({ stock }) => stock > 0).map(({ size }) => size)
 }
 

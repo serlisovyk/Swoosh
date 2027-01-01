@@ -19,6 +19,7 @@ export type {
   StockEditorProps,
   StockFormParts,
   StockedProduct,
+  StockedSize,
   StockOption,
   StockRefusal,
   StockSize,
@@ -27,6 +28,8 @@ export type {
 } from './products.types'
 export type {
   ColorValues,
+  NamedColor,
+  PricedValues,
   ProductDetails,
   ProductDetailsColor,
   ProductFormValues,

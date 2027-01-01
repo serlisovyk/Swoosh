@@ -17,6 +17,10 @@ export interface PriceCellProps {
   oldPrice: number | null
 }
 
+export interface IdentifiedRow {
+  id: string
+}
+
 export interface StatusCount {
   status: string
   count: number

@@ -1,12 +1,8 @@
 import { useState } from 'react'
-import type { NoteDraft, StaffNoteProps } from '../types'
+import type { NoteDraft, NoteDraftParts } from '../types'
 import { useNoteSave } from './use-note-save'
 
-export function useNoteDraft({
-  note,
-  noteVersion,
-  ...sender
-}: Omit<StaffNoteProps, 'hint'>) {
+export function useNoteDraft({ note, noteVersion, ...sender }: NoteDraftParts) {
   const { saveNote, isSaving } = useNoteSave(sender)
 
   const [draft, setDraft] = useState<NoteDraft>()

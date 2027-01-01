@@ -1,10 +1,13 @@
 import type { PropsWithChildren, ReactNode } from 'react'
-import type { StatisticsQuery } from '@/shared/graphql/generated'
+import type {
+  StatisticsQuery,
+  StatisticsSumsFragment,
+} from '@/shared/graphql/generated'
 import type { FilterOption } from '@/shared/list'
 
 export type StatisticsData = StatisticsQuery['statistics']
 
-export type MetricKey = 'revenue' | 'orderCount' | 'requestCount'
+export type MetricKey = keyof Omit<StatisticsSumsFragment, '__typename'>
 
 export interface PeriodOption extends FilterOption {
   days: number
