@@ -8,6 +8,10 @@ export async function CourierTerms() {
 
   const { courierPrice, freeCourierFrom } = delivery
 
+  const isAlwaysFree = courierPrice === 0 || freeCourierFrom === 0
+
+  if (isAlwaysFree) return 'The courier is free.'
+
   return (
     <>
       The courier costs {formatPrice(courierPrice)} and is free when your items

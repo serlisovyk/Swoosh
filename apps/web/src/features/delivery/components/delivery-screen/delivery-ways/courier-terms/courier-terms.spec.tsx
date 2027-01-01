@@ -22,6 +22,17 @@ describe('CourierTerms', () => {
     )
   })
 
+  test.each([
+    ['the courier costs nothing', { courierPrice: 0 }],
+    ['the courier is free from $0', { freeCourierFrom: 0 }],
+  ])('says that the courier is free when %s', async (_, prices) => {
+    readDelivery.mockResolvedValue({ ...DELIVERY, ...prices })
+
+    const { container } = render(<>{await CourierTerms()}</>)
+
+    expect(container.textContent).toBe('The courier is free.')
+  })
+
   test('says nothing about a price when the API cannot be read', async () => {
     readDelivery.mockResolvedValue(undefined)
 
