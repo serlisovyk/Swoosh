@@ -45,12 +45,12 @@ export function toDatabaseConfig(env: EnvSchema): DatabaseConfig {
   return { url: env.DATABASE_URL }
 }
 
-export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
-  return { secretKey: env.TURNSTILE_SECRET_KEY }
-}
-
 export function toThrottlerConfig(env: EnvSchema): ThrottlerConfig {
   return { webServerSecret: env.WEB_SERVER_SECRET }
+}
+
+export function toCaptchaConfig(env: EnvSchema): CaptchaConfig {
+  return { secretKey: env.TURNSTILE_SECRET_KEY }
 }
 
 export function toEmailConfig(env: EnvSchema): EmailConfig {
@@ -108,8 +108,8 @@ export function validateEnv(source: Record<string, unknown>): AppEnv {
   return {
     app: toAppConfig(env),
     database: toDatabaseConfig(env),
-    captcha: toCaptchaConfig(env),
     throttler: toThrottlerConfig(env),
+    captcha: toCaptchaConfig(env),
     email: toEmailConfig(env),
     storage: toStorageConfig(env),
     payments: toPaymentsConfig(env),

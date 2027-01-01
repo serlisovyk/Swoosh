@@ -4,20 +4,20 @@ import { validateEnv } from '@/common/config'
 const VALID_ENV = {
   NODE_ENV: 'development',
   PORT: '4100',
+  DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
   WEB_URL: 'http://localhost:3100',
   ADMIN_URL: 'http://localhost:5200',
-  DATABASE_URL: 'postgresql://swoosh:swoosh@localhost:5433/swoosh',
   LOG_LEVEL: 'log',
   TURNSTILE_SECRET_KEY: 'a-secret',
   MANAGER_EMAIL: 'manager@example.com',
-  RESEND_API_KEY: 're_key',
-  EMAIL_FROM: 'Swoosh Store <shop@example.com>',
   S3_REGION: 'auto',
   S3_BUCKET: 'swoosh',
   S3_PRIVATE_BUCKET: 'swoosh-private',
   S3_ACCESS_KEY_ID: 'a-key',
   S3_SECRET_ACCESS_KEY: 'a-secret-key',
   S3_PUBLIC_URL: 'https://files.example.com',
+  RESEND_API_KEY: 're_key',
+  EMAIL_FROM: 'Swoosh Store <shop@example.com>',
 }
 
 const TELEGRAM_VARIABLES = {
@@ -38,8 +38,8 @@ describe('validateEnv', () => {
         trustedProxies: 0,
       },
       database: { url: VALID_ENV.DATABASE_URL },
-      captcha: { secretKey: 'a-secret' },
       throttler: {},
+      captcha: { secretKey: 'a-secret' },
       email: {
         managerEmail: 'manager@example.com',
         resend: { apiKey: 're_key', from: 'Swoosh Store <shop@example.com>' },

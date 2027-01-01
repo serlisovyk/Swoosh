@@ -18,12 +18,12 @@ export interface DatabaseConfig {
   url: string
 }
 
-export interface CaptchaConfig {
-  secretKey: string
-}
-
 export interface ThrottlerConfig {
   webServerSecret?: string
+}
+
+export interface CaptchaConfig {
+  secretKey: string
 }
 
 export interface ResendConfig {
@@ -60,8 +60,8 @@ export interface TelegramConfig {
 export interface AppEnv {
   app: AppConfig
   database: DatabaseConfig
-  captcha: CaptchaConfig
   throttler: ThrottlerConfig
+  captcha: CaptchaConfig
   email: EmailConfig
   storage: StorageConfig
   payments?: PaymentsConfig

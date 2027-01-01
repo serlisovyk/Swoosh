@@ -90,10 +90,10 @@ Create `.env` next to `.env.example`, which describes every variable. For develo
 NODE_ENV=development
 PORT=4100
 
+DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
+
 WEB_URL=http://localhost:3100
 ADMIN_URL=http://localhost:5200
-
-DATABASE_URL=postgresql://swoosh:swoosh@127.0.0.1:5433/swoosh
 
 LOG_LEVEL=log
 
@@ -105,9 +105,6 @@ TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
 MANAGER_EMAIL=delivered+manager@resend.dev
 
-RESEND_API_KEY=<API key of Resend>
-EMAIL_FROM=Swoosh Store <orders@<a domain verified in Resend>>
-
 S3_ENDPOINT=http://127.0.0.1:8334
 S3_REGION=us-east-1
 S3_BUCKET=swoosh
@@ -115,6 +112,9 @@ S3_PRIVATE_BUCKET=swoosh-private
 S3_ACCESS_KEY_ID=swoosh
 S3_SECRET_ACCESS_KEY=swoosh-secret
 S3_PUBLIC_URL=http://127.0.0.1:8334/swoosh
+
+RESEND_API_KEY=<API key of Resend>
+EMAIL_FROM=Swoosh Store <orders@<a domain verified in Resend>>
 
 STRIPE_SECRET_KEY=<secret key of the test mode>
 STRIPE_WEBHOOK_SECRET=<signing secret of the webhook>

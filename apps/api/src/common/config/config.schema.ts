@@ -47,6 +47,10 @@ export class EnvSchema {
   @Max(MAX_PORT, { message: PORT_MESSAGE })
   PORT!: number
 
+  @Transform(({ value }) => toDatabaseUrl(value))
+  @IsString({ message: 'must be a postgres or postgresql address' })
+  DATABASE_URL!: string
+
   @Transform(({ value }) => toOrigin(value))
   @IsString({ message: URL_MESSAGE })
   WEB_URL!: string
@@ -55,10 +59,6 @@ export class EnvSchema {
   @IsString({ message: URL_MESSAGE })
   ADMIN_URL!: string
 
-  @Transform(({ value }) => toDatabaseUrl(value))
-  @IsString({ message: 'must be a postgres or postgresql address' })
-  DATABASE_URL!: string
-
   @IsIn(LOG_LEVELS, { message: `must be one of: ${LOG_LEVELS.join(', ')}` })
   LOG_LEVEL!: LogThreshold
 
@@ -66,21 +66,15 @@ export class EnvSchema {
   @IsInt({ message: 'must be a whole number of proxies' })
   TRUST_PROXY: number = 0
 
-  @IsNotEmpty({ message: EMPTY_MESSAGE })
-  TURNSTILE_SECRET_KEY!: string
-
   @IsOptional()
   @IsNotEmpty({ message: EMPTY_MESSAGE })
   WEB_SERVER_SECRET?: string
 
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  TURNSTILE_SECRET_KEY!: string
+
   @IsEmail({}, { message: 'must be an email address' })
   MANAGER_EMAIL!: string
-
-  @IsNotEmpty({ message: EMPTY_MESSAGE })
-  RESEND_API_KEY!: string
-
-  @IsNotEmpty({ message: EMPTY_MESSAGE })
-  EMAIL_FROM!: string
 
   @Transform(({ value }) => toOptionalOrigin(value))
   @IsOptional()
@@ -109,6 +103,12 @@ export class EnvSchema {
   @Transform(({ value }) => toBaseUrl(value))
   @IsString({ message: URL_MESSAGE })
   S3_PUBLIC_URL!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  RESEND_API_KEY!: string
+
+  @IsNotEmpty({ message: EMPTY_MESSAGE })
+  EMAIL_FROM!: string
 
   @ValidateIf(isStripeNeeded)
   @Matches(STRIPE_SECRET_KEY_PATTERN, {

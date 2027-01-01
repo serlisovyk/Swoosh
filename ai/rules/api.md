@@ -181,8 +181,11 @@ A request goes one way: resolver or controller, service, repository.
 - A new variable goes to the class in `config.schema.ts`, to `AppEnv`, `.env.example`,
   `jest.setup.ts` and the README. Node loads `.env`, the config module only checks what is there.
 - `.env.example` describes each value in words, with an example. Variables of one thing, such as the
-  storage, stand together; an empty line separates the groups. The `.env` of the README has the same
-  order.
+  storage, stand together; an empty line separates the groups. Every other list has the order of the
+  class: the README, the tests, CI, the other apps and `deploy/`; only `turbo.json` is alphabetical.
+  A prefix such as `NEXT_PUBLIC_` does not count. What the class does not have: the image and the
+  domain come first, `POSTGRES_PASSWORD` stands where `DATABASE_URL` does, the address of the API
+  before `WEB_URL`.
 - Real `.env` files stay out of git.
 - `get<Name>Config` returns options and changes nothing; `setup<Name>(app)` changes the app and
   returns nothing. The entry file and the tests use the same setup.

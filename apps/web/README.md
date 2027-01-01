@@ -78,14 +78,12 @@ Create `.env` next to `.env.example`, which describes every variable. For develo
 
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:4100
-
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
-
 API_URL=http://localhost:4100
+WEB_URL=http://localhost:3100
 
 WEB_SERVER_SECRET=<the same string as WEB_SERVER_SECRET of the API>
 
-WEB_URL=http://localhost:3100
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 ```
 
 All five are required: without one, `dev`, `build`, `start` and `typecheck` stop and name it. The

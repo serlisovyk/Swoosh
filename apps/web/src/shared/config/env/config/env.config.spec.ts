@@ -5,9 +5,9 @@ function setEnv(values: Record<string, string>) {
   jest.replaceProperty(process, 'env', {
     ...process.env,
     NEXT_PUBLIC_API_URL: 'http://localhost:4100',
-    NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
     API_URL: 'http://api:4100',
     WEB_SERVER_SECRET: 'test-secret',
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-site-key',
     ...values,
   })
 }
