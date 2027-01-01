@@ -3,6 +3,18 @@ locals {
     cloudflare_r2_bucket.files.name,
     cloudflare_r2_bucket.review_photos.name,
   ])
+
+  day_in_seconds = 24 * 60 * 60
+
+  abandoned_uploads_rule = {
+    id         = "Default Multipart Abort Rule"
+    enabled    = true
+    conditions = { prefix = "" }
+
+    abort_multipart_uploads_transition = {
+      condition = { type = "Age", max_age = 7 * local.day_in_seconds }
+    }
+  }
 }
 
 resource "cloudflare_r2_bucket" "files" {
@@ -72,22 +84,14 @@ resource "cloudflare_r2_bucket_lifecycle" "api" {
   bucket_name = each.value
 
   rules = [
-    {
-      id         = "Default Multipart Abort Rule"
-      enabled    = true
-      conditions = { prefix = "" }
-
-      abort_multipart_uploads_transition = {
-        condition = { type = "Age", max_age = 7 * 24 * 60 * 60 }
-      }
-    },
+    local.abandoned_uploads_rule,
     {
       id         = "Uploads deleting"
       enabled    = true
       conditions = { prefix = "uploads/" }
 
       delete_objects_transition = {
-        condition = { type = "Age", max_age = 24 * 60 * 60 }
+        condition = { type = "Age", max_age = local.day_in_seconds }
       }
     },
   ]
@@ -98,22 +102,14 @@ resource "cloudflare_r2_bucket_lifecycle" "database_copies" {
   bucket_name = cloudflare_r2_bucket.database_copies.name
 
   rules = [
-    {
-      id         = "Default Multipart Abort Rule"
-      enabled    = true
-      conditions = { prefix = "" }
-
-      abort_multipart_uploads_transition = {
-        condition = { type = "Age", max_age = 7 * 24 * 60 * 60 }
-      }
-    },
+    local.abandoned_uploads_rule,
     {
       id         = "Old copies deleting"
       enabled    = true
       conditions = { prefix = "" }
 
       delete_objects_transition = {
-        condition = { type = "Age", max_age = 30 * 24 * 60 * 60 }
+        condition = { type = "Age", max_age = 30 * local.day_in_seconds }
       }
     },
   ]
