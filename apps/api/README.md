@@ -25,7 +25,8 @@ lies in `src/common` and `src/shared`.
   notification
 - Articles of the blog, written and published in one request and changed by the version that was
   read; any of them, drafts too, is open to anyone with its text
-- Contact requests, individual orders and newsletter subscriptions
+- Contact requests, individual orders and newsletter subscriptions, the addresses also as a CSV file
+- A buyer with all their orders and what they cost together, for the administrator
 - Pictures uploaded straight to S3, with sizes in WebP
 - Letters, messages of a Telegram bot and cleanups as background jobs
 - Limits of calls, a captcha on registration, sign-in and checkout, one format of errors
@@ -66,7 +67,7 @@ src/
   modules/
     identity/    accounts, sessions, users, invitations of the staff, the deletion of an account
     catalog/     categories, products, reviews, favorites
-    sales/       carts, promo codes, delivery, orders, payments
+    sales/       carts, promo codes, delivery, orders, payments, buyers
     forms/       contact requests, individual orders, the newsletter
     platform/    uploads, photos, the data of the shop, the version and the state of the server
     blog/        articles

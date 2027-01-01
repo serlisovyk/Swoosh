@@ -49,6 +49,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../sales/promo-codes`    | Promo codes and what one takes off a cart               |
 | `.../sales/delivery`       | Pickup in a shop, a courier and what they cost          |
 | `.../sales/orders`         | Checkout, history of orders, their statuses and CSV     |
+| `.../sales/customers`      | One buyer with their orders, for the administrator      |
 | `.../sales/payments`       | Payment by Stripe Checkout, refunds, unpaid orders      |
 | `.../modules/forms`        | Group: what a visitor sends through a form              |
 | `.../forms/requests`       | What custom orders and contact messages share           |
