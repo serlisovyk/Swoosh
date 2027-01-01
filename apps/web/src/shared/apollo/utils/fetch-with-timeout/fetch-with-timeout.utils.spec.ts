@@ -4,7 +4,7 @@ import { fetchWithTimeout } from './fetch-with-timeout.utils'
 afterEach(() => void jest.restoreAllMocks())
 
 describe('fetchWithTimeout', () => {
-  test('sends the request with a signal that gives up in 10 seconds', async () => {
+  test('sends the request past the cache of Next, giving up in 10 seconds', async () => {
     const signal = AbortSignal.abort()
     const timeout = jest.spyOn(AbortSignal, 'timeout').mockReturnValue(signal)
 
@@ -17,6 +17,7 @@ describe('fetchWithTimeout', () => {
     expect(timeout).toHaveBeenCalledWith(10_000)
     expect(send).toHaveBeenCalledWith('http://api/graphql', {
       method: 'POST',
+      cache: 'no-store',
       signal,
     })
   })

@@ -6,5 +6,5 @@ export function fetchWithTimeout(
 ): Promise<Response> {
   const signal = AbortSignal.timeout(SERVER_REQUEST_TIMEOUT_MS)
 
-  return fetch(input, { ...init, signal })
+  return fetch(input, { ...init, cache: 'no-store', signal })
 }

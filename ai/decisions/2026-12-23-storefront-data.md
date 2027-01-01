@@ -30,6 +30,8 @@ Rejected:
 - `use cache` needs `cacheComponents` in the config of Next; a call of Apollo works inside it. The
   cache of `fetch`, which the guide of Apollo uses, is not: it keeps an answer of GraphQL with
   errors, which comes with status 200.
+- The request of the server is sent with `cache: 'no-store'`. Without it a build keeps the answers
+  in `.next/cache/fetch-cache`, and the next build starts with the old data.
 - A thrown error leaves `use cache` without its code or message.
 - A thrown error is also a value of that cache, and Next writes it into the prerendered page.
   `queryForCache` of `@/shared/apollo/server` gives a failed read a lifetime of zero, which keeps it
