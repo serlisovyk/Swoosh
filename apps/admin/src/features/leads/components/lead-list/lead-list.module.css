@@ -5,20 +5,3 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--list-gap);
 }
-
-.search {
-  --control-height: 46px;
-  --search-width: 340px;
-
-  & input {
-    --input-height: var(--control-height);
-  }
-
-  @media (width >= 768px) {
-    max-width: var(--search-width);
-  }
-}
-
-.results {
-  overflow-wrap: normal;
-}

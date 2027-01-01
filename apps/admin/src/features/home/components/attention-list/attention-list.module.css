@@ -1,10 +1,11 @@
 .attention {
   --attention-width: 560px;
+  --attention-gap: 12px;
 
   composes: focusRing from '@ui/styles/interaction.module.css';
   display: grid;
   grid-template-columns: minmax(0, var(--attention-width));
-  gap: 12px;
+  gap: var(--attention-gap);
 
   & > p {
     margin: 0;

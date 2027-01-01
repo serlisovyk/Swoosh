@@ -14,7 +14,7 @@ import { useLeadsAddress, useLeadsPage } from '../../../hooks'
 import { createLeadColumns } from '../../../utils/lead-columns.utils'
 import { LEAD_KINDS, LEADS_PAGE_SIZE, STATUS_OPTIONS } from '../../../constants'
 import type { LeadListProps } from '../../../types'
-import styles from '../lead-list.module.css'
+import styles from './lead-results.module.css'
 
 export function LeadResults({ kind }: LeadListProps) {
   const searchRef = useRef<HTMLInputElement>(null)

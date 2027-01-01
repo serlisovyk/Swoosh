@@ -1,9 +1,13 @@
 .statistics {
   composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --statistics-gap: 16px;
+  --statistics-offset: 20px;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  margin-top: 20px;
+  gap: var(--statistics-gap);
+  margin-top: var(--statistics-offset);
 }
 
 .announcement {

@@ -1,6 +1,6 @@
 import { AppLink } from '@/shared/components'
 import type { LinkTabItemProps } from '../../../types'
-import styles from '../link-tabs.module.css'
+import styles from './link-tab-item.module.css'
 
 export function LinkTabItem({ tab, shouldKeepScroll }: LinkTabItemProps) {
   const { label, href, isCurrent, count } = tab

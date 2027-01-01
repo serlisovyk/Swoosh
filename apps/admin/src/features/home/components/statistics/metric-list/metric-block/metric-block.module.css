@@ -1,8 +1,10 @@
 .metric {
+  --metric-gap: 4px;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 4px;
+  gap: var(--metric-gap);
 
   & > p {
     margin: 0;
@@ -26,10 +28,14 @@ h3.label {
 }
 
 .placeholder {
-  height: 200px;
+  --placeholder-height: 200px;
+
+  height: var(--placeholder-height);
 }
 
 .empty {
-  padding-block: 24px;
+  --empty-padding: 24px;
+
+  padding-block: var(--empty-padding);
   color: var(--color-dark-grey);
 }

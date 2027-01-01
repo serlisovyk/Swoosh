@@ -1,0 +1,27 @@
+.tab {
+  composes: focusRing colorTransition from '@ui/styles/interaction.module.css';
+
+  --tab-padding: 8px 0 10px;
+  --tab-bar: 2px;
+
+  display: inline-block;
+  padding: var(--tab-padding);
+  border-bottom: var(--tab-bar) solid transparent;
+  color: var(--color-dark-grey);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-dark-black);
+  }
+
+  &[aria-current] {
+    border-color: var(--color-light-orange);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-light-black);
+  }
+}
+
+.count {
+  font-weight: normal;
+  color: var(--color-grey);
+}

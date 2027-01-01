@@ -1,6 +1,7 @@
 .result {
   --result-padding: 8px 10px;
   --result-radius: 6px;
+  --marker-width: 3px;
 
   display: grid;
   padding: var(--result-padding);
@@ -11,7 +12,7 @@
 
   &[aria-selected='true'] {
     background-color: var(--color-frost);
-    box-shadow: inset 3px 0 var(--color-light-orange);
+    box-shadow: inset var(--marker-width) 0 var(--color-light-orange);
   }
 }
 

@@ -5,24 +5,3 @@ form.form {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--form-gap);
 }
-
-.recoveryLink {
-  --link-padding: 10px;
-
-  padding: var(--link-padding);
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-medium);
-  color: var(--color-dark-black);
-  text-align: center;
-  text-decoration: none;
-  background-color: var(--color-snow);
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-dark-black);
-    outline-offset: var(--focus-ring-width);
-  }
-}

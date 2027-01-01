@@ -1,6 +1,9 @@
 .summary {
   composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --summary-padding: 6px;
+
   width: fit-content;
-  padding-block: 6px;
+  padding-block: var(--summary-padding);
   cursor: pointer;
 }

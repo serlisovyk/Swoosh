@@ -1,6 +1,6 @@
 import { AppLink } from '@/shared/components'
 import type { RecoveryLinkProps } from '../../types'
-import styles from '../../styles/auth-form.module.css'
+import styles from './recovery-link.module.css'
 
 export function RecoveryLink({ href }: RecoveryLinkProps) {
   return (

@@ -1,0 +1,17 @@
+.recoveryLink {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --link-padding: 10px;
+
+  padding: var(--link-padding);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-medium);
+  color: var(--color-dark-black);
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--color-snow);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
