@@ -28,6 +28,8 @@ export function CustomerOrders({ customerId }: CustomerOrdersProps) {
     retry,
   } = useCustomerOrdersPage(customerId)
 
+  const hasNotice = Boolean(errorMessage) || isEmpty
+
   async function handleRetry() {
     resultsRef.current?.focus()
     await retry()
@@ -42,10 +44,13 @@ export function CustomerOrders({ customerId }: CustomerOrdersProps) {
           rows={rows}
           isLoading={isLoading}
           notice={
-            errorMessage ? (
-              <LoadFailure message={errorMessage} onRetry={handleRetry} />
-            ) : (
-              isEmpty && <p>No orders yet</p>
+            hasNotice && (
+              <>
+                {errorMessage && (
+                  <LoadFailure message={errorMessage} onRetry={handleRetry} />
+                )}
+                {isEmpty && <p>No orders yet</p>}
+              </>
             )
           }
         />
