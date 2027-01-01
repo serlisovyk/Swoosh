@@ -1,0 +1,20 @@
+query CustomerOrders($id: ID!, $input: CustomerOrdersInput!) {
+  customerOrders(id: $id, input: $input) {
+    total
+    items {
+      id
+      number
+      createdAt
+      deliveryMethod
+      paymentMethod
+      paymentStatus
+      status
+      total
+      items {
+        name
+        color
+        quantity
+      }
+    }
+  }
+}

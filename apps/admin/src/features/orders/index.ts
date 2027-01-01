@@ -1,2 +1,6 @@
+export { NumberCell } from './components/number-cell'
 export { OrderList } from './components/order-list'
 export { OrderView } from './components/order-view'
+export { PairNames } from './components/pair-names'
+export { PaymentCell } from './components/payment-cell'
+export { StatusCell } from './components/status-cell'

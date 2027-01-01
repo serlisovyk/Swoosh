@@ -9,6 +9,7 @@ export function ListFooter({
   shownCount,
   total,
   getPageHref,
+  linkAs = AppLink,
 }: ListFooterProps) {
   const first = (page - 1) * pageSize + 1
   const last = first + shownCount - 1
@@ -20,7 +21,7 @@ export function ListFooter({
         {shownCount > 0 && `${first} to ${last} of ${total}`}
       </output>
       <Pagination
-        as={AppLink}
+        as={linkAs}
         currentPage={page}
         totalPages={totalPages}
         getHref={getPageHref}

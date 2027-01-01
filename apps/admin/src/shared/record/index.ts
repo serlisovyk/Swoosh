@@ -1,3 +1,4 @@
+export { KeptStateLink } from './components/kept-state-link'
 export { RecordColumns } from './components/record-columns'
 export { RecordContacts } from './components/record-contacts'
 export { RecordHead } from './components/record-head'

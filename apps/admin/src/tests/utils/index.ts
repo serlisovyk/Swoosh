@@ -197,6 +197,8 @@ export {
 export {
   BUYER,
   createCustomerAnswer,
+  createCustomerOrder,
+  createCustomerOrdersAnswer,
   createCustomersAnswer,
   createListedCustomer,
   NAMELESS_BUYER,

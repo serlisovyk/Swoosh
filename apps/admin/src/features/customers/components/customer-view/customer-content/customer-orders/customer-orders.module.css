@@ -1,0 +1,8 @@
+.results {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+  justify-self: stretch;
+}
+
+.footer {
+  justify-self: stretch;
+}

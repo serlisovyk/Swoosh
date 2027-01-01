@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, ComponentType } from 'react'
+import type { AppLinkProps } from '@/shared/types'
 
 export type ListChanges = Record<string, string>
 
@@ -64,6 +65,7 @@ export interface ListFooterProps {
   shownCount: number
   total: number
   getPageHref: (page: number) => string
+  linkAs?: ComponentType<AppLinkProps>
 }
 
 export interface NothingFoundProps {
