@@ -1,0 +1,36 @@
+- name: Let the user run Docker
+  ansible.builtin.user:
+    name: '{{ app_user }}'
+    groups: docker
+    append: true
+
+- name: Create the folder of the app
+  ansible.builtin.file:
+    path: '{{ app_folder }}'
+    state: directory
+    owner: '{{ app_user }}'
+    group: '{{ app_user }}'
+    mode: '0755'
+
+- name: Copy the files of the app
+  ansible.builtin.copy:
+    src: '../{{ item.name }}'
+    dest: '{{ app_folder }}/'
+    owner: '{{ app_user }}'
+    group: '{{ app_user }}'
+    mode: '{{ item.mode }}'
+    directory_mode: '0755'
+  loop:
+    - { name: docker-compose.yml, mode: '0644' }
+    - { name: nginx, mode: '0644' }
+    - { name: scripts, mode: '0755' }
+
+- name: Copy the settings
+  ansible.builtin.copy:
+    src: ../.env.production
+    dest: '{{ app_folder }}/.env'
+    owner: '{{ app_user }}'
+    group: '{{ app_user }}'
+    mode: '0600'
+  diff: false
+  no_log: true

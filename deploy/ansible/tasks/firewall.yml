@@ -1,0 +1,12 @@
+- name: Open the ports of SSH and the web
+  community.general.ufw:
+    rule: allow
+    port: '{{ item }}'
+    proto: tcp
+  loop: ['22', '80', '443']
+
+- name: Refuse every other port
+  community.general.ufw:
+    state: enabled
+    direction: incoming
+    policy: deny

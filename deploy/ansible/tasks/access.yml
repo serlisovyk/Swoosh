@@ -1,0 +1,23 @@
+- name: Create the user
+  ansible.builtin.user:
+    name: '{{ app_user }}'
+    shell: /bin/bash
+
+- name: Let the user in with the key of the author
+  ansible.posix.authorized_key:
+    user: '{{ app_user }}'
+    key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
+
+- name: Let GitHub Actions run the deploy and nothing else
+  ansible.posix.authorized_key:
+    user: '{{ app_user }}'
+    key: "{{ lookup('ansible.builtin.file', '~/.ssh/swoosh_deploy.pub') }}"
+    key_options: command="{{ app_folder }}/scripts/deploy.sh",restrict
+
+- name: Let the user run everything with sudo
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/{{ app_user }}
+    content: |
+      {{ app_user }} ALL=(ALL) NOPASSWD: ALL
+    mode: '0440'
+    validate: /usr/sbin/visudo -cf %s

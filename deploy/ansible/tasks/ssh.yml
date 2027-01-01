@@ -1,0 +1,10 @@
+- name: Close SSH for root and for passwords
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/00-swoosh.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+    mode: '0644'
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload SSH

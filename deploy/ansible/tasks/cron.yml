@@ -1,0 +1,15 @@
+- name: Renew the certificate every night
+  ansible.builtin.cron:
+    name: Renew the certificate
+    user: '{{ app_user }}'
+    hour: '3'
+    minute: '17'
+    job: '{{ app_folder }}/scripts/renew-certificate.sh 2>&1 | logger -t certbot'
+
+- name: Copy the database every night
+  ansible.builtin.cron:
+    name: Copy the database
+    user: '{{ app_user }}'
+    hour: '2'
+    minute: '17'
+    job: '{{ app_folder }}/scripts/backup.sh 2>&1 | logger -t backup'
