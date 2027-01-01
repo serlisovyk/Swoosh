@@ -1,108 +1,34 @@
-import { useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import { UnsavedGuard } from '@/shared/components'
-import {
-  NewestVersionButton,
-  OVERWRITE_ACTION,
-  useNewestVersion,
-} from '@/shared/conflict'
-import { useQuestion } from '@/shared/hooks'
-import {
-  useProductConflict,
-  useProductPhotos,
-  useProductSaving,
-  useTakeOffSale,
-} from '../../hooks'
-import { toFormValues, toProductState } from '../../utils'
-import { PRODUCT_STATE, STATE_BUTTONS } from '../../constants'
-import type { ProductDetails, ProductEditorProps } from '../../types'
+import { OVERWRITE_ACTION } from '@/shared/conflict'
+import { useProductEditor } from '../../hooks'
+import { toFormValues } from '../../utils'
+import { STATE_BUTTONS } from '../../constants'
+import type { ProductEditorProps } from '../../types'
 import { ProductForm } from '../product-form'
-import { ProductNotes, ProductStateLine, TakeOffButton } from '../product-panel'
+import { ProductNotes, ProductStateLine } from '../product-panel'
 import { ProductPhotos } from '../product-photos'
 import { ProductStock } from '../product-stock'
-import { ProductTools } from '../product-tools'
 import { PublishQuestion } from '../publish-question'
+import { PanelActions } from './panel-actions'
 
-export function ProductEditor({
-  base,
-  product,
-  onBaseChange,
-}: ProductEditorProps) {
-  const stateRef = useRef<HTMLParagraphElement>(null)
+export function ProductEditor(props: ProductEditorProps) {
+  const { base, product } = props
 
-  const [isDirty, setIsDirty] = useState(false)
-  const [hasStockChanges, setHasStockChanges] = useState(false)
-
-  const photos = useProductPhotos(base, product)
-
-  const hasUnsaved = isDirty || hasStockChanges || photos.hasChanges
-  const state = toProductState(product)
-  const question = useQuestion()
-
-  function focusStateIfLost() {
-    if (document.activeElement === document.body) stateRef.current?.focus()
-  }
-
-  function handleSaved(saved: ProductDetails) {
-    photos.follow(base.photos, saved.photos)
-    onBaseChange(saved)
-    queueMicrotask(focusStateIfLost)
-  }
-
-  function handleTakenOff(saved: ProductDetails) {
-    const isNext = saved.version === base.version + 1
-
-    if (isNext) {
-      photos.follow(base.photos, saved.photos)
-      onBaseChange(saved)
-    }
-
-    queueMicrotask(focusStateIfLost)
-  }
-
-  function handleShown(newest: ProductDetails) {
-    flushSync(() => {
-      photos.reset(newest.photos)
-      onBaseChange(newest)
-    })
-    stateRef.current?.focus()
-  }
-
-  const conflict = useProductConflict(base.id)
-  const newestVersion = useNewestVersion(conflict, handleShown)
-
-  const { isSaving, save } = useProductSaving(
-    base,
+  const {
+    stateRef,
     photos,
+    state,
+    hasUnsaved,
+    question,
     conflict,
-    question.ask,
-    handleSaved,
-  )
-  const { isTakingOff, takeOff } = useTakeOffSale(base, handleTakenOff)
-
-  const panel = {
-    state: <ProductStateLine ref={stateRef} product={product} />,
-    afterSubmit: (
-      <>
-        {conflict.conflict && (
-          <NewestVersionButton
-            isReading={newestVersion.isReading}
-            isDisabled={isSaving}
-            onShow={newestVersion.show}
-          />
-        )}
-        {state === PRODUCT_STATE.ON_SALE && (
-          <TakeOffButton
-            isTakingOff={isTakingOff}
-            isDisabled={isSaving || newestVersion.isReading}
-            onClick={() => void takeOff()}
-          />
-        )}
-        <ProductTools productId={product.id} hasUnsaved={hasUnsaved} />
-      </>
-    ),
-    notes: <ProductNotes product={product} />,
-  }
+    newestVersion,
+    isSaving,
+    isTakingOff,
+    save,
+    takeOff,
+    setIsDirty,
+    setHasStockChanges,
+  } = useProductEditor(props)
 
   const buttons = STATE_BUTTONS[state]
   const overwriting = conflict.conflict ? [OVERWRITE_ACTION] : []
@@ -115,7 +41,23 @@ export function ProductEditor({
         submitActions={[...(buttons.submitActions ?? []), ...overwriting]}
         product={product}
         defaultValues={toFormValues(base)}
-        panel={panel}
+        panel={{
+          state: <ProductStateLine ref={stateRef} product={product} />,
+          afterSubmit: (
+            <PanelActions
+              productId={product.id}
+              productState={state}
+              hasUnsaved={hasUnsaved}
+              hasConflict={Boolean(conflict.conflict)}
+              isReading={newestVersion.isReading}
+              isSaving={isSaving}
+              isTakingOff={isTakingOff}
+              onShowNewest={newestVersion.show}
+              onTakeOff={takeOff}
+            />
+          ),
+          notes: <ProductNotes product={product} />,
+        }}
         photos={<ProductPhotos list={photos} />}
         stock={
           <ProductStock

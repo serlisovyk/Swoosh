@@ -81,6 +81,11 @@ export interface StockEditorProps extends SavingParts {
   onUnsavedChange?: (hasUnsaved: boolean) => void
 }
 
+export type StockFormParts = Pick<
+  StockEditorProps,
+  'isSaving' | 'onSavingChange' | 'onUnsavedChange'
+>
+
 export interface NameCellProps extends ProductCellProps {
   isOpen: boolean
   onToggle: (productId: string) => void

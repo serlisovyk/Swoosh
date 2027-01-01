@@ -83,6 +83,11 @@ export interface ReviewActionsProps {
   onChanged: () => Promise<void>
 }
 
+export type ReviewDecisionParts = Pick<
+  ReviewActionsProps,
+  'reload' | 'onSend' | 'onGone' | 'onChanged'
+>
+
 export interface ReviewActionButtonProps {
   decision: ReviewDecision
   isSending: boolean

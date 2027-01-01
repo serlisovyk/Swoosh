@@ -1,4 +1,5 @@
 export { useChangedReview } from './use-changed-review'
+export { useGoneReviewFocus } from './use-gone-review-focus'
 export { usePhotoReload } from './use-photo-reload'
 export { useReviewDecision } from './use-review-decision'
 export { useReviewsAddress } from './use-reviews-address'

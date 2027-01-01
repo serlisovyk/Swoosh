@@ -1,18 +1,18 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { toast } from '@swoosh/ui'
 import { usePublishReviewMutation, useRejectReviewMutation } from '../queries'
 import { readDecisionFailure } from '../utils'
 import { DECISION_OUTCOME, DECISION_TEXTS, REVIEW_DECISION } from '../constants'
 import type {
   DecisionOutcome,
-  ReloadReviews,
   ReviewCardData,
   ReviewDecision,
+  ReviewDecisionParts,
 } from '../types'
 
 export function useReviewDecision(
   { id, version }: ReviewCardData,
-  reload: ReloadReviews,
+  { reload, onSend, onGone, onChanged }: ReviewDecisionParts,
 ) {
   const { publishReview } = usePublishReviewMutation()
   const { rejectReview } = useRejectReviewMutation()
@@ -62,5 +62,24 @@ export function useReviewDecision(
     return outcome
   }
 
-  return { sentDecision, decide }
+  async function pressDecision(
+    event: MouseEvent<HTMLButtonElement>,
+    decision: ReviewDecision,
+  ) {
+    const card = event.currentTarget.closest('article')
+    const neighbour = card?.nextElementSibling ?? card?.previousElementSibling
+
+    onSend()
+
+    const outcome = await decide(decision)
+
+    const isDecided = outcome === DECISION_OUTCOME.DECIDED
+    const isDeleted = outcome === DECISION_OUTCOME.FAILED && !card?.isConnected
+    const isChanged = outcome === DECISION_OUTCOME.CHANGED
+
+    if (isDecided || isDeleted) onGone(neighbour)
+    if (isChanged && card?.isConnected) await onChanged()
+  }
+
+  return { sentDecision, pressDecision }
 }

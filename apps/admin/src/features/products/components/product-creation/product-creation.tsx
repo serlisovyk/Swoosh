@@ -17,12 +17,6 @@ export function ProductCreation({ source }: ProductCreationProps) {
 
   const defaultValues = source ? toCopyValues(source) : toFormValues()
 
-  const panel = {
-    state: <ProductStateLine product={undefined} />,
-    afterSubmit: null,
-    notes: <ProductNotes product={undefined} />,
-  }
-
   return (
     <>
       {source && (
@@ -35,7 +29,11 @@ export function ProductCreation({ source }: ProductCreationProps) {
         product={undefined}
         source={source}
         defaultValues={defaultValues}
-        panel={panel}
+        panel={{
+          state: <ProductStateLine product={undefined} />,
+          afterSubmit: null,
+          notes: <ProductNotes product={undefined} />,
+        }}
         photos={<ProductPhotos list={undefined} />}
         stock={<p className={styles.note}>{STOCK_BEFORE_DRAFT_NOTE}</p>}
         submitLabel="Create draft"

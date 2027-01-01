@@ -14,6 +14,7 @@ export type {
   ReviewCardProps,
   ReviewContent,
   ReviewProduct,
+  ReviewDecisionParts,
   ReviewTab,
   StaffReview,
 } from './reviews.types'

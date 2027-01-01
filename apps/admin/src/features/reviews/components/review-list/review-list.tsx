@@ -1,10 +1,10 @@
-import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { LoadFailure } from '@swoosh/ui'
 import { LinkTabs, ListFooter } from '@/shared/list'
 import { useIsGuest } from '@/shared/session'
 import {
   useChangedReview,
+  useGoneReviewFocus,
   useReviewsAddress,
   useReviewsPage,
 } from '../../hooks'
@@ -15,7 +15,6 @@ import { ReviewSkeleton } from '../review-skeleton'
 import styles from './review-list.module.css'
 
 export function ReviewList() {
-  const listRef = useRef<HTMLElement>(null)
   const isGuest = useIsGuest()
   const { tab, page, getHref, getPageHref } = useReviewsAddress()
 
@@ -34,21 +33,7 @@ export function ReviewList() {
 
   const { changedId, focusChanged, showChanged, forgetChanged } =
     useChangedReview(reload)
-
-  function handleGone(neighbour: Element | null | undefined) {
-    const list = listRef.current
-    const hasLeft =
-      document.activeElement !== document.body &&
-      !list?.contains(document.activeElement)
-
-    if (hasLeft) return
-
-    const isStillThere =
-      neighbour instanceof HTMLElement && neighbour.isConnected
-    const target = isStillThere ? neighbour : list
-
-    target?.focus()
-  }
+  const { listRef, focusAfterGone } = useGoneReviewFocus()
 
   async function handleRetry() {
     listRef.current?.focus()
@@ -80,7 +65,7 @@ export function ReviewList() {
             changedRef={focusChanged}
             reload={reload}
             onSend={() => forgetChanged(review.id)}
-            onGone={handleGone}
+            onGone={focusAfterGone}
             onChanged={() => showChanged(review.id)}
           />
         ))}

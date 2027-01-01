@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, type SubmitEvent } from 'react'
+import { useId } from 'react'
 import { Button } from '@swoosh/ui'
 import { useIsGuest } from '@/shared/session'
-import { useStockDraft, useStockSave } from '../../hooks'
+import { useStockForm } from '../../hooks'
 import { toEditorId } from '../../utils'
 import { LIST_STOCK_HINT } from '../../constants'
 import type { StockEditorProps } from '../../types'
@@ -17,45 +17,15 @@ export function StockEditor({
 }: StockEditorProps) {
   const { id, name, colors } = product
 
-  const formRef = useRef<HTMLFormElement>(null)
-  const saveRef = useRef<HTMLButtonElement>(null)
   const reasonId = useId()
   const isGuest = useIsGuest()
 
-  const draft = useStockDraft()
-
-  const { hasChanges, save } = useStockSave(product, draft, {
-    isSaving,
-    onSavingChange,
-  })
-
-  useEffect(() => onUnsavedChange?.(hasChanges), [hasChanges, onUnsavedChange])
+  const { formRef, saveRef, draft, hasChanges, handleSubmit } = useStockForm(
+    product,
+    { isSaving, onSavingChange, onUnsavedChange },
+  )
 
   const hasSizes = colors.some((color) => color.sizes.length > 0)
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-
-    const isAnswered = await save()
-
-    if (!isAnswered) return
-
-    const form = formRef.current
-    const refusedField = form?.querySelector<HTMLInputElement>(
-      '[aria-invalid="true"]',
-    )
-
-    if (refusedField) {
-      refusedField.focus()
-      return
-    }
-
-    const { activeElement, body } = document
-    const isFocusLost =
-      activeElement === saveRef.current || activeElement === body
-
-    if (isFocusLost) form?.focus()
-  }
 
   return (
     <form

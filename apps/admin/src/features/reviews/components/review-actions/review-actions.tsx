@@ -1,8 +1,7 @@
-import type { MouseEvent } from 'react'
 import { PhotoState } from '@/shared/graphql/generated'
 import { useReviewDecision } from '../../hooks'
-import { DECISION_OUTCOME, DECISIONS_BY_STATUS } from '../../constants'
-import type { ReviewActionsProps, ReviewDecision } from '../../types'
+import { DECISIONS_BY_STATUS } from '../../constants'
+import type { ReviewActionsProps } from '../../types'
 import { ReviewActionButton } from './review-action-button'
 import styles from './review-actions.module.css'
 
@@ -14,30 +13,16 @@ export function ReviewActions({
   onGone,
   onChanged,
 }: ReviewActionsProps) {
-  const { sentDecision, decide } = useReviewDecision(review, reload)
+  const { sentDecision, pressDecision } = useReviewDecision(review, {
+    reload,
+    onSend,
+    onGone,
+    onChanged,
+  })
 
   const hasPendingPhoto = review.photos.some(
     (photo) => photo.state === PhotoState.PENDING,
   )
-
-  async function handlePress(
-    event: MouseEvent<HTMLButtonElement>,
-    decision: ReviewDecision,
-  ) {
-    const card = event.currentTarget.closest('article')
-    const neighbour = card?.nextElementSibling ?? card?.previousElementSibling
-
-    onSend()
-
-    const outcome = await decide(decision)
-
-    const isDecided = outcome === DECISION_OUTCOME.DECIDED
-    const isDeleted = outcome === DECISION_OUTCOME.FAILED && !card?.isConnected
-    const isChanged = outcome === DECISION_OUTCOME.CHANGED
-
-    if (isDecided || isDeleted) onGone(neighbour)
-    if (isChanged && card?.isConnected) await onChanged()
-  }
 
   return (
     <div className={styles.actions}>
@@ -48,7 +33,7 @@ export function ReviewActions({
           isSending={decision === sentDecision}
           hasPendingPhoto={hasPendingPhoto}
           pendingNoteId={pendingNoteId}
-          onPress={(event) => void handlePress(event, decision)}
+          onPress={(event) => void pressDecision(event, decision)}
         />
       ))}
     </div>

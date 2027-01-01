@@ -3,6 +3,7 @@ import type { FieldSchema, Form, FormItem, SubmitAction } from '@swoosh/forms'
 import type { ProductDetailsFragment } from '@/shared/graphql/generated'
 import type { PhotoList } from '@/shared/photos'
 import type { useProductConflict } from '../hooks'
+import type { ProductState } from './products.types'
 
 export type ProductDetails = ProductDetailsFragment
 
@@ -138,6 +139,18 @@ export interface ProductEditorProps {
   base: ProductDetails
   product: ProductDetails
   onBaseChange: (product: ProductDetails) => void
+}
+
+export interface PanelActionsProps {
+  productId: string
+  productState: ProductState
+  hasUnsaved: boolean
+  hasConflict: boolean
+  isReading: boolean
+  isSaving: boolean
+  isTakingOff: boolean
+  onShowNewest: () => Promise<void>
+  onTakeOff: () => Promise<void>
 }
 
 export interface TakeOffButtonProps {
