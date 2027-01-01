@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_PAGE_TEXTS } from '@swoosh/shared'
+import { SITE_PAGE } from '@swoosh/shared'
 import { getCategories } from '@/features/categories'
 import { HIDDEN_PAGE_METADATA, ROUTES } from '@/shared/config'
+import { getPageTexts } from '@/shared/page-titles'
 import { createPageMetadata } from '@/shared/utils'
 import {
   findCatalogSection,
@@ -53,7 +54,9 @@ export async function getCatalogMetadata({
   const path = getCatalogHref(shownAddress)
 
   if (path === ROUTES.CATALOG) {
-    return createPageMetadata({ ...SITE_PAGE_TEXTS.CATALOG, path })
+    const texts = await getPageTexts(SITE_PAGE.CATALOG)
+
+    return createPageMetadata({ ...texts, path })
   }
 
   return createPageMetadata({

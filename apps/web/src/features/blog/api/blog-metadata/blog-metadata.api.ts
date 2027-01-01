@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import { SITE_PAGE_TEXTS } from '@swoosh/shared'
+import { SITE_PAGE } from '@swoosh/shared'
 import { HIDDEN_PAGE_METADATA } from '@/shared/config'
+import { getPageTexts } from '@/shared/page-titles'
 import { createPageMetadata } from '@/shared/utils'
 import { getBlogHref, readBlogAddress, toArticlesInput } from '../../utils'
 import { BLOG_LINK, BLOG_TOPICS } from '../../constants'
@@ -28,9 +29,11 @@ export async function getBlogMetadata(
 
   const isPlainBlog = !topic && page === 1
 
+  const blogTexts = await getPageTexts(SITE_PAGE.BLOG)
+
   return createPageMetadata({
-    title: isPlainBlog ? SITE_PAGE_TEXTS.BLOG.title : title,
-    description: SITE_PAGE_TEXTS.BLOG.description,
+    title: isPlainBlog ? blogTexts.title : title,
+    description: blogTexts.description,
     path: getBlogHref(address),
   })
 }

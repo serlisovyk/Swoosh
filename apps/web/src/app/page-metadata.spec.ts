@@ -13,6 +13,22 @@ const delivery = await import('./delivery/page')
 const contacts = await import('./contacts/page')
 const customOrder = await import('./custom-order/page')
 const privacy = await import('./privacy/page')
+const catalog = await import('./catalog/page')
+const blog = await import('./blog/page')
+
+function readCatalogMetadata() {
+  return catalog.generateMetadata({
+    params: Promise.resolve({}),
+    searchParams: Promise.resolve({}),
+  })
+}
+
+function readBlogMetadata() {
+  return blog.generateMetadata({
+    params: Promise.resolve({}),
+    searchParams: Promise.resolve({}),
+  })
+}
 
 const PAGES = [
   ['/', SITE_PAGE.HOME, home.generateMetadata],
@@ -21,6 +37,8 @@ const PAGES = [
   ['/contacts', SITE_PAGE.CONTACTS, contacts.generateMetadata],
   ['/custom-order', SITE_PAGE.CUSTOM_ORDER, customOrder.generateMetadata],
   ['/privacy', SITE_PAGE.PRIVACY, privacy.generateMetadata],
+  ['/catalog', SITE_PAGE.CATALOG, readCatalogMetadata],
+  ['/blog', SITE_PAGE.BLOG, readBlogMetadata],
 ] as const
 
 const OWN = { title: 'Own title', description: 'Own description.' }

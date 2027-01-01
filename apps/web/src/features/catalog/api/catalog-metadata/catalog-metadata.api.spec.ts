@@ -9,10 +9,15 @@ mockConnection()
 
 const { getCatalogMetadata } = await import('./catalog-metadata.api')
 
+const OWN_TEXTS = { title: 'All pairs', description: 'Every pair we sell.' }
+
 function answer(items: unknown[] = [RUNNER]) {
   const products = { total: 1, items }
+  const pageTitles = [{ page: 'CATALOG', ...OWN_TEXTS }]
 
-  query.mockResolvedValue({ data: { categories: [SNEAKERS], products } })
+  query.mockResolvedValue({
+    data: { categories: [SNEAKERS], products, pageTitles },
+  })
 }
 
 function readMetadata(
@@ -32,9 +37,7 @@ describe('getCatalogMetadata', () => {
     const metadata = await readMetadata({})
 
     expect(metadata).toMatchObject({
-      title: 'Catalog',
-      description:
-        'Catalog: original sneakers, by courier or free to pick up in one of our shops.',
+      ...OWN_TEXTS,
       alternates: { canonical: '/catalog' },
     })
   })
@@ -55,8 +58,8 @@ describe('getCatalogMetadata', () => {
       'Sneakers, page 3',
       '/catalog?category=sneakers&page=3',
     ],
-    [{ category: 'sandals' }, undefined, 'Catalog', '/catalog'],
-    [{ sort: 'newest', size: 'huge' }, undefined, 'Catalog', '/catalog'],
+    [{ category: 'sandals' }, undefined, OWN_TEXTS.title, '/catalog'],
+    [{ sort: 'newest', size: 'huge' }, undefined, OWN_TEXTS.title, '/catalog'],
   ])(
     'gives %j of the section %s one address',
     async (searchParams, section, title, path) => {

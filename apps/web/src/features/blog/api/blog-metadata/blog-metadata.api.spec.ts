@@ -13,20 +13,24 @@ function readMetadata(searchParams: Record<string, string>) {
   return getBlogMetadata(Promise.resolve(searchParams))
 }
 
-beforeEach(
-  () =>
-    void query.mockResolvedValue({
-      data: { articles: { total: 1, items: [TIPS_ARTICLE] } },
-    }),
-)
+const OWN_TEXTS = { title: 'News of sneakers', description: 'What we write.' }
+
+function answer(items: unknown[] = [TIPS_ARTICLE]) {
+  const pageTitles = [{ page: 'BLOG', ...OWN_TEXTS }]
+
+  query.mockResolvedValue({
+    data: { articles: { total: 1, items }, pageTitles },
+  })
+}
+
+beforeEach(() => answer())
 
 describe('getBlogMetadata', () => {
   test('names the blog, its description and its address', async () => {
     const metadata = await readMetadata({})
 
     expect(metadata).toMatchObject({
-      title: 'Blog',
-      description: 'News, articles, tips and reviews about sneakers.',
+      ...OWN_TEXTS,
       alternates: { canonical: '/blog' },
     })
   })
@@ -38,7 +42,7 @@ describe('getBlogMetadata', () => {
       'Blog: News, page 2',
       '/blog?topic=news&page=2',
     ],
-    [{ topic: 'sandals', page: '1' }, 'Blog', '/blog'],
+    [{ topic: 'sandals', page: '1' }, OWN_TEXTS.title, '/blog'],
   ])('gives %j one address', async (searchParams, title, path) => {
     const metadata = await readMetadata(searchParams)
 
@@ -46,8 +50,23 @@ describe('getBlogMetadata', () => {
     expect(metadata.robots).toBeUndefined()
   })
 
+  test.each([
+    [{ topic: 'tips' }, 'Blog: Tips'],
+    [{ page: '2' }, 'Blog, page 2'],
+  ])(
+    'gives %j its own title and the description of the blog',
+    async (params, title) => {
+      const metadata = await readMetadata(params)
+
+      expect(metadata).toMatchObject({
+        title,
+        description: OWN_TEXTS.description,
+      })
+    },
+  )
+
   test('keeps a page past the last one out of search engines', async () => {
-    query.mockResolvedValue({ data: { articles: { total: 1, items: [] } } })
+    answer([])
 
     const metadata = await readMetadata({ page: '9' })
 
