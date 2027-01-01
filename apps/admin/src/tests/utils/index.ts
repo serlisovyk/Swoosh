@@ -181,3 +181,9 @@ export {
   selectText,
   stubArticlePageApi,
 } from './article-page.utils'
+export {
+  CONTACTS,
+  createShopDetailsAnswer,
+  findBlock,
+  stubShopDetailsApi,
+} from './shop-details.utils'

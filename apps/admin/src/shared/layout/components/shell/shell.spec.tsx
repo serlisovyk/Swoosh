@@ -53,6 +53,7 @@ describe('Shell', () => {
       ['Blog', '/blog'],
       ['Staff', '/staff'],
       ['Journal', '/journal'],
+      ['Shop details', '/shop-details'],
     ])
     expect(links[0]?.getAttribute('aria-current')).toBe('page')
     expect(menu.getByText('Sales')).toBeDefined()

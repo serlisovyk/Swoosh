@@ -1,0 +1,10 @@
+form.form {
+  --form-width: 480px;
+
+  width: 100%;
+  max-width: var(--form-width);
+}
+
+button.save {
+  justify-self: start;
+}

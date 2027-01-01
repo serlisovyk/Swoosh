@@ -16,6 +16,7 @@ export const ROUTES = {
   ARTICLE: (id: string) => `/blog/${id}`,
   STAFF: '/staff',
   JOURNAL: '/journal',
+  SHOP_DETAILS: '/shop-details',
   LEADS: '/leads',
   CUSTOM_ORDERS: '/leads/custom-orders',
   CUSTOM_ORDER: (id: string) => `/leads/custom-orders/${id}`,

@@ -1,0 +1,6 @@
+mutation UpdateShopContacts($input: ShopContactsInput!) {
+  updateShopContacts(input: $input) {
+    phone
+    email
+  }
+}

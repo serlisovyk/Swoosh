@@ -72,4 +72,15 @@ export const MENU_GROUPS: MenuGroup[] = [
       },
     ],
   },
+  {
+    title: 'Settings',
+    links: [
+      {
+        label: 'Shop details',
+        href: ROUTES.SHOP_DETAILS,
+        icon: 'store',
+        viewers: ADMIN_SECTION_VIEWERS,
+      },
+    ],
+  },
 ]

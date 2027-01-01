@@ -1,0 +1,22 @@
+import {
+  FIELD_ERROR_CODE,
+  SHOP_PHONE_MAX_LENGTH,
+  SHOP_PHONE_PATTERN,
+  UNQUOTED_ASCII_PATTERN,
+} from '@swoosh/shared'
+
+export function checkShopPhone(phone: string) {
+  const text = phone.trim()
+
+  if (text.length > SHOP_PHONE_MAX_LENGTH) return FIELD_ERROR_CODE.TOO_LONG
+
+  if (!SHOP_PHONE_PATTERN.test(text)) return FIELD_ERROR_CODE.INVALID
+}
+
+export function checkShopEmail(email: string) {
+  const text = email.trim()
+
+  if (text && !UNQUOTED_ASCII_PATTERN.test(text)) {
+    return FIELD_ERROR_CODE.INVALID
+  }
+}

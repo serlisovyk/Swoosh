@@ -1,0 +1,13 @@
+.section {
+  composes: focusRing from '@ui/styles/interaction.module.css';
+
+  --section-gap: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+
+  & > p {
+    margin: 0;
+  }
+}
