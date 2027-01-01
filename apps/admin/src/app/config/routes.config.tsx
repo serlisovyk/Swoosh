@@ -25,6 +25,7 @@ import { ReviewsPage } from '@/pages/reviews-page'
 import { ShopDetailsPage } from '@/pages/shop-details-page'
 import { SignInPage } from '@/pages/sign-in-page'
 import { StaffPage } from '@/pages/staff-page'
+import { SubscribersPage } from '@/pages/subscribers-page'
 import { ROUTES } from '@/shared/config'
 import { loadSignIn, loadStaffAccess } from '@/shared/session'
 import { ErrorScreen } from '../components/error-screen'
@@ -44,6 +45,7 @@ export function createRoutes(client: ApolloClient): RouteObject[] {
         { path: ROUTES.ORDER(':id'), element: <OrderPage /> },
         { path: ROUTES.CUSTOMERS, element: <CustomersPage /> },
         { path: ROUTES.CUSTOMER(':id'), element: <CustomerPage /> },
+        { path: ROUTES.SUBSCRIBERS, element: <SubscribersPage /> },
         { path: ROUTES.PROMO_CODES, element: <PromoCodesPage /> },
         { path: ROUTES.REVIEWS, element: <ReviewsPage /> },
         { path: ROUTES.STAFF, element: <StaffPage /> },

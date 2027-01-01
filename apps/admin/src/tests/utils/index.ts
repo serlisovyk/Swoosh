@@ -210,3 +210,12 @@ export {
   findPageRow,
   stubPageTitlesApi,
 } from './page-titles.utils'
+export {
+  createSubscriber,
+  createSubscribersAnswer,
+  findSubscriberRow,
+  getSubscriberRows,
+  NINA_SUBSCRIBER,
+  OMAR_SUBSCRIBER,
+  stubSubscribersApi,
+} from './subscribers.utils'

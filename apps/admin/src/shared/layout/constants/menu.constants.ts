@@ -19,6 +19,12 @@ export const MENU_GROUPS: MenuGroup[] = [
         viewers: [UserRole.ADMIN],
       },
       {
+        label: 'Subscribers',
+        href: ROUTES.SUBSCRIBERS,
+        icon: 'at-sign',
+        viewers: [UserRole.ADMIN],
+      },
+      {
         label: 'Promo codes',
         href: ROUTES.PROMO_CODES,
         icon: 'ticket-percent',

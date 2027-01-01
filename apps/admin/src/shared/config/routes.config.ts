@@ -6,6 +6,7 @@ export const ROUTES = {
   ORDER: (id: string) => `/orders/${id}`,
   CUSTOMERS: '/customers',
   CUSTOMER: (id: string) => `/customers/${id}`,
+  SUBSCRIBERS: '/subscribers',
   PROMO_CODES: '/promo-codes',
   REVIEWS: '/reviews',
   PRODUCTS: '/products',

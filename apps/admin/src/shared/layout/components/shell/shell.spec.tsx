@@ -46,6 +46,7 @@ describe('Shell', () => {
     ).toEqual([
       ['Orders', '/orders'],
       ['Customers', '/customers'],
+      ['Subscribers', '/subscribers'],
       ['Promo codes', '/promo-codes'],
       ['Leads', '/leads'],
       ['Reviews', '/reviews'],

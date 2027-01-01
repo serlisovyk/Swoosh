@@ -1,0 +1,10 @@
+query NewsletterSubscriptions($input: NewsletterSubscriptionsInput!) {
+  newsletterSubscriptions(input: $input) {
+    total
+    items {
+      id
+      email
+      createdAt
+    }
+  }
+}

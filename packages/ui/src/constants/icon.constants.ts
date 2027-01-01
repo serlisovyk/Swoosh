@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   ArrowRight,
+  AtSign,
   Bell,
   Check,
   ChevronDown,
@@ -51,6 +52,7 @@ import { HandbagCheck } from './handbag-check.constants'
 export const ICONS = {
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
+  'at-sign': AtSign,
   bell: Bell,
   check: Check,
   'chevron-down': ChevronDown,

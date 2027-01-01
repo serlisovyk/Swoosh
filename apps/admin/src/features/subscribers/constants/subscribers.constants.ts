@@ -1,0 +1,1 @@
+export const SUBSCRIBERS_PAGE_SIZE = 20
