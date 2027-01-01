@@ -182,8 +182,9 @@ export class OrdersService {
 
     const lines = toOrderLines(taken)
 
-    const promoDiscount = promoCode?.discount ?? 0
     const prices = await this.shopService.findSettings(transaction)
+
+    const promoDiscount = promoCode?.discount ?? 0
     const deliveryPrice = toDeliveryPrice(input.deliveryMethod, total, prices)
 
     const sums = toOrderSums(lines, promoDiscount, deliveryPrice)

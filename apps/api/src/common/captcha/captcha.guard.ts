@@ -33,6 +33,7 @@ export class CaptchaGuard implements CanActivate {
     })
 
     const answer: unknown = await response.json()
+
     const isAccepted = isTokenAccepted(answer)
 
     if (!isAccepted) throw new CaptchaException()

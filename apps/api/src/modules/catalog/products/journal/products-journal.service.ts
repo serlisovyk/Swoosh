@@ -34,6 +34,7 @@ export class ProductsJournalService {
       [id],
       transaction,
     )
+
     const photos = await this.productPhotosRepository.findByProductIds(
       [id],
       transaction,

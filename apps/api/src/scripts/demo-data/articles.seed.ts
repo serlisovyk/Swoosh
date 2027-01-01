@@ -27,6 +27,7 @@ async function createArticle(
   if (!created) return false
 
   const coverFileId = await uploadPhoto(app, readPicture, seed.cover)
+
   const cover = {
     fileId: coverFileId,
     alt: toAlt(categories, seed.cover),

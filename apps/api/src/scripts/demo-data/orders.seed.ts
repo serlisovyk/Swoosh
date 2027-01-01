@@ -87,6 +87,7 @@ export async function placeOrder(
   const requestId = toRequestId([user.email, ...products.map(({ id }) => id)])
 
   const savedOrder = await findOrder(app.get(OrderHistoryService), requestId)
+
   const order = await ensureOrder(app, request, requestId, savedOrder)
 
   if (isCompleted && order.status === ORDER_STATUS.PROCESSING) {

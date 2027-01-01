@@ -49,12 +49,14 @@ export class CategoriesService {
     return this.databaseService.db
       .transaction(async (transaction) => {
         const ordered = await this.categoriesRepository.lockAll(transaction)
+
         const position = (ordered.at(-1)?.position ?? 0) + 1
 
         const category = await this.categoriesRepository.insert(
           { name: input.name, slug: input.slug, position },
           transaction,
         )
+
         const entry = toCreationEntry(category)
 
         await this.journalService.add(entry, author, transaction)
@@ -99,6 +101,7 @@ export class CategoriesService {
 
     return this.databaseService.db.transaction(async (transaction) => {
       const ordered = await this.categoriesRepository.lockAll(transaction)
+
       const from = ordered.findIndex((category) => category.id === id)
       const target = ordered[from]
 

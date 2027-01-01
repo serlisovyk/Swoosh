@@ -70,6 +70,7 @@ export class PaymentsService {
     const reserved = await this.reserve(orderId)
 
     const { url, expiresAt } = reserved.payment
+
     const timeLeft = expiresAt.getTime() - Date.now()
 
     if (url && timeLeft > 0) return { url }
@@ -147,6 +148,7 @@ export class PaymentsService {
 
   private async createSession(reserved: ReservedPayment): Promise<PaymentLink> {
     const { id } = reserved.payment
+
     const request = toSessionRequest(reserved, this.shopUrl)
 
     const session = await this.stripeService

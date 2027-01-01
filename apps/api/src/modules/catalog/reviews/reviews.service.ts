@@ -190,6 +190,7 @@ export class ReviewsService {
       if (!review) throw new NotFoundException(REVIEW_NOT_FOUND_MESSAGE)
 
       await this.reviewPhotosService.save(id, userId, [], transaction)
+
       await this.reviewsRepository.delete(id, transaction)
     })
   }

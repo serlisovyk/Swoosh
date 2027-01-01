@@ -42,6 +42,7 @@ describe('TelegramService', () => {
       database: { url: UNUSED_DATABASE_URL },
       telegram,
     })
+
     const jobsService = new JobsService(configService)
     const register = jest.spyOn(jobsService, 'register')
     const add = jest.spyOn(jobsService, 'add').mockResolvedValue()

@@ -35,6 +35,7 @@ describe('captcha of the GraphQL API', () => {
     const realFetch = globalThis.fetch
 
     cloudflare = jest.fn<typeof fetch>()
+
     jest
       .spyOn(globalThis, 'fetch')
       .mockImplementation((input, init) =>
@@ -42,6 +43,7 @@ describe('captcha of the GraphQL API', () => {
           ? cloudflare(input, init)
           : realFetch(input, init),
       )
+
     probe = await createProbeApp()
   })
 

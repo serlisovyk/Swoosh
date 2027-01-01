@@ -57,6 +57,7 @@ async function queueEmail(
     database: { url: UNUSED_DATABASE_URL },
     email: { managerEmail: MANAGER_EMAIL, resend: RESEND },
   })
+
   const jobsService = new JobsService(configService)
   const register = jest.spyOn(jobsService, 'register')
   const add = jest.spyOn(jobsService, 'add').mockResolvedValue()

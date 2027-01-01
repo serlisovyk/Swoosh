@@ -124,6 +124,7 @@ export class OrderHistoryService {
     const order = await this.loadFirstDetails([row])
 
     const { statusChangedAt, note, noteVersion } = row
+
     const statusChangedBy = await this.findAuthor(row.statusChangedBy)
 
     const customerId = await this.findCustomerId(row)
