@@ -16,6 +16,13 @@
         user: swoosh
         key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
 
+    # Whoever steals this key from GitHub can start a deploy, but gets no shell.
+    - name: Let GitHub Actions run the deploy and nothing else
+      ansible.posix.authorized_key:
+        user: swoosh
+        key: "{{ lookup('ansible.builtin.file', '~/.ssh/swoosh_deploy.pub') }}"
+        key_options: command="/opt/swoosh/deploy.sh",restrict
+
     - name: Let the user run everything with sudo
       ansible.builtin.copy:
         dest: /etc/sudoers.d/swoosh
@@ -108,13 +115,14 @@
         directory_mode: '0755'
       loop: [docker-compose.yml, nginx]
 
-    - name: Copy the script of the database copies
+    - name: Copy the scripts of the deploy and of the database copies
       ansible.builtin.copy:
-        src: ../backup.sh
+        src: '../{{ item }}'
         dest: '{{ app_folder }}/'
         owner: swoosh
         group: swoosh
         mode: '0755'
+      loop: [deploy.sh, backup.sh]
 
     - name: Copy the settings
       ansible.builtin.copy:
