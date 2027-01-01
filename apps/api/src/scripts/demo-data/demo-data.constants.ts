@@ -10,6 +10,10 @@ export const CENTS_PER_DOLLAR = 100
 
 export const STOCK_SPREAD = 9
 
+export const COLOR_STOCK_STEP = 5
+
+export const SIZE_STOCK_STEP = 4
+
 export const WELL_STOCKED_SIZE = 2
 
 export const WELL_STOCKED_EXTRA = 12

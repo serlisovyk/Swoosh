@@ -1,6 +1,7 @@
 import { SkipThrottle } from '@nestjs/throttler'
 import { Command, Help, Start, Update } from 'nestjs-telegraf'
 import { Public } from '@/common/access'
+import { BOT_COMMAND } from '@/common/telegram'
 import { BotService } from './bot.service'
 import { HELP_MESSAGE } from './bot.constants'
 
@@ -9,13 +10,13 @@ import { HELP_MESSAGE } from './bot.constants'
 export class BotUpdate {
   constructor(private readonly botService: BotService) {}
 
-  @Command('today')
+  @Command(BOT_COMMAND.TODAY)
   @Public()
   today(): Promise<string> {
     return this.botService.describeToday()
   }
 
-  @Command('pending')
+  @Command(BOT_COMMAND.PENDING)
   @Public()
   pending(): Promise<string> {
     return this.botService.describePending()

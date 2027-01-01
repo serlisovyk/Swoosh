@@ -2,8 +2,10 @@ import { createHash } from 'node:crypto'
 import { toSlug } from '@swoosh/shared'
 import {
   CENTS_PER_DOLLAR,
+  COLOR_STOCK_STEP,
   COLORS,
   PICTURE_ADDRESS_PATTERN,
+  SIZE_STOCK_STEP,
   SIZES_BY_GENDER,
   STOCK_SPREAD,
   VIEW_TEXTS,
@@ -15,7 +17,10 @@ import type { CategorySeed, PhotoSeed, ProductSeed } from './demo-data.types'
 export function toProductFields(product: ProductSeed, categoryId: string) {
   const { name, description, gender, price, oldPrice } = product
   const { material, country, releaseYear, shape, variants } = product
-  const sizes = SIZES_BY_GENDER[gender].slice(shape === 'high' ? 1 : 0)
+  const { isHit = false, isNew = false } = product
+
+  const skippedSizes = shape === 'high' ? 1 : 0
+  const sizes = SIZES_BY_GENDER[gender].slice(skippedSizes)
 
   return {
     name,
@@ -28,8 +33,8 @@ export function toProductFields(product: ProductSeed, categoryId: string) {
     country: country ?? null,
     releaseYear: releaseYear ?? null,
     categoryId,
-    isHit: product.isHit ?? false,
-    isNew: product.isNew ?? false,
+    isHit,
+    isNew,
     colors: variants.map(({ color }, index) => ({
       ...COLORS[color],
       sizes: sizes.slice(0, sizes.length - index),
@@ -44,7 +49,8 @@ export function toStock(
 ): number {
   if (isSoldOut || variants[colorIndex]?.isSoldOut) return 0
 
-  const stock = (colorIndex * 5 + sizeIndex * 4 + 1) % STOCK_SPREAD
+  const step = colorIndex * COLOR_STOCK_STEP + sizeIndex * SIZE_STOCK_STEP
+  const stock = (step + 1) % STOCK_SPREAD
 
   if (sizeIndex !== WELL_STOCKED_SIZE) return stock
 

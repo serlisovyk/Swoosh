@@ -14,14 +14,20 @@ export const NO_ANSWER_MESSAGE = 'Telegram did not answer'
 
 export const POLLING_RETRY_MS = minutes(1)
 
+export const BOT_COMMAND = {
+  TODAY: 'today',
+  PENDING: 'pending',
+  HELP: 'help',
+} as const
+
 export const TELEGRAM_COMMANDS = [
   {
-    command: 'today',
+    command: BOT_COMMAND.TODAY,
     description: 'Orders, total and registrations of today (UTC)',
   },
   {
-    command: 'pending',
+    command: BOT_COMMAND.PENDING,
     description: 'Reviews and individual orders that wait',
   },
-  { command: 'help', description: 'The list of commands' },
+  { command: BOT_COMMAND.HELP, description: 'The list of commands' },
 ]

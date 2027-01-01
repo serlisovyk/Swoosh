@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
+import { IMAGE_TYPE } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { askAs, registerCustomer } from './account.utils'
 import { createCameraPicture } from './image.utils'
@@ -83,7 +84,7 @@ export async function sendReviewPhoto(
   bytes?: Buffer,
 ): Promise<string> {
   const picture = bytes ?? (await createCameraPicture(800, 400))
-  const contentType = bytes ? 'image/png' : 'image/jpeg'
+  const contentType = bytes ? IMAGE_TYPE.PNG : IMAGE_TYPE.JPEG
   const input = { productId, contentType, size: picture.length }
 
   const answer = await askAs(app, cookie, CREATE_REVIEW_UPLOAD, { input })
