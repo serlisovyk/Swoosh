@@ -7,7 +7,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A started deploy is not cut: on main the next push waits.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   checks:
@@ -143,3 +144,37 @@ jobs:
             apps/web/playwright-report
             apps/web/test-results
           retention-days: 7
+
+  deploy:
+    name: Deploy of the API
+    if: github.ref == 'refs/heads/main'
+    needs: [checks, database-tests, browser-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/serlisovyk/swoosh-api:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image
+        run: docker build -f apps/api/Dockerfile -t "$IMAGE" .
+
+      - name: Registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          docker push "$IMAGE"
+
+      - name: Server
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          eval "$(ssh-agent)"
+          ssh-add - <<< "$KEY"
+          ssh -o UserKnownHostsFile=deploy/known_hosts swoosh@api.swoosh.serlisovyk.dev "$GITHUB_SHA"
