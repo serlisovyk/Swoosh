@@ -1,6 +1,6 @@
 # The section "Shop details" (MY-1021)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Ends stage 21 of the [admin panel](2026-12-27-admin-panel-design.md). The data and its rules are in
 [MY-1019](2026-12-31-shop-data-design.md), the site reads it in MY-1020. **[author]** marks a
