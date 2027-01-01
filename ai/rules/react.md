@@ -69,7 +69,7 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
   a value that fails its check is dropped. Another page links to a category by `ROUTES.CATEGORY`.
 - A link of the panel is `AppLink`, also for `mailto:`, `tel:` and an outside address; one that
   opens a page of the storefront is `SiteLink` with its `path`. The linter refuses a bare `<a>`
-  there.
+  there. Only `AppLink` imports `Link` of `react-router`.
 
 ## Requests
 

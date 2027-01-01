@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { HIDDEN_TEXT } from '@/shared/constants'
 import type { ListOrigin } from '@/shared/record'
 import { isStaffLead } from '../../utils'
@@ -16,8 +17,8 @@ export function NameCell({ kind, lead }: NameCellProps) {
   const origin: ListOrigin = { listQuery: search }
 
   return (
-    <Link to={toPath(id)} state={origin} className={styles.link}>
+    <AppLink href={toPath(id)} state={origin} className={styles.link}>
       {name}
-    </Link>
+    </AppLink>
   )
 }

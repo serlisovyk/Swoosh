@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '@/shared/record'
 import { formatDateTime } from '@/shared/utils'
@@ -15,9 +16,9 @@ export function NumberCell({ order, isFromList = false }: NumberCellProps) {
 
   return (
     <>
-      <Link to={ROUTES.ORDER(id)} state={origin} className={styles.link}>
+      <AppLink href={ROUTES.ORDER(id)} state={origin} className={styles.link}>
         {number}
-      </Link>
+      </AppLink>
       <span className={styles.date}>{formatDateTime(createdAt)}</span>
     </>
   )

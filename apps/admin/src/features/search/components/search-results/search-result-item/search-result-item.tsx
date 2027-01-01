@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { Link } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { toOptionId } from '../../../utils'
 import type { SearchResultItemProps } from '../../../types'
 import styles from './search-result-item.module.css'
@@ -20,9 +20,9 @@ export function SearchResultItem({
   }
 
   return (
-    <Link
+    <AppLink
       id={toOptionId(listId, id)}
-      to={href}
+      href={href}
       role="option"
       aria-selected={id === activeId}
       tabIndex={-1}
@@ -32,6 +32,6 @@ export function SearchResultItem({
     >
       <span className={styles.title}>{title}</span>
       {detail && <span className={styles.detail}>{detail}</span>}
-    </Link>
+    </AppLink>
   )
 }

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { formatDateTime } from '@/shared/utils'
 import { EVENT_LINKS } from '../../constants'
 import type { NotificationItemProps } from '../../types'
@@ -14,8 +14,8 @@ export function NotificationItem({
 
   return (
     <li>
-      <Link
-        to={toPath(subjectId)}
+      <AppLink
+        href={toPath(subjectId)}
         className={styles.link}
         data-unread={!isRead || undefined}
         onClick={() => onFollow(notification)}
@@ -23,7 +23,7 @@ export function NotificationItem({
         {!isRead && <span className={styles.hidden}>Unread </span>}
         <span>{toText(subjectName)}</span>
         <span className={styles.time}>{formatDateTime(createdAt)}</span>
-      </Link>
+      </AppLink>
     </li>
   )
 }

@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { AppLink } from '@/shared/components'
 import type { AppLinkProps } from '@/shared/types'
 
 export function KeptStateLink({ href, ...linkProps }: AppLinkProps) {
@@ -6,5 +7,5 @@ export function KeptStateLink({ href, ...linkProps }: AppLinkProps) {
 
   const state: unknown = location.state
 
-  return <Link {...linkProps} to={href} state={state} />
+  return <AppLink {...linkProps} href={href} state={state} />
 }

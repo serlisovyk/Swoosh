@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { toSubjectLink } from '../../utils'
 import type { JournalEntryProps } from '../../types'
 import styles from './subject-cell.module.css'
@@ -9,8 +9,8 @@ export function SubjectCell({ entry }: JournalEntryProps) {
   if (!href) return label
 
   return (
-    <Link to={href} className={styles.link}>
+    <AppLink href={href} className={styles.link}>
       {label}
-    </Link>
+    </AppLink>
   )
 }

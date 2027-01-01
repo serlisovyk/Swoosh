@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '@/shared/record'
 import { useIsGuest } from '@/shared/session'
@@ -14,13 +15,13 @@ export function EditCell({ product }: ProductCellProps) {
   const label = isGuest ? 'View' : 'Edit'
 
   return (
-    <Link
-      to={ROUTES.PRODUCT(id)}
+    <AppLink
+      href={ROUTES.PRODUCT(id)}
       state={origin}
       aria-label={`${label} ${name}`}
       className={styles.link}
     >
       {label}
-    </Link>
+    </AppLink>
   )
 }

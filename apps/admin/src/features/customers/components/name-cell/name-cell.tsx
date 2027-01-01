@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import { AppLink } from '@/shared/components'
 import { ROUTES } from '@/shared/config'
 import type { ListOrigin } from '@/shared/record'
 import type { CustomerCellProps } from '../../types'
@@ -11,8 +12,8 @@ export function NameCell({ customer }: CustomerCellProps) {
   const origin: ListOrigin = { listQuery: search }
 
   return (
-    <Link to={ROUTES.CUSTOMER(id)} state={origin} className={styles.link}>
+    <AppLink href={ROUTES.CUSTOMER(id)} state={origin} className={styles.link}>
       {name ?? email}
-    </Link>
+    </AppLink>
   )
 }
