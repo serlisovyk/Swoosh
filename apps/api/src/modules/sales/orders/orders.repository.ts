@@ -22,12 +22,8 @@ import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
 import type { OrderStatusCount } from './orders.models'
-import {
-  isOwnedBy,
-  toListFilter,
-  toListOrder,
-  toOrderTotal,
-} from './orders.utils'
+import { isOwnedBy } from './order-buyer.utils'
+import { toListFilter, toListOrder, toOrderTotal } from './orders.utils'
 import { ORDER_STATUS } from './orders.enums'
 import type {
   NewOrderRow,

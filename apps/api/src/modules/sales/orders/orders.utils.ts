@@ -1,16 +1,5 @@
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  ilike,
-  isNull,
-  or,
-  sql,
-  type SQL,
-} from 'drizzle-orm'
+import { and, asc, desc, eq, ilike, or, sql, type SQL } from 'drizzle-orm'
 import type { CatalogPhoto } from '@/modules/catalog/products'
-import type { User } from '@/modules/identity/users'
 import { DELIVERY_METHOD } from '@/modules/sales/delivery'
 import { toContainsPattern } from '@/shared/utils'
 import { orderItems, orders } from './orders.tables'
@@ -219,20 +208,6 @@ export function toStatusGuard(target: OrderStatus): StatusGuard {
     sources: findStatusSources(target),
     barredPaymentStatuses: [...PAYMENT_STATUSES_BARRING[target]],
   }
-}
-
-export function isOwnedBy({
-  id,
-  email,
-  emailConfirmedAt,
-}: User): SQL | undefined {
-  const isOwn = eq(orders.userId, id)
-
-  if (!emailConfirmedAt) return isOwn
-
-  const isGuestOrder = and(isNull(orders.userId), eq(orders.email, email))
-
-  return or(isOwn, isGuestOrder)
 }
 
 export function toOrderNumber(search: string): number | undefined {
