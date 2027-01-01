@@ -125,18 +125,20 @@ Run them in the root:
 | `pnpm verify`           | `format:check` and all below down to `lint`                                              |
 | `pnpm format`           | formats the repository with Oxfmt; `pnpm format:check` only checks                       |
 | `pnpm typecheck`        | checks the types of every package                                                        |
-| `pnpm test`             | unit and component tests, without a database                                             |
 | `pnpm build`            | builds the apps, the shared code and Storybook                                           |
-| `pnpm size`             | compares the built storefront with `apps/web/.size-limit.json`                           |
-| `pnpm lint`             | Oxlint with type-aware rules, Stylelint                                                  |
+| `pnpm test`             | unit and component tests, without a database                                             |
+| `pnpm test:coverage`    | the same tests; fails when a package falls below the coverage in its `jest.config.ts`    |
+| `pnpm size`             | compares the built storefront and admin panel with `.size-limit.json`                    |
+| `pnpm lint`             | Oxlint with type-aware rules, Stylelint; `pnpm lint:fix` fixes what it can               |
 | `pnpm test:integration` | tests of the API with the database and the storage of `db:up`                            |
 | `pnpm test:e2e`         | the shop in a browser and Lighthouse: [browser tests](apps/web/README.md#-browser-tests) |
 
 ## 🔄 CI
 
-GitHub Actions runs on every push what `pnpm verify` runs, the tests with PostgreSQL and SeaweedFS,
-the browser tests on a desktop and on a phone, and Lighthouse. A second workflow fails on a high or
-critical vulnerability in the production packages, and CodeQL reads the code of `main`.
+GitHub Actions runs on every push what `pnpm verify` runs, coverage and sizes included, the tests
+with PostgreSQL and SeaweedFS, the browser tests on a desktop and on a phone, and Lighthouse. A
+second workflow fails on a high or critical vulnerability in the production packages, and CodeQL
+reads the code of `main`.
 
 Before a commit, Husky and lint-staged check and format the staged files. Vercel publishes the
 storefront and the admin panel after a push of `main`.

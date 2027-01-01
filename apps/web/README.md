@@ -34,7 +34,7 @@ layout follows a Figma design almost one to one, from a phone to a wide screen.
 - Apollo Client, GraphQL Code Generator
 - `@swoosh/ui` and `@swoosh/forms`, CSS Modules
 - react-markdown, Cloudflare Turnstile
-- Jest, Testing Library, Playwright, axe, Lighthouse, size-limit
+- Jest, Testing Library, Playwright, axe, Lighthouse
 - Vercel
 
 ## 🏁 Quick Start
@@ -121,9 +121,10 @@ first.
 - `pnpm dev` starts the development server on http://localhost:3100.
 - `pnpm build` builds the app, and `pnpm start` serves that build on the same port.
 - `pnpm typecheck` and `pnpm test` check the package.
-- `pnpm size` compares the JavaScript and the CSS of the build, gzipped, with the limits of
-  `.size-limit.json`; run `pnpm build` first. Turborepo adds a cached build to the files that are
-  there, so after a change of the branch or `pnpm test:e2e` delete `.next` before the build.
+- `pnpm size`, from the root, compares the builds of both front ends with the limits of
+  [`.size-limit.json`](../../.size-limit.json); run `pnpm build` first. Turborepo adds a cached
+  build to the files that are there, so after a change of the branch or `pnpm test:e2e` delete
+  `.next` and `apps/admin/dist` before the build.
 - `pnpm codegen` writes `src/shared/graphql/generated.ts` from the `.graphql` files and
   [the schema of the API](../api/schema.graphql); no API has to run. `pnpm codegen:watch` writes it
   again after each change.

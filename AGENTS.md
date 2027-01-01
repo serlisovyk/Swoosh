@@ -34,7 +34,7 @@ still planned.
 | Accessibility     | `axe-core` in the tests of `@swoosh/ui`              | in place |
 | Browser tests     | Playwright in Chromium, with axe                     | in place |
 | Page checks       | Lighthouse through `@lhci/cli`, on the same servers  | in place |
-| Bundle size       | `size-limit`, on the build of the storefront         | in place |
+| Bundle size       | `size-limit`, on the builds of both front ends       | in place |
 | Tests             | Jest, compiled by SWC                                | in place |
 | Build             | SWC for the API and the shared code                  | in place |
 | API image         | Docker, `node:24-alpine`; kept in GitHub Packages    | in place |
@@ -104,8 +104,9 @@ the only place that describes the tracker.
 ## Checks
 
 - `pnpm install --frozen-lockfile` passes and leaves `git status` clean.
-- `pnpm verify` passes: formatting, types, tests, build, size of the storefront, linter. The linter
-  is last: it reads the types that the build of Next generates. `pnpm format` fixes the formatting.
+- `pnpm verify` passes: formatting, types, build, tests with coverage, size of both front ends,
+  linter. The linter is last: it reads the types that the build of Next generates. `pnpm format`
+  fixes the formatting.
 - `pnpm test:integration` passes when the change touches the database; it needs `pnpm db:up` in
   `apps/api`. CI always runs it.
 - `pnpm test:e2e` passes when the change touches what the browser tests walk through or what

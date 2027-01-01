@@ -10,6 +10,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `pnpm-workspace.yaml`      | Workspace folders, the catalog of shared versions       |
 | `tsconfig.base.json`       | Strict compiler options; every package extends it       |
 | `*.config.ts`, `.*rc.json` | In the root: Oxlint, Oxfmt, Stylelint, lint-staged      |
+| `.size-limit.json`         | Limits of size for the builds of both front ends        |
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
 | `codegen.config.ts`        | Types of the requests, for both apps, from the schema   |

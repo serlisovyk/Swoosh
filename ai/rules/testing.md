@@ -8,6 +8,15 @@ The apps, `forms` and `ui` start Jest with `--experimental-vm-modules`: Nest, `@
 cores. `apps/web` has the bigger one: its tests are the longest, and on the four cores of CI it
 keeps three workers. A test that runs out of time under load is not given more of it.
 
+`pnpm test:coverage`, which CI and `pnpm verify` run, counts the coverage and fails below the
+threshold in the `jest.config.ts` of a package. It takes the packages one by one: counting makes the
+tests slower, and together on four cores they run out of time.
+
+- A threshold is raised when the coverage has grown. It is lowered only with a reason in the plan.
+- The API shows its coverage but has no threshold: the tests with the database cover most of it, and
+  CI runs them apart.
+- What is not covered: `pnpm test:coverage --coverageReporters=text`.
+
 ## Test first
 
 - Write the test, see it fail for the expected reason, write the smallest code that passes, then
