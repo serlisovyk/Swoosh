@@ -3541,6 +3541,14 @@ type Query {
   ): NewsletterSubscriptionsPage!
 
   """
+  The text of a CSV file with every subscribed address and when it was left, in UTC, the newest first; more than 100000 addresses are refused as input: TOO_LONG; for administrators
+  """
+  newsletterSubscriptionsCsv(
+    """What to put between the values of the file"""
+    separator: CsvSeparator!
+  ): String!
+
+  """
   What happened in the last 30 days, the newest first; for managers and administrators
   """
   notifications(

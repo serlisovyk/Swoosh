@@ -22,19 +22,15 @@ export class NewsletterRepository {
     offset,
   }: PageWindow): Promise<Page<NewsletterSubscription>> {
     const [items, total] = await Promise.all([
-      this.databaseService.db
-        .select()
-        .from(newsletterSubscriptions)
-        .orderBy(
-          desc(newsletterSubscriptions.createdAt),
-          desc(newsletterSubscriptions.id),
-        )
-        .limit(limit)
-        .offset(offset),
+      this.selectNewestFirst().limit(limit).offset(offset),
       this.databaseService.db.$count(newsletterSubscriptions),
     ])
 
     return { items, total }
+  }
+
+  findNewest(limit: number): Promise<NewsletterSubscription[]> {
+    return this.selectNewestFirst().limit(limit)
   }
 
   async delete(id: string): Promise<boolean> {
@@ -44,5 +40,15 @@ export class NewsletterRepository {
       .returning({ id: newsletterSubscriptions.id })
 
     return deleted.length > 0
+  }
+
+  private selectNewestFirst() {
+    return this.databaseService.db
+      .select()
+      .from(newsletterSubscriptions)
+      .orderBy(
+        desc(newsletterSubscriptions.createdAt),
+        desc(newsletterSubscriptions.id),
+      )
   }
 }

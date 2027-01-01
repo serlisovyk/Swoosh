@@ -1,10 +1,14 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
-import { Public } from '@/common/access'
-import { IdArg } from '@/common/graphql'
+import { CurrentUser, Public } from '@/common/access'
+import { IdArg, SeparatorArg } from '@/common/graphql'
 import type { Page } from '@/common/pagination'
-import { FIVE_PER_FIVE_MINUTES_LIMIT } from '@/common/throttler'
-import { Roles, USER_ROLE } from '@/modules/identity/users'
+import {
+  FIVE_PER_FIVE_MINUTES_LIMIT,
+  FIVE_PER_MINUTE_LIMIT,
+} from '@/common/throttler'
+import { Roles, User, USER_ROLE } from '@/modules/identity/users'
+import type { CsvSeparator } from '@/shared/types'
 import { NewsletterService } from './newsletter.service'
 import {
   NewsletterSubscriptionInput,
@@ -44,6 +48,19 @@ export class NewsletterResolver {
     input: NewsletterSubscriptionsInput,
   ): Promise<Page<NewsletterSubscription>> {
     return this.newsletterService.findPage(input)
+  }
+
+  @Roles(USER_ROLE.ADMIN)
+  @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
+  @Query(() => String, {
+    description:
+      'The text of a CSV file with every subscribed address and when it was left, in UTC, the newest first; more than 100000 addresses are refused as input: TOO_LONG; for administrators',
+  })
+  newsletterSubscriptionsCsv(
+    @CurrentUser() { id: userId }: User,
+    @SeparatorArg() separator: CsvSeparator,
+  ): Promise<string> {
+    return this.newsletterService.toCsv(separator, userId)
   }
 
   @Roles(USER_ROLE.ADMIN)
