@@ -15,10 +15,12 @@ export function ProductCard({
   isPhotoEager = false,
   isWide = false,
 }: ProductCardProps) {
+  const { id, name, slug, gender, photos, colors, isInStock } = product
+
   const classNames = [
     styles.card,
     isWide && styles.wide,
-    !product.isInStock && styles.soldOut,
+    !isInStock && styles.soldOut,
   ]
 
   const className = classNames.filter(Boolean).join(' ')
@@ -29,22 +31,22 @@ export function ProductCard({
       <div className={styles.media}>
         <div className={styles.photo}>
           <ProductPhoto
-            photos={product.photos}
+            photos={photos}
             sizes={photoSizes}
             isEager={isPhotoEager}
           />
         </div>
         <ProductBadges product={product} />
-        <FavoriteButton productId={product.id} productName={product.name} />
+        <FavoriteButton productId={id} productName={name} />
       </div>
       <div className={styles.info}>
-        <p className={styles.gender}>{GENDER_LABELS[product.gender]}</p>
+        <p className={styles.gender}>{GENDER_LABELS[gender]}</p>
         <p className={styles.name}>
-          <Link className={styles.link} href={ROUTES.PRODUCT(product.slug)}>
-            {product.name}
+          <Link className={styles.link} href={ROUTES.PRODUCT(slug)}>
+            {name}
           </Link>
         </p>
-        <ProductColors colors={product.colors} />
+        <ProductColors colors={colors} />
         <ProductPrice product={product} />
       </div>
     </article>

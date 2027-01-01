@@ -19,7 +19,8 @@ export function OrderPayment({ order, proof, onRefresh }: OrderPaymentProps) {
 
   const returnMark = searchParams.get(PAYMENT_RETURN_PARAMETER)
 
-  const state = getPaymentState(order, returnMark === PAYMENT_RETURN_VALUE)
+  const isFromPayment = returnMark === PAYMENT_RETURN_VALUE
+  const state = getPaymentState(order, isFromPayment)
   const isWaiting = state === PAYMENT_STATE.WAITING
 
   const { isAnswerLate, checkAgain } = usePaymentWait(isWaiting, onRefresh)

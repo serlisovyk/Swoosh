@@ -3,3 +3,9 @@ export interface ColorSceneContent {
   name: string
   picture: string
 }
+
+export interface ScenePictureProps {
+  color: string
+  picture: string
+  isFirst: boolean
+}

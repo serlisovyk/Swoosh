@@ -7,7 +7,9 @@ import { TopicMenu } from '../topic-menu'
 import styles from '../../styles/blog-layout.module.css'
 
 export async function BlogContent({ searchParams }: BlogScreenProps) {
-  const address = readBlogAddress(await searchParams)
+  const query = await searchParams
+
+  const address = readBlogAddress(query)
 
   const [topics, articles] = await Promise.all([
     getArticleTopics(),

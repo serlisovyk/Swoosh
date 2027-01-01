@@ -58,3 +58,5 @@ export const FOOTER_COLUMNS = [
     ],
   },
 ]
+
+export const CATEGORIES_SECTION = { id: 'categories', title: 'Categories' }

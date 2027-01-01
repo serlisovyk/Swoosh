@@ -11,7 +11,9 @@ import { getArticles } from '../articles'
 export async function getBlogMetadata(
   searchParams: BlogScreenProps['searchParams'],
 ): Promise<Metadata> {
-  const address = readBlogAddress(await searchParams)
+  const query = await searchParams
+
+  const address = readBlogAddress(query)
 
   const { topic, page } = address
 
@@ -22,6 +24,7 @@ export async function getBlogMetadata(
 
   if (page > 1) {
     const articles = await getArticles(toArticlesInput(address))
+
     const isPastLastPage = articles?.items.length === 0
 
     if (isPastLastPage) return { ...HIDDEN_PAGE_METADATA, title }

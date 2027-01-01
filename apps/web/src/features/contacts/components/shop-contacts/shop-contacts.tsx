@@ -13,16 +13,18 @@ export async function ShopContacts() {
 
   if (!delivery) return <ShopsUnavailable contacts={contacts} />
 
+  const shopTabs = delivery.shops.map((shop) => ({
+    id: shop.id,
+    label: shop.name,
+    content: <ShopPanel shop={shop} contacts={contacts} />,
+  }))
+
   return (
     <Tabs
       aria-label="Our shops"
       variant="framed"
       className={styles.shops}
-      tabs={delivery.shops.map((shop) => ({
-        id: shop.id,
-        label: shop.name,
-        content: <ShopPanel shop={shop} contacts={contacts} />,
-      }))}
+      tabs={shopTabs}
     />
   )
 }

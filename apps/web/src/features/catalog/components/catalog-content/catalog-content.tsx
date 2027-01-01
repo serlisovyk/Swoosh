@@ -28,7 +28,9 @@ export async function CatalogContent({
 
   if (!section) notFound()
 
-  const address = readCatalogAddress(section, await searchParams)
+  const query = await searchParams
+
+  const address = readCatalogAddress(section, query)
 
   const [categories, filters] = await Promise.all([
     getCategories(),

@@ -11,9 +11,7 @@ export function CookieNotice() {
   const titleId = useId()
   const { isShown, close } = useCookieNotice()
 
-  if (!isShown) {
-    return null
-  }
+  if (!isShown) return
 
   return (
     <section aria-labelledby={titleId} className={styles.notice}>

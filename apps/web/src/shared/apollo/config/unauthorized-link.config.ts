@@ -10,7 +10,9 @@ export function createUnauthorizedLink() {
 
     if (code !== API_FAILURE_CODE.UNAUTHORIZED) return
 
-    const isSignedIn = client.readQuery({ query: CurrentUserDocument }) !== null
+    const currentUser = client.readQuery({ query: CurrentUserDocument })
+
+    const isSignedIn = currentUser !== null
 
     if (!isSignedIn) return
 

@@ -26,7 +26,9 @@ export async function getCatalogMetadata({
 
   if (!section) notFound()
 
-  const address = readCatalogAddress(section, await searchParams)
+  const query = await searchParams
+
+  const address = readCatalogAddress(section, query)
 
   const categories = address.category ? await getCategories() : []
 

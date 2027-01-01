@@ -1,8 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ButtonLink, Heading } from '@swoosh/ui'
 import { ROUTES } from '@/shared/config'
-import { COLOR_SCENES, SCENE_PICTURE_SIZE } from '../../constants'
+import { COLOR_SCENES } from '../../constants'
+import { ScenePicture } from './scene-picture'
 import styles from './color-scene.module.css'
 
 export function ColorScene() {
@@ -11,17 +11,11 @@ export function ColorScene() {
       <div className={styles.content}>
         <div className={styles.pictures}>
           {COLOR_SCENES.map(({ color, picture }, index) => (
-            <Image
-              {...SCENE_PICTURE_SIZE}
+            <ScenePicture
               key={color}
-              className={styles.picture}
-              src={picture}
-              alt=""
-              aria-hidden
-              data-color={color}
-              sizes="(width >= 1280px) 760px, (width >= 768px) 62vw, (width >= 460px) 430px, 100vw"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'low'}
+              color={color}
+              picture={picture}
+              isFirst={index === 0}
             />
           ))}
         </div>
