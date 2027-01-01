@@ -37,6 +37,9 @@ Rejected:
   `queryForCache` of `@/shared/apollo/server` gives a failed read a lifetime of zero, which keeps it
   out: of several calls of `cacheLife` the shortest time counts.
 - While the API is down, a page older than its lifetime shows a message, not the old data.
+- The titles of the pages are the exception: `getPageTexts` of `@/shared/page-titles` catches the
+  failure inside the cache and uses the texts of the code for about a minute. A lifetime of zero
+  would move the title and the description of the page from `<head>` to the end of the body.
 - Next does not learn that a product was changed in the admin panel. The cache lives for a short
   time; if that is not enough, the API calls an address of Next that clears it.
 - A cached page may show old stock. The API checks the stock when an order is placed.

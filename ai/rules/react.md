@@ -56,7 +56,7 @@ For `apps/web`, `apps/admin`, `packages/forms` and `packages/ui`.
 - A page that search engines show has a title, a description and one address from
   `createPageMetadata` of `@/shared/utils`, breadcrumbs as `PageBreadcrumbs` of
   `@/shared/components`, and its path in the sitemap of `features/sitemap`. The title and
-  description of a page that the panel changes come from `SITE_PAGE_TEXTS` of `@swoosh/shared`.
+  description of a page that the panel changes come from `getPageTexts` of `@/shared/page-titles`.
 - Any other page has `metadata` of `HIDDEN_PAGE_METADATA` of `shared/config` and its own `title`,
   the words of its heading. The account keeps the first in its layout; each of its pages adds the
   title.
