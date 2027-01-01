@@ -8,9 +8,9 @@ export const CONTACTS_SUBJECT_NAME = 'Contacts'
 
 export const DELIVERY_PRICES_SUBJECT_NAME = 'Delivery prices'
 
-export const PICKUP_SHOPS_LIMIT = 100
-
 export const PICKUP_SHOP_NAME_INDEX = 'pickup_shops_name_unique'
+
+export const PICKUP_SHOPS_LIMIT = 100
 
 export const FIELDS_BY_CONSTRAINT = new Map<string, FieldErrors>([
   [PICKUP_SHOP_NAME_INDEX, { name: FIELD_ERROR_CODE.TAKEN }],

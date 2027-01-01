@@ -10,8 +10,6 @@ export const THIRD_EMAIL = 'john@example.com'
 
 export const PASSWORD = 'old-secret'
 
-export const INPUT = { email: NEW_EMAIL, currentPassword: PASSWORD }
-
 export const REQUEST = `mutation ($input: RequestEmailChangeInput!) {
   requestEmailChange(input: $input)
 }`
@@ -21,6 +19,8 @@ export const CONFIRM = `mutation ($input: ConfirmEmailChangeInput!) {
 }`
 
 export const ME = '{ me { email emailConfirmedAt } }'
+
+export const INPUT = { email: NEW_EMAIL, currentPassword: PASSWORD }
 
 export const CONFIRMED = { data: { confirmEmailChange: true } }
 

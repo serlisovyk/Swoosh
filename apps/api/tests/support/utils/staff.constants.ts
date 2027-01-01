@@ -16,17 +16,17 @@ export const INVITATIONS = `query ($input: StaffInvitationsInput!) {
   staffInvitations(input: $input) { total items { email role } }
 }`
 
-export const INVITEE = {
-  name: 'Jane Doe',
-  email: 'jane@example.com',
-  role: 'MANAGER',
-}
-
 export const ACCEPT = `mutation ($input: AcceptStaffInvitationInput!) {
   acceptStaffInvitation(input: $input)
 }`
 
 export const STAFF_PASSWORD = 'staff-secret'
+
+export const INVITEE = {
+  name: 'Jane Doe',
+  email: 'jane@example.com',
+  role: 'MANAGER',
+}
 
 export const DEAD_INVITATION = refusal('VALIDATION_FAILED', {
   token: 'INVALID',

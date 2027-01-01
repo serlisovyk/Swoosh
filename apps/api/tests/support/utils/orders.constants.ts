@@ -13,44 +13,6 @@ export const CREATE_ORDER = `mutation ($input: OrderInput!) {
 
 export const LOCK_ORDERS = 'select from orders for update'
 
-export const REDUCED_PRICE = 9000
-export const REDUCED_OLD_PRICE = 12_000
-export const FULL_PRICE = 10_001
-
-export const STOCK = 5
-
-export const SUBTOTAL = 2 * REDUCED_OLD_PRICE + FULL_PRICE
-export const DISCOUNT = 2 * (REDUCED_OLD_PRICE - REDUCED_PRICE)
-export const ITEMS_TOTAL = SUBTOTAL - DISCOUNT
-
-export const PICKUP_ORDER = {
-  firstName: 'Jane',
-  lastName: 'Doe',
-  email: 'jane@example.com',
-  phone: '12025550123',
-  deliveryMethod: 'PICKUP',
-  shopId: CENTRAL_SHOP_ID,
-  paymentMethod: 'CASH',
-}
-
-export const ADDRESS = {
-  region: 'Illinois',
-  city: 'Springfield',
-  street: 'Main Street',
-  postalCode: '62701',
-  house: '1, apt. 2',
-}
-
-export const COURIER_ORDER = {
-  firstName: 'Jane',
-  lastName: 'Doe',
-  email: 'jane@example.com',
-  phone: '12025550123',
-  deliveryMethod: 'COURIER',
-  address: ADDRESS,
-  paymentMethod: 'ONLINE',
-}
-
 export const DETAILS_FIELDS = `
   id number status firstName lastName email phone comment
   address { company region city street house postalCode }
@@ -109,25 +71,6 @@ export const ADMIN_ORDER_LIST = `query ($input: AdminOrdersInput!) {
   }
 }`
 
-export const PERSONAL_ORDER = {
-  ...COURIER_ORDER,
-  firstName: 'Zelda',
-  lastName: 'Quillfeather',
-  email: 'zelda@example.org',
-  phone: '12027700999',
-  comment: 'Ring the blue doorbell',
-  shopId: undefined,
-  paymentMethod: 'CASH',
-  address: {
-    company: 'Umbrella Works',
-    region: 'Vermontshire',
-    city: 'Brookhollow',
-    street: 'Larkspur Lane',
-    house: 'Flat 77 by the mill',
-    postalCode: 'QX-90817',
-  },
-}
-
 export const PERSONAL_PROMO_CODE = 'ZELDAONLY'
 
 export const CHANGE_ORDER_NOTE = `mutation ($id: ID!, $input: OrderNoteInput!) {
@@ -147,6 +90,87 @@ export const CANCELLATION_REASON = 'The white pair in size 42 has run out.'
 export const ADMIN_ORDERS_CSV = `query ($input: AdminOrdersCsvInput!, $separator: CsvSeparator!) {
   adminOrdersCsv(input: $input, separator: $separator)
 }`
+
+export const INSERT_PLAIN_ORDERS = `
+  insert into orders (
+    request_id, access_token, payment_method, delivery_method, first_name,
+    last_name, email, phone, shop_name, shop_address, promo_discount,
+    delivery_price
+  )
+  select gen_random_uuid(), gen_random_uuid()::text, 'CASH', 'PICKUP', 'Jane',
+    'Doe', 'jane@example.com', '12025550123', 'Central', '1 Main Street', 0, 0
+  from generate_series(1, $1::int)
+`
+
+export const INSERT_PLAIN_ITEMS = `
+  insert into order_items (
+    order_id, position, product_id, name, slug, color, size, price, quantity
+  )
+  select orders.id, 0, products.id, products.name, products.slug, 'White', 42,
+    9000, 1
+  from orders cross join (select * from products order by slug limit 1) products
+`
+
+export const REDUCED_PRICE = 9000
+
+export const REDUCED_OLD_PRICE = 12_000
+
+export const FULL_PRICE = 10_001
+
+export const STOCK = 5
+
+export const SUBTOTAL = 2 * REDUCED_OLD_PRICE + FULL_PRICE
+
+export const DISCOUNT = 2 * (REDUCED_OLD_PRICE - REDUCED_PRICE)
+
+export const ITEMS_TOTAL = SUBTOTAL - DISCOUNT
+
+export const PICKUP_ORDER = {
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
+  phone: '12025550123',
+  deliveryMethod: 'PICKUP',
+  shopId: CENTRAL_SHOP_ID,
+  paymentMethod: 'CASH',
+}
+
+export const ADDRESS = {
+  region: 'Illinois',
+  city: 'Springfield',
+  street: 'Main Street',
+  postalCode: '62701',
+  house: '1, apt. 2',
+}
+
+export const COURIER_ORDER = {
+  firstName: 'Jane',
+  lastName: 'Doe',
+  email: 'jane@example.com',
+  phone: '12025550123',
+  deliveryMethod: 'COURIER',
+  address: ADDRESS,
+  paymentMethod: 'ONLINE',
+}
+
+export const PERSONAL_ORDER = {
+  ...COURIER_ORDER,
+  firstName: 'Zelda',
+  lastName: 'Quillfeather',
+  email: 'zelda@example.org',
+  phone: '12027700999',
+  comment: 'Ring the blue doorbell',
+  shopId: undefined,
+  paymentMethod: 'CASH',
+  address: {
+    company: 'Umbrella Works',
+    region: 'Vermontshire',
+    city: 'Brookhollow',
+    street: 'Larkspur Lane',
+    house: 'Flat 77 by the mill',
+    postalCode: 'QX-90817',
+  },
+}
 
 export const ORDERS_CSV_HEADINGS = [
   'Number',
@@ -170,23 +194,3 @@ export const ORDERS_CSV_HEADINGS = [
   'Total',
   'Comment',
 ].join(',')
-
-export const INSERT_PLAIN_ORDERS = `
-  insert into orders (
-    request_id, access_token, payment_method, delivery_method, first_name,
-    last_name, email, phone, shop_name, shop_address, promo_discount,
-    delivery_price
-  )
-  select gen_random_uuid(), gen_random_uuid()::text, 'CASH', 'PICKUP', 'Jane',
-    'Doe', 'jane@example.com', '12025550123', 'Central', '1 Main Street', 0, 0
-  from generate_series(1, $1::int)
-`
-
-export const INSERT_PLAIN_ITEMS = `
-  insert into order_items (
-    order_id, position, product_id, name, slug, color, size, price, quantity
-  )
-  select orders.id, 0, products.id, products.name, products.slug, 'White', 42,
-    9000, 1
-  from orders cross join (select * from products order by slug limit 1) products
-`

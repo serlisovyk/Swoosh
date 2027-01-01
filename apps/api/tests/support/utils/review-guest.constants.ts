@@ -1,5 +1,3 @@
-export const PAGE = { page: 1, pageSize: 20 }
-
 export const GUEST_REVIEW_LIST = `query ($input: GuestReviewsInput!) {
   guestReviews(input: $input) {
     total
@@ -12,6 +10,8 @@ export const OPEN_REVIEWS = `query ($input: ReviewsInput!) {
     items { text authorName photos { sizes { url width height } } }
   }
 }`
+
+export const PAGE = { page: 1, pageSize: 20 }
 
 export const PUBLISHED_REVIEW = {
   email: 'published@example.com',

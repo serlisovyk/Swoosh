@@ -13,8 +13,6 @@ export const ADD_TO_CART = `mutation ($input: CartItemQuantityInput!) {
   addToCart(input: $input) { ${CART_FIELDS} }
 }`
 
-export const EMPTY_CART = { items: [], subtotal: 0, discount: 0, total: 0 }
-
 export const CHANGE_CART_ITEM = `mutation ($input: CartItemQuantityInput!) {
   changeCartItem(input: $input) { ${CART_FIELDS} }
 }`
@@ -24,3 +22,5 @@ export const REMOVE_CART_ITEM = `mutation ($input: CartItemInput!) {
 }`
 
 export const CLEAR_CART = `mutation { clearCart { ${CART_FIELDS} } }`
+
+export const EMPTY_CART = { items: [], subtotal: 0, discount: 0, total: 0 }

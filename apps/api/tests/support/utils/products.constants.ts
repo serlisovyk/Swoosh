@@ -21,24 +21,6 @@ export const CHANGE_STOCK = `mutation ($input: StockInput!) {
   changeStock(input: $input) { id size stock }
 }`
 
-export const AIR_MAX = {
-  name: 'Air Max',
-  slug: 'air-max',
-  description: 'Light running shoes',
-  price: 899_000,
-  oldPrice: 1_199_000,
-  material: 'Leather',
-  gender: 'MEN',
-  country: 'Vietnam',
-  releaseYear: 2025,
-  isHit: true,
-  isNew: false,
-  colors: [
-    { name: 'White', hex: '#ffffff', sizes: [43, 42.5] },
-    { name: 'Black', hex: '#000000', sizes: [42] },
-  ],
-}
-
 export const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000'
 
 export const ADMIN_PRODUCT = `query ($id: ID!) {
@@ -48,22 +30,6 @@ export const ADMIN_PRODUCT = `query ($id: ID!) {
 export const ADMIN_PRODUCTS_CSV = `query ($input: AdminProductsCsvInput!, $separator: CsvSeparator!) {
   adminProductsCsv(input: $input, separator: $separator)
 }`
-
-export const PRODUCTS_CSV_HEADINGS = [
-  'Name',
-  'Address',
-  'Category',
-  'For',
-  'State',
-  'Color',
-  'Size',
-  'In stock',
-  'Price',
-  'Old price',
-  'Material',
-  'Country',
-  'Release year',
-].join(',')
 
 export const INSERT_PLAIN_PRODUCTS = `
   insert into products (
@@ -83,3 +49,37 @@ export const INSERT_PLAIN_SIZES = `
   )
   insert into product_sizes (color_id, size) select id, 42 from colors
 `
+
+export const AIR_MAX = {
+  name: 'Air Max',
+  slug: 'air-max',
+  description: 'Light running shoes',
+  price: 899_000,
+  oldPrice: 1_199_000,
+  material: 'Leather',
+  gender: 'MEN',
+  country: 'Vietnam',
+  releaseYear: 2025,
+  isHit: true,
+  isNew: false,
+  colors: [
+    { name: 'White', hex: '#ffffff', sizes: [43, 42.5] },
+    { name: 'Black', hex: '#000000', sizes: [42] },
+  ],
+}
+
+export const PRODUCTS_CSV_HEADINGS = [
+  'Name',
+  'Address',
+  'Category',
+  'For',
+  'State',
+  'Color',
+  'Size',
+  'In stock',
+  'Price',
+  'Old price',
+  'Material',
+  'Country',
+  'Release year',
+].join(',')

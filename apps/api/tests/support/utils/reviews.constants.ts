@@ -17,8 +17,6 @@ export const MY_REVIEW = `query ($productId: ID!) {
   }
 }`
 
-export const REVIEW = { rating: 5, text: 'Light and comfortable' }
-
 export const ADMIN_REVIEWS = `query ($input: AdminReviewsInput!) {
   adminReviews(input: $input) {
     total
@@ -47,3 +45,5 @@ export const CREATE_REVIEW_UPLOAD = `mutation ($input: ReviewUploadInput!) {
 export const FINISH_REVIEW_UPLOAD = `mutation ($id: ID!) {
   finishReviewUpload(id: $id)
 }`
+
+export const REVIEW = { rating: 5, text: 'Light and comfortable' }

@@ -1,6 +1,15 @@
 import type { journalEntries } from './journal.tables'
 import type { JournalAction, JournalField } from './journal.enums'
 
+export type JournalRow = typeof journalEntries.$inferSelect
+
+export type JournalAuthorColumns = Pick<
+  JournalRow,
+  'authorId' | 'authorName' | 'authorRole'
+>
+
+export type NewJournalRow = typeof journalEntries.$inferInsert
+
 export interface JournalChangeRecord {
   field: JournalField
   detail?: string
@@ -14,12 +23,3 @@ export interface NewJournalEntry {
   subjectName: string
   changes: JournalChangeRecord[]
 }
-
-export type JournalRow = typeof journalEntries.$inferSelect
-
-export type JournalAuthorColumns = Pick<
-  JournalRow,
-  'authorId' | 'authorName' | 'authorRole'
->
-
-export type NewJournalRow = typeof journalEntries.$inferInsert
