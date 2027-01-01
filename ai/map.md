@@ -66,6 +66,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `.../modules/blog`         | Articles of the blog, their covers and photos           |
 | `.../modules/bot`          | Answers of the Telegram bot to its commands             |
 | `.../modules/search`       | One search across the sections of the panel             |
+| `.../modules/statistics`   | Numbers by days and what waits for the staff            |
 | `apps/api/src/scripts`     | First administrator, demo data, data of browser tests   |
 | `apps/api/src/shared`      | Code without Nest's container                           |
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
