@@ -107,7 +107,7 @@ packages/
   shared/     constants and pure functions used by several apps
 deploy/       the API, nginx and PostgreSQL in Docker Compose; Cloudflare in Terraform
 ai/           rules, decisions, designs and plans, the map of the repository
-assets/       the demo above
+assets/       the demo above and the picture of the deploy
 ```
 
 Each app and package has a README: [api](apps/api/README.md), [web](apps/web/README.md),

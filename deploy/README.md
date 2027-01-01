@@ -6,17 +6,7 @@ The API, its database and nginx run in Docker Compose on one server, which Ansib
 of `main` brings a new version of the API there. Terraform describes the buckets, the captcha and
 the DNS in Cloudflare. The storefront and the admin panel are not here: Vercel publishes them.
 
-```mermaid
-flowchart LR
-  visitor([Visitor]) -->|HTTPS| nginx
-  push([Push of main]) --> actions[GitHub Actions] -->|SSH| deploy[deploy.sh]
-  subgraph server [The server]
-    nginx --> api[API] --> postgres[(PostgreSQL)]
-    deploy -->|new version| api
-  end
-  api -->|pictures| r2[(Cloudflare R2)]
-  postgres -->|a copy every night| r2
-```
+![How the shop is deployed: visitors reach Vercel and, through nginx, the API with PostgreSQL on one server; a push goes through GitHub Actions to deploy.sh; backup.sh sends a copy of the database to R2 every night, and a Telegram bot tells when that fails](../assets/deploy.png)
 
 Only nginx has open ports, 80 and 443. The API and the database are reached inside the Docker
 network alone.
