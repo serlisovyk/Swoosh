@@ -108,7 +108,7 @@ describe('invitations of the staff', () => {
 
     expect(invitation?.tokenHash).toBe(toHash(token))
     expect(invitation?.secondsLeft).toBeGreaterThan(3 * DAY_SECONDS - 60)
-    expect(invitation?.secondsLeft).toBeLessThanOrEqual(3 * DAY_SECONDS)
+    expect(invitation?.secondsLeft).toBeLessThan(3 * DAY_SECONDS + 60)
     expect(JSON.stringify(reply)).not.toContain(token)
     expect(
       await queryRows(

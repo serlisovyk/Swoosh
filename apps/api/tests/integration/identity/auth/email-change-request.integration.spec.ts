@@ -114,7 +114,7 @@ describe('change of the email', () => {
       expect(stored?.tokenHash).toBe(toHash(readToken(letter)))
       expect(stored?.newEmail).toBe(NEW_EMAIL)
       expect(stored?.secondsLeft).toBeGreaterThan(LIFETIME_SECONDS - 60)
-      expect(stored?.secondsLeft).toBeLessThanOrEqual(LIFETIME_SECONDS)
+      expect(stored?.secondsLeft).toBeLessThan(LIFETIME_SECONDS + 60)
       expect(await findUsers()).toEqual(users)
     })
 

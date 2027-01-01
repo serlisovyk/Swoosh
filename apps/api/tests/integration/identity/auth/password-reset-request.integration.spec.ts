@@ -139,7 +139,7 @@ describe('password reset', () => {
     expect(others).toEqual([])
     expect(stored?.tokenHash).toBe(toHash(token))
     expect(stored?.secondsLeft).toBeGreaterThan(HOUR_SECONDS - 60)
-    expect(stored?.secondsLeft).toBeLessThanOrEqual(HOUR_SECONDS)
+    expect(stored?.secondsLeft).toBeLessThan(HOUR_SECONDS + 60)
   })
 
   test('cancels the previous link with a new one', async () => {

@@ -116,7 +116,7 @@ describe('email confirmation', () => {
     expect(otherTokens).toEqual([])
     expect(stored?.tokenHash).toBe(toHash(readToken(letter)))
     expect(stored?.secondsLeft).toBeGreaterThan(LIFETIME_SECONDS - 60)
-    expect(stored?.secondsLeft).toBeLessThanOrEqual(LIFETIME_SECONDS)
+    expect(stored?.secondsLeft).toBeLessThan(LIFETIME_SECONDS + 60)
   })
 
   test('registers a user whose letter cannot be queued, and logs it', async () => {

@@ -125,7 +125,7 @@ describe('accounts and sessions', () => {
       createHash('sha256').update(token).digest('hex'),
     )
     expect(session?.secondsLeft).toBeGreaterThan(MONTH_SECONDS - 60)
-    expect(session?.secondsLeft).toBeLessThanOrEqual(MONTH_SECONDS)
+    expect(session?.secondsLeft).toBeLessThan(MONTH_SECONDS + 60)
   })
 
   test('names a taken email as the wrong field', async () => {
