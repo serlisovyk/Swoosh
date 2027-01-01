@@ -44,9 +44,10 @@ describe('SubscriberList', () => {
     const nina = within(await findSubscriberRow('nina@example.com'))
     const headers = screen.getAllByRole('columnheader')
 
-    expect(headers.map((header) => header.textContent).slice(0, 2)).toEqual([
+    expect(headers.map((header) => header.textContent)).toEqual([
       'Email',
       'Subscribed',
+      'Actions',
     ])
     expect(nina.getByText('nina@example.com')).toBeDefined()
     expect(nina.getByText(/^Dec 30, 2026, 2:06\sPM$/)).toBeDefined()

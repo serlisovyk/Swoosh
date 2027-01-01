@@ -2,9 +2,10 @@ import { useRef } from 'react'
 import { Navigate } from 'react-router'
 import { Table } from '@swoosh/ui'
 import { ListFooter, ListNotice, SearchField } from '@/shared/list'
-import { useSubscribersPage } from '../../hooks'
-import { SUBSCRIBERS_PAGE_SIZE } from '../../constants'
-import { SUBSCRIBER_COLUMNS } from '../../constants/subscriber-columns.constants'
+import { useSubscriberRemoval, useSubscribersPage } from '../../hooks'
+import { createSubscriberColumns } from '../../utils'
+import { RESULTS_ID, SUBSCRIBERS_PAGE_SIZE } from '../../constants'
+import { SubscriberRemoval } from '../subscriber-removal'
 import styles from './subscriber-list.module.css'
 import toolbar from '@/shared/list/styles/toolbar.module.css'
 
@@ -27,6 +28,10 @@ export function SubscriberList() {
     clear,
     reload,
   } = useSubscribersPage()
+
+  const removal = useSubscriberRemoval(rows, reload)
+
+  const columns = createSubscriberColumns({ onDelete: removal.ask })
 
   const hasNotice = Boolean(errorMessage) || isEmpty
 
@@ -54,13 +59,14 @@ export function SubscriberList() {
       </div>
       <section
         ref={listRef}
+        id={RESULTS_ID}
         aria-label="Results"
         tabIndex={-1}
         className={styles.results}
       >
         <Table
           aria-label="Subscribers"
-          columns={SUBSCRIBER_COLUMNS}
+          columns={columns}
           rows={rows}
           isLoading={isLoading}
           notice={
@@ -85,6 +91,7 @@ export function SubscriberList() {
         total={total}
         getPageHref={getPageHref}
       />
+      <SubscriberRemoval removal={removal} />
       {isPastLastPage && <Navigate to={getPageHref(lastPage)} replace />}
     </div>
   )

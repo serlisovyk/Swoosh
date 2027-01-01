@@ -1,0 +1,3 @@
+mutation DeleteNewsletterSubscription($id: ID!) {
+  deleteNewsletterSubscription(id: $id)
+}
