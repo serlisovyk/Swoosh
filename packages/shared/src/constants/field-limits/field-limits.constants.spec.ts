@@ -2,6 +2,7 @@ import { describe, expect, test } from '@jest/globals'
 import {
   HEX_COLOR_PATTERN,
   PHONE_PATTERN,
+  SHOP_PHONE_PATTERN,
   SLUG_PATTERN,
   UNQUOTED_ASCII_PATTERN,
 } from './field-limits.constants'
@@ -96,5 +97,23 @@ describe('HEX_COLOR_PATTERN', () => {
     ['a line break at the end', '#1a2b3c\n'],
   ])('rejects %s', (_, color) => {
     expect(HEX_COLOR_PATTERN.test(color)).toBe(false)
+  })
+})
+
+describe('SHOP_PHONE_PATTERN', () => {
+  test.each([
+    ['digits with a hyphen', '555-0147'],
+    ['a plus, spaces and brackets', '+1 (202) 555-01-23'],
+  ])('accepts %s', (_, phone) => {
+    expect(SHOP_PHONE_PATTERN.test(phone)).toBe(true)
+  })
+
+  test.each([
+    ['an empty string', ''],
+    ['letters', '555-CALL'],
+    ['a dot', '555.0147'],
+    ['a line break at the end', '555-0147\n'],
+  ])('rejects %s', (_, phone) => {
+    expect(SHOP_PHONE_PATTERN.test(phone)).toBe(false)
   })
 })

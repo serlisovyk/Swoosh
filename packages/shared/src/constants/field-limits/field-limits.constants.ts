@@ -6,6 +6,9 @@ export const PASSWORD_MAX_LENGTH = 128
 export const NAME_MAX_LENGTH = 100
 export const NAME_PART_MAX_LENGTH = 49
 export const ADDRESS_MAX_LENGTH = 100
+export const SHOP_PHONE_MAX_LENGTH = 30
+export const SHOP_ADDRESS_MAX_LENGTH = 200
+export const OPENING_HOURS_MAX_LENGTH = 100
 export const MESSAGE_MAX_LENGTH = 1000
 export const CANCELLATION_REASON_MAX_LENGTH = 500
 export const STAFF_NOTE_MAX_LENGTH = 1000
@@ -56,6 +59,7 @@ export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/
 export const PHONE_PATTERN = /^\d{1,20}$/
+export const SHOP_PHONE_PATTERN = /^[\d ()+-]+$/
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
 export const NOT_IN_SLUG_PATTERN = /[^a-z0-9]+/g

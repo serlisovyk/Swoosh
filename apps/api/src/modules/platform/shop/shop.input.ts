@@ -3,17 +3,15 @@ import { IsEmail, IsInt, Matches, Max, Min } from 'class-validator'
 import {
   EMAIL_MAX_LENGTH,
   NAME_MAX_LENGTH,
-  PRICE_MAX,
-  UNQUOTED_ASCII_PATTERN,
-} from '@swoosh/shared'
-import { TextField } from '@/common/validation'
-import {
-  ONE_LINE_PATTERN,
   OPENING_HOURS_MAX_LENGTH,
+  PRICE_MAX,
   SHOP_ADDRESS_MAX_LENGTH,
   SHOP_PHONE_MAX_LENGTH,
   SHOP_PHONE_PATTERN,
-} from './shop.constants'
+  UNQUOTED_ASCII_PATTERN,
+} from '@swoosh/shared'
+import { TextField } from '@/common/validation'
+import { ONE_LINE_PATTERN } from './shop.constants'
 
 @InputType()
 export class ShopContactsInput {
