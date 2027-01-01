@@ -17,8 +17,38 @@ export const DELIVERY = {
   freeCourierFrom: 15_000,
 }
 
-export function createShopDetailsAnswer() {
-  return { data: { shopContacts: CONTACTS, delivery: DELIVERY } }
+export function createShop(
+  id: string,
+  name: string,
+  isOpen = true,
+  openingHours = 'Daily from 10 AM to 10 PM',
+) {
+  return {
+    __typename: 'AdminPickupShop' as const,
+    id,
+    name,
+    address: `${id.length} ${name} Street`,
+    openingHours,
+    isOpen,
+  }
+}
+
+export const CENTRAL = createShop('central', 'Swoosh Central')
+
+export const GARDEN = createShop('garden', 'Swoosh Garden')
+
+export const HARBOR = createShop('harbor', 'Swoosh Harbor', false)
+
+export const SHOPS = [CENTRAL, GARDEN, HARBOR]
+
+export function createShopDetailsAnswer(shops = SHOPS) {
+  return {
+    data: {
+      shopContacts: CONTACTS,
+      delivery: DELIVERY,
+      adminPickupShops: shops,
+    },
+  }
 }
 
 export function stubShopDetailsApi(role: UserRole | null = UserRole.ADMIN) {
@@ -54,4 +84,14 @@ export function stubShopDetailsApi(role: UserRole | null = UserRole.ADMIN) {
 
 export async function findBlock(name: string) {
   return within(await screen.findByRole('region', { name }))
+}
+
+export async function findShopRow(name: string) {
+  const table = await screen.findByRole('table', { name: 'Pickup shops' })
+  const cell = await within(table).findByText(name)
+  const row = cell.closest('tr')
+
+  if (!row) throw new Error(`No row of ${name}`)
+
+  return within(row)
 }

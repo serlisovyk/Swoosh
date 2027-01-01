@@ -1,4 +1,6 @@
 export {
+  checkOpeningHours,
+  checkShopAddress,
   checkShopEmail,
   checkShopPhone,
   checkSum,

@@ -1,5 +1,12 @@
 export type {
   ShownShopContacts,
+  ShopRow,
+  ReloadShopDetails,
+  PickupBlockProps,
+  ShopActionsProps,
+  ShopColumnsParts,
+  ShopFormDialogProps,
+  ShopSaveParts,
   ShownDelivery,
   PricesNoteProps,
   PricesValues,

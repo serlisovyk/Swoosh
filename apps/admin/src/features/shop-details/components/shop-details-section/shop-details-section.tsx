@@ -30,7 +30,11 @@ export function ShopDetailsSection() {
       )}
       {isLoading && !shopDetails && <Spinner />}
       {shopDetails && (
-        <ShopDetailsBlocks shopDetails={shopDetails} isGuest={isGuest} />
+        <ShopDetailsBlocks
+          shopDetails={shopDetails}
+          isGuest={isGuest}
+          reload={reload}
+        />
       )}
     </div>
   )

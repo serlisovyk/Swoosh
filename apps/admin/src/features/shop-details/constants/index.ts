@@ -7,3 +7,4 @@ export {
 } from './shop-details.constants'
 export { CONTACTS_FIELDS } from './contacts-fields.constants'
 export { PRICES_FIELDS } from './prices-fields.constants'
+export { NEW_SHOP, SHOP_FIELDS } from './shop-fields.constants'

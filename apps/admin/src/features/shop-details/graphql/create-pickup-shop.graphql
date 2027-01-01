@@ -1,0 +1,5 @@
+mutation CreatePickupShop($input: PickupShopInput!) {
+  createPickupShop(input: $input) {
+    ...PickupShopFields
+  }
+}

@@ -1,0 +1,7 @@
+fragment PickupShopFields on AdminPickupShop {
+  id
+  name
+  address
+  openingHours
+  isOpen
+}

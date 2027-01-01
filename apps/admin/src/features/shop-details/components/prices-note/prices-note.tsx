@@ -1,4 +1,4 @@
-import { toPricesNote } from '../../utils'
+import { toPricesNote } from '../../utils/prices-note'
 import type { PricesNoteProps } from '../../types'
 
 export function PricesNote({

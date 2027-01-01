@@ -1,5 +1,7 @@
 import {
   FIELD_ERROR_CODE,
+  OPENING_HOURS_MAX_LENGTH,
+  SHOP_ADDRESS_MAX_LENGTH,
   SHOP_PHONE_MAX_LENGTH,
   SHOP_PHONE_PATTERN,
   UNQUOTED_ASCII_PATTERN,
@@ -24,4 +26,16 @@ export function checkShopEmail(email: string) {
 
 export function checkSum(sum: string) {
   if (toSumInCents(sum) === undefined) return FIELD_ERROR_CODE.INVALID
+}
+
+export function checkShopAddress(address: string) {
+  if (address.trim().length > SHOP_ADDRESS_MAX_LENGTH) {
+    return FIELD_ERROR_CODE.TOO_LONG
+  }
+}
+
+export function checkOpeningHours(openingHours: string) {
+  if (openingHours.trim().length > OPENING_HOURS_MAX_LENGTH) {
+    return FIELD_ERROR_CODE.TOO_LONG
+  }
 }

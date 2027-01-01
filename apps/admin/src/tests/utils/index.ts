@@ -182,7 +182,13 @@ export {
   stubArticlePageApi,
 } from './article-page.utils'
 export {
+  CENTRAL,
   CONTACTS,
+  createShop,
+  findShopRow,
+  GARDEN,
+  HARBOR,
+  SHOPS,
   createShopDetailsAnswer,
   DELIVERY,
   findBlock,

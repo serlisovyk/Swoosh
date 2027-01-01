@@ -3,10 +3,12 @@ import { UnsavedGuard } from '@/shared/components'
 import type { ShopDetailsBlocksProps } from '../../types'
 import { ContactsBlock } from '../contacts-block'
 import { DeliveryBlock } from '../delivery-block'
+import { PickupBlock } from '../pickup-block'
 
 export function ShopDetailsBlocks({
   shopDetails,
   isGuest,
+  reload,
 }: ShopDetailsBlocksProps) {
   const [isContactsDirty, setIsContactsDirty] = useState(false)
   const [isPricesDirty, setIsPricesDirty] = useState(false)
@@ -22,6 +24,11 @@ export function ShopDetailsBlocks({
         delivery={shopDetails.delivery}
         isGuest={isGuest}
         onDirtyChange={setIsPricesDirty}
+      />
+      <PickupBlock
+        shops={shopDetails.adminPickupShops}
+        isGuest={isGuest}
+        reload={reload}
       />
       <UnsavedGuard hasUnsaved={isContactsDirty || isPricesDirty} />
     </>

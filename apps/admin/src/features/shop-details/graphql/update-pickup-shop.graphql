@@ -1,0 +1,5 @@
+mutation UpdatePickupShop($id: ID!, $input: PickupShopInput!) {
+  updatePickupShop(id: $id, input: $input) {
+    ...PickupShopFields
+  }
+}
