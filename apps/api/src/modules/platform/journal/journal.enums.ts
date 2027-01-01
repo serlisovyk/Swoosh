@@ -265,7 +265,7 @@ registerEnumType(JOURNAL_FIELD, {
     },
     FREE_COURIER_FROM: {
       description:
-        'The sum of the items from which the courier is free, in whole cents',
+        'The total of the items, after the sale and the promo code, from which the courier is free, in whole cents',
     },
     ADDRESS: { description: 'The street address of a pickup shop' },
     OPENING_HOURS: { description: 'When a pickup shop is open, as a text' },

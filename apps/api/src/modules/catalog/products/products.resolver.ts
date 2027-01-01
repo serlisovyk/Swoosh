@@ -48,7 +48,7 @@ export class ProductsResolver {
   @Public()
   @Query(() => Product, {
     description:
-      'A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it',
+      'A product by its id, drafts and withdrawn ones included, for the admin panel; open to anyone',
   })
   adminProduct(@IdArg() id: string): Promise<Product> {
     return this.productsService.findById(id)
@@ -57,7 +57,7 @@ export class ProductsResolver {
   @Public()
   @Query(() => ProductsPage, {
     description:
-      'Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; anyone may call it',
+      'Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; open to anyone',
   })
   adminProducts(
     @Args('input', { description: 'Which products, in what order and page' })
@@ -70,7 +70,7 @@ export class ProductsResolver {
   @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
   @Query(() => String, {
     description:
-      'The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; anyone may call it',
+      'The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; open to anyone',
   })
   adminProductsCsv(
     @Args('input', { description: 'Which products, in what order' })

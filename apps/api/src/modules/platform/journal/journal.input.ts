@@ -23,8 +23,7 @@ export class JournalInput extends PaginationInput {
 
   @Field(() => ID, {
     nullable: true,
-    description:
-      'Only entries of the order, the product, the request, the review, the category, the article, the account or the invitation of this UUID; null for all',
+    description: 'Only entries of the record of this UUID; null for all',
   })
   @IsOptional()
   @IsUUID()

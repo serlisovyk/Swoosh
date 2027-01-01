@@ -20,7 +20,7 @@ export class PromoCodesResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Query(() => PromoCodesPage, {
-    description: 'All promo codes, the newest first; for the administrator',
+    description: 'All promo codes, the newest first; for administrators',
   })
   promoCodes(
     @Args('input', { description: 'The page to read' }) input: PromoCodesInput,
@@ -42,7 +42,7 @@ export class PromoCodesResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => PromoCode, {
-    description: 'Creates a promo code; for the administrator',
+    description: 'Creates a promo code; for administrators',
   })
   createPromoCode(
     @Args('input', { description: 'The values of the new code' })
@@ -54,7 +54,7 @@ export class PromoCodesResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => PromoCode, {
-    description: 'Replaces the values of a promo code; for the administrator',
+    description: 'Replaces the values of a promo code; for administrators',
   })
   updatePromoCode(
     @IdArg() id: string,
@@ -68,7 +68,7 @@ export class PromoCodesResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => PromoCode, {
     description:
-      'Switches a promo code off or on and keeps its other values; for the administrator',
+      'Switches a promo code off or on and keeps its other values; for administrators',
   })
   setPromoCodeActive(
     @IdArg() id: string,

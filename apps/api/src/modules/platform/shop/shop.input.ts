@@ -41,7 +41,7 @@ export class DeliveryPricesInput {
 
   @Field(() => Int, {
     description:
-      'The sum of the items from which the courier is free, in whole cents; 0 makes it always free',
+      'The total of the items, after the sale and the promo code, from which the courier is free, in whole cents; 0 makes it always free',
   })
   @IsInt()
   @Min(0)

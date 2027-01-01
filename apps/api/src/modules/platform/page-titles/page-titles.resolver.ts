@@ -22,7 +22,7 @@ export class PageTitlesResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => PageTitle, {
     description:
-      'Replaces the title and the description of one page; an empty text clears it; for the administrator',
+      'Replaces the title and the description of one page; an empty text clears it; for administrators',
   })
   updatePageTitle(
     @Args('input', { description: 'The page and its new texts' })

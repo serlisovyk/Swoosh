@@ -58,7 +58,7 @@ type AdminOrder {
   address: Address
 
   """
-  Why the order was canceled, as the staff wrote it; null when no reason was given or the order is not canceled
+  Why the order was cancelled, as the staff wrote it; null when no reason was given or the order is not cancelled
   """
   cancellationReason: String
 
@@ -984,7 +984,9 @@ type Delivery {
   """The price of the courier in whole cents"""
   courierPrice: Int!
 
-  """The total of the cart, in whole cents, from which the courier is free"""
+  """
+  The total of the items, after the sale and the promo code, from which the courier is free, in whole cents
+  """
   freeCourierFrom: Int!
 
   """The shops where an order can be picked up"""
@@ -1004,7 +1006,9 @@ type DeliveryPrices {
   """The price of the courier in whole cents"""
   courierPrice: Int!
 
-  """The total of the cart, in whole cents, from which the courier is free"""
+  """
+  The total of the items, after the sale and the promo code, from which the courier is free, in whole cents
+  """
   freeCourierFrom: Int!
 }
 
@@ -1013,7 +1017,7 @@ input DeliveryPricesInput {
   courierPrice: Int!
 
   """
-  The sum of the items from which the courier is free, in whole cents; 0 makes it always free
+  The total of the items, after the sale and the promo code, from which the courier is free, in whole cents; 0 makes it always free
   """
   freeCourierFrom: Int!
 }
@@ -1496,13 +1500,11 @@ type JournalEntry {
   """The part of the shop"""
   section: JournalSection!
 
-  """
-  The UUID of the order, the product, the request, the review, the category, the article, the account or the invitation
-  """
+  """The UUID of the record the entry is about"""
   subjectId: ID!
 
   """
-  The number of the order, the name of the product at that time, also for a review of it, the name of the category or the title of the article at that time, when the request was sent, such as 2026-12-27 14:05 UTC, or the name of the person of the staff, the email when there is none
+  What names the record: the number of an order; the name of a product, also for a review of it, of a category or of a pickup shop at that time; the title of an article at that time; the code of a promo code; when a request was sent or a subscriber left the address, such as 2026-12-27 14:05 UTC; the name of a person of the staff, the email when there is none; or the name of a page or of a setting of the shop
   """
   subjectName: String!
 }
@@ -1549,7 +1551,9 @@ enum JournalField {
   """When a promo code ends, as a date and a time of ISO 8601"""
   EXPIRES_AT
 
-  """The sum of the items from which the courier is free, in whole cents"""
+  """
+  The total of the items, after the sale and the promo code, from which the courier is free, in whole cents
+  """
   FREE_COURIER_FROM
 
   """Whom a pair is made for, as ProductGender"""
@@ -1658,9 +1662,7 @@ input JournalInput {
   """Only entries of this section; null for all"""
   section: JournalSection
 
-  """
-  Only entries of the order, the product, the request, the review, the category, the article, the account or the invitation of this UUID; null for all
-  """
+  """Only entries of the record of this UUID; null for all"""
   subjectId: ID
 }
 
@@ -1695,7 +1697,7 @@ input LoginInput {
 
 type Mutation {
   """
-  Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; for anyone
+  Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; open to anyone
   """
   acceptStaffInvitation(
     """The token and the password"""
@@ -1777,7 +1779,7 @@ type Mutation {
   ): IndividualOrder!
 
   """
-  Saves, changes or removes the note of the staff on an order; for the manager and the administrator
+  Saves, changes or removes the note of the staff on an order; for managers and administrators
   """
   changeOrderNote(
     """The UUID of the record"""
@@ -1788,7 +1790,7 @@ type Mutation {
   ): AdminOrder!
 
   """
-  Sends, completes or cancels an order that is not finished; for the manager and the administrator
+  Sends, completes or cancels an order that is not finished; for managers and administrators
   """
   changeOrderStatus(
     """The UUID of the record"""
@@ -1854,7 +1856,7 @@ type Mutation {
   ): Category!
 
   """
-  Saves a message of the contact form and sends it to the manager by email; for anyone
+  Saves a message of the contact form and sends it to the manager by email; open to anyone
   """
   createContactRequest(
     """The message and the sender"""
@@ -1862,7 +1864,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Saves a request for an individual order and sends it to the manager by email; for anyone
+  Saves a request for an individual order and sends it to the manager by email; open to anyone
   """
   createIndividualOrder(
     """The request and the sender"""
@@ -1875,7 +1877,7 @@ type Mutation {
     input: OrderInput!
   ): Order!
 
-  """Creates an open shop for a pickup; for the administrator"""
+  """Creates an open shop for a pickup; for administrators"""
   createPickupShop(
     """The values of the new shop"""
     input: PickupShopInput!
@@ -1889,7 +1891,7 @@ type Mutation {
     input: ProductInput!
   ): Product!
 
-  """Creates a promo code; for the administrator"""
+  """Creates a promo code; for administrators"""
   createPromoCode(
     """The values of the new code"""
     input: PromoCodeInput!
@@ -1988,7 +1990,7 @@ type Mutation {
   ): StaffInvitation!
 
   """
-  Signs in and sets the session cookie, which lives 30 days; for anyone, with a captcha
+  Signs in and sets the session cookie, which lives 30 days; open to anyone, with a captcha
   """
   login(
     """The email and the password of the account"""
@@ -2056,18 +2058,18 @@ type Mutation {
   ): AdminReview!
 
   """
-  Returns the money of an order paid online and cancels it if not completed yet; for the administrator
+  Returns the money of an order paid online and cancels it if not completed yet; for administrators
   """
   refundOrder(
     """The UUID of the record"""
     id: ID!
 
-    """Why the order is canceled; may be left out"""
+    """Why the order is cancelled; may be left out"""
     input: RefundOrderInput
   ): AdminOrder!
 
   """
-  Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; for anyone, with a captcha
+  Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; open to anyone, with a captcha
   """
   register(
     """The new account"""
@@ -2114,7 +2116,7 @@ type Mutation {
   requestEmailConfirmation: Boolean!
 
   """
-  Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone
+  Sends a link to set a new password, valid for one hour, if the email has an account; true either way; open to anyone
   """
   requestPasswordReset(
     """The email of the account"""
@@ -2130,7 +2132,7 @@ type Mutation {
   ): StaffInvitation!
 
   """
-  Sets a new password with the token of the link and ends every session of the account; for anyone
+  Sets a new password with the token of the link and ends every session of the account; open to anyone
   """
   resetPassword(
     """The token and the new password"""
@@ -2138,7 +2140,7 @@ type Mutation {
   ): Boolean!
 
   """
-  Closes a shop or opens it again; the last open shop can not be closed; for the administrator
+  Closes a shop or opens it again; the last open shop can not be closed; for administrators
   """
   setPickupShopOpen(
     """The UUID of the record"""
@@ -2149,7 +2151,7 @@ type Mutation {
   ): AdminPickupShop!
 
   """
-  Switches a promo code off or on and keeps its other values; for the administrator
+  Switches a promo code off or on and keeps its other values; for administrators
   """
   setPromoCodeActive(
     """The UUID of the record"""
@@ -2160,7 +2162,7 @@ type Mutation {
   ): PromoCode!
 
   """
-  Keeps an email for the newsletter, once however often it is sent; for anyone
+  Keeps an email for the newsletter, once however often it is sent; open to anyone
   """
   subscribeToNewsletter(
     """The email to subscribe"""
@@ -2196,7 +2198,7 @@ type Mutation {
   ): Category!
 
   """
-  Replaces the price of the courier and the sum that makes it free; placed orders keep their sums; for the administrator
+  Replaces the price of the courier and the sum that makes it free; placed orders keep their sums; for administrators
   """
   updateDeliveryPrices(
     """The new prices"""
@@ -2204,7 +2206,7 @@ type Mutation {
   ): DeliveryPrices!
 
   """
-  Replaces the title and the description of one page; an empty text clears it; for the administrator
+  Replaces the title and the description of one page; an empty text clears it; for administrators
   """
   updatePageTitle(
     """The page and its new texts"""
@@ -2212,7 +2214,7 @@ type Mutation {
   ): PageTitle!
 
   """
-  Replaces the values of a shop; placed orders keep its name and address of their time; for the administrator
+  Replaces the values of a shop; placed orders keep its name and address of their time; for administrators
   """
   updatePickupShop(
     """The UUID of the record"""
@@ -2239,7 +2241,7 @@ type Mutation {
     input: ProfileInput!
   ): User!
 
-  """Replaces the values of a promo code; for the administrator"""
+  """Replaces the values of a promo code; for administrators"""
   updatePromoCode(
     """The UUID of the record"""
     id: ID!
@@ -2257,7 +2259,7 @@ type Mutation {
     input: ReviewInput!
   ): OwnReview!
 
-  """Replaces the phone and the email of the shop; for the administrator"""
+  """Replaces the phone and the email of the shop; for administrators"""
   updateShopContacts(
     """The new contacts"""
     input: ShopContactsInput!
@@ -2467,7 +2469,7 @@ type OrderDetails {
   address: Address
 
   """
-  Why the order was canceled, as the staff wrote it; null when no reason was given or the order is not canceled
+  Why the order was cancelled, as the staff wrote it; null when no reason was given or the order is not cancelled
   """
   cancellationReason: String
 
@@ -2735,7 +2737,7 @@ type OrderStatusCount {
 
 input OrderStatusInput {
   """
-  Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled
+  Why the order is cancelled, plain text that the buyer reads; may be left out, and is refused where nothing is cancelled
   """
   reason: String
 
@@ -3210,7 +3212,7 @@ input ProductsInput {
 
 type ProductsPage {
   """
-  The products of this page, drafts and withdrawn ones included, the newest first
+  The products of this page, drafts and withdrawn ones included, in the chosen order
   """
   items: [Product!]!
 
@@ -3346,14 +3348,14 @@ type Query {
     input: ArticlesInput!
   ): ArticlesPage!
 
-  """One order of anyone; for the manager and the administrator"""
+  """One order of anyone; for managers and administrators"""
   adminOrder(
     """The UUID of the record"""
     id: ID!
   ): AdminOrder!
 
   """
-  All orders, the newest first unless sorted; for the manager and the administrator
+  All orders, the newest first unless sorted; for managers and administrators
   """
   adminOrders(
     """The page to read and what to look for"""
@@ -3361,7 +3363,7 @@ type Query {
   ): OrderDetailsPage!
 
   """
-  The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for the manager and the administrator
+  The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for managers and administrators
   """
   adminOrdersCsv(
     """What to look for, and in what order"""
@@ -3377,7 +3379,7 @@ type Query {
   adminPickupShops: [AdminPickupShop!]!
 
   """
-  A product by its id, drafts and withdrawn ones included, for the admin panel; anyone may call it
+  A product by its id, drafts and withdrawn ones included, for the admin panel; open to anyone
   """
   adminProduct(
     """The UUID of the record"""
@@ -3385,7 +3387,7 @@ type Query {
   ): Product!
 
   """
-  Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; anyone may call it
+  Every product, drafts and withdrawn ones included, with the exact stock, for the admin panel; open to anyone
   """
   adminProducts(
     """Which products, in what order and page"""
@@ -3393,7 +3395,7 @@ type Query {
   ): ProductsPage!
 
   """
-  The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; anyone may call it
+  The text of a CSV file with every product of adminProducts under the same search, filters and order, one row per size, or one for a product without sizes; more than 10000 products are refused as input: TOO_LONG; open to anyone
   """
   adminProductsCsv(
     """Which products, in what order"""
@@ -3410,7 +3412,7 @@ type Query {
   ): AdminReviewsPage!
 
   """
-  One text looked for in orders, requests, messages, products and buyers; for the manager and the administrator
+  One text looked for in orders, requests, messages, products and buyers; for managers and administrators
   """
   adminSearch(
     """What to look for, from 2 to 100 characters"""
@@ -3465,7 +3467,7 @@ type Query {
   The messages of the contact form, the newest first; for managers and administrators
   """
   contactRequests(
-    """What to look for and which page"""
+    """The page to read and what to look for"""
     input: ContactRequestsInput!
   ): ContactRequestsPage!
 
@@ -3498,7 +3500,7 @@ type Query {
   The cards of the favorites of the signed-in user that are on sale, the last added first
   """
   favorites(
-    """Which page"""
+    """The page to read"""
     input: FavoritesInput!
   ): CatalogPage!
 
@@ -3506,7 +3508,7 @@ type Query {
   The messages of the contact form without the data of their senders, the newest first; open to anyone
   """
   guestContactRequests(
-    """Which status and which page"""
+    """The status and the page"""
     input: GuestRequestsInput!
   ): GuestRequestsPage!
 
@@ -3514,7 +3516,7 @@ type Query {
   The requests for individual orders without the data of their senders, the newest first; open to anyone
   """
   guestIndividualOrders(
-    """Which status and which page"""
+    """The status and the page"""
     input: GuestRequestsInput!
   ): GuestRequestsPage!
 
@@ -3566,12 +3568,12 @@ type Query {
   The requests for individual orders, the newest first; for managers and administrators
   """
   individualOrders(
-    """What to look for and which page"""
+    """The page to read and what to look for"""
     input: IndividualOrdersInput!
   ): IndividualOrdersPage!
 
   """
-  What the staff and the shop changed, the newest first; for the manager, who sees orders, requests and reviews only, and the administrator
+  What the staff and the shop changed, the newest first; for managers, who see orders, requests and reviews only, and administrators
   """
   journal(
     """The page to read and what to look for"""
@@ -3579,7 +3581,7 @@ type Query {
   ): JournalPage!
 
   """
-  Who has an entry in the journal, by name; for the manager, who gets the people of orders, requests and reviews only, and the administrator
+  Who has an entry in the journal, by name; for managers, who get the people of orders, requests and reviews only, and administrators
   """
   journalAuthors: [JournalAuthor!]!
 
@@ -3613,7 +3615,7 @@ type Query {
 
   """The subscribed addresses, the newest first; for administrators"""
   newsletterSubscriptions(
-    """Which page"""
+    """The page to read and what to look for"""
     input: NewsletterSubscriptionsInput!
   ): NewsletterSubscriptionsPage!
 
@@ -3677,7 +3679,7 @@ type Query {
     input: ProductsByIdsInput!
   ): CatalogPage!
 
-  """All promo codes, the newest first; for the administrator"""
+  """All promo codes, the newest first; for administrators"""
   promoCodes(
     """The page to read"""
     input: PromoCodesInput!
@@ -3696,7 +3698,7 @@ type Query {
   The invited who have not come yet, ended links included, the newest first; for administrators
   """
   staffInvitations(
-    """Which page"""
+    """The page to read"""
     input: StaffInvitationsInput!
   ): StaffInvitationsPage!
 
@@ -3708,7 +3710,7 @@ type Query {
     days: Int!
   ): Statistics!
 
-  """The version of the API and the state of the database; for anyone"""
+  """The version of the API and the state of the database; open to anyone"""
   system: SystemInfo!
 
   """
@@ -3718,7 +3720,7 @@ type Query {
 
   """The accounts, the newest first; for administrators"""
   users(
-    """Which accounts and which page"""
+    """The page to read and what to look for"""
     input: UsersInput!
   ): UsersPage!
 }
@@ -3733,7 +3735,7 @@ type RatingCount {
 
 input RefundOrderInput {
   """
-  Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled
+  Why the order is cancelled, plain text that the buyer reads; may be left out, and is refused where nothing is cancelled
   """
   reason: String
 }

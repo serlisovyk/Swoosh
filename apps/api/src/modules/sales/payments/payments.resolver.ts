@@ -21,14 +21,14 @@ export class PaymentsResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => AdminOrder, {
     description:
-      'Returns the money of an order paid online and cancels it if not completed yet; for the administrator',
+      'Returns the money of an order paid online and cancels it if not completed yet; for administrators',
   })
   async refundOrder(
     @CurrentUser() user: User,
     @IdArg() id: string,
     @Args('input', {
       nullable: true,
-      description: 'Why the order is canceled; may be left out',
+      description: 'Why the order is cancelled; may be left out',
     })
     input?: RefundOrderInput,
   ): Promise<AdminOrder> {

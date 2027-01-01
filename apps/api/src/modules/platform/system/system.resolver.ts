@@ -10,7 +10,7 @@ export class SystemResolver {
   @Public()
   @Query(() => SystemInfo, {
     description:
-      'The version of the API and the state of the database; for anyone',
+      'The version of the API and the state of the database; open to anyone',
   })
   system(): Promise<SystemInfo> {
     return this.systemService.getSystemInfo()

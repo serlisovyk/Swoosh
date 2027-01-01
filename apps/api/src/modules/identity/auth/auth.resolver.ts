@@ -48,7 +48,7 @@ export class AuthResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => User, {
     description:
-      'Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; for anyone, with a captcha',
+      'Creates the account of a customer, signs in with a session cookie and sends a letter to confirm the email; open to anyone, with a captcha',
   })
   async register(
     @Args('input', { description: 'The new account' }) input: NewUserInput,
@@ -66,7 +66,7 @@ export class AuthResolver {
   @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
   @Mutation(() => User, {
     description:
-      'Signs in and sets the session cookie, which lives 30 days; for anyone, with a captcha',
+      'Signs in and sets the session cookie, which lives 30 days; open to anyone, with a captcha',
   })
   async login(
     @Args('input', { description: 'The email and the password of the account' })
@@ -97,7 +97,7 @@ export class AuthResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Sends a link to set a new password, valid for one hour, if the email has an account; true either way; for anyone',
+      'Sends a link to set a new password, valid for one hour, if the email has an account; true either way; open to anyone',
   })
   async requestPasswordReset(
     @Args('input', { description: 'The email of the account' }) {
@@ -113,7 +113,7 @@ export class AuthResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Sets a new password with the token of the link and ends every session of the account; for anyone',
+      'Sets a new password with the token of the link and ends every session of the account; open to anyone',
   })
   async resetPassword(
     @Args('input', { description: 'The token and the new password' })

@@ -28,7 +28,7 @@ export class ContactRequestsResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Saves a message of the contact form and sends it to the manager by email; for anyone',
+      'Saves a message of the contact form and sends it to the manager by email; open to anyone',
   })
   async createContactRequest(
     @Args('input', { description: 'The message and the sender' })
@@ -46,7 +46,7 @@ export class ContactRequestsResolver {
       'The messages of the contact form without the data of their senders, the newest first; open to anyone',
   })
   guestContactRequests(
-    @Args('input', { description: 'Which status and which page' })
+    @Args('input', { description: 'The status and the page' })
     input: GuestRequestsInput,
   ): Promise<GuestRequestsPage> {
     return this.contactRequestsService.findPageForGuest(input)
@@ -58,7 +58,7 @@ export class ContactRequestsResolver {
       'The messages of the contact form, the newest first; for managers and administrators',
   })
   contactRequests(
-    @Args('input', { description: 'What to look for and which page' })
+    @Args('input', { description: 'The page to read and what to look for' })
     input: ContactRequestsInput,
   ): Promise<ContactRequestsPage> {
     return this.contactRequestsService.findPage(input)

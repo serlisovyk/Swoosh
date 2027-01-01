@@ -169,7 +169,7 @@ export class Product {
 export class ProductsPage extends PageModel {
   @Field(() => [Product], {
     description:
-      'The products of this page, drafts and withdrawn ones included, the newest first',
+      'The products of this page, drafts and withdrawn ones included, in the chosen order',
   })
   items!: Product[]
 }

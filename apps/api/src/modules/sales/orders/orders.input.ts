@@ -181,7 +181,7 @@ export class CancellationReasonInput {
   @TextField(CANCELLATION_REASON_MAX_LENGTH, {
     isOptional: true,
     description:
-      'Why the order is canceled, plain text that the buyer reads; may be left out, and is refused where nothing is canceled',
+      'Why the order is cancelled, plain text that the buyer reads; may be left out, and is refused where nothing is cancelled',
   })
   reason?: string | null
 }

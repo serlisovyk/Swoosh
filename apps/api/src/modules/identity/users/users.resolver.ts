@@ -16,7 +16,7 @@ export class UsersResolver {
     description: 'The accounts, the newest first; for administrators',
   })
   users(
-    @Args('input', { description: 'Which accounts and which page' })
+    @Args('input', { description: 'The page to read and what to look for' })
     input: UsersInput,
   ): Promise<Page<User>> {
     return this.usersService.findPage(input)

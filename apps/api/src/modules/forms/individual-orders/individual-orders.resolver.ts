@@ -31,7 +31,7 @@ export class IndividualOrdersResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Saves a request for an individual order and sends it to the manager by email; for anyone',
+      'Saves a request for an individual order and sends it to the manager by email; open to anyone',
   })
   async createIndividualOrder(
     @Args('input', { description: 'The request and the sender' })
@@ -49,7 +49,7 @@ export class IndividualOrdersResolver {
       'The requests for individual orders without the data of their senders, the newest first; open to anyone',
   })
   guestIndividualOrders(
-    @Args('input', { description: 'Which status and which page' })
+    @Args('input', { description: 'The status and the page' })
     input: GuestRequestsInput,
   ): Promise<GuestRequestsPage> {
     return this.individualOrdersService.findPageForGuest(input)
@@ -61,7 +61,7 @@ export class IndividualOrdersResolver {
       'The requests for individual orders, the newest first; for managers and administrators',
   })
   individualOrders(
-    @Args('input', { description: 'What to look for and which page' })
+    @Args('input', { description: 'The page to read and what to look for' })
     input: IndividualOrdersInput,
   ): Promise<IndividualOrdersPage> {
     return this.individualOrdersService.findPage(input)

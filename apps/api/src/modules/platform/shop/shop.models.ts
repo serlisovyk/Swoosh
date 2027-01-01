@@ -16,7 +16,7 @@ export class DeliveryPrices {
 
   @Field(() => Int, {
     description:
-      'The total of the cart, in whole cents, from which the courier is free',
+      'The total of the items, after the sale and the promo code, from which the courier is free, in whole cents',
   })
   freeCourierFrom!: number
 }

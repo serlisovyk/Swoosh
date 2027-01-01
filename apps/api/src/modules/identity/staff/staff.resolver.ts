@@ -28,7 +28,7 @@ export class StaffResolver {
       'The invited who have not come yet, ended links included, the newest first; for administrators',
   })
   staffInvitations(
-    @Args('input', { description: 'Which page' })
+    @Args('input', { description: 'The page to read' })
     input: StaffInvitationsInput,
   ): Promise<Page<StaffInvitation>> {
     return this.staffInvitationsService.findPage(input)
@@ -60,7 +60,7 @@ export class StaffResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; for anyone',
+      'Makes the account of an invited person with the token of the link and the password, or gives the account of that email the role and the password and ends its sessions; signs nobody in; open to anyone',
   })
   async acceptStaffInvitation(
     @Args('input', { description: 'The token and the password' })

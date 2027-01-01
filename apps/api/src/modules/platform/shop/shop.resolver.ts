@@ -34,7 +34,7 @@ export class ShopResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => ShopContacts, {
     description:
-      'Replaces the phone and the email of the shop; for the administrator',
+      'Replaces the phone and the email of the shop; for administrators',
   })
   updateShopContacts(
     @Args('input', { description: 'The new contacts' })
@@ -47,7 +47,7 @@ export class ShopResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => DeliveryPrices, {
     description:
-      'Replaces the price of the courier and the sum that makes it free; placed orders keep their sums; for the administrator',
+      'Replaces the price of the courier and the sum that makes it free; placed orders keep their sums; for administrators',
   })
   updateDeliveryPrices(
     @Args('input', { description: 'The new prices' })
@@ -59,7 +59,7 @@ export class ShopResolver {
 
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => AdminPickupShop, {
-    description: 'Creates an open shop for a pickup; for the administrator',
+    description: 'Creates an open shop for a pickup; for administrators',
   })
   createPickupShop(
     @Args('input', { description: 'The values of the new shop' })
@@ -72,7 +72,7 @@ export class ShopResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => AdminPickupShop, {
     description:
-      'Replaces the values of a shop; placed orders keep its name and address of their time; for the administrator',
+      'Replaces the values of a shop; placed orders keep its name and address of their time; for administrators',
   })
   updatePickupShop(
     @IdArg() id: string,
@@ -86,7 +86,7 @@ export class ShopResolver {
   @Roles(USER_ROLE.ADMIN)
   @Mutation(() => AdminPickupShop, {
     description:
-      'Closes a shop or opens it again; the last open shop can not be closed; for the administrator',
+      'Closes a shop or opens it again; the last open shop can not be closed; for administrators',
   })
   setPickupShopOpen(
     @IdArg() id: string,

@@ -17,7 +17,7 @@ export class FavoritesResolver {
   })
   favorites(
     @CurrentUser() { id: userId }: User,
-    @Args('input', { description: 'Which page' }) input: FavoritesInput,
+    @Args('input', { description: 'The page to read' }) input: FavoritesInput,
   ): Promise<Page<CatalogProduct>> {
     return this.favoritesService.findPage(userId, input)
   }

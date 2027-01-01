@@ -186,7 +186,7 @@ export class OrderDetails extends OmitType(Order, ['items'] as const) {
   @Field(() => String, {
     nullable: true,
     description:
-      'Why the order was canceled, as the staff wrote it; null when no reason was given or the order is not canceled',
+      'Why the order was cancelled, as the staff wrote it; null when no reason was given or the order is not cancelled',
   })
   cancellationReason!: string | null
 

@@ -74,7 +74,7 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => OrderDetailsPage, {
     description:
-      'All orders, the newest first unless sorted; for the manager and the administrator',
+      'All orders, the newest first unless sorted; for managers and administrators',
   })
   adminOrders(
     @Args('input', { description: 'The page to read and what to look for' })
@@ -87,7 +87,7 @@ export class OrdersResolver {
   @Throttle({ default: FIVE_PER_MINUTE_LIMIT })
   @Query(() => String, {
     description:
-      'The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for the manager and the administrator',
+      'The text of a CSV file with every order of adminOrders under the same search, filters and order, one row per order; more than 10000 orders are refused as input: TOO_LONG; for managers and administrators',
   })
   adminOrdersCsv(
     @CurrentUser() { id: userId }: User,
@@ -122,7 +122,7 @@ export class OrdersResolver {
 
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => AdminOrder, {
-    description: 'One order of anyone; for the manager and the administrator',
+    description: 'One order of anyone; for managers and administrators',
   })
   adminOrder(@IdArg() id: string): Promise<AdminOrder> {
     return this.orderHistoryService.findById(id)
@@ -131,7 +131,7 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Mutation(() => AdminOrder, {
     description:
-      'Sends, completes or cancels an order that is not finished; for the manager and the administrator',
+      'Sends, completes or cancels an order that is not finished; for managers and administrators',
   })
   async changeOrderStatus(
     @CurrentUser() user: User,
@@ -146,7 +146,7 @@ export class OrdersResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Mutation(() => AdminOrder, {
     description:
-      'Saves, changes or removes the note of the staff on an order; for the manager and the administrator',
+      'Saves, changes or removes the note of the staff on an order; for managers and administrators',
   })
   async changeOrderNote(
     @CurrentUser() user: User,

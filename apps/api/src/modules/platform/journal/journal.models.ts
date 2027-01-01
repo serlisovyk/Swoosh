@@ -65,14 +65,13 @@ export class JournalEntry {
   action!: JournalAction
 
   @Field(() => ID, {
-    description:
-      'The UUID of the order, the product, the request, the review, the category, the article, the account or the invitation',
+    description: 'The UUID of the record the entry is about',
   })
   subjectId!: string
 
   @Field({
     description:
-      'The number of the order, the name of the product at that time, also for a review of it, the name of the category or the title of the article at that time, when the request was sent, such as 2026-12-27 14:05 UTC, or the name of the person of the staff, the email when there is none',
+      'What names the record: the number of an order; the name of a product, also for a review of it, of a category or of a pickup shop at that time; the title of an article at that time; the code of a promo code; when a request was sent or a subscriber left the address, such as 2026-12-27 14:05 UTC; the name of a person of the staff, the email when there is none; or the name of a page or of a setting of the shop',
   })
   subjectName!: string
 

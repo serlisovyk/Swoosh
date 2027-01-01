@@ -27,7 +27,7 @@ export class NewsletterResolver {
   @Throttle({ default: FIVE_PER_FIVE_MINUTES_LIMIT })
   @Mutation(() => Boolean, {
     description:
-      'Keeps an email for the newsletter, once however often it is sent; for anyone',
+      'Keeps an email for the newsletter, once however often it is sent; open to anyone',
   })
   async subscribeToNewsletter(
     @Args('input', { description: 'The email to subscribe' })
@@ -44,7 +44,7 @@ export class NewsletterResolver {
       'The subscribed addresses, the newest first; for administrators',
   })
   newsletterSubscriptions(
-    @Args('input', { description: 'Which page' })
+    @Args('input', { description: 'The page to read and what to look for' })
     input: NewsletterSubscriptionsInput,
   ): Promise<Page<NewsletterSubscription>> {
     return this.newsletterService.findPage(input)
