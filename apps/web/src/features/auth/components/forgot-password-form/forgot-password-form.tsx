@@ -13,7 +13,7 @@ export function ForgotPasswordForm() {
 
   const [isSent, setIsSent] = useVisitFlag()
 
-  async function sendLink(input: RequestPasswordResetInput) {
+  async function handleSendLink(input: RequestPasswordResetInput) {
     const failure = await requestPasswordReset(input)
 
     if (!failure) setIsSent(true)
@@ -29,7 +29,7 @@ export function ForgotPasswordForm() {
       fields={FORGOT_PASSWORD_FIELDS}
       submitLabel="Reset password"
       submitIcon="arrow-right"
-      onSubmit={sendLink}
+      onSubmit={handleSendLink}
     />
   )
 }

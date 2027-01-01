@@ -8,7 +8,7 @@ import type { PasswordChangeValues } from '../../../types'
 export function PasswordForm() {
   const { changePassword } = useChangePasswordMutation()
 
-  function sendPasswords(values: PasswordChangeValues) {
+  function handleChangePassword(values: PasswordChangeValues) {
     const { currentPassword, password } = values
 
     return changePassword({ currentPassword, password })
@@ -20,7 +20,7 @@ export function PasswordForm() {
       fields={PASSWORD_CHANGE_FIELDS}
       submitLabel="Change password"
       submitIcon="arrow-right"
-      onSubmit={sendPasswords}
+      onSubmit={handleChangePassword}
     />
   )
 }

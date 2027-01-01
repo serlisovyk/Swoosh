@@ -11,7 +11,7 @@ export function EmailChangeForm() {
   const { user } = useSession()
   const { requestEmailChange } = useRequestEmailChangeMutation()
 
-  function sendEmail(values: RequestEmailChangeInput) {
+  function handleSendEmail(values: RequestEmailChangeInput) {
     const { email, currentPassword } = values
 
     return requestEmailChange({ email: email.trim(), currentPassword })
@@ -27,7 +27,7 @@ export function EmailChangeForm() {
         fields={EMAIL_CHANGE_FIELDS}
         submitLabel="Change email"
         submitIcon="arrow-right"
-        onSubmit={sendEmail}
+        onSubmit={handleSendEmail}
       />
     </>
   )

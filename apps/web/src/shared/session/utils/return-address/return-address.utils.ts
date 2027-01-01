@@ -7,11 +7,11 @@ export function readReturnAddress(searchParams: URLSearchParams) {
 
   if (!isInnerAddress(address)) return ROUTES.ACCOUNT
 
-  const leadsBack = PAGES_WITHOUT_RETURN.some((page) =>
+  const isWithoutReturn = PAGES_WITHOUT_RETURN.some((page) =>
     address.startsWith(page),
   )
 
-  if (leadsBack) return ROUTES.ACCOUNT
+  if (isWithoutReturn) return ROUTES.ACCOUNT
 
   return address
 }

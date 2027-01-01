@@ -11,7 +11,7 @@ export function ProfileForm() {
   const { user } = useSession()
   const { updateProfile } = useUpdateProfileMutation()
 
-  function save(values: ProfileValues) {
+  function handleSave(values: ProfileValues) {
     const { name, phone } = values
 
     const input = { name: name.trim() || null, phone: phone || null }
@@ -28,7 +28,7 @@ export function ProfileForm() {
       defaultValues={toProfileValues(user)}
       submitLabel="Save"
       submitIcon="arrow-right"
-      onSubmit={save}
+      onSubmit={handleSave}
     />
   )
 }

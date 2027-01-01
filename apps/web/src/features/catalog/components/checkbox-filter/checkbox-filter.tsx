@@ -11,7 +11,7 @@ export function CheckboxFilter({ group, options }: CheckboxFilterProps) {
 
   const chosen = address[group.list]
 
-  function toggle(option: string) {
+  function handleToggle(option: string) {
     changeFilters({ [group.list]: toggleValue(chosen, option) })
   }
 
@@ -24,7 +24,7 @@ export function CheckboxFilter({ group, options }: CheckboxFilterProps) {
             <Checkbox
               label={option}
               checked={chosen.includes(option)}
-              onChange={() => toggle(option)}
+              onChange={() => handleToggle(option)}
             />
           </li>
         ))}

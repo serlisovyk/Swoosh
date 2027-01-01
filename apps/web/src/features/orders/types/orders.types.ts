@@ -16,6 +16,8 @@ type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
 
 type DetailedOrder = OrderPageFieldsFragment
 
+export type OrderNotFoundHeadingLevel = 1 | 3
+
 export type OrderStatusVariant = ComponentProps<typeof Badge>['variant']
 
 export type PaymentState = (typeof PAYMENT_STATE)[keyof typeof PAYMENT_STATE]
@@ -106,5 +108,5 @@ export interface OrderRecipientProps {
 }
 
 export interface OrderNotFoundProps {
-  headingLevel?: 1 | 3
+  headingLevel?: OrderNotFoundHeadingLevel
 }

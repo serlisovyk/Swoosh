@@ -19,12 +19,12 @@ export function AddressScreen() {
   const viewTitle = address ? 'My delivery address' : 'My address'
   const title = isOpen ? 'Edit address' : viewTitle
 
-  function openForm() {
+  function handleOpenForm() {
     open()
     headingRef.current?.focus()
   }
 
-  function showAddress() {
+  function handleShowAddress() {
     close()
     headingRef.current?.focus()
   }
@@ -32,7 +32,7 @@ export function AddressScreen() {
   async function handleDelete() {
     const failure = await deleteAddress()
 
-    if (!failure) showAddress()
+    if (!failure) handleShowAddress()
   }
 
   if (errorMessage) {
@@ -51,13 +51,13 @@ export function AddressScreen() {
       >
         {title}
       </Heading>
-      {isOpen && <AddressForm address={address} onClose={showAddress} />}
-      {!isOpen && !address && <EmptyAddress onAdd={openForm} />}
+      {isOpen && <AddressForm address={address} onClose={handleShowAddress} />}
+      {!isOpen && !address && <EmptyAddress onAdd={handleOpenForm} />}
       {!isOpen && address && (
         <SavedAddress
           address={address}
           isDeleting={isDeleting}
-          onEdit={openForm}
+          onEdit={handleOpenForm}
           onDelete={handleDelete}
         />
       )}

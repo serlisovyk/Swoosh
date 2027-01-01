@@ -11,7 +11,7 @@ export function RegisterForm() {
   const { register } = useRegisterMutation()
   const { turnstileSiteKey } = readPublicEnv()
 
-  function createAccount(values: RegisterValues, captchaToken: string) {
+  function handleCreateAccount(values: RegisterValues, captchaToken: string) {
     const { email, password, name, phone } = values
 
     const input = {
@@ -31,7 +31,7 @@ export function RegisterForm() {
       captchaSiteKey={turnstileSiteKey}
       submitLabel="Create account"
       submitIcon="arrow-right"
-      onSubmit={createAccount}
+      onSubmit={handleCreateAccount}
     />
   )
 }

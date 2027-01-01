@@ -13,7 +13,7 @@ export function CustomOrderForm({ onSent }: CustomOrderFormProps) {
   const { user } = useSession()
   const { createCustomOrder } = useCreateCustomOrderMutation()
 
-  async function sendOrder(values: IndividualOrderInput) {
+  async function handleSendOrder(values: IndividualOrderInput) {
     const message = values.message ?? ''
 
     const input = { ...values, message: message.trim() || null }
@@ -34,7 +34,7 @@ export function CustomOrderForm({ onSent }: CustomOrderFormProps) {
       submitIcon="arrow-right"
       submitVariant="orange"
       submitClassName={styles.button}
-      onSubmit={sendOrder}
+      onSubmit={handleSendOrder}
     />
   )
 }

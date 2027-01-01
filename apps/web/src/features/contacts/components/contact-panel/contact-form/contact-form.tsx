@@ -10,7 +10,7 @@ import styles from '../../../styles/contact-form.module.css'
 export function ContactForm({ onSent }: ContactFormProps) {
   const { createContactRequest } = useCreateContactRequestMutation()
 
-  async function send(input: ContactRequestInput) {
+  async function handleSend(input: ContactRequestInput) {
     const failure = await createContactRequest(input)
 
     if (!failure) onSent()
@@ -24,7 +24,7 @@ export function ContactForm({ onSent }: ContactFormProps) {
       fields={CONTACT_FIELDS}
       submitLabel="Send"
       submitClassName={styles.button}
-      onSubmit={send}
+      onSubmit={handleSend}
     />
   )
 }

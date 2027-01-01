@@ -12,7 +12,7 @@ import styles from '../../../styles/form.module.css'
 export function AddressForm({ address, onClose }: AddressFormProps) {
   const { saveAddress } = useUpdateAddressMutation()
 
-  async function save(values: AddressInput) {
+  async function handleSave(values: AddressInput) {
     const failure = await saveAddress(toAddressInput(values))
 
     if (!failure) onClose()
@@ -28,7 +28,7 @@ export function AddressForm({ address, onClose }: AddressFormProps) {
         defaultValues={address}
         submitLabel="Save"
         submitIcon="arrow-right"
-        onSubmit={save}
+        onSubmit={handleSave}
       />
       <Button variant="outline" onClick={onClose}>
         Cancel

@@ -15,7 +15,7 @@ export function NewsletterForm({ isLight = false }: NewsletterFormProps) {
 
   const look = isLight ? NEWSLETTER_LOOKS.LIGHT : NEWSLETTER_LOOKS.DARK
 
-  async function subscribe(input: NewsletterSubscriptionInput) {
+  async function handleSubscribe(input: NewsletterSubscriptionInput) {
     const failure = await subscribeToNewsletter(input)
 
     if (!failure) setIsSubscribed(true)
@@ -33,7 +33,7 @@ export function NewsletterForm({ isLight = false }: NewsletterFormProps) {
       fields={look.fields}
       submitLabel="Subscribe"
       submitClassName={look.submitClassName}
-      onSubmit={subscribe}
+      onSubmit={handleSubscribe}
     />
   )
 }

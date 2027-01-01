@@ -31,7 +31,10 @@ export function CheckoutForm({
 
   const [requestId] = useState(() => crypto.randomUUID())
 
-  async function placeOrder(values: CheckoutValues, captchaToken: string) {
+  async function handlePlaceOrder(
+    values: CheckoutValues,
+    captchaToken: string,
+  ) {
     const wasCartChanging = await settleCartChanges()
 
     if (wasCartChanging) return CART_UPDATED_FAILURE
@@ -69,7 +72,7 @@ export function CheckoutForm({
       captchaSiteKey={turnstileSiteKey}
       submitLabel="Place order"
       submitIcon="arrow-right"
-      onSubmit={placeOrder}
+      onSubmit={handlePlaceOrder}
     />
   )
 }
