@@ -151,6 +151,14 @@ describe('the order of categories', () => {
     expect(await findPositions()).toEqual([1, 5, 5, 9])
   })
 
+  test('moves a category by its id in capitals', async () => {
+    const id = ids['court']?.toUpperCase()
+
+    const answer = await askAs(app, cookie, MOVE, { id, place: 1 })
+
+    expect(answer).toEqual(toAnswer('court', 'running', 'boots', 'sandals'))
+  })
+
   test('says that there is no category to be moved', async () => {
     expect(
       await askAs(app, cookie, MOVE, { id: UNKNOWN_ID, place: 1 }),

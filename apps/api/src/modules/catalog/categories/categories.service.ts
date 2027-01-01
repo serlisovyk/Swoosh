@@ -102,7 +102,9 @@ export class CategoriesService {
     return this.databaseService.db.transaction(async (transaction) => {
       const ordered = await this.categoriesRepository.lockAll(transaction)
 
-      const from = ordered.findIndex((category) => category.id === id)
+      const from = ordered.findIndex(
+        (category) => category.id === id.toLowerCase(),
+      )
       const target = ordered[from]
 
       if (!target) throw new NotFoundException(CATEGORY_NOT_FOUND_MESSAGE)
