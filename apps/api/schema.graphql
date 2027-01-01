@@ -898,6 +898,48 @@ enum CsvSeparator {
   SEMICOLON
 }
 
+type Customer {
+  """When the account was created"""
+  createdAt: DateTime!
+
+  """The email address, in lower case"""
+  email: String!
+
+  """When the current email was confirmed; null until then"""
+  emailConfirmedAt: DateTime
+
+  """The UUID of the user"""
+  id: ID!
+
+  """
+  How many of the orders the sum leaves out: the cancelled ones and those whose money is returned or being returned
+  """
+  leftOutOrderCount: Int!
+
+  """The name; null when none was given"""
+  name: String
+
+  """Every order of the account, as many as customerOrders has"""
+  orderCount: Int!
+
+  """What the other orders cost together, delivery included, in whole cents"""
+  orderTotal: Float!
+
+  """The phone number, digits only; null when none was given"""
+  phone: String
+
+  """What the user may do"""
+  role: UserRole!
+}
+
+input CustomerOrdersInput {
+  """The number of the page, from 1"""
+  page: Int! = 1
+
+  """How many items a page holds"""
+  pageSize: Int! = 20
+}
+
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
@@ -3344,6 +3386,23 @@ type Query {
     """What to look for and which page"""
     input: ContactRequestsInput!
   ): ContactRequestsPage!
+
+  """One account with the numbers of its orders; for administrators"""
+  customer(
+    """The UUID of the record"""
+    id: ID!
+  ): Customer!
+
+  """
+  The orders of one account, the newest first; with a confirmed email also the guest orders of it; for administrators
+  """
+  customerOrders(
+    """The UUID of the record"""
+    id: ID!
+
+    """The page to read"""
+    input: CustomerOrdersInput!
+  ): OrdersPage!
 
   """The ways of delivery, their prices and the open shops; open to anyone"""
   delivery: Delivery!

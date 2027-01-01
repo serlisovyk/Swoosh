@@ -22,7 +22,7 @@ import type { Page, PageWindow } from '@/common/pagination'
 import type { User } from '@/modules/identity/users'
 import { orderItems, orders } from './orders.tables'
 import type { OrderStatusCount } from './orders.models'
-import { isOwnedBy } from './order-buyer.utils'
+import { isInBuyerTotal, isOwnedBy } from './order-buyer.utils'
 import { toListFilter, toListOrder, toOrderTotal } from './orders.utils'
 import { ORDER_STATUS } from './orders.enums'
 import type {
@@ -33,6 +33,7 @@ import type {
   OrderLine,
   OrderRow,
   OrderStatusChange,
+  OrderSummary,
   OrderTotals,
   OrderWithItems,
   StatusGuard,
@@ -127,6 +128,25 @@ export class OrdersRepository {
       .where(isPlaced)
 
     return totals ?? { count: 0, total: 0 }
+  }
+
+  async summarizeOwned(user: User): Promise<OrderSummary> {
+    const isCounted = isInBuyerTotal()
+
+    const [summary] = await this.databaseService.db
+      .select({
+        orderCount: count(),
+        leftOutOrderCount:
+          sql`count(*) - count(*) filter (where ${isCounted})`.mapWith(Number),
+        orderTotal:
+          sql`coalesce(sum(${toOrderTotal()}) filter (where ${isCounted}), 0)`.mapWith(
+            Number,
+          ),
+      })
+      .from(orders)
+      .where(isOwnedBy(user))
+
+    return summary ?? { orderCount: 0, leftOutOrderCount: 0, orderTotal: 0 }
   }
 
   async lockByUserId(userId: string, transaction: Transaction): Promise<void> {
