@@ -9,6 +9,7 @@ jest.unstable_mockModule('./collection-products', () => ({
 }))
 
 const { ProductCollection } = await import('./product-collection')
+
 const { NEW_ARRIVALS } = await import('../../constants')
 
 describe('ProductCollection', () => {

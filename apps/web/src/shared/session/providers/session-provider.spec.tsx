@@ -119,6 +119,7 @@ describe('SessionProvider', () => {
     const api = createApiClient()
     api.answer.mockReturnValueOnce(JANE_ANSWER)
     api.answer.mockReturnValue(REFUSED_ANSWER)
+
     renderSession(api)
 
     await findStatus('logged in as Jane Doe')
@@ -140,6 +141,7 @@ describe('SessionProvider', () => {
   test('says nothing when a guest is refused', async () => {
     const api = createApiClient()
     api.answer.mockReturnValue(REFUSED_ANSWER)
+
     renderSession(api)
 
     await findStatus('guest')

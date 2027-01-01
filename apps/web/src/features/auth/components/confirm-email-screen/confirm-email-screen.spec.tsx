@@ -19,6 +19,7 @@ import {
 const replace = mockRouterReplace()
 
 const { ConfirmEmailScreen } = await import('./confirm-email-screen')
+
 const { ConfirmEmailChangeScreen } =
   await import('../confirm-email-change-screen')
 

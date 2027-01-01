@@ -20,6 +20,7 @@ import type { AddToCartProps } from '../../types'
 mockPathname()
 
 const { AddToCart } = await import('./add-to-cart')
+
 const { CartIconLink } = await import('../cart-icon-link')
 
 const SIZE = { id: 'black-41', stock: 3 }

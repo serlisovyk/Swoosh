@@ -10,6 +10,7 @@ import {
 await mockRouter()
 
 const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
+
 const { FilterPanel } = await import('./filter-panel')
 
 const OPTIONS = {

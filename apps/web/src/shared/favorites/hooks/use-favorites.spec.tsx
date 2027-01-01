@@ -49,22 +49,22 @@ function getCalls({ answer }: ReturnType<typeof createApiClient>) {
   return answer.mock.calls.map(([operationName]) => operationName)
 }
 
-function waitForCount(
-  result: { current: ReturnType<typeof useFavorites> },
-  count: number,
-) {
-  return waitFor(() => expect(result.current.favoriteIds).toHaveLength(count), {
-    interval: 1,
-  })
+function wait(milliseconds: number) {
+  return act(() => jest.advanceTimersByTimeAsync(milliseconds))
 }
 
-function wait() {
-  return act(() => new Promise((resolve) => setTimeout(resolve, 30)))
+async function toggleAndShow(
+  result: { current: ReturnType<typeof useFavorites> },
+  productId: string,
+) {
+  act(() => result.current.toggleFavorite(productId))
+  await wait(0)
 }
 
 describe('useFavorites', () => {
   afterEach(() => {
     cleanup()
+    jest.useRealTimers()
     jest.restoreAllMocks()
     writeGuestFavorites([])
     localStorage.clear()
@@ -170,20 +170,18 @@ describe('useFavorites', () => {
 
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
+    jest.useFakeTimers()
     api.delay.mockReturnValue(20)
 
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
 
-    await waitFor(() =>
-      expect(result.current.favoriteIds).toEqual([FIRST_PRODUCT_ID]),
-    )
-
+    expect(result.current.favoriteIds).toEqual([FIRST_PRODUCT_ID])
     expect(api.request).toHaveBeenLastCalledWith(
       { input: { productIds: [FIRST_PRODUCT_ID] } },
       undefined,
     )
 
-    await wait()
+    await wait(30)
 
     expect(result.current.favoriteIds).toEqual([FIRST_PRODUCT_ID])
   })
@@ -208,19 +206,28 @@ describe('useFavorites', () => {
 
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
+    jest.useFakeTimers()
     api.delay.mockReturnValue(100)
     api.answer.mockReturnValueOnce(ADDED)
     api.answer.mockReturnValueOnce(REMOVED)
 
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
-    await waitForCount(result, 1)
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
-    await waitForCount(result, 0)
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
-    await waitForCount(result, 1)
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
-    await waitForCount(result, 0)
-    await act(() => new Promise((resolve) => setTimeout(resolve, 300)))
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(1)
+
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(0)
+
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(1)
+
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(0)
+
+    await wait(300)
 
     expect(result.current.favoriteIds).toEqual([])
     expect(getCalls(api)).toEqual([
@@ -235,13 +242,18 @@ describe('useFavorites', () => {
 
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
+    jest.useFakeTimers()
     api.delay.mockReturnValueOnce(40)
 
-    act(() => result.current.toggleFavorite(FIRST_PRODUCT_ID))
-    await waitFor(() => expect(result.current.favoriteIds).toHaveLength(1))
-    act(() => result.current.toggleFavorite(SECOND_PRODUCT_ID))
-    await waitFor(() => expect(result.current.favoriteIds).toHaveLength(2))
-    await act(() => new Promise((resolve) => setTimeout(resolve, 60)))
+    await toggleAndShow(result, FIRST_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(1)
+
+    await toggleAndShow(result, SECOND_PRODUCT_ID)
+
+    expect(result.current.favoriteIds).toHaveLength(2)
+
+    await wait(60)
 
     expect(result.current.favoriteIds).toEqual([
       SECOND_PRODUCT_ID,
@@ -253,6 +265,7 @@ describe('useFavorites', () => {
     const api = createApiClient()
     api.answer.mockReturnValueOnce(new TypeError('Failed to fetch'))
     api.answer.mockReturnValue(listIds([FIRST_PRODUCT_ID]))
+
     const { result } = renderFavorites(LOGGED_IN, api)
 
     await waitFor(() => expect(result.current.errorMessage).toBeDefined())

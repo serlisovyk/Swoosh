@@ -6,6 +6,7 @@ import { installPopoverStubs, mockRouter } from '@/tests/utils'
 const push = await mockRouter()
 
 const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
+
 const { CatalogSort } = await import('./catalog-sort')
 
 describe('CatalogSort', () => {

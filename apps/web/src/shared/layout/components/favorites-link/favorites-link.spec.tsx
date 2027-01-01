@@ -1,5 +1,5 @@
 import { ApolloProvider } from '@apollo/client/react'
-import { afterEach, describe, expect, test } from '@jest/globals'
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { endSession } from '@/shared/apollo'
 import { CurrentUserDocument } from '@/shared/graphql/generated'
@@ -64,16 +64,19 @@ function findLink(name: string) {
 }
 
 function wait() {
-  return act(() => new Promise((resolve) => setTimeout(resolve, 30)))
+  return act(() => jest.advanceTimersByTimeAsync(30))
 }
 
 describe('FavoritesLink', () => {
   afterEach(() => {
     cleanup()
+    jest.useRealTimers()
     localStorage.clear()
   })
 
   test('leads to the favorites and shows no number while there are none', async () => {
+    jest.useFakeTimers()
+
     renderLink(REFUSED_ANSWER)
 
     await wait()
@@ -90,11 +93,13 @@ describe('FavoritesLink', () => {
   ])('counts the favorites of a guest', async (productIds, name, text) => {
     storeGuestIds(...productIds)
 
+    jest.useFakeTimers()
+
     const api = renderLink(REFUSED_ANSWER)
 
-    const link = await findLink(name)
-
     await wait()
+
+    const link = screen.getByRole('link', { name })
 
     expect(link.textContent).toBe(text)
     expect(countCalls(api, 'AddFavorites')).toBe(0)
@@ -131,21 +136,24 @@ describe('FavoritesLink', () => {
   test('keeps the list after a failure and sends it at the next load', async () => {
     storeGuestIds(FIRST_PRODUCT_ID)
 
+    jest.useFakeTimers()
+
     const failed = renderLink(JANE_ANSWER)
 
     failed.answers.AddFavorites = new TypeError('Failed to fetch')
 
-    await waitFor(() => expect(countCalls(failed, 'AddFavorites')).toBe(1))
     await wait()
 
+    expect(countCalls(failed, 'AddFavorites')).toBe(1)
     expect(localStorage.getItem(STORAGE_KEY)).toContain(FIRST_PRODUCT_ID)
 
     cleanup()
 
     const next = renderLink(JANE_ANSWER, [FIRST_PRODUCT_ID])
 
-    await waitFor(() => expect(localStorage.getItem(STORAGE_KEY)).toBe('[]'))
+    await wait()
 
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('[]')
     expect(countCalls(next, 'AddFavorites')).toBe(1)
   })
 

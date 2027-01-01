@@ -13,6 +13,7 @@ await mockNextImage()
 await mockRouter()
 
 const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
+
 const { CatalogResults } = await import('./catalog-results')
 
 const wrapper = createSessionWrapper()

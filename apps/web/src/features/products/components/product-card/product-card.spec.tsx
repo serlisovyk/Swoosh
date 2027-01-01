@@ -6,6 +6,7 @@ import { createSessionWrapper, mockNextImage } from '@/tests/utils'
 await mockNextImage()
 
 const { ProductCard } = await import('./product-card')
+
 const { WIDE_CARD_PHOTO_SIZES } = await import('../../constants')
 
 const wrapper = createSessionWrapper()

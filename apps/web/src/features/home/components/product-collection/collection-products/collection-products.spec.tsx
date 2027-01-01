@@ -14,6 +14,7 @@ jest.unstable_mockModule('@/features/catalog', () => ({ getProducts }))
 await mockNextImage()
 
 const { CollectionProducts } = await import('./collection-products')
+
 const { BEST_SELLERS, ON_SALE } = await import('../../../constants')
 
 const wrapper = createSessionWrapper()

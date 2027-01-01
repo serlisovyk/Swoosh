@@ -1,6 +1,6 @@
 import { ApolloProvider } from '@apollo/client/react'
-import { afterEach, describe, expect, test } from '@jest/globals'
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, jest, test } from '@jest/globals'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import { endSession } from '@/shared/apollo'
 import { CurrentUserDocument } from '@/shared/graphql/generated'
 import { SessionProvider } from '@/shared/session/providers'
@@ -39,8 +39,15 @@ function renderLink(me: ApiAnswer, cart: ApiAnswer) {
   return { ...api, answers }
 }
 
+function wait(milliseconds: number) {
+  return act(() => jest.advanceTimersByTimeAsync(milliseconds))
+}
+
 describe('CartIconLink', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    jest.useRealTimers()
+  })
 
   test('counts the pairs of all lines and says their number', async () => {
     renderLink(REFUSED_ANSWER, { data: { cart: CART } })
@@ -63,10 +70,13 @@ describe('CartIconLink', () => {
     ['empty', { data: { cart: EMPTY_CART } }],
     ['unreachable', new TypeError('Failed to fetch')],
   ])('shows no number while the cart is %s', async (_state, answer) => {
+    jest.useFakeTimers()
+
     const { request } = renderLink(REFUSED_ANSWER, answer)
 
-    await waitFor(() => expect(request).toHaveBeenCalledTimes(2))
-    await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+    await wait(10)
+
+    expect(request).toHaveBeenCalledTimes(2)
 
     const link = screen.getByRole('link', { name: 'Cart' })
 
@@ -96,10 +106,13 @@ describe('CartIconLink', () => {
   })
 
   test('reads the cart once when a signed-in person opens the page', async () => {
+    jest.useFakeTimers()
+
     const { answer } = renderLink(JANE_ANSWER, { data: { cart: CART } })
 
-    await screen.findByRole('link', { name: 'Cart, 3 pairs' })
-    await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+    await wait(10)
+
+    expect(screen.getByRole('link', { name: 'Cart, 3 pairs' })).toBeTruthy()
 
     expect(answer.mock.calls.filter(([name]) => name === 'Cart')).toHaveLength(
       1,

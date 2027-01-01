@@ -21,6 +21,7 @@ import { dismissToast, getToasts } from '@ui/utils'
 const replace = mockRouterReplace()
 
 const { AccountLayout } = await import('../account-layout')
+
 const { DeleteAccountScreen } = await import('./delete-account-screen')
 
 async function renderPage() {

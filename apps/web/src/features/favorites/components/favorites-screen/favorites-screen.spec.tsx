@@ -87,6 +87,10 @@ function getCardNames() {
     .map((card) => card.querySelector('a')?.textContent)
 }
 
+function wait(milliseconds: number) {
+  return act(() => jest.advanceTimersByTimeAsync(milliseconds))
+}
+
 function pressHeart(name: string) {
   fireEvent.click(
     screen.getByRole('button', { name: `Add ${name} to favorites` }),
@@ -101,6 +105,7 @@ describe('FavoritesScreen', () => {
 
   afterEach(() => {
     cleanup()
+    jest.useRealTimers()
     localStorage.clear()
   })
 
@@ -200,15 +205,19 @@ describe('FavoritesScreen', () => {
       data: { favorites: makePage(cards) },
     }))
 
+    jest.useFakeTimers()
+
     renderScreen(LOGGED_IN, api)
 
-    await waitFor(() => expect(getCardNames()).toHaveLength(2))
+    await wait(30)
+
+    expect(getCardNames()).toHaveLength(2)
 
     cards = [WALKER_CARD]
     pressHeart('Runner')
+    await wait(30)
 
-    await waitFor(() => expect(getCardNames()).toEqual(['Walker']))
-    await act(() => new Promise((resolve) => setTimeout(resolve, 30)))
+    expect(getCardNames()).toEqual(['Walker'])
 
     expect(
       api.answer.mock.calls.filter(([name]) => name === 'Favorites'),

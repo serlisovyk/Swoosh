@@ -7,8 +7,11 @@ import { mockRouter } from '@/tests/utils'
 const push = await mockRouter()
 
 const { CatalogFiltersProvider } = await import('./catalog-filters-provider')
+
 const { CatalogUpdating } = await import('../catalog-updating')
+
 const { CheckboxFilter } = await import('../checkbox-filter')
+
 const { COLOR_GROUP } = await import('../../constants')
 
 const UNFINISHED = new Promise<never>(() => {})

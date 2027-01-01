@@ -7,6 +7,7 @@ import type { CatalogAddress } from '../../types'
 const push = await mockRouter()
 
 const { CatalogFiltersProvider } = await import('../catalog-filters-provider')
+
 const { ChosenFilters } = await import('./chosen-filters')
 
 function renderChosen(address: CatalogAddress) {

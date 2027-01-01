@@ -8,12 +8,19 @@ mockCacheLife()
 mockConnection()
 
 const home = await import('./page')
+
 const about = await import('./about/page')
+
 const delivery = await import('./delivery/page')
+
 const contacts = await import('./contacts/page')
+
 const customOrder = await import('./custom-order/page')
+
 const privacy = await import('./privacy/page')
+
 const catalog = await import('./catalog/page')
+
 const blog = await import('./blog/page')
 
 function readCatalogMetadata() {
