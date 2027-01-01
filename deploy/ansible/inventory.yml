@@ -1,0 +1,4 @@
+all:
+  hosts:
+    api.swoosh.serlisovyk.dev:
+      ansible_user: swoosh

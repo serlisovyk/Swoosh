@@ -1,0 +1,160 @@
+# The next play logs in as the new user, so root is closed only after that login has worked.
+- name: Access
+  hosts: all
+  become: true
+  gather_facts: false
+  vars:
+    ansible_user: "{{ first_user | default('swoosh') }}"
+  tasks:
+    - name: Create the user
+      ansible.builtin.user:
+        name: swoosh
+        shell: /bin/bash
+
+    - name: Let the user in with the key of the author
+      ansible.posix.authorized_key:
+        user: swoosh
+        key: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
+
+    - name: Let the user run everything with sudo
+      ansible.builtin.copy:
+        dest: /etc/sudoers.d/swoosh
+        content: |
+          swoosh ALL=(ALL) NOPASSWD: ALL
+        mode: '0440'
+        validate: /usr/sbin/visudo -cf %s
+
+- name: Server
+  hosts: all
+  become: true
+  vars:
+    app_folder: /opt/swoosh
+  tasks:
+    # A new server updates itself at its first start and holds the lock of apt for minutes.
+    - name: Install the packages
+      ansible.builtin.apt:
+        name:
+          - cron
+          - docker-compose-v2
+          - docker.io
+          - ufw
+          - unattended-upgrades
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 600
+
+    - name: Open the ports of SSH and the web
+      community.general.ufw:
+        rule: allow
+        port: '{{ item }}'
+        proto: tcp
+      loop: ['22', '80', '443']
+
+    - name: Refuse every other port
+      community.general.ufw:
+        state: enabled
+        direction: incoming
+        policy: deny
+
+    - name: Install security updates and reboot at night when they need it
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/52swoosh
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+          Unattended-Upgrade::Automatic-Reboot "true";
+          Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+        mode: '0644'
+
+    - name: Add swap
+      when: ansible_facts.swaptotal_mb == 0
+      block:
+        - name: Create the file
+          ansible.builtin.command:
+            cmd: fallocate --length 2G /swapfile
+            creates: /swapfile
+
+        - name: Hide the file from other users
+          ansible.builtin.file:
+            path: /swapfile
+            mode: '0600'
+
+        - name: Format the file
+          ansible.builtin.command: mkswap /swapfile
+          changed_when: true
+
+        - name: Use the file after every reboot
+          ansible.posix.mount:
+            src: /swapfile
+            path: none
+            fstype: swap
+            opts: sw
+            state: present
+
+        - name: Use the file now
+          ansible.builtin.command: swapon --all
+          changed_when: true
+
+    - name: Let the user run Docker
+      ansible.builtin.user:
+        name: swoosh
+        groups: docker
+        append: true
+
+    - name: Create the folder of the app
+      ansible.builtin.file:
+        path: '{{ app_folder }}'
+        state: directory
+        owner: swoosh
+        group: swoosh
+        mode: '0755'
+
+    - name: Copy the files of Compose and nginx
+      ansible.builtin.copy:
+        src: '../{{ item }}'
+        dest: '{{ app_folder }}/'
+        owner: swoosh
+        group: swoosh
+        mode: '0644'
+        directory_mode: '0755'
+      loop: [docker-compose.yml, nginx]
+
+    - name: Copy the settings
+      ansible.builtin.copy:
+        src: ../.env
+        dest: '{{ app_folder }}/.env'
+        owner: swoosh
+        group: swoosh
+        mode: '0600'
+      diff: false
+      no_log: true
+
+    - name: Renew the certificate every night
+      ansible.builtin.cron:
+        name: Renew the certificate
+        user: swoosh
+        hour: '3'
+        minute: '17'
+        job: >-
+          cd {{ app_folder }}
+          && (docker compose run --rm -T certbot renew --webroot -w /var/www/certbot
+          && docker compose exec -T nginx nginx -s reload) 2>&1
+          | logger -t certbot
+
+    # sshd takes the first value it finds, so this file has to come before the one of the host.
+    - name: Close SSH for root and for passwords
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-swoosh.conf
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+        mode: '0644'
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Reload SSH
+
+  handlers:
+    - name: Reload SSH
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded
