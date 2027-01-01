@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Storefront: JavaScript",
+    "path": "apps/web/.next/static/**/*.js",
+    "gzip": true,
+    "limit": "460 kB"
+  },
+  {
+    "name": "Storefront: CSS",
+    "path": "apps/web/.next/static/**/*.css",
+    "gzip": true,
+    "limit": "33 kB"
+  },
+  {
+    "name": "Fonts",
+    "path": "apps/web/.next/static/**/*.woff2",
+    "gzip": false,
+    "brotli": false,
+    "limit": "75 kB"
+  },
+  {
+    "name": "Admin panel: entry JavaScript",
+    "path": "apps/admin/dist/assets/index-*.js",
+    "gzip": true,
+    "limit": "370 kB"
+  },
+  {
+    "name": "Admin panel: JavaScript on demand",
+    "path": [
+      "apps/admin/dist/assets/*.js",
+      "!apps/admin/dist/assets/index-*.js"
+    ],
+    "gzip": true,
+    "limit": "125 kB"
+  },
+  {
+    "name": "Admin panel: CSS",
+    "path": "apps/admin/dist/assets/*.css",
+    "gzip": true,
+    "limit": "16 kB"
+  }
+]
