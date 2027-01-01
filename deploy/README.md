@@ -1,8 +1,8 @@
 # Deploy
 
 How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on one machine. The
-server itself arrives with MY-949. The settings of Cloudflare are here too, see
-[Terraform](#terraform).
+server itself arrives with MY-949; [Ansible](#server-from-scratch) sets it up. The settings of
+Cloudflare are here too, see [Terraform](#terraform).
 
 | File                          | What it is                                                                                   |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
@@ -10,6 +10,7 @@ server itself arrives with MY-949. The settings of Cloudflare are here too, see
 | `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
 | `.env.example`                | Describes the settings; `.env` with the real values stays out of git                         |
 | `docker-compose.dev.yml`      | Only for development: the databases and the file storage                                     |
+| `ansible/`                    | Turns a bare Ubuntu into the server                                                          |
 | `seaweedfs.dev.json`          | Only for development: the access keys of SeaweedFS, the local S3 storage, and what is public |
 
 Only nginx has open ports, 80 and 443. The API and the database are reached inside the Docker
@@ -80,45 +81,112 @@ docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
 Open `https://localhost`: the API answers with its version. The browser warns about the certificate,
 because nobody but you signed it.
 
-## Certificate on a server
+## Server from scratch
 
-The domain must already lead to the server. The first certificate is taken before nginx starts,
-while port 80 is free:
+`ansible/server.yml` turns a bare Ubuntu 24.04 into the server: the user `swoosh`, SSH by key only,
+the firewall, security updates with a reboot at night, swap, Docker, the files of this folder in
+`/opt/swoosh` and the nightly renewal of the certificate. What it sets is changed there, not on the
+server: the next run takes a change by hand back.
+
+### Once on your computer
+
+Ansible does not run on Windows, so this is done in WSL, in Ubuntu 24.04. Its Python is too old for
+Ansible 15:
 
 ```bash
-docker compose run --rm -p 80:80 certbot certonly --standalone -d <API_DOMAIN> -m <your email> --agree-tos
+sudo apt install pipx
+pipx ensurepath
+pipx install --include-deps 'ansible==14.*'
+pipx inject --include-apps ansible ansible-lint
 ```
 
-It lasts 90 days. Renewal goes through the running nginx, which then has to read the new file:
+Copy the SSH key from Windows into WSL: on the disk of Windows every file is open to all, and `ssh`
+refuses such a key. The one in Windows stays, Git Bash needs it below.
 
 ```bash
-docker compose run --rm certbot renew --webroot -w /var/www/certbot
-docker compose exec nginx nginx -s reload
+mkdir -p ~/.ssh
+install -m 600 /mnt/c/Users/<you>/.ssh/id_ed25519* ~/.ssh/
 ```
 
-`renew` does nothing while the certificate is fresh, so it can be run often.
+Then open the terminal again.
+
+### The server
+
+1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
+   `terraform/cloudflare.tf`.
+2. Fill `.env`, see [Settings](#settings), with `API_IMAGE=swoosh-api:1`.
+3. Run the playbook in WSL, in `deploy/ansible/`:
+
+   ```bash
+   ansible-playbook -i inventory.yml server.yml -e first_user=root
+   ```
+
+   The first run logs in as `root` and closes that way in. Every later one is the same command
+   without `-e first_user=root`. A second run changes nothing: `changed=0`. When the first run
+   fails, repeat it with the flag until it passes.
+
+   A reinstalled server has a new key of its own, and SSH refuses it until the old one is forgotten:
+   `ssh-keygen -R <API_DOMAIN>`, both in WSL and in Git Bash.
+
+4. Send the image, in Git Bash, in the root of the repository. PowerShell would spoil it on the way:
+
+   ```bash
+   docker build -f apps/api/Dockerfile -t swoosh-api:1 .
+   docker save swoosh-api:1 | gzip | ssh swoosh@<API_DOMAIN> docker load
+   ```
+
+### The first start
+
+On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
+
+1. Take the certificate before nginx starts, while port 80 is free:
+
+   ```bash
+   docker compose run --rm -p 80:80 certbot certonly --standalone -d <API_DOMAIN> -m <your email> --agree-tos
+   ```
+
+   It lasts 90 days. Cron renews it every night through the running nginx; `journalctl -t certbot`
+   shows how that went.
+
+2. Create the tables and start everything:
+
+   ```bash
+   docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
+   docker compose up -d --wait
+   ```
+
+   `https://<API_DOMAIN>/health` answers 200.
+
+3. Create the first administrator. The password is asked for, so it stays out of the history:
+
+   ```bash
+   read -rsp 'Password: ' ADMIN_PASSWORD && export ADMIN_PASSWORD
+   docker compose run --rm -e ADMIN_EMAIL=<email> -e ADMIN_PASSWORD api node dist/scripts/create-admin.js
+   unset ADMIN_PASSWORD
+   ```
 
 ## Everyday commands
 
 ```bash
 docker compose ps            # what runs and whether it is healthy
 docker compose logs -f api   # the log of the API
-docker compose up -d --wait  # apply a change of .env
+docker compose up -d --wait  # apply a change of .env, after a run of the playbook
 docker compose down          # stop everything, the data stays
 ```
 
-After a change of the nginx file, run `docker compose up -d --force-recreate nginx`.
+After a change of the nginx file, run the playbook, then
+`docker compose up -d --force-recreate nginx`.
 
-To update the API, give the new image its own tag, write it into `API_IMAGE`, then apply its
-migrations and start it:
+To update the API, send the new image with its own tag, write the tag into `API_IMAGE` of `.env` on
+your computer and run the playbook. Then, on the server, apply the migrations and start it:
 
 ```bash
 docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
 docker compose up -d --wait
 ```
 
-To go back, write the earlier tag and run only the second command. The database does not go back
-with it: a migration that was applied stays.
+To go back, write the earlier tag, run the playbook and then only the second command. The database
+does not go back with it: a migration that was applied stays.
 
 > **Never run `docker compose down -v` on the server.** `-v` deletes the volumes: the whole database
 > and the certificates.
@@ -126,7 +194,8 @@ with it: a migration that was applied stays.
 ## Terraform
 
 `terraform/` describes what the shop has in Cloudflare: the R2 buckets with their CORS and lifecycle
-rules, the Turnstile widget and the DNS records. The server is not there yet (MY-963).
+rules, the Turnstile widget and the DNS records. The server is not there: its host has no provider
+for Terraform.
 
 | File            | What it is                                                           |
 | --------------- | -------------------------------------------------------------------- |
