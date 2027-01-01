@@ -69,9 +69,9 @@ The end is read and written by the clock of the person, and one that nobody touc
 second. A code is never deleted, since orders may name it.
 
 The journal is another section: who changed orders, products, requests, reviews, categories,
-articles, promo codes, the staff and the details of the shop, and what, with filters by person and
-by section, all kept in the address. A manager reads orders, requests and reviews, an administrator
-everything.
+articles, promo codes, the staff, the details of the shop and the titles of the pages, and what,
+with filters by person and by section, all kept in the address. A manager reads orders, requests and
+reviews, an administrator everything.
 
 "Staff" is for administrators: everyone who works in the shop, the newest account first, and above
 them the invitations that nobody has accepted yet. "Invite a person" sends a letter; for an email
@@ -86,6 +86,10 @@ person sets a password there and then signs in.
 "Shop details" is for administrators: the phone and the email of the shop, the price of the courier
 with the sum that makes it free, and the pickup shops, which are added, changed, closed and opened
 again. The last open shop can not be closed. A guest sees it all and changes nothing.
+
+"Page titles" is for administrators: the title and the description of eight pages of the site, with
+the length of each and a preview of a search result. An empty field means the text of the site, and
+"Use the default" empties both. A guest sees it all and changes nothing.
 
 A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
 signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
