@@ -38,14 +38,15 @@ export function toPromoCodeInput(
   const { code, discount, percent, amount, isActive } = values
 
   const isPercent = discount === DISCOUNT_KIND.PERCENT
-  const minimumSum = values.minimumSum.trim()
+  const amountInCents = toCents(amount) ?? null
+  const minimumSum = toCents(values.minimumSum.trim()) ?? null
   const maxUses = values.maxUses.trim()
 
   return {
     code,
     percent: isPercent ? Number(percent.trim()) : null,
-    amount: isPercent ? null : (toCents(amount) ?? null),
-    minimumSum: minimumSum ? (toCents(minimumSum) ?? null) : null,
+    amount: isPercent ? null : amountInCents,
+    minimumSum,
     expiresAt: toExpiresAt(values.expiresAt, savedExpiresAt),
     maxUses: maxUses ? Number(maxUses) : null,
     isActive,

@@ -43,6 +43,12 @@ function toOptionalText(text: string) {
   return text.trim() || null
 }
 
+function toOptionalCents(text: string) {
+  if (!text) return null
+
+  return toCents(text) ?? 0
+}
+
 function toColorInput({ colorId, name, hex, sizes }: ColorValues) {
   const parsed = parseSizes(sizes).sizes ?? []
 
@@ -61,7 +67,7 @@ function toGender(value: string): ProductGender {
 }
 
 export function toProductInput(values: ProductFormValues): ProductInput {
-  const oldPrice = values.oldPrice.trim()
+  const oldPrice = toOptionalCents(values.oldPrice.trim())
   const releaseYear = values.releaseYear.trim()
 
   return {
@@ -71,7 +77,7 @@ export function toProductInput(values: ProductFormValues): ProductInput {
     categoryId: values.categoryId,
     gender: toGender(values.gender),
     price: toCents(values.price) ?? 0,
-    oldPrice: oldPrice ? (toCents(oldPrice) ?? 0) : null,
+    oldPrice,
     isNew: values.isNew,
     isHit: values.isHit,
     colors: values.colors.map(toColorInput),
