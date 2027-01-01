@@ -109,6 +109,10 @@ export const LIST_SUBJECT_PATHS: Partial<Record<JournalAction, string>> = {
   [JournalAction.STAFF_INVITED]: ROUTES.STAFF,
   [JournalAction.STAFF_INVITATION_CANCELLED]: ROUTES.STAFF,
   [JournalAction.STAFF_JOINED]: ROUTES.STAFF,
+  [JournalAction.SHOP_CONTACTS_CHANGED]: ROUTES.SHOP_DETAILS,
+  [JournalAction.DELIVERY_PRICES_CHANGED]: ROUTES.SHOP_DETAILS,
+  [JournalAction.PICKUP_SHOP_CREATED]: ROUTES.SHOP_DETAILS,
+  [JournalAction.PICKUP_SHOP_CHANGED]: ROUTES.SHOP_DETAILS,
 }
 
 export const FIELD_LABELS: Record<JournalField, string> = {

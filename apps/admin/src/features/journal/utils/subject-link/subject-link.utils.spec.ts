@@ -64,6 +64,20 @@ describe('toSubjectLink', () => {
     })
   })
 
+  test.each([
+    JournalAction.SHOP_CONTACTS_CHANGED,
+    JournalAction.DELIVERY_PRICES_CHANGED,
+    JournalAction.PICKUP_SHOP_CREATED,
+    JournalAction.PICKUP_SHOP_CHANGED,
+  ])('leads from %s to the shop details', (action) => {
+    const row = { ...createRow(action), section: JournalSection.SHOP }
+
+    expect(toSubjectLink(row)).toEqual({
+      label: 'Running',
+      href: '/shop-details',
+    })
+  })
+
   test('leads nowhere from a deleted article', () => {
     const row = createRow(JournalAction.ARTICLE_DELETED)
 
