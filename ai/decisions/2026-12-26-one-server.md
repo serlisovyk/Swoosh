@@ -1,6 +1,6 @@
 # One server for the API and its database, behind nginx
 
-Date: 2026-12-26 · Status: accepted; the server is not set up yet (MY-949)
+Date: 2026-12-26 · Status: accepted
 
 ## Context
 

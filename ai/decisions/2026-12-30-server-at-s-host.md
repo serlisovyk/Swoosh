@@ -1,12 +1,12 @@
 # The server is rented at s-host, in the Netherlands
 
-Date: 2026-12-30 · Status: accepted, not built (MY-949)
+Date: 2026-12-30 · Status: accepted
 
 ## Context
 
 The API and its database live on [one rented server](2026-12-26-one-server.md). It was going to be a
 CX23 of Hetzner, 2 cores and 4 GB, but none of the cheap servers there could be ordered, with no
-date of their return. Until the API has a server the shop opens without products.
+date of their return.
 
 ## Decision
 

@@ -1,6 +1,6 @@
 # The shop lives on subdomains of serlisovyk.dev
 
-Date: 2026-12-26 · Status: accepted; the API is not at its address yet (MY-949)
+Date: 2026-12-26 · Status: accepted
 
 ## Context
 

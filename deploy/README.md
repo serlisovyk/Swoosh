@@ -1,8 +1,8 @@
 # Deploy
 
-How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on one machine. The
-server itself arrives with MY-949; [Ansible](#server-from-scratch) sets it up. The settings of
-Cloudflare are here too, see [Terraform](#terraform).
+How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on one machine, set up
+by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
+[Terraform](#terraform).
 
 | File                          | What it is                                                                                   |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
@@ -101,7 +101,7 @@ pipx inject --include-apps ansible ansible-lint
 ```
 
 Copy the SSH key from Windows into WSL: on the disk of Windows every file is open to all, and `ssh`
-refuses such a key. The one in Windows stays, Git Bash needs it below.
+refuses such a key.
 
 ```bash
 mkdir -p ~/.ssh
@@ -115,9 +115,12 @@ Then open the terminal again.
 1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
    `terraform/cloudflare.tf`.
 2. Fill `.env`, see [Settings](#settings), with `API_IMAGE=swoosh-api:1`.
-3. Run the playbook in WSL, in `deploy/ansible/`:
+3. Run the playbook in WSL, in `deploy/ansible/`. The first two commands keep the passphrase of the
+   key, or Ansible can not use it:
 
    ```bash
+   eval "$(ssh-agent)"
+   ssh-add
    ansible-playbook -i inventory.yml server.yml -e first_user=root
    ```
 
@@ -127,13 +130,14 @@ Then open the terminal again.
    and reboots the server; after that the updates at night are enough.
 
    A reinstalled server has a new key of its own, and SSH refuses it until the old one is forgotten:
-   `ssh-keygen -R <API_DOMAIN>`, both in WSL and in Git Bash.
+   `ssh-keygen -R <API_DOMAIN>`.
 
-4. Send the image, in Git Bash, in the root of the repository. PowerShell would spoil it on the way:
+4. Send the image, also in WSL, in the root of the repository. `docker.exe` is Docker Desktop of
+   Windows; when it is integrated into WSL, `docker` does the same:
 
    ```bash
-   docker build -f apps/api/Dockerfile -t swoosh-api:1 .
-   docker save swoosh-api:1 | gzip | ssh swoosh@<API_DOMAIN> docker load
+   docker.exe build -f apps/api/Dockerfile -t swoosh-api:1 .
+   docker.exe save swoosh-api:1 | gzip | ssh swoosh@<API_DOMAIN> docker load
    ```
 
 ### The first start

@@ -124,8 +124,7 @@ address that it has as `ADMIN_URL`.
 ## Hosting
 
 The panel is at <https://admin.swoosh.serlisovyk.dev>, on Vercel, which builds it anew after a push
-of `main`. The server of the API is planned (MY-949); until then nobody can sign in or look around
-as a guest. `vercel.json` answers every address of the panel with `index.html`, sends the security
+of `main`. `vercel.json` answers every address of the panel with `index.html`, sends the security
 headers, keeps search engines out and turns off the builds of other branches. The rest is in the
 settings of the project there:
 

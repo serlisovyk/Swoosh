@@ -14,9 +14,8 @@ an account; orders, payments, letters and a Telegram bot work behind it.
 The photos of the products are of Amazon Berkeley Objects:
 [authors and license](apps/api/src/scripts/demo-data/data/ATTRIBUTION.md).
 
-It is a portfolio project, not a real shop. The server of its API is planned (MY-949): until then
-the storefront above opens without products, and nobody can sign in to
-[the admin panel](https://admin.swoosh.serlisovyk.dev).
+It is a portfolio project, not a real shop. Its [admin panel](https://admin.swoosh.serlisovyk.dev)
+is online too. The storefront shows no products until the catalog is entered there.
 
 ## ✨ Features
 

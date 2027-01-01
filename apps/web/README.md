@@ -100,10 +100,10 @@ first request.
 ## ☁️ Hosting
 
 The storefront is at https://swoosh.serlisovyk.dev, on Vercel, which builds it anew after a push of
-`main` that changes the app or a package it uses. The server of the API is planned (MY-949); until
-then the pages open without data. `vercel.json` keeps the functions in Frankfurt, near that server,
-and turns off the builds of other branches: at an address of `vercel.app` the API refuses the
-browser, and nobody can sign in. The rest is in the settings of the project there:
+`main` that changes the app or a package it uses. `vercel.json` keeps the functions in Frankfurt,
+near the server of the API, and turns off the builds of other branches: at an address of
+`vercel.app` the API refuses the browser, and nobody can sign in. The rest is in the settings of the
+project there:
 
 - Root Directory `apps/web`, Node.js 24.x. With another version the install stops.
 - The five variables above. `WEB_URL` is `https://swoosh.serlisovyk.dev`, and `WEB_SERVER_SECRET`
