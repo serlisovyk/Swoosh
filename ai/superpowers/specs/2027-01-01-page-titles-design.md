@@ -1,6 +1,6 @@
 # The titles and the descriptions of the pages (MY-1022)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 The first task of stage 22 of the [admin panel](2026-12-27-admin-panel-design.md): the API. The site
 reads them in MY-1023, the panel changes them in MY-1024. **[author]** marks a decision of the
