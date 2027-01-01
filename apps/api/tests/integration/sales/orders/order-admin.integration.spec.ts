@@ -17,19 +17,26 @@ import { findSizeId } from '@tests/support/utils/cart.utils'
 import { createAppOnEmptyDatabase } from '@tests/support/utils/empty-app.utils'
 import {
   ADMIN_ORDER,
+  ADMIN_ORDER_CUSTOMER,
   ADMIN_ORDERS,
   PICKUP_ORDER,
   REDUCED_PRICE,
   UNKNOWN_ORDER_ID,
 } from '@tests/support/utils/orders.constants'
 import {
+  confirmEmail,
   createOrderProducts,
   placeOrder,
   removeSalesData,
 } from '@tests/support/utils/orders.utils'
+import { findId } from '@tests/support/utils/products.utils'
 import { acceptEveryCall } from '@tests/support/utils/throttler.utils'
 
 const PAGE = { page: 1, pageSize: 20 }
+
+function customerOf(customerId: string | null): object {
+  return { data: { adminOrder: { customerId } } }
+}
 
 function listed(...ids: string[]): object {
   return {
@@ -103,6 +110,14 @@ describe('the orders of the admin panel', () => {
     )
 
     return String(rows[0]?.number)
+  }
+
+  function findCustomerId(id: string, cookie = admin): Promise<unknown> {
+    return askAs(app, cookie, ADMIN_ORDER_CUSTOMER, { id })
+  }
+
+  function findAccountId(email: string): Promise<string> {
+    return findId(app, 'select id from users where email = $1', email)
   }
 
   test('lists all orders, the newest first', async () => {
@@ -182,6 +197,53 @@ describe('the orders of the admin panel', () => {
     const body = await ask({ search: 'jane', status: 'COMPLETED' })
 
     expect(body).toMatchObject(listed())
+  })
+
+  test('gives the buyer of an order placed when signed in', async () => {
+    const buyer = await registerCustomer(app, 'zoe@example.com', 'secret123')
+    const id = await placeOrder(
+      app,
+      size,
+      { ...PICKUP_ORDER, expectedTotal: REDUCED_PRICE },
+      buyer,
+    )
+
+    const customerId = await findAccountId('zoe@example.com')
+
+    expect(await findCustomerId(id)).toEqual(customerOf(customerId))
+  })
+
+  test('gives the buyer of a guest order once the email is confirmed', async () => {
+    await registerCustomer(app, PICKUP_ORDER.email, 'secret123')
+    const id = await order()
+
+    expect(await findCustomerId(id)).toEqual(customerOf(null))
+
+    await confirmEmail(app, PICKUP_ORDER.email)
+
+    const customerId = await findAccountId(PICKUP_ORDER.email)
+
+    expect(await findCustomerId(id)).toEqual(customerOf(customerId))
+  })
+
+  test('gives no buyer of an order of a stranger', async () => {
+    await registerCustomer(app, 'zoe@example.com', 'secret123')
+    await confirmEmail(app, 'zoe@example.com')
+
+    const id = await order()
+
+    expect(await findCustomerId(id)).toEqual(customerOf(null))
+  })
+
+  test('gives the buyer to a manager too', async () => {
+    const manager = await signUp('MANAGER')
+    await registerCustomer(app, PICKUP_ORDER.email, 'secret123')
+    await confirmEmail(app, PICKUP_ORDER.email)
+
+    const id = await order()
+    const customerId = await findAccountId(PICKUP_ORDER.email)
+
+    expect(await findCustomerId(id, manager)).toEqual(customerOf(customerId))
   })
 
   test('shows one order with no change of status yet', async () => {

@@ -253,6 +253,13 @@ export class AdminOrder extends OrderDetails {
     description: 'Grows with each change of the note; changeOrderNote takes it',
   })
   noteVersion!: number
+
+  @Field(() => ID, {
+    nullable: true,
+    description:
+      'The account the order belongs to: the one it was placed from, or for a guest order the one with its confirmed email; null when there is none',
+  })
+  customerId!: string | null
 }
 
 @ObjectType()

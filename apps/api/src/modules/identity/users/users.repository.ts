@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { and, desc, eq, gte, inArray } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray, isNotNull } from 'drizzle-orm'
 import type { LockStrength } from 'drizzle-orm/pg-core'
 import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
@@ -117,6 +117,20 @@ export class UsersRepository {
       .select({ id: users.id })
       .from(users)
       .where(eq(users.email, email))
+
+    return user?.id
+  }
+
+  async findConfirmedIdByEmail(email: string): Promise<string | undefined> {
+    const isConfirmed = and(
+      eq(users.email, email),
+      isNotNull(users.emailConfirmedAt),
+    )
+
+    const [user] = await this.databaseService.db
+      .select({ id: users.id })
+      .from(users)
+      .where(isConfirmed)
 
     return user?.id
   }

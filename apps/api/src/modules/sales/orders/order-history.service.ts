@@ -126,7 +126,15 @@ export class OrderHistoryService {
     const { statusChangedAt, note, noteVersion } = row
     const statusChangedBy = await this.findAuthor(row.statusChangedBy)
 
-    const staffFields = { statusChangedAt, statusChangedBy, note, noteVersion }
+    const customerId = await this.findCustomerId(row)
+
+    const staffFields = {
+      statusChangedAt,
+      statusChangedBy,
+      note,
+      noteVersion,
+      customerId,
+    }
 
     return Object.assign(order, staffFields)
   }
@@ -141,6 +149,17 @@ export class OrderHistoryService {
     if (!user) return null
 
     return { name: user.name, email: user.email }
+  }
+
+  private async findCustomerId({
+    userId,
+    email,
+  }: OrderRow): Promise<string | null> {
+    if (userId) return userId
+
+    const ownerId = await this.usersService.findConfirmedIdByEmail(email)
+
+    return ownerId ?? null
   }
 
   private findHours(rows: OrderRow[]): Promise<Map<string, string>> {

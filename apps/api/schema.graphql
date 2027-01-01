@@ -68,6 +68,11 @@ type AdminOrder {
   """When the order was placed"""
   createdAt: DateTime!
 
+  """
+  The account the order belongs to: the one it was placed from, or for a guest order the one with its confirmed email; null when there is none
+  """
+  customerId: ID
+
   """How the order reaches the buyer"""
   deliveryMethod: DeliveryMethod!
 

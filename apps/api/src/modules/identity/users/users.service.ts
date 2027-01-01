@@ -121,6 +121,10 @@ export class UsersService {
     return this.usersRepository.findIdByEmail(email)
   }
 
+  findConfirmedIdByEmail(email: string): Promise<string | undefined> {
+    return this.usersRepository.findConfirmedIdByEmail(email)
+  }
+
   async setPassword(
     userId: string,
     password: string,
