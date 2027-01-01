@@ -60,6 +60,7 @@ export const ACTION_LABELS: Record<JournalAction, string> = {
   [JournalAction.CONTACT_REQUEST_STATUS_CHANGED]: 'Message status changed',
   [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: 'Message changed',
   [JournalAction.CONTACT_REQUEST_DELETED]: 'Message deleted',
+  [JournalAction.NEWSLETTER_SUBSCRIPTION_DELETED]: 'Subscriber deleted',
   [JournalAction.REVIEW_STATUS_CHANGED]: 'Review status changed',
   [JournalAction.CATEGORY_CREATED]: 'Category created',
   [JournalAction.CATEGORY_CHANGED]: 'Category changed',
@@ -99,6 +100,7 @@ export const REQUEST_SUBJECTS: Partial<Record<JournalAction, RequestSubject>> =
     [JournalAction.CONTACT_REQUEST_STATUS_CHANGED]: MESSAGE_SUBJECT,
     [JournalAction.CONTACT_REQUEST_NOTE_CHANGED]: MESSAGE_SUBJECT,
     [JournalAction.CONTACT_REQUEST_DELETED]: { noun: MESSAGE_SUBJECT.noun },
+    [JournalAction.NEWSLETTER_SUBSCRIPTION_DELETED]: { noun: 'Subscriber' },
   }
 
 export const LIST_SUBJECT_PATHS: Partial<Record<JournalAction, string>> = {

@@ -67,8 +67,11 @@ export class NewsletterResolver {
   @Mutation(() => Boolean, {
     description: 'Removes a subscription; for administrators',
   })
-  async deleteNewsletterSubscription(@IdArg() id: string): Promise<boolean> {
-    await this.newsletterService.delete(id)
+  async deleteNewsletterSubscription(
+    @IdArg() id: string,
+    @CurrentUser() author: User,
+  ): Promise<boolean> {
+    await this.newsletterService.delete(id, author)
 
     return true
   }

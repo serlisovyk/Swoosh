@@ -87,6 +87,20 @@ describe('toSubjectLink', () => {
     })
   })
 
+  test('names a deleted subscriber by when the address was left', () => {
+    const row = createRow(JournalAction.NEWSLETTER_SUBSCRIPTION_DELETED)
+
+    const link = toSubjectLink({
+      ...row,
+      section: JournalSection.SHOP,
+      subjectName: '2027-01-01 14:06 UTC',
+    })
+
+    expect(link).toEqual({
+      label: expect.stringMatching(/^Subscriber of Jan 1, 2027, /),
+    })
+  })
+
   test('leads nowhere from a deleted article', () => {
     const row = createRow(JournalAction.ARTICLE_DELETED)
 

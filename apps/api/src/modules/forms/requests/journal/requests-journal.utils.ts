@@ -4,7 +4,7 @@ import {
   type NewJournalEntry,
 } from '@/modules/platform/journal'
 import type { RequestStatus } from '../requests.enums'
-import type { JournaledRequest } from './requests-journal.types'
+import type { DatedRecord, JournaledRequest } from './requests-journal.types'
 
 export function toStatusEntry(
   action: JournalAction,
@@ -31,12 +31,12 @@ export function toNoteEntry(
 
 export function toRemovalEntry(
   action: JournalAction,
-  request: JournaledRequest,
+  record: DatedRecord,
 ): NewJournalEntry {
-  return { ...toRequestSubject(request), action, changes: [] }
+  return { ...toRequestSubject(record), action, changes: [] }
 }
 
-function toRequestSubject({ id, createdAt }: JournaledRequest) {
+function toRequestSubject({ id, createdAt }: DatedRecord) {
   const [date, time = ''] = createdAt.toISOString().split('T')
 
   return { subjectId: id, subjectName: `${date} ${time.slice(0, 5)} UTC` }

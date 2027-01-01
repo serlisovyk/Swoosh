@@ -1,7 +1,10 @@
 import type { RequestStatus } from '../requests.enums'
 
-export interface JournaledRequest {
+export interface DatedRecord {
   id: string
-  status: RequestStatus
   createdAt: Date
+}
+
+export interface JournaledRequest extends DatedRecord {
+  status: RequestStatus
 }

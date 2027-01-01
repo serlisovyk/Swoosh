@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { desc, eq, type SQL } from 'drizzle-orm'
-import { DatabaseService } from '@/common/database'
+import { DatabaseService, type Transaction } from '@/common/database'
 import type { Page, PageWindow } from '@/common/pagination'
 import { toSearchFilter } from '@/modules/forms/requests'
 import { newsletterSubscriptions } from './newsletter.tables'
@@ -39,13 +39,16 @@ export class NewsletterRepository {
     return this.selectNewestFirst().limit(limit)
   }
 
-  async delete(id: string): Promise<boolean> {
-    const deleted = await this.databaseService.db
+  async delete(
+    id: string,
+    transaction: Transaction,
+  ): Promise<NewsletterSubscription | undefined> {
+    const [subscription] = await transaction
       .delete(newsletterSubscriptions)
       .where(eq(newsletterSubscriptions.id, id))
-      .returning({ id: newsletterSubscriptions.id })
+      .returning()
 
-    return deleted.length > 0
+    return subscription
   }
 
   private selectNewestFirst(filter?: SQL) {

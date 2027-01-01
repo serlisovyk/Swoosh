@@ -1391,6 +1391,9 @@ enum JournalAction {
   """A request for an individual order moved to another status"""
   INDIVIDUAL_ORDER_STATUS_CHANGED
 
+  """A subscriber of the newsletter was deleted"""
+  NEWSLETTER_SUBSCRIPTION_DELETED
+
   """The note of the staff on an order was saved or removed"""
   ORDER_NOTE_CHANGED
 
