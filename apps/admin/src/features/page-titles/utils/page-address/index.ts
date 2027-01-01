@@ -1,1 +1,1 @@
-export { toPageWord } from './page-address.utils'
+export { findPage, toPageWord, toSearchAddress } from './page-address.utils'

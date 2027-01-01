@@ -17,3 +17,40 @@ export interface PageTitleRow extends ShownPageTitle {
 export interface PageCellProps {
   page: SitePage
 }
+
+export interface PageTitleViewProps {
+  page: SitePage
+}
+
+export interface PageTitleEditorProps {
+  pageTitle: ShownPageTitle
+}
+
+export interface PageTitleFieldsClassNames {
+  texts: string | undefined
+  field: string | undefined
+  preview: string | undefined
+  actions: string | undefined
+}
+
+export interface PageTitleFieldsParts {
+  page: SitePage
+  isGuest: boolean
+  classNames: PageTitleFieldsClassNames
+}
+
+export interface FieldLinesProps {
+  id: string
+  codeText: string
+  lengthLine: string
+}
+
+export interface SearchPreviewProps {
+  page: SitePage
+  title?: string | undefined
+  description?: string | undefined
+}
+
+export interface DefaultButtonProps {
+  isDisabled: boolean
+}
