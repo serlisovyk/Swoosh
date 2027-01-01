@@ -186,7 +186,7 @@ A request goes one way: resolver or controller, service, repository.
   class: the README, the tests, CI, the other apps and `deploy/`; only `turbo.json` is alphabetical.
   A prefix such as `NEXT_PUBLIC_` does not count. What the class does not have: the image and the
   domain come first, `POSTGRES_PASSWORD` stands where `DATABASE_URL` does, the address of the API
-  before `WEB_URL`.
+  before `WEB_URL`, the key of the copies after the storage.
 - Real `.env` files stay out of git.
 - `get<Name>Config` returns options and changes nothing; `setup<Name>(app)` changes the app and
   returns nothing. The entry file and the tests use the same setup.

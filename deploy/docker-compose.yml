@@ -32,6 +32,8 @@ services:
       PORT: 4100
       TRUST_PROXY: 1
       DATABASE_URL: postgresql://swoosh:${POSTGRES_PASSWORD:?}@postgres:5432/swoosh
+      BACKUP_ACCESS_KEY_ID: ''
+      BACKUP_SECRET_ACCESS_KEY: ''
     depends_on:
       postgres:
         condition: service_healthy
