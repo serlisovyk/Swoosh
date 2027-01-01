@@ -1,7 +1,10 @@
 # API
 
-For `apps/api`. The rules about layers, input, the database and access apply from the first code
-they cover. The `tsconfig.json` of the API adds the decorator options and the alias to the base.
+For `apps/api`. The rules about layers, input and access apply from the first code they cover. The
+`tsconfig.json` of the API adds the decorator options and the alias to the base.
+
+The rest of the API: [the database, files and the journal](api-data.md),
+[background jobs, emails and Telegram](api-jobs.md).
 
 ## Folders
 
@@ -92,69 +95,6 @@ A request goes one way: resolver or controller, service, repository.
 - A new constraint of class-validator that means more than `INVALID` gets its line in
   `common/validation`.
 
-## Journal
-
-- A change of the staff or of the shop writes to the journal with `JournalService`, inside the
-  transaction of the change. A change without a difference writes nothing.
-- An entry holds no free text that may name a buyer: only the fact that it changed. A request is
-  named by when it was sent, never by its sender, a subscriber of the newsletter by when the address
-  was left, and a review by its product.
-- A new section or action gets its values in `journal.enums.ts`, `journal.constants.ts` and a
-  migration.
-- A script writes no entries: the demo data puts `MutedJournalService` in place of the service.
-
-## Background jobs
-
-- Work that calls a slow or unreliable service, such as an email or a photo, is a job: the request
-  only puts it into the queue with `jobsService.add(name, data)`.
-- A job that belongs to a change of data is added inside the same transaction, passed as the third
-  argument: a rollback removes the job too. Many jobs of one name go in with one query, by
-  `addMany`.
-- A feature registers its handler from its own module with `jobsService.register`, in a constructor:
-  the queue starts when all modules exist. The name is a constant of the feature.
-- The data is a class checked by class-validator when the job runs. It holds ids, not copies of
-  records, and no password or token: the queue stores it as it is.
-- A letter with a secret link is the accepted exception: the queue keeps the letter, and so the
-  token, for up to 7 days. Such a link is dead long before, as the one that resets a password is
-  after an hour. The link of an order stays alive and is accepted too.
-- A handler may run twice for one job, so the second run must do no harm. The id of the job, its
-  second argument, stays the same for every try.
-- A job has 3 attempts; `retry` of its definition changes that.
-- `cron` makes a job run on a schedule, in UTC and once for all servers. It has no `data`; a job
-  without `cron` always names its class. A schedule that leaves the code is removed at the next
-  start.
-
-## Emails
-
-- A letter is a method of `EmailService`, such as `sendWelcome`: callers give data, never JSX. Its
-  subject is in `email.constants.ts`, its types in `email.types.ts`.
-- Its folder `templates/<name>/` holds only `<name>.template.tsx`, `<name>.styles.ts` and
-  `index.tsx`; `templates/layout/` is shared by all. A blank line separates the groups of a
-  template's markup.
-- The job of a letter is the exception to «ids, not copies»: it holds the rendered letter, so that
-  every try sends the same one.
-
-## Telegram
-
-- A message about an event is a method of `TelegramService`, such as `sendRegistration`: callers
-  give data, never text. Its text is in English and built in `common/telegram`; a fixed one is in
-  `telegram.constants.ts`.
-- A message names no person: no name, email, phone or address. It holds no text of a visitor.
-- A method that the demo data reaches has its twin in `MutedTelegramService` of `scripts/demo-data`.
-- The job of a message holds its text, as the job of a letter holds the letter.
-- A command is a method of `BotUpdate` in `modules/bot` with `@Command()` and `@Public()`, which
-  returns the text of the answer. It goes into `TELEGRAM_COMMANDS` of `common/telegram`, the menu
-  and the list of `/help`. It only reads: only the chat of the owner reaches it, but the global
-  guards know no user there.
-
-## Files
-
-- A record keeps the id of a file, never its address. The service that saves it takes the file with
-  `UploadsService.markUsed` inside the same transaction, and gives it back with `markUnused`: a file
-  that is not taken is removed after a day.
-- A file that a user sends is private: `createUpload` takes its owner, `markUsed` gives it to that
-  owner only, and it is read by a signed link, never by a public address.
-
 ## Limits and captcha
 
 - Every query and mutation has the general limit of `common/throttler`: there is nothing to add. The
@@ -190,29 +130,6 @@ A request goes one way: resolver or controller, service, repository.
 - Real `.env` files stay out of git.
 - `get<Name>Config` returns options and changes nothing; `setup<Name>(app)` changes the app and
   returns nothing. The entry file and the tests use the same setup.
-
-## Database
-
-- The schema changes only through a migration in git. A merged migration is never edited.
-- A migration suits the earlier version of the API too: that one works while it is applied, and
-  comes back when a deploy fails. A column or a table is removed one release after the code left it.
-- A table lies in `<name>.tables.ts` of its module. For a foreign key it imports the other table by
-  its file through `@/`, not by the index of the module, which `drizzle-kit` can not load.
-  `pnpm db:generate` writes the migration; the placeholder comment of a `--custom` one is removed.
-- Drizzle queries are written only in repositories, through `DatabaseService`, and always with
-  `await`: without it a query does not run.
-- The row that an insert returns is taken with `requireInsertedRow(rows, 'order')` of
-  `common/database`.
-- No query in a loop. Every list has a maximum size. A foreign key and a frequent filter have an
-  index. Writes that belong together share one transaction.
-- A list reads each relation with one query by the ids of its page, another module's by its service,
-  except for the rating, see Layers.
-- Inside a transaction every query goes through it: a second connection of the pool may not come.
-- A transaction that locks several things takes them in one order: the cart, the order, its payment,
-  the sizes by id, the promo code, the user or the email of a new account, the one-time token or the
-  invitation of the staff.
-- Money is whole cents, an `integer` everywhere. A discount is computed, not stored; an order keeps
-  what its promo code took off, as a `bigint`.
 
 ## Security
 

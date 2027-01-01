@@ -74,8 +74,9 @@ the author's yes.
   handing over.
 - `ai/skills/README.md`: playbooks for work that repeats. `ai/prompts/README.md`: messages that
   start an agent on one task or a batch.
-- The rules of what you touch: `ai/rules/code-style.md` (always), `ai/rules/api.md`,
-  `ai/rules/react.md`, `ai/rules/css.md`, `ai/rules/testing.md`, `ai/rules/docs.md`.
+- The rules of what you touch: `ai/rules/code-style.md` (always), `ai/rules/api.md` and its parts
+  `api-data.md` and `api-jobs.md`, `ai/rules/react.md` and its part `react-data.md`,
+  `ai/rules/css.md`, `ai/rules/testing.md`, `ai/rules/docs.md`.
 - `ai/decisions/README.md`: what was decided and why. Read the record before you change or restore
   what it covers.
 - `ai/superpowers/` keeps specs and plans. Read only the one of the task at hand. MY-814 to MY-825
