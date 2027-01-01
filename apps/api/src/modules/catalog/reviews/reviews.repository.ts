@@ -93,7 +93,7 @@ export class ReviewsRepository {
         ...changes,
         status: REVIEW_STATUS.PENDING,
         version: sql`${reviews.version} + 1`,
-        updatedAt: new Date(),
+        updatedAt: sql`now()`,
       })
       .where(and(eq(reviews.id, id), eq(reviews.userId, userId)))
       .returning()
