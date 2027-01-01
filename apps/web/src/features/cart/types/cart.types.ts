@@ -27,7 +27,7 @@ export interface CartPromoCodeProps {
   promoCode: PromoCode
 }
 
-export interface SizeToAdd {
+interface SizeToAdd {
   id: string
   stock: number
 }

@@ -20,7 +20,7 @@ export interface LinkPhoto {
   sizes: LinkPhotoCopy[]
 }
 
-export interface LinkPhotoCopy {
+interface LinkPhotoCopy {
   url: string
   width: number
 }

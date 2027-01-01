@@ -73,7 +73,7 @@ export interface ProductData {
   aggregateRating?: AggregateRatingData
 }
 
-export interface OfferData {
+interface OfferData {
   '@type': 'Offer'
   url: string
   price: string
@@ -81,7 +81,7 @@ export interface OfferData {
   availability: string
 }
 
-export interface AggregateRatingData {
+interface AggregateRatingData {
   '@type': 'AggregateRating'
   ratingValue: number | null
   reviewCount: number

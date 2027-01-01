@@ -12,15 +12,15 @@ import type {
 import type { RoutePageProps } from '@/shared/types'
 import type { PAYMENT_STATE } from '../constants'
 
-export type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
+type ListedOrder = MyOrdersQuery['myOrders']['items'][number]
 
-export type DetailedOrder = OrderPageFieldsFragment
+type DetailedOrder = OrderPageFieldsFragment
 
 export type OrderStatusVariant = ComponentProps<typeof Badge>['variant']
 
 export type PaymentState = (typeof PAYMENT_STATE)[keyof typeof PAYMENT_STATE]
 
-export interface OrderTableItem {
+interface OrderTableItem {
   name: string
   slug: string
   productSlug?: string | null
@@ -34,7 +34,7 @@ export interface OrderShop {
   name: string
 }
 
-export interface OrderTableContent {
+interface OrderTableContent {
   items: OrderTableItem[]
   subtotal: number
   discount: number

@@ -8,5 +8,4 @@ export type {
   CartSummaryProps,
   CartSumsProps,
   PromoCode,
-  SizeToAdd,
 } from './cart.types'

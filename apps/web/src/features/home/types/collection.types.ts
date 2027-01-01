@@ -1,9 +1,6 @@
 import type { ProductsInput } from '@/shared/graphql/generated'
 
-export type CollectionFilter = Pick<
-  ProductsInput,
-  'isNew' | 'isHit' | 'hasDiscount'
->
+type CollectionFilter = Pick<ProductsInput, 'isNew' | 'isHit' | 'hasDiscount'>
 
 export interface Collection {
   heading: string

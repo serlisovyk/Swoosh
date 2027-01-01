@@ -4,7 +4,6 @@ export type {
   ContactItemProps,
   ContactLinksProps,
   DirectContactsProps,
-  ShopContactsData,
   ShopPanelProps,
   ShopProps,
   ShopsUnavailableProps,

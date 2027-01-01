@@ -1,6 +1,6 @@
 import type { NavigationLink } from './navigation.types'
 
-export interface MenuCategory {
+interface MenuCategory {
   name: string
   slug: string
 }

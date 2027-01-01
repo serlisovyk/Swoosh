@@ -1,6 +1,6 @@
 import { ROUTES } from '@/shared/config'
 
-export const INFORMATION_LINKS = [
+const INFORMATION_LINKS = [
   { label: 'About us', href: ROUTES.ABOUT },
   { label: 'Blog', href: ROUTES.BLOG },
   { label: 'Delivery', href: ROUTES.DELIVERY },
@@ -17,7 +17,7 @@ export const ACCOUNT_LINK = { label: 'Account', href: ROUTES.ACCOUNT }
 
 export const ALL_PRODUCTS_LINK = { label: 'All products', href: ROUTES.CATALOG }
 
-export const SALE_LINK = { label: 'Sale', href: ROUTES.SALE }
+const SALE_LINK = { label: 'Sale', href: ROUTES.SALE }
 
 export const MENU_COLLECTION_LINKS = [
   { label: 'New', href: ROUTES.NEW },

@@ -6,14 +6,9 @@ export type {
 } from './page-metadata.types'
 export type { QuestionDialogProps } from './question-dialog.types'
 export type { RoutePageProps } from './route-page-props.types'
-export type {
-  PlainSearchFormProps,
-  SearchFormProps,
-  SearchFormVariant,
-} from './search-form.types'
+export type { PlainSearchFormProps, SearchFormProps } from './search-form.types'
 export type { SliderHeaderProps } from './slider-header.types'
 export type {
-  BreadcrumbItem,
   BreadcrumbsData,
   JsonLdProps,
   PageBreadcrumbsProps,

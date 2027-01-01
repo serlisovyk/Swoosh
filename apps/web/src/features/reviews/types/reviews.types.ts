@@ -15,7 +15,7 @@ export type ReviewsPage = ReviewsQuery['reviews']
 
 export type ReviewRefusal = Pick<ApiFailure, 'message' | 'fields'>
 
-export type PhotoSizes = OwnReviewCardFragment['photos'][number]['sizes']
+type PhotoSizes = OwnReviewCardFragment['photos'][number]['sizes']
 
 export interface ReviewsRequest {
   page: number

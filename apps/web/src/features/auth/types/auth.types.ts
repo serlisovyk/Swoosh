@@ -25,7 +25,7 @@ export interface AuthSwitchProps extends PropsWithChildren {
   linkText: string
 }
 
-export interface NoticeLink {
+interface NoticeLink {
   href: string
   label: string
 }

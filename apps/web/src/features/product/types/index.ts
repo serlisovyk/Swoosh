@@ -1,9 +1,7 @@
 export type {
-  AggregateRatingData,
   CharacteristicProps,
   ColorChoiceProps,
   ColorOptionProps,
-  OfferData,
   Product,
   ProductChoiceProps,
   ProductColor,

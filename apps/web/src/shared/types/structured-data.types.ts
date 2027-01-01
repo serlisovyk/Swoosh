@@ -17,7 +17,7 @@ export interface BreadcrumbsData {
   itemListElement: BreadcrumbItem[]
 }
 
-export interface BreadcrumbItem {
+interface BreadcrumbItem {
   '@type': 'ListItem'
   position: number
   name: string

@@ -4,7 +4,6 @@ export type {
   AccountMenuListProps,
   Address,
   AddressField,
-  AddressFieldName,
   AddressFormProps,
   AddressPanelProps,
   EmailNoticeProps,

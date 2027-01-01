@@ -7,7 +7,7 @@ import type {
 
 type Shop = NonNullable<DeliveryQuery['delivery']>['shops'][number]
 
-export type ShopContactsData = ShopContactsQuery['shopContacts']
+type ShopContactsData = ShopContactsQuery['shopContacts']
 
 export interface ShopProps {
   shop: Shop

@@ -18,7 +18,7 @@ export type CatalogFilterValues = Pick<
   'category' | 'sizes' | 'colors' | 'materials' | 'minPrice' | 'maxPrice'
 >
 
-export type CatalogFilter = Pick<
+type CatalogFilter = Pick<
   ProductsInput,
   'genders' | 'hasDiscount' | 'isNew' | 'isHit'
 >
@@ -38,7 +38,7 @@ export interface CatalogSection {
   filter: CatalogFilter
 }
 
-export type CatalogListName = 'sizes' | 'colors' | 'materials'
+type CatalogListName = 'sizes' | 'colors' | 'materials'
 
 export type CatalogChanges = Partial<Omit<CatalogAddress, 'section' | 'page'>>
 
@@ -62,7 +62,7 @@ export interface CatalogAddress {
   pageSize: number
 }
 
-export interface CatalogParams {
+interface CatalogParams {
   section?: string
 }
 
@@ -100,7 +100,7 @@ export interface CatalogCategory {
   slug: string
 }
 
-export interface PriceBounds {
+interface PriceBounds {
   min: number
   max: number
 }

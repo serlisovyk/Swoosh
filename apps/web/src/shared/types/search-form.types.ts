@@ -1,4 +1,4 @@
-export type SearchFormVariant = 'header' | 'drawer' | 'box'
+type SearchFormVariant = 'header' | 'drawer' | 'box'
 
 export interface SearchFormProps {
   variant: SearchFormVariant
