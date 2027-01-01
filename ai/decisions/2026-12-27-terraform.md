@@ -9,8 +9,8 @@ when. The author also wants to practise Terraform.
 
 ## Decision
 
-`deploy/terraform` describes the R2 buckets with their settings, the Turnstile widget and the DNS
-records of the shop. It is one folder with one state, without modules and workspaces.
+`deploy/terraform/cloudflare` describes the R2 buckets with their settings, the Turnstile widget and
+the DNS records of the shop. It is one folder with one state, without modules and workspaces.
 
 The state lies in a closed R2 bucket of its own, `swoosh-terraform`, with a key of its own. It holds
 the secret of Turnstile, so it never gets into git.

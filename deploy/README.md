@@ -1,34 +1,90 @@
 # Deploy
 
-How the API runs on a server: nginx, the API and PostgreSQL in Docker Compose on one machine, set up
-by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
-[Terraform](#terraform).
+🚢 Everything that puts Swoosh Store online, apart from the code of the apps.
 
-| File                           | What it is                                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------------------------- |
-| `docker-compose.yml`           | nginx, the API, PostgreSQL, and certbot when called                                          |
-| `nginx/default.conf.template`  | HTTPS and the way to the API; the domain is filled in                                        |
-| `scripts/backup.sh`            | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
-| `scripts/deploy.sh`            | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
-| `scripts/renew-certificate.sh` | Renews the certificate and lets nginx read the new one                                       |
-| `known_hosts`                  | The public key of the server, by which GitHub knows it                                       |
-| `.env.example`                 | Describes the settings of the server and of a trial; the real values stay out of git         |
-| `.env.terraform.example`       | Describes the keys of Terraform; the real values stay out of git                             |
-| `docker-compose.dev.yml`       | Only for development: the databases and the file storage                                     |
-| `ansible/`                     | Turns a bare Ubuntu into the server                                                          |
-| `seaweedfs.dev.json`           | Only for development: the access keys of SeaweedFS, the local S3 storage, and what is public |
+The API, its database and nginx run in Docker Compose on one server, which Ansible sets up. A push
+of `main` brings a new version of the API there. Terraform describes the buckets, the captcha and
+the DNS in Cloudflare. The storefront and the admin panel are not here: Vercel publishes them.
+
+```mermaid
+flowchart LR
+  visitor([Visitor]) -->|HTTPS| nginx
+  push([Push of main]) --> actions[GitHub Actions] -->|SSH| deploy[deploy.sh]
+  subgraph server [The server]
+    nginx --> api[API] --> postgres[(PostgreSQL)]
+    deploy -->|new version| api
+  end
+  api -->|pictures| r2[(Cloudflare R2)]
+  postgres -->|a copy every night| r2
+```
 
 Only nginx has open ports, 80 and 443. The API and the database are reached inside the Docker
 network alone.
 
-## Settings
+## ✨ Features
 
-Create `.env.production` next to `.env.example`, which describes every variable. The playbook copies
-it to the server as `.env`. A value with `$` or `#` goes in single quotes, or Compose changes it.
+- HTTPS with a certificate that renews itself
+- A deploy of the API after every push of `main`, with a way back when the new version fails
+- A copy of the database every night and before every deploy, kept for 30 days
+- A message of the Telegram bot of the shop when a copy or the renewal of the certificate fails
+- A server that one playbook builds from a bare Ubuntu
+- A trial of the same Compose file on your computer
 
-`PORT`, `TRUST_PROXY` and `DATABASE_URL` are set in `docker-compose.yml`.
+## 🧰 Tech Stack
 
-## Try it on your computer
+- Docker Compose, nginx, certbot, PostgreSQL 18
+- Ansible, Ubuntu 24.04, cron
+- Terraform, Cloudflare R2, Turnstile and DNS
+- GitHub Actions, GitHub Packages
+- SeaweedFS, the S3 storage of development
+
+## 📁 Project Structure
+
+```text
+server/                       what lies on the server, in /opt/swoosh
+  docker-compose.yml          nginx, the API, PostgreSQL, and certbot when called
+  .env.example                the settings of the server and of a trial, described
+  nginx/
+    default.conf.template     HTTPS and the way to the API; the domain is filled in
+  scripts/
+    deploy.sh                 brings one version of the API to the server
+    backup.sh                 sends a copy of the database to R2
+    renew-certificate.sh      renews the certificate and lets nginx read the new one
+    common.sh                 shared by backup.sh and renew-certificate.sh: a setting, a message
+dev/                          only for development, started by `pnpm db:up`
+  docker-compose.dev.yml      two databases and the file storage
+  seaweedfs.dev.json          the access keys of the storage and what is public
+ansible/                      turns a bare Ubuntu into the server
+  inventory.yml               the address of the server and the user that logs in
+  group_vars/all.yml          that user and the folder of the app; Ansible finds it by this name
+  server.yml                  the playbook: which files of tasks/ run, and in what order
+  tasks/                      the work itself, one file per topic
+terraform/
+  .env.terraform.example      the keys of Terraform, described
+  cloudflare/
+    r2.tf                     the buckets, their rules and the address of the files
+    turnstile.tf              the widget of the captcha
+    dns.tf                    the DNS records
+    locals.tf                 the domains that the files above share
+    variables.tf              the ids of the account and the zone
+    backend.tf                where the state lies
+    versions.tf               the versions of Terraform and of the Cloudflare provider
+known_hosts                   the public key of the server, by which GitHub knows it
+```
+
+## ⚙️ Environment Variables
+
+| File                       | Who reads it                                       |
+| -------------------------- | -------------------------------------------------- |
+| `server/.env.production`   | The server: the playbook copies it there as `.env` |
+| `server/.env`              | A trial on your computer                           |
+| `terraform/.env.terraform` | Terraform, on your computer alone                  |
+
+Create them next to their examples, which describe every variable; git ignores the real ones. In the
+two files of `server/` a value with `$` or `#` goes in single quotes, or Compose changes it. `PORT`,
+`TRUST_PROXY` and `DATABASE_URL` are set in `docker-compose.yml`.
+
+## 🐳 Try It on Your Computer
 
 Ports 80 and 443 must be free. Build the image in the root of the repository:
 
@@ -36,9 +92,8 @@ Ports 80 and 443 must be free. Build the image in the root of the repository:
 docker build -f apps/api/Dockerfile -t swoosh-api .
 ```
 
-Create `.env` with these values: Compose reads it here, and `.env.production` keeps the real ones.
-The keys of outside services are made up: the API starts, but letters, payments and files do not
-work.
+Create `server/.env` with these values. The keys of outside services are made up: the API starts,
+but letters, payments and files do not work.
 
 ```dotenv
 API_DOMAIN=localhost
@@ -68,7 +123,7 @@ STRIPE_SECRET_KEY=sk_test_made_up
 STRIPE_WEBHOOK_SECRET=whsec_made_up
 ```
 
-The rest is run in `deploy/`.
+The rest is run in `deploy/server/`.
 
 nginx does not start without a certificate, so make one for `localhost`, once:
 
@@ -86,19 +141,12 @@ docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
 Open `https://localhost`: the API answers with its version. The browser warns about the certificate,
 because nobody but you signed it.
 
-## Server from scratch
+## 🌱 Server from Scratch
 
 `ansible/server.yml` turns a bare Ubuntu 24.04 into the server: the user `swoosh`, SSH by key only,
-the firewall, security updates with a reboot at night, Docker, the files of this folder in
-`/opt/swoosh` and the nightly renewal of the certificate. What it sets is changed there, not on the
-server: the next run takes a change by hand back.
-
-| File in `ansible/`   | What it is                                                                |
-| -------------------- | ------------------------------------------------------------------------- |
-| `inventory.yml`      | The address of the server and the user that logs in                       |
-| `group_vars/all.yml` | The name of that user and the folder of the app; Ansible reads it by name |
-| `server.yml`         | The playbook: which files of `tasks/` run, and in what order              |
-| `tasks/`             | The work itself, one file per topic                                       |
+the firewall, security updates with a reboot at night, Docker, the files of `server/` in
+`/opt/swoosh`, and two nightly jobs of cron, for the copy of the database and for the certificate.
+What it sets is changed there, not on the server: the next run takes a change by hand back.
 
 ### Once on your computer
 
@@ -136,8 +184,8 @@ Then open the terminal again.
 ### The server
 
 1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
-   `terraform/dns.tf`.
-2. Fill `.env.production`, see [Settings](#settings).
+   `terraform/cloudflare/dns.tf`.
+2. Fill `server/.env.production`, described in `server/.env.example`.
 3. Run the playbook in WSL, in `deploy/ansible/`. The first two commands keep the passphrase of the
    key, or Ansible can not use it:
 
@@ -162,8 +210,8 @@ Then open the terminal again.
    ssh-keyscan -t ed25519 <API_DOMAIN> > known_hosts
    ```
 
-`deploy.sh` and `.github/workflows/ci.yml` hold the name of the image and the address of this shop.
-Another shop puts its own there.
+`server/scripts/deploy.sh` and `.github/workflows/ci.yml` hold the name of the image and the address
+of this shop. Another shop puts its own there.
 
 ### The first start
 
@@ -176,12 +224,13 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
    ```
 
    It asks for an email, which may stay empty, and for a yes to the terms. The certificate lasts 90
-   days. Cron renews it every night through the running nginx; `journalctl -t certbot` shows how
-   that went.
+   days. Cron runs `renew-certificate.sh` every night, and certbot gets a new one in time through
+   the running nginx. When that fails, the bot of the shop writes to its chat;
+   `journalctl -t certbot` shows the reason.
 
 2. Start the database, bring the API with its tables and start nginx. `<commit>` is the full number
    of the last commit that GitHub built an image for. When the image can not be pulled, see
-   [Deploy of the API](#deploy-of-the-api):
+   [Deploy of the API](#-deploy-of-the-api):
 
    ```bash
    docker compose up -d --wait postgres
@@ -199,7 +248,9 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
    unset ADMIN_PASSWORD
    ```
 
-## Everyday commands
+## 🚀 Everyday Commands
+
+On the server, in `/opt/swoosh`:
 
 ```bash
 docker compose ps            # what runs and whether it is healthy
@@ -208,14 +259,14 @@ docker compose up -d --wait  # apply changed settings, after a run of the playbo
 docker compose down          # stop everything, the data stays
 ```
 
-A push does not bring the files of this folder to the server: after a change of them, run the
+A push does not bring the files of `server/` to the server: after a change of them, run the
 playbook, and before the push when the new API needs it. After a change of the nginx file, then also
 `docker compose up -d --force-recreate nginx`.
 
 > **Never run `docker compose down -v` on the server.** `-v` deletes the volumes: the whole database
 > and the certificates.
 
-## Deploy of the API
+## 🔄 Deploy of the API
 
 A push of `main` is a release. When the checks are green, GitHub Actions builds the image, keeps it
 in its registry under the number of the commit, and calls `deploy.sh` on the server. The script
@@ -239,7 +290,7 @@ The very first image creates the package `swoosh-api` on GitHub, and the registr
 `denied`: start the failed job again. The server pulls only a public package; its visibility is in
 Package settings.
 
-## Copies of the database
+## 💾 Copies of the Database
 
 Every night at 02:17 cron runs `backup.sh` on the server. It sends a dump of the database to the R2
 bucket `swoosh-backups`, named by the date and time in UTC. R2 deletes a copy after 30 days.
@@ -302,25 +353,17 @@ The migrations are for a copy that is older than the API. On a new server, first
 [The first start](#the-first-start). The pictures are not in the copy: they stay in their own
 buckets.
 
-## Terraform
+## 🌍 Terraform
 
-`terraform/` describes what the shop has in Cloudflare: the R2 buckets with their CORS and lifecycle
-rules, the Turnstile widget and the DNS records. The server is not there: its host has no provider
-for Terraform.
+`terraform/cloudflare/` describes what the shop has in Cloudflare: the R2 buckets with their CORS
+and lifecycle rules, the Turnstile widget and the DNS records. The server is not there: its host has
+no provider for Terraform.
 
-| File           | What it is                                                           |
-| -------------- | -------------------------------------------------------------------- |
-| `r2.tf`        | The buckets, their rules and the address of the files                |
-| `turnstile.tf` | The widget                                                           |
-| `dns.tf`       | The records                                                          |
-| `locals.tf`    | The domains that the files above share                               |
-| `variables.tf` | The ids of the account and the zone                                  |
-| `backend.tf`   | Where the state lies: the R2 bucket `swoosh-terraform`, made by hand |
-| `versions.tf`  | The versions of Terraform and of the Cloudflare provider             |
+The state lies in the R2 bucket `swoosh-terraform`, made by hand.
 
-Install Terraform 1.17 and create `.env.terraform` next to `.env.terraform.example`, apart from the
-settings of the server: these keys rule the DNS and the buckets, and the server must not have them.
-Then, in Bash, in `deploy/terraform/`:
+Install Terraform 1.17 and fill `terraform/.env.terraform`. It is apart from the settings of the
+server: these keys rule the DNS and the buckets, and the server must not have them. Then, in Bash,
+in `deploy/terraform/cloudflare/`:
 
 ```bash
 set -a; . <(tr -d '\r' < ../.env.terraform); set +a   # the keys, for this terminal only

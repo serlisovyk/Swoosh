@@ -72,12 +72,11 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/tests`           | Tests: `unit`, `integration`; helpers in `support`      |
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `apps/api/Dockerfile`      | The image of the API; `.dockerignore` is in the root    |
-| `deploy`                   | The API, nginx and PostgreSQL for a server              |
-| `deploy/scripts`           | On the server: API deploy, database copy, certificate   |
-| `.../*.dev.yml`            | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
-| `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |
+| `deploy/server`            | What lies on the server: Compose, nginx, settings       |
+| `.../server/scripts`       | On the server: API deploy, database copy, certificate   |
+| `deploy/dev`               | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `deploy/ansible`           | The set-up of the server, one playbook                  |
-| `deploy/terraform`         | R2, Turnstile and DNS of Cloudflare, in Terraform       |
+| `.../terraform/cloudflare` | R2, Turnstile and DNS of Cloudflare, in Terraform       |
 | `apps/web`                 | `@swoosh/web`: storefront, Next, port 3100              |
 | `apps/web/vercel.json`     | The region and the branch that Vercel publishes         |
 | `apps/web/src/app`         | Routes, layout, error files, global styles; thin files  |

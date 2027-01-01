@@ -27,7 +27,7 @@ Rejected:
 - The database is as safe as its backups, which are ours to make
   ([their record](2027-01-01-database-copies.md)).
 - certbot gets the certificate, and its renewal has to be scheduled. After a renewal nginx must read
-  the certificate again.
+  the certificate again. A failed renewal is told by the bot of the shop.
 - There is exactly one proxy before the API, so `TRUST_PROXY` is 1. nginx overwrites
   `X-Forwarded-For`; a second proxy in front, such as the one of Cloudflare, would make all visitors
   share a few addresses in the rate limits until both are changed.

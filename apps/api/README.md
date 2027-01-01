@@ -190,7 +190,7 @@ of the front ends go to `-s3.allowedOrigins` there. The keys above and public re
 gives signed links to it.
 
 In production the bucket of `S3_BUCKET` needs the following. On Cloudflare R2 Terraform sets it, see
-[deploy](../../deploy/README.md#terraform); on AWS S3 it is set by hand.
+[deploy](../../deploy/README.md#-terraform); on AWS S3 it is set by hand.
 
 - CORS: the origins of `WEB_URL` and `ADMIN_URL`, the methods `GET` and `PUT`, the header
   `Content-Type`.
