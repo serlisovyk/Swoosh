@@ -36,7 +36,7 @@ still planned.
 | Bundle size       | `size-limit`, on the build of the storefront         | in place |
 | Tests             | Jest, compiled by SWC                                | in place |
 | Build             | SWC for the API and the shared code                  | in place |
-| API image         | Docker, `node:24-alpine`                             | in place |
+| API image         | Docker, `node:24-alpine`; kept in GitHub Packages    | in place |
 | Server            | Docker Compose, nginx, certbot                       | in place |
 | Front-end hosts   | Vercel, for the storefront and the admin panel       | in place |
 | Task runner       | Turborepo                                            | in place |

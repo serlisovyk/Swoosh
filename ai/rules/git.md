@@ -47,4 +47,6 @@ Only a task branch is rewritten, never `main`.
   requests.
 - `main` is never force-pushed. It is pushed to GitHub only when the author agreed to it; CI then
   checks it, and a red run is fixed first.
+- A push of `main` is a release: Vercel publishes the storefront and the panel at once, GitHub
+  deploys the API after the green checks (`deploy/README.md`).
 - A red `main` is fixed before anything else is merged.

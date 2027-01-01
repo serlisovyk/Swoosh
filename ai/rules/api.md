@@ -194,6 +194,8 @@ A request goes one way: resolver or controller, service, repository.
 ## Database
 
 - The schema changes only through a migration in git. A merged migration is never edited.
+- A migration suits the earlier version of the API too: that one works while it is applied, and
+  comes back when a deploy fails. A column or a table is removed one release after the code left it.
 - A table lies in `<name>.tables.ts` of its module. For a foreign key it imports the other table by
   its file through `@/`, not by the index of the module, which `drizzle-kit` can not load.
   `pnpm db:generate` writes the migration; the placeholder comment of a `--custom` one is removed.

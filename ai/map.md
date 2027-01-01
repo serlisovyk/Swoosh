@@ -13,7 +13,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `oxlint.plugin.ts`         | Our own lint rules                                      |
 | `turbo.json`               | Order and cache of `dev`, `build`, `typecheck`, `test`  |
 | `codegen.config.ts`        | Types of the requests, for both apps, from the schema   |
-| `.github/workflows/ci.yml` | `pnpm verify`, database and browser tests, on each push |
+| `.github/workflows/ci.yml` | `pnpm verify`, database and browser tests, API deploy   |
 | `.../workflows/audit.yml`  | Vulnerable packages: every push and weekly              |
 | `.../workflows/codeql.yml` | CodeQL on `main`: every push there and weekly           |
 | `.husky/pre-commit`        | Checks and formats the staged files                     |
@@ -73,6 +73,7 @@ Where things are. The rules are in `ai/rules/`, the reasons in `ai/decisions/`.
 | `apps/api/drizzle`         | SQL migrations, written by drizzle-kit                  |
 | `apps/api/Dockerfile`      | The image of the API; `.dockerignore` is in the root    |
 | `deploy`                   | The API, nginx and PostgreSQL for a server              |
+| `deploy/deploy.sh`         | A new version of the API, or an earlier one             |
 | `deploy/backup.sh`         | The nightly copy of the database to R2                  |
 | `.../*.dev.yml`            | PostgreSQL 5433 and tests 5434, S3 storage 8334         |
 | `.../seaweedfs.dev.json`   | SeaweedFS, the local S3: keys, who reads what           |

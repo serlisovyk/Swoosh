@@ -13,8 +13,9 @@ No spec: nothing changes for a visitor or a client of the API. Atrium has no dep
 - `deploy/docker-compose.yml`: the image is always `swoosh-api`; `API_IMAGE` leaves `.env.example`
   and the real settings.
 - `deploy/ansible/server.yml`: copies the script and lets the key of the deploy in.
-- Docs: `deploy/README.md`, `ai/map.md`, `AGENTS.md`, `ai/workflow.md`, `ai/rules/git.md`,
-  `ai/rules/api.md`, `ai/skills/merge.md`, a decision record and its line in the list.
+- Docs: `deploy/README.md`, `ai/map.md`, `AGENTS.md`, `ai/rules/git.md`, `ai/rules/api.md`,
+  `ai/skills/merge.md`, a decision record and its line in the list. `ai/workflow.md` already sends
+  to the last two rules.
 
 ## On GitHub
 

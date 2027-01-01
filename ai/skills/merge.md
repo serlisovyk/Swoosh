@@ -91,5 +91,6 @@ git branch -d my-<n>-<slug>
 - A branch without a worktree needs only the last command.
 - `git branch -d` refuses an unmerged task branch. That is a sign that something went wrong, not a
   reason for `-D`.
-- Push `main` only when a remote exists and the author agreed to pushing.
+- Push `main` only when a remote exists and the author agreed to pushing: it is a release. When the
+  branch changed `deploy/`, the author runs the playbook before it.
 - Move the task to `Done` and comment on it: the commits, what was decided, what was not checked.

@@ -72,3 +72,4 @@ without being asked; the author confirms it.
 - [A sale counts kept orders, and its day starts at midnight UTC](2027-01-01-kept-orders-and-days.md)
 - [Ansible sets up the server](2027-01-01-ansible.md)
 - [A script on the server copies the database to R2 every night](2027-01-01-database-copies.md)
+- [A push of `main` deploys the API](2027-01-01-automatic-deploy.md)

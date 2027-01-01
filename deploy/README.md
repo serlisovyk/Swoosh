@@ -9,6 +9,8 @@ by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
 | `docker-compose.yml`          | nginx, the API, PostgreSQL, and certbot when called                                          |
 | `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
 | `backup.sh`                   | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
+| `deploy.sh`                   | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
+| `known_hosts`                 | The public key of the server, by which GitHub knows it                                       |
 | `.env.example`                | Describes the settings of the server and of a trial; the real values stay out of git         |
 | `.env.terraform.example`      | Describes the keys of Terraform; the real values stay out of git                             |
 | `docker-compose.dev.yml`      | Only for development: the databases and the file storage                                     |
@@ -38,7 +40,6 @@ The keys of outside services are made up: the API starts, but letters, payments 
 work.
 
 ```dotenv
-API_IMAGE=swoosh-api
 API_DOMAIN=localhost
 POSTGRES_PASSWORD=swoosh
 
@@ -111,13 +112,24 @@ mkdir -p ~/.ssh
 install -m 600 /mnt/c/Users/<you>/.ssh/id_ed25519* ~/.ssh/
 ```
 
+GitHub gets a key of its own, without a passphrase, because nobody is there to type it. The playbook
+lets it run `deploy.sh` and nothing else:
+
+```bash
+ssh-keygen -t ed25519 -N '' -C swoosh-deploy -f ~/.ssh/swoosh_deploy
+```
+
+Put the whole text of `~/.ssh/swoosh_deploy` into the secrets of the repository on GitHub, Settings,
+Secrets and variables, Actions, as `DEPLOY_SSH_KEY`, and delete that file. `swoosh_deploy.pub` stays
+for the playbook.
+
 Then open the terminal again.
 
 ### The server
 
 1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
    `terraform/cloudflare.tf`.
-2. Fill `.env.production`, see [Settings](#settings), with `API_IMAGE=swoosh-api:1`.
+2. Fill `.env.production`, see [Settings](#settings).
 3. Run the playbook in WSL, in `deploy/ansible/`. The first two commands keep the passphrase of the
    key, or Ansible can not use it:
 
@@ -135,13 +147,15 @@ Then open the terminal again.
    A reinstalled server has a new key of its own, and SSH refuses it until the old one is forgotten:
    `ssh-keygen -R <API_DOMAIN>`.
 
-4. Send the image, also in WSL, in the root of the repository. `docker.exe` is Docker Desktop of
-   Windows; when it is integrated into WSL, `docker` does the same:
+4. Write down the public key of the server, in `deploy/`, then commit and push it. GitHub deploys to
+   no server with another key:
 
    ```bash
-   docker.exe build -f apps/api/Dockerfile -t swoosh-api:1 .
-   docker.exe save swoosh-api:1 | gzip | ssh swoosh@<API_DOMAIN> docker load
+   ssh-keyscan -t ed25519 <API_DOMAIN> > known_hosts
    ```
+
+`deploy.sh` and `.github/workflows/ci.yml` hold the name of the image and the address of this shop.
+Another shop puts its own there.
 
 ### The first start
 
@@ -157,10 +171,13 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
    days. Cron renews it every night through the running nginx; `journalctl -t certbot` shows how
    that went.
 
-2. Create the tables and start everything:
+2. Start the database, bring the API with its tables and start nginx. `<commit>` is the full number
+   of the last commit that GitHub built an image for. When the image can not be pulled, see
+   [Deploy of the API](#deploy-of-the-api):
 
    ```bash
-   docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
+   docker compose up -d --wait postgres
+   ./deploy.sh <commit>
    docker compose up -d --wait
    ```
 
@@ -183,23 +200,35 @@ docker compose up -d --wait  # apply changed settings, after a run of the playbo
 docker compose down          # stop everything, the data stays
 ```
 
-After a change of the nginx file, run the playbook, then
+A push does not bring the files of this folder to the server: after a change of them, run the
+playbook, and before the push when the new API needs it. After a change of the nginx file, then also
 `docker compose up -d --force-recreate nginx`.
-
-To update the API, send the new image with its own tag, write the tag into `API_IMAGE` of
-`.env.production` on your computer and run the playbook. Then, on the server, apply the migrations
-and start it:
-
-```bash
-docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
-docker compose up -d --wait
-```
-
-To go back, write the earlier tag, run the playbook and then only the second command. The database
-does not go back with it: a migration that was applied stays.
 
 > **Never run `docker compose down -v` on the server.** `-v` deletes the volumes: the whole database
 > and the certificates.
+
+## Deploy of the API
+
+A push of `main` is a release. When the checks are green, GitHub Actions builds the image, keeps it
+in its registry under the number of the commit, and calls `deploy.sh` on the server. The script
+makes a copy of the database, applies the migrations while the earlier version still works, starts
+the new one and waits for its `/health`. The API is away for a second or two.
+
+On any error the earlier version stays or comes back, the run on GitHub is red, and GitHub sends a
+letter. A push that comes during a deploy waits for its end.
+
+To go back by hand, call the same script on the server, in `/opt/swoosh`, with the full number of an
+earlier commit: one with a green "Deploy of the API" in the list of runs.
+
+```bash
+./deploy.sh <commit>
+```
+
+The database does not go back with it: a migration that was applied stays. The next push of `main`
+brings the newest version again.
+
+GitHub may make the first image private, and then the server can not pull it: open the package
+`swoosh-api`, Package settings, Change visibility, Public, and start the failed job again.
 
 ## Copies of the database
 
@@ -214,7 +243,7 @@ is set up by hand, in its dashboard.
 On the server, in `/opt/swoosh`:
 
 ```bash
-./backup.sh           # a copy now, for example before a risky change
+./backup.sh           # a copy now; a deploy makes one by itself
 journalctl -t backup  # what the copies of the nights wrote
 ```
 
@@ -260,9 +289,9 @@ docker compose up -d --wait &&
 rm copy.dump
 ```
 
-The migrations are for a copy that is older than the API. On a new server, take the certificate as
-in [The first start](#the-first-start), run `docker compose up -d --wait postgres` and go on with
-the last block. The pictures are not in the copy: they stay in their own buckets.
+The migrations are for a copy that is older than the API. On a new server, first do steps 1 and 2 of
+[The first start](#the-first-start). The pictures are not in the copy: they stay in their own
+buckets.
 
 ## Terraform
 
