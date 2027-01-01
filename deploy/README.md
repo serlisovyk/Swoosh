@@ -84,7 +84,7 @@ because nobody but you signed it.
 ## Server from scratch
 
 `ansible/server.yml` turns a bare Ubuntu 24.04 into the server: the user `swoosh`, SSH by key only,
-the firewall, security updates with a reboot at night, swap, Docker, the files of this folder in
+the firewall, security updates with a reboot at night, Docker, the files of this folder in
 `/opt/swoosh` and the nightly renewal of the certificate. What it sets is changed there, not on the
 server: the next run takes a change by hand back.
 
@@ -143,11 +143,12 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
 1. Take the certificate before nginx starts, while port 80 is free:
 
    ```bash
-   docker compose run --rm -p 80:80 certbot certonly --standalone -d <API_DOMAIN> -m <your email> --agree-tos
+   docker compose run --rm -p 80:80 certbot certonly --standalone -d <API_DOMAIN>
    ```
 
-   It lasts 90 days. Cron renews it every night through the running nginx; `journalctl -t certbot`
-   shows how that went.
+   It asks for an email, which may stay empty, and for a yes to the terms. The certificate lasts 90
+   days. Cron renews it every night through the running nginx; `journalctl -t certbot` shows how
+   that went.
 
 2. Create the tables and start everything:
 

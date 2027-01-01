@@ -30,7 +30,7 @@ listed in the task.
 - `unattended-upgrades`, with a reboot at 04:30 when an update needs one.
 - On the first run every package is updated, with a reboot when one is needed: the image of the host
   was from April 2024.
-- 2 GB of swap, also after a reboot.
+- No swap: the image of the host comes with 2 GB of it.
 - `docker.io`, `docker-compose-v2` and `cron` from Ubuntu; `swoosh` is in the group `docker`.
 - `/opt/swoosh`: `docker-compose.yml`, `nginx/` and `.env`. `.env` has the mode 0600, and its task
   prints nothing, also with `--diff`.
