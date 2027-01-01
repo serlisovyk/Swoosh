@@ -21,11 +21,16 @@ export function SelectField<Values extends FieldValues>({
 
   const chosenValue = typeof value === 'string' ? value : ''
 
+  function handleValueChange(nextValue: string) {
+    onChange(nextValue)
+    form.passOnEdit(field.name)
+  }
+
   return (
     <Select
       {...getControlProps(field)}
       value={chosenValue}
-      onValueChange={onChange}
+      onValueChange={handleValueChange}
       error={form.getError(field)}
       disabled={form.isDisabled}
     />

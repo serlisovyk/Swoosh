@@ -1,5 +1,13 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals'
-import { cleanup, render } from '@testing-library/react'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  jest,
+  test,
+} from '@jest/globals'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { installPopoverStubs } from '@ui/tests/utils/popover'
 import { getInput, mockTurnstile, press, type } from '../../tests/utils'
 import { FIELD_TYPE } from '../../constants'
 import type { PageValues } from '../../tests/types'
@@ -44,6 +52,8 @@ function renderForm(defaultValues?: PageValues) {
 }
 
 describe('A field that follows another one', () => {
+  beforeEach(installPopoverStubs)
+
   afterEach(cleanup)
 
   test('takes its value from the other one as it is typed', async () => {
@@ -59,6 +69,27 @@ describe('A field that follows another one', () => {
       title: 'Trail Running',
       address: 'trail-running',
     })
+  })
+
+  test('takes its value from a select as it is chosen', () => {
+    const fields: FormItem<PageValues>[] = [
+      {
+        type: FIELD_TYPE.SELECT,
+        name: 'title',
+        label: 'Title',
+        options: [{ value: 'Trail Running', label: 'Trail Running' }],
+      },
+      ...FIELDS.slice(1),
+    ]
+
+    render(
+      <Form fields={fields} submitLabel="Send" onSubmit={jest.fn<Submit>()} />,
+    )
+
+    fireEvent.click(screen.getByRole('combobox', { name: 'Title' }))
+    fireEvent.click(screen.getByRole('option', { name: 'Trail Running' }))
+
+    expect(getInput('Address').value).toBe('trail-running')
   })
 
   test('stays as the person wrote it', () => {
