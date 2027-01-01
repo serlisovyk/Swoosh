@@ -371,6 +371,11 @@ type AdminSearch {
   contactRequests: ContactRequestsPage!
 
   """
+  The first 5 accounts of buyers, without the staff, found by a part of the name or email, the newest first; null for a manager
+  """
+  customers: UsersPage
+
+  """
   The first 5 requests found by a part of the name, email or phone, the newest first; SPAM is left out
   """
   individualOrders: IndividualOrdersPage!
@@ -3333,7 +3338,7 @@ type Query {
   ): AdminReviewsPage!
 
   """
-  One text looked for in orders, requests, messages and products; for the manager and the administrator
+  One text looked for in orders, requests, messages, products and buyers; for the manager and the administrator
   """
   adminSearch(
     """What to look for, from 2 to 100 characters"""

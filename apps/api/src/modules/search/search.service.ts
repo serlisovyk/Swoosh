@@ -3,7 +3,12 @@ import type { Page } from '@/common/pagination'
 import { ProductsService, type Product } from '@/modules/catalog/products'
 import { ContactRequestsService } from '@/modules/forms/contact-requests'
 import { IndividualOrdersService } from '@/modules/forms/individual-orders'
-import { USER_ROLE, type UserRole } from '@/modules/identity/users'
+import {
+  USER_ROLE,
+  UsersService,
+  type User,
+  type UserRole,
+} from '@/modules/identity/users'
 import {
   OrderHistoryService,
   toOrderNumber,
@@ -19,20 +24,22 @@ export class SearchService {
     private readonly individualOrdersService: IndividualOrdersService,
     private readonly contactRequestsService: ContactRequestsService,
     private readonly productsService: ProductsService,
+    private readonly usersService: UsersService,
   ) {}
 
   async findForStaff(text: string, role: UserRole): Promise<AdminSearch> {
     const input = { ...SEARCH_GROUP_PAGE, search: text }
 
-    const [orders, individualOrders, contactRequests, products] =
+    const [orders, individualOrders, contactRequests, products, customers] =
       await Promise.all([
         this.orderHistoryService.findPage(input),
         this.individualOrdersService.findPage(input),
         this.contactRequestsService.findPage(input),
         this.findProducts(text, role),
+        this.findCustomers(text, role),
       ])
 
-    return { orders, individualOrders, contactRequests, products }
+    return { orders, individualOrders, contactRequests, products, customers }
   }
 
   async findForGuest(text: string): Promise<GuestSearch> {
@@ -64,6 +71,19 @@ export class SearchService {
     return this.productsService.findPage({
       ...SEARCH_GROUP_PAGE,
       search: text,
+    })
+  }
+
+  private async findCustomers(
+    text: string,
+    role: UserRole,
+  ): Promise<Page<User> | null> {
+    if (role !== USER_ROLE.ADMIN) return null
+
+    return this.usersService.findPage({
+      ...SEARCH_GROUP_PAGE,
+      search: text,
+      roles: [USER_ROLE.USER],
     })
   }
 }

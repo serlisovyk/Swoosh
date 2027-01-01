@@ -24,7 +24,7 @@ export class SearchResolver {
   @Roles(USER_ROLE.MANAGER, USER_ROLE.ADMIN)
   @Query(() => AdminSearch, {
     description:
-      'One text looked for in orders, requests, messages and products; for the manager and the administrator',
+      'One text looked for in orders, requests, messages, products and buyers; for the manager and the administrator',
   })
   adminSearch(
     @CurrentUser() { role }: User,

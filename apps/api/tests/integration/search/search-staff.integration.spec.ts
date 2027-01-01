@@ -11,6 +11,7 @@ import {
 } from '@jest/globals'
 import { DatabaseService } from '@/common/database'
 import { ProductsService } from '@/modules/catalog/products'
+import { UsersService } from '@/modules/identity/users'
 import { askAs, registerCustomer } from '@tests/support/utils/account.utils'
 import { refusal } from '@tests/support/utils/answers.utils'
 import { acceptCaptcha } from '@tests/support/utils/captcha.utils'
@@ -34,6 +35,7 @@ const ADMIN_SEARCH = `query ($text: String!) {
     individualOrders { total items { id } }
     contactRequests { total items { id } }
     products { total items { name } }
+    customers { total items { email } }
   }
 }`
 
@@ -47,6 +49,7 @@ function found(groups: object): object {
         individualOrders: NOTHING,
         contactRequests: NOTHING,
         products: NOTHING,
+        customers: NOTHING,
         ...groups,
       },
     },
@@ -197,6 +200,19 @@ describe('the search of the staff across the sections', () => {
     )
   })
 
+  test('finds buyers by a name or an email, without the staff', async () => {
+    await registerWithRole('USER')
+    await registerWithRole('MANAGER')
+    await database.db.$client.query(
+      `update users set name = 'Jane Roe' where email <> 'admin@example.com'`,
+    )
+    const buyers = { total: 1, items: [{ email: 'user@example.com' }] }
+
+    expect(await search('roe')).toMatchObject(found({ customers: buyers }))
+    expect(await search('user@exa')).toMatchObject(found({ customers: buyers }))
+    expect(await search('manager@exa')).toMatchObject(found({}))
+  })
+
   test('gives the first five of a group and counts all', async () => {
     const newestFirst: string[] = []
 
@@ -226,17 +242,23 @@ describe('the search of the staff across the sections', () => {
     expect(await search('roe')).toMatchObject(found({}))
   })
 
-  test('closes the products to a manager and does not search them', async () => {
+  test('closes products and customers to a manager and does not search them', async () => {
     const manager = await registerWithRole('MANAGER')
     const written = await sendContactRequest('Air Max')
     const findProducts = jest.spyOn(ProductsService.prototype, 'findPage')
+    const findUsers = jest.spyOn(UsersService.prototype, 'findPage')
 
     const body = await search('air max', manager)
 
     expect(body).toMatchObject(
-      found({ contactRequests: only(written), products: null }),
+      found({
+        contactRequests: only(written),
+        products: null,
+        customers: null,
+      }),
     )
     expect(findProducts).not.toHaveBeenCalled()
+    expect(findUsers).not.toHaveBeenCalled()
   })
 
   test('refuses a guest and a buyer', async () => {
