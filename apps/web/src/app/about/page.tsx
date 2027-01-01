@@ -1,12 +1,14 @@
-import { SITE_PAGE_TEXTS } from '@swoosh/shared'
+import { SITE_PAGE } from '@swoosh/shared'
 import { AboutScreen } from '@/features/about'
 import { ROUTES } from '@/shared/config'
+import { getPageTexts } from '@/shared/page-titles'
 import { createPageMetadata } from '@/shared/utils'
 
-export const metadata = createPageMetadata({
-  ...SITE_PAGE_TEXTS.ABOUT,
-  path: ROUTES.ABOUT,
-})
+export async function generateMetadata() {
+  const texts = await getPageTexts(SITE_PAGE.ABOUT)
+
+  return createPageMetadata({ ...texts, path: ROUTES.ABOUT })
+}
 
 export default function AboutPage() {
   return <AboutScreen />

@@ -1,12 +1,14 @@
-import { SITE_PAGE_TEXTS } from '@swoosh/shared'
+import { SITE_PAGE } from '@swoosh/shared'
 import { DeliveryScreen } from '@/features/delivery'
 import { ROUTES } from '@/shared/config'
+import { getPageTexts } from '@/shared/page-titles'
 import { createPageMetadata } from '@/shared/utils'
 
-export const metadata = createPageMetadata({
-  ...SITE_PAGE_TEXTS.DELIVERY,
-  path: ROUTES.DELIVERY,
-})
+export async function generateMetadata() {
+  const texts = await getPageTexts(SITE_PAGE.DELIVERY)
+
+  return createPageMetadata({ ...texts, path: ROUTES.DELIVERY })
+}
 
 export default function DeliveryPage() {
   return <DeliveryScreen />

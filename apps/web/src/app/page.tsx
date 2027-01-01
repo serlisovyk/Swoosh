@@ -1,13 +1,18 @@
-import { SHOP_NAME, SITE_PAGE_TEXTS } from '@swoosh/shared'
+import { SHOP_NAME, SITE_PAGE } from '@swoosh/shared'
 import { HomeScreen } from '@/features/home'
 import { ROUTES } from '@/shared/config'
+import { getPageTexts } from '@/shared/page-titles'
 import { createPageMetadata } from '@/shared/utils'
 
-export const metadata = createPageMetadata({
-  ...SITE_PAGE_TEXTS.HOME,
-  title: { absolute: `${SHOP_NAME} | ${SITE_PAGE_TEXTS.HOME.title}` },
-  path: ROUTES.HOME,
-})
+export async function generateMetadata() {
+  const { title, description } = await getPageTexts(SITE_PAGE.HOME)
+
+  return createPageMetadata({
+    title: { absolute: `${SHOP_NAME} | ${title}` },
+    description,
+    path: ROUTES.HOME,
+  })
+}
 
 export default function HomePage() {
   return <HomeScreen />
