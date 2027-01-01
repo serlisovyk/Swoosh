@@ -212,7 +212,7 @@ playbook, and before the push when the new API needs it. After a change of the n
 A push of `main` is a release. When the checks are green, GitHub Actions builds the image, keeps it
 in its registry under the number of the commit, and calls `deploy.sh` on the server. The script
 makes a copy of the database, applies the migrations while the earlier version still works, starts
-the new one and waits for its `/health`. The API is away for a second or two.
+the new one and waits for its `/health`. The API is away for a few seconds.
 
 On any error the earlier version stays or comes back, the run on GitHub is red, and GitHub sends a
 letter. A push that comes during a deploy waits for its end.
@@ -227,8 +227,9 @@ earlier commit: one with a green "Deploy of the API" in the list of runs.
 The database does not go back with it: a migration that was applied stays. The next push of `main`
 brings the newest version again.
 
-GitHub may make the first image private, and then the server can not pull it: open the package
-`swoosh-api`, Package settings, Change visibility, Public, and start the failed job again.
+The very first image creates the package `swoosh-api` on GitHub, and the registry may refuse it with
+`denied`: start the failed job again. The server pulls only a public package; its visibility is in
+Package settings.
 
 ## Copies of the database
 

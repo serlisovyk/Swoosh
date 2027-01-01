@@ -25,7 +25,7 @@ Rejected:
 - The image sent over SSH, as by hand before: no earlier versions to go back to.
 - A program on the server that looks for new images, such as Watchtower: it knows nothing about the
   migrations and the copy of the database.
-- Two copies of the API for an update without a pause: twice the memory for a second or two.
+- Two copies of the API for an update without a pause: twice the memory for a few seconds.
 
 ## Consequences
 
