@@ -1,6 +1,6 @@
 # The home page of the panel (MY-1026)
 
-Date: 2027-01-01 · Status: proposed
+Date: 2027-01-01 · Status: approved
 
 Ends stage 23, the last one of the [admin panel](2026-12-27-admin-panel-design.md). The numbers and
 their rules are in [MY-1025](2027-01-01-statistics-design.md). **[author]** marks a decision of the
