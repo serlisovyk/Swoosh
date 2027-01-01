@@ -21,6 +21,7 @@ apps/admin/src/shared/graphql/generated.ts
 
 .env*
 !.env.example
+!.env.*.example
 
 .DS_Store
 

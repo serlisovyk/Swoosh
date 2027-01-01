@@ -110,7 +110,7 @@
 
     - name: Copy the settings
       ansible.builtin.copy:
-        src: ../.env
+        src: ../.env.production
         dest: '{{ app_folder }}/.env'
         owner: swoosh
         group: swoosh

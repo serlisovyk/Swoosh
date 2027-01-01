@@ -8,7 +8,8 @@ by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
 | `docker-compose.yml`          | nginx, the API, PostgreSQL, and certbot when called                                          |
 | `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
-| `.env.example`                | Describes the settings; `.env` with the real values stays out of git                         |
+| `.env.example`                | Describes the settings of the server and of a trial; the real values stay out of git         |
+| `.env.terraform.example`      | Describes the keys of Terraform; the real values stay out of git                             |
 | `docker-compose.dev.yml`      | Only for development: the databases and the file storage                                     |
 | `ansible/`                    | Turns a bare Ubuntu into the server                                                          |
 | `seaweedfs.dev.json`          | Only for development: the access keys of SeaweedFS, the local S3 storage, and what is public |
@@ -18,8 +19,8 @@ network alone.
 
 ## Settings
 
-Create `.env` next to `.env.example`, which describes every variable. A value with `$` or `#` goes
-in single quotes, or Compose changes it.
+Create `.env.production` next to `.env.example`, which describes every variable. The playbook copies
+it to the server as `.env`. A value with `$` or `#` goes in single quotes, or Compose changes it.
 
 `PORT`, `TRUST_PROXY` and `DATABASE_URL` are set in `docker-compose.yml`.
 
@@ -31,8 +32,9 @@ Ports 80 and 443 must be free. Build the image in the root of the repository:
 docker build -f apps/api/Dockerfile -t swoosh-api .
 ```
 
-Fill `.env` with these values. The keys of outside services are made up: the API starts, but
-letters, payments and files do not work.
+Create `.env` with these values: Compose reads it here, and `.env.production` keeps the real ones.
+The keys of outside services are made up: the API starts, but letters, payments and files do not
+work.
 
 ```dotenv
 API_IMAGE=swoosh-api
@@ -114,7 +116,7 @@ Then open the terminal again.
 
 1. Rent it with Ubuntu 24.04 and your public key for `root`, and lead `API_DOMAIN` to its address in
    `terraform/cloudflare.tf`.
-2. Fill `.env`, see [Settings](#settings), with `API_IMAGE=swoosh-api:1`.
+2. Fill `.env.production`, see [Settings](#settings), with `API_IMAGE=swoosh-api:1`.
 3. Run the playbook in WSL, in `deploy/ansible/`. The first two commands keep the passphrase of the
    key, or Ansible can not use it:
 
@@ -176,15 +178,16 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
 ```bash
 docker compose ps            # what runs and whether it is healthy
 docker compose logs -f api   # the log of the API
-docker compose up -d --wait  # apply a change of .env, after a run of the playbook
+docker compose up -d --wait  # apply changed settings, after a run of the playbook
 docker compose down          # stop everything, the data stays
 ```
 
 After a change of the nginx file, run the playbook, then
 `docker compose up -d --force-recreate nginx`.
 
-To update the API, send the new image with its own tag, write the tag into `API_IMAGE` of `.env` on
-your computer and run the playbook. Then, on the server, apply the migrations and start it:
+To update the API, send the new image with its own tag, write the tag into `API_IMAGE` of
+`.env.production` on your computer and run the playbook. Then, on the server, apply the migrations
+and start it:
 
 ```bash
 docker compose run --rm api node node_modules/drizzle-kit/bin.js migrate
@@ -209,16 +212,16 @@ for Terraform.
 | `variables.tf`  | The ids of the account and the zone                                  |
 | `backend.tf`    | Where the state lies: the R2 bucket `swoosh-terraform`, made by hand |
 | `versions.tf`   | The versions of Terraform and of the Cloudflare provider             |
-| `.env.example`  | Describes the keys; `.env` with the real values stays out of git     |
 
-Install Terraform 1.17 and create `.env` next to `.env.example`. Then, in Bash, in
-`deploy/terraform/`:
+Install Terraform 1.17 and create `.env.terraform` next to `.env.terraform.example`, apart from the
+settings of the server: these keys rule the DNS and the buckets, and the server must not have them.
+Then, in Bash, in `deploy/terraform/`:
 
 ```bash
-set -a; . <(tr -d '\r' < .env); set +a   # the keys, for this terminal only
-terraform init                            # once, and after a change of the versions
-terraform plan                            # what would change; changes nothing
-terraform apply                           # shows the plan again and asks before it changes anything
+set -a; . <(tr -d '\r' < ../.env.terraform); set +a   # the keys, for this terminal only
+terraform init                                        # once, and after a change of the versions
+terraform plan                                        # what would change; changes nothing
+terraform apply                                       # shows the plan again and asks before it changes anything
 ```
 
 Read the whole plan before you answer `yes`. `-` removes and `-/+` removes and creates again:
