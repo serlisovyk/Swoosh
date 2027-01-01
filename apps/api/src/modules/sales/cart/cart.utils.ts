@@ -43,10 +43,7 @@ export function toOwnerCondition(owner: CartOwner): SQL {
   return eq(carts.tokenHash, owner.tokenHash)
 }
 
-export function toMaxQuantity({
-  stock,
-  isWithdrawn,
-}: Pick<SizeWithProduct, 'stock' | 'isWithdrawn'>): number {
+export function toMaxQuantity({ stock, isWithdrawn }: SizeWithProduct): number {
   if (isWithdrawn) return 0
 
   return Math.min(stock, CART_ITEM_QUANTITY_MAX)
@@ -140,7 +137,7 @@ export function withPromoCode(
 function toCartItem(size: SizeWithProduct, quantity: number): CartItem {
   const { id, stock, isWithdrawn, ...shown } = size
 
-  const maxQuantity = toMaxQuantity({ stock, isWithdrawn })
+  const maxQuantity = toMaxQuantity(size)
 
   return {
     ...shown,

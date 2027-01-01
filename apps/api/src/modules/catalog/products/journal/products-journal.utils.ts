@@ -5,14 +5,18 @@ import {
   type JournalChangeRecord,
   type NewJournalEntry,
 } from '@/modules/platform/journal'
-import type { ProductInput, StockChangeInput } from '../products.input'
+import type { StockChangeInput } from '../products.input'
 import type { ColorSizeRow, PhotoRow, ProductSizeRows } from '../products.types'
 import { JOURNAL_VALUE_COLUMNS } from './products-journal.constants'
-import type { ProductSnapshot, SizeStockChange } from './products-journal.types'
+import type {
+  CreatedProduct,
+  ProductSnapshot,
+  SizeStockChange,
+} from './products-journal.types'
 
 export function toCreationEntry(
   id: string,
-  { name, price, oldPrice }: Omit<ProductInput, 'colors'>,
+  { name, price, oldPrice }: CreatedProduct,
 ): NewJournalEntry {
   const prices = [
     { field: JOURNAL_FIELD.PRICE, before: null, after: toText(price) },

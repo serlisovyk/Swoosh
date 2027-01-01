@@ -15,6 +15,7 @@ import type {
   AccountReview,
   DemoAccounts,
   DemoData,
+  MissingReview,
   PersonSeed,
   ReadPicture,
 } from './demo-data.types'
@@ -135,7 +136,7 @@ async function seedAccountReviews(
     app,
     seeds.map(({ product }) => product),
   )
-  const missing: { seed: AccountReview; product: Product }[] = []
+  const missing: MissingReview[] = []
   const unordered: Product[] = []
 
   for (const seed of seeds) {

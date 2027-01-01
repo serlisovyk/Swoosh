@@ -22,7 +22,7 @@ import {
   IMAGE_SIGNATURE_LENGTH,
   OWNER_UNUSED_FILES_MAX,
 } from './uploads.constants'
-import type { FileRow, NewFileRow } from './uploads.types'
+import type { FileObject, FileRow, NewFileRow } from './uploads.types'
 
 @Injectable()
 export class UploadsService {
@@ -195,10 +195,7 @@ export class UploadsService {
     }
   }
 
-  private async removeObjects({
-    key,
-    isPrivate,
-  }: Pick<FileRow, 'key' | 'isPrivate'>): Promise<void> {
+  private async removeObjects({ key, isPrivate }: FileObject): Promise<void> {
     await this.storageService.remove(toUploadKey(key), isPrivate)
     await this.storageService.remove(toFileKey(key), isPrivate)
   }

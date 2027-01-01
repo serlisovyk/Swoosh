@@ -1,10 +1,7 @@
-import type { USER_ROLE } from '@/modules/identity/users'
+import type { USER_ROLE, UserRole } from '@/modules/identity/users'
 import type { staffInvitations } from './staff.tables'
 
-export type StaffRole = Exclude<
-  (typeof USER_ROLE)[keyof typeof USER_ROLE],
-  typeof USER_ROLE.USER
->
+export type StaffRole = Exclude<UserRole, typeof USER_ROLE.USER>
 
 export type NewInvitationRow = typeof staffInvitations.$inferInsert
 

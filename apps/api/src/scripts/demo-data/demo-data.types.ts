@@ -111,6 +111,11 @@ export interface AccountReview extends ReviewSeed {
   isPublished: boolean
 }
 
+export interface MissingReview {
+  seed: AccountReview
+  product: Product
+}
+
 export interface OrderRequest {
   user: User
   person: PersonSeed

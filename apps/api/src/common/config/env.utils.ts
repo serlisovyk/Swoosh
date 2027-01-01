@@ -1,5 +1,4 @@
 import type { ValidationArguments } from 'class-validator'
-import type { EnvSchema } from './config.schema'
 import {
   BASE_URL_TRAILING_SLASHES_PATTERN,
   DATABASE_PROTOCOLS,
@@ -7,6 +6,7 @@ import {
   WHOLE_NUMBER_PATTERN,
   URL_PROTOCOLS,
 } from './config.constants'
+import type { StripeSettings, TelegramSettings } from './config.types'
 
 export function isAnotherBucket(
   value: unknown,
@@ -19,10 +19,7 @@ export function isStripeNeeded({
   NODE_ENV: nodeEnv,
   STRIPE_SECRET_KEY: secretKey,
   STRIPE_WEBHOOK_SECRET: webhookSecret,
-}: Pick<
-  EnvSchema,
-  'NODE_ENV' | 'STRIPE_SECRET_KEY' | 'STRIPE_WEBHOOK_SECRET'
->): boolean {
+}: StripeSettings): boolean {
   return (
     nodeEnv === NODE_ENV.PRODUCTION ||
     secretKey !== undefined ||
@@ -33,7 +30,7 @@ export function isStripeNeeded({
 export function isTelegramNeeded({
   TELEGRAM_BOT_TOKEN: botToken,
   TELEGRAM_CHAT_ID: chatId,
-}: Pick<EnvSchema, 'TELEGRAM_BOT_TOKEN' | 'TELEGRAM_CHAT_ID'>): boolean {
+}: TelegramSettings): boolean {
   return botToken !== undefined || chatId !== undefined
 }
 

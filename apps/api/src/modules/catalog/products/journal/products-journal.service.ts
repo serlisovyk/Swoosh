@@ -4,14 +4,14 @@ import { CategoriesService } from '@/modules/catalog/categories'
 import type { User } from '@/modules/identity/users'
 import { JournalService } from '@/modules/platform/journal'
 import { ProductsRepository } from '../products.repository'
-import type { ProductInput, StockChangeInput } from '../products.input'
+import type { StockChangeInput } from '../products.input'
 import { ProductPhotosRepository } from '../photos'
 import {
   toCreationEntry,
   toChangeEntry,
   toStockEntries,
 } from './products-journal.utils'
-import type { ProductSnapshot } from './products-journal.types'
+import type { CreatedProduct, ProductSnapshot } from './products-journal.types'
 
 @Injectable()
 export class ProductsJournalService {
@@ -44,7 +44,7 @@ export class ProductsJournalService {
 
   recordCreation(
     id: string,
-    input: Omit<ProductInput, 'colors'>,
+    input: CreatedProduct,
     author: User | null,
     transaction: Transaction,
   ): Promise<void> {

@@ -24,6 +24,7 @@ import {
   PAYMENT_SESSION_STATUS,
 } from './payments.constants'
 import type {
+  CheckoutSession,
   ReservedPayment,
   RefundAttempt,
   StripeRefundStatus,
@@ -122,7 +123,7 @@ export function toStripeAddress(
 }
 
 export function toPaymentIntentId(
-  intent: string | { id: string } | null,
+  intent: CheckoutSession['payment_intent'],
 ): string | null {
   if (!intent) return null
 
