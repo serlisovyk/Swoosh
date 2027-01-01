@@ -7,7 +7,7 @@ export function RecordContacts({ name, email, phone }: RecordContactsProps) {
 
   return (
     <>
-      <p>{name}</p>
+      {name && <p>{name}</p>}
       <AppLink href={`mailto:${address}`} className={styles.link}>
         {email}
       </AppLink>

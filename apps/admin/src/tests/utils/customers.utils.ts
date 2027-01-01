@@ -32,18 +32,43 @@ export function createCustomersAnswer(
   return { data: { users: { __typename: 'UsersPage', total, items } } }
 }
 
+export function createCustomerAnswer(overrides: Record<string, unknown> = {}) {
+  const customer = {
+    __typename: 'Customer',
+    id: 'anna',
+    name: 'Anna Smith',
+    email: 'anna@example.com',
+    phone: '5550100',
+    role: UserRole.USER,
+    emailConfirmedAt: new Date('2026-11-03T10:00:00').toISOString(),
+    createdAt: REGISTERED_AT,
+    orderCount: 3,
+    leftOutOrderCount: 0,
+    orderTotal: 27_800,
+    ...overrides,
+  }
+
+  return { data: { customer } }
+}
+
 export function stubCustomersApi(role: UserRole | null = UserRole.ADMIN) {
   const api = stubApi()
 
   const list = jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
 
+  const customer =
+    jest.fn<(variables: unknown) => ApiAnswer | Promise<ApiAnswer>>()
+
   list.mockReturnValue(createCustomersAnswer())
+  customer.mockReturnValue(createCustomerAnswer())
   api.answer.mockImplementation((operationName, variables) => {
     if (operationName === 'CurrentUser') {
       if (!role) return createRefusal('UNAUTHORIZED')
 
       return createUserAnswer(role)
     }
+
+    if (operationName === 'Customer') return customer(variables)
 
     return list(variables)
   })
@@ -52,5 +77,5 @@ export function stubCustomersApi(role: UserRole | null = UserRole.ADMIN) {
     return api.request.mock.calls.map(([call]) => call.operationName)
   }
 
-  return { ...api, list, getOperationNames }
+  return { ...api, list, customer, getOperationNames }
 }

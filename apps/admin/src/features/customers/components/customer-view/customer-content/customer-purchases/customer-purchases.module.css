@@ -1,0 +1,20 @@
+.numbers {
+  --numbers-gap: 4px;
+  --line-gap: 16px;
+
+  display: grid;
+  gap: var(--numbers-gap);
+  justify-self: stretch;
+  margin: 0;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--line-gap);
+}
+
+.value {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}

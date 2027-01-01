@@ -44,7 +44,7 @@ describe('createRoutes for the section of customers', () => {
     ).toBeDefined()
   })
 
-  test.each(['/customers'])(
+  test.each(['/customers', '/customers/anna'])(
     'closes %s to a manager without a request',
     async (address) => {
       const api = stubCustomersApi(UserRole.MANAGER)
@@ -59,7 +59,7 @@ describe('createRoutes for the section of customers', () => {
     },
   )
 
-  test.each(['/customers'])(
+  test.each(['/customers', '/customers/anna'])(
     'closes %s to a guest without a request',
     async (address) => {
       const api = stubCustomersApi(null)

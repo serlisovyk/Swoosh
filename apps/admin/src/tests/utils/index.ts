@@ -196,6 +196,7 @@ export {
 } from './shop-details.utils'
 export {
   BUYER,
+  createCustomerAnswer,
   createCustomersAnswer,
   createListedCustomer,
   NAMELESS_BUYER,

@@ -1,1 +1,7 @@
-export type { CustomerCellProps, CustomerRow } from './customers.types'
+export type {
+  CustomerCellProps,
+  CustomerData,
+  CustomerPartProps,
+  CustomerRow,
+  CustomerViewProps,
+} from './customers.types'

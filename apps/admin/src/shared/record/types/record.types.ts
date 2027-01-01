@@ -23,7 +23,7 @@ export interface RecordColumnsProps {
 }
 
 export interface RecordContactsProps {
-  name: string
+  name?: string | undefined
   email: string
   phone?: string | undefined
 }
