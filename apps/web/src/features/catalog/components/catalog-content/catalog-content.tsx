@@ -38,7 +38,9 @@ export async function CatalogContent({
 
   const input = toProductsInput(address, category?.id)
 
-  const products = categories && (await getProducts(input))
+  let products
+
+  if (categories) products = await getProducts(input)
 
   const shownAddress = { ...address, category: category?.slug }
   const options = filters && toFilterOptions(filters, shownAddress, category)

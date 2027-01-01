@@ -19,9 +19,8 @@ async function showFailure(client: ApolloClient, error: unknown) {
 
   const isShortOfStock = Boolean(fields?.quantity)
 
-  const failureText = isShortOfStock
-    ? NOT_ENOUGH_STOCK_MESSAGE
-    : (CART_FAILURE_MESSAGES[code] ?? message)
+  const codeText = CART_FAILURE_MESSAGES[code] ?? message
+  const failureText = isShortOfStock ? NOT_ENOUGH_STOCK_MESSAGE : codeText
 
   toast.error(failureText)
 

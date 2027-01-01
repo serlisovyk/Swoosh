@@ -20,7 +20,9 @@ export function useUploadReviewPhotoMutation(productId: string) {
 
       const upload = data?.createReviewUpload
 
-      const isStored = upload && (await putFile(upload.url, file))
+      if (!upload) return { failure: PHOTO_NOT_STORED_MESSAGE }
+
+      const isStored = await putFile(upload.url, file)
 
       if (!isStored) return { failure: PHOTO_NOT_STORED_MESSAGE }
 
