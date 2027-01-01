@@ -2,10 +2,17 @@
 
 The admin panel of Swoosh Store: React and Vite, with React Compiler, React Router and Apollo
 Client. A manager or an administrator signs in; a buyer is told that they have no access. The menu
-lists the sections that are built, on a narrow screen behind a button. So far that is the orders: a
-table with tabs by status, a search, filters, sorting and pages, all kept in the address. A row
-opens the page of the order: the pairs and the sums, the buyer, the delivery, the payment and a note
-of the staff. The way back leads to the same list.
+lists the sections, on a narrow screen behind a button.
+
+The panel opens on "Home". "Needs attention" counts the orders to send, the refunds that failed, the
+reviews to check, the new requests and, for an administrator, the products sold out or running low;
+each line opens its list with the filter already chosen. "How the shop is doing" shows revenue,
+orders and requests of the last 7, 30 or 90 days, each compared with the days before, as a chart
+with a bar for a day and as a table. Days are in UTC.
+
+The orders are a table with tabs by status, a search, filters, sorting and pages, all kept in the
+address. A row opens the page of the order: the pairs and the sums, the buyer, the delivery, the
+payment and a note of the staff. The way back leads to the same list.
 
 The page of an order marks it as sent, or ready for pickup, completes and cancels it, and for an
 administrator returns the money of an order paid online. Each action asks first and can not be
@@ -161,11 +168,11 @@ A taken port is an error for `dev` and `preview`.
 
 ## Browser Tests
 
-The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: an order
-placed on the storefront is sent and completed here, a request sent there is handled and is told of
-by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
-created, printed, sold, taken off sale and copied, a promo code is made, used on the site and
-switched off, the price of the courier is changed and a pickup shop is closed, a person is invited
-to the staff and a manager loses the access, a buyer is found and their order is opened, and both
-files of CSV are downloaded. They build the panel and serve it on port 5210. How to run them:
-[the storefront](../web/README.md).
+The tests of the panel in a browser lie with those of the storefront, in `apps/web/e2e`: the home
+page is read and its lines are followed, an order placed on the storefront is sent and completed
+here, a request sent there is handled and is told of by the bell, a category is made, moved and
+deleted, pairs are added to a product, a product is created, printed, sold, taken off sale and
+copied, a promo code is made, used on the site and switched off, the price of the courier is changed
+and a pickup shop is closed, a person is invited to the staff and a manager loses the access, a
+buyer is found and their order is opened, and both files of CSV are downloaded. They build the panel
+and serve it on port 5210. How to run them: [the storefront](../web/README.md).

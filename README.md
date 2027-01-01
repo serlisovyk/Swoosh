@@ -32,6 +32,8 @@ is online too. The storefront shows no products until the catalog is entered the
   payments and reviews
 - Metadata, schema.org data, a sitemap and `llms.txt` for search engines and link previews
 - A responsive layout, keyboard support, and axe and Lighthouse checks on every push
+- An admin panel for the staff: a home page with what waits and charts of the sales, orders and
+  requests, the catalog, and a journal of changes
 
 ## 🧰 Tech Stack
 
@@ -40,6 +42,7 @@ is online too. The storefront shows no products until the catalog is entered the
 - Next.js 16 with the App Router, React 19 with the React Compiler, Apollo Client, GraphQL Code
   Generator, React Hook Form
 - An own component library on CSS Modules, with Storybook; no UI kit
+- Recharts for the charts of the admin panel
 - Stripe Checkout, Resend and React Email, Telegraf, Cloudflare Turnstile
 - S3 file storage: Cloudflare R2, SeaweedFS in development; pictures by sharp
 - Jest, Testing Library, Playwright, axe, Lighthouse, size-limit

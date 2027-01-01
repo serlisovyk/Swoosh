@@ -70,6 +70,7 @@ without being asked; the author confirms it.
 - [The admin panel is hosted on Vercel](2026-12-31-admin-on-vercel.md)
 - [The text of an article is drawn by one component of `@swoosh/ui`](2026-12-31-article-text-in-ui.md)
 - [A sale counts kept orders, and its day starts at midnight UTC](2027-01-01-kept-orders-and-days.md)
+- [The charts of the admin panel are drawn by Recharts](2027-01-01-recharts-for-charts.md)
 - [Ansible sets up the server](2027-01-01-ansible.md)
 - [A script on the server copies the database to R2 every night](2027-01-01-database-copies.md)
 - [A push of `main` deploys the API](2027-01-01-automatic-deploy.md)

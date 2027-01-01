@@ -29,6 +29,7 @@ still planned.
 | Admin routes      | React Router 8, routes as an object                  | in place |
 | Components        | `@swoosh/ui`: own components, CSS Modules, Storybook | in place |
 | Icons             | `lucide-react`, used only inside `@swoosh/ui`        | in place |
+| Charts            | Recharts, used in one folder of the admin panel      | in place |
 | Font              | IBM Plex Sans, files in `@swoosh/ui`                 | in place |
 | Accessibility     | `axe-core` in the tests of `@swoosh/ui`              | in place |
 | Browser tests     | Playwright in Chromium, with axe                     | in place |
