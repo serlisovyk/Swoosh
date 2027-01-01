@@ -31,10 +31,6 @@ function type(text: string) {
   fireEvent.change(getSearch(), { target: { value: text } })
 }
 
-function pause(milliseconds: number) {
-  return act(() => new Promise((done) => setTimeout(done, milliseconds)))
-}
-
 function choose(select: string, option: string) {
   fireEvent.click(screen.getByRole('combobox', { name: select }))
   const list = within(screen.getByRole('listbox', { name: select }))
@@ -67,6 +63,7 @@ describe('OrderList and its address', () => {
 
   afterEach(() => {
     cleanup()
+    jest.useRealTimers()
     jest.restoreAllMocks()
   })
 
@@ -183,6 +180,8 @@ describe('OrderList and its address', () => {
   })
 
   test('searches once after the last key, without a step of history', async () => {
+    jest.useFakeTimers({ advanceTimers: true })
+
     const api = stubOrdersApi(createOrdersAnswer({ total: 100 }))
 
     const { router } = renderPanel('/orders?status=completed')
@@ -193,11 +192,11 @@ describe('OrderList and its address', () => {
     api.orders.mockClear()
 
     type('a')
-    await pause(200)
+    await act(() => jest.advanceTimersByTimeAsync(200))
     type('an')
-    await pause(200)
+    await act(() => jest.advanceTimersByTimeAsync(200))
     type('ann ')
-    await pause(200)
+    await act(() => jest.advanceTimersByTimeAsync(200))
 
     expect(api.orders).not.toHaveBeenCalled()
 

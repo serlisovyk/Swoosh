@@ -52,6 +52,7 @@ describe('StockEditor saving', () => {
 
   afterEach(async () => {
     cleanup()
+    jest.useRealTimers()
     jest.restoreAllMocks()
     await forgetGuestView()
   })
@@ -92,6 +93,8 @@ describe('StockEditor saving', () => {
   })
 
   test('sends nothing without a change and only once while it saves', async () => {
+    jest.useFakeTimers({ advanceTimers: true })
+
     const api = stubProductsApi()
     api.change.mockReturnValue(new Promise(() => {}))
 
@@ -115,7 +118,7 @@ describe('StockEditor saving', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'Add one to Black, size 41' }),
     )
-    await act(() => new Promise((done) => setTimeout(done)))
+    await act(() => jest.advanceTimersByTimeAsync(0))
 
     expect(api.change).toHaveBeenCalledTimes(1)
     expect(getField('Black, size 41').readOnly).toBe(true)
@@ -218,6 +221,8 @@ describe('StockEditor saving', () => {
   })
 
   test('keeps waiting when a saving row is opened again', async () => {
+    jest.useFakeTimers({ advanceTimers: true })
+
     const api = stubProductsApi()
     api.change.mockReturnValue(new Promise(() => {}))
 
@@ -231,7 +236,7 @@ describe('StockEditor saving', () => {
     fireEvent.click(button)
     type('Black, size 42', '+1')
     pressSave()
-    await act(() => new Promise((done) => setTimeout(done)))
+    await act(() => jest.advanceTimersByTimeAsync(0))
 
     expect(api.change).toHaveBeenCalledTimes(1)
     expect(getField('Black, size 41').readOnly).toBe(true)

@@ -42,6 +42,7 @@ describe('OrderList', () => {
 
   afterEach(() => {
     cleanup()
+    jest.useRealTimers()
     jest.restoreAllMocks()
   })
 
@@ -193,6 +194,8 @@ describe('OrderList', () => {
   })
 
   test('does not let a late answer replace a newer one', async () => {
+    jest.useFakeTimers({ advanceTimers: true })
+
     const late = Promise.withResolvers<ReturnType<typeof createOrdersAnswer>>()
     const api = stubOrdersApi()
     api.orders.mockReturnValue(late.promise)
@@ -215,7 +218,7 @@ describe('OrderList', () => {
       )
       await late.promise
     })
-    await act(() => new Promise((done) => setTimeout(done)))
+    await act(() => jest.advanceTimersByTimeAsync(0))
 
     expect(getRows()).toHaveLength(1)
     expect(getRows()[0]?.textContent).toContain('10002')
