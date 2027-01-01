@@ -50,6 +50,10 @@ import {
 } from 'lucide-react'
 import { HandbagCheck } from './handbag-check.constants'
 
+export const ICON_SIZE = 20
+
+export const ICON_STROKE_WIDTH = 2
+
 export const ICONS = {
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,
@@ -101,6 +105,3 @@ export const ICONS = {
   users: Users,
   x: X,
 } as const
-
-export const ICON_SIZE = 20
-export const ICON_STROKE_WIDTH = 2

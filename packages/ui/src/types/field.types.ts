@@ -4,6 +4,11 @@ export type FieldVariant = 'box' | 'line'
 
 export type InputVariant = FieldVariant | 'dark'
 
+export type ControlAria = Pick<
+  ComponentPropsWithRef<'input'>,
+  'aria-invalid' | 'aria-describedby'
+>
+
 export interface FieldLook {
   label: string
   error?: string
@@ -22,8 +27,3 @@ export interface FieldErrorProps {
   inputId: string
   children: ReactNode
 }
-
-export type ControlAria = Pick<
-  ComponentPropsWithRef<'input'>,
-  'aria-invalid' | 'aria-describedby'
->

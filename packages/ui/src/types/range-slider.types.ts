@@ -1,9 +1,11 @@
+export type RangeSide = keyof RangeValue
+
+export type RangeFieldOptions = Omit<RangeFieldProps, 'label'>
+
 export interface RangeValue {
   from: number
   to: number
 }
-
-export type RangeSide = keyof RangeValue
 
 export interface RangeSliderProps {
   label: string
@@ -45,5 +47,3 @@ export interface RangeFieldProps {
   formatValue: RangeSliderProps['formatValue']
   onType: (draft: string) => void
 }
-
-export type RangeFieldOptions = Omit<RangeFieldProps, 'label'>

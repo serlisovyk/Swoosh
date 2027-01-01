@@ -12,10 +12,6 @@ import type { FIELD_TYPE } from '../constants'
 
 export type CodeMessages = Partial<Record<FieldErrorCode, string>>
 
-export interface RepeatedPassword {
-  password?: string
-}
-
 export type FieldType = (typeof FIELD_TYPE)[keyof typeof FIELD_TYPE]
 
 export type TextFieldType = typeof FIELD_TYPE.TEXT | typeof FIELD_TYPE.EMAIL
@@ -45,6 +41,14 @@ export type FormItem<Values extends FieldValues> =
   | FormGroup<Values>
   | ListFieldSchema<Values>
   | FormSubmit
+
+export type ContentOfValues<Values extends FieldValues> = (
+  values: Values | DeepPartial<Values>,
+) => ReactNode
+
+export interface RepeatedPassword {
+  password?: string
+}
 
 export interface BaseFieldSchema<Values extends FieldValues, Value> {
   name: FieldPathByValue<Values, Value | null | undefined>
@@ -165,10 +169,6 @@ export interface RatingFieldSchema<
   type: typeof FIELD_TYPE.RATING
   label: string
 }
-
-export type ContentOfValues<Values extends FieldValues> = (
-  values: Values | DeepPartial<Values>,
-) => ReactNode
 
 export interface FormContent<Values extends FieldValues> {
   type: typeof FIELD_TYPE.CONTENT
