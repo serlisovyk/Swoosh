@@ -63,7 +63,7 @@ src/
     forms/      fields and messages of the forms
     graphql/    types of the requests, generated
     layout/     header, footer, menu, search
-    session/    the signed-in user, guards of closed pages
+    session/    the signed-in user, the address to return to after sign-in
     ...         constants, hooks, styles, types, utils
   tests/        what the tests share
 e2e/            browser tests and Lighthouse
@@ -188,7 +188,8 @@ A failed run leaves a report with screenshots and traces:
 - Public data is read in server components by small cached functions; personal data and every change
   go from the browser straight to the API, so its limits and its cookie see the visitor and not the
   server of the site.
-- Closed pages are guarded in the app, not in a proxy.
+- Closed pages are guarded in the app, not in a proxy: the layout of the account renders them only
+  for a signed-in person.
 - There is no state manager: Apollo Client holds the data of the API, the address holds the filters.
 - A route in `app` only passes its parameters to a screen of a feature.
 
