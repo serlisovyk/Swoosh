@@ -158,8 +158,8 @@ own values in `jest.setup.ts` and do not read `.env`.
 
 ## 🐘 Database
 
-PostgreSQL 18 runs in Docker from `deploy/docker-compose.dev.yml`, on port 5433 of this computer.
-Its data stays in a volume between runs. With `.env` in place, run here:
+PostgreSQL 18 runs in Docker from `deploy/dev/docker-compose.dev.yml`, on port 5433 of this
+computer. Its data stays in a volume between runs. With `.env` in place, run here:
 
 ```bash
 pnpm db:up        # starts the databases and the file storage, waits until they are ready
@@ -182,12 +182,12 @@ read it and commit it. For SQL written by hand add `--custom`.
 
 The browser sends a file straight to an S3 storage; the API only signs the link and checks what
 arrived. In development the storage is [SeaweedFS](https://github.com/seaweedfs/seaweedfs) on port
-8334, started by `pnpm db:up`. `deploy/docker-compose.dev.yml` gives it the buckets `swoosh` and
+8334, started by `pnpm db:up`. `deploy/dev/docker-compose.dev.yml` gives it the buckets `swoosh` and
 `swoosh-private`, two more for the tests, and CORS for `http://localhost:3100`,
 `http://localhost:5200` and `http://localhost:5210`, the panel of the browser tests: other addresses
 of the front ends go to `-s3.allowedOrigins` there. The keys above and public reading of `files/` in
-`swoosh` are in `deploy/seaweedfs.dev.json`. Nothing of `swoosh-private` is public: the API gives
-signed links to it.
+`swoosh` are in `deploy/dev/seaweedfs.dev.json`. Nothing of `swoosh-private` is public: the API
+gives signed links to it.
 
 In production the bucket of `S3_BUCKET` needs the following. On Cloudflare R2 Terraform sets it, see
 [deploy](../../deploy/README.md#terraform); on AWS S3 it is set by hand.
