@@ -21,7 +21,7 @@
       ansible.posix.authorized_key:
         user: swoosh
         key: "{{ lookup('ansible.builtin.file', '~/.ssh/swoosh_deploy.pub') }}"
-        key_options: command="/opt/swoosh/deploy.sh",restrict
+        key_options: command="/opt/swoosh/scripts/deploy.sh",restrict
 
     - name: Let the user run everything with sudo
       ansible.builtin.copy:
@@ -115,14 +115,14 @@
         directory_mode: '0755'
       loop: [docker-compose.yml, nginx]
 
-    - name: Copy the scripts of the deploy and of the database copies
+    - name: Copy the scripts
       ansible.builtin.copy:
-        src: '../{{ item }}'
+        src: ../scripts
         dest: '{{ app_folder }}/'
         owner: swoosh
         group: swoosh
         mode: '0755'
-      loop: [deploy.sh, backup.sh]
+        directory_mode: '0755'
 
     - name: Copy the settings
       ansible.builtin.copy:
@@ -152,7 +152,7 @@
         user: swoosh
         hour: '2'
         minute: '17'
-        job: '{{ app_folder }}/backup.sh 2>&1 | logger -t backup'
+        job: '{{ app_folder }}/scripts/backup.sh 2>&1 | logger -t backup'
 
     # sshd takes the first value it finds, so this file has to come before the one of the host.
     - name: Close SSH for root and for passwords

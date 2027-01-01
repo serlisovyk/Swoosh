@@ -10,8 +10,8 @@ hand. It fell behind them on the first day, and a step such as a migration is ea
 ## Decision
 
 After the green checks of `main` GitHub Actions builds the image, keeps it in GitHub Packages under
-the number of the commit and calls `deploy/deploy.sh` on the server over SSH. An error leaves the
-earlier version running.
+the number of the commit and calls `deploy/scripts/deploy.sh` on the server over SSH. An error
+leaves the earlier version running.
 
 - Every push is deployed, one that changes only documents too. A list of folders to skip could miss
   one, and then an old API stays with nobody told.

@@ -2,7 +2,7 @@
 # Sends a copy of the database to R2. A failure is told in the Telegram chat of the shop.
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 setting() {
   sed -n "s/^$1=//p" .env | tr -d "'\"\r"

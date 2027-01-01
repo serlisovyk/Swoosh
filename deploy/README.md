@@ -8,8 +8,8 @@ by [Ansible](#server-from-scratch). The settings of Cloudflare are here too, see
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
 | `docker-compose.yml`          | nginx, the API, PostgreSQL, and certbot when called                                          |
 | `nginx/default.conf.template` | HTTPS and the way to the API; the domain is filled in                                        |
-| `backup.sh`                   | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
-| `deploy.sh`                   | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
+| `scripts/backup.sh`           | Sends a copy of the database to R2, see [Copies of the database](#copies-of-the-database)    |
+| `scripts/deploy.sh`           | Brings one version of the API to the server, see [Deploy of the API](#deploy-of-the-api)     |
 | `known_hosts`                 | The public key of the server, by which GitHub knows it                                       |
 | `.env.example`                | Describes the settings of the server and of a trial; the real values stay out of git         |
 | `.env.terraform.example`      | Describes the keys of Terraform; the real values stay out of git                             |
@@ -177,7 +177,7 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
 
    ```bash
    docker compose up -d --wait postgres
-   ./deploy.sh <commit>
+   ./scripts/deploy.sh <commit>
    docker compose up -d --wait
    ```
 
@@ -221,7 +221,7 @@ To go back by hand, call the same script on the server, in `/opt/swoosh`, with t
 earlier commit: one with a green "Deploy of the API" in the list of runs.
 
 ```bash
-./deploy.sh <commit>
+./scripts/deploy.sh <commit>
 ```
 
 The database does not go back with it: a migration that was applied stays. The next push of `main`
@@ -244,7 +244,7 @@ is set up by hand, in its dashboard.
 On the server, in `/opt/swoosh`:
 
 ```bash
-./backup.sh           # a copy now; a deploy makes one by itself
+./scripts/backup.sh   # a copy now; a deploy makes one by itself
 journalctl -t backup  # what the copies of the nights wrote
 ```
 
@@ -275,7 +275,7 @@ answers:
 
 ```bash
 docker compose stop api
-./backup.sh
+./scripts/backup.sh
 ```
 
 Then replace the database. Every command waits for the success of the one before it, so the API does

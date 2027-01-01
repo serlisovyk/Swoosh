@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Brings one version of the API to the server: ./deploy.sh <commit>
+# Brings one version of the API to the server: ./scripts/deploy.sh <commit>
 # GitHub Actions calls it over SSH, where the commit comes in SSH_ORIGINAL_COMMAND.
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 commit=${SSH_ORIGINAL_COMMAND:-${1:-}}
 
@@ -46,7 +46,7 @@ docker pull -q "$image"
 docker tag "$image" swoosh-api
 docker image rm "$image" > /dev/null
 
-./backup.sh
+./scripts/backup.sh
 docker compose run --rm -T api node node_modules/drizzle-kit/bin.js migrate < /dev/null
 docker compose up -d --wait api
 
