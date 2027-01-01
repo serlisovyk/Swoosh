@@ -53,7 +53,7 @@ without being asked; the author confirms it.
 - [Photos of reviews lie in a private bucket](2026-12-24-private-review-photos.md)
 - [Online payment on the page of Stripe Checkout](2026-12-24-stripe-checkout.md)
 - [Modules of the API in groups, its tests next to src](2026-12-24-module-groups.md)
-- [What the storefront checks itself and what CI will add](2026-12-24-storefront-checks.md)
+- [What the storefront checks itself and what CI checks](2026-12-24-storefront-checks.md)
 - [Both front ends are built from features](2026-12-26-front-end-structure.md)
 - [One server for the API and its database, behind nginx](2026-12-26-one-server.md)
 - [Telegraf, through nestjs-telegraf, runs the Telegram bot](2026-12-26-telegram-bot.md)

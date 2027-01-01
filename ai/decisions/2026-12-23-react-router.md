@@ -1,6 +1,6 @@
 # React Router in the admin panel
 
-Date: 2026-12-23 · Status: accepted, built
+Date: 2026-12-23 · Status: accepted
 
 ## Context
 

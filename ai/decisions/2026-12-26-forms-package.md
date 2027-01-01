@@ -1,6 +1,6 @@
 # Forms: one package, `@swoosh/forms`, on React Hook Form
 
-Date: 2026-12-26 · Status: accepted; the storefront is on it
+Date: 2026-12-26 · Status: accepted
 
 ## Context
 

@@ -1,6 +1,6 @@
 # A visitor looks around the admin panel as a guest, without an account
 
-Date: 2026-12-28 · Status: accepted, built
+Date: 2026-12-28 · Status: accepted
 
 ## Context
 

@@ -1,7 +1,6 @@
 # Closed pages are guarded in the app, not in a proxy
 
-Date: 2026-12-23 · Status: accepted; built in both; [the guest view](2026-12-28-guest-view.md)
-changes it
+Date: 2026-12-23 · Status: accepted
 
 ## Context
 
@@ -31,3 +30,5 @@ Rejected:
 - One session serves both front ends, so a buyer may open the admin panel. They see "no access", not
   the login page.
 - The cart and favorites stay open to guests.
+- A visitor may also look around the panel without an account:
+  [the guest view](2026-12-28-guest-view.md).

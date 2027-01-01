@@ -1,6 +1,6 @@
 # The journal of the staff is written by the services, in the transaction of the change
 
-Date: 2026-12-29 · Status: accepted, built
+Date: 2026-12-29 · Status: accepted
 
 ## Context
 

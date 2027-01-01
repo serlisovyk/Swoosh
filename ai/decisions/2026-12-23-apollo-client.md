@@ -1,6 +1,6 @@
 # Apollo Client in both front ends
 
-Date: 2026-12-23 · Status: accepted, not built
+Date: 2026-12-23 · Status: accepted
 
 ## Context
 
