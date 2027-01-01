@@ -28,6 +28,8 @@ listed in the task.
   found wins, and hosts often put their own `50-cloud-init.conf` there. `sshd -t` checks it first.
 - `ufw`: 22, 80 and 443, the rest is refused. The rule for 22 comes before the firewall is on.
 - `unattended-upgrades`, with a reboot at 04:30 when an update needs one.
+- On the first run every package is updated, with a reboot when one is needed: the image of the host
+  was from April 2024.
 - 2 GB of swap, also after a reboot.
 - `docker.io`, `docker-compose-v2` and `cron` from Ubuntu; `swoosh` is in the group `docker`.
 - `/opt/swoosh`: `docker-compose.yml`, `nginx/` and `.env`. `.env` has the mode 0600, and its task

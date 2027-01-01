@@ -123,7 +123,8 @@ Then open the terminal again.
 
    The first run logs in as `root` and closes that way in. Every later one is the same command
    without `-e first_user=root`. A second run changes nothing: `changed=0`. When the first run
-   fails, repeat it with the flag until it passes.
+   fails, repeat it with the flag until it passes. Only a run with the flag updates the whole system
+   and reboots the server; after that the updates at night are enough.
 
    A reinstalled server has a new key of its own, and SSH refuses it until the old one is forgotten:
    `ssh-keygen -R <API_DOMAIN>`, both in WSL and in Git Bash.

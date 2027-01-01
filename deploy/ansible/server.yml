@@ -43,6 +43,24 @@
         cache_valid_time: 3600
         lock_timeout: 600
 
+    # The image of the host can be years old. Later updates come at night.
+    - name: Bring a new server up to date
+      when: first_user is defined
+      block:
+        - name: Update every package
+          ansible.builtin.apt:
+            upgrade: dist
+            lock_timeout: 600
+
+        - name: See whether the updates need a reboot
+          ansible.builtin.stat:
+            path: /var/run/reboot-required
+          register: reboot_required
+
+        - name: Reboot
+          when: reboot_required.stat.exists
+          ansible.builtin.reboot:
+
     - name: Open the ports of SSH and the web
       community.general.ufw:
         rule: allow
