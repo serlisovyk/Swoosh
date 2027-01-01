@@ -10,6 +10,8 @@ export const TODAY_NOTE = 'Today, not over yet'
 
 export const DAYS_NOTE = 'Days are in UTC.'
 
+export const TODAY_BAR_NOTE = 'The striped bar is today, which is not over yet.'
+
 export const TABLE_SUMMARY = 'Show the numbers as a table'
 
 export const TABLE_LABEL = 'Numbers by day'

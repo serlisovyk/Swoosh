@@ -1,0 +1,17 @@
+.frame {
+  --ring-room: calc(2 * var(--focus-ring-width));
+
+  margin: calc(-1 * var(--ring-room));
+  padding: var(--ring-room);
+  overflow: clip;
+}
+
+.chart {
+  font-family: var(--font-family);
+  font-size: var(--font-size-extra-small);
+
+  & :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-dark-black);
+    outline-offset: var(--focus-ring-width);
+  }
+}

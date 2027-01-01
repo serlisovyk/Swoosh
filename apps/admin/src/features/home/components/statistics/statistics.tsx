@@ -3,12 +3,14 @@ import { LoadFailure, Spinner } from '@swoosh/ui'
 import { LinkTabs } from '@/shared/list'
 import { useStatistics } from '../../hooks'
 import {
+  CHARTS_FAILURE_MESSAGE,
   DAYS_NOTE,
   PERIOD_LABEL,
   STATISTICS_HEADING_ID,
   STATISTICS_TITLE,
 } from '../../constants'
 import { SectionHeading } from '../section-heading'
+import { ChartBoundary } from './chart-boundary'
 import { DayTable } from './day-table'
 import { MetricList } from './metric-list'
 import styles from './statistics.module.css'
@@ -43,7 +45,18 @@ export function Statistics() {
       <div aria-live="polite" className={styles.announcement}>
         {isReloading && 'Loading'}
       </div>
-      {views && <MetricList views={views} />}
+      {views && (
+        <ChartBoundary
+          fallback={
+            <>
+              <LoadFailure message={CHARTS_FAILURE_MESSAGE} />
+              <MetricList views={views} />
+            </>
+          }
+        >
+          <MetricList views={views} hasCharts />
+        </ChartBoundary>
+      )}
       {days && (
         <>
           <p className={styles.note}>{DAYS_NOTE}</p>

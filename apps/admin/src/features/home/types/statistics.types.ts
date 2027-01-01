@@ -1,3 +1,4 @@
+import type { PropsWithChildren, ReactNode } from 'react'
 import type { StatisticsQuery } from '@/shared/graphql/generated'
 import type { FilterOption } from '@/shared/list'
 
@@ -39,12 +40,30 @@ export interface DayRow {
 
 export interface MetricListProps {
   views: MetricView[]
+  hasCharts?: boolean
 }
 
 export interface MetricBlockProps {
   view: MetricView
+  hasChart: boolean
 }
 
 export interface DayTableProps {
   days: StatisticsData['days']
+}
+
+export interface MetricChartProps {
+  view: MetricView
+}
+
+export interface TodayPatternProps {
+  id: string
+}
+
+export interface ChartBoundaryProps extends PropsWithChildren {
+  fallback: ReactNode
+}
+
+export interface ChartBoundaryState {
+  hasFailed: boolean
 }

@@ -21,7 +21,9 @@
     "graphql": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-is": "^19.3.1",
     "react-router": "^8.5.5",
+    "recharts": "^3.11.3",
     "rxjs": "catalog:"
   },
   "devDependencies": {

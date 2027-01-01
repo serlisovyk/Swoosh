@@ -110,9 +110,14 @@ describe('Statistics', () => {
       'No revenue in these 7 days',
       'No orders in these 7 days',
       'No requests in these 7 days',
+      'Days are in UTC.',
     ]) {
       expect(await section.findByText(text)).toBeDefined()
     }
+
+    expect(
+      section.queryByText('The striped bar is today, which is not over yet.'),
+    ).toBeNull()
   })
 
   test.each([

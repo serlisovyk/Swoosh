@@ -25,6 +25,10 @@ h3.label {
   color: var(--color-grey);
 }
 
+.placeholder {
+  height: 200px;
+}
+
 .empty {
   padding-block: 24px;
   color: var(--color-dark-grey);
