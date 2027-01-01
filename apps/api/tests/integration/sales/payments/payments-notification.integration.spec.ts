@@ -241,23 +241,26 @@ describe('online payment', () => {
       expect(await findSubjects(app)).toEqual([])
     })
 
-    test('logs the return of rejected money that fails', async () => {
-      const placed = await order()
-      const session = await openSession(app, stripe, placed)
-      const log = jest.spyOn(Logger.prototype, 'error')
-      stripe.nextRefundStatus = 'failed'
+    test.each(['failed', 'canceled'] as const)(
+      'logs the return of rejected money that is %s',
+      async (refundStatus) => {
+        const placed = await order()
+        const session = await openSession(app, stripe, placed)
+        const log = jest.spyOn(Logger.prototype, 'error')
+        stripe.nextRefundStatus = refundStatus
 
-      await notify(app, COMPLETED, {
-        ...toPaidSession(session),
-        currency: 'eur',
-      })
-      await waitForRefunds(app)
+        await notify(app, COMPLETED, {
+          ...toPaidSession(session),
+          currency: 'eur',
+        })
+        await waitForRefunds(app)
 
-      expect(log).toHaveBeenCalledWith(
-        'The return of rejected money failed: use the dashboard of Stripe',
-        { orderId: placed.id },
-      )
-    })
+        expect(log).toHaveBeenCalledWith(
+          'The return of rejected money failed: use the dashboard of Stripe',
+          { orderId: placed.id },
+        )
+      },
+    )
 
     test('shows a refund that was made before the payment was known', async () => {
       const placed = await order()

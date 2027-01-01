@@ -124,6 +124,14 @@ export function toPaymentIntentId(
   return intent.id
 }
 
+export function hasFailedRefund(refunds: readonly RefundAttempt[]): boolean {
+  return refunds.some(
+    ({ status }) =>
+      status === STRIPE_REFUND_STATUS.FAILED ||
+      status === STRIPE_REFUND_STATUS.CANCELED,
+  )
+}
+
 export function toRefundStatus(
   refunds: readonly RefundAttempt[],
   amount: number,
@@ -145,16 +153,10 @@ export function toRefundStatus(
     return PAYMENT_STATUS.REFUNDING
   }
 
-  const hasFailed = refunds.some(
-    ({ status }) =>
-      status === STRIPE_REFUND_STATUS.FAILED ||
-      status === STRIPE_REFUND_STATUS.CANCELED,
-  )
-
   const isAwaited =
     current === PAYMENT_STATUS.REFUNDING || current === PAYMENT_STATUS.REFUNDED
 
-  if (hasFailed && isAwaited) return PAYMENT_STATUS.REFUND_FAILED
+  if (isAwaited && hasFailedRefund(refunds)) return PAYMENT_STATUS.REFUND_FAILED
 
   return
 }

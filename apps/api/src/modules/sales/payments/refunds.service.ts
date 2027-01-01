@@ -18,12 +18,13 @@ import {
 } from '@/modules/sales/orders'
 import { PaymentsRepository } from './payments.repository'
 import { RefundJobData } from './payments.input'
-import { isRefundable, toPromisedSum, toRefundStatus } from './payments.utils'
 import {
-  PAYMENT_SESSION_STATUS,
-  REFUND_JOB,
-  STRIPE_REFUND_STATUS,
-} from './payments.constants'
+  hasFailedRefund,
+  isRefundable,
+  toPromisedSum,
+  toRefundStatus,
+} from './payments.utils'
+import { PAYMENT_SESSION_STATUS, REFUND_JOB } from './payments.constants'
 import type { PaymentRow, RefundAttempt } from './payments.types'
 import { StripeService } from './stripe'
 
@@ -167,11 +168,11 @@ export class RefundsService {
     { orderId }: PaymentRow,
     refunds: RefundAttempt[],
   ): void {
-    if (refunds.some(({ status }) => status === STRIPE_REFUND_STATUS.FAILED)) {
-      this.logger.error(
-        'The return of rejected money failed: use the dashboard of Stripe',
-        { orderId },
-      )
-    }
+    if (!hasFailedRefund(refunds)) return
+
+    this.logger.error(
+      'The return of rejected money failed: use the dashboard of Stripe',
+      { orderId },
+    )
   }
 }
