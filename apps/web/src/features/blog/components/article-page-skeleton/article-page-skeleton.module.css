@@ -7,13 +7,18 @@
 }
 
 .title {
+  --title-height: 48px;
+
   width: 60%;
-  height: 48px;
+  height: var(--title-height);
 }
 
 .facts {
-  width: 180px;
-  height: 32px;
+  --facts-width: 180px;
+  --facts-height: 32px;
+
+  width: var(--facts-width);
+  height: var(--facts-height);
 }
 
 .cover {
@@ -21,5 +26,7 @@
 }
 
 .text {
-  height: 320px;
+  --text-height: 320px;
+
+  height: var(--text-height);
 }

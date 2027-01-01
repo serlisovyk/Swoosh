@@ -98,9 +98,10 @@
 
 h2.title {
   --title-font-size: 38px;
+  --title-line-height: 1.04;
 
   font-size: var(--title-font-size);
-  line-height: 1.04;
+  line-height: var(--title-line-height);
   text-transform: uppercase;
 
   @media (width >= 768px) {

@@ -29,24 +29,34 @@
 }
 
 .name {
+  --name-height: 44px;
+
   width: 80%;
-  height: 44px;
+  height: var(--name-height);
 }
 
 .text {
-  height: 72px;
+  --text-height: 72px;
+
+  height: var(--text-height);
 }
 
 .colors {
+  --colors-height: 25px;
+
   width: 60%;
-  height: 25px;
+  height: var(--colors-height);
 }
 
 .sizes {
-  height: 141px;
+  --sizes-height: 141px;
+
+  height: var(--sizes-height);
 }
 
 .price {
+  --price-height: 26px;
+
   width: 30%;
-  height: 26px;
+  height: var(--price-height);
 }

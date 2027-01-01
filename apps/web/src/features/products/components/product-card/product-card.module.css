@@ -33,27 +33,33 @@
 }
 
 .gender {
+  --gender-font-size: var(--font-size-extra-small);
+  --gender-line-height: 11px;
+
   margin: 0;
-  font-size: var(--font-size-extra-small);
+  font-size: var(--gender-font-size);
   font-weight: var(--font-weight-medium);
-  line-height: 11px;
+  line-height: var(--gender-line-height);
   color: var(--color-grey);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 
   @media (width >= 1200px) {
-    font-size: 12px;
+    --gender-font-size: 12px;
   }
 }
 
 .name {
+  --name-font-size: var(--font-size-medium);
+  --name-line-height: 22px;
+
   margin: 0;
-  font-size: var(--font-size-medium);
-  line-height: 22px;
+  font-size: var(--name-font-size);
+  line-height: var(--name-line-height);
 
   @media (width >= 1200px) {
-    font-size: 19px;
-    line-height: 26px;
+    --name-font-size: 19px;
+    --name-line-height: 26px;
   }
 }
 
@@ -101,8 +107,8 @@
     --wide-info-padding: 25px 30px 25px 66px;
 
     & .name {
-      font-size: 28px;
-      line-height: 40px;
+      --name-font-size: 28px;
+      --name-line-height: 40px;
     }
   }
 }

@@ -1,11 +1,12 @@
 .prices {
   --prices-gap: 10px;
+  --prices-line-height: 26px;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   margin: 0;
-  line-height: 26px;
+  line-height: var(--prices-line-height);
 
   @media (width >= 1200px) {
     flex-flow: row wrap;
@@ -15,19 +16,23 @@
 }
 
 .price {
-  font-size: 18px;
+  --price-font-size: 18px;
+
+  font-size: var(--price-font-size);
 
   @media (width >= 1200px) {
-    font-size: 19px;
+    --price-font-size: 19px;
   }
 }
 
 .oldPrice {
-  font-size: 14px;
+  --old-price-font-size: 14px;
+
+  font-size: var(--old-price-font-size);
   color: var(--color-grey);
 
   @media (width >= 1200px) {
-    font-size: 15px;
+    --old-price-font-size: 15px;
   }
 }
 

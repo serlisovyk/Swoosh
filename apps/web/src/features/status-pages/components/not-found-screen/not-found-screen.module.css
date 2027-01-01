@@ -74,11 +74,13 @@
 }
 
 .digits {
+  --digits-line-height: 1;
+
   display: block;
   font-size: min(var(--digits-width-share), var(--digits-max-size));
   font-style: italic;
   font-weight: var(--font-weight-bold);
-  line-height: 1;
+  line-height: var(--digits-line-height);
   color: var(--digits-color);
   text-align: center;
   user-select: none;

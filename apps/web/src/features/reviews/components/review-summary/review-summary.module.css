@@ -24,9 +24,11 @@
 }
 
 .average {
+  --average-line-height: 1;
+
   font-size: var(--font-size-extra-large);
   font-weight: var(--font-weight-medium);
-  line-height: 1;
+  line-height: var(--average-line-height);
   color: var(--color-dark-black);
 }
 

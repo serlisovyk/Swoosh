@@ -1,18 +1,20 @@
 .colors {
   --colors-gap: 10px;
   --swatch-size: 13px;
+  --colors-font-size: var(--font-size-small);
+  --colors-line-height: 26px;
 
   display: flex;
   align-items: flex-start;
   gap: var(--colors-gap);
-  font-size: var(--font-size-small);
-  line-height: 26px;
+  font-size: var(--colors-font-size);
+  line-height: var(--colors-line-height);
   color: var(--color-graphite);
 
   @media (width >= 1200px) {
     --swatch-size: 15px;
 
-    font-size: 15px;
+    --colors-font-size: 15px;
   }
 }
 
@@ -25,7 +27,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--colors-gap);
-  min-height: 26px;
+  min-height: var(--colors-line-height);
   margin: 0;
   padding: 0;
   list-style: none;

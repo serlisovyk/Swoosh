@@ -43,10 +43,12 @@
   --panel-padding: 20px;
   --panel-gap: 8px;
   --panel-height: min(360px, 50dvh);
+  --panel-min-width: 200px;
+  --panel-max-width: 320px;
 
   box-sizing: border-box;
-  min-width: 200px;
-  max-width: 320px;
+  min-width: var(--panel-min-width);
+  max-width: var(--panel-max-width);
   max-height: var(--panel-height);
   padding: var(--panel-padding);
   overflow: auto;

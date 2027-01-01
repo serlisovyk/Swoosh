@@ -83,13 +83,14 @@ h2.title {
 
 .text {
   --text-font-size: var(--font-size-medium);
+  --text-line-height: var(--line-height-large);
   --text-max-width: 320px;
 
   grid-area: text;
   max-width: var(--text-max-width);
   margin: 0;
   font-size: var(--text-font-size);
-  line-height: var(--line-height-large);
+  line-height: var(--text-line-height);
 
   @media (width >= 768px) {
     --text-font-size: var(--font-size-large);
@@ -98,8 +99,7 @@ h2.title {
   @media (width >= 1200px) {
     --text-font-size: var(--font-size-extra-large);
     --text-max-width: 380px;
-
-    line-height: 1.2;
+    --text-line-height: 1.2;
   }
 }
 
