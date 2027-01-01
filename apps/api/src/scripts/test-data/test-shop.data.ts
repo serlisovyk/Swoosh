@@ -1,3 +1,4 @@
+import { SITE_PAGE } from '@swoosh/shared'
 import type { DemoData } from '../demo-data/demo-data.types'
 
 export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
@@ -130,4 +131,9 @@ export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
   customerCompletedProducts: [],
   customerOpenProducts: [],
   promoCode: { code: 'TEST10', percent: 10, isActive: true },
+}
+
+export const TEST_PAGE_TITLE = {
+  page: SITE_PAGE.DELIVERY,
+  title: 'Getting your pair',
 }

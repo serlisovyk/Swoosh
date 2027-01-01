@@ -1,7 +1,9 @@
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { DatabaseService } from '@/common/database'
+import { pageTitles } from '@/modules/platform/page-titles/page-titles.tables'
 import { DemoDataModule } from '../demo-data/demo-data.module'
 import { describeError } from '../describe-error.utils'
 import { seedDemoData } from '../demo-data/seed-demo-data'
@@ -10,7 +12,7 @@ import {
   recreateTestDatabase,
 } from './test-database.utils'
 import { drawTestPicture } from './test-picture.utils'
-import { TEST_SHOP } from './test-shop.data'
+import { TEST_PAGE_TITLE, TEST_SHOP } from './test-shop.data'
 
 const logger = new Logger('TestData')
 
@@ -37,11 +39,18 @@ async function createTestData(): Promise<void> {
   })
 
   try {
-    await migrate(app.get(DatabaseService).db, { migrationsFolder: 'drizzle' })
+    const { db } = app.get(DatabaseService)
+
+    await migrate(db, { migrationsFolder: 'drizzle' })
 
     const data = { ...TEST_SHOP, readPicture: drawTestPicture }
 
     await seedDemoData(app, data, password)
+
+    await db
+      .update(pageTitles)
+      .set({ title: TEST_PAGE_TITLE.title })
+      .where(eq(pageTitles.page, TEST_PAGE_TITLE.page))
   } finally {
     await app.close()
   }
