@@ -26,7 +26,8 @@ services:
 
   api:
     <<: *service
-    image: ${API_IMAGE:?}
+    image: swoosh-api
+    pull_policy: never
     env_file: .env
     environment:
       PORT: 4100
