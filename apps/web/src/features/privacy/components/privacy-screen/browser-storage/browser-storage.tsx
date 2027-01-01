@@ -48,6 +48,16 @@ export function BrowserStorage() {
             <td>Remembers that you closed the cookie notice</td>
             <td>Until you clear the data of your browser</td>
           </tr>
+          <tr>
+            <td>swoosh.orderPageAddress</td>
+            <td>Brings you back to your order after the payment page</td>
+            <td>Until you close the tab</td>
+          </tr>
+          <tr>
+            <td>swoosh.plannedPayment</td>
+            <td>Starts the online payment of the order you have just placed</td>
+            <td>Until the payment starts, or until you close the tab</td>
+          </tr>
         </tbody>
       </table>
     </section>

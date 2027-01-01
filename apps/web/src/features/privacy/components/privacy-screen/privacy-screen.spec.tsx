@@ -33,6 +33,8 @@ describe('PrivacyScreen', () => {
       'swoosh_cart',
       'favoriteProductIds',
       'cookie-notice-closed',
+      'swoosh.orderPageAddress',
+      'swoosh.plannedPayment',
     ])
   })
 
