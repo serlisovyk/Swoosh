@@ -64,8 +64,9 @@ The end is read and written by the clock of the person, and one that nobody touc
 second. A code is never deleted, since orders may name it.
 
 The journal is another section: who changed orders, products, requests, reviews, categories,
-articles, promo codes and the staff, and what, with filters by person and by section, all kept in
-the address. A manager reads orders, requests and reviews, an administrator everything.
+articles, promo codes, the staff and the details of the shop, and what, with filters by person and
+by section, all kept in the address. A manager reads orders, requests and reviews, an administrator
+everything.
 
 "Staff" is for administrators: everyone who works in the shop, the newest account first, and above
 them the invitations that nobody has accepted yet. "Invite a person" sends a letter; for an email
@@ -76,6 +77,10 @@ the API refuses.
 
 The letter of an invitation of the staff leads to `/accept-invitation`, open without a session: the
 person sets a password there and then signs in.
+
+"Shop details" is for administrators: the phone and the email of the shop, the price of the courier
+with the sum that makes it free, and the pickup shops, which are added, changed, closed and opened
+again. The last open shop can not be closed. A guest sees it all and changes nothing.
 
 A bell beside the logo, on a narrow screen in the bar at the top, counts the events that the
 signed-in person has not read and lists the last twenty: new orders, requests and reviews, and
@@ -148,6 +153,6 @@ The tests of the panel in a browser lie with those of the storefront, in `apps/w
 placed on the storefront is sent and completed here, a request sent there is handled and is told of
 by the bell, a category is made, moved and deleted, pairs are added to a product, a product is
 created, printed, sold, taken off sale and copied, a promo code is made, used on the site and
-switched off, a person is invited to the staff and a manager loses the access, and both files of CSV
-are downloaded. They build the panel and serve it on port 5210. How to run them:
-[the storefront](../web/README.md).
+switched off, the price of the courier is changed and a pickup shop is closed, a person is invited
+to the staff and a manager loses the access, and both files of CSV are downloaded. They build the
+panel and serve it on port 5210. How to run them: [the storefront](../web/README.md).
