@@ -1,11 +1,15 @@
+.DS_Store
+
 node_modules/
 
 dist/
 
-.next/
+.env*
+!.env*.example
 
 .turbo/
 
+.next/
 
 coverage/
 
@@ -15,25 +19,13 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 
-apps/web/src/shared/graphql/generated.ts
-
-apps/admin/src/shared/graphql/generated.ts
-
-.env*
-!.env.example
-!.env.*.example
-
-.DS_Store
+generated.ts
 
 .claude/settings.local.json
 .claude/worktrees/
 
 .superpowers/
 
-apps/api/.demo-photos/
-
 .terraform/
-
-*.tfstate
-*.tfstate.*
+*.tfstate*
 *.tfplan
