@@ -14,7 +14,7 @@
 
 - name: Copy the files of the app
   ansible.builtin.copy:
-    src: '../{{ item.name }}'
+    src: '../server/{{ item.name }}'
     dest: '{{ app_folder }}/'
     owner: '{{ app_user }}'
     group: '{{ app_user }}'
@@ -27,7 +27,7 @@
 
 - name: Copy the settings
   ansible.builtin.copy:
-    src: ../.env.production
+    src: ../server/.env.production
     dest: '{{ app_folder }}/.env'
     owner: '{{ app_user }}'
     group: '{{ app_user }}'

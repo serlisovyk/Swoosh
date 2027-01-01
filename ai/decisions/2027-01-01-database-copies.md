@@ -9,8 +9,8 @@ elsewhere, and somebody has to hear when they stop.
 
 ## Decision
 
-Cron runs `deploy/scripts/backup.sh` on the server: `pg_dump` from the container of PostgreSQL, then
-`curl`, which signs the request to R2 itself. Nothing is installed for it.
+Cron runs `deploy/server/scripts/backup.sh` on the server: `pg_dump` from the container of
+PostgreSQL, then `curl`, which signs the request to R2 itself. Nothing is installed for it.
 
 - The API does not get the key of the copies: Compose empties it, although both are in one `.env`. A
   broken API can not delete them.
