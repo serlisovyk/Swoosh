@@ -1,5 +1,4 @@
-import { ParseUUIDPipe } from '@nestjs/common'
-import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql'
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql'
 import { Throttle } from '@nestjs/throttler'
 import { CurrentUser, Public } from '@/common/access'
 import { IdArg } from '@/common/graphql'
@@ -54,12 +53,7 @@ export class ReviewsResolver {
   })
   myReview(
     @CurrentUser() user: User,
-    @Args(
-      'productId',
-      { type: () => ID, description: 'The UUID of the product' },
-      ParseUUIDPipe,
-    )
-    productId: string,
+    @IdArg('productId', 'The UUID of the product') productId: string,
   ): Promise<MyReview> {
     return this.reviewsService.findMine(user, productId)
   }

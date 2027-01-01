@@ -136,6 +136,10 @@ describe('reviews of a buyer', () => {
     )
   })
 
+  test('refuses a product id that is not a UUID', async () => {
+    expect(await ask('sneakers')).toMatchObject(refusal('BAD_REQUEST'))
+  })
+
   test('lets the one who received the product write', async () => {
     await receive()
 
