@@ -4,6 +4,7 @@ import type { StepDirection } from '@ui/types'
 
 export function useSlider(slideCount: number) {
   const listRef = useRef<HTMLUListElement>(null)
+
   const [stopCount, setStopCount] = useState(0)
   const [position, setPosition] = useState(0)
 

@@ -6,6 +6,7 @@ import preview from '@ui/storybook/preview'
 import { preventDefault } from '@ui/utils'
 import type { SelectProps } from '@ui/types'
 import { Select } from './select'
+import styles from './select.module.css'
 
 function swatch(color: string) {
   return (
@@ -131,7 +132,7 @@ export const Disabled = meta.story({
 
 export const AtScreenBottom = meta.story({
   render: (args) => (
-    <div style={{ paddingTop: 'calc(100dvh - 130px)' }}>
+    <div className={styles.storyAtBottom}>
       <Select {...args} />
     </div>
   ),

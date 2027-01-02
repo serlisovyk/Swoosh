@@ -17,12 +17,7 @@ export {
   subscribeToOpenDialogs,
   toast,
 } from './toast'
-export {
-  areSameRanges,
-  fitRange,
-  getRangePosition,
-  setRangeSide,
-} from './range'
+export { isSameRange, fitRange, getRangePosition, setRangeSide } from './range'
 export {
   findOptionIndex,
   getActiveIndexForKey,

@@ -16,10 +16,10 @@ export function useModal(isOpen: boolean, onClose: () => void) {
     return () => dialog.close()
   }, [isOpen])
 
-  const handleClose = ({
+  function handleClose({
     target,
     currentTarget: dialog,
-  }: SyntheticEvent<HTMLDialogElement>) => {
+  }: SyntheticEvent<HTMLDialogElement>) {
     if (target === dialog && !dialog.open && isOpen) onClose()
   }
 

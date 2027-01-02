@@ -175,3 +175,9 @@ div.inline {
   outline: var(--focus-ring-width) solid var(--color-dark-black);
   outline-offset: calc(var(--focus-ring-width) * -1);
 }
+
+.storyAtBottom {
+  --story-space-below: 130px;
+
+  padding-top: calc(100dvh - var(--story-space-below));
+}

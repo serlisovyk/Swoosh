@@ -1,10 +1,5 @@
 import { useState } from 'react'
-import {
-  areSameRanges,
-  fitRange,
-  resolveQuantity,
-  setRangeSide,
-} from '@ui/utils'
+import { isSameRange, fitRange, resolveQuantity, setRangeSide } from '@ui/utils'
 import type { RangeSide, RangeSliderOptions, RangeValue } from '@ui/types'
 
 export function useRangeSlider({
@@ -21,10 +16,10 @@ export function useRangeSlider({
   const [chosen, setChosen] = useState(initialRange)
   const [seenValue, setSeenValue] = useState(value)
 
-  if (!areSameRanges(value, seenValue)) {
+  if (!isSameRange(value, seenValue)) {
     setSeenValue(value)
 
-    if (!areSameRanges(value, moved)) {
+    if (!isSameRange(value, moved)) {
       setMoved(value)
       setChosen(value)
     }
@@ -34,7 +29,7 @@ export function useRangeSlider({
   const range = fitRange(moved ?? whole, min, max)
 
   function change(next: RangeValue) {
-    if (areSameRanges(next, range)) {
+    if (isSameRange(next, range)) {
       return
     }
 
@@ -43,7 +38,7 @@ export function useRangeSlider({
   }
 
   function choose(next: RangeValue) {
-    if (areSameRanges(next, fitRange(chosen ?? whole, min, max))) {
+    if (isSameRange(next, fitRange(chosen ?? whole, min, max))) {
       return
     }
 

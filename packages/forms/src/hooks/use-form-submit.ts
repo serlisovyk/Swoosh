@@ -110,6 +110,7 @@ export function useFormSubmit<Values extends FieldValues>({
 
     if ('savedValues' in answer) {
       takeSaved(values, answer.savedValues)
+
       return
     }
 
@@ -135,11 +136,13 @@ export function useFormSubmit<Values extends FieldValues>({
 
   function submit(event: SyntheticEvent<HTMLFormElement>) {
     setFailureMessage(undefined)
+
     void handleSubmit((values) => send(values))(event)
   }
 
   function submitAs(action: string) {
     setFailureMessage(undefined)
+
     void handleSubmit((values) => send(values, action))()
   }
 

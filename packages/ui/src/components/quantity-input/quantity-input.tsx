@@ -4,7 +4,7 @@ import { useId, type KeyboardEvent } from 'react'
 import { FieldError } from '@ui/components/field-error'
 import { useQuantity } from '@ui/hooks'
 import { getControlAria, joinClassNames } from '@ui/utils'
-import { CONTROL_SIZE } from '@ui/constants'
+import { CONTROL_SIZE, QUANTITY_MAX_DIGITS } from '@ui/constants'
 import type { QuantityInputProps } from '@ui/types'
 import { QuantityButton } from './quantity-button'
 import styles from './quantity-input.module.css'
@@ -23,6 +23,7 @@ export function QuantityInput({
   onValueChange,
 }: QuantityInputProps) {
   const inputId = useId()
+
   const { text, isAtMin, isAtMax, type, commit, step } = useQuantity({
     value,
     defaultValue,
@@ -56,7 +57,7 @@ export function QuantityInput({
           type="text"
           inputMode="numeric"
           autoComplete="off"
-          maxLength={6}
+          maxLength={QUANTITY_MAX_DIGITS}
           aria-label={label}
           name={name}
           value={text}

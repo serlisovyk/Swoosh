@@ -1,5 +1,5 @@
 export {
-  areSameRanges,
+  isSameRange,
   fitRange,
   getRangePosition,
   setRangeSide,

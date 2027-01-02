@@ -15,7 +15,7 @@ export function PhoneInput({
       ? removePhoneSeparators(defaultValue)
       : defaultValue
 
-  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
     cleanPhoneInput(event.currentTarget)
     onChange?.(event)
   }

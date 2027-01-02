@@ -76,19 +76,19 @@ export function useSelect(props: SelectProps) {
 
   function search(text: string) {
     const names = options.map((option) => option.label)
-    const found = findOptionIndex(
+    const foundIndex = findOptionIndex(
       names,
       text,
       isOpen ? activeIndex : chosenIndex,
     )
 
     if (!isOpen) {
-      show(found ?? Math.max(chosenIndex, 0))
+      show(foundIndex ?? Math.max(chosenIndex, 0))
 
       return
     }
 
-    if (found !== undefined) move(found)
+    if (foundIndex !== undefined) move(foundIndex)
   }
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {

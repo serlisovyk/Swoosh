@@ -27,7 +27,7 @@ export function getRangePosition(value: number, min: number, max: number) {
   return ((value - min) / (max - min)) * 100
 }
 
-export function areSameRanges(
+export function isSameRange(
   first: RangeValue | undefined,
   second: RangeValue | undefined,
 ) {

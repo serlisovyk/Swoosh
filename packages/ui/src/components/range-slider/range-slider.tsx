@@ -22,6 +22,7 @@ export function RangeSlider({
   onValueCommit,
 }: RangeSliderProps) {
   const labelId = useId()
+
   const { range, move, commit, type } = useRangeSlider({
     min,
     max,
@@ -34,8 +35,8 @@ export function RangeSlider({
   const start = getRangePosition(range.from, min, max)
   const end = getRangePosition(range.to, min, max)
   const isAtEnd = end === 100
-  const areTogether = end - start < HANDLES_TOGETHER_PERCENT
-  const isSplit = areTogether && start > 0 && !isAtEnd
+  const isTogether = end - start < HANDLES_TOGETHER_PERCENT
+  const isSplit = isTogether && start > 0 && !isAtEnd
 
   return (
     <fieldset

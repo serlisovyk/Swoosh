@@ -20,6 +20,25 @@
     --rating-input-opacity: var(--opacity-disabled);
     --rating-input-cursor: not-allowed;
   }
+
+  @media (hover: hover) {
+    &:enabled > .stars:hover > .star {
+      color: var(--color-silver);
+
+      & svg {
+        fill: none;
+      }
+    }
+
+    &:enabled > .stars > .star:hover,
+    &:enabled > .stars > .star:has(~ .star:hover) {
+      color: var(--color-dark-grey);
+
+      & svg {
+        fill: currentcolor;
+      }
+    }
+  }
 }
 
 .caption {
@@ -64,23 +83,4 @@
 
 .radio {
   composes: visuallyHidden from '@ui/styles/visually-hidden.module.css';
-}
-
-@media (hover: hover) {
-  .group:enabled > .stars:hover > .star {
-    color: var(--color-silver);
-
-    & svg {
-      fill: none;
-    }
-  }
-
-  .group:enabled > .stars > .star:hover,
-  .group:enabled > .stars > .star:has(~ .star:hover) {
-    color: var(--color-dark-grey);
-
-    & svg {
-      fill: currentcolor;
-    }
-  }
 }

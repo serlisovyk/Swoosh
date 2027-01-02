@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals'
 import {
-  areSameRanges,
+  isSameRange,
   fitRange,
   getRangePosition,
   setRangeSide,
@@ -51,13 +51,13 @@ describe('getRangePosition', () => {
   })
 })
 
-describe('areSameRanges', () => {
+describe('isSameRange', () => {
   test.each([
     [{ from: 1, to: 2 }, { from: 1, to: 2 }, true],
     [{ from: 1, to: 2 }, { from: 1, to: 3 }, false],
     [{ from: 1, to: 2 }, undefined, false],
     [undefined, undefined, true],
   ])('compares %p with %p', (first, second, expected) => {
-    expect(areSameRanges(first, second)).toBe(expected)
+    expect(isSameRange(first, second)).toBe(expected)
   })
 })
