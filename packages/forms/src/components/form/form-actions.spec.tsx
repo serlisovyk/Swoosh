@@ -105,6 +105,7 @@ describe('A form with several buttons', () => {
     onSubmit.mockResolvedValue({
       savedValues: { title: 'Road', address: 'road' },
     })
+
     type(title, 'Road ')
 
     await click(getButton())
@@ -116,15 +117,18 @@ describe('A form with several buttons', () => {
 
   test('keeps a box that was checked while the request ran', async () => {
     const answer = Promise.withResolvers<Awaited<ReturnType<Submit>>>()
+
     const { onSubmit } = renderForm({
       fields: [
         ...FIELDS,
         { type: FIELD_TYPE.CHECKBOX, name: 'isHidden', label: 'Hidden' },
       ],
     })
+
     onSubmit.mockReturnValue(answer.promise)
 
     await click(getButton())
+
     const box = screen.getByRole<HTMLInputElement>('checkbox')
     fireEvent.click(box)
     await act(async () => answer.resolve({ savedValues: PAGE }))

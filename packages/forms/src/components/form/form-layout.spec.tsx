@@ -84,6 +84,7 @@ const DELIVERY_FIELDS: FormItem<OrderValues>[] = [
 
 function renderForm(props: Partial<FormProps<OrderValues>>) {
   const onSubmit = jest.fn<Submit>()
+
   const { container } = render(
     <Form
       fields={GROUPED_FIELDS}

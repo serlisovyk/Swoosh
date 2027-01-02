@@ -20,8 +20,9 @@ import {
   type,
 } from '../../tests/utils'
 import { FIELD_TYPE } from '../../constants'
+import { ORDER_FIELDS } from '../../tests/constants'
 import type { OrderValues } from '../../tests/types'
-import type { FormItem, FormProps } from '../../types'
+import type { FormProps } from '../../types'
 
 const { getResponse, reset, draw } = mockTurnstile()
 
@@ -29,43 +30,10 @@ const { Form } = await import('./form')
 
 type Submit = FormProps<OrderValues>['onSubmit']
 
-const FIELDS: FormItem<OrderValues>[] = [
-  { type: FIELD_TYPE.EMAIL, name: 'email', label: 'Email', required: true },
-  {
-    type: FIELD_TYPE.PASSWORD,
-    name: 'password',
-    label: 'Password',
-    required: true,
-  },
-  { type: FIELD_TYPE.CONTENT, key: 'note', content: <p>Between the fields</p> },
-  { type: FIELD_TYPE.TEXTAREA, name: 'comment', label: 'Comment' },
-  { type: FIELD_TYPE.TEXT, name: 'address.city', label: 'City' },
-  {
-    type: FIELD_TYPE.RADIO,
-    name: 'method',
-    label: 'Delivery',
-    required: true,
-    options: [
-      { value: 'pickup', label: 'Pickup' },
-      { value: 'courier', label: 'Courier' },
-    ],
-    messages: { REQUIRED: 'Choose a delivery.' },
-  },
-  {
-    type: FIELD_TYPE.CHECKBOX,
-    name: 'consent',
-    label: (
-      <>
-        I accept the <a href="/privacy">privacy policy</a>
-      </>
-    ),
-  },
-]
-
 function createForm(onSubmit: Submit, props?: Partial<FormProps<OrderValues>>) {
   return (
     <Form
-      fields={FIELDS}
+      fields={ORDER_FIELDS}
       submitLabel="Send"
       onSubmit={onSubmit}
       aria-label="Order"
@@ -274,6 +242,7 @@ describe('Form', () => {
   test('forgets a refusal at the next submit', async () => {
     const { onSubmit } = renderForm()
     onSubmit.mockResolvedValueOnce({ message: 'Try again later.' })
+
     await fill()
 
     await press()

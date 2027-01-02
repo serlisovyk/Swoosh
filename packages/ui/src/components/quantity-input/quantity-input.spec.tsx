@@ -176,6 +176,7 @@ describe('QuantityInput', () => {
 
   test('keeps a number above a lowered maximum until it is changed', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
+
     const { rerender } = render(
       <QuantityInput
         label="Quantity"

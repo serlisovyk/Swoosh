@@ -259,6 +259,7 @@ describe('A list of a form', () => {
   test('stays in the field of an item after a save', async () => {
     const { onSubmit } = renderForm()
     onSubmit.mockResolvedValue({ savedValues: TWO_COLORS })
+
     getInput('Color 2').focus()
 
     await press()

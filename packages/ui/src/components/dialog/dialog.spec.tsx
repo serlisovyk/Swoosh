@@ -65,6 +65,7 @@ describe('Dialog', () => {
 
   test('closes when isOpen turns false, without calling onClose', () => {
     const handleClose = jest.fn()
+
     const { rerender } = render(
       <Dialog title="Size guide" isOpen onClose={handleClose}>
         <p>Measure your foot</p>
