@@ -1,7 +1,9 @@
 import { Logger } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import { UsersService } from '@/modules/identity/users'
 import { describeError } from '../describe-error.utils'
 import { DemoDataModule } from './demo-data.module'
+import { requireAdmin } from './demo-admin.utils'
 import { findRefusal } from './demo-guard.utils'
 import { downloadPhotos, readDownloadedPhoto } from './download-photos.utils'
 import { PHOTO_FOLDER } from './demo-data.constants'
@@ -22,7 +24,7 @@ import { seedDemoData } from './seed-demo-data'
 
 const logger = new Logger('DemoData')
 
-async function createDemoData(): Promise<void> {
+function requireLocalTarget(): void {
   const refusal = findRefusal({
     nodeEnv: process.env.NODE_ENV,
     databaseUrl: process.env.DATABASE_URL,
@@ -30,20 +32,34 @@ async function createDemoData(): Promise<void> {
   })
 
   if (refusal) throw new Error(`Refused: ${refusal}`)
+}
 
-  logger.log('Downloading the photos that are missing')
+async function createDemoData(): Promise<void> {
+  const { DEMO_ADMIN_EMAIL: adminEmail, DEMO_PASSWORD: password } = process.env
 
-  await downloadPhotos(Object.values(PRODUCT_PHOTOS).flat(), PHOTO_FOLDER)
+  if (!adminEmail) requireLocalTarget()
 
   const app = await NestFactory.createApplicationContext(DemoDataModule, {
     logger: ['log', 'warn', 'error'],
   })
 
   try {
+    const admin = { ...ADMIN }
+
+    if (adminEmail) {
+      await requireAdmin(app.get(UsersService), adminEmail)
+
+      admin.email = adminEmail
+    }
+
+    logger.log('Downloading the photos that are missing')
+
+    await downloadPhotos(Object.values(PRODUCT_PHOTOS).flat(), PHOTO_FOLDER)
+
     const data = {
       categories: CATEGORIES,
       articles: ARTICLES,
-      admin: ADMIN,
+      admin,
       customer: CUSTOMER,
       reviewers: REVIEWERS,
       reviews: REVIEWS,
@@ -54,7 +70,7 @@ async function createDemoData(): Promise<void> {
       readPicture: readDownloadedPhoto,
     }
 
-    await seedDemoData(app, data, process.env.DEMO_PASSWORD)
+    await seedDemoData(app, data, password)
   } finally {
     await app.close()
   }
