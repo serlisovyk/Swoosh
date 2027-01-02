@@ -42,22 +42,22 @@ value set through `ref` or `value` is left as it is.
 is a popover: a browser without CSS anchor positioning shows it in the middle of the screen. jsdom
 has no popovers: the tests of the package add them with `installPopoverStubs`.
 
-`Checkbox`, `RadioGroup`, `QuantityInput` and `RatingInput` put a native field into a form under
-their look; `Rating` only shows a number of stars. The `content` of a `RadioGroup` option is shown
-while the option is chosen; its fields stay in the form all the time.
+`Checkbox`, `RadioGroup` and `RatingInput` put a native field into a form under their look; `Rating`
+only shows a number of stars. The `content` of a `RadioGroup` option is shown while the option is
+chosen; its fields stay in the form all the time.
 
 `required` of `Checkbox` is the native one. On `RadioGroup` and `RatingInput` it sets
 `aria-required` and the mark, and the form checks the choice itself. A form with a native `required`
 field in the `content` of an option sets `noValidate`: a hidden field would block it without a
 message.
 
-`RangeSlider` picks two whole numbers between `min` and `max`, by two handles or two fields; both
-limits lie on the `step`, and `formatValue` writes a number out. `onValueCommit` is called once the
-range is chosen: on release, a key, or leaving a field, so a request belongs there. `value` is the
-chosen range: the handles keep the moves made since and drop them when it changes. An address can be
-that value with no state beside it.
+`RangeSlider` picks two whole numbers between `min` and `max`, by two handles or two fields, and
+`formatValue` writes a number out. `onValueCommit` is called once the range is chosen: on release, a
+key, or leaving a field, so a request belongs there. `value` is the chosen range: the handles keep
+the moves made since and drop them when it changes. An address can be that value with no state
+beside it.
 
-With `value`, `QuantityInput` shows that number only, so a parent that answers later than the next
+`QuantityInput` shows the number of its parent only, so a parent that answers later than the next
 press sets it at once itself and saves afterwards.
 
 `Slider` makes every child a slide of a list that scrolls and snaps without JavaScript; the arrows

@@ -6,7 +6,6 @@ export function QuantityButton({
   icon,
   label,
   isAtLimit,
-  disabled,
   onClick,
 }: QuantityButtonProps) {
   return (
@@ -15,7 +14,6 @@ export function QuantityButton({
       className={styles.button}
       aria-label={label}
       aria-disabled={isAtLimit || undefined}
-      disabled={disabled}
       onClick={onClick}
     >
       <Icon name={icon} />

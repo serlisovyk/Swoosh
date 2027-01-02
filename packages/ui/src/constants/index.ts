@@ -4,7 +4,7 @@ export { CLOSE_LABEL } from './modal.constants'
 export { PHONE_SEPARATORS } from './phone.constants'
 export { CONTROL_SIZE } from './control.constants'
 export { STARS } from './rating.constants'
-export { QUANTITY_MAX_DIGITS } from './quantity.constants'
+export { QUANTITY_MAX_DIGITS, QUANTITY_MIN } from './quantity.constants'
 export { NOT_DIGIT_PATTERN } from './digits.constants'
 export { SLIDER_ROUNDING } from './slider.constants'
 export {

@@ -4,6 +4,12 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
 import { QuantityInput } from './quantity-input'
 
+interface CartProps {
+  start?: number
+  max?: number
+  onChoose?: (value: number) => void
+}
+
 function getInput() {
   return screen.getByRole<HTMLInputElement>('textbox', { name: 'Quantity' })
 }
@@ -20,24 +26,35 @@ function type(text: string) {
   fireEvent.change(getInput(), { target: { value: text } })
 }
 
-describe('QuantityInput', () => {
-  test('starts at its minimum', () => {
-    render(<QuantityInput label="Quantity" />)
+function Cart({ start = 1, max, onChoose }: CartProps) {
+  const [quantity, setQuantity] = useState(start)
 
-    expect(getInput().value).toBe('1')
+  function handleValueChange(next: number) {
+    setQuantity(next)
+    onChoose?.(next)
+  }
+
+  return (
+    <QuantityInput
+      label="Quantity"
+      value={quantity}
+      max={max}
+      onValueChange={handleValueChange}
+    />
+  )
+}
+
+describe('QuantityInput', () => {
+  test('asks a phone for the keyboard of digits', () => {
+    render(<Cart />)
+
     expect(getInput().inputMode).toBe('numeric')
   })
 
   test('counts by its buttons and reports each step', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    render(
-      <QuantityInput
-        label="Quantity"
-        defaultValue={2}
-        onValueChange={handleValueChange}
-      />,
-    )
+    render(<Cart start={2} onChoose={handleValueChange} />)
 
     press('Increase quantity')
     press('Increase quantity')
@@ -50,13 +67,7 @@ describe('QuantityInput', () => {
   test('does nothing at a limit and keeps the button focusable', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    render(
-      <QuantityInput
-        label="Quantity"
-        max={1}
-        onValueChange={handleValueChange}
-      />,
-    )
+    render(<Cart max={1} onChoose={handleValueChange} />)
 
     press('Decrease quantity')
     press('Increase quantity')
@@ -72,7 +83,7 @@ describe('QuantityInput', () => {
   })
 
   test('names its group, to tell one row of a cart from another', () => {
-    render(<QuantityInput label="Quantity" />)
+    render(<Cart />)
 
     expect(screen.getByRole('group', { name: 'Quantity' })).toBeDefined()
   })
@@ -101,13 +112,7 @@ describe('QuantityInput', () => {
   test('counts from a number that is typed and not yet left', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    render(
-      <QuantityInput
-        label="Quantity"
-        defaultValue={2}
-        onValueChange={handleValueChange}
-      />,
-    )
+    render(<Cart start={2} onChoose={handleValueChange} />)
 
     type('7')
     press('Increase quantity')
@@ -118,7 +123,7 @@ describe('QuantityInput', () => {
   })
 
   test('takes no more than six digits', () => {
-    render(<QuantityInput label="Quantity" />)
+    render(<Cart />)
 
     expect(getInput().maxLength).toBe(6)
   })
@@ -126,7 +131,7 @@ describe('QuantityInput', () => {
   test('keeps only digits while typing and reports nothing yet', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    render(<QuantityInput label="Quantity" onValueChange={handleValueChange} />)
+    render(<Cart onChoose={handleValueChange} />)
 
     type('1a-2.')
 
@@ -143,14 +148,7 @@ describe('QuantityInput', () => {
   ])('turns the typed %p into %p on blur', (typed, shown, calls) => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    render(
-      <QuantityInput
-        label="Quantity"
-        defaultValue={2}
-        max={5}
-        onValueChange={handleValueChange}
-      />,
-    )
+    render(<Cart start={2} max={5} onChoose={handleValueChange} />)
 
     type(typed)
     fireEvent.blur(getInput())
@@ -160,18 +158,12 @@ describe('QuantityInput', () => {
   })
 
   test('resolves the typed number on Enter', () => {
-    render(
-      <form aria-label="Cart">
-        <QuantityInput label="Quantity" name="quantity" max={5} />
-      </form>,
-    )
-    const form = screen.getByRole<HTMLFormElement>('form')
+    render(<Cart max={5} />)
 
     type('99')
     fireEvent.keyDown(getInput(), { key: 'Enter' })
 
     expect(getInput().value).toBe('5')
-    expect(new FormData(form).get('quantity')).toBe('5')
   })
 
   test('keeps a number above a lowered maximum until it is changed', () => {
@@ -205,38 +197,25 @@ describe('QuantityInput', () => {
   })
 
   test('shows the number of its parent', () => {
-    const { rerender } = render(<QuantityInput label="Quantity" value={2} />)
-
-    rerender(<QuantityInput label="Quantity" value={7} />)
-
-    expect(getInput().value).toBe('7')
-  })
-
-  test('counts on from a parent that updates at once', () => {
     const handleValueChange = jest.fn<(value: number) => void>()
 
-    function Cart() {
-      const [quantity, setQuantity] = useState(2)
+    const { rerender } = render(
+      <QuantityInput
+        label="Quantity"
+        value={2}
+        onValueChange={handleValueChange}
+      />,
+    )
 
-      return (
-        <QuantityInput
-          label="Quantity"
-          value={quantity}
-          onValueChange={(next) => {
-            handleValueChange(next)
-            setQuantity(next)
-          }}
-        />
-      )
-    }
+    rerender(
+      <QuantityInput
+        label="Quantity"
+        value={7}
+        onValueChange={handleValueChange}
+      />,
+    )
 
-    render(<Cart />)
-
-    press('Increase quantity')
-    press('Increase quantity')
-
-    expect(handleValueChange.mock.calls).toEqual([[3], [4]])
-    expect(getInput().value).toBe('4')
+    expect(getInput().value).toBe('7')
   })
 
   test('shows the number of a parent that keeps it', () => {
@@ -258,46 +237,11 @@ describe('QuantityInput', () => {
     expect(getInput().value).toBe('2')
   })
 
-  test('keeps its number through a form reset', () => {
-    render(
-      <form aria-label="Cart">
-        <QuantityInput label="Quantity" name="quantity" />
-      </form>,
-    )
+  test('has no accessibility violations', async () => {
+    const { container } = render(<Cart />)
 
-    press('Increase quantity')
-    screen.getByRole<HTMLFormElement>('form').reset()
+    const violations = await findViolations(container)
 
-    expect(getInput().value).toBe('2')
+    expect(violations).toEqual([])
   })
-
-  test('is off when disabled', () => {
-    render(<QuantityInput label="Quantity" disabled />)
-
-    expect(getInput().disabled).toBe(true)
-    expect(getButton('Increase quantity').disabled).toBe(true)
-    expect(getButton('Decrease quantity').disabled).toBe(true)
-  })
-
-  test('points to its error', () => {
-    render(<QuantityInput label="Quantity" error="Only 2 left" />)
-
-    expect(getInput().getAttribute('aria-invalid')).toBe('true')
-    expect(getInput().getAttribute('aria-describedby')).toBe(
-      screen.getByRole('alert').id,
-    )
-  })
-
-  test.each([undefined, 'Only 2 left'])(
-    'has no accessibility violations with the error %p',
-    async (error) => {
-      const { container } = render(
-        <QuantityInput label="Quantity" error={error} />,
-      )
-
-      const violations = await findViolations(container)
-
-      expect(violations).toEqual([])
-    },
-  )
 })
