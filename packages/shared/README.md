@@ -11,10 +11,11 @@ import { SHOP_NAME } from '@swoosh/shared'
 
 ## What belongs here
 
-- Only what at least two apps use. Anything else stays in its app.
+- What more than one app uses. A limit, a label or a code of an error stays with the others of its
+  set, also when one app reads it so far. Anything else stays in its app.
 - Plain TypeScript without dependencies. It runs in Node and in the browser, so nothing that exists
   in only one of them.
-- No types of API responses: they will come from the GraphQL schema.
+- No types of API responses: they come from the GraphQL schema.
 
 ## Structure
 
