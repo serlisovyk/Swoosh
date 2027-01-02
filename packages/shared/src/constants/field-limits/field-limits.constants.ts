@@ -1,3 +1,5 @@
+import { BYTES_IN_MEGABYTE } from '../format.constants'
+
 export const EMAIL_MAX_LENGTH = 254
 
 export const PASSWORD_MIN_LENGTH = 6
@@ -84,7 +86,7 @@ export const SEARCH_TEXT_MIN_LENGTH = 2
 
 export const SEARCH_TEXT_MAX_LENGTH = 100
 
-export const IMAGE_MAX_BYTES = 5 * 1024 * 1024
+export const IMAGE_MAX_BYTES = 5 * BYTES_IN_MEGABYTE
 
 export const UNQUOTED_ASCII_PATTERN = /^[!#-~]+$/
 

@@ -1,4 +1,4 @@
-import { SHOP_DESCRIPTION } from './shop.constants'
+import { SHOP_DESCRIPTION, SHOP_NAME } from './shop.constants'
 
 export const SITE_PAGE = {
   HOME: 'HOME',
@@ -37,8 +37,7 @@ export const SITE_PAGE_TEXTS = {
   },
   [SITE_PAGE.CONTACTS]: {
     title: 'Contacts',
-    description:
-      'The phone, the email and the shops of Swoosh Store, and a form for your question.',
+    description: `The phone, the email and the shops of ${SHOP_NAME}, and a form for your question.`,
   },
   [SITE_PAGE.CUSTOM_ORDER]: {
     title: 'Custom order',
