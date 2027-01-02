@@ -46,8 +46,8 @@ run in the root:
 pnpm dev --filter=@swoosh/web --filter=@swoosh/shared
 ```
 
-The storefront opens at <http://localhost:3100>. It shows products once the [API](../api/README.md)
-runs with its demo data.
+The storefront opens at <http://localhost:3100>. It needs the [API](../api/README.md), and shows the
+products that were added in the admin panel.
 
 ## 📁 Project Structure
 
@@ -208,3 +208,7 @@ licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Changes: the background is removed, the shoes are turned and the pictures are converted to WebP and
 JPEG.
+
+The photos of the products in the shop, also seen in `assets/demo.gif`, come from the same set. The
+shop resizes them and converts them to WebP; some may be cropped. The names and descriptions of the
+products are invented and are not those of the photographed shoes.

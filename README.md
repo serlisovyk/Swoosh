@@ -12,10 +12,10 @@ and the code they share. A visitor finds a pair, puts it into the cart and order
 an account; orders, payments, letters and a Telegram bot work behind it.
 
 The photos of the products are of Amazon Berkeley Objects:
-[authors and license](apps/api/src/scripts/demo-data/data/ATTRIBUTION.md).
+[authors and license](apps/web/README.md#-pictures).
 
 It is a portfolio project, not a real shop. Its [admin panel](https://admin.swoosh.serlisovyk.dev)
-is online too. The shop holds [demo products](apps/api/README.md#-demo-data) with invented names.
+is online too. The names of the products are invented.
 
 ## ✨ Features
 
@@ -75,15 +75,16 @@ the version of Node.js does not fit.
    pnpm build
    ```
 
-4. Fill the shop with [demo products](apps/api/README.md#-demo-data), then start everything; Ctrl+C
-   stops it:
+4. Create the [first administrator](apps/api/README.md#-administrator), then start everything;
+   Ctrl+C stops it:
 
    ```bash
-   DEMO_PASSWORD=<password> pnpm --filter @swoosh/api demo:create
+   ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=<password> pnpm --filter @swoosh/api admin:create
    pnpm dev
    ```
 
-   In PowerShell set `$env:DEMO_PASSWORD` first.
+   In PowerShell set `$env:ADMIN_EMAIL` and `$env:ADMIN_PASSWORD` first. The shop starts empty: the
+   administrator adds the categories and the products in the admin panel.
 
 | App             | Address                 | Alone                                                     |
 | --------------- | ----------------------- | --------------------------------------------------------- |

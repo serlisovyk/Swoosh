@@ -1,10 +1,4 @@
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import type { ProductInput } from '@/modules/catalog/products'
-import { seconds } from '@/shared/utils'
-
-export const PHOTO_SOURCE =
-  'https://amazon-berkeley-objects.s3.amazonaws.com/images/original'
 
 export const CENTS_PER_DOLLAR = 100
 
@@ -19,10 +13,6 @@ export const WELL_STOCKED_SIZE = 2
 export const WELL_STOCKED_EXTRA = 12
 
 export const PICTURE_ADDRESS_PATTERN = /\(picture:(\d+)\)/g
-
-export const DOWNLOADS_AT_ONCE = 5
-
-export const DOWNLOAD_TIMEOUT = seconds(30)
 
 export const SIZES_BY_GENDER: Record<ProductInput['gender'], number[]> = {
   MEN: [40, 41, 42, 43, 44, 45],
@@ -54,5 +44,3 @@ export const VIEW_TEXTS = {
   front: 'seen from the front',
   sole: 'the sole',
 }
-
-export const PHOTO_FOLDER = join(tmpdir(), 'swoosh-demo-photos')

@@ -238,30 +238,6 @@ On the server: `ssh swoosh@<API_DOMAIN>`, then `cd /opt/swoosh`.
    unset ADMIN_PASSWORD
    ```
 
-### Demo products
-
-An empty shop is filled once with the [demo data](../apps/api/README.md#-demo-data), on the server,
-in `/opt/swoosh`. First make a copy of the database, and go on only when it says that the copy is in
-R2:
-
-```bash
-./scripts/backup.sh
-```
-
-`<email>` is that of the administrator. The password is for `demo-customer@example.com`, from 6 to
-128 characters:
-
-```bash
-read -rsp 'Password: ' DEMO_PASSWORD && export DEMO_PASSWORD
-docker compose run --rm -e DEMO_ADMIN_EMAIL=<email> -e DEMO_PASSWORD api node dist/scripts/demo-data/create-demo-data.js
-unset DEMO_PASSWORD
-```
-
-The storefront shows the products a few minutes later. When the command stops halfway, delete in the
-admin panel the product or the article that was left without its photos, and run it again: it
-creates what is missing. To undo it, [bring the copy back](#bring-a-copy-back); the photos stay in
-the buckets.
-
 ## 🚀 Everyday Commands
 
 On the server, in `/opt/swoosh`:
