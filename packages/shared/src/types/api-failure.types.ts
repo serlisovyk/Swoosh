@@ -1,4 +1,4 @@
-import type { API_FAILURE_CODE } from '../constants/api-failure.constants'
+import type { API_FAILURE_CODE } from '../constants'
 import type { FieldErrors } from './error.types'
 
 export type ApiFailureCode =

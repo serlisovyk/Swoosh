@@ -1,4 +1,4 @@
-import type { ERROR_CODE, FIELD_ERROR_CODE } from '../constants/error-codes'
+import type { ERROR_CODE, FIELD_ERROR_CODE } from '../constants'
 
 export type ErrorCode = (typeof ERROR_CODE)[keyof typeof ERROR_CODE]
 

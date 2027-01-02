@@ -1,8 +1,4 @@
-import {
-  CENTS_IN_DOLLAR,
-  DATE_FORMAT,
-  PRICE_FORMAT,
-} from '../../constants/format.constants'
+import { CENTS_IN_DOLLAR, DATE_FORMAT, PRICE_FORMAT } from '../../constants'
 
 export function formatPrice(cents: number): string {
   return PRICE_FORMAT.format(cents / CENTS_IN_DOLLAR)
