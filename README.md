@@ -15,7 +15,7 @@ The photos of the products are of Amazon Berkeley Objects:
 [authors and license](apps/api/src/scripts/demo-data/data/ATTRIBUTION.md).
 
 It is a portfolio project, not a real shop. Its [admin panel](https://admin.swoosh.serlisovyk.dev)
-is online too. The storefront shows no products until the catalog is entered there.
+is online too. The shop holds [demo products](apps/api/README.md#-demo-data) with invented names.
 
 ## ✨ Features
 

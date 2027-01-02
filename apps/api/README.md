@@ -295,10 +295,10 @@ administrator exists, it changes nothing.
 
 ## 👟 Demo Data
 
-`src/scripts/demo-data` is temporary: it fills the local shop while the site is built and is deleted
-once the real catalog is entered in the admin panel. Its photos are not kept in git
-([where they come from](src/scripts/demo-data/data/ATTRIBUTION.md)): the command downloads them to
-the temporary folder of the system.
+`src/scripts/demo-data` is temporary: it fills the local shop, and once
+[the one on the server](../../deploy/README.md#demo-products), and is deleted after that. Its photos
+are not kept in git ([where they come from](src/scripts/demo-data/data/ATTRIBUTION.md)): the command
+downloads them to the temporary folder of the system.
 
 After `pnpm build` in the root, with the database and the storage up and the migrations applied, run
 here with the password of the demo accounts in the environment. In a POSIX shell:
@@ -309,9 +309,13 @@ DEMO_PASSWORD=<password> pnpm demo:create
 
 In PowerShell set `$env:DEMO_PASSWORD` first. The password has from 6 to 128 characters and is for
 `demo-admin@example.com` and `demo-customer@example.com`; once both exist, it is not needed. The
-command reads `.env`, runs only against a local database and storage, and a next run creates only
-what is missing. It can be stopped and run again, but a record that was left without its photos
-stays so: delete it in the admin panel first.
+command reads `.env`, runs only against a local database and storage unless `DEMO_ADMIN_EMAIL` is
+set, and a next run creates only what is missing. It can be stopped and run again, but a record that
+was left without its photos stays so: delete it in the admin panel first.
+
+`DEMO_ADMIN_EMAIL` is the email of an administrator who exists: with it the command fills a remote
+shop too. That administrator moderates the reviews and completes the orders, and
+`demo-admin@example.com` is not created.
 
 The browser tests of the storefront put a few products of their own into an empty database with the
 same code, from `src/scripts/test-data`; that folder stays when the demo data is deleted.
