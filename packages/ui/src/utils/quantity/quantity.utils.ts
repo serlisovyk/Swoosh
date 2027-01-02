@@ -1,6 +1,4 @@
-export function clampQuantity(quantity: number, min: number, max = Infinity) {
-  return Math.min(Math.max(quantity, min), max)
-}
+import { clamp } from '@ui/utils/clamp'
 
 export function resolveQuantity(
   draft: string,
@@ -12,5 +10,5 @@ export function resolveQuantity(
     return previous
   }
 
-  return clampQuantity(Number(draft), min, max)
+  return clamp(Number(draft), min, max)
 }

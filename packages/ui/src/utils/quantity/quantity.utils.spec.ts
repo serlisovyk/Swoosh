@@ -1,16 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { clampQuantity, resolveQuantity } from './quantity.utils'
-
-describe('clampQuantity', () => {
-  test.each([
-    [0, 1, 5, 1],
-    [3, 1, 5, 3],
-    [9, 1, 5, 5],
-    [9, 1, undefined, 9],
-  ])('keeps %p between %p and %p', (quantity, min, max, expected) => {
-    expect(clampQuantity(quantity, min, max)).toBe(expected)
-  })
-})
+import { resolveQuantity } from './quantity.utils'
 
 describe('resolveQuantity', () => {
   test.each([

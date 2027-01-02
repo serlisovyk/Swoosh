@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { clampQuantity, resolveQuantity } from '@ui/utils'
+import { clamp, resolveQuantity } from '@ui/utils'
 import type { QuantityOptions, StepDirection } from '@ui/types'
 
 export function useQuantity({
@@ -49,7 +49,7 @@ export function useQuantity({
     const isAtLimit =
       direction === 1 ? max !== undefined && from >= max : from <= min
 
-    change(isAtLimit ? from : clampQuantity(from + direction, min, max))
+    change(isAtLimit ? from : clamp(from + direction, min, max))
   }
 
   return {

@@ -1,1 +1,1 @@
-export { clampQuantity, resolveQuantity } from './quantity.utils'
+export { resolveQuantity } from './quantity.utils'

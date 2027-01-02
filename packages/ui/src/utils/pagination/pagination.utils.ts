@@ -1,3 +1,4 @@
+import { clamp } from '@ui/utils/clamp'
 import {
   MAX_PAGE_SLOTS,
   NEARBY_PAGES,
@@ -42,7 +43,7 @@ export function getNearbyPages(
   totalPages: number,
 ): number[] {
   const highestStart = Math.max(totalPages - NEARBY_PAGES + 1, 1)
-  const first = Math.min(Math.max(currentPage - 1, 1), highestStart)
+  const first = clamp(currentPage - 1, 1, highestStart)
   const last = Math.min(first + NEARBY_PAGES - 1, totalPages)
 
   return getRange(first, last)

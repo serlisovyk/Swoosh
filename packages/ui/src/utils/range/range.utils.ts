@@ -1,4 +1,4 @@
-import { clampQuantity } from '@ui/utils/quantity'
+import { clamp } from '@ui/utils/clamp'
 import type { RangeSide, RangeValue } from '@ui/types'
 
 export function fitRange(
@@ -6,9 +6,9 @@ export function fitRange(
   min: number,
   max: number,
 ): RangeValue {
-  const fittedTo = clampQuantity(to, min, max)
+  const fittedTo = clamp(to, min, max)
 
-  return { from: clampQuantity(from, min, fittedTo), to: fittedTo }
+  return { from: clamp(from, min, fittedTo), to: fittedTo }
 }
 
 export function setRangeSide(
