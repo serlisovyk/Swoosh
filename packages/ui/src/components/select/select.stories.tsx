@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { Button } from '@ui/components/button'
 import { Dialog } from '@ui/components/dialog'
 import { Drawer } from '@ui/components/drawer'
+import { useOpen } from '@ui/hooks'
 import preview from '@ui/storybook/preview'
 import { preventDefault } from '@ui/utils'
 import type { SelectProps } from '@ui/types'
@@ -46,12 +46,12 @@ const materials = [
 ]
 
 function SelectInDialog(selectProps: SelectProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Dialog title="Filters" isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <Button onClick={open}>Open</Button>
+      <Dialog title="Filters" isOpen={isOpen} onClose={close}>
         <Select {...selectProps} />
       </Dialog>
     </>
@@ -59,16 +59,12 @@ function SelectInDialog(selectProps: SelectProps) {
 }
 
 function SelectInDrawer(selectProps: SelectProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer
-        aria-label="Filters"
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      >
+      <Button onClick={open}>Open</Button>
+      <Drawer aria-label="Filters" isOpen={isOpen} onClose={close}>
         <Select {...selectProps} />
       </Drawer>
     </>

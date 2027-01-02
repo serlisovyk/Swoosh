@@ -9,14 +9,15 @@ import {
 } from '@ui/utils'
 import { SELECT_SEARCH_PAUSE } from '@ui/constants'
 import type { SelectProps } from '@ui/types'
+import { useOpen } from './use-open'
 
 export function useSelect(props: SelectProps) {
   const { options, value, defaultValue } = props
 
   const [ownValue, setOwnValue] = useState(defaultValue)
-
-  const [isOpen, setIsOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+
+  const { isOpen, open, close } = useOpen()
 
   const listRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef({ text: '', time: 0 })
@@ -36,12 +37,12 @@ export function useSelect(props: SelectProps) {
 
   function show(index: number) {
     setActiveIndex(index)
-    setIsOpen(true)
+    open()
     listRef.current?.showPopover()
   }
 
   function hide() {
-    setIsOpen(false)
+    close()
     listRef.current?.hidePopover()
   }
 
@@ -96,11 +97,14 @@ export function useSelect(props: SelectProps) {
   }
 
   function handleToggle(event: ToggleEvent<HTMLDivElement>) {
-    const isShown = event.newState === 'open'
+    if (event.newState !== 'open') {
+      close()
 
-    setIsOpen(isShown)
+      return
+    }
 
-    if (isShown) scrollToOption(activeIndex)
+    open()
+    scrollToOption(activeIndex)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {

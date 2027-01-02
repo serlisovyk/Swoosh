@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Button } from '@ui/components/button'
+import { useOpen } from '@ui/hooks'
 import preview from '@ui/storybook/preview'
 import type { DialogProps } from '@ui/types'
 import { Dialog } from './dialog'
@@ -11,34 +11,30 @@ const SIZES = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46']
 const PARAGRAPHS = Array.from({ length: 20 }, (_, index) => index + 1)
 
 function DialogExample(dialogProps: DialogExampleProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Dialog
-        {...dialogProps}
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      />
+      <Button onClick={open}>Open</Button>
+      <Dialog {...dialogProps} isOpen={isOpen} onClose={close} />
     </>
   )
 }
 
 function GuardedDialogExample(dialogProps: DialogExampleProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   function askToClose() {
-    if (window.confirm('Close the window?')) setIsOpen(false)
+    if (window.confirm('Close the window?')) close()
   }
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
+      <Button onClick={open}>Open</Button>
       <Dialog
         {...dialogProps}
         isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
+        onClose={close}
         onCloseRequest={askToClose}
       />
     </>

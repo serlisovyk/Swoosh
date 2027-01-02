@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Button } from '@ui/components/button'
+import { useOpen } from '@ui/hooks'
 import preview from '@ui/storybook/preview'
 import type { DrawerProps } from '@ui/types'
 import { Drawer } from './drawer'
@@ -9,16 +9,12 @@ type DrawerExampleProps = Omit<DrawerProps, 'isOpen' | 'onClose'>
 const LINES = Array.from({ length: 30 }, (_, index) => index + 1)
 
 function DrawerExample(drawerProps: DrawerExampleProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer
-        {...drawerProps}
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      />
+      <Button onClick={open}>Open</Button>
+      <Drawer {...drawerProps} isOpen={isOpen} onClose={close} />
     </>
   )
 }

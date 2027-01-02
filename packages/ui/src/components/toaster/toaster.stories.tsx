@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { Button } from '@ui/components/button'
 import { Dialog } from '@ui/components/dialog'
 import { Drawer } from '@ui/components/drawer'
+import { useOpen } from '@ui/hooks'
 import preview from '@ui/storybook/preview'
 import { toast } from '@ui/utils'
 import { Toaster } from './toaster'
@@ -41,21 +41,17 @@ function ToasterExample({ onShow }: ToasterExampleProps) {
 }
 
 function DialogExample({ onShow }: ToasterExampleProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   function handleSave() {
-    setIsOpen(false)
+    close()
     onShow()
   }
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Dialog
-        title="Leave a review"
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      >
+      <Button onClick={open}>Open</Button>
+      <Dialog title="Leave a review" isOpen={isOpen} onClose={close}>
         <Button onClick={onShow}>Show</Button>
         <Button onClick={handleSave}>Save and close</Button>
       </Dialog>
@@ -65,16 +61,12 @@ function DialogExample({ onShow }: ToasterExampleProps) {
 }
 
 function DrawerExample({ onShow }: ToasterExampleProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const { isOpen, open, close } = useOpen()
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open</Button>
-      <Drawer
-        aria-label="Menu"
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-      >
+      <Button onClick={open}>Open</Button>
+      <Drawer aria-label="Menu" isOpen={isOpen} onClose={close}>
         <Button onClick={onShow}>Show</Button>
       </Drawer>
       <Toaster />
