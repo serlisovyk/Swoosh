@@ -1,5 +1,5 @@
 export { checkField, getFieldMessage } from './check-field'
 export { checkRepeatedPassword } from './check-repeated-password'
 export { getControlProps } from './control-props'
-export { hasSubmitItem, listFields } from './list-fields'
+export { getItemKey, hasSubmitItem, listFields } from './list-fields'
 export { isListValue, isSingleValue, isTextValue } from './text-value'

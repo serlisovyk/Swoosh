@@ -1,4 +1,5 @@
 import type { FieldValues } from 'react-hook-form'
+import { getItemKey } from '../../../utils'
 import { FIELD_TYPE } from '../../../constants'
 import type { FormItemViewProps } from '../../../types'
 import { ComputedContent } from '../computed-content'
@@ -26,11 +27,7 @@ export function FormItemView<Values extends FieldValues>({
     return (
       <Block className={item.className} aria-label={item['aria-label']}>
         {item.fields.map((child) => (
-          <FormItemView
-            key={'key' in child ? child.key : child.name}
-            item={child}
-            form={form}
-          />
+          <FormItemView key={getItemKey(child)} item={child} form={form} />
         ))}
       </Block>
     )

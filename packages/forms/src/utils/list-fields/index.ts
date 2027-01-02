@@ -1,1 +1,1 @@
-export { hasSubmitItem, listFields } from './list-fields.utils'
+export { getItemKey, hasSubmitItem, listFields } from './list-fields.utils'

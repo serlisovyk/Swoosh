@@ -3,7 +3,7 @@
 import type { FieldValues } from 'react-hook-form'
 import { joinClassNames } from '@swoosh/ui'
 import { useFormSubmit } from '../../hooks'
-import { hasSubmitItem } from '../../utils'
+import { getItemKey, hasSubmitItem } from '../../utils'
 import { FORM_END_ITEM } from '../../constants'
 import type { FormProps } from '../../types'
 import { FormItemView } from './form-item-view'
@@ -28,11 +28,7 @@ export function Form<Values extends FieldValues>(props: FormProps<Values>) {
       noValidate
     >
       {items.map((item) => (
-        <FormItemView
-          key={'key' in item ? item.key : item.name}
-          item={item}
-          form={parts}
-        />
+        <FormItemView key={getItemKey(item)} item={item} form={parts} />
       ))}
     </form>
   )

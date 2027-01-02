@@ -50,6 +50,12 @@ function listItemFields<Values extends FieldValues>(
   )
 }
 
+export function getItemKey<Values extends FieldValues>(item: FormItem<Values>) {
+  if ('key' in item) return item.key
+
+  return item.name
+}
+
 export function hasSubmitItem<Values extends FieldValues>(
   items: FormItem<Values>[],
 ): boolean {
