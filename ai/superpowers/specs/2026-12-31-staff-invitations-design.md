@@ -100,6 +100,7 @@ when there is none.
 | Action                       | Changes                                         |
 | ---------------------------- | ----------------------------------------------- |
 | `STAFF_INVITED`              | `EMAIL` and `ROLE`: nothing to the value        |
+| `STAFF_INVITATION_RESENT`    | none                                            |
 | `STAFF_INVITATION_CANCELLED` | none                                            |
 | `STAFF_JOINED`               | `ROLE`: before, after; the author is the person |
 | `STAFF_ROLE_CHANGED`         | `ROLE`: before, after                           |
