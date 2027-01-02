@@ -29,6 +29,12 @@ describe('DeliveryScreen', () => {
     expect(screen.getByText('Loading the shops…')).toBeTruthy()
   })
 
+  test('says how much can be paid online', () => {
+    render(<DeliveryScreen />)
+
+    expect(screen.getByText(/^Pay up to \$10,000 on the page/)).toBeTruthy()
+  })
+
   test('has the payment at the anchor that the links lead to', () => {
     render(<DeliveryScreen />)
 

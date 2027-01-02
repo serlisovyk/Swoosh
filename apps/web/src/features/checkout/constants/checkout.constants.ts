@@ -1,4 +1,9 @@
-import { FIELD_ERROR_CODE, PAYMENT_METHOD_LABELS } from '@swoosh/shared'
+import {
+  FIELD_ERROR_CODE,
+  formatPrice,
+  ONLINE_PAYMENT_MAX,
+  PAYMENT_METHOD_LABELS,
+} from '@swoosh/shared'
 import { API_FAILURE_CODE, type ApiFailure } from '@/shared/apollo'
 import { PaymentMethod } from '@/shared/graphql/generated'
 import type { AddressValues } from '../types'
@@ -33,8 +38,18 @@ export const CART_REFUSAL_MESSAGES: Partial<Record<string, string>> = {
     'Your cart is empty. Check it and place the order again.',
 }
 
+const ONLINE_LIMIT = formatPrice(ONLINE_PAYMENT_MAX)
+
+export const ONLINE_REFUSAL_MESSAGE = `An order paid online is up to ${ONLINE_LIMIT}. Choose another way to pay.`
+
 export const PAYMENT_CHOICES = [
-  PaymentMethod.ONLINE,
-  PaymentMethod.CARD_ON_RECEIPT,
-  PaymentMethod.CASH,
-].map((value) => ({ value, label: PAYMENT_METHOD_LABELS[value] }))
+  {
+    value: PaymentMethod.ONLINE,
+    label: `${PAYMENT_METHOD_LABELS.ONLINE} — up to ${ONLINE_LIMIT}`,
+  },
+  {
+    value: PaymentMethod.CARD_ON_RECEIPT,
+    label: PAYMENT_METHOD_LABELS.CARD_ON_RECEIPT,
+  },
+  { value: PaymentMethod.CASH, label: PAYMENT_METHOD_LABELS.CASH },
+]

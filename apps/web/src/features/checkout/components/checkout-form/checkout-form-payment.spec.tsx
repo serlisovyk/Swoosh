@@ -6,10 +6,11 @@ import {
   jest,
   test,
 } from '@jest/globals'
-import { cleanup, fireEvent, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { takePlannedPayment } from '@/features/orders/utils/planned-payment'
 import { EMPTY_CART_ANSWER, ORDER_ANSWER } from '@/tests/constants'
 import {
+  createRefusal,
   mockNextImage,
   mockRouterReplace,
   mockTurnstile,
@@ -62,7 +63,7 @@ describe('CheckoutForm with a payment online', () => {
   test('plans a payment after the order, then leads to its page', async () => {
     const page = await renderAcceptedOrder()
 
-    fireEvent.click(getInput(/^Online by card/))
+    fireEvent.click(getInput(/^Online by card — up to \$10,000$/))
 
     placeOrder()
 
@@ -76,6 +77,31 @@ describe('CheckoutForm with a payment online', () => {
     expect(takePlannedPayment(requestId)).toBe(true)
     expect(takePlannedPayment(requestId)).toBe(false)
     expect(page.answer.mock.calls).not.toContainEqual(['PayOrder'])
+  })
+
+  test('says at the ways to pay that the sum is above the limit', async () => {
+    const page = await renderForm(CheckoutContent)
+
+    page.answer.mockReturnValueOnce(
+      createRefusal('VALIDATION_FAILED', { paymentMethod: 'INVALID' }),
+    )
+
+    fillOrderForm()
+
+    fireEvent.click(getInput(/^Online by card/))
+
+    placeOrder()
+
+    const problem = await screen.findByText(
+      'An order paid online is up to $10,000. Choose another way to pay.',
+    )
+
+    expect(
+      screen.getByRole('radiogroup', { name: /^Payment/ }).textContent,
+    ).toContain(problem.textContent)
+    expect(getInput(/^Online by card/).checked).toBe(true)
+    expect(replace).not.toHaveBeenCalled()
+    expect(sessionStorage.length).toBe(0)
   })
 
   test('plans no payment for an order paid on receipt', async () => {

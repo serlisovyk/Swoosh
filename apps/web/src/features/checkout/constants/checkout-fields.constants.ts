@@ -7,6 +7,7 @@ import { isByCourier } from '../utils/is-by-courier'
 import type { CheckoutValues } from '../types'
 import {
   ADDRESS_REQUIRED_MESSAGES,
+  ONLINE_REFUSAL_MESSAGE,
   PAYMENT_CHOICES,
 } from './checkout.constants'
 import styles from '../styles/checkout-form.module.css'
@@ -130,6 +131,7 @@ export const PAYMENT_FIELD: FormItem<CheckoutValues> = {
   name: 'paymentMethod',
   label: 'Payment:',
   options: PAYMENT_CHOICES,
+  messages: { INVALID: ONLINE_REFUSAL_MESSAGE },
 }
 
 export const ORDER_CONSENT_FIELD: FormItem<CheckoutValues> = {
