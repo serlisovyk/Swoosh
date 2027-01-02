@@ -1,83 +1,28 @@
 import type { INestApplicationContext } from '@nestjs/common'
-import {
-  ProductInput,
-  ProductsService,
-  type Product,
-} from '@/modules/catalog/products'
-import { LocalJobsService } from './local-jobs.service'
-import { createMissing, toInput, uploadPhoto } from './seed.utils'
-import { toPhotos, toProductFields, toStock } from './test-data.utils'
-import type { CategorySeed, ProductSeed, ReadPicture } from './test-data.types'
+import { ProductsService } from '@/modules/catalog/products'
+import { uploadPhoto } from './seed.utils'
+import type { ProductSeed } from './test-data.types'
 
-async function saveStock(
-  products: ProductsService,
-  seed: ProductSeed,
-  { colors }: Product,
-): Promise<void> {
-  const changes = colors
-    .flatMap(({ sizes }, colorIndex) =>
-      sizes.map(({ id }, sizeIndex) => ({
-        sizeId: id,
-        change: toStock(seed, colorIndex, sizeIndex),
-      })),
-    )
-    .filter(({ change }) => change > 0)
-
-  if (changes.length > 0) await products.changeStock({ changes }, null)
-}
-
-async function createProduct(
+export async function createProduct(
   app: INestApplicationContext,
-  seed: ProductSeed,
+  { color, sizes, photoAlt, ...fields }: ProductSeed,
   categoryId: string,
-  readPicture: ReadPicture,
-): Promise<boolean> {
+): Promise<void> {
   const products = app.get(ProductsService)
-  const input = await toInput(ProductInput, toProductFields(seed, categoryId))
+  const colors = [{ ...color, sizes: sizes.map(({ size }) => size) }]
 
-  const created = await createMissing(() => products.create(input, null))
+  const product = await products.create({ ...fields, categoryId, colors }, null)
 
-  if (!created) return false
+  const fileId = await uploadPhoto(app)
+  const photos = [{ fileId, alt: photoAlt }]
 
-  await products.update(created.id, { isWithdrawn: false }, null)
+  await products.update(product.id, { photos, isWithdrawn: false }, null)
 
-  await saveStock(products, seed, created)
+  const stockBySize = new Map(sizes.map(({ size, stock }) => [size, stock]))
 
-  const photos = await Promise.all(
-    toPhotos(seed).map(async ({ picture, alt }) => {
-      const fileId = await uploadPhoto(app, readPicture, picture)
+  const changes = product.colors
+    .flatMap((savedColor) => savedColor.sizes)
+    .map(({ id, size }) => ({ sizeId: id, change: stockBySize.get(size) ?? 0 }))
 
-      return { fileId, alt }
-    }),
-  )
-
-  const isWithdrawn = seed.isWithdrawn ?? false
-
-  await products.update(created.id, { photos, isWithdrawn }, null)
-  await app.get(LocalJobsService).run()
-
-  return true
-}
-
-export async function seedProducts(
-  app: INestApplicationContext,
-  categories: CategorySeed[],
-  categoryIds: Map<string, string>,
-  readPicture: ReadPicture,
-): Promise<number> {
-  let count = 0
-
-  for (const { slug, products } of categories) {
-    const categoryId = categoryIds.get(slug)
-
-    if (!categoryId) throw new Error(`No category with the slug ${slug}`)
-
-    for (const seed of products) {
-      const isCreated = await createProduct(app, seed, categoryId, readPicture)
-
-      if (isCreated) count += 1
-    }
-  }
-
-  return count
+  await products.changeStock({ changes }, null)
 }

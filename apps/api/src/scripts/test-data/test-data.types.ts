@@ -1,59 +1,39 @@
 import type { ArticleInput } from '@/modules/blog'
+import type { CategoryInput } from '@/modules/catalog/categories'
 import type { Product, ProductInput } from '@/modules/catalog/products'
+import type { CreateReviewInput } from '@/modules/catalog/reviews'
 import type { User } from '@/modules/identity/users'
-import type { COLORS, VIEW_TEXTS } from './test-data.constants'
+import type { PromoCodeInput } from '@/modules/sales/promo-codes'
 
-type ProductShape = 'low' | 'high' | 'runner'
-
-type PhotoView = keyof typeof VIEW_TEXTS
-
-type ColorKey = keyof typeof COLORS
-
-export type ReadPicture = (picture: string) => Promise<Buffer<ArrayBuffer>>
-
-interface VariantSeed {
-  color: ColorKey
-  look: string
-  views: PhotoView[]
-  isSoldOut?: boolean
+interface ColorSeed {
+  name: string
+  hex: string
 }
 
-export interface ProductSeed {
-  name: string
-  shape: ProductShape
-  gender: ProductInput['gender']
-  price: number
-  oldPrice?: number
-  material?: string
-  country?: string
-  releaseYear?: number
-  isNew?: boolean
-  isHit?: boolean
-  isSoldOut?: boolean
-  isWithdrawn?: boolean
-  description: string
-  variants: VariantSeed[]
+interface SizeStock {
+  size: number
+  stock: number
 }
 
-export interface CategorySeed {
-  name: string
-  slug: string
+export interface ProductSeed extends Omit<
+  ProductInput,
+  'categoryId' | 'colors'
+> {
+  color: ColorSeed
+  sizes: SizeStock[]
+  photoAlt: string
+}
+
+export interface CategorySeed extends CategoryInput {
   products: ProductSeed[]
 }
 
-export interface PhotoSeed {
-  picture: string
-  alt: string
-}
-
-export interface ArticleSeed {
-  title: string
-  cover: string
-  topic: ArticleInput['topic']
+export interface ArticleSeed extends Pick<
+  ArticleInput,
+  'title' | 'slug' | 'topic' | 'summary' | 'text'
+> {
+  coverAlt: string
   publishedAt: string | null
-  summary: string
-  paragraphs: string[]
-  pictures?: PhotoSeed[]
 }
 
 export interface PersonSeed {
@@ -63,57 +43,24 @@ export interface PersonSeed {
   phone: string
 }
 
-interface ReviewSeed {
-  rating: number
-  text: string
-  photoCount?: number
-}
-
-export interface ProductReviewsSeed {
-  product: string
-  reviews: ReviewSeed[]
-}
-
-export interface PendingReviewSeed extends ReviewSeed {
-  product: string
-  reviewer: number
+export interface ReviewSeed extends Pick<CreateReviewInput, 'rating' | 'text'> {
+  productSlug: string
 }
 
 export interface TestShop {
   categories: CategorySeed[]
   articles: ArticleSeed[]
   admin: PersonSeed
+  managers: PersonSeed[]
   customer: PersonSeed
-  managers?: PersonSeed[]
-  reviewers: PersonSeed[]
-  reviews: ProductReviewsSeed[]
-  pendingReviews: PendingReviewSeed[]
-  customerCompletedProducts: string[]
-  customerOpenProducts: string[]
-  promoCode: PromoCodeSeed
-  readPicture: ReadPicture
-}
-
-interface PromoCodeSeed {
-  code: string
-  percent: number
-  isActive: boolean
+  reviewer: PersonSeed
+  reviews: ReviewSeed[]
+  promoCode: PromoCodeInput
 }
 
 export interface TestAccounts {
   admin: User
-  customer: User
-  reviewers: User[]
-}
-
-export interface AccountReview extends ReviewSeed {
-  product: string
-  isPublished: boolean
-}
-
-export interface MissingReview {
-  seed: AccountReview
-  product: Product
+  reviewer: User
 }
 
 export interface OrderRequest {
@@ -121,7 +68,6 @@ export interface OrderRequest {
   person: PersonSeed
   products: Product[]
   author: User
-  isCompleted: boolean
 }
 
 export interface AddedJob {

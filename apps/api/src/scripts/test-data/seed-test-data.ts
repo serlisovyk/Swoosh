@@ -1,41 +1,23 @@
-import { Logger, type INestApplicationContext } from '@nestjs/common'
-import { PromoCodeInput, PromoCodesService } from '@/modules/sales/promo-codes'
-import { createMissing, toInput } from './seed.utils'
+import type { INestApplicationContext } from '@nestjs/common'
+import { PromoCodesService } from '@/modules/sales/promo-codes'
+import { LocalJobsService } from './local-jobs.service'
 import type { TestShop } from './test-data.types'
 import { seedAccounts } from './accounts.seed'
 import { seedArticles } from './articles.seed'
 import { seedCategories } from './categories.seed'
-import { seedProducts } from './products.seed'
-import { seedCustomerOrders, seedReviews } from './reviews.seed'
-
-const logger = new Logger('TestData')
+import { seedReviews } from './reviews.seed'
 
 export async function seedTestData(
   app: INestApplicationContext,
-  data: TestShop,
-  password: string | undefined,
+  shop: TestShop,
+  password: string,
 ): Promise<void> {
-  const accounts = await seedAccounts(app, data, password)
-  const categoryIds = await seedCategories(app, data.categories)
+  const accounts = await seedAccounts(app, shop, password)
 
-  const products = await seedProducts(
-    app,
-    data.categories,
-    categoryIds,
-    data.readPicture,
-  )
-  logger.log(`Products created: ${products}`)
+  await seedCategories(app, shop.categories)
+  await seedArticles(app, shop.articles)
+  await seedReviews(app, shop, accounts)
+  await app.get(PromoCodesService).create(shop.promoCode, null)
 
-  const articles = await seedArticles(app, data)
-  logger.log(`Articles created: ${articles}`)
-
-  const reviews = await seedReviews(app, data, accounts)
-  logger.log(`Reviews created: ${reviews}`)
-
-  const orders = await seedCustomerOrders(app, data, accounts)
-  logger.log(`Orders of the customer created: ${orders}`)
-
-  const promoCode = await toInput(PromoCodeInput, data.promoCode)
-
-  await createMissing(() => app.get(PromoCodesService).create(promoCode, null))
+  await app.get(LocalJobsService).run()
 }

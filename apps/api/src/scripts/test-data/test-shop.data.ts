@@ -1,7 +1,7 @@
 import { SITE_PAGE } from '@swoosh/shared'
 import type { TestShop } from './test-data.types'
 
-export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
+export const TEST_SHOP: TestShop = {
   categories: [
     {
       name: 'Running',
@@ -9,27 +9,44 @@ export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
       products: [
         {
           name: 'Meadow Runner',
-          shape: 'runner',
+          slug: 'meadow-runner',
           gender: 'UNISEX',
-          price: 90,
+          price: 9_000,
           isNew: true,
           isHit: true,
           description: 'A light running shoe.',
-          variants: [
-            { color: 'grey', look: 'Grey running shoe', views: ['side'] },
+          color: { name: 'Grey', hex: '#8c8d90' },
+          sizes: [
+            { size: 37, stock: 1 },
+            { size: 38, stock: 5 },
+            { size: 39, stock: 12 },
+            { size: 40, stock: 4 },
+            { size: 41, stock: 8 },
+            { size: 42, stock: 3 },
+            { size: 43, stock: 7 },
+            { size: 44, stock: 2 },
           ],
+          photoAlt: 'Grey running shoe, side view',
         },
         {
           name: 'Ember Runner',
-          shape: 'runner',
+          slug: 'ember-runner',
           gender: 'MEN',
-          price: 120,
-          oldPrice: 150,
+          price: 12_000,
+          oldPrice: 15_000,
           isNew: true,
+          isHit: false,
           description: 'A cushioned running shoe.',
-          variants: [
-            { color: 'black', look: 'Black running shoe', views: ['side'] },
+          color: { name: 'Black', hex: '#232428' },
+          sizes: [
+            { size: 40, stock: 1 },
+            { size: 41, stock: 5 },
+            { size: 42, stock: 12 },
+            { size: 43, stock: 4 },
+            { size: 44, stock: 8 },
+            { size: 45, stock: 3 },
           ],
+          photoAlt: 'Black running shoe, side view',
         },
       ],
     },
@@ -39,14 +56,21 @@ export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
       products: [
         {
           name: 'Cobalt High',
-          shape: 'high',
+          slug: 'cobalt-high',
           gender: 'MEN',
-          price: 110,
+          price: 11_000,
+          isNew: false,
           isHit: true,
           description: 'A high-top shoe.',
-          variants: [
-            { color: 'blue', look: 'Blue high-top shoe', views: ['side'] },
+          color: { name: 'Blue', hex: '#3f78c4' },
+          sizes: [
+            { size: 41, stock: 1 },
+            { size: 42, stock: 5 },
+            { size: 43, stock: 12 },
+            { size: 44, stock: 4 },
+            { size: 45, stock: 8 },
           ],
+          photoAlt: 'Blue high-top shoe, side view',
         },
       ],
     },
@@ -54,27 +78,30 @@ export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
   articles: [
     {
       title: 'How we test the shop',
-      cover: 'meadow-runner-1',
+      slug: 'how-we-test-the-shop',
+      coverAlt: 'Grey running shoe, side view',
       topic: 'NEWS',
       publishedAt: '2026-01-10T09:00:00.000Z',
       summary: 'An article of the test shop.',
-      paragraphs: ['The browser tests walk through this shop.'],
+      text: 'The browser tests walk through this shop.',
     },
     {
       title: 'Care in spring',
-      cover: 'meadow-runner-1',
+      slug: 'care-in-spring',
+      coverAlt: 'Grey running shoe, side view',
       topic: 'TIPS',
       publishedAt: null,
       summary: 'A draft that a test of the desktop publishes.',
-      paragraphs: ['The browser tests publish this article.'],
+      text: 'The browser tests publish this article.',
     },
     {
       title: 'Care in winter',
-      cover: 'meadow-runner-1',
+      slug: 'care-in-winter',
+      coverAlt: 'Grey running shoe, side view',
       topic: 'REVIEWS',
       publishedAt: null,
       summary: 'A draft that a test of the phone publishes.',
-      paragraphs: ['The browser tests publish this article.'],
+      text: 'The browser tests publish this article.',
     },
   ],
   admin: {
@@ -103,34 +130,33 @@ export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
     lastName: 'Doe',
     phone: '10000000002',
   },
-  reviewers: [
+  reviewer: {
+    email: 'test-reviewer@example.com',
+    firstName: 'Ann',
+    lastName: 'Doe',
+    phone: '10000000003',
+  },
+  reviews: [
     {
-      email: 'test-reviewer@example.com',
-      firstName: 'Ann',
-      lastName: 'Doe',
-      phone: '10000000003',
-    },
-  ],
-  reviews: [],
-  pendingReviews: [
-    {
-      product: 'Meadow Runner',
-      reviewer: 0,
+      productSlug: 'meadow-runner',
       rating: 5,
       text: 'Light on a long run.',
-      photoCount: 1,
     },
     {
-      product: 'Cobalt High',
-      reviewer: 0,
+      productSlug: 'cobalt-high',
       rating: 4,
       text: 'Holds the ankle well.',
-      photoCount: 1,
     },
   ],
-  customerCompletedProducts: [],
-  customerOpenProducts: [],
-  promoCode: { code: 'TEST10', percent: 10, isActive: true },
+  promoCode: {
+    code: 'TEST10',
+    percent: 10,
+    amount: null,
+    minimumSum: null,
+    maxUses: null,
+    expiresAt: null,
+    isActive: true,
+  },
 }
 
 export const TEST_PAGE_TITLE = {

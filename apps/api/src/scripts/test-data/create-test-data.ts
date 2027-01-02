@@ -9,7 +9,6 @@ import {
   findTestDataRefusal,
   recreateTestDatabase,
 } from './test-database.utils'
-import { drawTestPicture } from './test-picture.utils'
 import { seedTestData } from './seed-test-data'
 import { TEST_PAGE_TITLE, TEST_SHOP } from './test-shop.data'
 
@@ -31,6 +30,8 @@ async function createTestData(): Promise<void> {
 
   if (refusal) throw new Error(`Refused: ${refusal}`)
 
+  if (!password) throw new Error('Set TEST_PASSWORD')
+
   await recreateTestDatabase(databaseUrl)
 
   const app = await NestFactory.createApplicationContext(TestDataModule, {
@@ -42,10 +43,7 @@ async function createTestData(): Promise<void> {
 
     await migrate(db, { migrationsFolder: 'drizzle' })
 
-    const data = { ...TEST_SHOP, readPicture: drawTestPicture }
-
-    await seedTestData(app, data, password)
-
+    await seedTestData(app, TEST_SHOP, password)
     await app.get(PageTitlesService).updatePageTitle(TEST_PAGE_TITLE, null)
   } finally {
     await app.close()

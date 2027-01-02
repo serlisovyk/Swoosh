@@ -1,31 +1,7 @@
 import type { INestApplicationContext } from '@nestjs/common'
-import { FIELD_ERROR_CODE, IMAGE_TYPE } from '@swoosh/shared'
-import { createValidationPipe, ValidationException } from '@/common/validation'
+import { IMAGE_TYPE } from '@swoosh/shared'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
-import type { ReadPicture } from './test-data.types'
-
-export function toInput<T>(
-  metatype: new () => T & object,
-  value: object,
-): Promise<T> {
-  return createValidationPipe().transform(value, { type: 'body', metatype })
-}
-
-export async function createMissing<T>(
-  create: () => Promise<T>,
-): Promise<T | undefined> {
-  try {
-    return await create()
-  } catch (error) {
-    const isTaken =
-      error instanceof ValidationException &&
-      Object.values(error.fields).includes(FIELD_ERROR_CODE.TAKEN)
-
-    if (!isTaken) throw error
-
-    return
-  }
-}
+import { drawTestPicture } from './test-picture.utils'
 
 export async function putPhoto(
   { url }: Upload,
@@ -42,11 +18,9 @@ export async function putPhoto(
 
 export async function uploadPhoto(
   app: INestApplicationContext,
-  readPicture: ReadPicture,
-  picture: string,
 ): Promise<string> {
   const uploads = app.get(UploadsService)
-  const body = await readPicture(picture)
+  const body = await drawTestPicture()
 
   const upload = await uploads.createUpload({
     contentType: IMAGE_TYPE.JPEG,
