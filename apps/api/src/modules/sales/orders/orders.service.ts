@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { FIELD_ERROR_CODE } from '@swoosh/shared'
+import { FIELD_ERROR_CODE, ONLINE_PAYMENT_MAX } from '@swoosh/shared'
 import { DatabaseService, type Transaction } from '@/common/database'
 import { EmailService, ORDER_ACCOUNT } from '@/common/email'
 import { TelegramService } from '@/common/telegram'
@@ -34,6 +34,7 @@ import {
 } from './order-input.utils'
 import { toOrderAccount, toOrderLetter } from './order-letter.utils'
 import { toOrder, toOrderSums } from './orders.utils'
+import { PAYMENT_METHOD } from './orders.enums'
 import type { OrderWithItems } from './orders.types'
 
 @Injectable()
@@ -191,6 +192,12 @@ export class OrdersService {
 
     if (sums.total !== input.expectedTotal) {
       throw new ValidationException({ expectedTotal: FIELD_ERROR_CODE.CHANGED })
+    }
+
+    const isPaidOnline = input.paymentMethod === PAYMENT_METHOD.ONLINE
+
+    if (isPaidOnline && sums.total > ONLINE_PAYMENT_MAX) {
+      throw new ValidationException({ paymentMethod: FIELD_ERROR_CODE.INVALID })
     }
 
     await this.productsService.takeStock(items, transaction)

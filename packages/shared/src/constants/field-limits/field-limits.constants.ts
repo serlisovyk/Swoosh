@@ -48,6 +48,8 @@ export const REVIEW_PHOTOS_MAX = 5
 
 export const PRICE_MAX = 100_000_000
 
+export const ONLINE_PAYMENT_MAX = 1_000_000
+
 export const PRODUCT_COLORS_MAX = 20
 
 export const COLOR_SIZES_MAX = 30

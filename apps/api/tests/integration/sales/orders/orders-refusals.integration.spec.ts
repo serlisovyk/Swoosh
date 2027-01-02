@@ -9,6 +9,7 @@ import {
   jest,
   test,
 } from '@jest/globals'
+import { ONLINE_PAYMENT_MAX } from '@swoosh/shared'
 import { DatabaseService } from '@/common/database'
 import { refusal } from '@tests/support/utils/answers.utils'
 import { postQuery } from '@tests/support/utils/app.utils'
@@ -69,6 +70,7 @@ describe('createOrder', () => {
     await query('update product_sizes set stock = 5')
     await query(`update products set price = ${REDUCED_PRICE},
       name = 'Air Max', is_withdrawn = false where slug = 'air-max'`)
+    await setFullPrice(FULL_PRICE)
   })
 
   afterEach(() => void jest.restoreAllMocks())
@@ -118,6 +120,86 @@ describe('createOrder', () => {
     )
 
     expect(reply.body).toMatchObject(invalid({ expectedTotal: 'CHANGED' }))
+  })
+
+  function setFullPrice(price: number): Promise<unknown> {
+    return query(`update products set price = ${price} where slug = 'forum'`)
+  }
+
+  test('refuses an online payment above the limit', async () => {
+    const total = ONLINE_PAYMENT_MAX + 1
+
+    await insertPromoCode(app, {})
+    await setFullPrice(total)
+
+    const { cookie } = await addToCart(app, full, 1)
+
+    const reply = await sendOrder(
+      app,
+      { ...PICKUP_ORDER, paymentMethod: 'ONLINE', expectedTotal: total },
+      cookie,
+    )
+
+    expect(reply.body).toMatchObject(invalid({ paymentMethod: 'INVALID' }))
+
+    await expectNothingDone()
+  })
+
+  test('takes an online payment that a promo code brings to the limit', async () => {
+    await insertPromoCode(app, { percent: 50 })
+    await setFullPrice(2 * ONLINE_PAYMENT_MAX)
+
+    const { cookie } = await addToCart(app, full, 1)
+
+    await applyCode(app, 'sale', cookie)
+
+    const reply = await sendOrder(
+      app,
+      {
+        ...PICKUP_ORDER,
+        paymentMethod: 'ONLINE',
+        expectedTotal: ONLINE_PAYMENT_MAX,
+      },
+      cookie,
+    )
+
+    expect(reply.body).toMatchObject({
+      data: { createOrder: { total: ONLINE_PAYMENT_MAX } },
+    })
+  })
+
+  test('tells of a changed total before the limit', async () => {
+    await setFullPrice(ONLINE_PAYMENT_MAX + 1)
+
+    const { cookie } = await addToCart(app, full, 1)
+
+    const reply = await sendOrder(
+      app,
+      { ...PICKUP_ORDER, paymentMethod: 'ONLINE', expectedTotal: FULL_PRICE },
+      cookie,
+    )
+
+    expect(reply.body).toMatchObject(invalid({ expectedTotal: 'CHANGED' }))
+  })
+
+  test.each([
+    ['ONLINE', ONLINE_PAYMENT_MAX],
+    ['CARD_ON_RECEIPT', ONLINE_PAYMENT_MAX + 1],
+    ['CASH', ONLINE_PAYMENT_MAX + 1],
+  ])('takes an order paid %s of %d cents', async (paymentMethod, total) => {
+    await setFullPrice(total)
+
+    const { cookie } = await addToCart(app, full, 1)
+
+    const reply = await sendOrder(
+      app,
+      { ...PICKUP_ORDER, paymentMethod, expectedTotal: total },
+      cookie,
+    )
+
+    expect(reply.body).toMatchObject({
+      data: { createOrder: { paymentMethod, total } },
+    })
   })
 
   test.each([

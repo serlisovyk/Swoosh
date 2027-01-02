@@ -2612,7 +2612,9 @@ input OrderInput {
   """
   password: String
 
-  """How the buyer will pay"""
+  """
+  How the buyer will pay; online only when the total is at most 1000000 whole cents
+  """
   paymentMethod: PaymentMethod!
 
   """The phone of the recipient, digits only"""

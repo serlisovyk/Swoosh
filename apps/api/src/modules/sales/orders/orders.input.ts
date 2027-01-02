@@ -137,7 +137,10 @@ export class OrderInput extends PickType(NewUserInput, ['email'] as const) {
   @Type(() => OrderAddressInput)
   address?: OrderAddressInput | null
 
-  @Field(() => PAYMENT_METHOD, { description: 'How the buyer will pay' })
+  @Field(() => PAYMENT_METHOD, {
+    description:
+      'How the buyer will pay; online only when the total is at most 1000000 whole cents',
+  })
   @IsEnum(PAYMENT_METHOD)
   paymentMethod!: PaymentMethod
 
