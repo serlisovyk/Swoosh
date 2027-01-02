@@ -13,6 +13,12 @@ export const BoxFilled = meta.story({
   args: { required: true, defaultValue: 'qwerty1235' },
 })
 
+export const BoxFocused = meta.story({
+  play: ({ canvas }) => {
+    canvas.getByLabelText('Password').focus()
+  },
+})
+
 export const BoxShown = meta.story({
   args: { defaultValue: 'qwerty1235' },
   play: ({ canvas }) => {
@@ -38,6 +44,13 @@ export const Line = meta.story({
 
 export const LineFilled = meta.story({
   args: { variant: 'line', defaultValue: 'qwerty1235' },
+})
+
+export const LineFocused = meta.story({
+  args: { variant: 'line', placeholder: '' },
+  play: ({ canvas }) => {
+    canvas.getByLabelText('Password').focus()
+  },
 })
 
 export const LineWrong = meta.story({

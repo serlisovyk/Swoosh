@@ -98,3 +98,17 @@ export const Dark = meta.story({
 export const DarkWrong = Dark.extend({
   args: { defaultValue: 'jane@', error: 'Enter a correct email' },
 })
+
+export const DarkFilled = Dark.extend({
+  args: { defaultValue: 'jane@example.com' },
+})
+
+export const DarkFocused = Dark.extend({
+  play: ({ canvas }) => {
+    canvas.getByRole('textbox').focus()
+  },
+})
+
+export const DarkDisabled = Dark.extend({
+  args: { disabled: true, defaultValue: 'jane@example.com' },
+})

@@ -15,6 +15,8 @@ export const Small = meta.story({
   args: { defaultValue: 2, size: CONTROL_SIZE.SMALL },
 })
 
+export const AtMinimum = meta.story({ args: { defaultValue: 1 } })
+
 export const AtMaximum = meta.story({ args: { defaultValue: 5, max: 5 } })
 
 export const Wrong = meta.story({

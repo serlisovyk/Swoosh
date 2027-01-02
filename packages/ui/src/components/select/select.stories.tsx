@@ -82,6 +82,19 @@ export const Empty = meta.story({})
 
 export const Chosen = meta.story({ args: { defaultValue: 'blue' } })
 
+export const Focused = meta.story({
+  play: ({ canvas }) => {
+    canvas.getByRole('combobox').focus()
+  },
+})
+
+export const Opened = meta.story({
+  args: { defaultValue: 'blue' },
+  play: ({ canvas }) => {
+    canvas.getByRole('combobox').click()
+  },
+})
+
 export const Sorting = meta.story({
   args: {
     label: 'Sort by:',
@@ -128,6 +141,14 @@ export const Wrong = meta.story({
 
 export const Disabled = meta.story({
   args: { defaultValue: 'blue', disabled: true },
+})
+
+export const PlainWrong = meta.story({
+  args: { variant: 'plain', required: true, error: 'Choose a color' },
+})
+
+export const PlainDisabled = meta.story({
+  args: { variant: 'plain', defaultValue: 'blue', disabled: true },
 })
 
 export const AtScreenBottom = meta.story({

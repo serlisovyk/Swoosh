@@ -35,3 +35,9 @@ export const Centered = meta.story({ args: { variant: 'centered' } })
 export const OnDark = meta.story({
   args: { variant: 'centered', className: styles.dark },
 })
+
+export const Opened = meta.story({
+  play: ({ canvas }) => {
+    canvas.getByText('Season').click()
+  },
+})

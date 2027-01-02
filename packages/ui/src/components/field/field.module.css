@@ -76,3 +76,20 @@
     line-height: var(--line-height-small);
   }
 }
+
+.storyLineControl {
+  composes: text line from '@ui/styles/control.module.css';
+
+  --story-control-height: 57px;
+  --story-control-padding: 22px 10px 7px;
+
+  height: var(--story-control-height);
+  padding: var(--story-control-padding);
+}
+
+.storyBackdrop {
+  --story-backdrop-padding: 20px;
+
+  padding: var(--story-backdrop-padding);
+  background-color: var(--color-light-black);
+}
