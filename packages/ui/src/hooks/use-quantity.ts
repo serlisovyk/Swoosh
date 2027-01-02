@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { clamp, resolveQuantity } from '@ui/utils'
+import { clamp, keepDigits, resolveQuantity } from '@ui/utils'
 import type { QuantityOptions, StepDirection } from '@ui/types'
 
 export function useQuantity({
@@ -37,7 +37,7 @@ export function useQuantity({
   }
 
   function type(text: string) {
-    setDraft(text.replace(/\D/g, ''))
+    setDraft(keepDigits(text))
   }
 
   function commit() {

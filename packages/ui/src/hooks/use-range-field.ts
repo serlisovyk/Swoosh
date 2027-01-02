@@ -1,4 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
+import { keepDigits } from '@ui/utils'
 import type { RangeFieldOptions } from '@ui/types'
 
 export function useRangeField({
@@ -16,7 +17,7 @@ export function useRangeField({
   }
 
   function type(text: string) {
-    setDraft(text.replace(/\D/g, ''))
+    setDraft(keepDigits(text))
   }
 
   function commit() {
