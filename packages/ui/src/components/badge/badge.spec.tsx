@@ -7,7 +7,6 @@ describe('Badge', () => {
   test.each([
     'black',
     'blue',
-    'purple',
     'orange',
     'frost',
     'blueOutline',

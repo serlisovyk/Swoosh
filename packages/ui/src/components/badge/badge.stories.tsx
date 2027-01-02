@@ -11,10 +11,6 @@ export const Black = meta.story()
 
 export const Blue = meta.story({ args: { variant: 'blue', children: 'Hit' } })
 
-export const Purple = meta.story({
-  args: { variant: 'purple', children: 'Sale' },
-})
-
 export const Orange = meta.story({
   args: { variant: 'orange', children: '-20%' },
 })

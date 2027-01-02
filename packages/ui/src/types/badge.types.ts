@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 export type BadgeVariant =
   | 'black'
   | 'blue'
-  | 'purple'
   | 'orange'
   | 'frost'
   | 'blueOutline'
