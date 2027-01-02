@@ -11,7 +11,6 @@ import styles from './slider.module.css'
 export function Slider({
   'aria-label': label,
   heading,
-  hasArrows = true,
   hasDashes = false,
   className,
   children,
@@ -25,16 +24,15 @@ export function Slider({
 
   const isFitting = stopCount === 1
   const canMove = stopCount > 1
-  const shouldShowArrows = hasArrows && canMove
   const shouldShowDashes = hasDashes && canMove
-  const shouldShowHeader = Boolean(heading) || shouldShowArrows
+  const shouldShowHeader = Boolean(heading) || canMove
 
   return (
     <div className={joinClassNames(styles.slider, className)}>
       {shouldShowHeader && (
         <div className={styles.header}>
           {heading && <div className={styles.heading}>{heading}</div>}
-          {shouldShowArrows && (
+          {canMove && (
             <div className={styles.arrows}>
               <SliderArrows
                 listId={listId}

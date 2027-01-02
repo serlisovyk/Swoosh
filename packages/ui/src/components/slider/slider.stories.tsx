@@ -34,15 +34,6 @@ const cards = PAIRS.map((pair) => (
   </div>
 ))
 
-const cardsWithPhotos = PAIRS.map((pair) => (
-  <div key={pair} className={styles.storyCard}>
-    <Slider aria-label={`Photos of ${pair}`} hasArrows={false} hasDashes>
-      {photos}
-    </Slider>
-    <a href="#product">{pair}</a>
-  </div>
-))
-
 function renderHeading(text: string) {
   return (
     <Heading level={2} isUppercase>
@@ -71,19 +62,9 @@ export const Selection = meta.story({
 export const PhotosWithDashes = meta.story({
   args: {
     'aria-label': 'Photos of the pair',
-    hasArrows: false,
     hasDashes: true,
     className: styles.storyNarrow,
     children: photos,
-  },
-})
-
-export const PhotosInsideCards = meta.story({
-  args: {
-    'aria-label': 'New pairs',
-    heading: renderHeading('New pairs'),
-    className: styles.storySelection,
-    children: cardsWithPhotos,
   },
 })
 

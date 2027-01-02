@@ -63,8 +63,8 @@ press sets it at once itself and saves afterwards.
 `Slider` makes every child a slide of a list that scrolls and snaps without JavaScript; the arrows
 and the dashes appear after it, when not all slides fit. The CSS of the caller sets
 `--slider-slide-width` (`100%`) and `--slider-gap` (`0px`) on its `className`. `heading` gets the
-arrows to its right. `hasDashes` shows the position and `hasArrows={false}` hides the arrows. A
-mouse can not drag it, and a wheel turns it only sideways or with `Shift`.
+arrows to its right. `hasDashes` shows the position. A mouse can not drag it, and a wheel turns it
+only sideways or with `Shift`.
 
 `Table` takes `columns` and `rows`, each with an `id`, and sorts nothing itself: `sort` marks a
 header, `onSortChange` asks for another one. While `isLoading` it shows a skeleton, or dims the rows

@@ -10,7 +10,7 @@ const THREE_IN_VIEW = { listWidth: 300, slideWidth: 100 }
 
 const PAIRS = ['First', 'Second', 'Third', 'Fourth']
 
-function renderPairs(props: { hasArrows?: boolean; hasDashes?: boolean } = {}) {
+function renderPairs(props: { hasDashes?: boolean } = {}) {
   return render(
     <Slider aria-label="Pairs" {...props}>
       {PAIRS.map((pair) => (
@@ -87,6 +87,7 @@ describe('Slider', () => {
 
     expect(isOff('Previous slide')).toBe(true)
     expect(isOff('Next slide')).toBe(false)
+    expect(getList().tabIndex).toBe(0)
 
     fireEvent.click(getArrow('Next slide'))
 
@@ -146,13 +147,6 @@ describe('Slider', () => {
 
     expect(dashes?.getAttribute('aria-hidden')).toBe('true')
     expect(dashes?.querySelector('button')).toBeNull()
-  })
-
-  test('has no arrows when they are turned off', () => {
-    renderPairs({ hasArrows: false, hasDashes: true })
-
-    expect(screen.queryByRole('button')).toBeNull()
-    expect(getList().tabIndex).toBe(0)
   })
 
   test('puts its heading before the arrows', () => {
