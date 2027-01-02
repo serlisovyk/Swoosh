@@ -2,7 +2,6 @@ import type { ComponentPropsWithRef } from 'react'
 
 export interface RatingProps {
   value: number
-  className?: string | undefined
 }
 
 export interface RatingInputProps extends Pick<

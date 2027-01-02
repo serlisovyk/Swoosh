@@ -2,14 +2,12 @@ import { useId } from 'react'
 import { FieldError } from '@ui/components/field-error'
 import { RequiredMark } from '@ui/components/required-mark'
 import { getControlAria, joinClassNames } from '@ui/utils'
-import { CONTROL_SIZE } from '@ui/constants'
 import type { CheckboxProps } from '@ui/types'
 import styles from './checkbox.module.css'
 
 export function Checkbox({
   label,
   error,
-  size = CONTROL_SIZE.MEDIUM,
   className,
   ...inputProps
 }: CheckboxProps) {
@@ -17,7 +15,7 @@ export function Checkbox({
   const inputId = inputProps.id ?? generatedId
 
   return (
-    <div className={joinClassNames(styles.checkbox, styles[size], className)}>
+    <div className={joinClassNames(styles.checkbox, className)}>
       <div className={styles.row}>
         <input
           {...inputProps}

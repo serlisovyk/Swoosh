@@ -1,5 +1,4 @@
 import preview from '@ui/storybook/preview'
-import { CONTROL_SIZE } from '@ui/constants'
 import { Checkbox } from './checkbox'
 
 const consent = (
@@ -20,13 +19,12 @@ export const Empty = meta.story()
 export const Checked = meta.story({ args: { defaultChecked: true } })
 
 export const Consent = meta.story({
-  args: { label: consent, size: CONTROL_SIZE.SMALL, required: true },
+  args: { label: consent, required: true },
 })
 
 export const Wrong = meta.story({
   args: {
     label: consent,
-    size: CONTROL_SIZE.SMALL,
     required: true,
     error: 'You have to accept the privacy policy',
   },

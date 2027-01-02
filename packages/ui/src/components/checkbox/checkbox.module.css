@@ -2,7 +2,7 @@
   --checkbox-size: 22px;
   --checkbox-gap: 10px;
   --checkbox-error-gap: 5px;
-  --checkbox-medium-text-size: 15px;
+  --checkbox-text-size: 15px;
 
   display: flex;
   flex-direction: column;
@@ -14,16 +14,6 @@
     --checkbox-opacity: var(--opacity-disabled);
     --checkbox-cursor: not-allowed;
   }
-}
-
-.medium {
-  --checkbox-text-size: var(--checkbox-medium-text-size);
-  --checkbox-line-height: var(--line-height-medium);
-}
-
-.small {
-  --checkbox-text-size: var(--font-size-small);
-  --checkbox-line-height: var(--line-height-small);
 }
 
 .row {
@@ -63,7 +53,7 @@
 .label {
   min-width: 0;
   font-size: var(--checkbox-text-size);
-  line-height: var(--checkbox-line-height);
+  line-height: var(--line-height-medium);
   color: var(--color-dark-grey);
   overflow-wrap: anywhere;
   opacity: var(--checkbox-opacity, 1);

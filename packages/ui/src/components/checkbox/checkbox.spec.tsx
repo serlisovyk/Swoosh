@@ -74,17 +74,11 @@ describe('Checkbox', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  test.each([
-    [undefined, 'medium'],
-    ['small' as const, 'small'],
-  ])('takes the class of the %s size', (size, className) => {
-    const { container } = render(
-      <Checkbox size={size} className="wide" label={CONSENT} />,
-    )
+  test('takes the class of its caller', () => {
+    const { container } = render(<Checkbox className="wide" label={CONSENT} />)
 
     expect([...(container.firstElementChild?.classList ?? [])]).toEqual([
       'checkbox',
-      className,
       'wide',
     ])
   })
