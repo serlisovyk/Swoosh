@@ -1,3 +1,4 @@
+import { once } from 'node:events'
 import { createServer, type Socket } from 'node:net'
 import { Logger, ServiceUnavailableException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
@@ -10,7 +11,6 @@ import {
 } from '@/modules/platform/system'
 
 const CLOSED_PORT = 1
-const SILENT_PORT = 54399
 const DELAY_ALLOWANCE_MS = 1000
 
 function createService(port: number): SystemService {
@@ -45,11 +45,18 @@ describe('SystemService', () => {
     const sockets: Socket[] = []
     const server = createServer((socket) => sockets.push(socket))
 
-    server.listen(SILENT_PORT, '127.0.0.1')
+    server.listen(0, '127.0.0.1')
+
+    await once(server, 'listening')
+
+    const address = server.address()
+
+    if (!address || typeof address === 'string') throw new Error('No port')
 
     const startedAt = performance.now()
-    const { isDatabaseAvailable } =
-      await createService(SILENT_PORT).getSystemInfo()
+    const { isDatabaseAvailable } = await createService(
+      address.port,
+    ).getSystemInfo()
 
     expect(isDatabaseAvailable).toBe(false)
     expect(sockets).toHaveLength(1)
