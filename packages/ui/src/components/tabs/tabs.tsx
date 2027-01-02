@@ -4,6 +4,8 @@ import { useId } from 'react'
 import { useTabs } from '@ui/hooks'
 import { joinClassNames } from '@ui/utils'
 import type { TabsProps } from '@ui/types'
+import { TabButton } from './tab-button'
+import { TabPanel } from './tab-panel'
 import styles from './tabs.module.css'
 
 export function Tabs({
@@ -19,34 +21,23 @@ export function Tabs({
     <div className={joinClassNames(styles.tabs, styles[variant], className)}>
       <div role="tablist" aria-label={label} className={styles.list}>
         {tabs.map((tab, index) => (
-          <button
+          <TabButton
             key={tab.id}
-            type="button"
-            role="tab"
-            id={`${baseId}-tab-${tab.id}`}
-            aria-controls={`${baseId}-panel-${tab.id}`}
-            aria-selected={tab.id === selectedId}
-            tabIndex={tab.id === selectedId ? 0 : -1}
-            className={styles.tab}
+            baseId={baseId}
+            tab={tab}
+            isSelected={tab.id === selectedId}
             onClick={(event) => handleClick(event, tab.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-          >
-            {tab.label}
-          </button>
+          />
         ))}
       </div>
       {tabs.map((tab) => (
-        <div
+        <TabPanel
           key={tab.id}
-          role="tabpanel"
-          id={`${baseId}-panel-${tab.id}`}
-          aria-labelledby={`${baseId}-tab-${tab.id}`}
-          hidden={tab.id !== selectedId}
-          tabIndex={0}
-          className={styles.panel}
-        >
-          {tab.content}
-        </div>
+          baseId={baseId}
+          tab={tab}
+          isSelected={tab.id === selectedId}
+        />
       ))}
     </div>
   )

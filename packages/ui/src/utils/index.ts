@@ -8,7 +8,7 @@ export { saveScrollbarWidth } from './scrollbar'
 export { clampQuantity, resolveQuantity } from './quantity'
 export { getSliderPosition, readSliderStops } from './slider'
 export { getNearbyPages, getPageSlots } from './pagination'
-export { getTabIndexForKey } from './tabs'
+export { getPanelId, getTabId, getTabIndexForKey } from './tabs'
 export {
   dismissToast,
   getToastHost,

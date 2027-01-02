@@ -15,6 +15,7 @@ import type {
   FieldSchema,
   FormItem,
   ListFieldSchema,
+  ListItem,
   SelectFieldSchema,
 } from './field.types'
 
@@ -107,11 +108,11 @@ export interface ListFieldProps<Values extends FieldValues> {
 }
 
 export interface ListRowProps<Values extends FieldValues> {
-  fields: FieldSchema<Values>[]
+  list: ListFieldSchema<Values>
   form: FormParts<Values>
-  removeLabel: string
-  removalReason: string | undefined
-  className: string | undefined
+  index: number
+  items: ListItem<Values>[]
+  storedItem: ListItem<Values>
   onRemove: () => void
 }
 

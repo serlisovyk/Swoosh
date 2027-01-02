@@ -16,3 +16,11 @@ export function getTabIndexForKey(
       return
   }
 }
+
+export function getTabId(baseId: string, id: string) {
+  return `${baseId}-tab-${id}`
+}
+
+export function getPanelId(baseId: string, id: string) {
+  return `${baseId}-panel-${id}`
+}

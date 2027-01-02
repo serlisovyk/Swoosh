@@ -40,7 +40,12 @@ export type {
   QuantityInputProps,
   QuantityOptions,
 } from './quantity-input.types'
-export type { RatingInputProps, RatingProps } from './rating.types'
+export type {
+  RatingInputProps,
+  RatingProps,
+  RatingRadioProps,
+  RatingStarProps,
+} from './rating.types'
 export type { StepDirection } from './step.types'
 export type {
   SliderArrowProps,
@@ -62,7 +67,13 @@ export type {
   AccordionProps,
   AccordionVariant,
 } from './accordion.types'
-export type { TabItem, TabsProps, TabsVariant } from './tabs.types'
+export type {
+  TabButtonProps,
+  TabItem,
+  TabPanelProps,
+  TabsProps,
+  TabsVariant,
+} from './tabs.types'
 export type {
   ToastAnnouncerProps,
   ToastCardProps,

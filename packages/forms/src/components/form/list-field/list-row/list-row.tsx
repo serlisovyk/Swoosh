@@ -8,17 +8,27 @@ import { FieldView } from '../../field-view'
 import styles from './list-row.module.css'
 
 export function ListRow<Values extends FieldValues>({
-  fields,
+  list,
   form,
-  removeLabel,
-  removalReason,
-  className,
+  index,
+  items,
+  storedItem,
   onRemove,
 }: ListRowProps<Values>) {
+  const { createFields, getRemoveLabel, getRemovalReason, itemClassName } = list
+
   const reasonId = useId()
 
+  const item = items[index] ?? storedItem
+
+  const context = { index, item, items }
+
+  const fields = createFields(context)
+  const removeLabel = getRemoveLabel(context)
+  const removalReason = getRemovalReason?.(context)
+
   return (
-    <div data-list-row className={[styles.row, className].join(' ')}>
+    <div data-list-row className={[styles.row, itemClassName].join(' ')}>
       {fields.map((field) => (
         <FieldView key={field.name} field={field} form={form} />
       ))}

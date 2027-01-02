@@ -1,5 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import { getTabIndexForKey } from '.'
+import { getPanelId, getTabId, getTabIndexForKey } from '.'
 
 describe('getTabIndexForKey', () => {
   test.each([
@@ -15,5 +15,12 @@ describe('getTabIndexForKey', () => {
 
   test.each(['ArrowDown', 'Enter', 'a'])('leaves %s alone', (key) => {
     expect(getTabIndexForKey(key, 0, 3)).toBeUndefined()
+  })
+})
+
+describe('getTabId and getPanelId', () => {
+  test('name a tab and its panel apart', () => {
+    expect(getTabId('base', 'care')).toBe('base-tab-care')
+    expect(getPanelId('base', 'care')).toBe('base-panel-care')
   })
 })

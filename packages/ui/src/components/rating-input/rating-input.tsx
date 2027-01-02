@@ -1,10 +1,10 @@
 import { useId } from 'react'
 import { FieldError } from '@ui/components/field-error'
-import { Icon } from '@ui/components/icon'
 import { RequiredMark } from '@ui/components/required-mark'
 import { getControlAria, joinClassNames } from '@ui/utils'
 import { STARS } from '@ui/constants'
 import type { RatingInputProps } from '@ui/types'
+import { RatingRadio } from './rating-radio'
 import styles from './rating-input.module.css'
 
 export function RatingInput({
@@ -37,20 +37,15 @@ export function RatingInput({
       </legend>
       <div className={styles.stars}>
         {STARS.map((star) => (
-          <label key={star} className={styles.star}>
-            <input
-              ref={ref}
-              type="radio"
-              name={name}
-              value={star}
-              defaultChecked={star === defaultValue}
-              aria-label={star === 1 ? '1 star' : `${star} stars`}
-              className={styles.radio}
-              onChange={onChange}
-              onBlur={onBlur}
-            />
-            <Icon name="star" />
-          </label>
+          <RatingRadio
+            key={star}
+            star={star}
+            name={name}
+            defaultChecked={star === defaultValue}
+            ref={ref}
+            onChange={onChange}
+            onBlur={onBlur}
+          />
         ))}
       </div>
       {error && <FieldError inputId={groupId}>{error}</FieldError>}

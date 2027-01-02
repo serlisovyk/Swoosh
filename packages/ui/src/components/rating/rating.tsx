@@ -1,7 +1,7 @@
-import { Icon } from '@ui/components/icon'
 import { joinClassNames } from '@ui/utils'
 import { STARS } from '@ui/constants'
 import type { RatingProps } from '@ui/types'
+import { RatingStar } from './rating-star'
 import styles from './rating.module.css'
 
 export function Rating({ value, className }: RatingProps) {
@@ -13,21 +13,9 @@ export function Rating({ value, className }: RatingProps) {
       <span className={styles.name}>
         Rated {rounded} out of {STARS.length}
       </span>
-      {STARS.map((star) => {
-        const share = Math.min(Math.max(rounded - star + 1, 0), 1)
-
-        return (
-          <span key={star} className={styles.star} aria-hidden="true">
-            <Icon name="star" />
-            <span
-              className={styles.share}
-              style={{ width: `${Math.round(share * 100)}%` }}
-            >
-              <Icon name="star" isFilled />
-            </span>
-          </span>
-        )
-      })}
+      {STARS.map((star) => (
+        <RatingStar key={star} star={star} rating={rounded} />
+      ))}
     </span>
   )
 }

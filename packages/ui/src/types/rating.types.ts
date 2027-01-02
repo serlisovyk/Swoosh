@@ -17,3 +17,16 @@ export interface RatingInputProps extends Pick<
   disabled?: boolean
   className?: string | undefined
 }
+
+export interface RatingStarProps {
+  star: number
+  rating: number
+}
+
+export interface RatingRadioProps extends Pick<
+  RatingInputProps,
+  'name' | 'ref' | 'onChange' | 'onBlur'
+> {
+  star: number
+  defaultChecked: boolean
+}

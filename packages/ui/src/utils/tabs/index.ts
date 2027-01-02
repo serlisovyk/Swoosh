@@ -1,1 +1,1 @@
-export { getTabIndexForKey } from './tabs.utils'
+export { getPanelId, getTabId, getTabIndexForKey } from './tabs.utils'

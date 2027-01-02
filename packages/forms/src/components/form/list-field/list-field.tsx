@@ -14,7 +14,7 @@ export function ListField<Values extends FieldValues>({
   list,
   form,
 }: ListFieldProps<Values>) {
-  const { name, addLabel, maxItems, className, itemClassName } = list
+  const { name, addLabel, maxItems, className } = list
 
   const { control, isDisabled, end } = form
 
@@ -48,23 +48,17 @@ export function ListField<Values extends FieldValues>({
 
   return (
     <div ref={listRef} className={[styles.list, className].join(' ')}>
-      {fields.map((field, index) => {
-        const item = items[index] ?? field
-
-        const context = { index, item, items }
-
-        return (
-          <ListRow
-            key={field.id}
-            fields={list.createFields(context)}
-            form={form}
-            removeLabel={list.getRemoveLabel(context)}
-            removalReason={list.getRemovalReason?.(context)}
-            className={itemClassName}
-            onRemove={() => handleRemove(index)}
-          />
-        )
-      })}
+      {fields.map((field, index) => (
+        <ListRow
+          key={field.id}
+          list={list}
+          form={form}
+          index={index}
+          items={items}
+          storedItem={field}
+          onRemove={() => handleRemove(index)}
+        />
+      ))}
       <Button
         variant="outline"
         icon="plus"

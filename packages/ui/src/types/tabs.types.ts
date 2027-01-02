@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { KeyboardEventHandler, MouseEventHandler, ReactNode } from 'react'
 
 export type TabsVariant = 'line' | 'framed'
 
@@ -13,4 +13,15 @@ export interface TabsProps {
   'aria-label': string
   variant?: TabsVariant
   className?: string | undefined
+}
+
+export interface TabPanelProps {
+  baseId: string
+  tab: TabItem
+  isSelected: boolean
+}
+
+export interface TabButtonProps extends TabPanelProps {
+  onClick: MouseEventHandler<HTMLButtonElement>
+  onKeyDown: KeyboardEventHandler<HTMLButtonElement>
 }
