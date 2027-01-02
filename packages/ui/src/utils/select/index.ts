@@ -3,5 +3,4 @@ export {
   getActiveIndexForKey,
   getOpeningIndex,
   scrollListTo,
-  toggleValue,
 } from './select.utils'

@@ -5,15 +5,17 @@ import {
   getActiveIndexForKey,
   getOpeningIndex,
   scrollListTo,
-  toggleValue,
 } from '@ui/utils'
 import { SELECT_SEARCH_PAUSE } from '@ui/constants'
 import type { SelectProps } from '@ui/types'
 import { useOpen } from './use-open'
 
-export function useSelect(props: SelectProps) {
-  const { options, value, defaultValue } = props
-
+export function useSelect({
+  options,
+  value,
+  defaultValue,
+  onValueChange,
+}: SelectProps) {
   const [ownValue, setOwnValue] = useState(defaultValue)
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -22,11 +24,11 @@ export function useSelect(props: SelectProps) {
   const listRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef({ text: '', time: 0 })
 
-  const values = [value ?? ownValue ?? []].flat()
-  const chosen = options.filter((option) => values.includes(option.value))
-  const chosenIndex = options.findIndex((option) =>
-    values.includes(option.value),
+  const chosenValue = value ?? ownValue
+  const chosenIndex = options.findIndex(
+    (option) => option.value === chosenValue,
   )
+  const chosen = options[chosenIndex]
 
   function scrollToOption(index: number) {
     const list = listRef.current
@@ -56,19 +58,9 @@ export function useSelect(props: SelectProps) {
 
     if (!option) return
 
-    if (props.isMultiple) {
-      const allValues = options.map((candidate) => candidate.value)
-      const nextValues = toggleValue(allValues, values, option.value)
-
-      setOwnValue(nextValues)
-      props.onValueChange?.(nextValues)
-
-      return
-    }
-
-    if (!values.includes(option.value)) {
+    if (option.value !== chosenValue) {
       setOwnValue(option.value)
-      props.onValueChange?.(option.value)
+      onValueChange?.(option.value)
     }
 
     hide()
@@ -142,7 +134,7 @@ export function useSelect(props: SelectProps) {
 
     if (isLeaving) {
       if (key !== 'Tab') event.preventDefault()
-      if (!props.isMultiple) choose(activeIndex)
+      choose(activeIndex)
       hide()
 
       return
@@ -172,7 +164,6 @@ export function useSelect(props: SelectProps) {
     listRef,
     isOpen,
     activeIndex,
-    values,
     chosen,
     choose,
     handleClick,

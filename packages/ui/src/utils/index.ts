@@ -25,7 +25,6 @@ export {
   getActiveIndexForKey,
   getOpeningIndex,
   scrollListTo,
-  toggleValue,
 } from './select'
 export { getNextSort } from './table'
 export { startHeadingsAtTopLevel } from './heading-levels'

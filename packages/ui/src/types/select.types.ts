@@ -1,16 +1,11 @@
-import type { ReactNode } from 'react'
-
 export type SelectVariant = 'box' | 'plain'
-
-export type SelectProps = SingleSelectProps | MultipleSelectProps
 
 export interface SelectOption {
   value: string
   label: string
-  addon?: ReactNode
 }
 
-export interface SelectLook {
+export interface SelectProps {
   label: string
   options: SelectOption[]
   name?: string
@@ -21,20 +16,9 @@ export interface SelectLook {
   variant?: SelectVariant
   isLabelInline?: boolean
   className?: string | undefined
-}
-
-export interface SingleSelectProps extends SelectLook {
-  isMultiple?: false
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-}
-
-export interface MultipleSelectProps extends SelectLook {
-  isMultiple: true
-  value?: string[]
-  defaultValue?: string[]
-  onValueChange?: (value: string[]) => void
 }
 
 export interface SelectOptionProps {

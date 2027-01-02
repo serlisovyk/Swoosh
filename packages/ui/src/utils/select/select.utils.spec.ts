@@ -1,10 +1,5 @@
 import { describe, expect, test } from '@jest/globals'
-import {
-  findOptionIndex,
-  getActiveIndexForKey,
-  getOpeningIndex,
-  toggleValue,
-} from '.'
+import { findOptionIndex, getActiveIndexForKey, getOpeningIndex } from '.'
 
 const NAMES = ['Black', 'Blue', 'Brown', 'Dark grey', 'White']
 
@@ -66,17 +61,5 @@ describe('findOptionIndex', () => {
 
   test('finds nothing in an empty list', () => {
     expect(findOptionIndex([], 'b', -1)).toBeUndefined()
-  })
-})
-
-describe('toggleValue', () => {
-  test.each([
-    [['white'], 'black', ['black', 'white']],
-    [['black', 'white'], 'black', ['white']],
-    [[], 'blue', ['blue']],
-  ])('switches in %p the value %p', (chosen, value, expected) => {
-    const values = ['black', 'blue', 'white']
-
-    expect(toggleValue(values, chosen, value)).toEqual(expected)
   })
 })

@@ -42,7 +42,7 @@
     cursor: not-allowed;
   }
 
-  & > .value ~ svg {
+  & > svg {
     flex: none;
     width: var(--select-icon-size);
     height: var(--select-icon-size);
@@ -159,7 +159,7 @@ div.inline {
     background-color: var(--color-frost);
   }
 
-  & > .name ~ svg {
+  & > svg {
     flex: none;
     width: var(--select-icon-size);
     height: var(--select-icon-size);

@@ -64,19 +64,6 @@ export function findOptionIndex(
   )
 }
 
-export function toggleValue(
-  values: string[],
-  chosenValues: string[],
-  value: string,
-): string[] {
-  return values.filter((candidate) => {
-    const isChosen = chosenValues.includes(candidate)
-    const isSwitched = candidate === value
-
-    return isSwitched !== isChosen
-  })
-}
-
 export function scrollListTo(list: HTMLElement, option: HTMLElement): void {
   const lowest = option.offsetTop + option.offsetHeight - list.clientHeight
 

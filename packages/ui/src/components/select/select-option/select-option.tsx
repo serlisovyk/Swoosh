@@ -18,7 +18,6 @@ export function SelectOption({
       className={styles.option}
       onClick={onClick}
     >
-      {option.addon}
       <span className={styles.name}>{option.label}</span>
       {isChosen && <Icon name="check" />}
     </div>

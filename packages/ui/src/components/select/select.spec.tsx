@@ -8,14 +8,14 @@ import { Select } from '.'
 const COLORS = [
   { value: 'black', label: 'Black' },
   { value: 'blue', label: 'Blue' },
-  { value: 'white', label: 'White', addon: <span>(3)</span> },
+  { value: 'white', label: 'White' },
 ]
 
 function getCombobox() {
   return screen.getByRole<HTMLButtonElement>('combobox', { name: 'Color' })
 }
 
-function getOption(name: string | RegExp) {
+function getOption(name: string) {
   return screen.getByRole('option', { name })
 }
 
@@ -78,7 +78,6 @@ describe('Select', () => {
     const list = screen.getByRole('listbox', { name: 'Color' })
 
     expect(getCombobox().getAttribute('aria-controls')).toBe(list.id)
-    expect(list.getAttribute('aria-multiselectable')).toBeNull()
   })
 
   test('opens on a press at the chosen option and closes on another', () => {
@@ -129,49 +128,6 @@ describe('Select', () => {
     expect(isOpen()).toBe(false)
   })
 
-  test('switches several values and stays open', () => {
-    const handleChange = jest.fn()
-    render(
-      <Select
-        isMultiple
-        label="Color"
-        options={COLORS}
-        defaultValue={['white']}
-        onValueChange={handleChange}
-      />,
-    )
-    fireEvent.click(getCombobox())
-
-    fireEvent.click(getOption('Black'))
-    fireEvent.click(getOption(/White/))
-
-    expect(handleChange.mock.calls).toEqual([[['black', 'white']], [['black']]])
-    expect(getCombobox().textContent).toBe('Black')
-    expect(isOpen()).toBe(true)
-    expect(
-      screen.getByRole('listbox').getAttribute('aria-multiselectable'),
-    ).toBe('true')
-  })
-
-  test('shows the addition of one chosen value only', () => {
-    const { rerender } = render(
-      <Select isMultiple label="Color" options={COLORS} value={['white']} />,
-    )
-
-    expect(getCombobox().textContent).toBe('(3)White')
-
-    rerender(
-      <Select
-        isMultiple
-        label="Color"
-        options={COLORS}
-        value={['white', 'black']}
-      />,
-    )
-
-    expect(getCombobox().textContent).toBe('Black, White')
-  })
-
   test('shows the value of its parent only', () => {
     const handleChange = jest.fn()
     render(
@@ -196,7 +152,7 @@ describe('Select', () => {
     ['ArrowDown', 'Blue'],
     ['ArrowUp', 'Black'],
     ['Home', 'Black'],
-    ['End', '(3)White'],
+    ['End', 'White'],
   ])('opens on %p at %s', (key, name) => {
     render(<Select label="Color" options={COLORS} defaultValue="blue" />)
 
@@ -226,18 +182,6 @@ describe('Select', () => {
     expect(isOpen()).toBe(false)
   })
 
-  test('switches with Enter and stays open when several', () => {
-    render(<Select isMultiple label="Color" options={COLORS} />)
-    press('ArrowDown')
-
-    press('Enter')
-    press('End')
-    press(' ')
-
-    expect(getCombobox().textContent).toBe('Black, White')
-    expect(isOpen()).toBe(true)
-  })
-
   test.each([
     ['Tab', {}, true],
     ['ArrowUp', { altKey: true }, false],
@@ -248,17 +192,7 @@ describe('Select', () => {
     const isAllowed = press(key, modifiers)
 
     expect(isAllowed).toBe(isLeftToBrowser)
-    expect(getCombobox().textContent).toBe('(3)White')
-    expect(isOpen()).toBe(false)
-  })
-
-  test('closes on Tab without a change when several', () => {
-    render(<Select isMultiple label="Color" options={COLORS} />)
-    press('End')
-
-    press('Tab')
-
-    expect(getCombobox().textContent).toBe('')
+    expect(getCombobox().textContent).toBe('White')
     expect(isOpen()).toBe(false)
   })
 
@@ -281,7 +215,7 @@ describe('Select', () => {
     type('wh')
 
     expect(isOpen()).toBe(true)
-    expect(getActiveName()).toBe('(3)White')
+    expect(getActiveName()).toBe('White')
   })
 
   test('starts a new search after a pause', () => {
@@ -290,7 +224,7 @@ describe('Select', () => {
     pressAt('b', 1000)
     pressAt('w', 2000)
 
-    expect(getActiveName()).toBe('(3)White')
+    expect(getActiveName()).toBe('White')
   })
 
   test.each([
@@ -318,22 +252,6 @@ describe('Select', () => {
     fireEvent.click(getOption('Blue'))
 
     expect(getFormValues()).toEqual(['blue'])
-  })
-
-  test('puts each of several values into a form', () => {
-    render(
-      <form aria-label="Filters">
-        <Select
-          isMultiple
-          label="Color"
-          name="color"
-          options={COLORS}
-          defaultValue={['white', 'black']}
-        />
-      </form>,
-    )
-
-    expect(getFormValues()).toEqual(['black', 'white'])
   })
 
   test('says it is required and points to its error', () => {
@@ -365,23 +283,17 @@ describe('Select', () => {
     expect(getFormValues()).toEqual([])
   })
 
-  test.each([
-    { error: undefined, isMultiple: false },
-    { error: 'Choose a color', isMultiple: true },
-  ])('has no accessibility violations: %p', async ({ error, isMultiple }) => {
-    const { container } = render(
-      <Select
-        label="Color"
-        options={COLORS}
-        error={error}
-        {...(isMultiple ? { isMultiple } : {})}
-        required
-      />,
-    )
-    press('ArrowDown')
+  test.each([{ error: undefined }, { error: 'Choose a color' }])(
+    'has no accessibility violations: %p',
+    async ({ error }) => {
+      const { container } = render(
+        <Select label="Color" options={COLORS} error={error} required />,
+      )
+      press('ArrowDown')
 
-    const violations = await findViolations(container)
+      const violations = await findViolations(container)
 
-    expect(violations).toEqual([])
-  })
+      expect(violations).toEqual([])
+    },
+  )
 })

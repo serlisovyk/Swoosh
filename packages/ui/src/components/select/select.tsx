@@ -20,7 +20,6 @@ export function Select(props: SelectProps) {
     disabled,
     variant = 'box',
     isLabelInline = false,
-    isMultiple,
     className,
   } = props
 
@@ -31,7 +30,6 @@ export function Select(props: SelectProps) {
     listRef,
     isOpen,
     activeIndex,
-    values,
     chosen,
     choose,
     handleClick,
@@ -40,8 +38,6 @@ export function Select(props: SelectProps) {
   } = useSelect(props)
 
   const isActiveShown = isOpen && activeIndex < options.length
-  const chosenNames = chosen.map((option) => option.label).join(', ')
-  const addon = chosen.length === 1 ? chosen[0]?.addon : undefined
 
   return (
     <Field
@@ -74,9 +70,8 @@ export function Select(props: SelectProps) {
         onKeyDown={handleKeyDown}
         onKeyUp={(event) => event.key === ' ' && event.preventDefault()}
       >
-        {addon}
         <span className={styles.value}>
-          {chosenNames || <span className={styles.empty}>{placeholder}</span>}
+          {chosen?.label ?? <span className={styles.empty}>{placeholder}</span>}
         </span>
         <Icon name="chevron-down" />
       </button>
@@ -85,7 +80,6 @@ export function Select(props: SelectProps) {
         id={listId}
         role="listbox"
         aria-label={label}
-        aria-multiselectable={isMultiple}
         popover="auto"
         tabIndex={-1}
         className={styles.list}
@@ -97,22 +91,20 @@ export function Select(props: SelectProps) {
             key={option.value}
             id={`${listId}-${index}`}
             option={option}
-            isChosen={values.includes(option.value)}
+            isChosen={option === chosen}
             isActive={isActiveShown && index === activeIndex}
             onClick={() => choose(index)}
           />
         ))}
       </div>
-      {name &&
-        chosen.map((option) => (
-          <input
-            key={option.value}
-            type="hidden"
-            name={name}
-            value={option.value}
-            disabled={disabled}
-          />
-        ))}
+      {name && chosen && (
+        <input
+          type="hidden"
+          name={name}
+          value={chosen.value}
+          disabled={disabled}
+        />
+      )}
     </Field>
   )
 }

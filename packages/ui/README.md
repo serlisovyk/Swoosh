@@ -35,14 +35,12 @@ every other prop to the real input. A form that shows its own errors sets `noVal
 browser speaks first. `PhoneInput` removes spaces, `+`, brackets and hyphens as they are typed; a
 value set through `ref` or `value` is left as it is.
 
-`Select` is a button with our own list under it, for one value or, with `isMultiple`, several. An
-option has a `value`, a `label` and, before the label, an `addon`. `variant="plain"` drops the box,
-`isLabelInline` puts the label on the left. `onValueChange` gets the value, or the list of values in
-the order of the options; with `value`, only the parent changes the choice. With `name` the choice
-goes into a form, and nothing chosen sends nothing. `required` sets `aria-required` and the mark,
-the form checks the choice itself, and a form reset keeps it. The list is a popover: a browser
-without CSS anchor positioning shows it in the middle of the screen. jsdom has no popovers: the
-tests of the package add them with `installPopoverStubs`.
+`Select` is a button with our own list under it, for one value. `variant="plain"` drops the box,
+`isLabelInline` puts the label on the left. With `value`, only the parent changes the choice. With
+`name` the choice goes into a form, and nothing chosen sends nothing. `required` sets
+`aria-required` and the mark, the form checks the choice itself, and a form reset keeps it. The list
+is a popover: a browser without CSS anchor positioning shows it in the middle of the screen. jsdom
+has no popovers: the tests of the package add them with `installPopoverStubs`.
 
 `Checkbox`, `RadioGroup`, `QuantityInput` and `RatingInput` put a native field into a form under
 their look; `Rating` only shows a number of stars. The `content` of a `RadioGroup` option is shown

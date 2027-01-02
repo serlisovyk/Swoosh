@@ -8,14 +8,6 @@ import type { SelectProps } from '@ui/types'
 import { Select } from './select'
 import styles from './select.module.css'
 
-function swatch(color: string) {
-  return (
-    <svg width="12" height="12" aria-hidden="true">
-      <circle cx="6" cy="6" r="5.5" fill={color} stroke="#d6d6d6" />
-    </svg>
-  )
-}
-
 const orders = [
   { value: 'price-desc', label: 'Price: high to low' },
   { value: 'price-asc', label: 'Price: low to high' },
@@ -24,11 +16,11 @@ const orders = [
 ]
 
 const colors = [
-  { value: 'black', label: 'Black', addon: swatch('#000') },
-  { value: 'blue', label: 'Blue', addon: swatch('#4070bc') },
-  { value: 'green', label: 'Green', addon: swatch('#11a342') },
-  { value: 'red', label: 'Red', addon: swatch('#f81d2a') },
-  { value: 'white', label: 'White', addon: swatch('#fff') },
+  { value: 'black', label: 'Black' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'green', label: 'Green' },
+  { value: 'red', label: 'Red' },
+  { value: 'white', label: 'White' },
 ]
 
 const sizes = Array.from({ length: 25 }, (_, index) => {
@@ -114,19 +106,6 @@ export const Filter = meta.story({
   },
 })
 
-export const Several = meta.story({
-  args: { isMultiple: true, defaultValue: ['black', 'white'] },
-})
-
-export const SeveralFilter = meta.story({
-  args: {
-    isMultiple: true,
-    defaultValue: ['red'],
-    variant: 'plain',
-    isLabelInline: true,
-  },
-})
-
 export const LongList = meta.story({
   args: { label: 'Size', options: sizes },
 })
@@ -168,7 +147,7 @@ export const InDrawer = meta.story({
 })
 
 export const InForm = meta.story({
-  args: { name: 'color', isMultiple: true, required: true },
+  args: { name: 'color', required: true },
   render: (args) => (
     <form onSubmit={preventDefault}>
       <Select {...args} />
