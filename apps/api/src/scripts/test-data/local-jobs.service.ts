@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { Injectable } from '@nestjs/common'
 import type { JobDefinition } from '@/common/jobs'
-import type { AddedJob } from './demo-data.types'
+import type { AddedJob } from './test-data.types'
 
 @Injectable()
 export class LocalJobsService {

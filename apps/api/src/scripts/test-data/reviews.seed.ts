@@ -13,12 +13,12 @@ import { LocalJobsService } from './local-jobs.service'
 import { putPhoto, toInput } from './seed.utils'
 import type {
   AccountReview,
-  DemoAccounts,
-  DemoData,
+  TestAccounts,
+  TestShop,
   MissingReview,
   PersonSeed,
   ReadPicture,
-} from './demo-data.types'
+} from './test-data.types'
 import { placeOrder } from './orders.seed'
 
 async function findProducts(
@@ -175,8 +175,8 @@ async function seedAccountReviews(
 
 export async function seedReviews(
   app: INestApplicationContext,
-  data: DemoData,
-  { admin, reviewers }: DemoAccounts,
+  data: TestShop,
+  { admin, reviewers }: TestAccounts,
 ): Promise<number> {
   const published = data.reviews.flatMap(({ product, reviews }) =>
     reviews.map((review, reviewer) => ({
@@ -215,8 +215,8 @@ export async function seedReviews(
 
 export async function seedCustomerOrders(
   app: INestApplicationContext,
-  data: DemoData,
-  { admin, customer }: DemoAccounts,
+  data: TestShop,
+  { admin, customer }: TestAccounts,
 ): Promise<number> {
   const orders = [
     { names: data.customerCompletedProducts, isCompleted: true },

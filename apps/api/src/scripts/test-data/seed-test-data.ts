@@ -1,18 +1,18 @@
 import { Logger, type INestApplicationContext } from '@nestjs/common'
 import { PromoCodeInput, PromoCodesService } from '@/modules/sales/promo-codes'
 import { createMissing, toInput } from './seed.utils'
-import type { DemoData } from './demo-data.types'
+import type { TestShop } from './test-data.types'
 import { seedAccounts } from './accounts.seed'
 import { seedArticles } from './articles.seed'
 import { seedCategories } from './categories.seed'
 import { seedProducts } from './products.seed'
 import { seedCustomerOrders, seedReviews } from './reviews.seed'
 
-const logger = new Logger('DemoData')
+const logger = new Logger('TestData')
 
-export async function seedDemoData(
+export async function seedTestData(
   app: INestApplicationContext,
-  data: DemoData,
+  data: TestShop,
   password: string | undefined,
 ): Promise<void> {
   const accounts = await seedAccounts(app, data, password)

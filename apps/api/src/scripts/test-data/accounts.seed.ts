@@ -8,7 +8,7 @@ import {
 } from '@/modules/identity/users'
 import { createToken } from '@/shared/utils'
 import { toInput } from './seed.utils'
-import type { DemoAccounts, DemoData, PersonSeed } from './demo-data.types'
+import type { TestAccounts, TestShop, PersonSeed } from './test-data.types'
 
 async function createAccount(
   users: UsersService,
@@ -44,7 +44,7 @@ async function ensureAccount(
   if (account) return account
 
   if (!password) {
-    throw new Error('Set DEMO_PASSWORD, from 6 to 128 characters')
+    throw new Error('Set TEST_PASSWORD, from 6 to 128 characters')
   }
 
   await createAccount(users, person, role, password)
@@ -54,9 +54,9 @@ async function ensureAccount(
 
 export async function seedAccounts(
   app: INestApplicationContext,
-  { admin, customer, managers = [], reviewers }: DemoData,
+  { admin, customer, managers = [], reviewers }: TestShop,
   password: string | undefined,
-): Promise<DemoAccounts> {
+): Promise<TestAccounts> {
   const users = app.get(UsersService)
 
   const adminAccount = await ensureAccount(

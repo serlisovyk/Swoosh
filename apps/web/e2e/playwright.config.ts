@@ -74,7 +74,7 @@ export default defineConfig({
         STRIPE_SECRET_KEY: 'sk_test_of_the_browser_tests',
         STRIPE_WEBHOOK_SECRET,
         STRIPE_API_URL: STAND_IN_URL,
-        DEMO_PASSWORD: 'a-password-of-the-browser-tests',
+        TEST_PASSWORD: 'a-password-of-the-browser-tests',
       },
       timeout: BUILD_TIMEOUT_MS,
     },

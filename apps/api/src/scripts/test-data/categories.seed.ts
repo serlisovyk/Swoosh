@@ -1,7 +1,7 @@
 import type { INestApplicationContext } from '@nestjs/common'
 import { CategoriesService, CategoryInput } from '@/modules/catalog/categories'
 import { createMissing, toInput } from './seed.utils'
-import type { CategorySeed } from './demo-data.types'
+import type { CategorySeed } from './test-data.types'
 
 export async function seedCategories(
   app: INestApplicationContext,

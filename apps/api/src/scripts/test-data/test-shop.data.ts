@@ -1,7 +1,7 @@
 import { SITE_PAGE } from '@swoosh/shared'
-import type { DemoData } from '../demo-data/demo-data.types'
+import type { TestShop } from './test-data.types'
 
-export const TEST_SHOP: Omit<DemoData, 'readPicture'> = {
+export const TEST_SHOP: Omit<TestShop, 'readPicture'> = {
   categories: [
     {
       name: 'Running',

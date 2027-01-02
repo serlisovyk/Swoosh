@@ -2,7 +2,7 @@ import type { INestApplicationContext } from '@nestjs/common'
 import { FIELD_ERROR_CODE, IMAGE_TYPE } from '@swoosh/shared'
 import { createValidationPipe, ValidationException } from '@/common/validation'
 import { UploadsService, type Upload } from '@/modules/platform/uploads'
-import type { ReadPicture } from './demo-data.types'
+import type { ReadPicture } from './test-data.types'
 
 export function toInput<T>(
   metatype: new () => T & object,

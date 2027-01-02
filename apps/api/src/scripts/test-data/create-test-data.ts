@@ -3,14 +3,14 @@ import { NestFactory } from '@nestjs/core'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { DatabaseService } from '@/common/database'
 import { PageTitlesService } from '@/modules/platform/page-titles'
-import { DemoDataModule } from '../demo-data/demo-data.module'
 import { describeError } from '../describe-error.utils'
-import { seedDemoData } from '../demo-data/seed-demo-data'
+import { TestDataModule } from './test-data.module'
 import {
   findTestDataRefusal,
   recreateTestDatabase,
 } from './test-database.utils'
 import { drawTestPicture } from './test-picture.utils'
+import { seedTestData } from './seed-test-data'
 import { TEST_PAGE_TITLE, TEST_SHOP } from './test-shop.data'
 
 const logger = new Logger('TestData')
@@ -20,7 +20,7 @@ async function createTestData(): Promise<void> {
     NODE_ENV: nodeEnv,
     DATABASE_URL: databaseUrl = '',
     S3_ENDPOINT: storageEndpoint,
-    DEMO_PASSWORD: password,
+    TEST_PASSWORD: password,
   } = process.env
 
   const refusal = findTestDataRefusal({
@@ -33,7 +33,7 @@ async function createTestData(): Promise<void> {
 
   await recreateTestDatabase(databaseUrl)
 
-  const app = await NestFactory.createApplicationContext(DemoDataModule, {
+  const app = await NestFactory.createApplicationContext(TestDataModule, {
     logger: ['log', 'warn', 'error'],
   })
 
@@ -44,7 +44,7 @@ async function createTestData(): Promise<void> {
 
     const data = { ...TEST_SHOP, readPicture: drawTestPicture }
 
-    await seedDemoData(app, data, password)
+    await seedTestData(app, data, password)
 
     await app.get(PageTitlesService).updatePageTitle(TEST_PAGE_TITLE, null)
   } finally {

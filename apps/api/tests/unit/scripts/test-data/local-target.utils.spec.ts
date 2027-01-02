@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from '@jest/globals'
-import { findRefusal } from '@/scripts/demo-data/demo-guard.utils'
+import { findRefusal } from '@/scripts/test-data/local-target.utils'
 
 const local = {
   nodeEnv: 'development',

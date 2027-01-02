@@ -11,9 +11,9 @@ import {
   type Order,
   PAYMENT_METHOD,
 } from '@/modules/sales/orders'
-import { toRequestId } from './demo-data.utils'
 import { toInput } from './seed.utils'
-import type { OrderRequest } from './demo-data.types'
+import { toRequestId } from './test-data.utils'
+import type { OrderRequest } from './test-data.types'
 
 async function findOrder(history: OrderHistoryService, requestId: string) {
   try {

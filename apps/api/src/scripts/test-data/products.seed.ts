@@ -5,9 +5,9 @@ import {
   type Product,
 } from '@/modules/catalog/products'
 import { LocalJobsService } from './local-jobs.service'
-import { toPhotos, toProductFields, toStock } from './demo-data.utils'
 import { createMissing, toInput, uploadPhoto } from './seed.utils'
-import type { CategorySeed, ProductSeed, ReadPicture } from './demo-data.types'
+import { toPhotos, toProductFields, toStock } from './test-data.utils'
+import type { CategorySeed, ProductSeed, ReadPicture } from './test-data.types'
 
 async function saveStock(
   products: ProductsService,

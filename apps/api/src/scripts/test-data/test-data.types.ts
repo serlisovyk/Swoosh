@@ -1,7 +1,7 @@
 import type { ArticleInput } from '@/modules/blog'
 import type { Product, ProductInput } from '@/modules/catalog/products'
 import type { User } from '@/modules/identity/users'
-import type { COLORS, VIEW_TEXTS } from './demo-data.constants'
+import type { COLORS, VIEW_TEXTS } from './test-data.constants'
 
 type ProductShape = 'low' | 'high' | 'runner'
 
@@ -79,7 +79,7 @@ export interface PendingReviewSeed extends ReviewSeed {
   reviewer: number
 }
 
-export interface DemoData {
+export interface TestShop {
   categories: CategorySeed[]
   articles: ArticleSeed[]
   admin: PersonSeed
@@ -100,7 +100,7 @@ interface PromoCodeSeed {
   isActive: boolean
 }
 
-export interface DemoAccounts {
+export interface TestAccounts {
   admin: User
   customer: User
   reviewers: User[]

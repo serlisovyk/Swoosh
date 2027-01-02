@@ -32,4 +32,4 @@ import { LocalServicesModule } from './local-services.module'
     PageTitlesModule,
   ],
 })
-export class DemoDataModule {}
+export class TestDataModule {}

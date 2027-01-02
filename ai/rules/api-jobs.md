@@ -39,7 +39,7 @@ For `apps/api`: background jobs, emails and Telegram. Everything else is in [api
   give data, never text. Its text is in English and built in `common/telegram`; a fixed one is in
   `telegram.constants.ts`.
 - A message names no person: no name, email, phone or address. It holds no text of a visitor.
-- A method that the demo data reaches has its twin in `MutedTelegramService` of `scripts/demo-data`.
+- A method that the test shop reaches has its twin in `MutedTelegramService` of `scripts/test-data`.
 - The job of a message holds its text, as the job of a letter holds the letter.
 - A command is a method of `BotUpdate` in `modules/bot` with `@Command()` and `@Public()`, which
   returns the text of the answer. It goes into `TELEGRAM_COMMANDS` of `common/telegram`, the menu

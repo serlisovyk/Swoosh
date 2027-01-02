@@ -28,7 +28,7 @@ describe('findTestDataRefusal', () => {
     { databaseUrl: 'postgresql://swoosh:swoosh@db.example.com/swoosh_e2e' },
     { storageEndpoint: 'https://storage.example.com' },
     { nodeEnv: 'production' },
-  ])('refuses what the demo data refuses: %o', (change) => {
+  ])('refuses a target that is not local: %o', (change) => {
     const refusal = findTestDataRefusal({ ...TARGET, ...change })
 
     expect(refusal).toBeDefined()

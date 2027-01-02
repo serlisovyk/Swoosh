@@ -1,13 +1,13 @@
 import { Client } from 'pg'
-import { findRefusal } from '../demo-data/demo-guard.utils'
-import type { DemoTarget } from '../demo-data/demo-guard.types'
+import { findRefusal } from './local-target.utils'
 import {
   SERVER_DATABASE_PATH,
   TEST_DATABASE,
   TEST_DATABASE_REFUSAL,
 } from './test-database.constants'
+import type { LocalTarget } from './local-target.types'
 
-export function findTestDataRefusal(target: DemoTarget): string | undefined {
+export function findTestDataRefusal(target: LocalTarget): string | undefined {
   const refusal = findRefusal(target)
 
   if (refusal) return refusal

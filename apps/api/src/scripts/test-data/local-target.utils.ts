@@ -6,8 +6,8 @@ import {
   LOCAL_NODE_ENVS,
   NODE_ENV_REFUSAL,
   STORAGE_REFUSAL,
-} from './demo-guard.constants'
-import type { DemoTarget } from './demo-guard.types'
+} from './local-target.constants'
+import type { LocalTarget } from './local-target.types'
 
 function isLocal(host: string): boolean {
   return LOCAL_HOSTS.includes(host.replace(BRACKETS_PATTERN, ''))
@@ -23,7 +23,7 @@ export function findRefusal({
   nodeEnv,
   databaseUrl,
   storageEndpoint,
-}: DemoTarget): string | undefined {
+}: LocalTarget): string | undefined {
   if (!nodeEnv || !LOCAL_NODE_ENVS.includes(nodeEnv)) return NODE_ENV_REFUSAL
 
   if (!databaseUrl || !isLocalDatabase(databaseUrl)) return DATABASE_REFUSAL

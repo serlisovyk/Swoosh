@@ -2,14 +2,14 @@ import type { INestApplicationContext } from '@nestjs/common'
 import { toSlug } from '@swoosh/shared'
 import { ArticleInput, BlogService } from '@/modules/blog'
 import { LocalJobsService } from './local-jobs.service'
-import { toAlt, toArticleText } from './demo-data.utils'
 import { createMissing, toInput, uploadPhoto } from './seed.utils'
-import type { ArticleSeed, DemoData } from './demo-data.types'
+import { toAlt, toArticleText } from './test-data.utils'
+import type { ArticleSeed, TestShop } from './test-data.types'
 
 async function createArticle(
   app: INestApplicationContext,
   seed: ArticleSeed,
-  { categories, readPicture }: DemoData,
+  { categories, readPicture }: TestShop,
 ): Promise<boolean> {
   const blog = app.get(BlogService)
   const { title, summary, topic, paragraphs, pictures = [] } = seed
@@ -56,7 +56,7 @@ async function createArticle(
 
 export async function seedArticles(
   app: INestApplicationContext,
-  data: DemoData,
+  data: TestShop,
 ): Promise<number> {
   let count = 0
 

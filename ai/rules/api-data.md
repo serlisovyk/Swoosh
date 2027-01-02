@@ -42,4 +42,4 @@ For `apps/api`: the database, files and the journal. Everything else is in [api.
   was left, and a review by its product.
 - A new section or action gets its values in `journal.enums.ts`, `journal.constants.ts` and a
   migration.
-- A script writes no entries: the demo data puts `MutedJournalService` in place of the service.
+- A script writes no entries: the test shop puts `MutedJournalService` in place of the service.

@@ -11,8 +11,8 @@ import {
   VIEW_TEXTS,
   WELL_STOCKED_EXTRA,
   WELL_STOCKED_SIZE,
-} from './demo-data.constants'
-import type { CategorySeed, PhotoSeed, ProductSeed } from './demo-data.types'
+} from './test-data.constants'
+import type { CategorySeed, PhotoSeed, ProductSeed } from './test-data.types'
 
 export function toProductFields(product: ProductSeed, categoryId: string) {
   const { name, description, gender, price, oldPrice } = product
