@@ -34,5 +34,5 @@ export {
 export { useDocumentHidden } from './hooks/use-document-hidden'
 export { useOpen } from './hooks/use-open'
 export { MAX_SHOWN_COUNT } from './constants'
-export { localStore, sessionStore, toast } from './utils'
+export { joinClassNames, localStore, sessionStore, toast } from './utils'
 export type { MarkdownLink, TableColumn, TableSort } from './types'

@@ -1,6 +1,7 @@
 'use client'
 
 import type { FieldValues } from 'react-hook-form'
+import { joinClassNames } from '@swoosh/ui'
 import { useFormSubmit } from '../../hooks'
 import { hasSubmitItem } from '../../utils'
 import { FORM_END_ITEM } from '../../constants'
@@ -21,7 +22,7 @@ export function Form<Values extends FieldValues>(props: FormProps<Values>) {
     <form
       ref={formRef}
       method="post"
-      className={[styles.form, className].join(' ')}
+      className={joinClassNames(styles.form, className)}
       aria-label={ariaLabel}
       onSubmit={submit}
       noValidate

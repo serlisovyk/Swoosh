@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import type { FieldValues } from 'react-hook-form'
-import { IconButton } from '@swoosh/ui'
+import { IconButton, joinClassNames } from '@swoosh/ui'
 import type { ListRowProps } from '../../../../types'
 import { FieldView } from '../../field-view'
 import styles from './list-row.module.css'
@@ -28,7 +28,7 @@ export function ListRow<Values extends FieldValues>({
   const removalReason = getRemovalReason?.(context)
 
   return (
-    <div data-list-row className={[styles.row, itemClassName].join(' ')}>
+    <div data-list-row className={joinClassNames(styles.row, itemClassName)}>
       {fields.map((field) => (
         <FieldView key={field.name} field={field} form={form} />
       ))}

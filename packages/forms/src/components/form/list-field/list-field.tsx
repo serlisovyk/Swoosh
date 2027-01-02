@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { get, useFieldArray, useWatch, type FieldValues } from 'react-hook-form'
-import { Button } from '@swoosh/ui'
+import { Button, joinClassNames } from '@swoosh/ui'
 import { isListValue } from '../../../utils'
 import { LIST_CONTROL_SELECTOR, LIST_ROW_SELECTOR } from '../../../constants'
 import type { ListFieldProps, ListItem } from '../../../types'
@@ -47,7 +47,7 @@ export function ListField<Values extends FieldValues>({
   }
 
   return (
-    <div ref={listRef} className={[styles.list, className].join(' ')}>
+    <div ref={listRef} className={joinClassNames(styles.list, className)}>
       {fields.map((field, index) => (
         <ListRow
           key={field.id}
