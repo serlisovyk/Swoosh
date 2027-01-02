@@ -1,21 +1,13 @@
-import type { ComponentPropsWithRef } from 'react'
 import { describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
+import { RouterLink } from '@ui/tests/utils/router-link'
 import { Breadcrumbs } from '.'
 
 const LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Catalog', href: '/catalog' },
 ]
-
-function RouterLink({ children, ...linkProps }: ComponentPropsWithRef<'a'>) {
-  return (
-    <a {...linkProps} data-router>
-      {children}
-    </a>
-  )
-}
 
 describe('Breadcrumbs', () => {
   test('links to the pages above the current one', () => {

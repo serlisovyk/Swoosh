@@ -1,19 +1,11 @@
-import type { ComponentPropsWithRef } from 'react'
 import { describe, expect, jest, test } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
+import { RouterLink } from '@ui/tests/utils/router-link'
 import { Pagination } from '.'
 
 function getHref(page: number) {
   return `/catalog?page=${page}`
-}
-
-function RouterLink({ children, ...linkProps }: ComponentPropsWithRef<'a'>) {
-  return (
-    <a {...linkProps} data-router>
-      {children}
-    </a>
-  )
 }
 
 function getLink(name: string) {

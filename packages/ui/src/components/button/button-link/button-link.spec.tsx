@@ -1,16 +1,8 @@
-import type { ComponentPropsWithRef } from 'react'
 import { describe, expect, test } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import { findViolations } from '@ui/tests/utils/accessibility'
+import { RouterLink } from '@ui/tests/utils/router-link'
 import { ButtonLink } from './button-link'
-
-function RouterLink({ children, ...linkProps }: ComponentPropsWithRef<'a'>) {
-  return (
-    <a {...linkProps} data-router>
-      {children}
-    </a>
-  )
-}
 
 describe('ButtonLink', () => {
   test('is a plain link that looks like a button', () => {
