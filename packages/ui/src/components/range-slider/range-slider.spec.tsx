@@ -41,20 +41,12 @@ function getShown() {
   return [getField('from').value, getField('to').value]
 }
 
-function renderWithEvents(defaultValue?: RangeValue) {
-  const onValueChange = jest.fn<(value: RangeValue) => void>()
+function renderWithEvents(value?: RangeValue) {
   const onValueCommit = jest.fn<(value: RangeValue) => void>()
 
-  render(
-    <RangeSlider
-      {...PRICE}
-      defaultValue={defaultValue}
-      onValueChange={onValueChange}
-      onValueCommit={onValueCommit}
-    />,
-  )
+  render(<RangeSlider {...PRICE} value={value} onValueCommit={onValueCommit} />)
 
-  return { onValueChange, onValueCommit }
+  return { onValueCommit }
 }
 
 describe('RangeSlider', () => {
@@ -67,17 +59,13 @@ describe('RangeSlider', () => {
     expect(screen.getByRole('group', { name: 'Price:' })).toBeDefined()
   })
 
-  test('reports a moving handle, and the chosen range on release', () => {
-    const { onValueChange, onValueCommit } = renderWithEvents()
+  test('shows a moving handle, and reports the range on release', () => {
+    const { onValueCommit } = renderWithEvents()
 
     drag('lower', 40)
     drag('lower', 50)
 
     expect(getShown()).toEqual(['$50', '$200'])
-    expect(onValueChange.mock.calls).toEqual([
-      [{ from: 40, to: 200 }],
-      [{ from: 50, to: 200 }],
-    ])
     expect(onValueCommit).not.toHaveBeenCalled()
 
     release('lower')
@@ -125,13 +113,13 @@ describe('RangeSlider', () => {
   })
 
   test('corrects nothing while a number is typed', () => {
-    const { onValueChange } = renderWithEvents()
+    const { onValueCommit } = renderWithEvents()
 
     type('to', '5a')
 
     expect(getField('to').value).toBe('5')
     expect(getHandle('upper').value).toBe('200')
-    expect(onValueChange).not.toHaveBeenCalled()
+    expect(onValueCommit).not.toHaveBeenCalled()
   })
 
   test.each([
@@ -142,7 +130,7 @@ describe('RangeSlider', () => {
     ['to', '20', ['$50', '$50']],
     ['to', '', ['$50', '$80']],
   ] as const)('turns %p typed as %p into %p', (side, text, shown) => {
-    render(<RangeSlider {...PRICE} defaultValue={{ from: 50, to: 80 }} />)
+    render(<RangeSlider {...PRICE} value={{ from: 50, to: 80 }} />)
 
     type(side, text)
     fireEvent.blur(getField(side))
@@ -151,7 +139,7 @@ describe('RangeSlider', () => {
   })
 
   test('takes a typed number on Enter and reports it once', () => {
-    const { onValueChange, onValueCommit } = renderWithEvents()
+    const { onValueCommit } = renderWithEvents()
 
     type('from', '999')
     fireEvent.keyDown(getField('from'), { key: 'Enter' })
@@ -162,7 +150,6 @@ describe('RangeSlider', () => {
 
     expect(getShown()).toEqual(['$200', '$200'])
     expect(getHandle('lower').value).toBe('200')
-    expect(onValueChange.mock.calls).toEqual([[{ from: 200, to: 200 }]])
     expect(onValueCommit.mock.calls).toEqual([[{ from: 200, to: 200 }]])
   })
 
@@ -173,6 +160,16 @@ describe('RangeSlider', () => {
     fireEvent.blur(getField('from'))
 
     expect(onValueCommit).not.toHaveBeenCalled()
+  })
+
+  test('follows new limits after a field is left as it was', () => {
+    const { rerender } = render(<RangeSlider {...PRICE} />)
+
+    type('to', '200')
+    fireEvent.blur(getField('to'))
+    rerender(<RangeSlider {...PRICE} max={300} />)
+
+    expect(getShown()).toEqual(['$10', '$300'])
   })
 
   test('keeps its moves until the value from outside changes', () => {
@@ -192,18 +189,22 @@ describe('RangeSlider', () => {
     expect(getShown()).toEqual(['$10', '$200'])
   })
 
-  test('reports the choice to a parent that follows every move', () => {
+  test('keeps the choice that its parent gives back', () => {
     const handleValueCommit = jest.fn<(value: RangeValue) => void>()
 
     function Filter() {
       const [price, setPrice] = useState({ from: 10, to: 200 })
 
+      function handlePriceCommit(next: RangeValue) {
+        setPrice(next)
+        handleValueCommit(next)
+      }
+
       return (
         <RangeSlider
           {...PRICE}
           value={price}
-          onValueChange={setPrice}
-          onValueCommit={handleValueCommit}
+          onValueCommit={handlePriceCommit}
         />
       )
     }
@@ -213,6 +214,7 @@ describe('RangeSlider', () => {
     drag('lower', 40)
     release('lower')
 
+    expect(getShown()).toEqual(['$40', '$200'])
     expect(handleValueCommit.mock.calls).toEqual([[{ from: 40, to: 200 }]])
   })
 
@@ -228,7 +230,7 @@ describe('RangeSlider', () => {
     [{ from: 200, to: 200 }, true, false],
     [{ from: 50, to: 150 }, false, false],
   ])('leaves a handle of %p to pull', (range, isLowerOnTop, isUpperHalf) => {
-    render(<RangeSlider {...PRICE} defaultValue={range} />)
+    render(<RangeSlider {...PRICE} value={range} />)
 
     const lower = getHandle('lower').className
     const upper = getHandle('upper').className

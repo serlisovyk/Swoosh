@@ -7,7 +7,6 @@ export function RangeHandle({
   value,
   min,
   max,
-  step,
   valueText,
   className,
   onMove,
@@ -31,7 +30,6 @@ export function RangeHandle({
       aria-valuetext={valueText}
       min={min}
       max={max}
-      step={step}
       value={value}
       className={joinClassNames(styles.handle, className)}
       onChange={(event) => onMove(Number(event.currentTarget.value))}

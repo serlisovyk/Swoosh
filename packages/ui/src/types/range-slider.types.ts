@@ -11,12 +11,9 @@ export interface RangeSliderProps {
   label: string
   min: number
   max: number
-  step?: number
   value?: RangeValue
-  defaultValue?: RangeValue
   className?: string | undefined
   formatValue: (value: number) => string
-  onValueChange?: (value: RangeValue) => void
   onValueCommit?: (value: RangeValue) => void
 }
 
@@ -24,8 +21,6 @@ export interface RangeSliderOptions {
   min: number
   max: number
   value: RangeValue | undefined
-  defaultValue: RangeValue | undefined
-  onValueChange: RangeSliderProps['onValueChange']
   onValueCommit: RangeSliderProps['onValueCommit']
 }
 
@@ -34,7 +29,6 @@ export interface RangeHandleProps {
   value: number
   min: number
   max: number
-  step: number
   valueText: string
   className: string | undefined
   onMove: (value: number) => void

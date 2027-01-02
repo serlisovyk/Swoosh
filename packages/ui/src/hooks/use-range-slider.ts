@@ -6,14 +6,10 @@ export function useRangeSlider({
   min,
   max,
   value,
-  defaultValue,
-  onValueChange,
   onValueCommit,
 }: RangeSliderOptions) {
-  const initialRange = value ?? defaultValue
-
-  const [moved, setMoved] = useState(initialRange)
-  const [chosen, setChosen] = useState(initialRange)
+  const [moved, setMoved] = useState(value)
+  const [chosen, setChosen] = useState(value)
   const [seenValue, setSeenValue] = useState(value)
 
   if (!isSameRange(value, seenValue)) {
@@ -29,12 +25,7 @@ export function useRangeSlider({
   const range = fitRange(moved ?? whole, min, max)
 
   function change(next: RangeValue) {
-    if (isSameRange(next, range)) {
-      return
-    }
-
-    setMoved(next)
-    onValueChange?.(next)
+    if (!isSameRange(next, range)) setMoved(next)
   }
 
   function choose(next: RangeValue) {

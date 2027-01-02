@@ -13,12 +13,9 @@ export function RangeSlider({
   label,
   min,
   max,
-  step = 1,
   value,
-  defaultValue,
   className,
   formatValue,
-  onValueChange,
   onValueCommit,
 }: RangeSliderProps) {
   const labelId = useId()
@@ -27,8 +24,6 @@ export function RangeSlider({
     min,
     max,
     value,
-    defaultValue,
-    onValueChange,
     onValueCommit,
   })
 
@@ -56,7 +51,6 @@ export function RangeSlider({
           value={range.from}
           min={min}
           max={max}
-          step={step}
           valueText={formatValue(range.from)}
           className={isAtEnd ? styles.onTop : undefined}
           onMove={(next) => move('from', next)}
@@ -67,7 +61,6 @@ export function RangeSlider({
           value={range.to}
           min={min}
           max={max}
-          step={step}
           valueText={formatValue(range.to)}
           className={isSplit ? styles.rightHalf : undefined}
           onMove={(next) => move('to', next)}
