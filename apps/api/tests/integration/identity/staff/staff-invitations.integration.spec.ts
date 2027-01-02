@@ -234,6 +234,31 @@ describe('invitations of the staff', () => {
     expect(tokens).toHaveLength(2)
   })
 
+  test('writes a new link to the journal without the link', async () => {
+    await invite(app, cookie)
+    const id = await readInvitationId(app)
+    await forgetJournal(app)
+
+    await resend(id)
+
+    const entries = await readEntries(app, cookie)
+
+    expect(entries).toMatchObject([
+      {
+        section: 'STAFF',
+        action: 'STAFF_INVITATION_RESENT',
+        author: { role: 'ADMIN' },
+        subjectId: id,
+        subjectName: 'Jane Doe',
+        changes: [],
+      },
+    ])
+
+    for (const token of await readInvitationTokens(app)) {
+      expect(JSON.stringify(entries)).not.toContain(token)
+    }
+  })
+
   test('cancels an invitation and writes it to the journal', async () => {
     await invite(app, cookie)
     const id = await readInvitationId(app)
@@ -277,6 +302,7 @@ describe('invitations of the staff', () => {
   ])('answers that an unknown invitation is not %s', async (_name, change) => {
     expect(await change(UNKNOWN_ID)).toMatchObject(refusal('NOT_FOUND'))
     expect(await readInvitationTokens(app)).toEqual([])
+    expect(await readEntries(app, cookie)).toEqual([])
   })
 
   test.each([

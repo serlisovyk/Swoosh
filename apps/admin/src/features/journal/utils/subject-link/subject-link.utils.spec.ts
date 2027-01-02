@@ -55,6 +55,7 @@ describe('toSubjectLink', () => {
   test.each([
     JournalAction.STAFF_ROLE_CHANGED,
     JournalAction.STAFF_INVITED,
+    JournalAction.STAFF_INVITATION_RESENT,
     JournalAction.STAFF_INVITATION_CANCELLED,
     JournalAction.STAFF_JOINED,
   ])('leads from %s to the staff', (action) => {

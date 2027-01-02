@@ -39,6 +39,7 @@ export const JOURNAL_ACTION = {
   PROMO_CODE_CHANGED: 'PROMO_CODE_CHANGED',
   STAFF_ROLE_CHANGED: 'STAFF_ROLE_CHANGED',
   STAFF_INVITED: 'STAFF_INVITED',
+  STAFF_INVITATION_RESENT: 'STAFF_INVITATION_RESENT',
   STAFF_INVITATION_CANCELLED: 'STAFF_INVITATION_CANCELLED',
   STAFF_JOINED: 'STAFF_JOINED',
   SHOP_CONTACTS_CHANGED: 'SHOP_CONTACTS_CHANGED',
@@ -169,6 +170,9 @@ registerEnumType(JOURNAL_ACTION, {
       description: 'The role of an account was changed by an administrator',
     },
     STAFF_INVITED: { description: 'A person was invited to the staff' },
+    STAFF_INVITATION_RESENT: {
+      description: 'A new link was sent to an invited person',
+    },
     STAFF_INVITATION_CANCELLED: {
       description: 'An invitation of the staff was cancelled',
     },

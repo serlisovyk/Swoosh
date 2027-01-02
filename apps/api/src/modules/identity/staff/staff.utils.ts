@@ -51,6 +51,18 @@ export function toInvitationEntry({
   }
 }
 
+export function toResendingEntry({
+  id,
+  name,
+}: StaffInvitation): NewJournalEntry {
+  return {
+    action: JOURNAL_ACTION.STAFF_INVITATION_RESENT,
+    subjectId: id,
+    subjectName: name,
+    changes: [],
+  }
+}
+
 export function toCancellationEntry({
   id,
   name,

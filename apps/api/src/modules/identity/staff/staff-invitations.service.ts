@@ -20,6 +20,7 @@ import {
   toInvitationEntry,
   toInvitationLink,
   toJoiningEntry,
+  toResendingEntry,
 } from './staff.utils'
 import {
   DEAD_INVITATION,
@@ -77,7 +78,7 @@ export class StaffInvitationsService {
     })
   }
 
-  resend(id: string): Promise<StaffInvitation> {
+  resend(id: string, author: User): Promise<StaffInvitation> {
     const token = createToken()
     const link = toInvitationLink(token)
 
@@ -91,6 +92,10 @@ export class StaffInvitationsService {
       if (!invitation) {
         throw new NotFoundException(INVITATION_NOT_FOUND_MESSAGE)
       }
+
+      const entry = toResendingEntry(invitation)
+
+      await this.journalService.add(entry, author, transaction)
 
       const { email, role } = invitation
 

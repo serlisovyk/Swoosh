@@ -52,8 +52,11 @@ export class StaffResolver {
     description:
       'Sends a new link, valid for 3 days; the previous one stops working; for administrators',
   })
-  resendStaffInvitation(@IdArg() id: string): Promise<StaffInvitation> {
-    return this.staffInvitationsService.resend(id)
+  resendStaffInvitation(
+    @CurrentUser() author: User,
+    @IdArg() id: string,
+  ): Promise<StaffInvitation> {
+    return this.staffInvitationsService.resend(id, author)
   }
 
   @Public()

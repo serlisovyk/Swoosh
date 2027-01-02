@@ -1442,6 +1442,9 @@ enum JournalAction {
   """An invitation of the staff was cancelled"""
   STAFF_INVITATION_CANCELLED
 
+  """A new link was sent to an invited person"""
+  STAFF_INVITATION_RESENT
+
   """A person was invited to the staff"""
   STAFF_INVITED
 
